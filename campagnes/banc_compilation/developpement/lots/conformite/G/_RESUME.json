@@ -1,0 +1,45 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/G/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 11,
+    "non_conforme": 2,
+    "indetermine": 1,
+    "sans_objet": 86
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 12,
+    "sans_objet": 1,
+    "indetermine": 1,
+    "non_conforme": 2
+  },
+  "non_conformes": [
+    {
+      "id": "90315b94",
+      "notation": "92E51",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    },
+    {
+      "id": "f7c30164",
+      "notation": "92N1",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "92514278",
+      "notation": "11Q611",
+      "langue": "en",
+      "raison": "c2 (variante_alternative, lecture l1) : union de 3 termes sur e1 dont les mots « 'ex voto', votive image or object » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    }
+  ]
+}

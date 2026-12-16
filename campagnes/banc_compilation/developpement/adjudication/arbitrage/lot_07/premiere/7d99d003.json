@@ -1,0 +1,184 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7d99d003",
+    "notation": "12H13(VISHNU)1",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Visnu, protecteur et conservateur du monde - première période de la vie, petite enfance d'une divinités non-chrétienne",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 12H13(VISHNU)1 : un nom entre parenthèses suivi du suffixe 1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Visnu, protecteur et conservateur du monde - les amours d'une divinité non-chrétienne » : le générique tient la place du nom (4.9)",
+          "notation": "12H13(VISHNU)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "protecteur et conservateur",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de fonction coordonnés, en apposition à « Visnu »"
+        },
+        {
+          "source": "parent",
+          "citation": "« Visnu, protecteur et conservateur du monde »",
+          "notation": "12H13(VISHNU)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "première période de la vie, petite enfance",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« petite enfance » : un seul des termes coordonnés, entier, et aucun autre (« jeunesse » n'en est pas un) : synonymes (3.2, règle 2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Visnu, protecteur et conservateur du monde, divinité non chrétienne, sous l'aspect de sa première période de vie, sa petite enfance",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "VISHNU",
+              "VISNU"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Visnu"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:protecteur",
+                "lex:conservateur"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "protecteur et conservateur"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:monde",
+            "marque": "non_distinctif",
+            "mots": "monde"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "du"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:divinité",
+            "marque": "difference",
+            "mots": "divinités"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:non_chrétien",
+            "marque": "difference",
+            "mots": "non-chrétienne"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:première_période_de_la_vie",
+                "lex:petite_enfance"
+              ]
+            },
+            "marque": "difference",
+            "mots": "première période de la vie, petite enfance"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e7"
+            ],
+            "marque": "difference"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "l'aspect après le tiret (« vie ») : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« première période de la vie » contient « vie », mot de rubrique du 4.9 : un theme (L1). Synonymes par les mots-clés (règle 2 du 3.2) ; l'union est la même qu'en énumération. « d'une divinités non-chrétienne » est le générique qui reprend Visnu : pas de D4. Le générique manque à la sœur 4 : différence, mécaniquement. Si « petite enfance » était lue comme un nom d'état, Φ serait un état porté par Visnu (L5) : je ne la retiens pas."
+}

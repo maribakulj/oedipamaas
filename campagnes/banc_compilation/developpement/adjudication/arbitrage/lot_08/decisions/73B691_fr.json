@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73B691",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/1430110c.json",
+    "empreinte": "8e159e9a0fa892c0cc85736e6239c54a7b5846adbb3c9c316b7934827b9923b1"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/1430110c/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/1430110c/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "chemin en rôle lieu du repos ; retour en événement, relation lex:de du chemin vers lui ; Israël en rôle lieu du retour",
+      "valeur_Y": "relation lex:sur de la Sainte Famille vers le chemin ; retour en concept ; relations lex:de et lex:en",
+      "valeur_premiere": "une relation lex:sur_le_chemin_du_retour_en, de l'événement vers Israël",
+      "decision": "une seule relation lex:sur_le_chemin_du_retour_en, du repos vers Israël",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« le repos sur le chemin du retour en Israël » : une locution prépositionnelle ; la figure n'est pas dite"
+        }
+      ],
+      "motif": "R-35 : une locution prépositionnelle (« on his way to ») est une seule relation qui garde ses mots ; R-3 : sans figure dite, la relation part de l'événement. X en fait des rôles et un événement, Y des relations décomposées depuis une figure héritée.",
+      "regles": [
+        "R-35",
+        "R-3"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Sainte Famille héritée : type lex:sainte_famille, sorte individu",
+      "valeur_Y": "Sainte Famille héritée : nom SAINTE FAMILLE, sorte entite",
+      "valeur_premiere": "pas de référent pour la Sainte Famille",
+      "decision": "un nom de groupe, clé SAINTE FAMILLE, sorte entite (point de sorte compris)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« la Sainte Famille (parfois en compagnie d'autres) retourne en Israël »",
+          "notation": "73B69"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« rest on the return of the Holy Family to Israel »"
+        }
+      ],
+      "motif": "5.3 : un groupe écrit avec une majuscule et sans article indéfini dans les deux langues est un nom, de sorte entite (5.13) ; point de sorte (O-8).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première laissait la Sainte Famille hors de Φ ; X et Y s'accordent sur son héritage du parent (5.11) : accord non rouvert (O-9), gardé dans la fiche adjugée."
+  },
+  "fiche_adjugee": "adjugees/1430110c.json",
+  "regles_creees": []
+}

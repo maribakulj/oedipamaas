@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF24(WINGED HORSE)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/fb851a43.json",
+    "empreinte": "81202809ffe67fe21438f3cd368e93871cfd2ade7eb5da2383c65913c6182a66"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/fb851a43/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/fb851a43/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « animals » (fabulous) de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « animals » de sorte individu",
+      "valeur_premiere": "référent « animals » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent sujet, « fabulous animals » d'espèce « winged horse », est de sorte individu.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "fabulous animals ~ hoofed animals: winged horse"
+        }
+      ],
+      "motif": "Point de sorte, seul écart de la paire à juger avec le suivant. Le référent porte la catégorie de gabarit au pluriel (« animals ») et l'espèce au singulier (« winged horse ») : sorte individu, celle du mot de l'espèce (R-4).",
+      "regles": [
+        "R-4"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme d'aspect e5 seul : la propriété hoofed (e6) hors de l'aspect",
+      "valeur_Y": "theme d'aspect e5 seul : la propriété hoofed (e6) hors de l'aspect",
+      "valeur_premiere": "theme d'aspect « hoofed animals » entier (le référent et la propriété)",
+      "decision": "Sous-point aspect (accord rouvert, O-9) : l'aspect du theme est « hoofed animals » entier (e5 et e6).",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "fabulous animals ~ hoofed animals"
+        }
+      ],
+      "motif": "Accord rouvert parce qu'il contredit un texte explicite : le 4.3 met dans l'aspect les éléments de ce qui suit le « ~ », et le 5.12 rend conjoint au reste un élément qui n'y est pas cité. Les deux fiches laissent la propriété hoofed hors de l'aspect : elle serait exigée de l'image.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/fb851a43.json"
+}

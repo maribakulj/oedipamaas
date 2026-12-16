@@ -1,0 +1,163 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fd3cc35a",
+    "notation": "71W64(Job 41)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "'Can you draw out Leviathan' ~ God speaks to Job",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« 'Behold Behemoth' ~ God speaks to Job » : même gabarit",
+          "notation": "71W64(Job 40:15-24)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "God speaks to Job",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« speaks to » : un verbe dont les participants sont Dieu et Job, deux figures"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71W64(...)",
+      "mots": "God speaks to Job from out of the whirlwind",
+      "description": "« from out of the whirlwind » : le cadre de la tornade ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le verset cité, traité sous l'aspect de la parole de Dieu à Job",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "'Can you draw out Leviathan'",
+            "marque": "difference",
+            "mots": "'Can you draw out Leviathan'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "GOD",
+            "marque": "non_distinctif",
+            "mots": "God"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "JOB",
+            "marque": "non_distinctif",
+            "mots": "Job"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:speak",
+            "marque": "non_distinctif",
+            "mots": "speaks"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "God speaks"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "destinataire",
+            "participant": "e3",
+            "marque": "non_distinctif",
+            "mots": "to Job"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "to"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "lien entre la scène et le texte qui la raconte"
+          },
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "« au sujet de » : lien entre l'image et ce dont elle traite"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après X. D9 aspect (theme, L1) et D2 dans l'aspect. La citation est une source textuelle (accord des fiches) ; sa référence reprend telle quelle la partie du libellé, guillemets compris (3.10). Les référents de l'aspect (Dieu, Job) ne sont pas exigés comme figurés : sorte concept (5.13). Le « ~ » et l'aspect sont dans le parent et les sœurs : non distinctifs ; la citation distingue."
+}

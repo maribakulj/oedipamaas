@@ -1,0 +1,62 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+  ],
+  "unites": 93,
+  "comptes_unites": {
+    "conforme": 21,
+    "non_conforme": 2,
+    "indetermine": 4,
+    "sans_objet": 66
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 27,
+    "non_conforme": 2,
+    "indetermine": 4
+  },
+  "non_conformes": [
+    {
+      "id": "2360d434",
+      "notation": "53A22",
+      "langue": "fr",
+      "constructions": [
+        "c2@l1"
+      ]
+    },
+    {
+      "id": "3ef17b5c",
+      "notation": "57A7",
+      "langue": "en",
+      "constructions": [
+        "c2@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "8735e83f",
+      "notation": "12U(THEOSOPHY)10",
+      "langue": "en",
+      "raison": "c3 (enumeration, lecture l1) : union de 3 termes sur e1 dont les mots « religions, cults and doctrines » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "fedfa01a",
+      "notation": "43C715",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « jeux de doigts et de poings » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    },
+    {
+      "id": "b118c166",
+      "notation": "11P110",
+      "langue": "fr",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e2 dont les mots « Église (ou de la Religion) » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "d8d489e7",
+      "notation": "46C1595",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e2 dont les mots « une gare, à un abri » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

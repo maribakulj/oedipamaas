@@ -1,0 +1,58 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses III:165-205)",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/39721c31.json",
+  "empreinte": "c59ca0b912c3d94b6a6bced6fe770cd0cc75f9f8b7daaf0eab04192cd4ba132f"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/39721c31/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/39721c31/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c2.etendue",
+   "valeur_X": "D2 « Actaeon sees Diana naked and is turned into a stag »",
+   "valeur_Y": "D2 « Actaeon sees Diana »",
+   "valeur_premiere": "D2 « Actaeon sees Diana »",
+   "decision": "« Actaeon sees Diana »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Actaeon sees Diana » : le verbe à deux figures ; « is turned into a stag » n'a qu'une figure, Actaeon"
+    }
+   ],
+   "motif": "Le 2.2 donne au D2 l'étendue du premier participant nommé au dernier, verbe compris. Seul « sees » a deux figures ; « turned » n'en a qu'une (le cerf est un résultat, 5.6) : l'étendue de X déborde du déclencheur.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "Actaeon, Diana nue, la vision, la transformation et son résultat (autre, L5)",
+   "valeur_Y": "les mêmes éléments",
+   "valeur_premiere": "les mêmes éléments",
+   "decision": "Φ_X et Φ_Y sont identiques (mêmes éléments, mêmes marques) : pas de désaccord de lecture",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Le relevé laisse la paire à juger parce que les deux lectures sont non représentables ; à la main, elles ont les mêmes éléments, les mêmes rôles et les mêmes marques. Seuls l'ordre et les mots diffèrent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première marquait Actaeon comme différence ; les deux fiches le marquent non distinctif (le parent le nomme), point sur lequel elles s'accordent."
+ },
+ "fiche_adjugee": "adjugees/39721c31.json",
+ "regles_creees": []
+}

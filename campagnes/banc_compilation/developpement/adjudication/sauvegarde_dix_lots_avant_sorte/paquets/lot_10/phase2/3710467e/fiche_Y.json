@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3710467e",
+  "notation": "31E23332",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mort violente causée par l'absorption d'une boisson empoisonnée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "mort"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:violent",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "violente"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:absorption",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "absorption"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:causé_par",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "causée par"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:boisson",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "boisson"
+     },
+     {
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "absorption d'une boisson"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:empoisonné",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "empoisonnée"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),mort), propriete(v(e),violent), evenement(v(a),absorption), relation(v(e),'causé_par',v(a)), type(v(b),boisson), role(v(a),patient,v(b)), propriete(v(b),'empoisonné')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « d'une boisson » après un nom d'action, un seul participant, et c'est une chose. « causée par » écrit en relation entre deux événements ; la mort n'a pas de participant dit. Le parent (« mort violente causée par poison ») rend mort, violente et « causée par » non distinctifs ; la boisson distingue des sœurs."
+}

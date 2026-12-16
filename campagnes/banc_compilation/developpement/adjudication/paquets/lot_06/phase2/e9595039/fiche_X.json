@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e9595039",
+  "notation": "41AA193",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "houseboat - AA - civic architecture: inside",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » dans la qualification « civic architecture: inside »"
+    },
+    {
+     "source": "parent",
+     "citation": "« other dwelling types - AA - civic architecture: inside » : la même qualification",
+     "notation": "41AA19"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« inside » pourrait être lu comme un contexte (contexte_restrictif) ; aucune source ne l'exclut vraiment : doute"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une péniche aménagée, relevant de l'architecture civique, vue de l'intérieur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:houseboat",
+      "marque": "non_distinctif",
+      "mots": "houseboat"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:architecture",
+      "marque": "non_distinctif",
+      "mots": "architecture"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:civic",
+      "marque": "non_distinctif",
+      "mots": "civic"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:inside",
+      "marque": "non_distinctif",
+      "mots": "inside"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), houseboat), type(v(x1), architecture), propriete(v(x1), civic), propriete(v(x1), inside)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents : 41A193 (houseboat) et 41AA19 (civic architecture: inside) : tout non distinctif. Le « : » de la qualification fait un D9 ; je le lis comme categorie (« inside » espèce de « civic architecture »), non comme contexte_restrictif : le guide ne règle pas ce cas. Φ : un seul référent, la qualification en types / propriétés."
+}

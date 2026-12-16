@@ -1,0 +1,21 @@
+{
+  "id": "fedfa01a",
+  "notation": "43C715",
+  "langue": "fr",
+  "annotateur": "Y",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "doigts et de poings",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e1 dont les mots « jeux de doigts et de poings » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « jeux de doigts et de poings » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Y/fiches.json"
+}

@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "42c8db0d",
+  "notation": "83(OVID, Metamorphoses V:200-249)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses V)",
+   "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+   "description": "le passage est tiré des Métamorphoses d'Ovide, livre V ; la référence est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Phineus subit une métamorphose dont le résultat est de la pierre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Phineus",
+      "sorte": "individu",
+      "nom": "PHINEUS"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "turned",
+      "predicat": "lex:turn"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Phineus is turned",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "stone",
+      "sorte": "individu",
+      "type": "lex:stone"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "to",
+      "description": "résultat de la transformation",
+      "porte_sur": [
+       "e2",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur dans le libellé : « to stone » est le résultat d'une transformation (5.6, comme « en »/« into »). Le libellé ne contient pas la référence à Ovide (elle est dans la notation seule) : pas de D6 ni de D8 (aucun suffixe après la parenthèse). Aucune sœur ne contient Phineus partout : tout est différence."
+}

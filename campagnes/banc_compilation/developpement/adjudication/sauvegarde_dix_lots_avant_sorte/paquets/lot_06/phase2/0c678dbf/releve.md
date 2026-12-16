@@ -1,0 +1,38 @@
+# Relevé des désaccords : unité 0c678dbf (12L13(ODIN), fr)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 1 construction(s) ; Y : 1 ; appariées : 1.
+
+Aucun désaccord.
+
+## 2. Ambiguïté
+
+Aucun désaccord (X : aucune ; Y : aucune).
+
+## 3. Lectures (identité de Φ normalisé, puis comparateur d'inclusion de l'interpréteur de référence)
+
+X : 1 lecture(s) ; Y : 1.
+
+Équivalentes (Φ normalisé identique) : X l1 = Y l1.
+
+Aucun désaccord.
+
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+- Lectures X l1 / Y l1, de Φ identique : marques différentes.
+  - X e2 type « dieu » : non_distinctif.
+  - Y e2 type « dieu » : difference.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : indetermine ; Y : conforme.
+
+- X, construction c1@l1 (fonction variante_alternative) : indetermine. union de 2 termes sur e3 dont les mots « sagesse et de la magie » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.

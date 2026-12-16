@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fbf7c1f1",
+  "notation": "83(OVID, Metamorphoses XIII:123-381)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "The debate over the arms: Ulysses speaks",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« The debate over the arms ») suivi de « : » et d'une description (« Ulysses speaks ») : categorie (4.3)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« The debate over the arms: Ajax speaks » : même gabarit de scène nommée",
+     "notation": "83(OVID, Metamorphoses XIII:1-122)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "pas de « ~ » : ni aspect ; la suite n'est pas un contexte exigé qui la précède mais la description de la scène"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses XIII)",
+   "mots": "Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus",
+   "description": "le livre XIII des Métamorphoses d'Ovide : le libellé ne dit pas la source textuelle ; la notation seule la porte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le débat sur les armes, où Ulysse parle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:debate",
+      "marque": "difference",
+      "mots": "debate"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:arm",
+      "marque": "difference",
+      "mots": "arms"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:over",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "over"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:speak",
+      "marque": "difference",
+      "mots": "speaks"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ULYSSES",
+      "marque": "non_distinctif",
+      "mots": "Ulysses"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "Ulysses speaks"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(ev1), debate), type(v(x2), arm), relation(v(ev1), over, v(x2)), evenement(v(ev4), speak), nom(v(x5), ['ULYSSES']), role(v(ev4), agent, v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (aucun suffixe après la parenthèse de la notation), pas de D6 (le libellé ne contient aucune référence). La notation désigne un passage d'Ovide : voir contexte. Le nom de scène et la description sont deux événements sans lien écrit (4.3). « Ulysses » est dans le libellé du parent : non distinctif."
+}

@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52fd5779",
+  "notation": "11H(BARNABAS)61",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St. Barnabas is stoned",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BARNABAS)61 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« martyrdom, suffering, misfortune, death of St. Barnabas » : la rubrique parente, dont la scène est un cas",
+     "notation": "11H(BARNABAS)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(BARNABAS)6",
+   "mots": "martyrdom, suffering, misfortune, death",
+   "description": "la rubrique du martyre, des souffrances et de la mort de saint Barnabé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Barnabé est lapidé",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['BARNABAS']), type(v(x),saint), evenement(v(e),stone), role(v(e),patient,v(x))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Barnabas",
+      "sorte": "individu",
+      "nom": [
+       "BARNABAS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "stoned",
+      "predicat": "lex:stone"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "is stoned",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 seul : une seule figure, donc pas de D2 (passif sans agent). Nom et titre sont dans le parent (non distinctifs) ; la lapidation distingue des sœurs (brûlé vif, corps malmené)."
+}

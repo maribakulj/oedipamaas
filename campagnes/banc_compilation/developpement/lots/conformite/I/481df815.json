@@ -1,0 +1,27 @@
+{
+  "id": "481df815",
+  "notation": "11H(VINCENT)",
+  "langue": "fr",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "de Saragosse (ou de Valence)",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

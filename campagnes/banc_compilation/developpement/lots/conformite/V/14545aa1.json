@@ -1,0 +1,11 @@
+{
+  "id": "14545aa1",
+  "notation": "71Y2(Eccles. 1:4)",
+  "langue": "en",
+  "annotateur": "V",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+}

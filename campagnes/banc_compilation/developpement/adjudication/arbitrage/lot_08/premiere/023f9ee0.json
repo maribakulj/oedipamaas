@@ -1,0 +1,194 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "023f9ee0",
+    "notation": "83(OVID, Metamorphoses III:638-691)",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Acoetes’s ship and crew",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ’s » après un nom de figure (« Acoetes »)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "ship and crew",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux entités qui subissent ensemble la transformation, sans relation entre elles"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Le navire et l’équipage d’Acoetes » : les deux termes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "crew",
+      "precisions": {
+        "ellipse": [
+          "tete_seule"
+        ]
+      },
+      "restitution": "Acoetes’s ship and Acoetes’s crew",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« crew », nom singulier sans déterminant : il reprend le déterminant possessif « Acoetes’s »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le navire d'Acoetes et son équipage sont transformés",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ACOETES",
+            "marque": "difference",
+            "mots": "Acoetes"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:ship",
+            "marque": "difference",
+            "mots": "ship"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "’s"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:crew",
+            "marque": "difference",
+            "mots": "crew"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": "lex:transform",
+            "marque": "difference",
+            "mots": "transformed"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ACOETES']), type(v(e2), ship), relation(v(e2), '\\'s', v(e1)), type(v(e4), crew), relation(v(e4), '\\'s', v(e1)), evenement(v(e9), transform), role(v(e9), patient, v(e2)), role(v(e9), patient, v(e4)), distincts(v(e2), v(e4)), distincts(v(e1), v(e2)), distincts(v(e1), v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le navire d'Acoetes, et un équipage qui n'est pas dit le sien",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« crew », singulier sans déterminant, n'est grammatical qu'avec le déterminant partagé « Acoetes’s »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (pas de suffixe). Le possessif porte sur les deux termes : D13 tete_seule sur « crew ». Pas de D2 : un seul participant est une figure (l'équipage). D1 en coprésence, faute d'une fonction pour une chose et un groupe (3.3 ne parle que de figures). Un seul événement pour le verbe conjugué. Le parent est une liste de noms (R-32) : tout est différence."
+}

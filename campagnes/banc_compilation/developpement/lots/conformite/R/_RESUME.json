@@ -1,0 +1,18 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/R/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 23,
+    "non_conforme": 0,
+    "indetermine": 0,
+    "sans_objet": 77
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 25
+  },
+  "non_conformes": [],
+  "indetermines": []
+}

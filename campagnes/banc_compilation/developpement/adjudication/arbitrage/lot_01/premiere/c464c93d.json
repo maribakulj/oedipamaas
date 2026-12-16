@@ -1,0 +1,284 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c464c93d",
+    "notation": "11HH(JUSTA & RUFINA)84",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Juste et Rufine de Séville, soeurs martyres; attributs possibles : idoles brisées, palme de martyre, poteries - béatification, canonisation de la sainte",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(JUSTA & RUFINA)84 : un nom entre parenthèses suivi du suffixe 84"
+        },
+        {
+          "source": "parent",
+          "citation": "« Juste et Rufine de Séville, soeurs martyres; attributs possibles : … - événements ayant lieu après la mort de la sainte » : le même gabarit, où « la sainte » tient la place du nom",
+          "notation": "11HH(JUSTA & RUFINA)8"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - découverte, translation des reliques de la sainte » : le même gabarit",
+          "notation": "11HH(JUSTA & RUFINA)81"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Juste et Rufine",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus, repris par le pluriel « soeurs martyres »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the sisters and martyrs Justa and Rufina of Sevilla »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "béatification, canonisation",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« béatification » et « canonisation », deux mots-clés séparés : pas un seul des termes (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« beatification, canonization » : deux termes aussi"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(JUSTA & RUFINA)8",
+      "mots": "événements ayant lieu après la mort",
+      "description": "la rubrique des événements après la mort, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Juste et Rufine de Séville, soeurs et martyres, saintes, objets d'une béatification ou d'une canonisation",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "JUSTA",
+              "JUSTE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Juste"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "RUFINA",
+              "RUFINE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Rufine"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "et"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SEVILLE",
+            "marque": "non_distinctif",
+            "mots": "Séville"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "de"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "de"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:soeur",
+            "marque": "non_distinctif",
+            "mots": "soeurs"
+          },
+          {
+            "id": "e8",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:soeur",
+            "marque": "non_distinctif",
+            "mots": "soeurs"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:martyre",
+            "marque": "non_distinctif",
+            "mots": "martyres"
+          },
+          {
+            "id": "e10",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:martyre",
+            "marque": "non_distinctif",
+            "mots": "martyres"
+          },
+          {
+            "id": "e11",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:sainte",
+            "marque": "non_distinctif",
+            "mots": "sainte"
+          },
+          {
+            "id": "e12",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:sainte",
+            "marque": "non_distinctif",
+            "mots": "sainte"
+          },
+          {
+            "id": "e13",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:béatification",
+                "lex:canonisation"
+              ]
+            },
+            "marque": "difference",
+            "mots": "béatification, canonisation"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "evenement": "e13",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "canonisation de la sainte"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "evenement": "e13",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "canonisation de la sainte"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "idoles brisées, palme de martyre, poteries",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['JUSTA', 'JUSTE']), nom(v(b), ['RUFINA', 'RUFINE']), distincts(v(a), v(b)), nom(v(s), ['SEVILLE']), relation(v(a), de, v(s)), relation(v(b), de, v(s)), type(v(a), soeur), type(v(b), soeur), type(v(a), martyre), type(v(b), martyre), type(v(a), sainte), type(v(b), sainte), ou([evenement(v(e), 'béatification'), evenement(v(e), canonisation)]), role(v(e), patient, v(a)), role(v(e), patient, v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les deux soeurs, et une autre sainte, distincte d'elles, béatifiée ou canonisée",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« … - événements ayant lieu après la mort de la sainte » : le gabarit de la notation à nom, où « la sainte » désigne la figure de la notation",
+          "notation": "11HH(JUSTA & RUFINA)8"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - découverte, translation des reliques de la sainte » : le même gabarit",
+          "notation": "11HH(JUSTA & RUFINA)81"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "paraphrase": "Juste ou Rufine, l'une des deux suffit",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« soeurs martyres » au pluriel : les deux figures ensemble"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "La notation nomme deux personnes, et le gabarit dit « la sainte » au singulier : le générique désigne X, ici les deux soeurs (4.9) ; types et rôle sur chacune. Clés (E-3) : la clé JUSTA & RUFINA nomme deux personnes et le motif refuse « & » ; chaque figure reçoit sa part de la clé (JUSTA, RUFINA) puis la forme du libellé. « soeurs martyres » : deux épithètes sans coordination, des types. « soeurs » sans complément : pas de D4. Le guide ne dit pas comment écrire une notation à deux personnes."
+}

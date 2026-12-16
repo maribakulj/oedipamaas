@@ -1,0 +1,11 @@
+{
+  "id": "f4f0f316",
+  "notation": "71C1112",
+  "langue": "fr",
+  "annotateur": "D",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/D/fiches.json"
+}

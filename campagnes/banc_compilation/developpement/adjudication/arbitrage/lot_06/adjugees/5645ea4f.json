@@ -1,0 +1,106 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5645ea4f",
+    "notation": "43C941",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une danse en groupe, dont les danseurs sont des gens d'un niveau social supérieur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "predicat": "lex:danse",
+            "mots": "danses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "entite",
+            "type": "lex:groupe",
+            "mots": "groupe"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e2",
+            "mots": "en"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:gens",
+            "mots": "gens"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "mots": "danses en groupe de gens"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:niveau",
+            "mots": "niveau"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e6",
+            "propriete": "lex:social",
+            "mots": "social"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e6",
+            "propriete": "lex:supérieur",
+            "mots": "supérieur"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e6",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), danse), type(v(x), groupe), relation(v(e1), en, v(x)), type(v(x2), gens), role(v(e1), agent, v(x2)), type(v(x3), niveau), propriete(v(x3), social), propriete(v(x3), 'supérieur'), relation(v(x2), de, v(x3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Aucun déclencheur : « danses de gens » est un nom d'action à un seul participant (agent, 5.6) ; « en groupe » est un complément, non un D5 : une relation lex:en (5.2). « de niveau social supérieur » : de + chose, relation ; aucune source n'en fait un seul mot : décomposé. Le niveau, sans marque de non-figuration, est individu (R-25). « danses en groupe » vient du parent : non distinctif."
+}

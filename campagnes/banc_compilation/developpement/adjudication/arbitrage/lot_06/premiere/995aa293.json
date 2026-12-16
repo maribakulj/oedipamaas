@@ -1,0 +1,108 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "995aa293",
+    "notation": "92LL7141",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "fighting centaurs, centauromachy",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« centauromachy » seul : un seul des termes coordonnés, et aucun autre (départage du 3.2, source 2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "(in general)",
+      "precisions": {
+        "residuel": [
+          "en_general"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (in general) », deux fois à l'identique : une seule construction, d'étendue la marque (R-12)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un combat de centaures, une centauromachie, auquel prennent part des centaures femelles",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:fighting_centaurs",
+                "lex:centauromachy"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "fighting centaurs, centauromachy"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:centaur",
+            "marque": "non_distinctif",
+            "mots": "centaurs (in general)"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:female",
+            "marque": "non_distinctif",
+            "mots": "female"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "herite": true
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([evenement(v(e), fighting_centaurs), evenement(v(e), centauromachy)]), type(v(c), centaur), propriete(v(c), female), role(v(e), agent, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées (4.10) : 92L7141 donne le combat, 92LL714 les centaures femelles et leur rôle dans des activités agressives ; tout est non distinctif (§ 6), et le rôle agent est fixé par le parent qualifié (sans mot du libellé). Synonymes par le mot-clé seul (3.2) ; un seul type par terme d'union (5.2). « (in general) » : classe générale, sans résidu (4.5)."
+}

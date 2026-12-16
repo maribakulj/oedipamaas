@@ -1,0 +1,85 @@
+[
+ {
+  "id": "b9974fca",
+  "reponse": "oui",
+  "justification": "« Condition sous-entendue », « accord sous-entendu » : participe adjectivé signifiant tacite, non exprimé mais compris."
+ },
+ {
+  "id": "776e8529",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« lacet » est un cordon (de chaussure), un piège ou un virage ; le tissu ajouré se dit « dentelle »."
+ },
+ {
+  "id": "e546c2b0",
+  "reponse": "oui",
+  "justification": "« Sa suspicion permanente » : méfiance, disposition à soupçonner autrui. Doute : le mot désigne aussi l'acte de soupçonner ; nuance non décisive."
+ },
+ {
+  "id": "954ca221",
+  "reponse": "oui",
+  "justification": "« Agence » désigne un organisme public : agence gouvernementale, « Agence centrale de renseignement »."
+ },
+ {
+  "id": "47ad9b51",
+  "reponse": "oui",
+  "justification": "« Le tirage d'un quotidien » : nombre d'exemplaires d'un journal ; nuance imprimés/vendus (diffusion) sans effet sur la référence."
+ },
+ {
+  "id": "e4986f3f",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« bascule » : balançoire, balance, mouvement de renversement ; l'agrès féminin est la « poutre »."
+ },
+ {
+  "id": "111baab0",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« xi » minuscule est la lettre grecque ; onze en chiffres romains s'écrit « XI ». Doute : autre_sens possible, XI étant un numéral plutôt qu'un mot."
+ },
+ {
+  "id": "31e79d27",
+  "reponse": "oui",
+  "justification": "« Société secrète » : association dont les activités et les membres sont cachés (francs-maçons, carbonari) ; expression lexicalisée."
+ },
+ {
+  "id": "569b9a39",
+  "reponse": "oui",
+  "justification": "« Les régicides de 1793 », « Ravaillac, régicide » : celui qui tue un roi ; le mot désigne aussi le crime."
+ },
+ {
+  "id": "5632ea03",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« pioche » : outil, talon de cartes ; la souche vivace se dit « souche ». Doute : emploi régional possible mais inconnu."
+ },
+ {
+  "id": "685b80e4",
+  "reponse": "oui",
+  "justification": "« Lancelot » (du Lac), chevalier de la Table ronde, amant de Guenièvre ; nom propre français usuel."
+ },
+ {
+  "id": "ee75354e",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« allier » signifie unir, associer, combiner (métaux, qualités), non servir de médiateur ; médiation se dit « s'interposer, arbitrer ». Aucun lien nommable."
+ },
+ {
+  "id": "5cf06489",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« pic-vert » ou « pivert » désigne l'espèce Picus viridis, cas plus précis que « pic » (famille). Doute : emploi courant élargi à tout pic."
+ },
+ {
+  "id": "e28608b7",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« sable » est un nom (ou adjectif en héraldique) ; « sable » verbal n'est qu'une forme conjuguée de « sabler » ; poncer est le mot juste."
+ },
+ {
+  "id": "1d834b01",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« RAM » est le sigle de la mémoire vive ; la personne née sous le signe se dit « Bélier » ; « ram » est anglais."
+ }
+]

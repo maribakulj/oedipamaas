@@ -1,0 +1,126 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7540ad24",
+  "notation": "71H72",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Bathsheba sends a message to David",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sends … to David » : Bathsheba et David sont deux figures participantes"
+    },
+    {
+     "source": "parent",
+     "notation": "71H7",
+     "citation": "« David and Bathsheba » : les deux figures du parent"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H7",
+   "mots": "David and Bathsheba (2 Samuel 11-12)",
+   "description": "le parent donne le couple et le renvoi biblique ; le libellé ne les redit pas comme renvoi"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bethsabée envoie un message à David",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bathsheba",
+      "sorte": "individu",
+      "nom": "BATHSHEBA"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "David",
+      "sorte": "individu",
+      "nom": "DAVID"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "sends",
+      "predicat": "lex:send"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "message",
+      "sorte": "individu",
+      "type": "lex:message"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Bathsheba sends",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "a message",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "to David",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e2"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "to David",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BATHSHEBA']), nom(v(x2), ['DAVID']), evenement(v(ev3), send), type(v(x4), message), role(v(ev3), agent, v(x1)), role(v(ev3), theme, v(x4)), role(v(ev3), destinataire, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 : deux figures. Bathsheba et David viennent du parent (non distinctifs). Le renvoi biblique est dans le parent : contexte."
+}

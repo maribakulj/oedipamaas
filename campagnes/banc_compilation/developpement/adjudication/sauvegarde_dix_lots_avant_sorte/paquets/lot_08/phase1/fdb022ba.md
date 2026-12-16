@@ -1,0 +1,23 @@
+### fdb022ba — 98B(PAETUS)8 (en)
+
+- **Libellé (en)** : Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history
+- **Libellé (fr)** : Paetus, le mari d'Arria - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+- **Parent(s)** :
+  - 98B(PAETUS) — en : Paetus, the husband of Arria ; fr : Paetus, le mari d'Arria
+- **Sœurs** :
+  - 98B(PAETUS)1 — en : Paetus, the husband of Arria - early life, infancy, upbringing of person from classical history ; fr : Paetus, le mari d'Arria - petite enfance, enfance, éducation d'un personnage de l'antiquité classique
+  - 98B(PAETUS)2 — en : Paetus, the husband of Arria - love-affairs of person from classical history ; fr : Paetus, le mari d'Arria - les amours d'un personnage de l'antiquité classique
+  - 98B(PAETUS)3 — en : Paetus, the husband of Arria - representations to which the NAME of a person from classical history may be attached ; fr : Paetus, le mari d'Arria - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique
+  - 98B(PAETUS)4 — en : Paetus, the husband of Arria - aggressive relationships of person from classical history ; fr : Paetus, le mari d'Arria - relations agressives d'un personnage de l'antiquité classique
+  - 98B(PAETUS)5 — en : Paetus, the husband of Arria - non-aggressive activities of person from classical history ; fr : Paetus, le mari d'Arria - activités non-agressives d'un personnage de l'antiquité classique
+  - 98B(PAETUS)6 — en : Paetus, the husband of Arria - suffering, misfortune of person from classical history ; fr : Paetus, le mari d'Arria - souffrance, mésaventures d'un personnage de l'antiquité classique
+  - 98B(PAETUS)7 — en : Paetus, the husband of Arria - post-mortem occurrences ~ person from classical history ; fr : Paetus, le mari d'Arria - événements posthumes ~ personnage de l'antiquité classique
+  - 98B(PAETUS)9 — en : Paetus, the husband of Arria - portrait of person from classical history ; fr : Paetus, le mari d'Arria - portrait d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - fable
+  - legend
+- **Mots-clés (fr)** :
+  - fable
+  - légende
+- **Notes** : non disponibles dans la base

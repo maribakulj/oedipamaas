@@ -1,0 +1,240 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "bf5c262e",
+    "notation": "23H321",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "December - March ~ other concepts (e.g. biblical scenes) (year divided into three seasons)",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un seul « ~ » ; le « : » n'apparaît pas"
+        },
+        {
+          "source": "parent",
+          "citation": "« year divided into three seasons ~ other concepts (e.g. biblical scenes) (second series) »",
+          "notation": "23H32"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other concepts",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« ~ other concepts » : la marque est déjà dans le parent",
+          "notation": "23H32"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "three seasons",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« April - July ~ … (year divided into three seasons) » : chaque sœur ne couvre qu'une des trois saisons",
+          "notation": "23H322"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "23H32",
+      "mots": "(second series)",
+      "description": "la deuxième série des représentations de l'année en trois saisons"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la saison de décembre à mars, traitée par d'autres concepts (par exemple des scènes bibliques), dans l'année divisée en trois saisons",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:december",
+            "marque": "difference",
+            "mots": "December"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:march",
+            "marque": "difference",
+            "mots": "March"
+          },
+          {
+            "id": "e3",
+            "nature": "autre",
+            "description": "intervalle : la période qui va de décembre à mars",
+            "porte_sur": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "December - March"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:concept",
+            "marque": "non_distinctif",
+            "mots": "concepts"
+          },
+          {
+            "id": "e5",
+            "nature": "residu",
+            "classe": [
+              "e4"
+            ],
+            "sauf": "les concepts des autres notations de la série (hors de la feuille ; la marque est déjà dans le parent 23H32)",
+            "marque": "non_distinctif",
+            "mots": "other"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:year",
+            "marque": "non_distinctif",
+            "mots": "year"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e7",
+            "propriete": "lex:divided",
+            "marque": "non_distinctif",
+            "mots": "divided"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:season",
+            "marque": "non_distinctif",
+            "mots": "seasons"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:into",
+            "vers": "e9",
+            "marque": "non_distinctif",
+            "mots": "into"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "e.g. biblical scenes",
+          "marqueur": "e.g."
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : la période traitée sous l'aspect d'autres concepts"
+          },
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L4",
+            "description": "« other » : ce que ne couvrent pas les autres séries"
+          },
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "autre",
+            "description": "un intervalle de temps entre deux mois"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'image montre trois saisons",
+      "point_structurel": "portee",
+      "choix": {
+        "c3": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« April - July ~ … (year divided into three seasons) » et « August - November ~ … » : chaque notation couvre une seule saison des trois ; l'image de décembre-mars n'a pas à montrer les trois",
+          "notation": "23H322"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« December - March » : un intervalle, non une coordination (pas de D1) ; élément autre. « (e.g. biblical scenes) » est facultatif. La parenthèse finale dit le système de l'année : son numéral nomme l'ensemble des trois saisons sans l'exiger (pas d'élément nombre), et ses éléments sont non figurés (concept). « other concepts » : D11 autres, mais l'autre n'est pas relatif aux sœurs (le parent porte déjà la marque). Seuls les mois distinguent."
+}

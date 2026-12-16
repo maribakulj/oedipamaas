@@ -1,0 +1,179 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "438efd64",
+  "notation": "11H(BLAISE)8",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BLAISE)8 : un nom entre parenthèses suivi du suffixe 8"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - non-miraculous activities and events ~ male saint » : le gabarit « R ~ G », où « male saint » désigne Blaise",
+     "notation": "11H(BLAISE)4"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre la rubrique et le générique ; le « : » des attributs possibles ne compte pas (2.1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de saint Blaise (Blasius), martyr, évêque de Sébaste, sous l'aspect des événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BLAISE",
+       "BLASIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Blaise"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "marque": "non_distinctif",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "marque": "non_distinctif",
+      "mots": "bishop"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SEBASTE",
+      "marque": "non_distinctif",
+      "mots": "Sebaste"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "marque": "non_distinctif",
+      "mots": "male saint"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:post_mortem_occurrence",
+      "marque": "difference",
+      "mots": "post-mortem occurrences"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "crossed candles, little boy, pig's head, wool-comb",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "l'image traite du saint sous l'aspect des événements posthumes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "littéralement (4.3) : la rubrique « post-mortem occurrences » pour sujet, et le générique « male saint » pour aspect, un second objet",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … - specific aspects ~ male saint » : le gabarit des notations à nom, où le générique désigne le saint (4.9, R-28)",
+     "notation": "11H(BLAISE)1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« miraculous activities and events ~ St. Blaise » : la même rubrique, le nom à la place du générique",
+     "notation": "11H(BLAISE)5"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 (nom répété) ; « R ~ G » : un seul theme, de sujet Blaise, le générique en type sur lui (R-28), L1. Clés : la notation, puis la variante entre parenthèses (5.3). Les attributs possibles sont facultatifs (4.9). « bishop of Sebaste » : un lieu, relation lex:of (3.7). Le générique est dans toutes les sœurs ou impliqué (« St. Blaise ») : non distinctif ; la rubrique posthume distingue."
+}

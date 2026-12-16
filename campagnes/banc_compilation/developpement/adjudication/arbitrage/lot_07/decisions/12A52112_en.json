@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12A52112",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/33d107db.json",
+    "empreinte": "74dae6708899fd4e1e7f6ebaf1eed911ac8f4891302bb569566fe67805806246"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/33d107db/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/33d107db/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [e1 … e5] (référents, propriété, relation, distincts)",
+      "valeur_Y": "theme : sujets [e1] (le vêtement seul)",
+      "valeur_premiere": "sujets [e1, e2] (le vêtement et le grand prêtre)",
+      "decision": "sujets [e1, e2]",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« garment, 'ephod' of high priest ~ Jewish religion » : X du « ~ » a deux référents, le vêtement et le grand prêtre"
+        }
+      ],
+      "motif": "4.3 (aspect) : le theme d'un « ~ » a pour sujets « les référents de X ». X y met aussi une propriété, une relation et une contrainte ; Y omet le grand prêtre, référent de X. Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/33d107db.json",
+  "regles_creees": []
+}

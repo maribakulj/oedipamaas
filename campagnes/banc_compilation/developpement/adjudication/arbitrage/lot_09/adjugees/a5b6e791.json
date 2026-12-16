@@ -1,0 +1,250 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a5b6e791",
+  "notation": "11I62(JOSEPH)5",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Joseph (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(JOSEPH)5 : nom entre parenthèses puis suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "« Joseph (not in biblical context) » : le libellé commence par le parent",
+     "notation": "11I62(JOSEPH)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Joseph (not in biblical context) » : l'exclusion est répétée du parent",
+     "notation": "11I62(JOSEPH)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Joseph (not in biblical context) - … » : toutes les sœurs la portent",
+     "notation": "11I62(JOSEPH)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "legendary/historical",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« légendaires/historiques » : deux termes aussi en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« history » et « legend » : dérivés des termes, ils ne comptent pas pour la règle 3.2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11I62(JOSEPH)",
+   "mots": "Joseph (not in biblical context)",
+   "description": "le parent est repris en tête du libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Joseph, hors du contexte biblique, du point de vue des adjonctions légendaires ou historiques à la vie de personnages masculins de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Joseph",
+      "sorte": "individu",
+      "nom": "JOSEPH"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "biblical context",
+      "sorte": "concept",
+      "type": "lex:context"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "biblical",
+      "porte_sur": "e2",
+      "propriete": "lex:biblical"
+     },
+     {
+      "id": "e4",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(not in biblical context)",
+      "portee": [
+       "e2",
+       "e3"
+      ],
+      "description": "l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "persons",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "male",
+      "porte_sur": "e1",
+      "propriete": "lex:male"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Old Testament",
+      "sorte": "concept",
+      "type": "lex:testament"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Old",
+      "porte_sur": "e7",
+      "propriete": "lex:old"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e7"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "addition",
+      "sorte": "concept",
+      "type": "lex:addition"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "legendary/historical",
+      "porte_sur": "e10",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      }
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "life-story",
+      "sorte": "concept",
+      "type": "lex:life_story"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "to",
+      "de": "e10",
+      "relation": "lex:to",
+      "vers": "e12"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "addition to life-story",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4",
+      "description": "l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X, le Old Testament marqué non_distinctif (toutes les sœurs le disent). Gabarit du 4.9 : un theme de sujet la figure (L1), le générique en types sur elle. « / » : D1, énumération (3.2, R-11). L'exclusion porte sur le biblical context, non sur la figure (4.4). « Old Testament » décomposé (5.2) ; sorte concept (F5)."
+}

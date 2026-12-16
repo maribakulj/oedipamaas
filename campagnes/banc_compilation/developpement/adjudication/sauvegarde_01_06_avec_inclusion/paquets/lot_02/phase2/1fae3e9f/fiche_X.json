@@ -1,0 +1,99 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1fae3e9f",
+  "notation": "11H(FIDELIS)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "frère capucin et martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités coordonnées d'une même figure : « frère capucin » et « martyr »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM) / male saints (with NAME)",
+   "description": "le personnage est un saint ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Fidèle de Sigmaringen, frère capucin et martyr",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FIDELIS",
+       "FIDELE"
+      ],
+      "marque": "difference",
+      "mots": "Fidèle"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SIGMARINGEN",
+      "marque": "difference",
+      "mots": "Sigmaringen"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:frère_capucin",
+        "lex:martyr"
+       ]
+      },
+      "marque": "difference",
+      "mots": "frère capucin et martyr"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "épée, palme de martyr, massue",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['FIDELIS', 'FIDELE']), nom(v(e2), ['SIGMARINGEN']), relation(v(e1), de, v(e2)), et([type(v(e1), 'frère_capucin'), type(v(e1), martyr)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 d'épithètes coordonnées (3.12) : conjonction. Doute d'écriture : « frère capucin » gardé en un terme (pas de source pour le décomposer) ; on pourrait y lire « frère » modifié par « capucin et martyr ». « de Sigmaringen » : lieu, relation lex:de."
+}

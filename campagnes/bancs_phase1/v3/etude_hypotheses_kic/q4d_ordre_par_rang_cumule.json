@@ -1,0 +1,7854 @@
+[
+ {
+  "id": "co-014",
+  "n": 0,
+  "langue": "en",
+  "reference": "par_contexte",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 0,
+  "langue": "en",
+  "reference": "par_contexte",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grave",
+     "103455033"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-016",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "girl",
+     "109992837"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-020",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-020",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-022",
+  "n": 0,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-022",
+  "n": 0,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-017",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-003",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-003",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-016",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-016",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-018",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-018",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-023",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 1,
+   "senses": [
+    [
+     "v",
+     "hand",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-006",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-006",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-020",
+  "n": 0,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-020",
+  "n": 0,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-023",
+  "n": 2,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-023",
+  "n": 2,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-010",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-010",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": "base",
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": "base",
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 3,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 3,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 5,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 5,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 6,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-014",
+  "n": 6,
+  "langue": "en",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-015",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 0,
+   "senses": [],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": "base",
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": "base",
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "102921884"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "102921884"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 3,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 3,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "102921884"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 4,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 4,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "102921884"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 5,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "co-014",
+  "n": 5,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 199,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109197660"
+    ],
+    [
+     "n",
+     "tombe",
+     "103455033"
+    ],
+    [
+     "v",
+     "veiller",
+     "202128653"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "ange",
+     "109538915"
+    ],
+    [
+     "n",
+     "tombe",
+     "102921884"
+    ],
+    [
+     "v",
+     "veiller",
+     "202455407"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-022",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 92,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "109992837"
+    ],
+    [
+     "v",
+     "donner",
+     "200108604"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 92,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "109992837"
+    ],
+    [
+     "v",
+     "donner",
+     "200108604"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 17,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "110129825"
+    ],
+    [
+     "v",
+     "donner",
+     "202316868"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "dc-022",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 145,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "109992837"
+    ],
+    [
+     "v",
+     "donner",
+     "200108604"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 145,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "109992837"
+    ],
+    [
+     "v",
+     "donner",
+     "200108604"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 102,
+   "senses": [
+    [
+     "n",
+     "homme",
+     "109871364"
+    ],
+    [
+     "n",
+     "pomme",
+     "107739125"
+    ],
+    [
+     "n",
+     "fille",
+     "109992837"
+    ],
+    [
+     "v",
+     "donner",
+     "202296153"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-002",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 9,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 9,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128499"
+    ],
+    [
+     "n",
+     "foudre",
+     "111475279"
+    ],
+    [
+     "v",
+     "frapper",
+     "202286687"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-002",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128499"
+    ],
+    [
+     "n",
+     "foudre",
+     "111475279"
+    ],
+    [
+     "v",
+     "frapper",
+     "202286687"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-002",
+  "n": 5,
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 9,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 9,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128499"
+    ],
+    [
+     "n",
+     "foudre",
+     "111475279"
+    ],
+    [
+     "v",
+     "frapper",
+     "202286687"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-002",
+  "n": 5,
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128837"
+    ],
+    [
+     "n",
+     "foudre",
+     "107412993"
+    ],
+    [
+     "v",
+     "frapper",
+     "201123887"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "voilier",
+     "104128499"
+    ],
+    [
+     "n",
+     "foudre",
+     "111475279"
+    ],
+    [
+     "v",
+     "frapper",
+     "202286687"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-018",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie_sous_hypotheses",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 28,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100130846"
+    ],
+    [
+     "v",
+     "offrir",
+     "200706557"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 28,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100130846"
+    ],
+    [
+     "v",
+     "offrir",
+     "200706557"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100205891"
+    ],
+    [
+     "v",
+     "offrir",
+     "202296726"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ep-018",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie_sous_hypotheses",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 10,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100130846"
+    ],
+    [
+     "v",
+     "offrir",
+     "200706557"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 10,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100130846"
+    ],
+    [
+     "v",
+     "offrir",
+     "200706557"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "sacrifice",
+     "100205891"
+    ],
+    [
+     "v",
+     "offrir",
+     "202296726"
+    ],
+    [
+     "v",
+     "tuer",
+     "202482425"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-014",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 24,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110111144"
+    ],
+    [
+     "n",
+     "tour",
+     "104460130"
+    ],
+    [
+     "v",
+     "bâtir",
+     "200226882"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 24,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110111144"
+    ],
+    [
+     "n",
+     "tour",
+     "104460130"
+    ],
+    [
+     "v",
+     "bâtir",
+     "200226882"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 8,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110111144"
+    ],
+    [
+     "n",
+     "tour",
+     "113900422"
+    ],
+    [
+     "v",
+     "bâtir",
+     "201654628"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "ee-014",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 110,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110111144"
+    ],
+    [
+     "n",
+     "tour",
+     "104460130"
+    ],
+    [
+     "v",
+     "bâtir",
+     "200226882"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 110,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110111144"
+    ],
+    [
+     "n",
+     "tour",
+     "104460130"
+    ],
+    [
+     "v",
+     "bâtir",
+     "200226882"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 3,
+   "senses": [
+    [
+     "n",
+     "maçon",
+     "110297531"
+    ],
+    [
+     "n",
+     "tour",
+     "104460130"
+    ],
+    [
+     "v",
+     "bâtir",
+     "201654628"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": "base",
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "108244062"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": "base",
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "104981658"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "108244062"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "104981658"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "108244062"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "104981658"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 3,
+  "langue": "fr",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 25,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "108244062"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-012",
+  "n": 3,
+  "langue": "fr",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 112,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "109989290"
+    ],
+    [
+     "n",
+     "bague",
+     "102785191"
+    ],
+    [
+     "n",
+     "chevalier",
+     "103624767"
+    ],
+    [
+     "v",
+     "remettre",
+     "202000133"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "dame",
+     "110243137"
+    ],
+    [
+     "n",
+     "bague",
+     "104981658"
+    ],
+    [
+     "n",
+     "chevalier",
+     "110238375"
+    ],
+    [
+     "v",
+     "remettre",
+     "202230772"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-022",
+  "n": 0,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 12,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 10,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "102403454"
+    ],
+    [
+     "n",
+     "vache",
+     "102403454"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "mn-022",
+  "n": 0,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "n",
+     "vache",
+     "101887787"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "rive",
+     "109415584"
+    ],
+    [
+     "n",
+     "vache",
+     "102403454"
+    ],
+    [
+     "n",
+     "vache",
+     "102403454"
+    ],
+    [
+     "a",
+     "maigre",
+     "300988232"
+    ],
+    [
+     "v",
+     "dévorer",
+     "201197014"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "nr-009",
+  "n": 0,
+  "langue": "fr",
+  "reference": "inconnue",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 37,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100788973"
+    ],
+    [
+     "n",
+     "tableau",
+     "104144782"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108389710"
+    ],
+    [
+     "n",
+     "charge",
+     "100731222"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 37,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100788973"
+    ],
+    [
+     "n",
+     "tableau",
+     "104144782"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108389710"
+    ],
+    [
+     "n",
+     "charge",
+     "100731222"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 8,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100953559"
+    ],
+    [
+     "n",
+     "tableau",
+     "105933246"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108397856"
+    ],
+    [
+     "n",
+     "charge",
+     "100974762"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "nr-009",
+  "n": 0,
+  "langue": "fr",
+  "reference": "inconnue",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 18,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100788973"
+    ],
+    [
+     "n",
+     "tableau",
+     "104144782"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108389710"
+    ],
+    [
+     "n",
+     "charge",
+     "100731222"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 18,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100788973"
+    ],
+    [
+     "n",
+     "tableau",
+     "104144782"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108389710"
+    ],
+    [
+     "n",
+     "charge",
+     "100731222"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 4,
+   "senses": [
+    [
+     "n",
+     "bataille",
+     "100953559"
+    ],
+    [
+     "n",
+     "tableau",
+     "108645963"
+    ],
+    [
+     "n",
+     "cavalerie",
+     "108397856"
+    ],
+    [
+     "n",
+     "charge",
+     "100974762"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-008",
+  "n": "base",
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-008",
+  "n": "base",
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "114458181"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-008",
+  "n": 6,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 7,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  }
+ },
+ {
+  "id": "rq-008",
+  "n": 6,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "104640356"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 2,
+   "senses": [
+    [
+     "n",
+     "grâce",
+     "114458181"
+    ],
+    [
+     "n",
+     "nu",
+     "103835197"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-011",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_lemme",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 22,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "104562658"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 22,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "104562658"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 15,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "114845743"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ },
+ {
+  "id": "sa-011",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "mode_rang": "rang_trad",
+  "premiere_preuve_du_moteur": {
+   "rang_cumule": 8,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "104562658"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_emise_de_rang_cumule_minimal": {
+   "rang_cumule": 8,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "104562658"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": false,
+     "pire": "absurde"
+    }
+   }
+  },
+  "preuve_possible_de_rang_cumule_minimal": {
+   "rang_cumule": 5,
+   "senses": [
+    [
+     "n",
+     "bassin",
+     "102801525"
+    ],
+    [
+     "n",
+     "servante",
+     "110282672"
+    ],
+    [
+     "n",
+     "eau",
+     "114845743"
+    ],
+    [
+     "n",
+     "cruche",
+     "103603722"
+    ],
+    [
+     "v",
+     "verser",
+     "202069551"
+    ]
+   ],
+   "classes": {
+    "RG3_rang_traduction": {
+     "tous_plausibles": true,
+     "aucun_absurde": true,
+     "pire": "plausible"
+    },
+    "RG4_combinee": {
+     "tous_plausibles": false,
+     "aucun_absurde": true,
+     "pire": "douteux"
+    }
+   }
+  }
+ }
+]

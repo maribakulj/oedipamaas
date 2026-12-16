@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25F711(BUTTERFLY)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/53ea3afc.json",
+    "empreinte": "94d7761e7828ee3c23da634c511e3f45492981cc033c43111a19e9f552e15249"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/53ea3afc/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/53ea3afc/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « insects » de sorte individu",
+      "valeur_Y": "point de sorte : référent e1 « insects » de sorte entite",
+      "valeur_premiere": "référent « insects » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « insects » est de sorte individu.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "insects: butterfly"
+        }
+      ],
+      "motif": "Point de sorte. Catégorie de gabarit au pluriel (« insects ») et espèce au singulier (« butterfly ») sur un même référent : sorte individu, celle du mot de l'espèce (R-4).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/53ea3afc.json"
+}

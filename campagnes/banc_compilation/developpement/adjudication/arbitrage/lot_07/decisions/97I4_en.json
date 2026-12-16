@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97I4",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/813ab035.json",
+    "empreinte": "9dd75e69e0fd75a37f9e4c0cab50bc68cc2db42846450230d35604fd5cc31e2a"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/813ab035/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/813ab035/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "classe du résidu : e1 à e5 (rôle compris)",
+      "valeur_Y": "classe du résidu : e1, e2, e4, e5 (sans le rôle)",
+      "valeur_premiere": "comme X",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« other metamorphoses of persons into islands » : la classe est la métamorphose de personnes en îles"
+        }
+      ],
+      "motif": "Le rôle est affirmé dans les deux Φ ; ne pas le compter dans la classe du résidu ne change pas les images retenues (§ 4.2). Je retiens X, dont la classe est celle que dit le libellé, entière (4.5 : « la classe »).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/813ab035.json",
+  "regles_creees": []
+}

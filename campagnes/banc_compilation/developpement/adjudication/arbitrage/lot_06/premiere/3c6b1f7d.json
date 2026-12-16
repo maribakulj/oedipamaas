@@ -1,0 +1,69 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3c6b1f7d",
+    "notation": "92K11",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Ripa)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un auteur entre parenthèses après un nom cité (3.10)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92K1",
+      "mots": "dieux des fleuves",
+      "description": "Achéloüs est un dieu-fleuve : condition du parent que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Achéloüs, que Ripa nomme « Acheloo »",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "ACHELOUS",
+              "ACHELOO"
+            ],
+            "marque": "difference",
+            "mots": "Achéloüs"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(x), ['ACHELOUS', 'ACHELOO'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« (histoire d') » est un préfixe de gabarit (4.9). Le point-virgule sépare deux noms de la même figure (R-21 ; les mots-clés donnent les deux noms) : pas de D1, « 'Acheloo' » est une clé. « (Ripa) » : D6 renvoi, hors de Φ. Le dieu-fleuve du parent reste au contexte."
+}

@@ -1,0 +1,79 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "1430110c",
+    "notation": "73B691",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "73B69",
+      "mots": "la Sainte Famille (parfois en compagnie d'autres)",
+      "description": "la Sainte Famille, que le libellé français ne nomme pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un repos pris sur le chemin du retour en Israël",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:repos",
+            "marque": "difference",
+            "mots": "repos"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ISRAEL",
+            "marque": "non_distinctif",
+            "mots": "Israël"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:sur_le_chemin_du_retour_en",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "sur le chemin du retour en"
+          },
+          {
+            "nature": "referent",
+            "id": "e4",
+            "marque": "non_distinctif",
+            "herite": true,
+            "sorte": "entite",
+            "nom": "SAINTE FAMILLE"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "repos"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), repos), nom(v(e2), ['ISRAEL']), relation(v(e1), sur_le_chemin_du_retour_en, v(e2)), nom(v(e4), ['SAINTE FAMILLE']), role(v(e1), agent, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur. Qui se repose : la Sainte Famille, héritée du parent 73B69 (5.11 ; accord des fiches), nom de groupe (5.3), agent du repos. « sur le chemin du retour en » : une locution prépositionnelle, une seule relation qui garde ses mots (R-35), de l'événement vers le lieu, la figure n'étant pas dite (R-3). Le retour en Israël est dans le parent : Israël non distinctif."
+}

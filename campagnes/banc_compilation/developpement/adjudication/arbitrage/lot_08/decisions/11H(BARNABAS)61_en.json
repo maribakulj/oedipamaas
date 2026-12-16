@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BARNABAS)61",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/52fd5779.json",
+    "empreinte": "00ddba8b508bbcdaf4d3a02b38281ed46a66cdadd9a211eeb394679a74c0b7d1"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/52fd5779/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/52fd5779/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 D8 subdivision (nom_repete)",
+      "valeur_Y": "aucune construction",
+      "valeur_premiere": "c1 D8 subdivision (nom_repete)",
+      "decision": "un D8 : la notation a la forme Racine(NOM)Suffixe",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St. Barnabas is stoned », sous la notation 11H(BARNABAS)61 (suffixe 61 après la parenthèse)"
+        }
+      ],
+      "motif": "2.1, D8 : une notation Racine(NOM)Suffixe déclenche la subdivision ; Y l'oublie (4.2 bis).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/52fd5779.json",
+  "regles_creees": []
+}

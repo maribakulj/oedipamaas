@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "45080d52",
+  "notation": "73F2236",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Acts 21:17 - 26)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre biblique suivi de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Acts 21 », « Acts 22-26 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F223",
+   "mots": "missionary journeys of Paul",
+   "description": "le cadre des voyages missionnaires de Paul"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les poursuites engagées contre Paul à Jérusalem",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PAUL",
+      "mots": "Paul"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:proceeding",
+      "mots": "proceedings"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "against"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JERUSALEM",
+      "mots": "Jerusalem"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:in",
+      "vers": "e4",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['PAUL']), evenement(v(e1), proceeding), role(v(e1), patient, v(x)), nom(v(x2), ['JERUSALEM']), relation(v(e1), in, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le renvoi (Acts 21:17 - 26) n'entre pas dans Φ (3.10). « proceedings against Paul » : un nom d'action avec un seul participant nommé (pas de D2) ; « against » : rôle patient choisi, faute de mieux (doute). Paul est dans le parent (« of Paul »)."
+}

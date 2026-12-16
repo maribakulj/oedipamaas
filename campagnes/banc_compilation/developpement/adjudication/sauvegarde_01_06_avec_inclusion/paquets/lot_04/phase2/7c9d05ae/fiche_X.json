@@ -1,0 +1,146 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7c9d05ae",
+  "notation": "71C2151",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Isaac, se promenant dans les champs, rencontre Rébecca",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« rencontre » : un verbe dont les participants sont deux figures, Isaac et Rébecca"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« meets Rebekah »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les virgules encadrent un participe, non une coordination de termes de même nature"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C215",
+   "mots": "le voyage du retour et l'arrivée à Canaan (Éliézer et Rébecca)",
+   "description": "le retour et l'arrivée à Canaan ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Isaac, qui se promène dans les champs, rencontre Rébecca",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ISAAC",
+      "marque": "difference",
+      "mots": "Isaac"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "REBECCA",
+      "marque": "non_distinctif",
+      "mots": "Rébecca"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:se_promener",
+      "marque": "difference",
+      "mots": "se promenant"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "se promenant"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:champ",
+      "marque": "difference",
+      "mots": "champs"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "lieu",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "dans les champs"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:rencontrer",
+      "marque": "difference",
+      "mots": "rencontre"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Isaac"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Rébecca"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "rencontre"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ISAAC']), nom(v(e2), ['REBECCA']), evenement(v(e3), se_promener), role(v(e3), agent, v(e1)), type(v(e5), champ), role(v(e3), lieu, v(e5)), evenement(v(e7), rencontrer), role(v(e7), agent, v(e1)), role(v(e7), patient, v(e2)), distincts(v(e1), v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 sur « rencontre » (deux figures). La promenade et les champs : un événement à une figure, rôle lieu. Rébecca est dans le parent : non distinctive ; Isaac n'y est pas. Réciprocité non écrite (un sujet, un objet)."
+}

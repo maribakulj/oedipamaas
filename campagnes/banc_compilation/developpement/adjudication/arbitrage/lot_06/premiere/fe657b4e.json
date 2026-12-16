@@ -1,0 +1,97 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fe657b4e",
+    "notation": "25F37(TROCHILUS)",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "échassiers et oiseaux riverains",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« shore-birds and wading-birds » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« trochile » seul : aucun des termes coordonnés (3.2)"
+        },
+        {
+          "source": "soeurs",
+          "notation": "25F37(GULL)",
+          "citation": "« … : mouette », « … : héron » : des espèces relevant de l'un ou l'autre terme"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "échassiers et oiseaux riverains : trochile",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "25F37(...)",
+          "citation": "« échassiers et oiseaux riverains (avec NOM) » : « trochile » remplit la place du nom"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un trochile, échassier ou oiseau riverain",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:échassier",
+                "lex:oiseau_riverain"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "échassiers et oiseaux riverains"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:trochile",
+            "marque": "difference",
+            "mots": "trochile"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([type(v(x), 'échassier'), type(v(x), oiseau_riverain)]), type(v(x), trochile)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Notation à nom sans suffixe : pas de D8. D1 énumération (aucune source de synonymes, 3.2), termes d'union en types composés (5.2) ; D9 categorie : le trochile, type de plus sur le même référent (4.3), sorte individu (R-4). La catégorie vient du parent : non distinctive."
+}

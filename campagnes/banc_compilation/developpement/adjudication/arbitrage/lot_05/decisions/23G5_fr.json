@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "23G5",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/c60b6187.json",
+    "empreinte": "29ea39c79210ba9f34be826aef57bce80346c13f4263393c10f21eff884ee56b"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/c60b6187/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/c60b6187/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« divisée en » : relation lex:divisé_en de l'année vers les saisons",
+      "valeur_Y": "événement lex:diviser (patient l'année) et élément autre « résultat de la division »",
+      "valeur_premiere": "relation lex:divisé_en",
+      "decision": "relation lex:divisé_en (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« année divisée en cinq saisons » : un participe suivi de sa préposition"
+        }
+      ],
+      "motif": "Même lecture. Le 5.2 écrit un participe suivi de sa préposition qui porte une relation en un seul type de relation (« dotés de » : lex:doté_de) ; le 5.6 ne réserve l'élément autre de résultat qu'aux verbes de transformation (métamorphose, changé en). Le 4.2 retient l'écriture de X, dans le fragment.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première marquait la relation non distinctive et prenait « de fleurs et/ou de fruits » pour étendue du D1 ; ces points, où X et Y ne s'opposent pas, ne sont pas rouverts."
+  },
+  "fiche_adjugee": "adjugees/c60b6187.json",
+  "regles_creees": []
+}

@@ -1,0 +1,225 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3fef24e5",
+  "notation": "11H(ALL SAINTS)69",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Tous Saints, tous les saints martyrs, confesseurs, ermites etc., qui sont au ciel - corps du saint malmené",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ALL SAINTS)69 : un nom entre parenthèses suivi du suffixe 69"
+    },
+    {
+     "source": "parent",
+     "citation": "« Tous Saints, tous les saints martyrs, … au ciel - martyre, souffrance, malheurs, mort du saint »",
+     "notation": "11H(ALL SAINTS)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "martyrs, confesseurs, ermites",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« martyrs, confesseurs, ermites » : les termes ne sont pas repris en anglais ; aucun mot-clé ne les garde (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "tous les saints martyrs, confesseurs, ermites et autres saints du même genre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » : et d'autres, comme « and others » (3.1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ALL SAINTS)6",
+   "mots": "martyre, souffrance, malheurs, mort du saint",
+   "description": "la rubrique du martyre, de la souffrance et de la mort ; le libellé en retient le corps malmené"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Tous Saints (tous les saints martyrs, confesseurs, ermites, etc., au ciel) : le corps du saint est malmené",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Tous Saints",
+      "sorte": "entite",
+      "nom": [
+       "ALL SAINTS",
+       "TOUS SAINTS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saints",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "martyrs, confesseurs, ermites",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:martyr",
+        "lex:confesseur",
+        "lex:ermite"
+       ]
+      }
+     },
+     {
+      "id": "e11",
+      "nature": "autre",
+      "marque": "non_distinctif",
+      "mots": "etc.",
+      "description": "un autre saint du même genre que les termes nommés (« etc. », R-23)",
+      "porte_sur": [
+       "e1"
+      ]
+     },
+     {
+      "id": "e4",
+      "nature": "quantification",
+      "marque": "non_distinctif",
+      "mots": "tous les saints",
+      "quant": "tous",
+      "porte_sur": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "ciel",
+      "sorte": "individu",
+      "type": "lex:ciel"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "au ciel",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "corps",
+      "sorte": "individu",
+      "type": "lex:corps"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du saint",
+      "de": "e7",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "malmené",
+      "predicat": "lex:malmener"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "corps du saint malmené",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e7"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3"
+       ],
+       [
+        "e11"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L8",
+      "description": "élément sans expression dans le langage des requêtes"
+     },
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "autre",
+      "description": "« etc. » : un autre du même genre que les termes nommés"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : fiche X, plus l'écriture de « etc. » dans Φ (R-23 : disjonction entre l'union des termes nommés et un élément autre). « malmené » : nom d'action dans l'autre langue (« maltreatment »), un événement dont le corps est patient. « du saint » reprend le groupe nommé. Non représentable (L8 « tous », autre)."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "3399fee5",
+  "notation": "41C6122",
+  "langue": "fr",
+  "annotateur": "V",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "nouilles, spaghetti, etc.",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:nouille, lex:spaghetti, lex:pâte_semblable) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:nouille",
+          "lex:spaghetti",
+          "lex:pâte_semblable"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 3 termes (lex:nouille, lex:spaghetti, lex:pâte_semblable) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+}

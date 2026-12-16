@@ -1,0 +1,108 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "aa52f74b",
+  "notation": "73C463",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luke 14:2-4)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Luke 14:2-4) » : un livre suivi de numéros, entre parenthèses, après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Luke 14 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C46",
+   "mots": "by Christ",
+   "description": "les guérisons faites par le Christ"
+  },
+  {
+   "notation": "73C46",
+   "mots": "other",
+   "description": "la classe résiduelle des autres guérisons"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la guérison d'un hydropique (un homme atteint d'hydropisie)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:heal",
+      "marque": "non_distinctif",
+      "mots": "healing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:man_with_dropsy",
+      "marque": "difference",
+      "mots": "man with dropsy"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "healing of a man"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), heal), type(v(x), man_with_dropsy), role(v(e), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un homme, et une hydropisie distincte, liés par une relation « with » (D3)",
+   "point_structurel": "forme_du_libelle",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« guérison d'un hydropique » : un seul mot pour « man with dropsy » : un seul type (5.2), non une figure avec un objet"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« healing of a man with a withered hand » / « l'homme à la main paralysée » : le même gabarit d'un malade désigné par son mal",
+     "notation": "73C462"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« a man with dropsy » nomme un seul malade : l'autre langue le dit d'un mot (« hydropique »), d'où un type composé (5.2, 2.1 : un nom à complément qui nomme un seul objet) ; pas de D3. « healing of » : nom d'action (gérondif, lemme à l'infinitif, R-16), le malade patient (5.6). Le renvoi est hors de Φ. Le guérisseur (le Christ du parent) n'est pas dit : il va au contexte."
+}

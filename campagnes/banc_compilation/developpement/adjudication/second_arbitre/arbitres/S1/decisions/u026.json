@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92E51",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u026.json",
+    "empreinte": "50ae4e21fda2321d0c3a4e7ea17ed8c98e3155286cd9b46d3c1ff74e8b4c6865"
+  },
+  "fiches": {
+    "X": "paquets/u026/fiche_X.json",
+    "Y": "paquets/u026/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 enumeration « Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' » et D6 « (Ripa) » ; Φ : un nom à trois clés, sans union (R-F1 non conforme)",
+      "valeur_Y": "mêmes constructions et même Φ que X (R-F1 non conforme)",
+      "valeur_premiere": "pas de D1 ; D6 « (Ripa) » ; un nom à trois clés BOREE, AQUILO, BOREO OVERO AQUILONE",
+      "decision": "pas de D1 ; D6 « (Ripa) » ; Φ : un nom à trois clés (BOREE, AQUILO, BOREO OVERO AQUILONE), conforme",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) »"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme pour les deux fiches) : rouverte (O-9, O-14). R-21, née sur cette unité : le point-virgule entre deux désignations d'une même figure sépare des appositions, comme la virgule de R-15 ; pas de D1, chaque nom est une clé. Le D6 reste.",
+      "regles": [
+        "R-21"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u026.json",
+  "regles_creees": []
+}

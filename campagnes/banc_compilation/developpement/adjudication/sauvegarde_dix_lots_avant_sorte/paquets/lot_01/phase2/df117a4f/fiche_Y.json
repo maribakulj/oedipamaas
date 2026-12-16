@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df117a4f",
+  "notation": "96B431",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une pluie diluvienne éteint l'incendie que les femmes troyennes ont allumé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "pluie",
+      "sorte": "individu",
+      "type": "lex:pluie"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "diluvienne",
+      "porte_sur": "e1",
+      "propriete": "lex:diluvien"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "incendie",
+      "sorte": "individu",
+      "type": "lex:incendie"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "femmes",
+      "sorte": "entite",
+      "type": "lex:femme"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "troyennes",
+      "porte_sur": "e4",
+      "propriete": "lex:troyen"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "éteint",
+      "predicat": "lex:éteindre"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "pluie diluvienne éteint",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "l'incendie",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "allumé",
+      "predicat": "lex:allumer"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "incendie allumé",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "par les femmes troyennes",
+      "evenement": "e9",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "par",
+      "entre": [
+       "e3",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), pluie), propriete(v(x1), diluvien), type(v(x3), incendie), type(v(x4), femme), propriete(v(x4), troyen), evenement(v(ev6), 'éteindre'), role(v(ev6), agent, v(x1)), role(v(ev6), patient, v(x3)), evenement(v(ev9), allumer), role(v(ev9), patient, v(x3)), role(v(ev9), agent, v(x4)), distincts(v(x3), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : la pluie n'est pas une figure (aucune source ne la personnifie) ; seule « femmes troyennes » en est une. Le passif « allumé par » : agent les femmes, patient l'incendie. Parent : les femmes troyennes incendient les navires, donc l'incendie allumé est non distinctif."
+}

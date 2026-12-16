@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12C5",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/98c94bd1.json",
+  "empreinte": "600683833be715545a75dcadb09643083419ecdadffb6b3c42d478163ef38c1d"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/98c94bd1/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/98c94bd1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sujets du theme : les fonctionnaires",
+   "valeur_Y": "sujets : les fonctionnaires et la propriété « religious »",
+   "valeur_premiere": "sujets : les fonctionnaires",
+   "decision": "sujets : le référent « functionaries »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« religious functionaries ~ Egyptian religion »"
+    }
+   ],
+   "motif": "Les sujets d'un theme sont « les référents de X » (4.3) : une propriété n'en est pas un ; elle porte déjà sur le référent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/98c94bd1.json",
+ "regles_creees": []
+}

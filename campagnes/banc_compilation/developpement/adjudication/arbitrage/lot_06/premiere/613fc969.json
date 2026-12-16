@@ -1,0 +1,138 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "613fc969",
+    "notation": "73F2147",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Peter's escape",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : déclencheur D4 à la lettre du 2.1 ; la tête « escape » est un nom d'action, dont Pierre est l'agent (5.6)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "la tête est un nom d'action : pas de possession dans Φ, et le segment est un repère de temps, non figuré (3.10)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Herod Agrippa condemns the gaolers",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« condemns » : un verbe dont l'agent (Hérode Agrippa) et le patient (les geôliers) sont des figures"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F214",
+      "mots": "Peter persecuted in Jerusalem",
+      "description": "la persécution de Pierre à Jérusalem, cadre du récit, que le libellé ne redit pas (le renvoi Acts 12:1-23 est hors de Φ)"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Hérode Agrippa condamne les geôliers, au moment du récit qui suit la découverte de l'évasion de Pierre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "after the discovery of Peter's escape",
+            "marque": "difference",
+            "mots": "after the discovery of Peter's escape"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HEROD AGRIPPA",
+            "marque": "difference",
+            "mots": "Herod Agrippa"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": "lex:condemn",
+            "marque": "difference",
+            "mots": "condemns"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "Herod Agrippa condemns"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:gaoler",
+            "marque": "difference",
+            "mots": "gaolers"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "condemns the gaolers"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "condemns"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "la partie du récit désignée par le temps (« after the discovery of Peter's escape ») : un lien entre la scène et le récit"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« after the discovery of Peter's escape » désigne une partie du récit par le temps (3.10) : source_texte, L2, l'événement de repère n'est pas figuré ; d'où non représentable. Le « 's » est relevé en D4 à la lettre du 2.1 (comme R-19 pour « of »), bien que la tête soit un nom d'action ; il n'ajoute rien à Φ. Hérode Agrippa n'est pas dans toutes les sœurs : différence."
+}

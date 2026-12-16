@@ -1,0 +1,170 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a403006e",
+    "notation": "73D322",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "le Sanhédrin et le grand-prêtre",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux groupes nominaux qui désignent des figures distinctes (le conseil, le grand-prêtre Caïphe), sans prédicat entre eux"
+        },
+        {
+          "source": "libelle",
+          "citation": "le libellé porte un renvoi au passage qui raconte la scène (Matthieu 26:57-66…) : précision designation_d_episode (3.3)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Matthieu 26:57-66; Marc 14:53-64; Luc 22:54, 22:66-71)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "des livres suivis de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73D32",
+      "mots": "le procès de Jésus-Christ",
+      "description": "le procès du Christ, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jésus-Christ devant le Sanhédrin et devant le grand-prêtre Caïphe (Hanne et le soldat prêt à frapper sont facultatifs)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Jésus-Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "SANHEDRIN",
+            "marque": "difference",
+            "mots": "Sanhédrin"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CAIPHE",
+            "marque": "difference",
+            "mots": "Caïphe"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e3",
+            "type": "lex:grand_prêtre",
+            "marque": "difference",
+            "mots": "grand-prêtre"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:devant",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "devant"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:devant",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "devant"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "et"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "devant"
+          },
+          {
+            "id": "e9",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "devant"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "Hanne",
+          "marqueur": "éventuellement"
+        },
+        {
+          "mots": "il se peut qu'un soldat soit sur le point de frapper Jésus-Christ, car celui-ci refuse de parler",
+          "marqueur": "il se peut que"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['JESUS-CHRIST']), nom(v(s), ['SANHEDRIN']), nom(v(k), ['CAIPHE']), type(v(k), 'grand_prêtre'), relation(v(c), devant, v(s)), relation(v(c), devant, v(k)), distincts(v(s), v(k)), distincts(v(c), v(s)), distincts(v(c), v(k))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ainsi qu'éventuellement Hanne » : « éventuellement » (en « possibly ») marque une partie facultative (5.9), comme « il se peut que » ; aucune construction. Le renvoi (D6) est hors de Φ. « le grand-prêtre, Caïphe » : apposition, un référent. Sanhédrin : nom de groupe (majuscule dans les deux langues, 5.3). « devant » vaut pour les deux termes (relation par terme). Le Christ est dans le parent et toutes les sœurs : non distinctif."
+}

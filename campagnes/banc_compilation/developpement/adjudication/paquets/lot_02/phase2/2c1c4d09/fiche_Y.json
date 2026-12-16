@@ -1,0 +1,150 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2c1c4d09",
+  "notation": "71C3146",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Jacob et de Rachel",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "71C314",
+     "notation": "« Jacob au service de Laban pour Rachel et Léa (Genèse 29:14-30) » : un épisode biblique, avec renvoi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "71C3144",
+     "notation": "« les noces; Laban substitue Léa à Rachel » : des scènes de l'épisode"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "mariage de Jacob et de Rachel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action, « mariage », avec deux figures pour participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C314",
+   "mots": "Jacob au service de Laban pour Rachel et Léa (Genèse 29:14-30)",
+   "description": "le parent : l'épisode du service de Jacob ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le mariage de Jacob et de Rachel, qui se marient l'un avec l'autre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JACOB",
+      "marque": "non_distinctif",
+      "mots": "Jacob"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "RACHEL",
+      "marque": "non_distinctif",
+      "mots": "Rachel"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "non_distinctif",
+      "mots": "et"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:mariage",
+      "marque": "difference",
+      "mots": "mariage"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "mariage de Jacob"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "de Rachel"
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "description": "réciprocité : Jacob et Rachel se marient l'un l'autre",
+      "porte_sur": [
+       "e4",
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "mariage"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x), ['JACOB']), nom(v(y), ['RACHEL']), distincts(v(x), v(y)), evenement(v(e), mariage), role(v(e), agent, v(x)), role(v(e), agent, v(y)), role(v(e), patient, v(x)), role(v(e), patient, v(y))])",
+    "ajout": "chacun des deux est aussi patient du mariage, ce qui impose la réciprocité",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 (deux figures nommées, le parent est un épisode : designation_d_episode, même Φ que copresence) et D2 (nom d'action, deux participants). « de » après un nom d'action : pas de D4. Réciprocité du mariage écrite comme en 3.5 (deux agents, élément autre L5) : le guide ne dit pas si le mariage est réciproque, j'ai suivi l'analogie."
+}

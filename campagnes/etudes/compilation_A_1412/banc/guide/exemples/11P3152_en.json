@@ -1,0 +1,55 @@
+{
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {"notation": "11P3152", "langue": "en"},
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["enumeration"],
+      "etendue": "monks and nuns",
+      "indices": [
+        {"source": "enfants", "notation": "11P31521", "citation": "« monk(s), friar(s) » : un enfant pour le premier terme seul"},
+        {"source": "enfants", "notation": "11P31522", "citation": "« nun(s) » : un enfant pour le second terme seul"},
+        {"source": "mots_cles", "citation": "« monk » et « nun », deux mots-clés séparés"},
+        {"source": "autre_langue", "citation": "« moines et religieuses (moniales) » : la même énumération de deux noms nus"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11P315", "mots": "~ Roman Catholic church", "description": "le contexte de l'Église catholique romaine, que le libellé ne reprend pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure (au moins) qui est un moine ou une moniale",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": {"union": ["lex:monk", "lex:nun"]}, "marque": "difference", "mots": "monks and nuns"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), monk), type(v(x), nun)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un moine et une moniale, deux figures distinctes présentes ensemble",
+      "point_structurel": "fonction",
+      "choix": {"c1": "coordination_entites"},
+      "sources": [
+        {"source": "enfants", "notation": "11P31521", "citation": "« monk(s), friar(s) » est une subdivision : une image de moines seuls relève de la notation, qui ne peut donc pas exiger une moniale"},
+        {"source": "enfants", "notation": "11P31522", "citation": "« nun(s) » : de même pour les moniales seules"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le pluriel nu ne compte pas : une seule figure suffit. Le terme monk se retrouve dans la sœur 11P3159 (« abuses of monks »), mais pas dans toutes les sœurs ni dans le parent : il reste une différence."
+}

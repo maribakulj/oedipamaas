@@ -1,0 +1,232 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d53531ba",
+  "notation": "92C35",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activities and relationships » : deux termes aussi"
+    },
+    {
+     "source": "libelle",
+     "citation": "deux noms nus coordonnés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux adjectifs de même niveau, après une virgule"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« non-aggressive, friendly or neutral » : même coordination, aucun terme réduit"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "activités",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "activités non-agressives, amicales ou neutres et relations non-agressives, amicales ou neutres",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« activités » sans modificateur devant une suite d'adjectifs qui suit « relations » : ils peuvent porter sur les deux têtes"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : même gabarit, adjectifs communs probables (une préférence, non une exclusion)",
+     "notation": "92C34"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92C3",
+   "mots": "(histoire de) Diane (Artémis)",
+   "description": "l'histoire de Diane ; « Artémis » est une variante du parent, que le libellé ne donne pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des activités ou des relations, de nature non agressive, amicale ou neutre, de Diane (adjectifs sur les deux noms)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIANE",
+      "marque": "non_distinctif",
+      "mots": "Diane"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activités et relations"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "marque": "difference",
+      "mots": "non-agressives, amicales ou neutres"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "de Diane"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['DIANE']), ou([evenement(v(ev2), activité), evenement(v(ev2), relation)]), ou([propriete(v(ev2), non_agressif), propriete(v(ev2), amical), propriete(v(ev2), neutre)]), role(v(ev2), agent, v(x1))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des activités de Diane (toutes), ou des relations non agressives, amicales ou neutres de Diane (adjectifs sur « relations » seulement)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIANE",
+      "marque": "non_distinctif",
+      "mots": "Diane"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:activité",
+      "marque": "difference",
+      "mots": "activités"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "de Diane"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:relation",
+      "marque": "difference",
+      "mots": "relations"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "marque": "difference",
+      "mots": "non-agressives, amicales ou neutres"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "de Diane"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['DIANE']), ou([et([evenement(v(ev2), activité), role(v(ev2), agent, v(x1))]), et([evenement(v(ev3), relation), ou([propriete(v(ev3), non_agressif), propriete(v(ev3), amical), propriete(v(ev3), neutre)]), role(v(ev3), agent, v(x1))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Portée des adjectifs postposés (ellipse tete_seule, 3.11) : aucune source n'exclut la lecture « sur relations seulement » ; la sœur 92C34 au même gabarit et l'anglais (adjectifs devant les deux noms) la rendent peu probable, ce qui est une préférence, non une exclusion (§ 8.2). Pas de D4 : « activités », « relations » pris comme noms d'action / d'état (3.7), Diane en agent : choix de rôle non réglé."
+}

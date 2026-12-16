@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(TULLUS HOSTILIUS)1",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/a5a40281.json",
+  "empreinte": "ba8a596c9d640fd7bb1c50561a483f93b97d00e2836a789c0dfe5999c81f66bb"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/a5a40281/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/a5a40281/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un événement union (lex:early_life, lex:infancy, lex:upbringing) dont Tullus Hostilius est patient",
+   "valeur_Y": "un concept union des trois termes, aspect d'un theme dont Tullus Hostilius est le sujet",
+   "valeur_premiere": "comme X (événement, patient)",
+   "decision": "l'événement et le rôle patient de Tullus Hostilius (4.9, 5.6)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation d'un personnage de l'antiquité classique » : des noms d'état ou d'action, aucun mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "Le 4.9 lit l'aspect d'un tiret comme un événement s'il est un nom d'action ou d'état, comme un theme s'il est un mot de rubrique de la liste. « early life » n'en est pas un : l'autre langue le rend par « petite enfance », un nom d'état, comme les deux autres termes. La lecture en theme de Y est exclue.",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "non_representable (L1)",
+   "valeur_premiere": "representable_equivalente",
+   "decision": "representable_equivalente",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation d'un personnage de l'antiquité classique » : des noms d'état ou d'action, aucun mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "Conséquence du point l1.phi : sans theme, la lecture s'écrit exactement dans le langage (q_ref de X).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/a5a40281.json",
+ "regles_creees": []
+}

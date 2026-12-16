@@ -1,0 +1,197 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dde95b5a",
+  "notation": "11P32",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "structure ~ Églises orthodoxes d'Orient, de Grèce et de Russie",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« structure ~ Églises protestantes »",
+     "notation": "11P34"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "d'Orient, de Grèce et de Russie",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Église orthodoxe grecque », « Église orthodoxe russe » : des espèces séparées"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Eastern, Greek and Russian orthodox churches » : trois termes aussi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11P3",
+   "mots": "dignitaires, religieux et autres préposés du culte",
+   "description": "les dignitaires et préposés du culte, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la structure, traitée sous l'aspect des Églises orthodoxes d'Orient, de Grèce ou de Russie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:structure",
+      "marque": "non_distinctif",
+      "mots": "structure"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:église",
+      "marque": "non_distinctif",
+      "mots": "Églises"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:orthodoxe",
+      "marque": "difference",
+      "mots": "orthodoxes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ORIENT",
+      "marque": "difference",
+      "mots": "Orient"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GRECE",
+      "marque": "difference",
+      "mots": "Grèce"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "RUSSIE",
+      "marque": "difference",
+      "mots": "Russie"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e4",
+        "e5"
+       ],
+       [
+        "e6",
+        "e7"
+       ],
+       [
+        "e8",
+        "e9"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec les Églises orthodoxes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« ~ » : un theme, sujet le référent de X (4.3, R-48), aspect Y. Le D1 coordonne trois compléments complets d'un même nom : pas de D13 (R-26) ; énumération (3.2), écrite par des disjonctions, les lieux étant des noms. « structure » est un mot de rubrique non figuré : concept (R-25, par analogie ; doute). La structure et les Églises sont dans le parent : non distinctives. R-33 (inversion) ne vise que les notations à nom."
+}

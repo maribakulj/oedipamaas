@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31E23332",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/3710467e.json",
+  "empreinte": "1df814fa3a04a0689277d5de97ab243b151ebcc9bc0da873755c8c4f58777184"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/3710467e/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/3710467e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e7",
+   "valeur_X": "relation « causée par » : difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "difference (élément autre de la cause)",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« mort violente causée par poison »",
+     "notation": "31E2333"
+    }
+   ],
+   "motif": "Le § 6 vaut pour les relations « prises avec leurs termes ». Le parent dit une mort causée par le poison ; il n'implique pas la relation de la mort vers l'absorption d'une boisson, terme qu'il ne contient pas. Seule la mort violente est non distinctive.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/3710467e.json",
+ "regles_creees": []
+}

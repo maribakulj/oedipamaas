@@ -1,0 +1,6 @@
+global {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.376, 'ecart_g0_moins_x71': -0.064, 'p_mcnemar_exact': 0.009, 'kappa_binaire': 0.72} True
+abc {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.344, 'ecart_g0_moins_x71': -0.096, 'p_mcnemar_exact': 0.0003, 'kappa_binaire': 0.651} True
+ab {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.612, 'ecart_g0_moins_x71': 0.172, 'p_mcnemar_exact': 0.0, 'kappa_binaire': 0.494} False
+representable {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.632, 'ecart_g0_moins_x71': 0.192, 'p_mcnemar_exact': 0.0, 'kappa_binaire': 0.488} False
+litteral {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.868, 'ecart_g0_moins_x71': 0.428, 'p_mcnemar_exact': 0.0, 'kappa_binaire': 0.184} False
+usuel {'n_sens': 250, 'part_oui_x71': 0.44, 'part_oui_g0': 0.356, 'ecart_g0_moins_x71': -0.084, 'p_mcnemar_exact': 0.0011, 'kappa_binaire': 0.677} True

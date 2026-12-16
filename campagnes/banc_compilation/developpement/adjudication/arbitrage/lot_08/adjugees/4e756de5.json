@@ -1,0 +1,131 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4e756de5",
+    "notation": "97D3",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other metamorphoses of male persons into birds",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« other » : classe résiduelle"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« metamorphoses of male persons into birds (first series) », « (second series) » : les cas déjà couverts",
+          "notation": "97D1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "second series",
+          "notation": "97D2"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des métamorphoses d'hommes en oiseaux, autres que celles des sœurs 97D1 et 97D2",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "nature": "evenement",
+            "id": "e1",
+            "marque": "non_distinctif",
+            "mots": "metamorphoses",
+            "predicat": "lex:metamorphosis"
+          },
+          {
+            "nature": "referent",
+            "id": "e2",
+            "marque": "non_distinctif",
+            "mots": "male persons",
+            "sorte": "entite",
+            "type": "lex:male_person"
+          },
+          {
+            "nature": "role",
+            "id": "e3",
+            "marque": "non_distinctif",
+            "mots": "metamorphoses of male persons",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "nature": "referent",
+            "id": "e4",
+            "marque": "non_distinctif",
+            "mots": "birds",
+            "sorte": "entite",
+            "type": "lex:bird"
+          },
+          {
+            "nature": "autre",
+            "id": "e5",
+            "marque": "non_distinctif",
+            "mots": "into",
+            "description": "résultat de la transformation : la métamorphose aboutit aux oiseaux",
+            "porte_sur": [
+              "e1",
+              "e4"
+            ]
+          },
+          {
+            "nature": "residu",
+            "id": "e6",
+            "marque": "difference",
+            "mots": "other",
+            "classe": [
+              "e1",
+              "e2",
+              "e4"
+            ],
+            "sauf": "les cas couverts par les sœurs 97D1 et 97D2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L5",
+            "description": "résultat de la transformation : la métamorphose aboutit aux oiseaux"
+          },
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L4"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D11 autres ; le « into » de résultat n'est pas un D5 (2.1) : élément autre, L5. « male persons » en un seul type : l'autre langue dit « hommes » (5.2). Le rôle patient des êtres transformés : choix (5.6, « death of X »). Résiduel (L4) : non représentable."
+}

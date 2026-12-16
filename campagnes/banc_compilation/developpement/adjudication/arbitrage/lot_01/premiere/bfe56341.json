@@ -1,0 +1,190 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "bfe56341",
+    "notation": "11HH(LUCY)34",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the virgin martyr Lucy (Lucia) of Syracuse; possible attributes: dagger or sword (in neck), eyes, flames at feet, lamp, ox - vision(s), mystic marriage of female saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(LUCY)34 : un nom entre parenthèses suivi du suffixe 34"
+        },
+        {
+          "source": "parent",
+          "citation": "« the virgin martyr Lucy (Lucia) of Syracuse; … - personal devotion of female saint » : le même gabarit, où « female saint » tient la place du nom",
+          "notation": "11HH(LUCY)3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - temptation of female saint » : de même",
+          "notation": "11HH(LUCY)35"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "vision(s), mystic marriage",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« vision » et « mystic marriage » : les deux termes, non un seul (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« vision(s), mariage mystique » : deux termes aussi"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(LUCY)3",
+      "mots": "personal devotion",
+      "description": "la rubrique de la dévotion personnelle, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "sainte Lucie de Syracuse, vierge et martyre, dans une vision ou un mariage mystique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "LUCY",
+              "LUCIA"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Lucy"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:virgin",
+            "marque": "non_distinctif",
+            "mots": "virgin"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:martyr",
+            "marque": "non_distinctif",
+            "mots": "martyr"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SYRACUSE",
+            "marque": "non_distinctif",
+            "mots": "Syracuse"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "of"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "saint"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:female",
+            "marque": "non_distinctif",
+            "mots": "female"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:vision",
+                "lex:mystic_marriage"
+              ]
+            },
+            "marque": "difference",
+            "mots": "vision(s), mystic marriage"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e8",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "mystic marriage of female saint"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "dagger or sword (in neck), eyes, flames at feet, lamp, ox",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(l), ['LUCY', 'LUCIA']), type(v(l), virgin), type(v(l), martyr), nom(v(s), ['SYRACUSE']), relation(v(l), of, v(s)), type(v(l), saint), propriete(v(l), female), ou([evenement(v(e), vision), evenement(v(e), mystic_marriage)]), role(v(e), agent, v(l))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Lucie, et une autre sainte, distincte d'elle, qui a la vision ou le mariage mystique",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« … - personal devotion of female saint » : le gabarit, où le générique désigne Lucie",
+          "notation": "11HH(LUCY)3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - temptation of female saint » : de même",
+          "notation": "11HH(LUCY)35"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« the virgin martyr » : deux épithètes sans coordination, des types. « (Lucia) » : une clé. Le « or » des attributs possibles est dans la partie facultative : aucune construction. Vision et mariage mystique : la sainte les vit ; l'expérient n'existe pas dans le schéma, j'écris agent (doute). Tout vient du parent sauf la vision et le mariage mystique ; la dévotion personnelle du parent est en contexte."
+}

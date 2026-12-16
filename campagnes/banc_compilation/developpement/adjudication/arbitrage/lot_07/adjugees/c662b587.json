@@ -1,0 +1,78 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c662b587",
+    "notation": "41B123",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "41B12",
+      "mots": "burning as process",
+      "description": "la combustion comme processus"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des gaz dégagés par la combustion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:gas",
+            "mots": "gases"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:liberate",
+            "mots": "liberated"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "mots": "gases liberated"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:combustion",
+            "marque": "non_distinctif",
+            "mots": "combustion"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e4",
+            "mots": "liberated by combustion"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(g),gas), evenement(v(e),liberate), role(v(e),patient,v(g)), evenement(v(c),combustion), role(v(e),agent,v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D2 : la combustion n'est pas une figure. Passif : « by » donne l'agent (5.6), ici un processus, écrit comme référent de sorte `processus`. Marquage de « combustion » : le parent français dit « mode de combustion » (non distinctif), l'anglais « burning as process » : doute."
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11S714",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u036.json",
+    "empreinte": "6fe0d6f16de2c2158019c791a28c8cee1c1a8abbb5a0818959b57342276c1831"
+  },
+  "fiches": {
+    "X": "paquets/u036/fiche_X.json",
+    "Y": "paquets/u036/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« body » sorte concept",
+      "valeur_Y": "« body » sorte individu",
+      "valeur_premiere": "« body » de sorte concept (dans l'aspect)",
+      "decision": "point de sorte : « body » de sorte concept",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« freedom, 'Libertas' ~ one of the seven gifts of the body » : « body » est après le « ~ »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). « body » est un élément de Y, dans l'aspect du theme (4.3) ; R-25 : concept pour un référent que le libellé marque comme non figuré, dont l'aspect d'un theme ; le 5.13 le suggère.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u036.json",
+  "regles_creees": []
+}

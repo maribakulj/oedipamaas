@@ -1,0 +1,128 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Y2(Eccles. 1:4)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/14545aa1.json",
+    "empreinte": "276a881da5c600782fe12849ef935ad400d245ce71933b303bff3967f2e8b4d4"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/14545aa1/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/14545aa1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D4",
+      "valeur_Y": "c4 D4 possession_parente « three ages of man »",
+      "valeur_premiere": "c3 D4 « the three ages of man »",
+      "decision": "un D4 sur « the three ages of man » (étendue du 2.2, article compris)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three ages of man » : « of » suivi d'une figure humaine, tête « ages » qui n'est pas un nom d'action"
+        }
+      ],
+      "motif": "2.1, D4 : « of » + figure, hors nom d'action ; X l'oublie (4.2 bis). L'étendue suit le 2.2 (« the paw of a lion »).",
+      "regles": []
+    },
+    {
+      "point": "c3.etendue",
+      "valeur_X": "c2 : « three ages of man »",
+      "valeur_Y": "c3 : « three ages »",
+      "valeur_premiere": "« three ages »",
+      "decision": "étendue du D12 : « three ages » (le numéral et son nom)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three ages of man »"
+        }
+      ],
+      "motif": "2.2, D12 : le numéral et son nom ; le complément « of man » n'en est pas.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte (l1 et l2) : « a generation » de sorte individu",
+      "valeur_Y": "point de sorte (l1 et l2) : « a generation » de sorte entite",
+      "valeur_premiere": "pas de référent (source_texte)",
+      "decision": "point de sorte : « generation », nom collectif, de sorte entite",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a generation goes and a generation comes » : « generation » désigne un groupe de personnes"
+        }
+      ],
+      "motif": "Point de sorte (O-8). 5.13 : un nom collectif (« army ») est de sorte entite, même au singulier.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte (l1 et l2) : « man » de sorte concept",
+      "valeur_Y": "point de sorte (l1 et l2) : « man » de sorte individu",
+      "valeur_premiere": "« man » de sorte concept",
+      "decision": "point de sorte : « man », dans l'aspect du theme, de sorte concept",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ the three ages of man » : « man » est dans l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) distincts entre les deux générations ; pas de distincts entre les âges et l'homme",
+      "valeur_Y": "(l1 et l2) distincts entre les âges et l'homme ; pas de distincts entre les deux générations",
+      "valeur_premiere": "distincts entre les âges et l'homme (le verset en source_texte)",
+      "decision": "les deux distincts : entre les deux générations, et entre les âges et l'homme (dans l'aspect)",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a generation goes and a generation comes » : deux générations ; « the three ages of man » : possédé et possesseur"
+        }
+      ],
+      "motif": "5.8 : distincts entre deux référents présentés comme deux figures, et entre possesseur et possédé (3.7). Chaque fiche omet l'un des deux.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait le verset cité comme un source_texte, sans D1. X et Y s'accordent sur un D1 autre et des événements ; aucun texte explicite du guide ne les exclut : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/14545aa1.json",
+  "regles_creees": []
+}

@@ -1,0 +1,108 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73E78",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/9c3a7fe7.json",
+  "empreinte": "e29fe23909b2f2d60fba43f1c9896ae3354a5b824afa5c52ce0327dcaa09c2f1"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/9c3a7fe7/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/9c3a7fe7/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e2",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« la mort de Marie, l'assomption et le couronnement » : l'assomption et le couronnement de Marie",
+     "notation": "73E7"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif. Le parent dit l'assomption et le couronnement de Marie ; seule la combinaison distingue.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e3",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« la mort de Marie, l'assomption et le couronnement » : l'assomption et le couronnement de Marie",
+     "notation": "73E7"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif. Le parent dit l'assomption et le couronnement de Marie ; seule la combinaison distingue.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e4",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« la mort de Marie, l'assomption et le couronnement » : l'assomption et le couronnement de Marie",
+     "notation": "73E7"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif. Le parent dit l'assomption et le couronnement de Marie ; seule la combinaison distingue.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e5",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« la mort de Marie, l'assomption et le couronnement » : l'assomption et le couronnement de Marie",
+     "notation": "73E7"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif. Le parent dit l'assomption et le couronnement de Marie ; seule la combinaison distingue.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/9c3a7fe7.json",
+ "regles_creees": []
+}

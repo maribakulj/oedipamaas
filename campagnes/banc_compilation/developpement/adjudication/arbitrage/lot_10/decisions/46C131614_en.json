@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46C131614",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/5c7f3c7a.json",
+  "empreinte": "52afd7044f5f30739723afcd37dade818595ab0ea4ccf55a20de53dee4b25737"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/5c7f3c7a/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/5c7f3c7a/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« saddle and bridle (saddlery) »",
+     "notation": "46C13161"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« head-stall », « bit », « reins », « stirrup » : les autres pièces, chacune à part",
+     "notation": "46C131611"
+    }
+   ],
+   "motif": "Le parent « saddle and bridle (saddlery) » est une coordination dont les enfants sont les pièces séparées du harnais (têtière, mors, rênes, selle, étrier…) : il n'implique pas la selle en particulier (R-32). Aucune sœur ne contient la selle : elle est la différence.",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/5c7f3c7a.json",
+ "regles_creees": []
+}

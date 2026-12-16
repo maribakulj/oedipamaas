@@ -1,0 +1,93 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "bd616288",
+    "notation": "31A2363",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "couché sur un flanc, étendu",
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« figure couchée » : les deux participes disent l'état de cette figure, héritée du parent",
+          "notation": "31A236"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« lying on one side, stretched out » : les deux mêmes états"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure couchée sur un flanc, et étendue",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:figure",
+            "marque": "non_distinctif",
+            "herite": true
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:couché",
+            "marque": "non_distinctif",
+            "mots": "couché"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:flanc",
+            "marque": "difference",
+            "mots": "flanc"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:sur",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "sur"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:étendu",
+            "marque": "difference",
+            "mots": "étendu"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(f), figure), propriete(v(f), 'couché'), type(v(c), flanc), relation(v(f), sur, v(c)), propriete(v(f), 'étendu')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux participes d'état coordonnés par la virgule, dits de la même figure (3.12). La figure vient du parent « figure couchée » (hérité, 5.11). Φ en deux propriétés plutôt qu'une conjonction : le premier terme porte un complément, et le marquage diffère (« couché » est dans le parent). Participe d'état au lemme du participe (comme lex:doté_de, 5.2). « un flanc » : article, non numéral."
+}

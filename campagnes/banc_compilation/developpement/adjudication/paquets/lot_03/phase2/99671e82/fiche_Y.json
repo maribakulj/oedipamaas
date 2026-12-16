@@ -1,0 +1,234 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "99671e82",
+  "notation": "73F29221",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "le roi Gondoforus remet de l'or et de l'argent à Thomas",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« remet » : le roi Gondoforus et Thomas, deux figures participantes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "de l'or et de l'argent",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de matières nus coordonnés (pas des individus : pas de coprésence, 3.3)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« or », « argent » séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« gold and silver »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son palais",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « son »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F2922",
+   "mots": "histoire de Thomas et du roi Gondoforus",
+   "description": "l'épisode appartient à l'histoire de Thomas et du roi Gondoforus ; non repris"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le roi Gondoforus remet de l'or ou de l'argent à Thomas pour la construction de son palais (à lui, Gondoforus)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GONDOFORUS",
+      "mots": "Gondoforus",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:roi",
+      "mots": "roi",
+      "id": "e2"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:remettre",
+      "mots": "remet",
+      "id": "e3"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "roi Gondoforus remet",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:or",
+        "lex:argent"
+       ]
+      },
+      "mots": "de l'or et de l'argent",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e5",
+      "mots": "de l'or et de l'argent",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "THOMAS",
+      "mots": "Thomas",
+      "id": "e7"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e7",
+      "mots": "à Thomas",
+      "id": "e8"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e7"
+      ],
+      "mots": "à Thomas",
+      "id": "e9"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:construction",
+      "mots": "construction",
+      "id": "e10"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:palais",
+      "mots": "palais",
+      "id": "e11"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e11",
+      "mots": "construction de son palais",
+      "id": "e12"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e11",
+      "relation": "lex:de",
+      "vers": "e1",
+      "mots": "son",
+      "id": "e13"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e11",
+       "e1"
+      ],
+      "mots": "son",
+      "id": "e14"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e3",
+      "relation": "lex:pour",
+      "vers": "e10",
+      "mots": "pour",
+      "id": "e15"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['GONDOFORUS']), type(v(e1), roi), evenement(v(e3), remettre), role(v(e3), agent, v(e1)), ou([type(v(e5), or), type(v(e5), argent)]), role(v(e3), theme, v(e5)), nom(v(e7), ['THOMAS']), role(v(e3), destinataire, v(e7)), distincts(v(e1), v(e7)), evenement(v(e10), construction), type(v(e11), palais), role(v(e10), patient, v(e11)), relation(v(e11), de, v(e1)), distincts(v(e11), v(e1)), relation(v(e3), pour, v(e10))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« son » renvoie à Thomas : le palais de Thomas",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« gives Thomas gold and silver to build him a palace » : « him » est le roi"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« or … et … argent » : énumération de matières (3.1), non coprésence ; aucune source ne dit « les deux à la fois » : doute. « son » = le roi (l'anglais « him »). Le but « pour la construction » : relation lex:pour de l'événement vers l'événement (choix non réglé) ; le constructeur n'est pas dit."
+}

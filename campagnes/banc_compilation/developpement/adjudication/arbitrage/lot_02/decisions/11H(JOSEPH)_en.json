@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(JOSEPH)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/53e1d971.json",
+    "empreinte": "1b4a16adc9dd3f8adf56357bf3d4129bc05e6d4ef37501d1fd4d20f2df20ccb2"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/53e1d971/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/53e1d971/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "deux D4 (« the foster-father of Christ », « husband of Mary »), pas de D1",
+      "valeur_Y": "les deux D4 et un D1 epithetes_coordonnees « the foster-father of Christ, Joseph of Nazareth, husband of Mary »",
+      "valeur_premiere": "deux D4, pas de D1",
+      "decision": "Pas de D1 : les virgules séparent des appositions de Joseph, sans coordination ; seuls les deux D4 sont relevés.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "the foster-father of Christ, Joseph of Nazareth, husband of Mary"
+        }
+      ],
+      "motif": "Le 2.1 range l'apposition parmi ce qui n'est jamais un déclencheur, avec l'exemple « the martyr Thomas Becket, archbishop of Canterbury », et le 3.12 refuse les épithètes coordonnées sans coordination ; les termes ne sont pas de même nature (le nom propre est au milieu). Le D1 de Y est relevé sans déclencheur (§ 4.2 bis). Φ : des types séparés, non une conjonction (5.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/53e1d971.json"
+}

@@ -1,0 +1,49 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bace1f9b",
+  "notation": "92N4",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "gods of the underworld",
+   "description": "le parent est la rubrique des dieux des Enfers, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ker, ou les Keres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ker(es)",
+      "sorte": "entite",
+      "nom": [
+       "KER",
+       "KERES"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x1), ['KER', 'KERES'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « (es) » est une marque de variante de nom (clés KER, KERES), non une construction. Sorte `entite` (la forme « Keres » est un pluriel) : choix que le guide ne règle pas."
+}

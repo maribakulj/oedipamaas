@@ -1,0 +1,302 @@
+co-005 | imaginary creature with a bird's head and a fish's body
+     {'top': 'body', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'head:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-010 | prophet preaching to soldiers
+     {'top': 'soldier', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'preach:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+co-012 | shepherd with a lamb in a mountain landscape
+     {'top': 'mountain', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'landscape:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-014 | angel watching over a tomb
+     {'top': 'tomb', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['over'], 'mark': [], 'head': 'watch:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-015 | mother giving an apple to her daughter
+     {'top': 'daughter', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-016 | angel leading a child by the hand
+     {'top': 'hand', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['by'], 'mark': [], 'head': 'lead:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-017 | founder of a convent kneeling at the feet of the Virgin and Child
+     {'top': 'Child', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Virgin:PROPN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-018 | hermit, monk or nun reading a book
+     {'top': 'nun', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['or'], 'head': 'hermit:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'monk', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': [], 'head': 'hermit:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+co-020 | angels falling from heaven
+     {'top': 'heaven', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'fall:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+co-022 | Salome dancing before Herod
+     {'top': 'Salome', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'dancing:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+co-023 | the Virgin, crowned, seated beside Christ
+     {'top': 'Christ', 'upos': 'PROPN', 'dep': 'obl', 'prep': ['beside'], 'mark': [], 'head': 'Virgin:PROPN', 'owner_head': 1, 'relais': ['seat/acl'], 'comp': 0, 'main': 1}
+dc-001 | mermaid holding a comb and a mirror
+     {'top': 'mirror', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'comb:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+dc-002 | priest with a tonsure standing before an altar
+     {'top': 'tonsure', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+dc-007 | hermit reading in the wilderness
+     {'top': 'hermit', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'reading:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+dc-008 | centaur shooting with a bow
+     {'top': 'centaur', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'shooting:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+dc-010 | still life with a skull and an hourglass alluding to the transience of life
+     {'top': 'hourglass', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'skull:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'transience', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'allude:VERB', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+dc-012 | Mary with the Child seated on a donkey led by Joseph
+dc-019 | Diana with a crescent moon in her hair, holding a bow
+     {'top': 'crescent', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'moon:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+dc-020 | a monk preaching to geese
+     {'top': 'geese', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'preach:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+dc-022 | young man giving an apple to a girl
+     {'top': 'girl', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ep-001 | Jonah is thrown into the sea by the sailors; the vessel is shown
+     {'top': 'sea', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['into'], 'mark': [], 'head': 'throw:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'vessel', 'upos': 'NOUN', 'dep': 'nsubj:pass', 'prep': [], 'mark': [], 'head': 'throw:VERB', 'owner_head': 0, 'relais': ['show/parataxis'], 'comp': 2, 'main': 0}
+ep-005 | a dove hovering above the head of Christ
+     {'top': 'head', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['above'], 'mark': [], 'head': 'hover:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ep-006 | two angels holding a crown above the head of the Virgin
+     {'top': 'head', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['above'], 'mark': [], 'head': 'hold:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ep-007 | St Jerome kneeling before a crucifix, with a lion lying behind him
+     {'top': 'lie', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['with'], 'head': 'kneel:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-009 | Christ as Judge, with the elect at his right hand and the damned at his left
+     {'top': 'left', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['at'], 'mark': [], 'head': 'elect:NOUN', 'owner_head': 1, 'relais': ['damned/conj'], 'comp': 0, 'main': 1}
+ep-011 | Christ with a thorn crown on his head
+     {'top': 'thorn', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'crown:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-012 | Adam and Eve wearing garments of fig leaves
+     {'top': 'fig', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'leave:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'Eve', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Adam:PROPN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+ep-014 | God the Father blessing a martyr from the clouds
+     {'top': 'cloud', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'bless:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-017 | Tobias seizing the fish before gutting it
+     {'top': 'gut', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['before'], 'head': 'seize:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-018 | Cain and Abel offering their sacrifices before Cain slays Abel
+     {'top': 'slay', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['before'], 'head': 'offer:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'Abel', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Cain:PROPN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+ep-019 | Zacchaeus climbing a sycamore in order to see Christ
+     {'top': 'see', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['in', 'to'], 'head': 'climb:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'order', 'upos': 'NOUN', 'dep': 'fixed', 'prep': [], 'mark': [], 'head': 'see:VERB', 'owner_head': 0, 'relais': ['in/mark'], 'comp': 2, 'main': 1}
+ep-020 | Moses striking the rock with his staff, water gushing out
+     {'top': 'gush', 'upos': 'VERB', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'strike:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-021 | a watchman lighting a beacon in order to warn a city of an approaching fleet
+     {'top': 'warn', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['in', 'to'], 'head': 'light:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'order', 'upos': 'NOUN', 'dep': 'fixed', 'prep': [], 'mark': [], 'head': 'warn:VERB', 'owner_head': 0, 'relais': ['in/mark'], 'comp': 2, 'main': 1}
+ep-022 | Christ rising from the tomb while the soldiers sleep
+     {'top': 'sleep', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'rise:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'tomb', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'rise:VERB', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+ep-023 | Peter denying Christ while the cock crows
+     {'top': 'crow', 'upos': 'NOUN', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'deny:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ep-024 | a woman washing Christ's feet with her tears before drying them with her hair
+     {'top': 'drying', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['before'], 'head': 'wash:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-001 | a man asleep with his head in a woman's lap, while she cuts his hair
+     {'top': 'cut', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'man:NOUN', 'owner_head': 1, 'relais': ['asleep/amod'], 'comp': 0, 'main': 1}
+     {'top': 'head', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['with'], 'mark': [], 'head': 'man:NOUN', 'owner_head': 1, 'relais': ['asleep/amod'], 'comp': 2, 'main': 1}
+     {'top': 'lap', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['in'], 'mark': [], 'head': 'man:NOUN', 'owner_head': 1, 'relais': ['asleep/amod'], 'comp': 3, 'main': 1}
+ee-002 | a horseman giving his cloak to a naked beggar
+     {'top': 'beggar', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-003 | a dead king lying on his bed, his courtiers around him
+     {'top': 'courtier', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': [], 'head': 'king:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-004 | a blinded giant walking towards the rising sun, guided by a boy on his shoulders
+     {'top': 'sun', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['towards'], 'mark': [], 'head': 'walking:NOUN', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'walking', 'upos': 'NOUN', 'dep': 'acl', 'prep': [], 'mark': [], 'head': 'giant:NOUN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+ee-005 | a frightened boy on a riverbank, a huge fish leaping out of the water towards him
+     {'top': 'water', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['out', 'of'], 'mark': [], 'head': 'leap:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-006 | an angry warrior drawing his sword, a goddess standing behind him seizing his hair
+     {'top': 'seize', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'stand:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-010 | a person tied to a column being flogged by two torturers
+     {'top': 'column', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'person:NOUN', 'owner_head': 0, 'relais': ['tie/acl'], 'comp': 1, 'main': 0}
+ee-013 | two travellers walking to a town, accompanied by a stranger
+     {'top': 'town', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'walk:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-015 | a warrior turned to stone before Perseus, who holds out Medusa's head
+     {'top': 'stone', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'turn:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ee-019 | a young woman holding a newborn child while an angel speaks to her
+     {'top': 'newborn', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'child:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'speak', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'hold:VERB', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+ee-020 | a wedding feast, the bride seated at the banquet table
+     {'top': 'banquet', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'table:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ee-021 | a woman praying in a cave, kneeling before a skull
+     {'top': 'kneel', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'pray:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+ee-022 | Truth personified as a naked woman holding a mirror
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+ee-023 | a shepherd giving an apple to one of three goddesses
+     {'top': 'goddess', 'upos': 'NOUN', 'dep': 'nmod', 'prep': ['of'], 'mark': [], 'head': 'give:VERB', 'owner_head': 1, 'relais': ['one/obl'], 'comp': 0, 'main': 1}
+mn-001 | aged hermit kneeling before a crucifix
+     {'top': 'hermit', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'kneeling:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-002 | young woman seated with a letter in her lap, weeping
+     {'top': 'weep', 'upos': 'VERB', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-003 | Victory personified as a winged woman holding a laurel wreath
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-004 | Madonna and Child enthroned, attended by angels
+     {'top': 'attend', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'enthron:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'Child', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Madonna:PROPN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+mn-005 | Christ crowning the Virgin, both seated on one throne
+     {'top': 'seat', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'crown:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-007 | bearded apostle standing, holding a closed book
+     {'top': 'apostle', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-008 | knight slain in battle
+     {'top': 'battle', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['in'], 'mark': [], 'head': 'knight:NOUN', 'owner_head': 1, 'relais': ['slain/acl'], 'comp': 0, 'main': 1}
+mn-010 | the Nativity: the new-born Christ Child lying in a manger
+     {'top': 'Christ', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'child:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-011 | Jacob lying asleep and dreaming of a ladder reaching to heaven, with angels ascending and descending it
+     {'top': 'ladder', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['of'], 'mark': [], 'head': 'dreaming:VERB', 'owner_head': 4, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'heaven', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'reach:VERB', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+     {'top': 'ascend', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['with'], 'head': 'dreaming:VERB', 'owner_head': 4, 'relais': [], 'comp': 3, 'main': 1}
+     {'top': 'dreaming', 'upos': 'VERB', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'lie:VERB', 'owner_head': 1, 'relais': [], 'comp': 4, 'main': 1}
+     {'top': 'descend', 'upos': 'VERB', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'ascend:VERB', 'owner_head': 3, 'relais': [], 'comp': 5, 'main': 1}
+mn-012 | a lady handing a ring to a knight
+     {'top': 'knight', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'hand:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+mn-013 | man kneeling in prayer before the Virgin and Child
+     {'top': 'Child', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Virgin:PROPN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-014 | the Virgin seated, nursing the Christ Child
+     {'top': 'nurse', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+mn-015 | the dead body of Christ being lowered from the cross, a man standing on a ladder supporting it
+     {'top': 'man', 'upos': 'NOUN', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'lower:VERB', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 2}
+     {'top': 'support', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'stand:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 2}
+     {'top': 'cross', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'lower:VERB', 'owner_head': 2, 'relais': [], 'comp': 3, 'main': 2}
+mn-016 | the haloed Virgin presenting the naked Christ Child, the Child without a halo
+     {'top': 'halo', 'upos': 'NOUN', 'dep': 'nmod', 'prep': ['without'], 'mark': [], 'head': 'child:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-017 | Christ enthroned, blessing
+     {'top': 'blessing', 'upos': 'NOUN', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'enthron:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+mn-018 | a dragon dying
+     {'top': 'dragon', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'die:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-019 | Perseus standing with a sword and a severed head
+     {'top': 'head', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'sword:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+mn-021 | a ruler ordering a saint to be cast into a furnace
+     {'top': 'cast', 'upos': 'VERB', 'dep': 'xcomp', 'prep': [], 'mark': ['to'], 'head': 'order:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'furnace', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['into'], 'mark': [], 'head': 'cast:VERB', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+mn-023 | St Margaret emerging from the belly of a dragon
+     {'top': 'belly', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'emerge:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+mn-024 | the Holy Family fleeing into Egypt: Mary with the Child riding a donkey, led by Joseph
+     {'top': 'Mary', 'upos': 'PROPN', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'flee:VERB', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 2}
+     {'top': 'Egypt', 'upos': 'PROPN', 'dep': 'obl', 'prep': ['into'], 'mark': [], 'head': 'flee:VERB', 'owner_head': 2, 'relais': [], 'comp': 1, 'main': 2}
+nr-001 | Lamentation: the dead Christ lying across the lap of the Virgin, Mary Magdalene weeping
+     {'top': 'lap', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['across'], 'mark': [], 'head': 'lie:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-003 | Nativity: the Virgin and Joseph kneeling before the Child in the manger, angels hovering above the stable
+     {'top': 'kneel', 'upos': 'VERB', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'nativity:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'Joseph', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Virgin:PROPN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+     {'top': 'stable', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['above'], 'mark': [], 'head': 'hover:VERB', 'owner_head': 0, 'relais': [], 'comp': 3, 'main': 1}
+nr-004 | St Martin on horseback giving half of his cloak to a beggar
+     {'top': 'beggar', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-006 | Abraham about to sacrifice Isaac, raising the knife in his right hand
+     {'top': 'raise', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'sacrifice:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-009 | battle scene: a cavalry charge
+     {'top': 'battle', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'scene:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'cavalry', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'charge:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+nr-010 | Judith beheading Holofernes, an old maidservant holding a sack ready
+     {'top': 'sack', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'hold:VERB', 'owner_head': 0, 'relais': ['ready/xcomp'], 'comp': 1, 'main': 0}
+nr-012 | the Virgin enthroned with the Christ-child seated on her lap
+     {'top': 'lap', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['on'], 'mark': [], 'head': 'Christ-child:PROPN', 'owner_head': 0, 'relais': ['seat/acl'], 'comp': 1, 'main': 0}
+nr-013 | St Sebastian tied to a tree, his body pierced by arrows
+     {'top': 'tree', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'tie:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-014 | St James the Greater as a pilgrim, with staff and gourd
+     {'top': 'gourd', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'staff:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-016 | Prudence personified as a woman with a mirror and a snake
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'snake', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'mirror:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+nr-017 | Justice personified as a blindfolded woman holding scales and a sword
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'sword', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'scale:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+nr-018 | Time personified as an old winged man holding an hourglass
+     {'top': 'man', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'time:NOUN', 'owner_head': 1, 'relais': ['personify/acl'], 'comp': 0, 'main': 1}
+nr-019 | Fortitude personified as a woman in armour breaking a column with a club
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+nr-020 | Prudence personified as a woman holding a mirror
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+nr-021 | Charity personified as a woman with two children
+     {'top': 'woman', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['as'], 'mark': [], 'head': 'personify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+nr-022 | the colour white as a symbol of purity
+     {'top': 'colour', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'white:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-023 | the colour blue as a symbol of heaven
+     {'top': 'colour', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'blue:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+nr-024 | the colour green as a symbol of hope
+     {'top': 'colour', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'green:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+pi-001 | Tobias, accompanied by the angel, drawing a great fish out of the river and, in a later scene within the same picture, the same Tobias anointing the eyes of his blind father with the gall of the fish
+     {'top': 'draw', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'accompany:VERB', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 2}
+     {'top': 'river', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['out', 'of'], 'mark': [], 'head': 'draw:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 2}
+pi-002 | continuous narrative of the prodigal son: the son leaving his father's house and, in a later scene of the same picture, the same son reduced to herding swine
+     {'top': 'son', 'upos': 'NOUN', 'dep': 'nsubj:pass', 'prep': [], 'mark': [], 'head': 'son:NOUN', 'owner_head': 0, 'relais': ['reduce/acl'], 'comp': 1, 'main': 0}
+     {'top': 'scene', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['in'], 'mark': [], 'head': 'son:NOUN', 'owner_head': 0, 'relais': ['reduce/acl'], 'comp': 2, 'main': 0}
+     {'top': 'swine', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'son:NOUN', 'owner_head': 0, 'relais': ['reduce/acl'], 'comp': 3, 'main': 0}
+pi-003 | St Martin dividing his cloak with a beggar and, in a later scene of the same picture, the same Martin, asleep, seeing in a dream Christ wearing the half of the cloak
+     {'top': 'see', 'upos': 'VERB', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'divide:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+pi-004 | the story of Joseph told in successive episodes: Joseph sold by his brothers to the merchants, followed by Joseph interpreting the dreams of Pharaoh
+     {'top': 'merchant', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'sell:VERB', 'owner_head': 5, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'follow', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'sell:VERB', 'owner_head': 5, 'relais': [], 'comp': 2, 'main': 0}
+     {'top': 'interpret', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'follow:VERB', 'owner_head': 2, 'relais': [], 'comp': 3, 'main': 0}
+     {'top': 'brother', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['by'], 'mark': [], 'head': 'sell:VERB', 'owner_head': 5, 'relais': [], 'comp': 4, 'main': 0}
+     {'top': 'sell', 'upos': 'VERB', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'tell:VERB', 'owner_head': 0, 'relais': [], 'comp': 5, 'main': 0}
+pi-005 | Hagar and Ishmael in the wilderness, with an angel and a spring of water
+     {'top': 'spring', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'angel:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'Ishmael', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Hagar:PROPN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+pi-006 | a woman seated at a table reading a letter, with a painting of the Crucifixion hanging on the wall behind her
+     {'top': 'table', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['at'], 'mark': [], 'head': 'woman:NOUN', 'owner_head': 0, 'relais': ['seat/acl'], 'comp': 1, 'main': 0}
+     {'top': 'read', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'woman:NOUN', 'owner_head': 0, 'relais': ['seat/acl'], 'comp': 2, 'main': 0}
+pi-007 | Christ crucified between the two thieves
+     {'top': 'thief', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['between'], 'mark': [], 'head': 'crucify:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+pi-008 | a feast in a hall whose wall, behind the diners, is hung with a tapestry of a stag hunt
+     {'top': 'hang', 'upos': 'VERB', 'dep': 'acl:relcl', 'prep': [], 'mark': [], 'head': 'hall:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'stag', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'hunt:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 1}
+pi-009 | a palace hall hung with a tapestry of the Judgement of Paris
+     {'top': 'palace', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'hall:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+pi-010 | St John the Evangelist seated on Patmos, beholding in a vision the woman clothed with the sun, the moon under her feet
+     {'top': 'behold', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'cloth', 'upos': 'VERB', 'dep': 'acl:relcl', 'prep': [], 'mark': [], 'head': 'vision:NOUN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 0}
+pi-011 | St Bernard at his writing desk, seeing the Virgin appear to him
+     {'top': 'see', 'upos': 'VERB', 'dep': 'csubj', 'prep': [], 'mark': [], 'head': 'appear:VERB', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'appear', 'upos': 'VERB', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'St:PROPN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+pi-012 | a sleeping knight dreaming of an imaginary winged creature
+     {'top': 'knight', 'upos': 'NOUN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'dreaming:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+pi-014 | St John the Evangelist standing, holding a book
+     {'top': 'St', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 2}
+     {'top': 'hold', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 2, 'relais': [], 'comp': 1, 'main': 2}
+     {'top': 'Evangelist', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 2, 'relais': [], 'comp': 3, 'main': 2}
+pi-018 | St Jerome reading by candlelight
+     {'top': 'St', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'reading:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+pi-019 | still life whose objects, among them a skull and an hourglass, signify the transience of human life
+     {'top': 'hourglass', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'skull:NOUN', 'owner_head': 2, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'skull', 'upos': 'NOUN', 'dep': 'acl:relcl', 'prep': [], 'mark': [], 'head': 'object:NOUN', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+pi-021 | a woman holding a sword in one hand and a severed head in the other
+     {'top': 'head', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'hand:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+pi-024 | St Mark preaching, the city of Alexandria rising behind him
+     {'top': 'St', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'preaching:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+rq-004 | St Jerome as penitent, beating his breast with a stone
+rq-006 | married couple seated side by side, the wife at her husband's left
+     {'top': 'couple', 'upos': 'NOUN', 'dep': 'obl:unmarked', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'wife', 'upos': 'NOUN', 'dep': 'parataxis', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+     {'top': 'side', 'upos': 'NOUN', 'dep': 'advmod', 'prep': [], 'mark': [], 'head': 'seat:VERB', 'owner_head': 1, 'relais': [], 'comp': 3, 'main': 1}
+rq-015 | Lot given wine by one of his two daughters
+     {'top': 'lot', 'upos': 'NOUN', 'dep': 'obl:unmarked', 'prep': [], 'mark': [], 'head': 'give:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'daughter', 'upos': 'NOUN', 'dep': 'nmod', 'prep': ['of'], 'mark': [], 'head': 'give:VERB', 'owner_head': 0, 'relais': ['one/obl:agent'], 'comp': 2, 'main': 0}
+rq-016 | Heracles fighting the Lernaean Hydra, striking it with his club
+     {'top': 'strike', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': [], 'head': 'fight:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+rq-017 | Athena standing with spear and shield
+     {'top': 'shield', 'upos': 'NOUN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'spear:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'Athena', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+rq-018 | John the Baptist preaching
+     {'top': 'Baptist', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'preaching:NOUN', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+rq-021 | Judith and Holofernes alone in his tent
+     {'top': 'Holofernes', 'upos': 'PROPN', 'dep': 'conj', 'prep': [], 'mark': ['and'], 'head': 'Judith:PROPN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+rq-024 | Peter asleep while Christ prays in the Garden of Gethsemane
+     {'top': 'pray', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'Peter:PROPN', 'owner_head': 1, 'relais': ['asleep/amod'], 'comp': 0, 'main': 1}
+sa-001 | a saint giving a book to a deacon
+     {'top': 'deacon', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+sa-002 | a nobleman giving his purse to a beggar
+     {'top': 'beggar', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'give:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+sa-003 | Elijah ascending to heaven in a chariot of fire
+     {'top': 'heaven', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'ascend:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+sa-004 | the Holy Family fleeing into Egypt
+     {'top': 'Egypt', 'upos': 'PROPN', 'dep': 'obl', 'prep': ['into'], 'mark': [], 'head': 'flee:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+sa-005 | an angel descending from heaven above a sleeping old man
+     {'top': 'man', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['above'], 'mark': [], 'head': 'descend:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'heaven', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'descend:VERB', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+sa-006 | Venus emerging from the sea
+     {'top': 'sea', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'emerge:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+sa-010 | Simeon blessing the Christ child
+     {'top': 'Christ', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'child:NOUN', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+sa-011 | a maidservant pouring water from a jug into a basin
+     {'top': 'jug', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'pour:VERB', 'owner_head': 0, 'relais': [], 'comp': 1, 'main': 0}
+     {'top': 'basin', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['into'], 'mark': [], 'head': 'pour:VERB', 'owner_head': 0, 'relais': [], 'comp': 2, 'main': 0}
+sa-012 | a shepherd offering a lamb to the Christ child
+     {'top': 'Christ', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'child:NOUN', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'child', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'offer:VERB', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+sa-013 | Judith raising a sword above the sleeping Holofernes
+     {'top': 'Holofernes', 'upos': 'PROPN', 'dep': 'obl', 'prep': ['above'], 'mark': [], 'head': 'raise:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}
+sa-015 | the body of Christ being lowered from the cross while a nail is drawn from his feet
+     {'top': 'foot', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'draw:VERB', 'owner_head': 3, 'relais': [], 'comp': 0, 'main': 1}
+     {'top': 'cross', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['from'], 'mark': [], 'head': 'lower:VERB', 'owner_head': 1, 'relais': [], 'comp': 2, 'main': 1}
+     {'top': 'draw', 'upos': 'VERB', 'dep': 'advcl', 'prep': [], 'mark': ['while'], 'head': 'lower:VERB', 'owner_head': 1, 'relais': [], 'comp': 3, 'main': 1}
+sa-016 | Christ raising the son of the widow of Nain from the dead
+sa-020 | Saint John the Baptist standing, pointing at the Lamb
+     {'top': 'Saint', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 2, 'relais': [], 'comp': 0, 'main': 2}
+     {'top': 'Baptist', 'upos': 'PROPN', 'dep': 'compound', 'prep': [], 'mark': [], 'head': 'standing:NOUN', 'owner_head': 2, 'relais': [], 'comp': 1, 'main': 2}
+sa-023 | Justice presenting a sword to a kneeling king
+     {'top': 'king', 'upos': 'NOUN', 'dep': 'obl', 'prep': ['to'], 'mark': [], 'head': 'present:VERB', 'owner_head': 1, 'relais': [], 'comp': 0, 'main': 1}

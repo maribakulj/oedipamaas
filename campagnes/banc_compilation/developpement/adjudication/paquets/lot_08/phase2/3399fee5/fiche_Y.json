@@ -1,0 +1,70 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3399fee5",
+  "notation": "41C6122",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "nouilles, spaghetti",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« nouilles » et « spaghetti » : les deux termes présents (3.2, critère 2 non satisfait)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« noodles, spaghetti » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41C612",
+   "mots": "denrées ~ farine et céréales",
+   "description": "les produits de farine et de céréales ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des nouilles ou des spaghettis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "nouilles, spaghetti",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:nouille",
+        "lex:spaghetti"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), nouille), type(v(x1), spaghetti)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 énumération (aucune source de synonymie). Doute : « etc. » n'est pas un déclencheur de la liste (ni D1 ni ellipse décrite) : il n'est pas écrit dans Φ, qui ne retient que les deux types nommés (la notation couvre sans doute davantage). Sorte entite pour le pluriel."
+}

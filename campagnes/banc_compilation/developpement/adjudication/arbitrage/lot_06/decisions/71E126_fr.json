@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E126",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/1337690d.json",
+    "empreinte": "57ea1a7e4c88854780ae84ffb284ddeaeea84cff27037f00c93b0cd15a3272cd"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/1337690d/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/1337690d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre Moïse (agent) et l'eau (patient)",
+      "valeur_Y": "pas de distincts entre Moïse et l'eau",
+      "valeur_premiere": "pas de distincts entre Moïse et l'eau",
+      "decision": "distincts entre l'agent et le patient de « frappe »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Moïse frappe l'eau » : un verbe non réfléchi, agent et patient"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre l'agent et le patient d'un verbe non réfléchi ; sans lui, un même référent pourrait être Moïse et l'eau qu'il frappe. Même décision qu'à 94L3322 (fr).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première omettait distincts entre Moïse et l'eau qu'il frappe ; le 5.8 le demande entre l'agent et le patient d'un verbe non réfléchi."
+  },
+  "fiche_adjugee": "adjugees/1337690d.json",
+  "regles_creees": []
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71H9242",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/5d888499.json",
+    "empreinte": "4a1337499ae9d585b356c7ea9bb6e97aa8719baddd243e621ab3be915a15ecc3"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/5d888499/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/5d888499/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle theme du plan",
+      "valeur_Y": "rôle patient du plan",
+      "valeur_premiere": "patient",
+      "decision": "patient",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« David gives Solomon the plan of the temple » : « the plan » est l'objet direct de « gives »"
+        }
+      ],
+      "motif": "Point de rôle (O-15). R-7 : l'objet direct d'un verbe transitif tient le rôle patient. Le plan n'est pas le contenu d'une parole (R-27 ne s'applique pas).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5d888499.json",
+  "regles_creees": []
+}

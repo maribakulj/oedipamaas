@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2da2e0e8",
+  "notation": "12A913",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "profanation de reliques ~ insinuations antisémites",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « insinuations antisémites » est l'aspect"
+    },
+    {
+     "source": "parent",
+     "citation": "« insinuations antisémites » : la rubrique parente",
+     "notation": "12A91"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« profanation d'Hostie ~ insinuations antisémites » : le même gabarit",
+     "notation": "12A912"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une profanation de reliques, traitée sous l'aspect des insinuations antisémites",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'image et les insinuations antisémites ; le langage n'a pas de « au sujet de »"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "profanation",
+      "predicat": "lex:profanation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "reliques",
+      "sorte": "entite",
+      "type": "lex:relique"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de reliques",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "insinuations",
+      "sorte": "concept",
+      "type": "lex:insinuation"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "antisémites",
+      "porte_sur": "e4",
+      "propriete": "lex:antisémite"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « ~ » est non distinctif (parent « insinuations antisémites », sœurs en « ~ ») mais la lecture reste non représentable (règle 7.2). La sœur 12A911 dit « ~ antisémitisme » : l'accord des sœurs sur l'aspect est approximatif."
+}

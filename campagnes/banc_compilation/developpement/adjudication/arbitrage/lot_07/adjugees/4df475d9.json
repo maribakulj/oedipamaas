@@ -1,0 +1,149 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4df475d9",
+    "notation": "26C6",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "wind as a human face",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« as » suivi d'un nom singulier : une seule figure, sous l'apparence d'un visage"
+        },
+        {
+          "source": "enfants",
+          "citation": "« with wings attached to the head » : le vent a une tête, donc la figure est celle du vent",
+          "notation": "26C61"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« wind », « face »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le vent, figuré en visage humain, qui souffle les joues arrondies",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:wind",
+            "marque": "non_distinctif",
+            "mots": "wind"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:face",
+            "marque": "difference",
+            "mots": "face"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:human",
+            "marque": "difference",
+            "mots": "human"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:blow",
+            "marque": "difference",
+            "mots": "blowing"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "wind as a human face, blowing"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:cheek",
+            "marque": "difference",
+            "mots": "cheeks"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:rounded",
+            "marque": "difference",
+            "mots": "rounded"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:with",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "with"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(w), wind), type(v(w), face), propriete(v(w), human), evenement(v(e), blow), role(v(e), agent, v(w)), type(v(c), cheek), propriete(v(c), rounded), relation(v(w), with, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le vent représenté par une autre figure, un visage humain distinct de lui",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c1": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a human face » au singulier : l'apparence d'une seule figure, non un second référent"
+        },
+        {
+          "source": "enfants",
+          "citation": "« with wings attached to the head » : une seule figure avec une tête",
+          "notation": "26C61"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« with rounded cheeks » est régi par « blowing » : pas de D3 (3.6) ; j'écris une relation lex:with vers les joues. « human » porte sur le visage, que l'écriture meme_figure rattache au référent : approximation (le schéma n'a pas de type composé)."
+}

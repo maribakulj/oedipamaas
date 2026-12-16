@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5645ea4f",
+  "notation": "43C941",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des danses en groupe de gens de niveau social supérieur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:danse",
+      "marque": "non_distinctif",
+      "mots": "danses"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:en_groupe",
+      "marque": "non_distinctif",
+      "mots": "en groupe"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:gens",
+      "marque": "difference",
+      "mots": "gens"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "danses en groupe de gens"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:niveau",
+      "marque": "difference",
+      "mots": "niveau"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:social",
+      "marque": "difference",
+      "mots": "social"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:supérieur",
+      "marque": "difference",
+      "mots": "supérieur"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "de niveau"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(ev1), danse), propriete(v(ev1), en_groupe), type(v(x3), gens), role(v(ev1), agent, v(x3)), type(v(x5), niveau), propriete(v(x5), social), propriete(v(x5), 'supérieur'), relation(v(x3), de, v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « en groupe » est une manière, non un D5 (l'anglais : « group dancing ») ; « danses de gens » : nom d'action + de + participant, agent, sans D4 (3.7) ; « de niveau social supérieur » : de + chose, relation. « gens de niveau social supérieur » décomposé : le mot-clé « élite » n'en est pas le libellé. Doute sur le D5 lexical."
+}

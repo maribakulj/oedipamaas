@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "313f7f4e",
+  "notation": "25G31(BUCKTHORN)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "shrubs: buckthorn",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "25G31(...)",
+     "citation": "« shrubs (with NAME) » : « buckthorn » remplit la place du nom"
+    },
+    {
+     "source": "soeurs",
+     "notation": "25G31(BOX)",
+     "citation": "« shrubs: box » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des arbustes, dont un nerprun",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:shrub",
+      "marque": "non_distinctif",
+      "mots": "shrubs"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:buckthorn",
+      "marque": "difference",
+      "mots": "buckthorn"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), shrub), type(v(e1), buckthorn)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 de catégorie ; « shrubs » est dans le parent et toutes les sœurs (la sœur 25GG31(...) dit « fabulous shrubs (with NAME) » : elle implique aussi shrubs)."
+}

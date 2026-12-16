@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2360d434",
+  "notation": "53A22",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Stabilité, Fermeté",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Stability, Firmness » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fermeté » et « stabilité » : les deux termes, séparés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Fermezza', 'Stabilimento', 'Stabilità'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« 'Fermezza', 'Stabilimento', 'Stabilità' » : les mêmes trois titres"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "trois mots-clés italiens séparés"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "ce sont des titres cités de Ripa, variantes d'un même nom : Φ les écrit comme clés d'un seul nom"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après des noms cités (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la personnification de la Stabilité ou de la Fermeté, désignée par les titres de Ripa",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FERMEZZA",
+       "STABILIMENTO",
+       "STABILITA"
+      ],
+      "marque": "difference",
+      "mots": "'Fermezza', 'Stabilimento', 'Stabilità'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:stabilité",
+        "lex:fermeté"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Stabilité, Fermeté"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['FERMEZZA', 'STABILIMENTO', 'STABILITA']), ou([type(v(x1), 'stabilité'), type(v(x1), 'fermeté')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun mot-clé ne garde un seul terme : énumération (3.2), pour les deux D1. Les titres italiens cités sont des noms (5.3) : un référent à plusieurs clés ; les types « stabilité, fermeté » sont un élément type en union. « (Ripa) » : renvoi hors de Φ. Doute : l'énumération de titres cités est ici une liste de clés, pas une union de types."
+}

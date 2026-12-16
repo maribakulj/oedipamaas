@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(PHILIP BENIZZI)",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/8133c8a1.json",
+    "empreinte": "4cfbf5536b1b1458fa277d272f50d5b75c3de464410638ec5a26afd7efa117fa"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/8133c8a1/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/8133c8a1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D4",
+      "valeur_Y": "c1 possession_parente (D4) « the Order of the Servites »",
+      "valeur_premiere": "pas de D4 (apposition, un seul référent)",
+      "decision": "D4 « the Order of the Servites »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Order of the Servites » : « of » suivi d'un groupe de personnes (les Servites), après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "motif": "X et Y s'accordent à écrire l'ordre et les Servites comme deux référents reliés par « of » ; dans cette écriture, le 3.7 (et le 2.1) fait de « of » suivi d'une figure, après un nom qui n'est pas un nom d'action, un D4, avec distincts entre le possédé et le possesseur. Texte explicite du guide.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:of de l'ordre vers les Servites, sans distincts",
+      "valeur_Y": "la même relation, et distincts(ordre, Servites)",
+      "valeur_premiere": "un seul référent (nom SERVITES, type order)",
+      "decision": "Φ de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Order of the Servites » : « of » suivi d'un groupe de personnes (les Servites), après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "motif": "X et Y s'accordent à écrire l'ordre et les Servites comme deux référents reliés par « of » ; dans cette écriture, le 3.7 (et le 2.1) fait de « of » suivi d'une figure, après un nom qui n'est pas un nom d'action, un D4, avec distincts entre le possédé et le possesseur. Texte explicite du guide. L'accord des deux fiches sur deux référents n'est pas rouvert (O-9).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première lisait « the Order of the Servites » comme une apposition (un seul référent, sans D4). X et Y s'accordent sur deux référents : accord non rouvert (O-9), et dans cette écriture le 3.7 demande le D4."
+  },
+  "fiche_adjugee": "adjugees/8133c8a1.json",
+  "regles_creees": []
+}

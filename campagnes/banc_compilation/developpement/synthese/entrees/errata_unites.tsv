@@ -1,0 +1,12 @@
+erratum	id	notation_regex	langue	nature	source
+E-4		25F72\(SQUID\)	*	libellés fr et de de 25F72(SQUID) appartenant à une autre notation	ERRATA E-4
+E-4		95B\(HERO & LEANDER\)\d*	*	parent fr de 95B(HERO & LEANDER) : « Ino »	ERRATA E-4
+E-7		92L7213	*	libellé fr de 92L7213 sans rapport avec le libellé en	ERRATA E-7
+E-7		95B\(POLYXENA\)\d*	*	parent fr de 95B(POLYXENA) : « Scylla »	ERRATA E-7
+E-8	51184852		*	parent fr 92L7216 incohérent (« Chiron - attributs »)	ERRATA E-8
+E-8	ddb3a703		*	feuille de 73B3 : enfant 73B31 contre libellé	ERRATA E-8
+E-9	5a6fb55f		*	libellé fr de 11H(LUKE)52 : la Madone destinataire, contre l'en	ERRATA E-9
+E-9	2f8c4d84		*	parent fr « (histoire des) Danaïdes » (non vérifié par l'orchestrateur)	ERRATA E-9
+E-10	ff1dcede		*	sœur 11H(JOHN)4 citée à la feuille : libellé fr sans rapport	ERRATA E-10
+E-10		98B\(VESPASIAN\)9	*	libellé fr écrit en anglais (non vérifié)	ERRATA E-10
+E-10		71N1342	*	« Elisha's servant » (en) contre « Élisée » (fr) (non vérifié)	ERRATA E-10

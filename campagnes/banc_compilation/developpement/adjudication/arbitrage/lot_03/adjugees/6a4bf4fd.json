@@ -1,0 +1,182 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6a4bf4fd",
+  "notation": "73D682",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois groupes nominaux coordonnés"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« earthquake », « open tomb », « resurrection » séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« la terre tremble, les tombes s'ouvrent et les morts ressuscitent »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead ~ Christ's death",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the rending of the veil of the temple ~ Christ's death » : même « ~ »",
+     "notation": "73D681"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Christ's death",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "génitif « 's » (déclencheur D4, sans exception pour un nom d'action)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« death » est un nom d'action : Φ l'écrit comme événement et patient (5.6), non comme possession : écart du guide signalé"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D68",
+   "mots": "events in and around Jerusalem at the moment of Christ's death",
+   "description": "les événements à Jérusalem au moment de la mort du Christ"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un tremblement de terre, des tombes ouvertes ou la résurrection des morts, sous l'aspect de la mort du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:earthquake",
+        "lex:opened_tomb",
+        "lex:resurrection_of_the_dead"
+       ]
+      },
+      "mots": "earthquake, opened tombs and resurrection of the dead",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:death",
+      "mots": "death",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "mots": "Christ",
+      "id": "e3"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3",
+      "mots": "Christ's death",
+      "id": "e4"
+     },
+     {
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "mots": "~",
+      "id": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre les phénomènes et la mort du Christ"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les trois phénomènes réunis (conjonction : tremblement de terre, tombes ouvertes et résurrection)",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« the resurrected appear to their relatives ~ Christ's death » : une image relevant de la seule résurrection relève de la notation",
+     "notation": "73D6821"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y. Énumération : une union de trois types composés sur un référent (3.1, 5.2)."
+}

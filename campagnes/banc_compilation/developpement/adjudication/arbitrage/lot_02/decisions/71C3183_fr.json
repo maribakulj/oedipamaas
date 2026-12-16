@@ -1,0 +1,121 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C3183",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/73ed61b9.json",
+    "empreinte": "716c74ac650f7bd93980f2b8c4c36a3c0086ff417130994be6bfc506cb58b28e"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/73ed61b9/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/73ed61b9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.fonctions",
+      "valeur_X": "D1 sur le « ; » (c6 de X) : autre",
+      "valeur_Y": "D1 sur le « ; » (c2 de Y) : coordination_entites, designation_d_episode",
+      "valeur_premiere": "pas de D1 pour le « ; » (critère C4)",
+      "decision": "Fonction autre : le D1 coordonne deux propositions, ce qu'aucune fonction de la liste ne décrit.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jacob et ses femmes préparent le départ; Rachel vole les idoles de son père"
+        }
+      ],
+      "motif": "Le 3.3 reconnaît la coordination d'entités à des noms propres ou des groupes nominaux qui désignent des individus ; les termes sont ici deux propositions à verbe. La précision designation_d_episode demande en outre un parent d'histoire ou un renvoi dans le libellé (3.3), et le parent est une scène. Le 4.8 donne autre pour un D1 qu'aucune fonction ne décrit.",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune : « pendant que » ne porte que sur la préparation du départ",
+      "valeur_Y": "intrinseque : « pendant que » porte sur la préparation seule (l1) ou aussi sur le vol (l2)",
+      "valeur_premiere": "aucune : « pendant que » ne porte que sur la préparation du départ",
+      "decision": "Ambiguïté intrinsèque de portée : les deux lectures de Y sont gardées.",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "while Laban shears his sheep, Jacob and his wives prepare the leave-taking; Rachel steals her father's teraphim"
+        }
+      ],
+      "motif": "La portée d'une subordonnée en tête sur une suite de propositions séparées par « ; » est un point de portée (8.1). Ni l'autre langue, qui a la même ponctuation, ni le parent, ni les sœurs ne la fixent ; X ne cite aucune source qui exclue la portée large. Seule l'absence de source qui exclut fait l'ambiguïté (§ 4.1).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:pendant_que de préparer vers tondre ; distincts idoles/père et père/Rachel",
+      "valeur_Y": "relation lex:pendant_que de tondre vers préparer ; distincts père/Rachel, sans distincts idoles/père",
+      "valeur_premiere": "relation lex:pendant_que de préparer vers tondre ; distincts idoles/père et père/Rachel",
+      "decision": "Sous-point relation et distinction (dans les deux lectures) : lex:pendant_que va de l'événement principal vers celui de la subordonnée ; les idoles et le père sont distincts.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "pendant que Laban tond ses brebis, Jacob et ses femmes préparent le départ"
+        }
+      ],
+      "motif": "Le 5.7 fait aller une relation de la tête vers le complément : la préparation a lieu pendant la tonte, non l'inverse ; Y inverse le sens. Le D4 « les idoles de son père » impose distincts entre possédé et possesseur (3.7), que Y omet.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« départ » : référent de sorte processus",
+      "valeur_Y": "« départ » : événement de prédicat lex:départ, patient de préparer",
+      "valeur_premiere": "« départ » : référent concept, non figuré",
+      "decision": "Sous-point écriture : « départ », nom d'action, est un événement (écriture de Y).",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "préparent le départ"
+        }
+      ],
+      "motif": "Les deux fiches lisent le même départ, patient de la préparation ; le 5.6 écrit un nom d'action par un événement de prédicat le nom, ce que fait Y. La variable à la fois événement et participant relève de O-7 (point pour la v2.2).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e13",
+      "valeur_X": "e15 « départ » : difference",
+      "valeur_Y": "e13 « départ » : non_distinctif",
+      "valeur_premiere": "« départ » : non_distinctif",
+      "decision": "Le départ est non_distinctif.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Jacob quitte Laban (Genèse 31:1-21)",
+          "notation": "71C318"
+        }
+      ],
+      "motif": "Le parent « Jacob quitte Laban » implique le départ de Jacob (§ 6) ; la préparation, elle, distingue.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D1 pour le « ; » (critère C4) ; X et Y s'accordent sur un D1, et l'accord ne contredit pas un texte explicite (le 2.1 parle de termes « de même nature », sans exclure deux propositions) : non rouvert (O-9). Elle ne gardait aussi qu'une portée de « pendant que », sans source qui exclue l'autre, et écrivait le départ en concept."
+  },
+  "fiche_adjugee": "adjugees/73ed61b9.json"
+}

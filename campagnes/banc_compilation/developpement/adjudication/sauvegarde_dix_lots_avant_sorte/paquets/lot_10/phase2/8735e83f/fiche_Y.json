@@ -1,0 +1,176 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8735e83f",
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 12U(THEOSOPHY)10 : un nom entre parenthèses suivi du suffixe 10"
+    },
+    {
+     "source": "parent",
+     "citation": "« …: theosophy - conceptions and ideas visualized » : le même gabarit, « theosophy » est écrit",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« autres religions, cultes et doctrines » : les trois termes"
+    },
+    {
+     "source": "parent",
+     "citation": "le même groupe de trois termes",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« : theosophy » : une espèce de religions, cultes et doctrines"
+    },
+    {
+     "source": "parent",
+     "citation": "« miscellaneous religions, cults and doctrines: theosophy - … » : même gabarit",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "religions, cults and doctrines",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« autres religions, cultes et doctrines » : les trois termes, répétés après le tiret"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "personified or symbolized",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux participes de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des religions, cultes ou doctrines divers, la théosophie, personnifiés ou symbolisés",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:miscellaneous",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "miscellaneous"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:theosophy",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "theosophy"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": {
+       "union": [
+        "lex:personified",
+        "lex:symbolized"
+       ]
+      },
+      "id": "e4",
+      "marque": "difference",
+      "mots": "personified or symbolized"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x),religion), type(v(x),cult), type(v(x),doctrine)]), propriete(v(x),miscellaneous), type(v(x),theosophy), ou([propriete(v(x),personified), propriete(v(x),symbolized)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le groupe « religions, cults and doctrines » est écrit deux fois (gabarit) : deux D1 aux étendues distinctes, mais un seul référent (5.13). « miscellaneous » n'est pas un D11 en anglais (la liste du guide ne le donne pas). « personified or symbolized » : participes sans participant, écrits en propriété ; on pourrait y voir L9, je ne le fais pas."
+}

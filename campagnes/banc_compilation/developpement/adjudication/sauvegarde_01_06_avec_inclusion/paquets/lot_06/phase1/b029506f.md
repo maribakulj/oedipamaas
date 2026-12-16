@@ -1,0 +1,27 @@
+### b029506f — 73F25211 (en)
+
+- **Libellé (en)** : Andrew heals the blind Matthew (or Matthias)
+- **Libellé (fr)** : André guérit Matthieu (ou Matthias) de sa cécité
+- **Parent(s)** :
+  - 73F2521 — en : healings of Andrew ; fr : guérisons d'André
+- **Sœurs** :
+  - 73F25212 — en : Andrew expels a demon from a young man, who is then converted ; fr : André chasse le démon d'un jeune homme, qui se convertit ensuite
+  - 73F25213 — en : Andrew heals Maximilla, and converts her ; fr : André guérit Maximilla, et la convertit
+  - 73F25214 — en : Andrew chases seven dog-shaped demons away from Nicea ; fr : André chasse de Nicée sept démons, qui avaient pris la forme de chiens
+- **Enfants** :
+  - 73F252111 — en : miraculous journey of Andrew and his disciples to the land of the cannibals ; fr : voyage miraculeux d'André et de ses disciples au pays des cannibales
+  - 73F252112 — en : Andrew prevents human sacrifices ; fr : André empêche que l'on fasse des sacrifices humains
+  - 73F252113 — en : Andrew imprisoned and maltreated by cannibals ; fr : André emprisonné et maltraité par les cannibales
+  - 73F252114 — en : the city of the cannibals is flooded and burned ~ Andrew ; fr : la cité des cannibales est inondée et brûlée ~ André
+  - 73F252115 — en : some of the cannibals are converted, the others die ~ Andrew ; fr : certains cannibales sont convertis, les autres meurent ~ André
+  - 73F252116 — en : Andrew founds a church in the city ; fr : André fonde une église dans la cité
+  - 73F252117 — en : Andrew rescues Matthias from the cannibals ; fr : André sauve Matthieu des cannibales
+- **Mots-clés (en)** :
+  - Matthew (St.)
+  - Matthias (St.)
+  - blindness
+- **Mots-clés (fr)** :
+  - Matthias (St)
+  - Matthieu (St)
+  - cécité
+- **Notes** : non disponibles dans la base

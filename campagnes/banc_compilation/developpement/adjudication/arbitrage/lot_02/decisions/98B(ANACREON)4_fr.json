@@ -1,0 +1,127 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(ANACREON)4",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/7cd0775a.json",
+    "empreinte": "d417b856709af8ddf112af00a010fb1f0d3911939a72c320932fab9a943d2a24"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/7cd0775a/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/7cd0775a/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "e2 type lex:personnage : non_distinctif",
+      "valeur_Y": "e2 type lex:personnage : difference",
+      "valeur_premiere": "type lex:personnage : difference",
+      "decision": "e2 (type lex:personnage) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives d'Anacréon",
+          "notation": "98B(ANACREON)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire d') Anacréon",
+          "notation": "98B(ANACREON)"
+        }
+      ],
+      "motif": "Le parent « (histoire d') Anacréon » ne dit pas « personnage de l'antiquité classique », et la sœur 98B(ANACREON)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "e3 référent lex:antiquité : non_distinctif",
+      "valeur_Y": "e3 référent lex:antiquité : difference",
+      "valeur_premiere": "référent lex:antiquité : difference",
+      "decision": "e3 (référent lex:antiquité) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives d'Anacréon",
+          "notation": "98B(ANACREON)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire d') Anacréon",
+          "notation": "98B(ANACREON)"
+        }
+      ],
+      "motif": "Le parent « (histoire d') Anacréon » ne dit pas « personnage de l'antiquité classique », et la sœur 98B(ANACREON)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 propriété lex:classique : non_distinctif",
+      "valeur_Y": "e4 propriété lex:classique : difference",
+      "valeur_premiere": "propriété lex:classique : difference",
+      "decision": "e4 (propriété lex:classique) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives d'Anacréon",
+          "notation": "98B(ANACREON)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire d') Anacréon",
+          "notation": "98B(ANACREON)"
+        }
+      ],
+      "motif": "Le parent « (histoire d') Anacréon » ne dit pas « personnage de l'antiquité classique », et la sœur 98B(ANACREON)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e5 relation lex:de : non_distinctif",
+      "valeur_Y": "e5 relation lex:de : difference",
+      "valeur_premiere": "relation lex:de : difference",
+      "decision": "e5 (relation lex:de) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives d'Anacréon",
+          "notation": "98B(ANACREON)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire d') Anacréon",
+          "notation": "98B(ANACREON)"
+        }
+      ],
+      "motif": "Le parent « (histoire d') Anacréon » ne dit pas « personnage de l'antiquité classique », et la sœur 98B(ANACREON)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7cd0775a.json"
+}

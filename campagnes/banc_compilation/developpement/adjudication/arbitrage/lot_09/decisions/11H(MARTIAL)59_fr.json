@@ -1,0 +1,83 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(MARTIAL)59",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/df168233.json",
+  "empreinte": "8bbe0de2178af89af5ed3ce2d8c2dc42f1633db3bbb8f2e2fa8dbb4edd27d8c5"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/df168233/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/df168233/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« activités et événements » : élément evenement (prédicat en union), sujet du theme",
+   "valeur_Y": "« activités et événements » : référent de sorte entite (type en union), sujet du theme",
+   "valeur_premiere": "référent de sorte concept, dans l'aspect du theme (R-28)",
+   "decision": "point de sorte : un référent de sorte entite, sujet du theme (vaut pour l1 et l2)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« activités et événements » : deux noms au pluriel, ni l'un ni l'autre nom d'action d'un verbe"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Le 4.3 donne pour sujets du theme « les référents de X » ; « activités », « événements » ne sont pas des noms d'action au sens du 5.6 (mort, création) : un référent, au pluriel donc entite (5.13). Vaut pour l1 et l2.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "stigmatisation et rôle patient de Martial conjoints, hors du theme",
+   "valeur_Y": "stigmatisation et rôle patient de Martial dans l'aspect du theme",
+   "valeur_premiere": "stigmatisation conjointe, Martial patient",
+   "decision": "la stigmatisation est un événement figuré, conjoint, dont le saint est patient (vaut pour l1 et l2)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« St Martial - stigmatisation du saint » : le tiret sépare la figure d'un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Martial » : le « ~ » et son aspect s'arrêtent avant le tiret",
+     "notation": "11H(MARTIAL)5"
+    }
+   ],
+   "motif": "4.9 : après le tiret d'une notation à nom, un nom d'action est un événement dont X tient le rôle du 5.6, non un aspect du theme ; dans l'aspect (5.12), il ne serait pas exigé figuré. Le « ~ » est celui du parent, qui ne porte pas la stigmatisation. Le theme redevient non_distinctif.",
+   "regles": []
+  },
+  {
+   "point": "l2.phi",
+   "valeur_X": "disjonction de deux événements (activité ; événement + propriété miraculeux)",
+   "valeur_Y": "un référent dont le type est l'union lex:activité, lex:événement_miraculeux",
+   "valeur_premiere": "sans objet (une seule lecture)",
+   "decision": "l'union de deux types composés sur un même référent",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Même lecture (miraculeux sur le seul dernier terme). Le 5.2 écrit chaque terme d'une union comme un seul type composé, sans le décomposer en type et propriété : l'écriture de Y est celle du guide.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écartait la portée de « miraculeux » sur le seul dernier terme (autre langue) et suivait R-28 (theme de sujet Martial). X et Y s'accordent sur l'ambiguïté et sur la lecture littérale du 4.3 : accords non rouverts (O-9, O-10). Sorte entite au lieu de concept, par suite."
+ },
+ "fiche_adjugee": "adjugees/df168233.json",
+ "regles_creees": []
+}

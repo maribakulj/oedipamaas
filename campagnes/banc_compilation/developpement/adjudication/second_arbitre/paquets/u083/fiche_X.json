@@ -1,0 +1,245 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "89a8334d",
+  "notation": "71K422",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "dix tribus",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« dix » et « tribu » séparés : le nombre compte ; « Tribus du Nord » : un ensemble connu"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the ten tribes » : même numéral, même article défini"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "les dix tribus sont emmenées en exil",
+   "precisions": {
+    "role_apparence": [
+     "autre_entite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom (exil) : D5 par le déclencheur lexical (2.1)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« en exil » après « emmenées » : une destination, non un rôle ; « en Assyrie » est un lieu, non relevé"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71K42",
+   "mots": "la chute de Samarie (2 Rois 17:5-6)",
+   "description": "l'épisode de la chute de Samarie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "dix tribus, au moins dix figures, emmenées en exil en Assyrie",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:tribu",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "tribus"
+     },
+     {
+      "nature": "nombre",
+      "porte_sur": "e1",
+      "valeur": 10,
+      "id": "e2",
+      "marque": "difference",
+      "mots": "dix"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:emmener",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "emmenées"
+     },
+     {
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "les dix tribus sont emmenées"
+     },
+     {
+      "nature": "referent",
+      "sorte": "etat",
+      "type": "lex:exil",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "exil"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "en exil"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ASSYRIE",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "Assyrie"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e7",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "en Assyrie"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(t),tribu), nombre(v(t),10), evenement(v(e),emmener), role(v(e),patient,v(t)), type(v(x),exil), relation(v(t),en,v(x)), nom(v(a),['ASSYRIE']), relation(v(t),en,v(a))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "« les dix tribus », l'ensemble connu, emmené en exil en Assyrie, sans exiger dix figures",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:tribu",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "tribus"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:dix",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "dix"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:emmener",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "emmenées"
+     },
+     {
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "les dix tribus sont emmenées"
+     },
+     {
+      "nature": "referent",
+      "sorte": "etat",
+      "type": "lex:exil",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "exil"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "en exil"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ASSYRIE",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "Assyrie"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e7",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "en Assyrie"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(t),tribu), propriete(v(t),dix), evenement(v(e),emmener), role(v(e),patient,v(t)), type(v(x),exil), relation(v(t),en,v(x)), nom(v(a),['ASSYRIE']), relation(v(t),en,v(a))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Numéral « dix » : aucune source n'exclut l'ensemble connu (mot-clé « Tribus du Nord ») ni la cardinalité (mot-clé « dix ») : deux lectures (4.6). Pas de D2 (une seule figure). « en exil » relevé comme D5 (lettre du 2.1, autre_entite, doute : c'est une destination) ; « en Assyrie » est un lieu : relation lex:en dans Φ."
+}

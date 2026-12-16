@@ -1,0 +1,150 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0f078999",
+  "notation": "12A52111",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "couvre chef du grand prêtre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (le grand prêtre) après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« pectoral du grand prêtre ~ religion juive » : même gabarit",
+     "notation": "12A52113"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "couvre chef du grand prêtre ~ religion juive",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« habits du grand prêtre ~ religion juive » : le même « ~ »",
+     "notation": "12A5211"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'ephod', écharpe du grand prêtre ~ religion juive »",
+     "notation": "12A52112"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un couvre-chef du grand prêtre, traité sous l'aspect de la religion juive",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:couvre_chef",
+      "mots": "couvre chef"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:grand_prêtre",
+      "mots": "grand prêtre"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "du"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "du"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:religion",
+      "mots": "religion"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e5",
+      "propriete": "lex:juif",
+      "mots": "juive"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien « au sujet de » entre l'objet et la religion juive"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« couvre chef » : un seul type, l'anglais « head-gear » étant un mot (5.2). Le « ~ » est commun au parent et à toutes les sœurs sauf 12A52114 qui dit « ~ vêtement du grand prêtre » : non distinctif par le parent. Relation et distincts du gabarit « X du grand prêtre » : non distinctifs."
+}

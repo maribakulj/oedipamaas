@@ -1,0 +1,146 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12L13(THOR)",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/7327abb5.json",
+    "empreinte": "c87d9e8fb2e56362489f53b0a17ee817c1386663d2ce40dbb3207af0b2f31fd2"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/7327abb5/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/7327abb5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 et D13 (tete_elidee, « du tonnerre »)",
+      "valeur_Y": "D1 seul",
+      "valeur_premiere": "D1 et D13 (tete_elidee, « du tonnerre »)",
+      "decision": "D13 sur « du tonnerre », restitution « dieu de la guerre et dieu du tonnerre »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités en apposition à un seul nom propre"
+        }
+      ],
+      "motif": "« du tonnerre » est un terme dont la tête (« dieu ») est élidée, comme « d'hast » dans « armes à manche et d'hast » (3.11, tete_elidee) : un déclencheur D13 qu'oublie Y (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "epithetes_coordonnees",
+      "valeur_Y": "enumeration et autre (intrinsèque)",
+      "valeur_premiere": "epithetes_coordonnees",
+      "decision": "epithetes_coordonnees",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités en apposition à un seul nom propre"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Thor, god of war and thunder » : un seul dieu des deux"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Thor, dieu de la guerre et du tonnerre - première période de la vie… » : une seule figure",
+          "notation": "12L13(THOR)1"
+        }
+      ],
+      "motif": "Deux qualités coordonnées d'un même individu nommé sont des épithètes coordonnées (3.12), écrites en conjonction ; l'énumération (3.1) veut des espèces que la notation couvre, ce que ne sont pas deux qualités d'un seul dieu.",
+      "regles": []
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« dieu de la guerre et du tonnerre »",
+      "valeur_Y": "« la guerre et du tonnerre »",
+      "valeur_premiere": "« dieu de la guerre et du tonnerre »",
+      "decision": "« dieu de la guerre et du tonnerre »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités en apposition à un seul nom propre"
+        }
+      ],
+      "motif": "Le 2.2 prend chaque terme avec ses déterminants et ses adjectifs ; les termes coordonnés sont « dieu de la guerre » et « [dieu] du tonnerre ».",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune",
+      "valeur_Y": "intrinseque",
+      "valeur_premiere": "aucune",
+      "decision": "aucune",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités en apposition à un seul nom propre"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Thor, god of war and thunder » : un seul dieu des deux"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Thor, dieu de la guerre et du tonnerre - première période de la vie… » : une seule figure",
+          "notation": "12L13(THOR)1"
+        }
+      ],
+      "motif": "La lecture disjonctive de Y (un seul des deux domaines suffit) est exclue : le libellé dit les deux qualités d'une seule figure, et l'autre langue comme les enfants les gardent ensemble.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un type en conjonction lex:dieu_de_la_guerre et lex:dieu_du_tonnerre",
+      "valeur_Y": "l1 : type lex:dieu et union guerre/tonnerre ; l2 : deux relations de",
+      "valeur_premiere": "conjonction lex:dieu_de_la_guerre et lex:dieu_du_tonnerre",
+      "decision": "conjonction des deux types composés restitués",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités en apposition à un seul nom propre"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Thor, god of war and thunder » : un seul dieu des deux"
+        }
+      ],
+      "motif": "Φ est la lecture restituée (3.11) : chaque terme restitué est un type ; deux épithètes d'un même individu s'écrivent en conjonction (5.2, 3.12).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7327abb5.json",
+  "regles_creees": []
+}

@@ -1,0 +1,102 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a5b3a994",
+    "notation": "11H(ANDREW)35",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the apostle Andrew; possible attributes: book, X-shaped cross, fish, fishing-net, rope, scroll - temptation of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(ANDREW)35 : un nom entre parenthèses suivi du suffixe 35 ; le libellé nomme Andrew"
+        },
+        {
+          "source": "parent",
+          "citation": "même début de libellé",
+          "notation": "11H(ANDREW)3"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la tentation de l'apôtre André, saint",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "nature": "referent",
+            "id": "e1",
+            "marque": "non_distinctif",
+            "mots": "Andrew",
+            "sorte": "individu",
+            "nom": "ANDREW"
+          },
+          {
+            "nature": "type",
+            "id": "e2",
+            "marque": "non_distinctif",
+            "mots": "apostle",
+            "porte_sur": "e1",
+            "type": "lex:apostle"
+          },
+          {
+            "nature": "type",
+            "id": "e3",
+            "marque": "non_distinctif",
+            "mots": "male saint",
+            "porte_sur": "e1",
+            "type": "lex:male_saint"
+          },
+          {
+            "nature": "evenement",
+            "id": "e4",
+            "marque": "difference",
+            "mots": "temptation",
+            "predicat": "lex:temptation"
+          },
+          {
+            "nature": "role",
+            "id": "e5",
+            "marque": "difference",
+            "mots": "temptation of male saint",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e1"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "possible attributes: book, X-shaped cross, fish, fishing-net, rope, scroll",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ANDREW']), type(v(e1), apostle), type(v(e1), male_saint), evenement(v(e4), temptation), role(v(e4), patient, v(e1))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D8 seulement ; « male saint » reprend Andrew (4.9, lex:male_saint car le français dit « saint ») ; liste d'attributs facultative sans construction. Seule la tentation distingue des sœurs."
+}

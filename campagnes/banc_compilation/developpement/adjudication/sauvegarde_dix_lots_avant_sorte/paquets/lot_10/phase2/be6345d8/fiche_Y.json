@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "be6345d8",
+  "notation": "41C382",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "banquet ~ nature morte",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « banquet ~ nature morte »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« petit déjeuner ~ nature morte (Néerlandais : 'ontbijtje') » : le même « ~ »",
+     "notation": "41C381"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "nature morte",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« table mise comme sujet de nature morte » : un genre de peinture",
+     "notation": "41C38"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« banquet piece » : une œuvre du genre « piece »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41C38",
+   "mots": "table mise comme sujet de nature morte",
+   "description": "une table mise, sujet de nature morte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une nature morte dont le sujet est un banquet",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:banquet",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "banquet"
+     },
+     {
+      "nature": "genre",
+      "genre": "lex:nature_morte",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "nature morte"
+     },
+     {
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e1"
+      ],
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "nature morte"
+     },
+     {
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L3",
+      "description": "le lien entre l'œuvre (une nature morte) et ce qu'elle représente, le banquet"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le banquet et le genre"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (« ~ », écrit en theme, 4.3) et D7 (« nature morte », mot de genre, source : le parent « comme sujet de nature morte »). Le guide ne dit pas comment combiner « ~ » et genre : j'écris genre, sujet_oeuvre et theme ; chacun est non représentable (L3, L1). « banquet » est la différence."
+}

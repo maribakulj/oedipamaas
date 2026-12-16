@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "57A7",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u037.json",
+    "empreinte": "0eba6f683f467b6fc330117c8fa1ae1c91b3daa46f0ef213d4475d97a4619dfd"
+  },
+  "fiches": {
+    "X": "paquets/u037/fiche_X.json",
+    "Y": "paquets/u037/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "un D1 (enumeration) sur « 'Beneficio', 'Benevolenza o Affettione' »",
+      "valeur_Y": "le même D1 (enumeration)",
+      "valeur_premiere": "un D1 (enumeration) sur « Benevolence, Beneficence » seulement ; pas de D1 sur les noms de Ripa ; D6 « (Ripa) »",
+      "decision": "pas de D1 sur « 'Beneficio', 'Benevolenza o Affettione' » : ces noms sont des clés ; un D1 (enumeration) sur « Benevolence, Beneficence » ; D6 « (Ripa) »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Benevolence, Beneficence; 'Beneficio', 'Benevolenza o Affettione' (Ripa) »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Beneficio », « Benevolenza o Affettione », « beneficence », « benevolence »"
+        }
+      ],
+      "motif": "Unité venue par O-4 : rouverte (O-9, O-14). R-21 : le point-virgule sépare deux désignations d'une même figure, que les mots-clés donnent ; R-15 : la virgule entre les noms d'une même figure sépare des appositions. Les noms de Ripa sont des clés, sans D1 ; le « o » d'un nom cité n'est pas un déclencheur. Doute : la feuille ne nomme pas la personnification.",
+      "regles": [
+        "R-15",
+        "R-21"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u037.json",
+  "regles_creees": []
+}

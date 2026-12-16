@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E531",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/1c789084.json",
+  "empreinte": "35d462da558babdb2739946b7c906897c9971bded41123b78f4653726cec7508"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/1c789084/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/1c789084/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« the Israelites » : un type (lex:israelite) sur un référent entite",
+   "valeur_Y": "« the Israelites » : un nom de groupe (ISRAELITES), référent entite",
+   "valeur_premiere": "un type (lex:israelite), comme X",
+   "decision": "un nom de groupe, clé ISRAELITES (5.3)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« by the Israelites » : majuscule, article défini"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« par les Israélites » : majuscule, article défini"
+    }
+   ],
+   "motif": "Le 5.3 fait d'un groupe de figures un nom quand le libellé et l'autre langue l'écrivent tous deux avec une majuscule et sans article indéfini : « the Israelites », « les Israélites ». Ni la notation ni l'autre langue n'en font un nom commun en minuscule. Ma lecture première suivait X ; je la corrige.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sur l1.phi, la lecture première écrivait un type ; le 5.3 (majuscule dans les deux langues, sans article indéfini) fait des Israélites un nom de groupe."
+ },
+ "fiche_adjugee": "adjugees/1c789084.json",
+ "regles_creees": []
+}

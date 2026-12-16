@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71H1531",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/175bb6ee.json",
+  "empreinte": "4cf9dcbada7d03e3d3f79a5d13b2eac76fa3eeb403fde04e9490c6f8b766fdee"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/175bb6ee/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/175bb6ee/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« David, jouant de la harpe, évite la lance que Saül jette contre lui »",
+   "valeur_Y": "« Saül jette contre lui »",
+   "valeur_premiere": "« Saül jette contre lui »",
+   "decision": "« Saül jette contre lui »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« la lance que Saül jette contre lui » : le verbe à deux figures est « jette »"
+    }
+   ],
+   "motif": "2.2 : D2 s'étend du premier participant nommé au dernier, verbe compris ; « évite » et « jouant » n'ont qu'une figure.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "rôle destinataire de David",
+   "valeur_Y": "relation lex:contre de la lance vers David",
+   "valeur_premiere": "rôle patient de David",
+   "decision": "patient",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« jette contre lui »"
+    }
+   ],
+   "motif": "R-14 : l'adversaire d'une action (« contre X ») est un participant, rôle patient.",
+   "regles": [
+    "R-14"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Rôle de la harpe : patient dans la lecture première (R-7) ; X et Y s'accordent sur instrument, accord contraire à une règle née après lui, non rouvert (O-10)."
+ },
+ "fiche_adjugee": "adjugees/175bb6ee.json",
+ "regles_creees": []
+}

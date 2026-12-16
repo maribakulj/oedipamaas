@@ -1,0 +1,133 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d1b6a619",
+  "notation": "48C5155",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "model-books ~ implements of painter",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« brushes ~ implements of painter »",
+     "notation": "48C5153"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "implements of painter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (painter), la tête « implements » n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des livres de modèles, traités sous l'aspect des accessoires du peintre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:model_book",
+      "marque": "difference",
+      "mots": "model-books"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:implement",
+      "marque": "non_distinctif",
+      "mots": "implements"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:painter",
+      "marque": "non_distinctif",
+      "mots": "painter"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« au sujet de » : lien entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 `aspect` : `theme`, non représentable (L1) ; D4 dans la partie après « ~ ». « model-books » en un type (mot-clé « model-book »). Le parent dit « tools, implements of painter » : j'écris le « ~ implements of painter » non distinctif (4.3, Y porté par le parent)."
+}

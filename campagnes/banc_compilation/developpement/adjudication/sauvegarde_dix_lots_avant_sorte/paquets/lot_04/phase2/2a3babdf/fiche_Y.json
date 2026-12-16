@@ -1,0 +1,161 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2a3babdf",
+  "notation": "96B71",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "le siège du camp troyen ~ la guerre du Latium (Virgile, Énéide IX)",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « le siège du camp troyen » et « la guerre du Latium »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« le retour d'Énée et le renfort ~ la guerre du Latium (Virgile, Énéide X) » : le même gabarit",
+     "notation": "96B72"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the siege of the Trojan camp ~ battle of Latium »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Virgile, Énéide IX)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur et une œuvre suivis d'un numéro de livre, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Virgile, Enéide 09 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le siège du camp troyen, traité sous l'aspect de la guerre du Latium",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "siège",
+      "predicat": "lex:siège"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "camp troyen",
+      "sorte": "individu",
+      "type": "lex:camp"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "troyen",
+      "porte_sur": "e2",
+      "propriete": "lex:troyen"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "du camp troyen",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "guerre",
+      "predicat": "lex:guerre"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Latium",
+      "sorte": "individu",
+      "nom": "LATIUM"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "du Latium",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (« ~ » : theme, L1) et D6 (renvoi, hors de Φ). « siège du camp » : nom d'action + « de » + une chose : événement et patient, pas de D4. Le siège est dans le parent, le « ~ guerre du Latium » est commun à toutes les sœurs : tout non distinctif ; seul le renvoi (hors de Φ) distingue."
+}

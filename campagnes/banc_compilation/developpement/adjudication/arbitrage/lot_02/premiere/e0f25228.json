@@ -1,0 +1,74 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e0f25228",
+    "notation": "25G21(GOURD)",
+    "langue": "en"
+  },
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "fruits: gourd",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "25G21(...)",
+          "citation": "« fruits (with NAME) » : « gourd » remplit la place du nom, une espèce de fruit"
+        },
+        {
+          "source": "soeurs",
+          "notation": "25G21(LEMON)",
+          "citation": "« fruits: lemon » : le même gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une gourde, fruit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:fruit",
+            "marque": "non_distinctif",
+            "mots": "fruits"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:gourd",
+            "marque": "difference",
+            "mots": "gourd"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), fruit), type(v(x), gourd)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D9 de catégorie (4.3) : « fruits » est un type de plus sur le même référent, non distinctif (parent, toutes les sœurs) ; « gourd » distingue. Sorte individu : celle du mot de l'espèce, au singulier (R-4). Pas de D8 : la notation n'a pas de suffixe. Le sens de « gourd » reste ouvert ; le mot-clé « mulberry » ne fait pas un terme du libellé et ne change pas Φ."
+}

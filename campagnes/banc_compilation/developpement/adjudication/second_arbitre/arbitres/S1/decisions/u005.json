@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I62(JESUS SIRACH)5",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u005.json",
+    "empreinte": "cf781a827e424b90df442af4c150a5cbfaba19e41dce514a8737b48b7be53747"
+  },
+  "fiches": {
+    "X": "paquets/u005/fiche_X.json",
+    "Y": "paquets/u005/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "deux D10, d'étendues « Jésus Sirach (hors du contexte biblique) » et « adjonctions légendaires/historiques (hors du contexte biblique) »",
+      "valeur_Y": "deux D10, mêmes étendues que X",
+      "valeur_premiere": "un seul D10, d'étendue la marque seule « (hors du contexte biblique) »",
+      "decision": "un seul D10, d'étendue « (hors du contexte biblique) » ; Φ garde un élément exclusion par occurrence",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (hors du contexte biblique) », deux fois, chaque fois entre parenthèses"
+        }
+      ],
+      "motif": "§ 2.2, texte explicite : une marque d'exclusion entre parenthèses a pour étendue la marque seule. Les deux occurrences ont donc la même étendue, et le 2.1 interdit deux constructions du même déclencheur sur la même étendue : un seul D10. L'accord contredit ce texte : rouvert (O-9). R-12 dit de même.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u005.json",
+  "regles_creees": []
+}

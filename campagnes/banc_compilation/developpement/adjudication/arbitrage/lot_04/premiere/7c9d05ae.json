@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7c9d05ae",
+    "notation": "71C2151",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Isaac, se promenant dans les champs, rencontre Rébecca",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« rencontre » : un verbe dont Isaac et Rébecca sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71C215",
+      "mots": "le voyage du retour et l'arrivée à Canaan",
+      "description": "le retour vers Canaan, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Isaac, qui se promène dans les champs, rencontre Rébecca",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ISAAC",
+            "marque": "difference",
+            "mots": "Isaac"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:se_promener",
+            "marque": "difference",
+            "mots": "se promenant"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "se promenant"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:champ",
+            "marque": "difference",
+            "mots": "champs"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:dans",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "dans"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:rencontrer",
+            "marque": "difference",
+            "mots": "rencontre"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Isaac"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "REBECCA",
+            "marque": "non_distinctif",
+            "mots": "Rébecca"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e8",
+            "marque": "difference",
+            "mots": "rencontre Rébecca"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e8"
+            ],
+            "marque": "difference",
+            "mots": "rencontre"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(i), ['ISAAC']), evenement(v(p), se_promener), role(v(p), agent, v(i)), type(v(c), champ), relation(v(i), dans, v(c)), evenement(v(r), rencontrer), role(v(r), agent, v(i)), nom(v(b), ['REBECCA']), role(v(r), patient, v(b)), distincts(v(i), v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2 (« rencontre »), d'étendue le libellé entier. L'incise « se promenant dans les champs » n'a qu'une figure : pas de construction ; « dans les champs » est une relation de la figure (R-3). L'objet de « rencontre » est patient (R-7). Aucune sœur : seul le parent compte ; il nomme Rébecca (non distinctive), non Isaac. Le voyage du retour n'est pas repris : contexte."
+}

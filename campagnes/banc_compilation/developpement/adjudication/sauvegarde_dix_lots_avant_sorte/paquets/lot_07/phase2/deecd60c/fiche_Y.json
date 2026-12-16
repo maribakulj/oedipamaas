@@ -1,0 +1,187 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "deecd60c",
+  "notation": "11HH(PETRONILLA)13",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - female saint as foundress of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11HH(PETRONILLA)13 : nom entre parenthèses puis suffixe 13"
+    },
+    {
+     "source": "parent",
+     "citation": "« the virgin and martyr Petronilla - specific aspects ~ female saint » : même gabarit",
+     "notation": "11HH(PETRONILLA)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "the virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« virgin » et « martyr » : deux qualités de Petronilla"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "female saint as foundress of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« female saint as patroness, protectress, intercessor » : même gabarit « female saint as X »",
+     "notation": "11HH(PETRONILLA)11"
+    },
+    {
+     "source": "libelle",
+     "citation": "« foundress » au singulier sans déterminant après « as »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(PETRONILLA)1",
+   "mots": "specific aspects ~",
+   "description": "la rubrique des aspects spécifiques de la sainte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Petronilla, vierge et martyre, sainte, figurée en fondatrice d'un ordre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETRONILLA",
+      "mots": "Petronilla"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      },
+      "mots": "virgin and martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:female_saint",
+      "mots": "female saint"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:foundress",
+      "mots": "foundress"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:order",
+      "mots": "Order"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['PETRONILLA']), type(v(x),virgin), type(v(x),martyr), type(v(x),female_saint), type(v(x),foundress), type(v(o),order), relation(v(x),of,v(o))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la sainte et une autre figure, fondatrice, deux référents liés par « as »",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c3": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« female saint as patroness… » : le rôle de la même sainte",
+     "notation": "11HH(PETRONILLA)11"
+    },
+    {
+     "source": "libelle",
+     "citation": "« foundress » au singulier, sans article : un rôle de la figure"
+    },
+    {
+     "source": "parent",
+     "citation": "« ~ female saint » : une seule sainte",
+     "notation": "11HH(PETRONILLA)1"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« female saint » est le générique du gabarit : même référent que Petronilla (4.9), en un seul type car l'autre langue dit « sainte » en un mot. « Order » : type, de lui un `lex:of`. « virgin and martyr » : épithètes coordonnées, conjonction de types. Pas de D4 : « of Order » est une chose (3.7)."
+}

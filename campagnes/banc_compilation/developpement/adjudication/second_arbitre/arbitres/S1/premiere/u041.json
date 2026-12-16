@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5f96e092",
+  "notation": "43C21",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "sports, etc.",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une liste terminée par « etc. » (3.1, R-23)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "sports et autres activités du même genre au sol",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » à la fin d'une liste (R-23)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« marcher (comme sport) », « course d'animaux » : des activités du même genre",
+     "notation": "43C214"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C2",
+   "mots": "~ vitesse",
+   "description": "l'aspect de la vitesse, que le libellé ne reprend pas"
+  },
+  {
+   "notation": "43C2",
+   "mots": "jeux et performances physiques",
+   "description": "les autres termes du parent, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des sports, ou d'autres activités du même genre, au sol",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:sport",
+      "marque": "non_distinctif",
+      "mots": "sports"
+     },
+     {
+      "id": "e2",
+      "nature": "autre",
+      "description": "une autre activité du même genre que les sports (« etc. »), au sol",
+      "porte_sur": [
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "etc."
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:sol",
+      "marque": "difference",
+      "mots": "sol"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "au"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1",
+        "e4"
+       ],
+       [
+        "e2"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([evenement(v(e), sport), type(v(s), sol), relation(v(e), 'à', v(s))])",
+    "ajout": "un sport, et non une autre activité du même genre",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "autre",
+      "description": "« etc. » : un terme non nommé du même genre (R-23)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "R-23 : « etc. » fait un D13 (précision autre, restitution), écrit par une disjonction entre le terme nommé et un élément autre ; la lecture est seulement plus forte (Q : le terme nommé). « au sol » : un cadre de lieu, relation de l'événement vers le lieu (R-3, la figure n'étant pas dite). Les sports sont dans le parent et toutes les sœurs : non distinctifs. Le « ~ vitesse » du parent n'est pas repris : contexte."
+}

@@ -1,0 +1,121 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ex-11D3281",
+    "notation": "11D3281",
+    "langue": "en"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "Christ as woman",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« as » suivi d'un nom au singulier sans déterminant : une seule figure, sous une apparence"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11D3283",
+          "citation": "« Christ as angel » : le même gabarit"
+        },
+        {
+          "source": "parent",
+          "notation": "11D328",
+          "citation": "« types of adult Christ (alone) » : un type de figure du Christ, seul"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Christ en femme »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11D328",
+      "mots": "adult",
+      "description": "le Christ adulte"
+    },
+    {
+      "notation": "11D328",
+      "mots": "(alone)",
+      "description": "le Christ seul, sans autre personnage"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure qui est le Christ, figuré en femme",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:woman",
+            "marque": "difference",
+            "mots": "woman"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['CHRIST']), type(v(x), woman)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le Christ représenté par une autre figure, une femme distincte de lui (deux référents liés par « as »)",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c1": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "parent",
+          "notation": "11D328",
+          "citation": "« types of adult Christ (alone) » : un type de la figure même du Christ, seule"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11D3283",
+          "citation": "« Christ as angel » : l'apparence de la figure"
+        },
+        {
+          "source": "libelle",
+          "citation": "« woman » au singulier, sans déterminant, après « as » : l'apparence d'une seule figure"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« Christ » est dans toutes les sœurs et dans le parent : non distinctif ; l'apparence de femme distingue. Un seul référent (§ 5.13) : le nom dans le référent, l'apparence dans un élément type. Les conditions du parent (adulte, seul) restent hors de Φ, dans contexte_ancetres."
+}

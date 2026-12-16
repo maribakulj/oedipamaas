@@ -1,0 +1,682 @@
+[
+ {
+  "id": "0aa24220",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "jeune se dit de végétaux cueillis tôt (jeunes carottes) ; ici la figure est un jeune homme."
+ },
+ {
+  "id": "76655ad4",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "corps au sens d'essence ou de fond d'une idée : douteux ; ici le corps physique de l'adversaire."
+ },
+ {
+  "id": "cd2f6295",
+  "e1": "non",
+  "justification": "centre nerveux : milieu ne se dit pas ainsi."
+ },
+ {
+  "id": "520c64ca",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "marge au sens financier (marge de couverture) existe ; ici marge d'une page."
+ },
+ {
+  "id": "8aeaed5c",
+  "e1": "non",
+  "justification": "chaîne ne désigne pas une liaison chimique."
+ },
+ {
+  "id": "1ff86df0",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "couple = deux êtres de même espèce ; un couple de tourterelles."
+ },
+ {
+  "id": "6efa1dda",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "tomber au sens de survenir à (un malheur lui tombe dessus) : douteux ; ici chute."
+ },
+ {
+  "id": "60b4c8ce",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "flotter se dit d'un objet qui dérive au courant ou au vent ; ici l'arche flotte sur eau calme, sans mouvement précisé."
+ },
+ {
+  "id": "2d792b59",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "aux = à + les, préposition introduisant une caractéristique (aux flancs rayés)."
+ },
+ {
+  "id": "7d940fd6",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "bâton : morceau de bois long ; le mendiant s'y appuie."
+ },
+ {
+  "id": "1e915f84",
+  "e1": "non",
+  "justification": "coup ne signifie pas durée de temps."
+ },
+ {
+  "id": "814c7532",
+  "e1": "non",
+  "justification": "bec ne désigne pas la pointe en tant que propriété de forme."
+ },
+ {
+  "id": "a83ff9f9",
+  "e1": "non",
+  "justification": "recevoir ne signifie pas pousser, se développer."
+ },
+ {
+  "id": "ab0c2efa",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "se séparer (prendre des chemins différents) est un sens ; ici les quillons séparent la lame de la poignée (transitif)."
+ },
+ {
+  "id": "a9d21ae7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "couper avec un instrument ; Ézéchiel coupe ses cheveux avec un couteau."
+ },
+ {
+  "id": "291eb5d4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "centre d'une formation militaire existe ; ici le centre d'un cimetière."
+ },
+ {
+  "id": "f82c2c8d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "langue au sens de manière de parler (langue bien pendue) ; ici l'organe du goût."
+ },
+ {
+  "id": "dfe987e2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "mon homme = petit ami (familier) ; ici homme dans un couple de voyageurs."
+ },
+ {
+  "id": "d8cb3b4d",
+  "e1": "non",
+  "justification": "lame ne désigne pas un ruban de passementerie."
+ },
+ {
+  "id": "59820b6d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe ; ici posture d'un ange."
+ },
+ {
+  "id": "9c84f763",
+  "e1": "non",
+  "justification": "habit désigne le vêtement, pas la coutume (habitude)."
+ },
+ {
+  "id": "93f753ab",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "homme = être humain/espèce ; ici pourpoint d'homme, soit vêtement masculin."
+ },
+ {
+  "id": "e112def9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "livre = unité de poids/force ; ici objet à lire."
+ },
+ {
+  "id": "23b4de40",
+  "e1": "non",
+  "justification": "oiseau ne signifie pas volaille domestique."
+ },
+ {
+  "id": "2ecaa9ad",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "terrain de jeu existe ; ici simple étendue gazonnée, aucun jeu indiqué."
+ },
+ {
+  "id": "55773721",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "tour au sens de tournure/changement de direction (tour des événements) : douteux ; ici la tour est un bâtiment."
+ },
+ {
+  "id": "115c52ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir une réunion/séance existe ; ici tenir un rouleau."
+ },
+ {
+  "id": "5cfd1f4b",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "champ en algèbre (corps commutatif) existe ; ici champ cultivé."
+ },
+ {
+  "id": "ed7b3db6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "vue = faculté de voir ; ici en vue = visible, sens différent."
+ },
+ {
+  "id": "8021ba51",
+  "e1": "non",
+  "justification": "bras ne désigne pas un type (guy)."
+ },
+ {
+  "id": "24226210",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe en anatomie ; ici tête du corps du lutteur."
+ },
+ {
+  "id": "4bb217fb",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "saint = personne d'une sainteté exceptionnelle ; saint Jean Baptiste."
+ },
+ {
+  "id": "700194e5",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "feu = arme à feu en argot : possible ; ici feux de joie."
+ },
+ {
+  "id": "ee58505b",
+  "e1": "non",
+  "justification": "reposer ne signifie pas préciser, restreindre."
+ },
+ {
+  "id": "00ad7b74",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coupe de cheveux existe ; ici coupe anatomique (section)."
+ },
+ {
+  "id": "b4e5c0ce",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "tenir = soutenir, supporter un poids ; ici l'homme tient une feuille, ce qui peut relever d'un maintien simple."
+ },
+ {
+  "id": "4f0892f4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tirer un trait existe ; ici tirer une fusée."
+ },
+ {
+  "id": "ba527f0d",
+  "e1": "non",
+  "justification": "recevoir ne signifie pas engendrer."
+ },
+ {
+  "id": "f1b924d7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "peuple = ensemble des citoyens/gens ; le peuple qui interroge Ézéchiel."
+ },
+ {
+  "id": "984f872b",
+  "e1": "non",
+  "justification": "tête ne désigne pas une façade ou face verticale."
+ },
+ {
+  "id": "bad58a84",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "naissance = apparition, début (naissance d'un cours d'eau) ; ici tache de naissance."
+ },
+ {
+  "id": "a7ce5bd4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "montrer = exposer devant un public ; ici le rouleau représente, ne présente pas."
+ },
+ {
+  "id": "704a896d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "faire ses cheveux = les coiffer ; ici faire un portrait."
+ },
+ {
+  "id": "322c5e85",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe ; ici tête de la guêpe fabuleuse."
+ },
+ {
+  "id": "26f56722",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "Pères de l'Église existe ; ici père biologique, Dioscure."
+ },
+ {
+  "id": "c61e8b14",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "tenir = garder dans une position ; l'homme tient sa joue, proche de tenir en main, nuance incertaine."
+ },
+ {
+  "id": "41081a7d",
+  "e1": "non",
+  "justification": "couleur ne désigne pas une bouffée de chaleur."
+ },
+ {
+  "id": "e22b7de6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cour de ferme/basse-cour, enclos pour animaux ; ici cour pavée où joue une fillette."
+ },
+ {
+  "id": "7978ced7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "jeune = en début de vie ; jeune homme."
+ },
+ {
+  "id": "de3ff2a4",
+  "e1": "non",
+  "justification": "coup ne désigne pas un pincement."
+ },
+ {
+  "id": "410b9e0e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "visage = air du visage ; le visage sec d'Ézéchiel."
+ },
+ {
+  "id": "110e369a",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "planche d'un programme politique : calque rare ; ici planche d'anatomie (illustration)."
+ },
+ {
+  "id": "92940d75",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coup = choc, surprise pénible (coup dur) ; ici coups physiques de massue."
+ },
+ {
+  "id": "156e42f9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe ; ici tête de la jeune femme."
+ },
+ {
+  "id": "6d30ff78",
+  "e1": "non",
+  "justification": "tonneau ne désigne pas un roulement de tambour."
+ },
+ {
+  "id": "bf75e85a",
+  "e1": "non",
+  "justification": "casquette ne désigne pas une couronne dentaire."
+ },
+ {
+  "id": "8e8a76c0",
+  "e1": "non",
+  "justification": "étendre ne signifie pas persister, durer."
+ },
+ {
+  "id": "bbd67789",
+  "e1": "non",
+  "justification": "couleur ne désigne pas un lancer de baseball."
+ },
+ {
+  "id": "e6cb0a49",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "petit = de faible taille ; fragment trop petit."
+ },
+ {
+  "id": "c4772a42",
+  "e1": "non",
+  "justification": "jugement ne désigne pas un document d'évaluation de valeur."
+ },
+ {
+  "id": "dc756606",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "la corde se tend (pronominal/intransitif) existe ; ici tendre = présenter."
+ },
+ {
+  "id": "d40581c9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe ; ici le séraphin tient des pinces."
+ },
+ {
+  "id": "3aa1efc8",
+  "e1": "non",
+  "justification": "jambe ne désigne pas un coup de golf raté."
+ },
+ {
+  "id": "d5b65c23",
+  "e1": "non",
+  "justification": "bureau désigne un meuble à écrire, pas une armoire."
+ },
+ {
+  "id": "429712b6",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "corps = structure d'un organisme ; le corps disparaît sous l'écume."
+ },
+ {
+  "id": "cb267172",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "ça s'est bien passé (déroulement) existe ; ici la bourse circule de main en main."
+ },
+ {
+  "id": "90231df8",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "vue = portée du regard (hors de vue) ; ici vue = représentation topographique."
+ },
+ {
+  "id": "e8885aff",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "maquereau = proxénète (familier) ; ici poisson."
+ },
+ {
+  "id": "c1cb0368",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "taille = action de tailler une plante ; sens de résidu élagué douteux ; ici taille du corps."
+ },
+ {
+  "id": "03ee1c7f",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "femme = épouse ; ici femme nue, pas indiquée comme épouse."
+ },
+ {
+  "id": "fb1093ff",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "l'image même de... (parangon) existe ; ici image gravée manquante."
+ },
+ {
+  "id": "c7dcbbf1",
+  "e1": "non",
+  "justification": "joue ne désigne pas la fesse."
+ },
+ {
+  "id": "61eeff6e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cavalier législatif existe ; ici cavaliers à cheval."
+ },
+ {
+  "id": "6c1ccee3",
+  "e1": "non",
+  "justification": "tête ne désigne pas une grimace."
+ },
+ {
+  "id": "c00c5b55",
+  "e1": "non",
+  "justification": "frise ne désigne pas la limite d'une surface."
+ },
+ {
+  "id": "d71c1418",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coque = enveloppe protectrice (coque de téléphone) ; ici coque de navire."
+ },
+ {
+  "id": "89a7674e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cellule de prison existe ; ici cellule de moine."
+ },
+ {
+  "id": "e3b181c5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "donner un coup de main = aide ; ici mains du corps."
+ },
+ {
+  "id": "a5b1896c",
+  "e1": "non",
+  "justification": "image n'est pas la réflexion mathématique (symétrie)."
+ },
+ {
+  "id": "c58bd2c6",
+  "e1": "non",
+  "justification": "porte ne désigne pas une sonorité caractéristique."
+ },
+ {
+  "id": "e2ed23df",
+  "e1": "non",
+  "justification": "tête ne désigne pas un promontoire (sauf locution rare)."
+ },
+ {
+  "id": "95e46b7e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe ; ici tenir une feuille."
+ },
+ {
+  "id": "3f33ad76",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "passer = s'en aller : douteux (passer son chemin) ; ici la bourse change de main."
+ },
+ {
+  "id": "8af48bb1",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "sceptre = bâton cérémoniel symbole d'autorité ; figure de la Tragédie."
+ },
+ {
+  "id": "1eb00b4a",
+  "e1": "non",
+  "justification": "reposer ne signifie pas préciser, restreindre."
+ },
+ {
+  "id": "cc90d4ba",
+  "e1": "non",
+  "justification": "pays ne désigne pas un plancher."
+ },
+ {
+  "id": "872c25a3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "vue de l'esprit : image mentale ; ici champ visuel."
+ },
+ {
+  "id": "cafab942",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe ; ici tenir une plaquette."
+ },
+ {
+  "id": "1f46b1e6",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "le champ = ensemble des partants d'une course : usage possible ; ici champs cultivés."
+ },
+ {
+  "id": "24a5d4f7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "lieu = endroit ; le lieu non visible."
+ },
+ {
+  "id": "ab401ee4",
+  "e1": "non",
+  "justification": "campagne ne désigne pas un champ de bataille."
+ },
+ {
+  "id": "cc7b298c",
+  "e1": "non",
+  "justification": "lettre ne désigne pas un caractère génétique."
+ },
+ {
+  "id": "697ebc21",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "canal = voie d'eau étroite pour bateaux ; le canal des hommes à la rame."
+ },
+ {
+  "id": "3b37f728",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "jouer un rôle (avoir un effet) existe ; ici jouer d'un instrument."
+ },
+ {
+  "id": "c1c8ddb8",
+  "e1": "non",
+  "justification": "image ne désigne pas une icône informatique."
+ },
+ {
+  "id": "6a1d439f",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "tenir = faire être dans un état/position : douteux ; ici se tenir (posture)."
+ },
+ {
+  "id": "b8db408e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "vieux = d'âge avancé ; vieille femme."
+ },
+ {
+  "id": "e0ca2362",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "plan = projet, schéma ; ici gros plan (cadrage)."
+ },
+ {
+  "id": "d82c2ad3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "figure = motif décoratif : possible ; ici personnification allégorique."
+ },
+ {
+  "id": "368e5e1e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "cavalier = soldat à cheval ; cavaliers interceptent un convoi."
+ },
+ {
+  "id": "6c20c8fb",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "indiquer = être signe de ; rien n'indique la nouvelle."
+ },
+ {
+  "id": "d8bd89bf",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "sol = plancher possible ; ici sol sans précision (plancher ou terre)."
+ },
+ {
+  "id": "48546b4c",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "visiteur = personne en visite ; visiteurs dans la galerie."
+ },
+ {
+  "id": "ee31132b",
+  "e1": "non",
+  "justification": "bureau ne désigne pas une planche plate."
+ },
+ {
+  "id": "1c7689fe",
+  "e1": "non",
+  "justification": "tête ne désigne pas une situation difficile."
+ },
+ {
+  "id": "abb0c37f",
+  "e1": "non",
+  "justification": "lieu ne désigne pas un espace vide."
+ },
+ {
+  "id": "2b78ef0b",
+  "e1": "non",
+  "justification": "plan ne désigne pas un rabot."
+ },
+ {
+  "id": "c40e1631",
+  "e1": "non",
+  "justification": "lame ne désigne pas l'unité gill."
+ },
+ {
+  "id": "d239bfa0",
+  "e1": "non",
+  "justification": "salve ne désigne pas un salut de politesse."
+ },
+ {
+  "id": "2964db22",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "hors de vue = hors de portée du regard."
+ },
+ {
+  "id": "3af9a143",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "troupeau = fidèles guidés par un pasteur ; ici bêtes."
+ },
+ {
+  "id": "06289628",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "se tenir debout, droit (posture) ; saint se tient debout."
+ },
+ {
+  "id": "cb90fcf6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "avoir une belle main = écriture ; ici main du corps."
+ },
+ {
+  "id": "f79ccf06",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "faire = déféquer (euphémisme) ; ici faire une étude."
+ },
+ {
+  "id": "3f03d10e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "route d'un ouragan, d'un navire (trajectoire) ; ici route poussiéreuse."
+ },
+ {
+  "id": "34e030c2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "de sa bourse = somme d'argent ; ici bourse contenant de l'or, objet."
+ },
+ {
+  "id": "11058068",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "table = meuble à plateau ; table de Simon."
+ },
+ {
+  "id": "5826fa5d",
+  "e1": "non",
+  "justification": "arbre ne désigne pas le pénis."
+ },
+ {
+  "id": "9f9b55da",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "fond = arrière-plan d'une image ; fond d'or."
+ },
+ {
+  "id": "647b25ce",
+  "e1": "non",
+  "justification": "manche ne désigne pas un appareil de réception."
+ }
+]

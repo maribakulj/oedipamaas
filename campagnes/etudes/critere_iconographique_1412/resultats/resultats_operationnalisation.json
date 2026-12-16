@@ -1,0 +1,1295 @@
+{
+ "sens_lus_definitions_index": 236012,
+ "synsets_dans_definitions_index": 22410,
+ "tokens_cartels": 1619114,
+ "lignes": 341,
+ "lexnames_s0": {
+  "noun.person": 36,
+  "noun.location": 10,
+  "noun.communication": 20,
+  "noun.artifact": 57,
+  "noun.group": 21,
+  "noun.act": 32,
+  "noun.substance": 3,
+  "noun.body": 5,
+  "verb.consumption": 1,
+  "?": 1,
+  "noun.possession": 3,
+  "noun.attribute": 6,
+  "noun.animal": 11,
+  "noun.food": 5,
+  "noun.state": 4,
+  "noun.event": 6,
+  "verb.weather": 1,
+  "noun.object": 5,
+  "noun.quantity": 2,
+  "noun.shape": 3,
+  "verb.change": 3,
+  "verb.cognition": 1,
+  "noun.plant": 3,
+  "verb.possession": 2,
+  "noun.relation": 2,
+  "noun.phenomenon": 1,
+  "verb.creation": 1,
+  "noun.Tops": 2,
+  "verb.motion": 1,
+  "verb.body": 1,
+  "noun.time": 1,
+  "noun.cognition": 1
+ },
+ "auc": {
+  "fr": {
+   "f_lex_phys": {
+    "AUC_vs_E3_humain": 0.664,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.631,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.478,
+     0.725
+    ]
+   },
+   "f_lexname_loo": {
+    "AUC_vs_E3_humain": 0.622,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.6,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.424,
+     0.744
+    ]
+   },
+   "f_depth": {
+    "AUC_vs_E3_humain": 0.559,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.404,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.258,
+     0.578
+    ]
+   },
+   "f_tag": {
+    "AUC_vs_E3_humain": 0.602,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.624,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.433,
+     0.795
+    ]
+   },
+   "f_S1_tout:-": {
+    "AUC_vs_E3_humain": 0.633,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.641,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.495,
+     0.772
+    ]
+   },
+   "f_S1_tout:notation": {
+    "AUC_vs_E3_humain": 0.633,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.641,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.494,
+     0.765
+    ]
+   },
+   "f_S1_tout:lignee": {
+    "AUC_vs_E3_humain": 0.632,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.644,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.49,
+     0.764
+    ]
+   },
+   "f_S1_tout:division": {
+    "AUC_vs_E3_humain": 0.625,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.67,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.495,
+     0.8
+    ]
+   },
+   "f_S1_frac:-": {
+    "AUC_vs_E3_humain": 0.665,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.725,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.591,
+     0.845
+    ]
+   },
+   "f_S1_frac:notation": {
+    "AUC_vs_E3_humain": 0.664,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.725,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.583,
+     0.841
+    ]
+   },
+   "f_S1_frac:lignee": {
+    "AUC_vs_E3_humain": 0.661,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.724,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.58,
+     0.841
+    ]
+   },
+   "f_S1_frac:division": {
+    "AUC_vs_E3_humain": 0.653,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.752,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.609,
+     0.865
+    ]
+   },
+   "f_S1_resolu:-": {
+    "AUC_vs_E3_humain": 0.605,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.766,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.583,
+     0.896
+    ]
+   },
+   "f_S1_resolu:notation": {
+    "AUC_vs_E3_humain": 0.605,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.768,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.561,
+     0.904
+    ]
+   },
+   "f_S1_resolu:lignee": {
+    "AUC_vs_E3_humain": 0.603,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.767,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.584,
+     0.904
+    ]
+   },
+   "f_S1_resolu:division": {
+    "AUC_vs_E3_humain": 0.596,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.767,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.583,
+     0.89
+    ]
+   },
+   "f_S1h_tout:-": {
+    "AUC_vs_E3_humain": 0.532,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.593,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.361,
+     0.777
+    ]
+   },
+   "f_S1h_tout:lignee": {
+    "AUC_vs_E3_humain": 0.532,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.59,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.361,
+     0.762
+    ]
+   },
+   "f_S1h_tout:division": {
+    "AUC_vs_E3_humain": 0.52,
+    "n_elements_E3": 150,
+    "AUC_vs_appui_correct": 0.612,
+    "n_ok": 16,
+    "IC95_fiche_appui_correct": [
+     0.405,
+     0.792
+    ]
+   },
+   "E3_humain_lui_meme": {
+    "AUC_vs_appui_correct": 0.817
+   }
+  },
+  "en": {
+   "f_lex_phys": {
+    "AUC_vs_E3_humain": 0.729,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.662,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.569,
+     0.746
+    ]
+   },
+   "f_lexname_loo": {
+    "AUC_vs_E3_humain": 0.69,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.664,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.541,
+     0.768
+    ]
+   },
+   "f_depth": {
+    "AUC_vs_E3_humain": 0.617,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.551,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.414,
+     0.683
+    ]
+   },
+   "f_tag": {
+    "AUC_vs_E3_humain": 0.696,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.703,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.552,
+     0.844
+    ]
+   },
+   "f_art": {
+    "AUC_vs_E3_humain": 0.427,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.407,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.287,
+     0.521
+    ]
+   },
+   "f_S1_tout:-": {
+    "AUC_vs_E3_humain": 0.556,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.548,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.412,
+     0.68
+    ]
+   },
+   "f_S1_tout:notation": {
+    "AUC_vs_E3_humain": 0.553,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.541,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.4,
+     0.679
+    ]
+   },
+   "f_S1_tout:lignee": {
+    "AUC_vs_E3_humain": 0.551,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.539,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.407,
+     0.679
+    ]
+   },
+   "f_S1_tout:division": {
+    "AUC_vs_E3_humain": 0.545,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.543,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.42,
+     0.666
+    ]
+   },
+   "f_S1_frac:-": {
+    "AUC_vs_E3_humain": 0.664,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.639,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.511,
+     0.759
+    ]
+   },
+   "f_S1_frac:notation": {
+    "AUC_vs_E3_humain": 0.658,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.628,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.504,
+     0.735
+    ]
+   },
+   "f_S1_frac:lignee": {
+    "AUC_vs_E3_humain": 0.657,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.625,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.492,
+     0.74
+    ]
+   },
+   "f_S1_frac:division": {
+    "AUC_vs_E3_humain": 0.638,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.627,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.509,
+     0.742
+    ]
+   },
+   "f_S1_resolu:-": {
+    "AUC_vs_E3_humain": 0.682,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.616,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.521,
+     0.723
+    ]
+   },
+   "f_S1_resolu:notation": {
+    "AUC_vs_E3_humain": 0.678,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.607,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.509,
+     0.703
+    ]
+   },
+   "f_S1_resolu:lignee": {
+    "AUC_vs_E3_humain": 0.678,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.606,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.519,
+     0.714
+    ]
+   },
+   "f_S1_resolu:division": {
+    "AUC_vs_E3_humain": 0.677,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.619,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.524,
+     0.72
+    ]
+   },
+   "f_S1h_tout:-": {
+    "AUC_vs_E3_humain": 0.494,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.495,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.352,
+     0.639
+    ]
+   },
+   "f_S1h_tout:lignee": {
+    "AUC_vs_E3_humain": 0.488,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.487,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.328,
+     0.64
+    ]
+   },
+   "f_S1h_tout:division": {
+    "AUC_vs_E3_humain": 0.483,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.489,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.34,
+     0.629
+    ]
+   },
+   "E3_humain_lui_meme": {
+    "AUC_vs_appui_correct": 0.851
+   }
+  },
+  "tous": {
+   "f_lex_phys": {
+    "AUC_vs_E3_humain": 0.694,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.644,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.568,
+     0.709
+    ]
+   },
+   "f_lexname_loo": {
+    "AUC_vs_E3_humain": 0.654,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.64,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.549,
+     0.72
+    ]
+   },
+   "f_depth": {
+    "AUC_vs_E3_humain": 0.584,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.497,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.394,
+     0.599
+    ]
+   },
+   "f_tag": {
+    "AUC_vs_E3_humain": 0.644,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.672,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.555,
+     0.786
+    ]
+   },
+   "f_art": {
+    "AUC_vs_E3_humain": 0.427,
+    "n_elements_E3": 132,
+    "AUC_vs_appui_correct": 0.407,
+    "n_ok": 37,
+    "IC95_fiche_appui_correct": [
+     0.293,
+     0.517
+    ]
+   },
+   "f_S1_tout:-": {
+    "AUC_vs_E3_humain": 0.608,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.595,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.492,
+     0.692
+    ]
+   },
+   "f_S1_tout:notation": {
+    "AUC_vs_E3_humain": 0.607,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.59,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.493,
+     0.685
+    ]
+   },
+   "f_S1_tout:lignee": {
+    "AUC_vs_E3_humain": 0.606,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.589,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.487,
+     0.683
+    ]
+   },
+   "f_S1_tout:division": {
+    "AUC_vs_E3_humain": 0.598,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.597,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.504,
+     0.685
+    ]
+   },
+   "f_S1_frac:-": {
+    "AUC_vs_E3_humain": 0.672,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.676,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.587,
+     0.758
+    ]
+   },
+   "f_S1_frac:notation": {
+    "AUC_vs_E3_humain": 0.669,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.668,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.568,
+     0.759
+    ]
+   },
+   "f_S1_frac:lignee": {
+    "AUC_vs_E3_humain": 0.668,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.667,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.573,
+     0.756
+    ]
+   },
+   "f_S1_frac:division": {
+    "AUC_vs_E3_humain": 0.654,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.677,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.59,
+     0.764
+    ]
+   },
+   "f_S1_resolu:-": {
+    "AUC_vs_E3_humain": 0.641,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.66,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.565,
+     0.757
+    ]
+   },
+   "f_S1_resolu:notation": {
+    "AUC_vs_E3_humain": 0.639,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.654,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.561,
+     0.749
+    ]
+   },
+   "f_S1_resolu:lignee": {
+    "AUC_vs_E3_humain": 0.638,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.654,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.562,
+     0.744
+    ]
+   },
+   "f_S1_resolu:division": {
+    "AUC_vs_E3_humain": 0.634,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.66,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.568,
+     0.754
+    ]
+   },
+   "f_S1h_tout:-": {
+    "AUC_vs_E3_humain": 0.515,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.533,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.423,
+     0.654
+    ]
+   },
+   "f_S1h_tout:lignee": {
+    "AUC_vs_E3_humain": 0.513,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.528,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.416,
+     0.65
+    ]
+   },
+   "f_S1h_tout:division": {
+    "AUC_vs_E3_humain": 0.506,
+    "n_elements_E3": 282,
+    "AUC_vs_appui_correct": 0.534,
+    "n_ok": 53,
+    "IC95_fiche_appui_correct": [
+     0.411,
+     0.642
+    ]
+   },
+   "E3_humain_lui_meme": {
+    "AUC_vs_appui_correct": 0.832
+   }
+  }
+ },
+ "E3_oui_par_lexname": {
+  "fr": {
+   "?": [
+    0,
+    1
+   ],
+   "noun.Tops": [
+    2,
+    2
+   ],
+   "noun.act": [
+    4,
+    29
+   ],
+   "noun.animal": [
+    2,
+    8
+   ],
+   "noun.artifact": [
+    19,
+    35
+   ],
+   "noun.attribute": [
+    2,
+    5
+   ],
+   "noun.body": [
+    2,
+    3
+   ],
+   "noun.cognition": [
+    1,
+    1
+   ],
+   "noun.communication": [
+    1,
+    12
+   ],
+   "noun.event": [
+    1,
+    1
+   ],
+   "noun.food": [
+    0,
+    1
+   ],
+   "noun.group": [
+    4,
+    11
+   ],
+   "noun.location": [
+    3,
+    5
+   ],
+   "noun.object": [
+    2,
+    3
+   ],
+   "noun.person": [
+    10,
+    20
+   ],
+   "noun.plant": [
+    1,
+    1
+   ],
+   "noun.possession": [
+    2,
+    2
+   ],
+   "noun.quantity": [
+    0,
+    2
+   ],
+   "noun.relation": [
+    0,
+    2
+   ],
+   "noun.state": [
+    0,
+    2
+   ],
+   "noun.substance": [
+    1,
+    1
+   ],
+   "noun.time": [
+    1,
+    1
+   ],
+   "verb.body": [
+    1,
+    1
+   ],
+   "verb.change": [
+    0,
+    3
+   ]
+  },
+  "en": {
+   "noun.Tops": [
+    1,
+    1
+   ],
+   "noun.act": [
+    4,
+    14
+   ],
+   "noun.animal": [
+    4,
+    4
+   ],
+   "noun.artifact": [
+    19,
+    27
+   ],
+   "noun.attribute": [
+    0,
+    1
+   ],
+   "noun.body": [
+    2,
+    3
+   ],
+   "noun.communication": [
+    3,
+    9
+   ],
+   "noun.event": [
+    0,
+    5
+   ],
+   "noun.food": [
+    1,
+    6
+   ],
+   "noun.group": [
+    2,
+    15
+   ],
+   "noun.location": [
+    5,
+    7
+   ],
+   "noun.object": [
+    2,
+    2
+   ],
+   "noun.person": [
+    14,
+    20
+   ],
+   "noun.phenomenon": [
+    0,
+    1
+   ],
+   "noun.plant": [
+    2,
+    2
+   ],
+   "noun.possession": [
+    1,
+    1
+   ],
+   "noun.shape": [
+    2,
+    3
+   ],
+   "noun.state": [
+    0,
+    3
+   ],
+   "noun.substance": [
+    2,
+    2
+   ],
+   "verb.change": [
+    0,
+    1
+   ],
+   "verb.cognition": [
+    0,
+    1
+   ],
+   "verb.consumption": [
+    0,
+    2
+   ],
+   "verb.creation": [
+    0,
+    1
+   ],
+   "verb.motion": [
+    0,
+    1
+   ],
+   "verb.possession": [
+    0,
+    2
+   ],
+   "verb.weather": [
+    0,
+    1
+   ]
+  },
+  "tous": {
+   "?": [
+    0,
+    1
+   ],
+   "noun.Tops": [
+    3,
+    3
+   ],
+   "noun.act": [
+    8,
+    43
+   ],
+   "noun.animal": [
+    6,
+    12
+   ],
+   "noun.artifact": [
+    38,
+    62
+   ],
+   "noun.attribute": [
+    2,
+    6
+   ],
+   "noun.body": [
+    4,
+    6
+   ],
+   "noun.cognition": [
+    1,
+    1
+   ],
+   "noun.communication": [
+    4,
+    21
+   ],
+   "noun.event": [
+    1,
+    6
+   ],
+   "noun.food": [
+    1,
+    7
+   ],
+   "noun.group": [
+    6,
+    26
+   ],
+   "noun.location": [
+    8,
+    12
+   ],
+   "noun.object": [
+    4,
+    5
+   ],
+   "noun.person": [
+    24,
+    40
+   ],
+   "noun.phenomenon": [
+    0,
+    1
+   ],
+   "noun.plant": [
+    3,
+    3
+   ],
+   "noun.possession": [
+    3,
+    3
+   ],
+   "noun.quantity": [
+    0,
+    2
+   ],
+   "noun.relation": [
+    0,
+    2
+   ],
+   "noun.shape": [
+    2,
+    3
+   ],
+   "noun.state": [
+    0,
+    5
+   ],
+   "noun.substance": [
+    3,
+    3
+   ],
+   "noun.time": [
+    1,
+    1
+   ],
+   "verb.body": [
+    1,
+    1
+   ],
+   "verb.change": [
+    0,
+    4
+   ],
+   "verb.cognition": [
+    0,
+    1
+   ],
+   "verb.consumption": [
+    0,
+    2
+   ],
+   "verb.creation": [
+    0,
+    1
+   ],
+   "verb.motion": [
+    0,
+    1
+   ],
+   "verb.possession": [
+    0,
+    2
+   ],
+   "verb.weather": [
+    0,
+    1
+   ]
+  }
+ },
+ "E3_oui_par_phys": {
+  "fr": {
+   "physique": [
+    44,
+    84
+   ],
+   "abstrait": [
+    14,
+    63
+   ],
+   "autre": [
+    1,
+    5
+   ]
+  },
+  "en": {
+   "physique": [
+    51,
+    75
+   ],
+   "abstrait": [
+    13,
+    51
+   ],
+   "autre": [
+    0,
+    9
+   ]
+  },
+  "tous": {
+   "physique": [
+    95,
+    159
+   ],
+   "abstrait": [
+    27,
+    114
+   ],
+   "autre": [
+    1,
+    14
+   ]
+  }
+ },
+ "appuis_ok_par_phys": {
+  "fr": {
+   "physique": [
+    13,
+    105
+   ],
+   "abstrait": [
+    3,
+    73
+   ],
+   "autre": [
+    0,
+    5
+   ]
+  },
+  "en": {
+   "physique": [
+    30,
+    89
+   ],
+   "abstrait": [
+    7,
+    60
+   ],
+   "autre": [
+    0,
+    9
+   ]
+  },
+  "tous": {
+   "physique": [
+    43,
+    194
+   ],
+   "abstrait": [
+    10,
+    133
+   ],
+   "autre": [
+    0,
+    14
+   ]
+  }
+ },
+ "couverture_S1": {
+  "fr": {
+   "ok": {
+    "-": [
+     16,
+     16
+    ],
+    "notation": [
+     16,
+     16
+    ],
+    "lignee": [
+     16,
+     16
+    ],
+    "division": [
+     16,
+     16
+    ]
+   },
+   "E1": {
+    "-": [
+     116,
+     128
+    ],
+    "notation": [
+     116,
+     128
+    ],
+    "lignee": [
+     116,
+     128
+    ],
+    "division": [
+     115,
+     128
+    ]
+   },
+   "E2": {
+    "-": [
+     34,
+     36
+    ],
+    "notation": [
+     33,
+     36
+    ],
+    "lignee": [
+     33,
+     36
+    ],
+    "division": [
+     33,
+     36
+    ]
+   },
+   "K": {
+    "-": [
+     2,
+     3
+    ],
+    "notation": [
+     2,
+     3
+    ],
+    "lignee": [
+     2,
+     3
+    ],
+    "division": [
+     2,
+     3
+    ]
+   }
+  },
+  "en": {
+   "ok": {
+    "-": [
+     36,
+     37
+    ],
+    "notation": [
+     36,
+     37
+    ],
+    "lignee": [
+     36,
+     37
+    ],
+    "division": [
+     36,
+     37
+    ]
+   },
+   "E1": {
+    "-": [
+     2,
+     4
+    ],
+    "notation": [
+     2,
+     4
+    ],
+    "lignee": [
+     2,
+     4
+    ],
+    "division": [
+     2,
+     4
+    ]
+   },
+   "E2": {
+    "-": [
+     100,
+     110
+    ],
+    "notation": [
+     100,
+     110
+    ],
+    "lignee": [
+     99,
+     110
+    ],
+    "division": [
+     98,
+     110
+    ]
+   },
+   "K": {
+    "-": [
+     6,
+     7
+    ],
+    "notation": [
+     6,
+     7
+    ],
+    "lignee": [
+     6,
+     7
+    ],
+    "division": [
+     6,
+     7
+    ]
+   }
+  },
+  "tous": {
+   "ok": {
+    "-": [
+     52,
+     53
+    ],
+    "notation": [
+     52,
+     53
+    ],
+    "lignee": [
+     52,
+     53
+    ],
+    "division": [
+     52,
+     53
+    ]
+   },
+   "E1": {
+    "-": [
+     118,
+     132
+    ],
+    "notation": [
+     118,
+     132
+    ],
+    "lignee": [
+     118,
+     132
+    ],
+    "division": [
+     117,
+     132
+    ]
+   },
+   "E2": {
+    "-": [
+     134,
+     146
+    ],
+    "notation": [
+     133,
+     146
+    ],
+    "lignee": [
+     132,
+     146
+    ],
+    "division": [
+     131,
+     146
+    ]
+   },
+   "K": {
+    "-": [
+     8,
+     10
+    ],
+    "notation": [
+     8,
+     10
+    ],
+    "lignee": [
+     8,
+     10
+    ],
+    "division": [
+     8,
+     10
+    ]
+   }
+  }
+ }
+}

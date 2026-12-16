@@ -1,0 +1,43 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4c3aa075",
+  "notation": "92E41",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hespérus (Vesper)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "HESPERUS",
+       "VESPER"
+      ],
+      "mots": "Hesperus (Vesper)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['HESPERUS', 'VESPER'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (Vesper) » : variante de nom, clé (5.3). Le parent dit « Hesperus and Phosphorus » (la coordination ne s'impose pas à l'enfant) : je marque le nom en différence, puisqu'il distingue de la sœur Phosphorus ; un marquage non distinctif (par le parent) serait défendable."
+}

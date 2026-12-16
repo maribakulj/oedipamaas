@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d4525625",
+  "notation": "83(OVID, Metamorphoses XIII:429-480)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Polydorus and Polyxena",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus » : le parent est un livre de récits",
+     "notation": "83(OVID, Metamorphoses XIII)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "les sœurs sont des épisodes du même livre",
+     "notation": "83(OVID, Metamorphoses XIII:399-428)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "deaths of Polydorus and Polyxena",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « deaths » avec deux figures comme participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses XIII)",
+   "mots": "Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus",
+   "description": "le livre XIII des Métamorphoses d'Ovide et la liste de ses personnages"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les morts de Polydorus et de Polyxena (deux morts, deux figures)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "POLYDORUS"
+      ],
+      "mots": "Polydorus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "POLYXENA"
+      ],
+      "mots": "Polyxena"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:death",
+      "mots": "deaths"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "of Polydorus"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:death",
+      "mots": "deaths"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "Polyxena"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['POLYDORUS']), nom(v(x2), ['POLYXENA']), distincts(v(x1), v(x2)), evenement(v(ev4), death), role(v(ev4), patient, v(x1)), evenement(v(ev6), death), role(v(ev6), patient, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 (épisode : le parent est un recueil de récits ; Φ identique à la coprésence) et D2 (nom d'action, deux figures). Le pluriel « deaths » écrit deux événements. La référence d'Ovide n'est que dans la notation : pas de D6. Polyxena est nommée au parent : non distinctive."
+}

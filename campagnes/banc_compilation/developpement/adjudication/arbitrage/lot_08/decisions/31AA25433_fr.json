@@ -1,0 +1,89 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31AA25433",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/628e70c7.json",
+    "empreinte": "b469cc8489e671cc41ef28e97f3b91bedcc1fc8410fff7dab97ed1b38b4af21c"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/628e70c7/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/628e70c7/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« 'immixtio manuum' » : concept oc: en prédicat d'événement",
+      "valeur_Y": "référent processus de nom IMMIXTIO MANUUM, type lex:placer, qui sert d'événement",
+      "valeur_premiere": "référent processus de nom IMMIXTIO MANUUM, type lex:placer, qui sert d'événement",
+      "decision": "un référent processus nommé, qui porte le type lex:placer et les rôles",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« 'immixtio manuum', placer des mains jointes » : nom entre guillemets apposé au verbe"
+        }
+      ],
+      "motif": "5.3 : un nom propre de type iconographique entre guillemets est un nom ; R-10 : apposé à une action, il fait un référent processus qui sert d'événement. X en fait un concept.",
+      "regles": [
+        "R-10"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "mains jointes : rôle patient",
+      "valeur_Y": "mains jointes : rôle theme",
+      "valeur_premiere": "mains jointes : rôle patient",
+      "decision": "les mains jointes, objet direct de « placer », tiennent le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« placer des mains jointes » : objet direct"
+        }
+      ],
+      "motif": "R-7 : objet direct d'un verbe transitif, patient. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« une autre personne » : une personne, sans trace de « autre » ; distincts entre les deux paires de mains",
+      "valeur_Y": "« une autre personne » : propriété lex:autre ; distincts entre les mains et leur possesseur",
+      "valeur_premiere": "une première personne (agent) et l'autre personne, distincts ; distincts entre les mains et leur possesseur",
+      "decision": "un second référent lex:personne, agent du geste, distincts de l'autre personne ; distincts possesseur/possédé",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les mains d'une autre personne »"
+        }
+      ],
+      "motif": "5.8 : « l'autre » donne un second référent du même type et distincts, jamais une propriété lex:autre (Y) ; X perd « autre » (5.1) et le distincts entre possesseur et possédé (5.8).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/628e70c7.json",
+  "regles_creees": []
+}

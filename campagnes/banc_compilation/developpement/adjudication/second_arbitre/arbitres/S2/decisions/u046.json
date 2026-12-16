@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25FF39(WRYNECK)",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u046.json",
+  "empreinte": "ab21c4c66576655e21fd7e902204c56bace8fa40eb8eb9fbb186cd2d3e0e23dc"
+ },
+ "fiches": {
+  "X": "paquets/u046/fiche_X.json",
+  "Y": "paquets/u046/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "residu, sauf : les oiseaux des autres rubriques d'oiseaux du parent (description)",
+   "valeur_Y": "residu, sauf : les huit sœurs de la feuille, par leurs notations",
+   "valeur_premiere": "residu, sauf : les oiseaux que couvrent les notations sœurs de la notation de base (hors de la feuille)",
+   "decision": "residu de classe les oiseaux, sauf les oiseaux des autres rubriques d'oiseaux de la notation de base (description), non les sœurs de la feuille",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« other birds: cuckoo - FF - fabulous animals » : les sœurs portent elles-mêmes « other birds »",
+     "notation": "25FF39(CUCKOO)"
+    },
+    {
+     "source": "parent",
+     "citation": "« other birds: wryneck » : le « other » vient de la rubrique de base",
+     "notation": "25F39(WRYNECK)"
+    }
+   ],
+   "motif": "Le 4.5 exclut ce que couvrent les sœurs auxquelles « other » s'oppose. Ici toutes les sœurs de la feuille ont le même gabarit « other birds: … » : elles sont dans la classe « other », non son exception. Le « other » s'oppose aux autres rubriques d'oiseaux de la base, hors de la feuille. Exclure les huit sœurs fait de « other » une exception entre espèces que le libellé ne dit pas.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u046.json",
+ "regles_creees": []
+}

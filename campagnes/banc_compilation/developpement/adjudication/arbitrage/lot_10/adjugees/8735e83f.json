@@ -1,0 +1,213 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8735e83f",
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 12U(THEOSOPHY)10 : nom entre parenthèses puis suffixe 10 ; le libellé nomme la théosophie"
+    },
+    {
+     "source": "parent",
+     "citation": "« … : theosophy - conceptions and ideas visualized » : le même gabarit",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« miscellaneous religions, cults and doctrines: theosophy » : « theosophy » est une espèce de la catégorie",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« autres religions, cultes et doctrines » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« personification », « symbol » : aucun terme"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "personified or symbolized",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux participes de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la théosophie (une religion, un culte ou une doctrine parmi les autres), personnifiée ou symbolisée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:miscellaneous",
+      "marque": "non_distinctif",
+      "mots": "miscellaneous"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:theosophy",
+      "marque": "non_distinctif",
+      "mots": "theosophy"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines personified"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:personification",
+      "marque": "difference",
+      "mots": "personified"
+     },
+     {
+      "id": "e6",
+      "nature": "symbole",
+      "symbole": "e5",
+      "symbolise": "e1",
+      "marque": "difference",
+      "mots": "personified"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:symbol",
+      "marque": "difference",
+      "mots": "symbolized"
+     },
+     {
+      "id": "e8",
+      "nature": "symbole",
+      "symbole": "e7",
+      "symbolise": "e1",
+      "marque": "difference",
+      "mots": "symbolized"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e5",
+        "e6"
+       ],
+       [
+        "e7",
+        "e8"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6",
+       "e8"
+      ],
+      "limite": "L9",
+      "description": "la personnification ou le symbole d'une doctrine : un lien de symbolisation"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : gabarit à nom répété, un seul référent (4.9), un seul D1 pour l'étendue répétée (2.2). « personified or symbolized » : deux symboles en disjonction, L9 (accord des fiches rouvert, texte du 7). Sorte individu (R-4). « miscellaneous » n'est pas une marque du D11 : une propriété."
+}

@@ -1,0 +1,43 @@
+{
+  "id": "51dabd24",
+  "notation": "47D8(PICKAXE)",
+  "langue": "en",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "tools, aids, implements",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:tool, lex:aid, lex:implement) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:tool",
+          "lex:aid",
+          "lex:implement"
+        ],
+        "element": "e1"
+      }
+    },
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "crafts and industries",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:craft, lex:industry) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:craft",
+          "lex:industry"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes (lex:tool, lex:aid, lex:implement) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2). | c2 (enumeration, lecture l1) : union de 2 termes (lex:craft, lex:industry) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

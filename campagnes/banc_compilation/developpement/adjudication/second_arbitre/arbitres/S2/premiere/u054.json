@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2da2e0e8",
+  "notation": "12A913",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "profanation de reliques ~ insinuations antisémites",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« profanation d'Hostie ~ insinuations antisémites » : le même gabarit",
+     "notation": "12A912"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une profanation de reliques, traitée sous l'aspect des insinuations antisémites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:profanation",
+      "marque": "difference",
+      "mots": "profanation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:relique",
+      "marque": "difference",
+      "mots": "reliques"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "profanation de reliques"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:insinuation",
+      "marque": "non_distinctif",
+      "mots": "insinuations"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:antisémite",
+      "marque": "non_distinctif",
+      "mots": "antisémites"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec les insinuations antisémites"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« de reliques » après un nom d'action : patient (5.6), pas de D4. Sujets du theme : le référent nommé de X, sans l'événement (R-48). Le parent est « insinuations antisémites » : l'aspect et le « ~ » qui l'attache sont non distinctifs ; la profanation n'est pas dans toutes les sœurs (12A911)."
+}

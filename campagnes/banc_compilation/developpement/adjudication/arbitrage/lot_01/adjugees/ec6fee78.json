@@ -1,0 +1,77 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ec6fee78",
+  "notation": "25G21(FIG)",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "fruits : figue",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » entre la catégorie et l'espèce"
+    },
+    {
+     "source": "parent",
+     "notation": "25G21(...)",
+     "citation": "« fruits (avec NOM) »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« figue »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figue, fruit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "fruits",
+      "sorte": "individu",
+      "type": "lex:fruit"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "figue",
+      "porte_sur": "e1",
+      "type": "lex:figue"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), fruit), type(v(x1), figue)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication. « : » de catégorie (4.3) : un seul référent, lex:fruit (non distinctif, parent et sœurs) et le type lex:figue (différence). Sorte individu : elle suit le mot de l'espèce, au singulier (R-4). Pas de D8."
+}

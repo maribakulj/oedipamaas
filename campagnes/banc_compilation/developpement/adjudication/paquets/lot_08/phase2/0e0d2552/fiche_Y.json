@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0e0d2552",
+  "notation": "11P110",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "the Church (or Religion)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« l'Église (ou de la Religion) » : le même « ou »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11P11",
+   "mots": "the Church personified, 'Ecclesia', usually with chalice and banner",
+   "description": "l'Église personnifiée ; le libellé ne redit ni « personified » ni les attributs habituels"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le triomphe de l'Église ou de la Religion (personnifiées)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "triumph",
+      "predicat": "lex:triumph"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "Church (or Religion)",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:church",
+        "lex:religion"
+       ]
+      }
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "triumph of the Church",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), triumph), ou([type(v(x1), church), type(v(x1), religion)]), role(v(e1), agent, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« or » : précision alternative_explicite ; le même Φ que des synonymes (union sur un référent), donc une seule lecture. Choix du rôle : le complément d'un nom d'action intransitif qui accomplit l'action est agent (5.6). Le guide ne règle pas le départage « or » / synonymes (3.2)."
+}

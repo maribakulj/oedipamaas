@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ef9bb669",
+  "notation": "46B51",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "transaction, opération monétaire",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« dealing in money » : un seul terme pour deux (3.2, source 1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46B5",
+   "mots": "organisation du commerce et des finances",
+   "description": "le domaine du commerce et des finances, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une transaction monétaire, ou opération monétaire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "transaction, opération monétaire",
+      "predicat": {
+       "union": [
+        "lex:transaction_monétaire",
+        "lex:opération_monétaire"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(e1), 'transaction_monétaire'), evenement(v(e1), 'opération_monétaire')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "une transaction quelconque, ou une opération monétaire",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« dealing in money » : un seul terme monétaire rend les deux mots français"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X sans son D13. D1 de synonymes (l'autre langue n'a qu'un terme). « monétaire » porte sur les deux termes : l'autre langue (« dealing in money ») exclut une transaction quelconque. « transaction » étant complet par lui-même, c'est un point de portée, non une ellipse (3.11, R-26). Un événement (noms d'action, 5.6), union de termes composés (5.2)."
+}

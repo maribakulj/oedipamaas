@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31AA4512",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/21d7f59d.json",
+  "empreinte": "a9df5db4066c4eaa2ce380c627b966725c3144826b5098b7f03d5b0f397c8741"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/21d7f59d/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/21d7f59d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "la figure humaine féminine est le même référent que les animaux (type et propriétés sur e1)",
+   "valeur_Y": "la figure humaine féminine est un référent séparé, sans lien",
+   "valeur_premiere": "un seul référent (type et propriétés sur les animaux)",
+   "decision": "un seul référent : les animaux à tête humaine sont la figure féminine",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« monsters ~ animals in general (of undetermined kind) - AA - female human figure » : la qualification porte sur le monstre",
+     "notation": "31AA451"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« monsters with animal head - AA - female human figure » : le monstre est la figure féminine",
+     "notation": "31AA4511"
+    }
+   ],
+   "motif": "4.10 : Φ conjoint la base et la qualification, rattachée au référent que fixe le parent qualifié ; 31AA451 fait du monstre la figure féminine. Un référent séparé sans lien est la lecture que cette source exclut (exemple « brigandage - GG - femme »).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/21d7f59d.json",
+ "regles_creees": []
+}

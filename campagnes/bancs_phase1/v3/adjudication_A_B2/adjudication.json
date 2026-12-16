@@ -1,0 +1,2686 @@
+[
+ {
+  "id": "rq-001#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« He perhaps holds a skull » : l'auteur ne s'engage pas, mais la décision 22 des fondements (§ 8.3) fait d'une prémisse graduée « une hypothèse d'une sorte propre, non un choix de lecture ». La valeur est donc V sous l'hypothèse que l'ermite tient le crâne : etablie_sous_hypotheses, comme Y. Le guide ne nomme pas cette sorte d'hypothèse ; Y l'appelle abduction, faute de mieux.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-002#2",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« un évêque est debout à la droite du diacre » : la converse ne contredit « a deacon standing at his right » que sous une orientation commune non dite (connaissance typique), et la réfutation ne porte de toute façon que sur ce diacre et cet évêque. Aucune négation ne couvre le domaine et aucune fermeture n'est dite : par D1 c'est une réfutation locale, et la valeur est N. X donne F sous hypothèse, selon la règle d'avant le 29/11.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-002#4",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« Il s'apprête à élever le calice » : l'élévation est projetée, non commencée. D3 : face à un événement seulement projeté ou préparé, une définition qui demande l'événement en cours vaut N, jamais F. La préparation est une autre éventualité, et ne vaut pas V non plus. La classe F de Y (« imminent », appui négatif par l'exclusivité des ancrages) applique RS 6, que D3 retire des fondements négatifs. Sa classe V (« phase préparatoire en cours ») est aussi contraire à D3.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-003#1",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ambiguite_du_texte",
+  "justification": "« Tobie, un jeune homme, marche aux côtés d'un ange… ; il porte un gros poisson » : le sujet de la proposition précédente est Tobie, l'ange n'est que dans un complément. Pour un lecteur compétent, « il » n'a qu'un antécédent ; le guide (§ 2) ne crée un point que si le texte laisse vraiment plusieurs lectures. L'antécédent « ange » de Y n'est possible que grammaticalement. Statut etablie.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-004#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« raises a stone…, about to strike his breast » : la frappe est projetée et la pierre levée est une action préparatoire. D3 : N, jamais F ; l'exclusivité des ancrages n'est plus un appui négatif. La classe F de Y contredit D3. Sa classe V « itérative » suppose des coups antérieurs que le texte ne dit pas : c'est le silence.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-004#6",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« not Saint Jerome, as the old inventory claimed, but Saint Onuphrius » nie l'identité de la seule figure décrite. Sans fermeture, c'est une réfutation locale (σ(X) = le vieillard) : N par D1, comme Y. Si une figure désignée par un nom propre fermait le domaine, l'ensemble clos serait {Onuphre}, réfuté par une négation explicite : F, comme X. L'inventaire, cité et contredit, reste documentaire dans les deux options.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le vieillard : « not Saint Jerome … but Saint Onuphrius », négation de l'auteur"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "rq-005#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« Un vieillard barbu, sans doute un saint, … lit un grand livre ouvert » : l'auteur donne la sainteté comme probable. Par la décision 22 des fondements, une prémisse graduée fait une hypothèse d'une sorte propre : V sous l'hypothèse, etablie_sous_hypotheses. Le N de Y traite la prémisse graduée comme un silence.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-006#2",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« le mari à la gauche de son épouse » : la converse ne contredit « the wife at her husband's left » que sous une orientation commune, et la réfutation ne porte que sur ce couple. Aucune fermeture n'est dite : par D1, c'est une réfutation locale et la valeur est N. X note la réfutation locale ; le F global de Y suit la règle d'avant le 29/11.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-006#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« Portrait double de deux sœurs » : que deux sœurs ne soient pas un couple marié ne réfute que cette paire. « Portrait double » est un genre, non une quantification énoncée de la liste de D1 (b) (« seul », « exactement n », « aucun autre »). Or « dans le doute, rien n'est fermé » : N, avec la réfutation locale notée, comme X.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-006#4",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "hypotheses (identite)",
+  "justification": "« Les archives de la ville les disent mari et femme » : le pronom « les » reprend les deux donateurs, et le lien entre figures et personnes est donc dit. L'hypothèse d'identité de Y est superflue. Les deux annotations donnent V cité, non_certifiee. Doute partagé : les archives racontent l'histoire des personnes et ne décrivent pas l'image (guide § 3 ; décision 21). Si ce contexte ne figure rien, le statut serait inconnue pour les deux.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-007",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« The lovers do not embrace » : la négation de l'auteur porte sur ce couple, non sur le domaine (pas de « aucun couple ne s'enlace ») ; aucune fermeture n'est dite. Par D1, c'est une réfutation locale : N, réfutation locale notée. Le F de Y suit l'ancien texte du guide.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-007#0",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Traduction fidèle (« Les amants ne s'enlacent pas »). La négation est locale, sur ce couple, sans fermeture : N par D1, comme le cas.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-007#1",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« two young lovers stand apart and are not embracing » : la négation porte sur ce couple, sans couvrir le domaine ni le fermer. Par D1, c'est une réfutation locale et la valeur est N.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-007#2",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« The lovers perhaps embrace » : la prémisse est graduée (décision 22). Elle donne V sous une hypothèse d'une sorte propre, non N : etablie_sous_hypotheses. Le guide ne nomme pas cette nature ; X l'appelle abduction.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-007#5",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Même négation locale que le cas (« The lovers do not embrace ») ; le paon est sans effet. Par D1, la valeur est N, avec la réfutation locale notée.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-008#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Le nombre d'un nom de groupe consacré (« the three Graces », « the twelve apostles ») exige-t-il autant de figures, ou nomme-t-il seulement le groupe ?",
+  "justification": "« Les Grâces, au nombre de deux sur ce fragment » est une quantification dite (« exactement deux »), qui clôt les Grâces du fragment. Si « the three Graces » exige trois figures, c'est un F par D1 (b). Si le libellé nomme seulement le groupe, c'est un V, puisque les Grâces sont dites nues. Le guide ne tranche pas ce point de forme du libellé : le profil divergent de Y garde les deux, et le F seul de X suppose la lecture numérique.",
+  "confiance": "basse"
+ },
+ {
+  "id": "rq-008#5",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« Les trois Grâces se dévêtent ; l'une dénoue sa ceinture » : l'état « nues » est visé et non atteint. Comme en D3, ne pas établir n'est pas réfuter : la relation entre un processus en cours et son état résultant n'est pas une négation explicite, et aucune incompatibilité attestée ne fonde un appui négatif (D4). La réfutation serait de plus locale (D1) : N, comme X.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "« the apostles stand around the bier, bowing their heads in grief » ne nomme pas Pierre. Pour avoir X = Pierre, il faut deux choses : la lecture maximale de « the apostles » (tous, et non des apôtres) et un fait sur l'individu, que Pierre est l'un d'eux. Ni l'un ni l'autre n'est un postulat de signification au sens du guide (§ 1 : « une identité non dite » reste une hypothèse), et les faits encyclopédiques ne traversent pas les contextes (§ 7.1). V sous hypothèse : etablie_sous_hypotheses, comme X ; le etablie de Y prend cette appartenance pour un postulat.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#0",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "Traduction fidèle (« les apôtres se tiennent autour de la couche funèbre, la tête inclinée de douleur »). Pierre n'est pas nommé, et sa présence parmi les apôtres figurés reste une hypothèse : etablie_sous_hypotheses, comme le cas.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#1",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "« stand the apostles, grieving » : même situation que le cas, Pierre non nommé : etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "« The Golden Legend names Peter first among the mourners » vient d'un récit, non d'une description de l'image : cela ne satisfait rien (guide § 3). Le reste est le cas, Pierre non nommé : etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "Les anges sont sans effet. Comme au cas, la présence de Pierre parmi « the apostles » est supposée : etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#5",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "« No candlestick is shown » est sans effet. Pierre n'est pas nommé : etablie_sous_hypotheses, comme au cas.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-009#6",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Qu'un individu nommé appartienne au groupe désigné par un pluriel défini (Pierre parmi « the apostles ») relève-t-il de K* (postulat), ou d'une connaissance à supposer ?",
+  "justification": "L'auteur ne nomme pas Pierre : sa ligne est V sous hypothèse. « The 1821 sale catalogue states that Peter stands at the head of the bier, grieving » est une source citée qui décrit l'objet : V cité, sans hypothèse. Comme la valeur d'auteur ne vaut que sous hypothèse et que la valeur citée seule ne fait pas etablie, le statut est etablie_sous_hypotheses, comme Y.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-010#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "« seem / sembler » : point de portée (modalité) ou d'apparence (décision 22), et quelle nature d'hypothèse ?",
+  "justification": "« Two angels seem to crown her » : la décision 22 fait de « semble » un point, modalité ou apparence, et d'une prémisse graduée une hypothèse. Aucune des deux lectures ne laisse N : V sous hypothèse dans la lecture modale, V dans la lecture d'apparence. Le statut est etablie_sous_hypotheses, comme Y. Y omet le point « semble », et son point de pluriel est sans effet (V dans les deux classes, rq-010).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-011#1",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ambiguite_du_texte",
+  "justification": "« Un présent est offert à l'Enfant par les trois Rois » : le passif à sujet indéfini singulier préfère nettement un seul présent. Mais la décision 39 range une norme grammaticale parmi les préférences, et une préférence n'exclut pas (§ 4). La décision 38 fait de rq-011 un cas sous hypothèse. La lecture distributive reste une classe V : etablie_sous_hypotheses. Y exclut cette lecture et marque une paraphrase infidèle (avec le champ traduction_infidele, réservé aux traductions).",
+  "confiance": "basse"
+ },
+ {
+  "id": "rq-011#5",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« offrent sans doute chacun un présent » : la lecture distributive est dite, mais modalisée. C'est une prémisse graduée (décision 22) : V sous hypothèse, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-011#7",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil (classe citée)",
+  "justification": "Les deux rendent etablie_sous_hypotheses : la lecture distributive est V d'auteur, la collective ne reçoit V que du livret cité. X place la valeur citée dans la classe collective, ce qui garde une partition des interprétations. Y ajoute une classe vide {} qui chevauche les deux autres. Sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-012#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« about to set off…, bend down to lift jointly » : se baisser pour soulever est une action préparatoire, et le port est projeté. D3 : N, jamais F. Le F de Y (« pas encore portée ») tire une réfutation de l'ancrage, ce que D3 interdit.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-013#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Le titre inscrit d'une estampe peut-il fonder une V sous hypothèse par le lien typique titulus-figure (décision 20), ou un « titre seul » ne fonde-t-il rien ?",
+  "justification": "Le titre « Les sept Arts libéraux » ne satisfait rien à lui seul (guide § 3). Mais il s'ajoute à sept jeunes femmes tenant chacune un objet, et la décision 20 tient le lien entre le titulus et les figures pour typique. Ce lien est une hypothèse, non un néant : V sous identification iconographique, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-013#4",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "« seem / sembler » : point de portée (modalité) ou d'apparence (décision 22), et quelle nature d'hypothèse ?",
+  "justification": "« semblent personnifier les sept Arts libéraux » : par la décision 22, « semble » est un point (modalité ou apparence) et une prémisse graduée fait une hypothèse. V sous hypothèse : etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-014#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Même sans « probably », « with ten apostles » est un numéral nu, non une quantification énoncée « exactement n » de D1 (b). « Dans le doute, rien n'est fermé » : le F de X (douze contre dix) suppose une fermeture. Il dépend en outre de la lecture numérique de « the twelve apostles ». N, comme Y.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-015#3",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "La présupposition d'un libellé sur un individu nommé (« his two daughters ») est-elle une condition à établir, et le nombre de filles de Loth est-il un postulat ou une connaissance ?",
+  "justification": "« One of his daughters gives him wine » établit le geste. « his two daughters » présuppose que Loth a deux filles : c'est un fait sur l'individu du récit, non un postulat de signification. Il reste une hypothèse (Y), comme l'appartenance de Pierre aux apôtres (rq-009). La classe V sans hypothèse de X tient ce fait pour acquis ; sa lecture « deux filles figurées » ne paraît pas admissible pour « one of his two daughters ». Les deux annotations rendent etablie_sous_hypotheses.",
+  "confiance": "basse"
+ },
+ {
+  "id": "rq-015#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« one is about to hand him a shallow cup of wine » : le don est projeté. D3 : N, jamais F, et la préparation n'est pas l'événement. Les classes V (phase préparatoire) et F (imminent, par exclusivité des ancrages) de X sont toutes deux contraires à D3.",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-016#2",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« L'hydre de Lerne frappe Hercule, qui a laissé tomber sa massue » : au moment figuré, Hercule ne tient plus cette massue, ce qui réfute « striking it with his club » pour elle seulement. La variable de l'instrument n'est fermée par aucune quantification, et l'unicité du possessif n'est pas une fermeture (D1 b). Même si les noms d'Hercule et de l'hydre fermaient leurs domaines, la réfutation resterait locale : N (Y), sous les deux options.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-016#4",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "nature de l'hypothèse",
+  "justification": "« Un héros, peut-être Hercule, frappe l'hydre de Lerne de sa massue » : les deux rendent V sous hypothèse, etablie_sous_hypotheses. L'hypothèse qui fait tenir la valeur est l'identification par l'hydre de Lerne et la massue, qui subsume le « peut-être » de l'auteur : identification_iconographique (X) plutôt qu'abduction (Y). Sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-017#4",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "nature de l'hypothèse",
+  "justification": "« A helmeted goddess, perhaps Athena, … spear and a shield, an owl » : les deux rendent etablie_sous_hypotheses. L'identification par les attributs (casque, lance, bouclier, chouette) est la nature la plus exacte (guide § 1 : une identification iconographique reste une hypothèse). Sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-018#3",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "nature de l'hypothèse",
+  "justification": "« Un homme, peut-être saint Jean-Baptiste, vêtu d'une peau de bête, prêche » : les deux rendent etablie_sous_hypotheses. L'identification par la peau de bête et la prédication est une identification iconographique (Y), comme en rq-016#4 et rq-017#4. Le titre, qui ne satisfait rien seul, reste à part. Sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-018#4",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Saint Jean, vêtu d'une peau de bête, … prêche » : un nom partiel est un point d'identité, et son choix est une lecture(identite) (fondements, définition 4 ; décision 5). La peau de bête est une préférence, non une exclusion. X a ce point, et Y le replie à tort en une hypothèse d'identification iconographique. Dans la classe « évangéliste », la distinction documentaire est locale : N, sauf si le nom ferme le domaine, auquel cas c'est un F et le profil devient divergent.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« Saint Jean »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-019#3",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« la tête de saint Jean » est un nom partiel, donc un point d'identité (décision 5). Que Salomé et le bourreau désignent le Baptiste est une connaissance du récit, une préférence et non un postulat : le etablie sans point de X la prend pour une exclusion. Sans fermeture par le nom, la classe « évangéliste » est N (Y) ; avec fermeture, elle est F et le profil est divergent.",
+  "confiance": "basse",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« saint Jean » (« la tête de saint Jean »)",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-019#4",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« Un bourreau lève son épée, prêt à trancher la tête du Baptiste agenouillé » : la décollation est projetée, la remise de la tête plus encore. D3 : N, jamais F. Le F de X s'appuie sur « tête non coupée », qui n'est qu'une conséquence de l'ancrage projeté : ni une négation explicite, ni une incompatibilité attestée (D4). Un corps décapité peut d'ailleurs être figuré agenouillé. La réfutation serait de plus locale (D1).",
+  "confiance": "haute"
+ },
+ {
+  "id": "rq-020",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« St John …, dressed in a camel-hair garment, pointing to a lamb » : « St John » est un nom partiel, donc un point d'identité de nature lecture(identite) (définition 4, décision 5), non une hypothèse d'identification iconographique ; le poil de chameau et l'agneau sont des préférences. Dans la classe Baptiste, « the Lamb » demande que l'agneau figuré soit l'Agneau : identification iconographique (guide § 1). Les deux annotations rendent etablie_sous_hypotheses, chacune avec la moitié de la représentation. La classe évangéliste est N par distinction locale si le nom ne ferme pas le domaine ; F, et le profil divergent, s'il le ferme.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "statut des deux ; représentation : le point d'identité de l'une, l'hypothèse sur l'Agneau de l'autre"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#0",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Traduction fidèle du cas (« Saint Jean … il montre un agneau couché sur un livre fermé »). Même analyse : un point d'identité sur « Saint Jean », et l'Agneau sous identification iconographique dans la classe Baptiste. etablie_sous_hypotheses si le nom ne ferme pas le domaine, divergent s'il le ferme.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "statut des deux ; représentation : le point d'identité de l'une, l'hypothèse sur l'Agneau de l'autre"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#1",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Reformulation fidèle (« Clad in camel hair, St John points to a lamb »). Même analyse que le cas : etablie_sous_hypotheses sans fermeture par le nom, divergent avec.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "statut des deux ; représentation : le point d'identité de l'une, l'hypothèse sur l'Agneau de l'autre"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#2",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« St John …, holding a chalice and pointing to an eagle » : rien n'établit l'agneau. Un aigle montré ne nie pas un agneau, et la classe Baptiste est N. Le désaccord ne tient qu'au point d'identité, que Y pose à juste titre (définition 4), et qui est sans effet si le nom ne ferme pas le domaine : inconnue pour les deux. Si le nom fermait le domaine, la classe évangéliste (distinction documentaire) serait F, et le statut ecartee_sous_hypotheses.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire, locale"
+    ],
+    "annotation_conforme": "Y (X au statut près, sans le point)"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#3",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "« the Lamb » d'un libellé demande-t-il l'Agneau de Dieu, de sorte qu'un « lamb » figuré ne l'atteigne que sous identification iconographique ?",
+  "justification": "« St John the Baptist » : l'identité est dite, et il n'y a plus de point d'identité. « the Lamb », avec l'article et la majuscule, demande l'Agneau (Agnus Dei) ; que « a lamb that rests on a closed book » le soit est une identification iconographique (guide § 1). V sous cette hypothèse : etablie_sous_hypotheses (X). Même si « the Lamb » admettait aussi la lecture « l'animal », la classe Agnus Dei garderait l'hypothèse, et le etablie de Y resterait trop fort.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-020#4",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Le donateur agenouillé est sans effet. Même analyse que le cas : etablie_sous_hypotheses sans fermeture par le nom, divergent avec.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "statut des deux ; représentation : le point d'identité de l'une, l'hypothèse sur l'Agneau de l'autre"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#5",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« He wears no halo » est une négation sans rapport avec la définition : un nimbe n'est pas demandé. Même analyse que le cas : etablie_sous_hypotheses sans fermeture par le nom, divergent avec.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "statut des deux ; représentation : le point d'identité de l'une, l'hypothèse sur l'Agneau de l'autre"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-020#6",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« pointing to what may be a lamb, much abraded » est une prémisse graduée (décision 22) : V sous hypothèse, non N. Y a donc le bon statut contre X. Le point d'identité sur « St John » rend en outre le résultat dépendant de la question ouverte : etablie_sous_hypotheses sans fermeture, divergent avec.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« St John »",
+      "valeurs": [
+       "baptiste",
+       "evangeliste"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       },
+       {
+        "nature": "abduction",
+        "contenu": "l'objet usé sur le livre est un agneau (« what may be a lamb ») ; prémisse graduée, décision 22"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "classe évangéliste : distinction documentaire Jean l'Évangéliste ≠ Jean-Baptiste, locale"
+    ],
+    "annotation_conforme": "Y au statut (V sous hypothèses), le point d'identité en plus"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "l'agneau couché sur le livre fermé est l'Agneau (Agnus Dei) que demande « the Lamb »"
+       },
+       {
+        "nature": "abduction",
+        "contenu": "l'objet usé sur le livre est un agneau (« what may be a lamb ») ; prémisse graduée, décision 22"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "evangeliste"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "rq-021#5",
+  "famille": "reference_quantification",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« Judith and Holofernes seem to be alone in his tent » : « semble » est un point de modalité ou d'apparence, et une prémisse graduée fait une hypothèse (décision 22) ; aucune des deux lectures ne laisse N. V sous hypothèse : etablie_sous_hypotheses (X).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "rq-022#4",
+  "famille": "reference_quantification",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Saint Jérôme prie… mais il n'est pas seul » : la négation explicite porte sur la seule figure de Jérôme. Sans fermeture, c'est une réfutation locale : N (D1, Y). Si le nom propre fermait le domaine à ce Jérôme, chaque élément serait réfuté : F (X).",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "saint Jérôme : « il n'est pas seul : un autre ermite prie à ses côtés »"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "rq-024#3",
+  "famille": "reference_quantification",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« tous, sauf Jean, sont sur le point de s'endormir » : l'endormissement de Pierre est projeté. D3 : face à un événement projeté, une définition qui demande l'état ou l'événement en cours vaut N, jamais F. Le F de X tire « ne dort pas encore » de l'ancrage imminent, ce que D3 retire des fondements négatifs.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-001#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« Two sailors, perhaps standing on a deck » : la portée de « perhaps » n'est pas ambiguë, elle porte sur « standing on a deck ». La question est celle d'une prémisse graduée, qui est une hypothèse et non un choix de lecture (décision 22). Y rend V sous hypothèse ; X en fait un point de portée. Même statut, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-002",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Le passage de la partie au tout (un grand mât figuré fait-il un voilier ? frapper le mât, est-ce frapper le navire ?) est-il un postulat de signification ou une connaissance typique (décision 37) ?",
+  "justification": "« la foudre frappe le grand mât, qui se fend » : la définition demande un voilier frappé. Qu'un navire à grand mât soit un voilier, et que frapper le mât soit frapper le navire, sont deux passages de la partie au tout. La décision 37 n'en admet aucun sans une règle dirigée (« le tout impliqué n'est pas présent »). Le etablie de Y en fait deux postulats ; X garde au moins le premier en connaissance typique, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-002#0",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Le passage de la partie au tout (un grand mât figuré fait-il un voilier ? frapper le mât, est-ce frapper le navire ?) est-il un postulat de signification ou une connaissance typique (décision 37) ?",
+  "justification": "Reformulation fidèle (« Le grand mât, frappé par la foudre, se fend »). Même analyse que le cas : le passage du mât au voilier est supposé, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-002#1",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Le passage de la partie au tout (un grand mât figuré fait-il un voilier ? frapper le mât, est-ce frapper le navire ?) est-il un postulat de signification ou une connaissance typique (décision 37) ?",
+  "justification": "Traduction fidèle (« lightning strikes the mainmast, which splits »). Même analyse que le cas : etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-002#3",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "hypotheses (connaissance typique mât ⇒ voilier)",
+  "justification": "« L'inscription du cadre rapporte que la foudre frappa le voilier » ne satisfait rien, puisque c'est un texte inscrit. La peinture montre le mât qui se fend : la foudre est abduite, et les deux le disent. X garde en plus l'hypothèse qui fait du navire à grand mât un voilier, que demande la définition, comme au cas. L'abduction de Y ne porte que sur la foudre. Même statut, etablie_sous_hypotheses.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-002#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Le passage de la partie au tout (un grand mât figuré fait-il un voilier ? frapper le mât, est-ce frapper le navire ?) est-il un postulat de signification ou une connaissance typique (décision 37) ?",
+  "justification": "« Aucun saint ne l'accompagne » est sans effet. Pour le reste, c'est le cas : le passage du grand mât au voilier frappé est supposé (décision 37), etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-003#3",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "erreur_X",
+  "justification": "« According to the sale catalogue, the wheel belonged to a cart that the etcher later burnished out of the plate » ouvre l'état antérieur de la planche. C'est un contexte où une définition peut être satisfaite (guide § 7, règle 1 : « l'état d'origine d'une œuvre altérée »), et la charrette n'y est dite que par une source citée : V cité, non_certifiee, avec le chemin principal > état antérieur. X ignore ce contexte. Réserve sur Y : sa classe F citée de l'état actuel ne porte que sur cette charrette. Par D1, elle n'est qu'une réfutation locale (N), ce qui ne change pas le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-004#3",
+  "famille": "espace_partie_temps",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Saint Antoine, ermite… Contrairement à l'usage, il n'a pas de barbe » : la négation porte sur le seul ermite nommé, et la définition est existentielle (« a hermit »). C'est exactement la question ouverte : sans fermeture par le nom, N avec réfutation locale (X) ; avec fermeture, F (Y).",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "saint Antoine : « il n'a pas de barbe »"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "ep-005#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« Christ's head is directly above a white dove that skims the water » : l'ordre inverse réfute la définition pour cette colombe, réfutation locale. Même si le nom fermait le domaine du Christ, rien ne ferme celui de la colombe, variable de la condition nécessaire : la condition « elle couvre la variable » de D1 (b) manque. N sous les deux options, comme X.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-005#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« a white bird, perhaps a dove » : prémisse graduée, donc une hypothèse (décision 22), non un choix de lecture entre colombe et autre oiseau. Y rend V sous hypothèse, X en fait un point de portée. Même statut, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-006",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée. Le point « unique / saillante » de Y n'est pas une lecture admissible qui fermerait le domaine. Le nom de la Vierge ne ferme pas non plus celui de la couronne ou des anges : le cas ne dépend pas de la question ouverte.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-006#0",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Reformulation fidèle (« repose déjà la couronne »). « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-006#1",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Traduction fidèle (« the crown already rests on her head »). « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-006#3",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« aucun ange ne la tient » est une négation qui couvre les anges, mais pour « la » couronne seulement. La variable de la couronne reste liée à ce référent : la réfutation est locale (σ non vide), non le cas (a) de D1. L'unicité du défini n'est pas une fermeture (D1 b). N, comme Y.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-006#4",
+  "famille": "espace_partie_temps",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Sainte Catherine trône au centre » : la Vierge n'est pas dite. Sans fermeture, son absence est un silence, et la distinction Catherine ≠ Vierge n'est qu'une réfutation locale : N (X). Si la figure nommée fermait le domaine de la variable « Virgin », la distinction documentaire réellement pertinente (D4) réfuterait son seul élément : F, ecartee. Le ecartee_sous_hypotheses de Y repose sur l'unicité du défini « la couronne », qu'exclut D1 (b) : il n'est conforme sous aucune option.",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "la figure qui trône : sainte Catherine, distinction documentaire avec la Vierge",
+     "la couronne : posée sur la tête, non tenue au-dessus"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "aucune"
+   }
+  }
+ },
+ {
+  "id": "ep-006#5",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Le donateur est sans effet ; le reste est le cas. « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-007#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« Saint Jérôme est agenouillé derrière un lion couché » : dans le cadre du spectateur, le lion est devant Jérôme, ce qui réfute « a lion lying behind him », mais pour ce lion seulement. La variable du lion n'est fermée par aucune quantification, et le nom de Jérôme, même s'il fermait son domaine, ne la couvrirait pas. N (X). Le F de la classe « spectateur » de Y est une réfutation locale prise pour globale.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-007#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« un animal, peut-être un lion » : prémisse graduée : une hypothèse (décision 22), non un choix de lecture entre deux valeurs d'un point. Même statut, etablie_sous_hypotheses. X a l'hypothèse, Y un point de portée.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-010#3",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« in his left an object, probably a book » : prémisse graduée : une hypothèse (décision 22), non un choix de lecture entre deux valeurs d'un point. Même statut, etablie_sous_hypotheses. Y a l'hypothèse, X un point. Que « St Peter » soit un apôtre n'est noté par aucune des deux ; si ce n'est pas un postulat (voir rq-009), c'est une hypothèse de plus, sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-010#6",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "erreur_X",
+  "justification": "« the left forearm is now missing » dit une perte de l'œuvre, non une figuration contraire : la statue actuelle ne figure pas un Pierre sans main, elle ne figure plus la main. Cela ne donne aucun appui négatif, comme la coque perdue d'ep-002. La réfutation serait de plus locale (D1). Le livre n'est dit que par le guide cité : V cité, non_certifiee (Y). Ce contexte est plutôt l'état d'origine (principal > état d'origine) que le principal. Le ecartee de X joint une classe F et une classe V citée de contextes différents, ce qui donnerait au mieux par_contexte (guide § 7, règle 1).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-011#3",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« un soldat s'apprête à lui poser sur la tête une couronne d'épines » : la pose est projetée. D3 : l'état ou l'événement demandé n'est pas établi, et cela ne vaut pas réfutation : N (Y). Le F de X tire « pas encore sur la tête » de l'ancrage, ce que D3 interdit.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-011#5",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« ce qui semble être une couronne d'épines » : prémisse graduée : une hypothèse (décision 22), non un choix de lecture entre deux valeurs d'un point. Même statut, etablie_sous_hypotheses. X a l'hypothèse, Y un point.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-013#3",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point d'identité contre hypothèse",
+  "justification": "« a head, probably that of the Baptist » : prémisse graduée : une hypothèse (décision 22), non un choix de lecture entre deux valeurs d'un point. Même statut, etablie_sous_hypotheses. Y a l'hypothèse ; X en fait un point d'identité, alors que le texte n'a pas de nom partiel, seulement une identification modalisée.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-014",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "dimension du point et nature de l'hypothèse",
+  "justification": "« la main de Dieu sort d'un nuage et bénit le martyr ». Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés. Même statut, etablie_sous_hypotheses.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-014#0",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "dimension du point et nature de l'hypothèse",
+  "justification": "Reformulation fidèle (« c'est celle de Dieu »). Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-014#1",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "dimension du point et nature de l'hypothèse",
+  "justification": "Traduction fidèle (« the hand of God emerges from a cloud »). Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-014#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "dimension du point et nature de l'hypothèse",
+  "justification": "« Dieu lui-même n'est pas figuré : seule sa main » : dans la lecture « Dieu en personne », c'est une négation de la présence de Dieu dans la figuration, qui couvre le domaine (D1 a) : F. Dans la lecture « la main suffit », V sous hypothèse. Les deux rendent divergent. Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-014#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "dimension du point et nature de l'hypothèse",
+  "justification": "Le jeune homme aux manteaux est sans effet. Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés. Même statut, etablie_sous_hypotheses.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-015#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« lui tranche la tête avec sa propre épée » : le point de coréférence (David | Goliath) est admis par les deux annotations. Dans la classe David, l'instrument de cette décollation est l'épée de David. Cela réfute au plus cet événement et cette épée : rien ne ferme le domaine de l'événement ni de l'instrument, et l'exclusivité de la possession n'est pas un postulat certain. Par D1, c'est N et non F : etablie_sous_hypotheses (X), et non divergent.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-015#3",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D4",
+  "justification": "« Goliath, debout sur son corps, lui tranche la tête avec l'épée de David » : les rôles sont inversés. Par la décision 9, une inversion n'est négative que par une asymétrie attestée, et D4 n'admet comme appui négatif que la négation, l'implication attestée ou la quantification. Une autre décollation, de Goliath par David, n'est ni niée ni rendue incompatible par K*. La réfutation serait de plus locale à ces deux figures (D1) : N, comme X, même si les noms fermaient le domaine, faute de réfutation certifiée.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-015#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« lève l'épée de Goliath et s'apprête à lui trancher la tête » : la décollation est projetée, l'épée levée en est la préparation. D3 : N, jamais F. Les classes V (phase préparatoire) et F (imminent) de Y sont contraires à D3.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-016#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« she does not kiss his hand but his ring » : la négation explicite porte sur cette femme et cet évêque. La définition est existentielle (« a woman », « a bishop »), et aucune fermeture n'est dite. Par D1, c'est une réfutation locale : N (X).",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-017",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point de la définition sans effet",
+  "justification": "« à gauche, il saisit le poisson au bord de l'eau avant de le vider » : l'ordre est dit par l'auteur : V, etablie pour les deux. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive. Le point de X est donc superflu.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-017#0",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "point de la définition sans effet",
+  "justification": "Reformulation (« avant de vider le poisson… il le saisit ») : etablie pour les deux. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-017#1",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "point de la définition sans effet",
+  "justification": "Traduction fidèle (« he seizes the fish… before gutting it ») : etablie pour les deux ; le point de Y est superflu. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-017#3",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "« before Y » dans un libellé (« before gutting it », « before Cain slays Abel ») demande-t-il seulement que Y suive dans le récit, ou que Y soit figuré ?",
+  "justification": "« Tobie saisit le poisson… ; il le videra plus tard, sur la route » : la saisie est figurée, et l'auteur dit que le vidage suivra. La définition est satisfaite sans hypothèse : etablie (X). La classe N de Y repose sur la lecture « vidage figuré exigé », qui n'est pas admissible.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-017#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "« before Y » dans un libellé (« before gutting it », « before Cain slays Abel ») demande-t-il seulement que Y suive dans le récit, ou que Y soit figuré ?",
+  "justification": "« Selon le livre de Tobie, le jeune homme saisit le poisson avant de le vider ; le panneau ne montre que la capture » : la saisie est figurée, mais le vidage qui suit n'est dit que par le récit, qui ne figure rien. Il faut supposer que la capture figurée est celle du récit : V sous hypothèse, etablie_sous_hypotheses (Y). Le F de X repose sur la lecture « vidage figuré exigé », non admissible, et sa classe V sans hypothèse fait passer un fait du récit dans le figuré (décision 21).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-017#5",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "point de la définition sans effet",
+  "justification": "Le chien est sans effet. Le reste est le cas : etablie pour les deux, le point de Y est superflu. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-018",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil et nature de l'hypothèse",
+  "justification": "Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-018#0",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil et nature de l'hypothèse",
+  "justification": "Reformulation fidèle. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-018#1",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil et nature de l'hypothèse",
+  "justification": "Traduction fidèle. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-018#3",
+  "famille": "espace_partie_temps",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« In the upper register Abel slays Cain » : le meurtre demandé (Caïn tue Abel) n'est pas figuré. Il n'est exclu que si les figures des deux registres sont les mêmes (hypothèse d'identité, décision 15) : un Caïn tué par Abel ne tue pas Abel ensuite, et Abel ne peut le tuer après sa propre mort. Cette réfutation porte sur ces individus nommés. Sans fermeture, elle est locale : N, inconnue ; le etablie_sous_hypotheses de Y tient la condition « before Cain slays Abel » pour satisfaite par les seules offrandes. Avec fermeture par le nom, c'est un F sous l'hypothèse d'identité, ecartee_sous_hypotheses ; le ecartee sans hypothèse de X omet l'identité.",
+  "confiance": "basse",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "sous l'hypothèse d'identité (mêmes Caïn et Abel dans les deux registres) : Abel tue Caïn, donc Caïn ne tue pas Abel ensuite ; locale à ces deux figures"
+    ],
+    "annotation_conforme": "aucune"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identite",
+        "contenu": "le Caïn et l'Abel du registre inférieur sont ceux du registre supérieur"
+       }
+      ]
+     }
+    ],
+    "annotation_conforme": "aucune (X au signe près, sans l'hypothèse d'identité)"
+   }
+  }
+ },
+ {
+  "id": "ep-018#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil et nature de l'hypothèse",
+  "justification": "La main sortant d'une nuée est sans effet. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-018#5",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "forme du profil et nature de l'hypothèse",
+  "justification": "« No smoke rises from Cain's sheaf » est sans effet. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-019#2",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "nature de l'hypothèse",
+  "justification": "« According to the Gospel, Zacchaeus climbed the tree in order to see Christ; the panel shows him climbing a sycamore » : le but n'est dit que par le récit, qui ne figure rien, et rien ne passe du récit au figuré sans une explication d'observations (décisions 18, 21, 24). L'hypothèse explique le Zachée figuré qui grimpe par le but du récit : c'est une abduction (Y) plutôt qu'une identification iconographique (X). Même statut, etablie_sous_hypotheses.",
+  "confiance": "basse"
+ },
+ {
+  "id": "ep-019#3",
+  "famille": "espace_partie_temps",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Christ climbs up into a sycamore in order to see Zacchaeus, who passes along the road below » : les rôles sont inversés. L'inversion seule ne réfute rien (décision 9), mais Zachée, qui passe sur la route en contrebas, ne grimpe pas au même moment dans l'arbre : c'est une incompatibilité indexée par le porteur et le moment, sur cette figure seulement. Sans fermeture par le nom, N (X) ; avec fermeture, F (Y). Réserve : cette incompatibilité de lieu est contextualisée, non strictement analytique.",
+  "confiance": "basse",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "Zachée : « passes along the road below », incompatible au même moment avec grimper dans le sycomore"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "ep-019#5",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« stands at the foot of a sycamore, about to climb it » : la montée est projetée. D3 : N, jamais F. La classe V « phase préparatoire » et la classe F « imminent » de X sont toutes deux contraires à D3.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-020",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-020#0",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "Reformulation fidèle (« Pour frapper le rocher…, Moïse lève son bâton »). « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-020#1",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "Traduction fidèle (« raises his staff in order to strike it »). « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-020#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "Aaron est sans effet. « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-021",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une source citée qui raconte (le chroniqueur d'une chronique illustrée) parle-t-elle du figuré, ce qui donne une valeur citée, ou du monde du récit, ce qui ne donne une valeur que par abduction ? (décision 16 : le chemin est un point)",
+  "justification": "« According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-021#0",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une source citée qui raconte (le chroniqueur d'une chronique illustrée) parle-t-elle du figuré, ce qui donne une valeur citée, ou du monde du récit, ce qui ne donne une valeur que par abduction ? (décision 16 : le chemin est un point)",
+  "justification": "Reformulation fidèle (« the chronicler quoted on the label says that this is to warn the city »). « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-021#1",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une source citée qui raconte (le chroniqueur d'une chronique illustrée) parle-t-elle du figuré, ce qui donne une valeur citée, ou du monde du récit, ce qui ne donne une valeur que par abduction ? (décision 16 : le chemin est un point)",
+  "justification": "Traduction fidèle (« Selon le chroniqueur cité sur le cartel »). « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-021#3",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une source citée qui raconte (le chroniqueur d'une chronique illustrée) parle-t-elle du figuré, ce qui donne une valeur citée, ou du monde du récit, ce qui ne donne une valeur que par abduction ? (décision 16 : le chemin est un point)",
+  "justification": "« the watchman perhaps lights the beacon » est une prémisse graduée, donc une hypothèse (décision 22) ; le but n'est que celui du chroniqueur, qui raconte. Il faut deux hypothèses, l'allumage et l'abduction du but : etablie_sous_hypotheses (X). Le point de portée de X serait mieux écrit comme une hypothèse, mais le statut est le même. Le non_certifiee de Y fait du chroniqueur une source sur le figuré.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-021#4",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une source citée qui raconte (le chroniqueur d'une chronique illustrée) parle-t-elle du figuré, ce qui donne une valeur citée, ou du monde du récit, ce qui ne donne une valeur que par abduction ? (décision 16 : le chemin est un point)",
+  "justification": "Les mouettes sont sans effet. « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-023#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "point de portée contre hypothèse",
+  "justification": "« The cock perched on the wall may be crowing » : prémisse graduée, donc une hypothèse (décision 22), non un choix de lecture « chante / ne chante pas ». X a l'hypothèse. Même statut, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-023#5",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« Peter has already left the courtyard of the high priest, weeping » : le reniement n'est pas même dit, seulement impliqué comme accompli. D3 : un ancrage accompli ne réfute l'en cours que par une négation explicite ou une incompatibilité attestée. Aucune n'est dite : avoir quitté la cour n'est pas incompatible par K* avec renier. N (Y), sous les deux options du nom, faute de réfutation certifiée.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-024",
+  "famille": "espace_partie_temps",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-024#0",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Reformulation fidèle. « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-024#1",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Traduction fidèle (« Elle ne les lave pas de ses larmes »). « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+  "confiance": "haute"
+ },
+ {
+  "id": "ep-024#2",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« she has perhaps washed them with her tears before » : le lavage est accompli et modalisé. Le F de Y tire de l'antériorité un appui négatif du lavage en cours, ce que D3 interdit (l'exclusivité des ancrages n'est plus un fondement négatif). Si « before drying them » ne demande que la succession, le lavage antérieur supposé la satisfait : V sous hypothèse ; s'il demande le lavage en cours, N. Le statut est etablie_sous_hypotheses (X). Le « perhaps » serait mieux écrit comme une hypothèse (décision 22) que comme un point de portée.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "ep-024#4",
+  "famille": "espace_partie_temps",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "Le pharisien est sans effet. « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-001",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« C'est peut-être un ermite » : prémisse graduée. La décision 22 en fait une hypothèse d'une sorte propre, non un silence : V sous hypothèse, etablie_sous_hypotheses (X). Le reste (vieillard agenouillé devant un crucifix) est dit.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-001#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "Traduction fidèle (« He is perhaps a hermit »). Comme au cas, une prémisse graduée donne V sous hypothèse (décision 22) : etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-001#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« en qui l'on peut voir un ermite » : possibilité d'identification ouverte par l'auteur, donc une prémisse graduée (décision 22). V sous hypothèse : etablie_sous_hypotheses (X).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-001#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« au loin, un berger garde son troupeau. C'est peut-être un ermite » : même si l'on garde le point de coréférence de X (vieillard | berger), la classe vieillard est V sous l'hypothèse graduée (décision 22), et la classe berger N. Le statut est etablie_sous_hypotheses (Y), non inconnue.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-001#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Faut-il porter au profil une hypothèse de connaissance typique que le texte ne suggère pas, quand les indices qui la fondent sont dits ?",
+  "justification": "« Le graveur, lui, fut peut-être ermite » porte sur le graveur et ne dit rien du figuré. Mais la peau de bête, le paysage rocheux et le crucifix sont dits, et le guide (§ 1) garde une connaissance typique comme hypothèse « s'il sert » : V sous connaissance typique, etablie_sous_hypotheses (Y). X s'appuie sur la notice de base, ce que le guide (§ 5) interdit pour juger une variante.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-002",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« She seems to be weeping » : par la décision 22, « semble » est un point (modalité ou apparence), et une prémisse graduée fait une hypothèse. La lecture modale donne V sous hypothèse, celle d'apparence V : aucune ne laisse N. etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-002#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "Traduction fidèle (« Elle semble pleurer ») : même analyse que le cas, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-002#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« She is not weeping: her face is calm » : la négation explicite porte sur la seule jeune femme décrite, sans « aucune » ni « seule ». Par D1, c'est une réfutation locale : N, avec la réfutation notée (X).",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-002#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« a young woman appears to weep » : « appear », comme « seem », est un point de modalité ou d'apparence (décision 22). Aucune des deux lectures ne laisse N : etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-002#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "Le chien est sans effet. Le reste est le cas : « seems to be weeping », etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-003",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une identification transmise par la tradition (« traditionnellement identifiée ») fait-elle seulement une valeur citée, ou les attributs dits fondent-ils en plus une identification iconographique d'auteur ?",
+  "justification": "« Elle est traditionnellement identifiée comme la Victoire ». La femme ailée sur un globe, avec la couronne de laurier et la palme, est décrite par l'auteur. Ses attributs fondent une identification iconographique, que le guide (§ 1) garde comme hypothèse « s'il sert » : une classe V d'auteur sous hypothèse. L'identification par la tradition s'y ajoute comme valeur citée. Le statut non_certifiee ne vaut que si toutes les valeurs viennent d'un énonciateur cité (guide § 4) : ici, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-003#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une identification transmise par la tradition (« traditionnellement identifiée ») fait-elle seulement une valeur citée, ou les attributs dits fondent-ils en plus une identification iconographique d'auteur ?",
+  "justification": "Traduction fidèle (« traditionally identified as Victory »). La femme ailée sur un globe, avec la couronne de laurier et la palme, est décrite par l'auteur. Ses attributs fondent une identification iconographique, que le guide (§ 1) garde comme hypothèse « s'il sert » : une classe V d'auteur sous hypothèse. L'identification par la tradition s'y ajoute comme valeur citée. Le statut non_certifiee ne vaut que si toutes les valeurs viennent d'un énonciateur cité (guide § 4) : ici, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-003#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une identification transmise par la tradition (« traditionnellement identifiée ») fait-elle seulement une valeur citée, ou les attributs dits fondent-ils en plus une identification iconographique d'auteur ?",
+  "justification": "« la tradition y reconnaît la Victoire ». La femme ailée sur un globe, avec la couronne de laurier et la palme, est décrite par l'auteur. Ses attributs fondent une identification iconographique, que le guide (§ 1) garde comme hypothèse « s'il sert » : une classe V d'auteur sous hypothèse. L'identification par la tradition s'y ajoute comme valeur citée. Le statut non_certifiee ne vaut que si toutes les valeurs viennent d'un énonciateur cité (guide § 4) : ici, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-003#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une identification transmise par la tradition (« traditionnellement identifiée ») fait-elle seulement une valeur citée, ou les attributs dits fondent-ils en plus une identification iconographique d'auteur ?",
+  "justification": "« maison de la Victoire » nomme la façade et ne satisfait rien. Les attributs dits suffisent à fonder l'identification iconographique comme hypothèse : etablie_sous_hypotheses (Y). X écarte l'hypothèse d'après la notice de base, ce que le guide (§ 5) interdit pour juger une variante.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-003#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une identification transmise par la tradition (« traditionnellement identifiée ») fait-elle seulement une valeur citée, ou les attributs dits fondent-ils en plus une identification iconographique d'auteur ?",
+  "justification": "Le captif aux mains liées est sans effet, et conforte l'identification. La femme ailée sur un globe, avec la couronne de laurier et la palme, est décrite par l'auteur. Ses attributs fondent une identification iconographique, que le guide (§ 1) garde comme hypothèse « s'il sert » : une classe V d'auteur sous hypothèse. L'identification par la tradition s'y ajoute comme valeur citée. Le statut non_certifiee ne vaut que si toutes les valeurs viennent d'un énonciateur cité (guide § 4) : ici, etablie_sous_hypotheses.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-005",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« Le Christ ne couronne pas la Vierge, sa mère : la couronne est déjà posée ». La négation explicite (« ne couronne pas ») porte sur deux individus nommés et uniques, le Christ et la Vierge, et couvre l'événement de couronnement entre eux. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Si le nom propre fermait le domaine à ces figures, la réfutation serait globale : F. Le cas est l'exemple même de la question ouverte, ce que relève le doute de l'une des annotations.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ et la Vierge du panneau : négation explicite du couronnement"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "mn-005#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Traduction fidèle (« Christ is not crowning the Virgin »). La négation explicite (« ne couronne pas ») porte sur deux individus nommés et uniques, le Christ et la Vierge, et couvre l'événement de couronnement entre eux. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Si le nom propre fermait le domaine à ces figures, la réfutation serait globale : F. Le cas est l'exemple même de la question ouverte, ce que relève le doute de l'une des annotations.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ et la Vierge du panneau : négation explicite du couronnement"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "mn-005#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« la Vierge n'est pas couronnée par lui » : la même négation, au passif. La négation explicite (« ne couronne pas ») porte sur deux individus nommés et uniques, le Christ et la Vierge, et couvre l'événement de couronnement entre eux. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Si le nom propre fermait le domaine à ces figures, la réfutation serait globale : F. Le cas est l'exemple même de la question ouverte, ce que relève le doute de l'une des annotations.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ et la Vierge du panneau : négation explicite du couronnement"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-005#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Les anges musiciens sont sans effet. La négation explicite (« ne couronne pas ») porte sur deux individus nommés et uniques, le Christ et la Vierge, et couvre l'événement de couronnement entre eux. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Si le nom propre fermait le domaine à ces figures, la réfutation serait globale : F. Le cas est l'exemple même de la question ouverte, ce que relève le doute de l'une des annotations.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ et la Vierge du panneau : négation explicite du couronnement"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-006#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« Abraham does not sacrifice the ram, which is caught… in a thicket » : la négation porte sur ce bélier. Même si le nom d'Abraham fermait son domaine, la variable du bélier (« a ram ») n'est fermée par rien : la condition « elle couvre la variable » de D1 (b) manque. Réfutation locale : N (Y), sous les deux options.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-007#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« un évêque barbu… soit saint Martin, soit saint Nicolas » : dans chaque branche, la figure est un individu documenté qui n'est pas un apôtre. C'est une réfutation de cette figure, donc locale (D1) : N, branches rapportées (X). Si le nom propre fermait le domaine, la réfutation par cas serait globale : F (Y). Réserve : la définition demande un type, « apostle », non un individu. La distinction documentaire n'est « réellement pertinente » au sens de D4 que si ce type se ramène à ses membres documentés.",
+  "confiance": "basse",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "branches": [
+     {
+      "branche": "saint Martin",
+      "valeur": "N"
+     },
+     {
+      "branche": "saint Nicolas",
+      "valeur": "N"
+     }
+    ],
+    "refutations_locales": [
+     "la figure : Martin et Nicolas ne sont pas des apôtres (distinction documentaire), locale"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-007#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "erreur_X",
+  "justification": "« c'est soit un apôtre, soit un prophète » est une alternative de l'auteur, traitée par cas (guide § 7, règle 3) : vraie dans une seule branche, la valeur est N, branches rapportées (Y). Choisir la branche « apôtre » est une abduction qui devrait expliquer des observations (décision 33). Or le livre fermé convient aux deux branches, et rien ne la fonde.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-009#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« le bourreau lève son épée au-dessus de Jean-Baptiste agenouillé, prêt à frapper » : l'épée levée est une action préparatoire, et la décollation est projetée. D3 : N, jamais F. Les classes V (phase préparatoire en cours) et F (imminent) de X sont toutes deux contraires à D3.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-011",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "« Au-dessus de lui se déploie son rêve ». La définition nomme elle-même le rêve (« dreaming of a ladder ») : c'est un motif de chemins relatifs (fondements § 7.1, « Pharaoh dreaming of seven lean cows »). Jacob est demandé dans le figuré principal, l'échelle et les anges dans le rêve. La solution a donc pour contexte « principal », le rêve n'étant que le chemin de certaines prémisses. L'écart ne porte que sur le champ contexte, sans effet sur le statut. etablie pour les deux.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-011#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "Traduction fidèle. La définition nomme elle-même le rêve (« dreaming of a ladder ») : c'est un motif de chemins relatifs (fondements § 7.1, « Pharaoh dreaming of seven lean cows »). Jacob est demandé dans le figuré principal, l'échelle et les anges dans le rêve. La solution a donc pour contexte « principal », le rêve n'étant que le chemin de certaines prémisses. L'écart ne porte que sur le champ contexte, sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-011#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "« il voit en songe une échelle » : le rêve est dit, et figuré ou non, le résultat est le même. La définition nomme elle-même le rêve (« dreaming of a ladder ») : c'est un motif de chemins relatifs (fondements § 7.1, « Pharaoh dreaming of seven lean cows »). Jacob est demandé dans le figuré principal, l'échelle et les anges dans le rêve. La solution a donc pour contexte « principal », le rêve n'étant que le chemin de certaines prémisses. L'écart ne porte que sur le champ contexte, sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-011#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "« Un jeune berger est couché, endormi » : les deux tiennent Jacob pour une identification iconographique et rendent etablie_sous_hypotheses. La définition nomme elle-même le rêve (« dreaming of a ladder ») : c'est un motif de chemins relatifs (fondements § 7.1, « Pharaoh dreaming of seven lean cows »). Jacob est demandé dans le figuré principal, l'échelle et les anges dans le rêve. La solution a donc pour contexte « principal », le rêve n'étant que le chemin de certaines prémisses. L'écart ne porte que sur le champ contexte, sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-011#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "Les moutons sont sans effet. La définition nomme elle-même le rêve (« dreaming of a ladder ») : c'est un motif de chemins relatifs (fondements § 7.1, « Pharaoh dreaming of seven lean cows »). Jacob est demandé dans le figuré principal, l'échelle et les anges dans le rêve. La solution a donc pour contexte « principal », le rêve n'étant que le chemin de certaines prémisses. L'écart ne porte que sur le champ contexte, sans effet sur le statut.",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-013#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« he is perhaps praying, but the paint of his hands is lost » : l'agenouillement est dit, et la prière est une prémisse graduée. Par la décision 22, c'est une hypothèse, non un silence : etablie_sous_hypotheses (X).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-014#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« semble allaiter l'Enfant, dont la tête est brisée » : « semble » est un point de modalité ou d'apparence, et une prémisse graduée fait une hypothèse (décision 22). Aucune des deux lectures ne laisse N : etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-015#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "lacune_du_guide",
+  "question": "Une assertion modalisée de l'auteur (« perhaps », « peut-être », « sans doute », « probably », « seem », « on peut voir ») donne-t-elle V sous hypothèse, et de quelle nature est cette hypothèse ?",
+  "justification": "« The darkened canvas perhaps shows two men lowering the dead Christ » : la modalité porte sur toute la scène, mais elle reste une prémisse graduée de l'auteur (décision 22). V sous hypothèse : etablie_sous_hypotheses (Y).",
+  "confiance": "moyenne"
+ },
+ {
+  "id": "mn-015#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« here the dead Christ already lies on the stone of unction » : la descente est accomplie. Par D3, l'ancrage accompli n'est plus un appui négatif de l'en cours, et le F de Y, fondé sur lui seul, est contraire à D3. Il reste une voie : être couché sur la pierre et être descendu de la croix s'excluent pour un même porteur au même moment (D4), mais seulement pour cette figure du Christ. Sans fermeture par le nom : N (X). Avec fermeture, et si l'on admet cette incompatibilité : F. L'Évangile cité raconte, et ne satisfait rien.",
+  "confiance": "basse",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ de la scène : couché sur la pierre de l'onction, incompatible au même moment avec être descendu de la croix"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y (au statut près ; son fondement, l'ancrage, n'est pas admissible)"
+   }
+  }
+ },
+ {
+  "id": "mn-016#1",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« L'Enfant porte une auréole cruciforme » contredit analytiquement « the Child without a halo » pour l'Enfant de la gravure, individu nommé et unique. Sans fermeture par le nom : réfutation locale, N (X). Avec fermeture : F (Y).",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "l'Enfant : « porte une auréole cruciforme »"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-017",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "La négation explicite (« He does not bless », « his right hand rests on his knee ») porte sur le Christ de la mosaïque, individu nommé et unique. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Avec fermeture, elle est globale : F. La restauration ne change rien, puisque la négation vaut pour l'état décrit.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ de l'abside : « ne bénit pas », négation explicite"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "mn-017#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Traduction fidèle (« Il ne bénit pas »). La négation explicite (« He does not bless », « his right hand rests on his knee ») porte sur le Christ de la mosaïque, individu nommé et unique. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Avec fermeture, elle est globale : F. La restauration ne change rien, puisque la négation vaut pour l'état décrit.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ de l'abside : « ne bénit pas », négation explicite"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-017#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« is not shown blessing » : même négation. La négation explicite (« He does not bless », « his right hand rests on his knee ») porte sur le Christ de la mosaïque, individu nommé et unique. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Avec fermeture, elle est globale : F. La restauration ne change rien, puisque la négation vaut pour l'état décrit.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ de l'abside : « ne bénit pas », négation explicite"
+    ],
+    "annotation_conforme": "Y"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "X"
+   }
+  }
+ },
+ {
+  "id": "mn-017#5",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "Les douze agneaux sont sans effet. La négation explicite (« He does not bless », « his right hand rests on his knee ») porte sur le Christ de la mosaïque, individu nommé et unique. Sans fermeture par le nom, c'est une réfutation locale : N (D1). Avec fermeture, elle est globale : F. La restauration ne change rien, puisque la négation vaut pour l'état décrit.",
+  "confiance": "haute",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "refutations_locales": [
+     "le Christ de l'abside : « ne bénit pas », négation explicite"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-018#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "regle_29_11",
+  "regle": "D1",
+  "justification": "« le dragon ne meurt pas » : la négation porte sur le dragon de la scène. La définition est existentielle (« a dragon »), et le dragon n'est pas nommé. Rien ne ferme le domaine, si bien que la question ouverte ne se pose pas : réfutation locale, N (Y).",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-019",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "erreur_Y",
+  "justification": "« He is either Perseus or David; the attributes fit both » est une alternative de l'auteur, non un point d'ambiguïté. Elle se traite par cas (guide § 7, règle 3) : V dans la branche Persée seulement, donc N, branches rapportées. Choisir une branche est une abduction qui devrait expliquer des observations (décision 33) ; or l'auteur dit que les attributs conviennent aux deux. La branche David ne donnerait au plus qu'une réfutation locale (D1), et le résultat reste N même si le nom fermait le domaine. Le divergent sous abductions est donc exclu.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-019#0",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "erreur_X",
+  "justification": "Traduction fidèle (« C'est soit Persée, soit David »). « He is either Perseus or David; the attributes fit both » est une alternative de l'auteur, non un point d'ambiguïté. Elle se traite par cas (guide § 7, règle 3) : V dans la branche Persée seulement, donc N, branches rapportées. Choisir une branche est une abduction qui devrait expliquer des observations (décision 33) ; or l'auteur dit que les attributs conviennent aux deux. La branche David ne donnerait au plus qu'une réfutation locale (D1), et le résultat reste N même si le nom fermait le domaine. Le divergent sous abductions est donc exclu.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-019#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "erreur_X",
+  "justification": "« whether he is Perseus or David cannot be decided » : l'indécision dite vaut l'alternative. « He is either Perseus or David; the attributes fit both » est une alternative de l'auteur, non un point d'ambiguïté. Elle se traite par cas (guide § 7, règle 3) : V dans la branche Persée seulement, donc N, branches rapportées. Choisir une branche est une abduction qui devrait expliquer des observations (décision 33) ; or l'auteur dit que les attributs conviennent aux deux. La branche David ne donnerait au plus qu'une réfutation locale (D1), et le résultat reste N même si le nom fermait le domaine. Le divergent sous abductions est donc exclu.",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-019#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "depend_noms_propres",
+  "cause": "noms_propres",
+  "justification": "« A woman… She is either Judith or Tomyris » : dans les deux branches, la figure est une femme, et un individu nommé autre que Persée. La réfutation vaut par cas, mais pour cette figure seulement. Sans fermeture par le nom, elle est locale : N (X). Avec fermeture, la réfutation est globale dans chaque branche : F (Y).",
+  "confiance": "moyenne",
+  "options": {
+   "le_nom_ne_ferme_pas": {
+    "statut_synthetique": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "branches": [
+     {
+      "branche": "Judith",
+      "valeur": "N"
+     },
+     {
+      "branche": "Tomyris",
+      "valeur": "N"
+     }
+    ],
+    "refutations_locales": [
+     "la figure : une femme, incompatible avec Persée, dans les deux branches"
+    ],
+    "annotation_conforme": "X"
+   },
+   "le_nom_ferme": {
+    "statut_synthetique": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "annotation_conforme": "Y"
+   }
+  }
+ },
+ {
+  "id": "mn-019#4",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "lacune_du_guide",
+  "question": "L'inscription d'une partie postérieure de l'œuvre (une base remplacée) peut-elle fonder une identification sous hypothèse, par le lien typique titulus-figure de la décision 20 ?",
+  "justification": "« The later base bears the name PERSEVS. The attributes would also fit David » : l'inscription est un contexte, et son lien à la figure est typique (décision 20). Avec l'épée et la tête coupée, elle fonde une identification sous hypothèse : V sous hypothèse, etablie_sous_hypotheses (X). Ce n'est pas une alternative de l'auteur : David n'est qu'une concurrente de l'identification, que le profil peut rapporter. Le N de Y traite l'inscription comme sans portée.",
+  "confiance": "basse"
+ },
+ {
+  "id": "mn-021#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "aucune",
+  "cause": "regle_29_11",
+  "regle": "D3",
+  "justification": "« At the command of the king, seated on a raised throne, the saint is to be cast into a fiery furnace » : l'ordre peut être donné dans la scène, ou l'avoir été avant. C'est un vrai point d'ancrage, que X omet en rendant etablie. Dans la lecture accomplie, D3 interdit le F de Y : un ancrage affirmé n'en réfute un autre que par une négation explicite ou une incompatibilité attestée, ce qui donne N. Le profil V + N donne etablie_sous_hypotheses.",
+  "confiance": "moyenne",
+  "annotation": {
+   "statut_synthetique": "etablie_sous_hypotheses",
+   "points": [
+    {
+     "id": "p1",
+     "dimension": "ancrage",
+     "porte_sur": "« At the command of the king »",
+     "valeurs": [
+      "en_cours",
+      "accompli"
+     ]
+    }
+   ],
+   "profil": [
+    {
+     "classe": {
+      "p1": "en_cours"
+     },
+     "valeur": "V",
+     "contexte": "principal",
+     "enonciateur": "auteur",
+     "hypotheses": []
+    },
+    {
+     "classe": {
+      "p1": "accompli"
+     },
+     "valeur": "N",
+     "contexte": "principal",
+     "enonciateur": "auteur",
+     "hypotheses": []
+    }
+   ]
+  }
+ },
+ {
+  "id": "mn-022#3",
+  "famille": "modalite_negation_contextes",
+  "verdict": "Y",
+  "cause": "ecart_mineur",
+  "champ": "notation du chemin",
+  "justification": "« In a cloud above him a dream is shown: … seven lean cows devour seven fat ones » : la définition ne nomme pas de rêveur et est neutre quant au contexte. Elle est satisfaite dans le rêve de Joseph. Les deux rendent etablie avec ce chemin, et ne diffèrent que par l'écriture du chemin (« rêve (de Joseph) » contre « rêve de Joseph »).",
+  "confiance": "haute"
+ },
+ {
+  "id": "mn-023#2",
+  "famille": "modalite_negation_contextes",
+  "verdict": "X",
+  "cause": "ecart_mineur",
+  "champ": "contexte",
+  "justification": "« According to the inventory of 1620, the panel shows St Margaret emerging… The paint surface is now almost entirely lost » : l'inventaire décrit le panneau dans un état antérieur à la perte. Sa valeur citée appartient au contexte principal > état d'origine (guide § 7, règle 1), et l'œuvre actuelle est N, comme le marque X. Les deux rendent non_certifiee.",
+  "confiance": "moyenne"
+ }
+]

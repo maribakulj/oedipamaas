@@ -1,0 +1,61 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12L13(THOR)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/5139a0e0.json",
+  "empreinte": "f31d893832f13119a5eaa3c633f53b94b39a44af08c1758d2b05b7eaaeb4de48"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/5139a0e0/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/5139a0e0/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "enumeration seule (un domaine suffit)",
+   "valeur_Y": "enumeration ou coordination_entites (les deux domaines) : deux lectures",
+   "valeur_premiere": "autre (les deux domaines conjoints) ; énumération écartée",
+   "decision": "les deux lectures sont gardées : union des domaines, ou les deux domaines conjoints",
+   "retenue": "les_deux",
+   "classement": "intrinseque",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« Thor, god of war and thunder - early life … » : les enfants répètent le libellé entier, sans reprendre les termes un à un",
+     "notation": "12L13(THOR)1"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« dieu de la guerre et du tonnerre » : la même coordination"
+    }
+   ],
+   "motif": "Aucune des sept sources n'exclut une lecture : « war », « thunder » sont des groupes nominaux nus (R-9 n'exclut pas l'énumération), et rien n'exige ni n'écarte les deux domaines ensemble. La lecture première écartait l'énumération par un critère qui n'est pas une source. Le nom coordination_entites convient mal à des notions ; le Φ de l2 reste admissible.",
+   "regles": []
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque",
+   "valeur_premiere": "aucune",
+   "decision": "intrinseque",
+   "retenue": "les_deux",
+   "classement": "intrinseque",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Conséquence du point c1.fonctions : deux lectures admissibles, qu'aucune source n'exclut.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écartait l'énumération par la forme du libellé (deux compléments d'un même nom, critère G2), ce qui n'est pas une source au sens du 8.2 : la décision garde les deux lectures de Y. Elle gardait aussi les domaines en sorte individu (R-25) ; X et Y s'accordent sur concept, accord antérieur à la règle (O-10)."
+ },
+ "fiche_adjugee": "adjugees/5139a0e0.json",
+ "regles_creees": []
+}

@@ -1,0 +1,3 @@
+nécessaires vidées avant les avenants (/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/f5a_p1/mesure2/lignes_modifiees.tsv) : 507 ; après : 512 ; vidées avant et plus maintenant : 0
+  dont lignes redevenues identiques à N0 (aucune modification) : 0
+  dont encore modifiées, par la cause de leur nouvelle modification : []

@@ -1,0 +1,104 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8633f989",
+  "notation": "26F22",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "'Pruina', winter weather",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pruina » : un des termes tel quel ; « winter » n'est qu'un mot du second (3.2, critère 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'Pruina', temps hivernal » : les deux termes aussi"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom entre guillemets et un nom commun : ils ne s'unissent pas par un type"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "26F2",
+   "mots": "bad weather",
+   "description": "le temps hivernal est un mauvais temps ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "« Pruina », ou le temps hivernal",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PRUINA",
+      "marque": "difference",
+      "mots": "'Pruina'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:weather",
+      "marque": "difference",
+      "mots": "weather"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:winter",
+      "marque": "difference",
+      "mots": "winter"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1"
+       ],
+       [
+        "e2",
+        "e3"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([nom(v(x1), ['PRUINA']), et([type(v(x2), weather), propriete(v(x2), winter)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Synonymes par le seul mot-clé « Pruina » ; Φ : un nom (entre guillemets, 5.3) et un type décomposé (« winter weather » : aucune source n'en fait un mot) ne se mettent pas dans une union de types : une disjonction. L'énumération donnerait le même Φ."
+}

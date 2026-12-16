@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(CROESUS)51",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u095.json",
+    "empreinte": "49f35e0147ff02124ad564888bf2ad178e2257320c79c443c21e39bce1a91412"
+  },
+  "fiches": {
+    "X": "paquets/u095/fiche_X.json",
+    "Y": "paquets/u095/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "trésors : rôle patient",
+      "valeur_Y": "trésors : rôle theme",
+      "valeur_premiere": "trésors : rôle patient",
+      "decision": "trésors : rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« displays his treasures to Solon » : objet direct de « display »"
+        }
+      ],
+      "motif": "R-7 : l'objet direct d'un verbe transitif est patient ; le rôle theme est réservé au contenu d'une parole (5.6). Point de rôle : compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u095.json",
+  "regles_creees": []
+}

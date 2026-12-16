@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "687390bf",
+  "notation": "94F1",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Iliad I)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi d'un numéro entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Homer, Iliad 01 » : mot-clé"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94F",
+   "mots": "the tenth year of the Trojan war (part I); the wrath of Achilles",
+   "description": "la période de la colère d'Achille, dont la querelle est le début"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la querelle à propos de Briséis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "quarrel",
+      "predicat": "lex:quarrel"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Briseis",
+      "sorte": "individu",
+      "nom": "BRISEIS"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "about Briseis",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), quarrel), nom(v(x), ['BRISEIS']), role(v(e1), theme, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X. D6 seul (renvoi hors de Φ). « quarrel » : nom d'action à une seule figure nommée, Briseis, rôle theme : pas de D2. Le parent borne une suite d'épisodes (« from the quarrel about Briseis to the death of Patroclus ») : il ne l'implique pas (§ 6), aucune sœur ne la contient : difference. Dépend du point ouvert « lecture de « implique » au § 6 »."
+}

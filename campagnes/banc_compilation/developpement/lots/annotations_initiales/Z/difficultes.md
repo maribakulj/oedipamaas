@@ -1,0 +1,32 @@
+# Difficultés de l'annotateur Z (guide 2.1)
+
+Une ligne par point où le guide n'a pas permis de trancher : id de l'unité, puis ce que j'ai fait.
+
+- efbea02b (11Q111 fr) : D1 « le Bien et le Mal » à l'intérieur de « entre X et Y » : le guide ne dit pas si le « et » d'un « between » fait un D1 en plus du D2. J'ai relevé les deux (coordination_entites + relation_personnages), « Bien » et « Mal » traités comme figures.
+- 5072a5b0 (73D682 fr) : D1 de trois propositions (« la terre tremble, les tombes s'ouvrent et les morts ressuscitent ») : aucune fonction ne décrit une coordination d'événements ; j'ai pris `enumeration` (écartant la coprésence par l'enfant 73D6821) et écrit les trois événements en disjonction de groupes. Écriture non prévue par le guide.
+- 438efd64 (11H(BLAISE)8 en) : Tiret + « ~ » + générique (« - post-mortem occurrences ~ male saint ») : § 4.9 (tiret : theme sujets X) et § 4.3 (« ~ » : theme sujets Y) se recouvrent. J'ai écrit un seul theme (sujets : la figure, aspect : la rubrique), le générique « male saint » en types de la figure. Même choix pour 11HH(GENEVIEVE)81, 98C(SULPICIA)8 et les autres « ~ » à générique.
+- 8ba1b80f (48C5255 fr) : « en perspective » : « en » est dans la liste D5, mais il n'y a pas de figure « X en Y » (manière). Pas de D5 relevé. Même doute pour « en exil / en Assyrie » (71K422), « en adoration » (11G25), « en conversation » (71N1342) : « en » de lieu ou d'état, non relevé.
+- caea1c9c (23R32 en) : « 12 hours » : aucune source ne tranche entre cardinalité figurée et ensemble nommé ; deux lectures (4.6). Même chose pour « dix tribus » (71K422).
+- c6914c07 (71E335 en) : 71E335 : « Joshua is chosen as successor » (D5, étendue « X as Y » avec verbe au milieu) ; pas de D2 (une seule figure par verbe, Éléazar et l'assemblée sont en repère « in front of »). Jugement de limite.
+- 6057d0d6 (12A943 en) : 12A943 : « 'Torah' and other books » : « other » n'est pas le résiduel de 4.5 (autres que les sœurs) ; ni D11 ni D13. Le nom entre guillemets est mis en type lex:torah parce qu'une union ne porte pas de nom. Les trois actes en disjonction.
+- 9f2ae832 (11H(JUDOC) en) : 11H(JUDOC) : « erstwhile prince » : « erstwhile » ne porte que sur « prince » ; une conjonction de types ne peut pas le porter. Écrit en propriété du référent.
+- ca4dfce9 (83(OVID, Metamorphoses III:572-596) en) : 83(OVID, …:572-596) : « captured and interrogated » (coordination de deux verbes) : aucune fonction du guide ; `autre` avec description. La référence à Ovide est dans la notation seulement ; pas de D6 ni D8.
+- 0c4e699b (71E133 fr) : 71E133 : « l'alliance de Dieu avec Moïse » : nom d'action (D2, co_agent, plus forte) ou nom de relation (D4) ? J'ai pris D2. L'événement « confirmer » a pour patient l'événement « alliance » (participant événement) : écriture non prévue.
+- 9577164e (73C882 fr) : 73C882 : « avec le collecteur d'impôts » : D3 (compagnon) plutôt que D2 co_agent ; écarté par l'autre langue (« and »). Le D3 vise « une figure et une autre entité » : ici une figure.
+- be6345d8 (41C382 fr) : 41C382 : « banquet ~ nature morte » déclenche D7 (genre) et D9 (« ~ ») à la fois. Le guide veut theme pour « ~ » et sujet_oeuvre pour un genre avec sujet : j'ai écrit seulement genre + sujet_oeuvre (L3).
+- d6fce74b (71C3184 en) : 71C3184 : « all his possessions » : quantification `tous` (L8) rend la lecture non représentable ; pas de distincts avec un objet (3.6) mais distincts possesseur-possédé (5.8) : j'ai gardé ce dernier pour les biens.
+- 92670c1b (73G412 en) : 73G412 : « fighting against » est réciproque (3.5 : agents des deux côtés + élément autre, L5). J'ai mis agent d'un côté, patient de l'autre, sans réciprocité.
+- 8735e83f (12U(THEOSOPHY)10 en) : 12U(THEOSOPHY)10 : la même phrase « miscellaneous religions, cults and doctrines » apparaît deux fois ; un seul D1 relevé (même étendue). « personified or symbolized » : propriétés en union, la personnification relevant peut-être de L9.
+- 7169ad54 (98B(PAULUS, L.A.)69 en) : 98B(PAULUS, L.A.)69 : la clé de notation « PAULUS, L.A. » contient une virgule que le motif cle_nom refuse ; j'ai écrit « PAULUS L.A. ».
+- c58a79e4 (11TT12 fr) : 11TT12 : D3 sur « avec le diable (Lucifer) » alors que l'Enfer n'est pas une figure ; « divisé en compartiments » pris comme résultat (L5), non D5. Deux parents, tout non distinctif.
+- aa52f74b (73C463 en) : 73C463 : « a man with dropsy » : D3 (le « with » est dans la liste) alors que la maladie n'est ni objet ni figure.
+- 3710467e (31E23332 fr) : 31E23332 : relation « causée par » entre deux événements : le guide ne dit pas si `relation` peut porter sur des variables d'événement.
+- 741b354b (71N1342 fr) : 71N1342 : huit déclencheurs ; « son retour » (D4 sur un nom d'action : événement + agent), « en conversation avec Élisée » (D2 + co_agent, plus forte), « la restitution » thème de « demande » (participant événement). Confiance basse.
+- fa319a15 (11H(ANSELM)2 en) : 11H(ANSELM)2 : « early life » : événement (nom d'état) ou mot de rubrique (theme) ? « early life » n'est pas dans la liste de 4.9 ; j'ai pris l'événement (même choix pour « enfance, éducation »).
+- 5bf4ccdf (11I425 en) : 11I425 : « symbols of the evangelists » : D4 (relation lex:of) ou élément symbole (L9, non représentable) ? J'ai gardé D4.
+- f20b4eca (94M25 fr) : 94M25 : « amoureux de » : adjectif à complément, ni verbe ni participe ; pas de D2 (lettre de la liste), relation lex:amoureux_de. D4 sur « la fille de Minos ».
+- 618cb185 (95B(NIOBE)2 fr) : 95B(NIOBE)2 : le parent est « (histoire des) filles d'Orion » en français mais « (story of) Niobe » en anglais : libellé incohérent ; Niobé marqué non distinctif par les sœurs.
+- 2360d434 (53A22 fr) : 53A22 / 57A7 : des titres cités de Ripa (« 'Fermezza', 'Stabilimento' ») sont un D1 : énumération selon 3.2, mais Φ les écrit comme clés d'un seul nom (une union de types ne porte pas de noms).
+- f80f8add (95A(PRIAM)7 en) : 95A(PRIAM)7 : « as patron of » tronqué : D5 d'étendue « as Y » ; le type patron est rangé dans l'aspect du theme.
+- e0d0f3be (11H(FRANCIS) fr) : 11H(FRANCIS) : « ordre des Mineurs, ou Franciscains » : alternative explicite entre deux noms d'un même ordre ; union de types sur un référent d'ensemble.
+- e987deb6 (49D541 en) : Règle de départage 3.2 : pour 49D541 (laptop, notebook), 73G412 (Devil, Satan), 91B1366, 12H13(RAMA)69, 98B(SOCRATES)1 j'ai appliqué la règle des mots-clés à la lettre (un seul terme exact = synonymes), parfois sur des mots-clés dont le lien au terme est mince (« finding » / « finding, transportation »).

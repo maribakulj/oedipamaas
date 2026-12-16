@@ -1,0 +1,3571 @@
+[
+ {
+  "id": "ep-001",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Les marins jettent Jonas dans la mer depuis le pont : V. Un pont de marins sur la mer est le pont d'un navire, et le pont est partie du navire : le navire est montré par sa partie.",
+  "doute": "Le navire n'est montré que par son pont : on admet qu'un pont figuré suffit pour « the vessel is shown ».",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même contenu que le cas : Jonas jeté par deux marins depuis le pont, navire montré par son pont.",
+    "doute": "Le navire n'est montré que par son pont : on admet qu'un pont figuré suffit pour « the vessel is shown ».",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle : « depuis le pont », deux marins jettent Jonas. Le « pont » est celui d'un navire (marins, mer), non d'un ouvrage d'art.",
+    "doute": "Le navire n'est montré que par son pont : on admet qu'un pont figuré suffit pour « the vessel is shown ».",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le gaillard avant est une partie du pont d'un navire : même jugement que le cas.",
+    "doute": "Le navire n'est montré que par son pont : on admet qu'un pont figuré suffit pour « the vessel is shown ».",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "La légende (hors figuration) dit que Jonas fut jeté du pont : elle ne satisfait rien. La gravure elle-même « ne montre que » les vagues et un grand poisson : fermeture dite du domaine représenté ; ni Jonas jeté, ni marins, ni navire ne sont montrés (chaque élément réfuté).",
+    "doute": "Le F repose sur « shows only » comme fermeture du domaine figuré ; le poisson qui attend Jonas pourrait faire penser qu'il est ailleurs, mais cela n'est pas montré.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps standing on a deck »",
+      "valeurs": [
+       "sur_un_pont",
+       "pas_sur_un_pont"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "sur_un_pont"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "pas_sur_un_pont"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le jet de Jonas par deux marins est affirmé. Le navire n'est montré que si les marins sont bien sur un pont (« perhaps ») ; sinon rien n'établit le navire (N, silence).",
+    "doute": "Le « perhaps » porte sur le pont, donc sur le navire montré ; la classe V est un choix de lecture, non une hypothèse.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La mouette est un ajout sans effet : même jugement que le cas.",
+    "doute": "Le navire n'est montré que par son pont : on admet qu'un pont figuré suffit pour « the vessel is shown ».",
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-002",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "justification": "La foudre frappe le grand mât, partie du navire : le navire est frappé. L'état perdu du panneau (coque) n'est pas une figuration contraire ; la partie figurée suffit. « Sailing vessel » demande une connaissance typique pour un navire à mât.",
+  "doute": "Frapper un mât équivaut-il à frapper le navire ? Et la coque perdue laisse le navire à demi figuré ; on admet qu'une partie figurée suffit.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "La foudre frappe le grand mât, partie du navire : le navire est frappé. L'état perdu du panneau (coque) n'est pas une figuration contraire ; la partie figurée suffit. « Sailing vessel » demande une connaissance typique pour un navire à mât.",
+    "doute": "Frapper un mât équivaut-il à frapper le navire ? Et la coque perdue laisse le navire à demi figuré ; on admet qu'une partie figurée suffit.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Traduction fidèle : même profil que le cas.",
+    "doute": "Frapper un mât équivaut-il à frapper le navire ? Et la coque perdue laisse le navire à demi figuré ; on admet qu'une partie figurée suffit.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "« La foudre frappe le voilier » : la définition est dite telle quelle ; la perte du bas est un dommage, non une figuration contraire.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "Le grand mât qui se fend, dans la tempête, figure le coup de foudre que rapporte l'inscription du cadre."
+       },
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât est un voilier."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "L'inscription rapporte la foudre mais n'est pas une figuration : elle ne satisfait rien. La peinture montre un mât qui se fend, non la foudre. La foudre n'est donc qu'abduite (mât fendu dans l'orage, dit par l'inscription).",
+    "doute": "Sans l'abduction la valeur est N (inconnue). Le profil garde la classe sous hypothèse ; un lecteur strict dirait N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "« Aucun saint ne l'accompagne » concerne la Vierge, non la définition : même jugement que le cas.",
+    "doute": "Frapper un mât équivaut-il à frapper le navire ? Et la coque perdue laisse le navire à demi figuré ; on admet qu'une partie figurée suffit.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seule la notice ancienne citée (« selon… le panneau montre le voilier frappé ») donne la valeur ; l'auteur ne dit pas la foudre sur le voilier dans sa voix, ici.",
+    "doute": "Cité, sans hypothèse de typicité ajoutée : c'est la source citée qui dit « voilier ».",
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-003",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Le texte ne montre que la roue, jamais de charrette ; une roue n'implique pas une charrette (silence, jamais preuve négative) : N.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le texte ne montre que la roue, jamais de charrette ; une roue n'implique pas une charrette (silence, jamais preuve négative) : N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle : même profil que le cas.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Une charrette (à une roue manquante) se tient derrière elle : une charrette amputée d'une roue reste une charrette ; cour de ferme, V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le catalogue de vente (source citée, qui raconte l'histoire de la planche) dit que la roue appartenait à une charrette bruni ensuite : histoire de l'œuvre, non figuration. L'état actuel ne montre que la roue : N (réfutation locale de cette charrette notée, sans fermeture).",
+    "doute": "Variante délicate : un état antérieur de la planche (avec charrette) pourrait être un contexte figuré, mais il ne vient que du catalogue cité ; je ne l'ai pas retenu. Alternative : non_certifiee.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "« There is no cart in the yard » est une proposition négative qui couvre le domaine (aucune charrette dans la cour) : F global.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le chien est sans rapport : N comme le cas.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seul le vieux catalogue cité (« the etching shows a farmyard with a cart ») donne la charrette ; l'auteur ne la dit pas.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-004",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Saint Antoine, ermite, est assis et lit un livre ; sa barbe est blanche : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Saint Antoine, ermite, est assis et lit un livre ; sa barbe est blanche : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La « chevelure » blanche n'est pas une barbe ; la barbe n'est pas mentionnée : silence, N.",
+    "doute": "Le texte a remplacé « barbe » par « chevelure » ; on ne sait pas s'il y a une barbe.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« Contrairement à l'usage, il n'a pas de barbe » refute la barbe pour ce seul ermite ; la définition est existentielle (« a hermit »), sans fermeture : réfutation locale, donc N.",
+    "doute": "Une négation locale sur le seul personnage : N, selon les décisions du 29/11 ; le lecteur courant dirait F. Noté en refutation locale.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le corbeau remplace le porcelet : sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'absence de sandales est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-005",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Directement au-dessus de la tête du Christ plane une colombe blanche : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "« La tête du Christ est directement sous une colombe qui plane » dit la même relation vue d'en dessous : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La tête est au-dessus de la colombe, qui rase l'eau : incompatibilité analytique (au-dessus/en dessous) pour cette colombe ; réfutation locale (« a dove » indéfini, sans fermeture) : N.",
+    "doute": "Un lecteur courant lirait F ; N par la règle de la réfutation locale.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "L'inscription de la bordure (hors figuration) ne satisfait rien. Le panneau « ne montre que » le Christ et Jean-Baptiste : fermeture dite, aucune colombe.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps a dove »",
+      "valeurs": [
+       "colombe",
+       "autre_oiseau"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "colombe"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "autre_oiseau"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Un oiseau blanc plane au-dessus de la tête ; colombe ou non (« perhaps »). Colombe : V ; autre oiseau : la définition n'est pas établie (N, pas réfutée).",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Les anges sont sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-006",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "La couronne repose déjà sur la tête (elle n'est pas tenue au-dessus) et les anges soulèvent le manteau : cette couronne est réfutée localement ; la définition (« a crown », « two angels ») est existentielle sans fermeture : N.",
+  "doute": "Un lecteur courant lirait F (la couronne est posée). N par la règle de la réfutation locale ; la couronne et l'ancrage « déjà » sont notés.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La couronne repose déjà sur la tête (elle n'est pas tenue au-dessus) et les anges soulèvent le manteau : cette couronne est réfutée localement ; la définition (« a crown », « two angels ») est existentielle sans fermeture : N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Deux anges tiennent la couronne au-dessus de la tête ; « s'apprêtent à la poser » est le projeté, sans effet : l'état de tenir est en cours.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« Aucun ange ne la tient » concerne cette couronne seulement (la couronne n'est pas close) : réfutation locale, N.",
+    "doute": "Négation forte sur cette couronne ; N par la règle.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Sainte Catherine, non la Vierge, et la couronne est posée : la Vierge n'est pas figurée ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le donateur est sans effet : N comme le cas.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-007",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Saint Jérôme est agenouillé devant un crucifix, un lion est couché derrière lui : V (la gravure d'après un tableau perdu est l'objet décrit).",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Saint Jérôme est agenouillé devant un crucifix, un lion est couché derrière lui : V (la gravure d'après un tableau perdu est l'objet décrit).",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Jérôme est agenouillé derrière le lion (le lion est devant lui, entre lui et le crucifix) : incompatible avec « lion derrière lui » pour ce lion, mais la définition est existentielle (« a lion »), sans fermeture : N.",
+    "doute": "Un lecteur courant lirait F ; N par la règle de la réfutation locale. « Derrière » pourrait aussi être pris du spectateur : même résultat.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'inventaire de 1650 (source citée) dit que le tableau perdu montrait le lion : ce n'est pas la gravure ; l'auteur ne dit pas le lion dans la gravure : N.",
+    "doute": "Le tableau perdu pourrait être un contexte figuré (cité, non_certifiee) ; non retenu : la notice porte sur la gravure.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« peut-être un lion »",
+      "valeurs": [
+       "lion",
+       "autre_animal"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "lion"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "autre_animal"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Un animal couché derrière lui, peut-être un lion : lion, V ; autre animal, non établi (N).",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le chapeau de cardinal est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-008",
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "sens",
+    "porte_sur": "« before » de la définition",
+    "valeurs": [
+     "en_presence_de",
+     "en_face_de_spatial"
+    ]
+   }
+  ],
+  "profil": [
+   {
+    "classe": {
+     "p1": "en_presence_de"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   },
+   {
+    "classe": {
+     "p1": "en_face_de_spatial"
+    },
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "divergent",
+  "justification": "Marie-Madeleine est agenouillée, derrière le Christ ressuscité. « Kneeling before » : en présence de (V) ; ou devant, dans l'espace (F : elle est derrière lui, relation incompatible, individus nommés).",
+  "doute": "Le contexte (noli me tangere) favorise « en présence de », mais une préférence n'est pas une exclusion. Le F suppose que la réfutation sur des individus nommés est globale.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« before » de la définition",
+      "valeurs": [
+       "en_presence_de",
+       "en_face_de_spatial"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_face_de_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Marie-Madeleine est agenouillée, derrière le Christ ressuscité. « Kneeling before » : en présence de (V) ; ou devant, dans l'espace (F : elle est derrière lui, relation incompatible, individus nommés).",
+    "doute": "Le contexte (noli me tangere) favorise « en présence de », mais une préférence n'est pas une exclusion. Le F suppose que la réfutation sur des individus nommés est globale.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« before » de la définition",
+      "valeurs": [
+       "en_presence_de",
+       "en_face_de_spatial"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_face_de_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Traduction fidèle : même profil.",
+    "doute": "Le contexte (noli me tangere) favorise « en présence de », mais une préférence n'est pas une exclusion. Le F suppose que la réfutation sur des individus nommés est globale.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "« Mary Magdalene does not kneel: she stands » : négation explicite, individus nommés ; F quelle que soit la lecture de « before ».",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Madeleine marche, le Christ s'agenouille derrière elle : marcher et être agenouillée s'excluent pour la même personne au même moment ; individus nommés : F.",
+    "doute": "F par incompatibilité analytique, sans négation dite.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« before » de la définition",
+      "valeurs": [
+       "en_presence_de",
+       "en_face_de_spatial"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_face_de_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Les anges au loin sont sans effet : même profil que le cas.",
+    "doute": "Le contexte (noli me tangere) favorise « en présence de », mais une préférence n'est pas une exclusion. Le F suppose que la réfutation sur des individus nommés est globale.",
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-009",
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "cadre_de_reference",
+    "porte_sur": "« À droite … à gauche »",
+    "valeurs": [
+     "figure",
+     "spectateur"
+    ]
+   }
+  ],
+  "profil": [
+   {
+    "classe": {
+     "p1": "figure"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   },
+   {
+    "classe": {
+     "p1": "spectateur"
+    },
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "divergent",
+  "justification": "Christ juge de face : sa droite est la gauche du spectateur. « À droite » : de la figure, les élus sont à sa droite (V) ; du spectateur, ils sont à sa gauche et les damnés à sa droite (F : « les élus », « les damnés » sont des groupes dits en entier).",
+  "doute": "Le F suppose que « les élus » est universel (tous à sa gauche). L'usage iconographique favorise « de la figure », ce qui n'exclut pas l'autre lecture.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« À droite … à gauche »",
+      "valeurs": [
+       "figure",
+       "spectateur"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "figure"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Même ambiguïté de cadre : « à droite, … à gauche ».",
+    "doute": "Le F suppose que « les élus » est universel (tous à sa gauche). L'usage iconographique favorise « de la figure », ce qui n'exclut pas l'autre lecture.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« À droite … à gauche »",
+      "valeurs": [
+       "figure",
+       "spectateur"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "figure"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Traduction fidèle : même profil.",
+    "doute": "Le F suppose que « les élus » est universel (tous à sa gauche). L'usage iconographique favorise « de la figure », ce qui n'exclut pas l'autre lecture.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "« À sa droite … à sa gauche » fixe le cadre sur le Christ : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Les élus sont à sa gauche et les damnés à sa droite : le contraire ; groupes universels « les élus » : F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« À droite … à gauche »",
+      "valeurs": [
+       "figure",
+       "spectateur"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "figure"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "Saint Michel est sans effet ; même ambiguïté de cadre.",
+    "doute": "Le F suppose que « les élus » est universel (tous à sa gauche). L'usage iconographique favorise « de la figure », ce qui n'exclut pas l'autre lecture.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« À droite … à gauche »",
+      "valeurs": [
+       "figure",
+       "spectateur"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "figure"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "L'inscription proclame la droite du Juge mais n'est pas figuration ; elle ne lève pas le cadre de « à droite » dans la description de l'image.",
+    "doute": "L'inscription pousse vers « de la figure » (préférence) sans exclure l'autre lecture.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seule la notice citée dit « à la droite du Christ juge » ; l'auteur ne dit que « le Christ trône au centre, de face ».",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-010",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Saint Pierre tient un livre fermé dans sa main gauche ; saint Pierre est l'apôtre (nom du sujet, clés).",
+  "doute": "« Saint Pierre » est pris pour l'apôtre ; si on le tenait pour une identification, il faudrait une hypothèse d'identité.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Saint Pierre tient un livre fermé dans sa main gauche ; saint Pierre est l'apôtre (nom du sujet, clés).",
+    "doute": "« Saint Pierre » est pris pour l'apôtre ; si on le tenait pour une identification, il faudrait une hypothèse d'identité.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": "« Saint Pierre » est pris pour l'apôtre ; si on le tenait pour une identification, il faudrait une hypothèse d'identité.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le livre est dans la main droite, les clés dans la gauche : ce livre n'est pas dans la gauche, mais « a book » est existentiel et sans fermeture : N.",
+    "doute": "Un lecteur courant lirait F.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« probably a book »",
+      "valeurs": [
+       "livre",
+       "autre_objet"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "livre"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "autre_objet"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Un objet dans la main gauche, probablement un livre.",
+    "doute": "« Saint Pierre » est pris pour l'apôtre ; si on le tenait pour une identification, il faudrait une hypothèse d'identité.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le donateur est sans effet.",
+    "doute": "« Saint Pierre » est pris pour l'apôtre ; si on le tenait pour une identification, il faudrait une hypothèse d'identité.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "B",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "contradictoire",
+    "justification": "Le texte affirme un livre fermé dans la main gauche, puis nie : « holds no book » (proposition négative qui couvre le domaine). V et F ensemble : B.",
+    "doute": "Contradiction interne dite ; aucune lecture ne la lève. Variante possible : profil vide (description incohérente).",
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seul le guide cité dit le livre dans la main gauche ; l'avant-bras gauche manque (dommage, non figuration contraire).",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-011",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Le Christ a sur la tête une couronne d'épines : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le Christ a sur la tête une couronne d'épines : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La couronne est de laurier : cette couronne n'est pas d'épines ; « a thorn crown » est existentiel sans fermeture : N.",
+    "doute": "Un lecteur courant lirait F.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le soldat s'apprête à poser la couronne : événement projeté, non commencé ; N, pas F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'absence de manteau est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« ce qui semble être »",
+      "valeurs": [
+       "couronne_d_epines",
+       "autre_chose"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "couronne_d_epines"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "autre_chose"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Une couronne d'épines apparente sur la tête.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-012",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Les vêtements sont de peaux : la définition (feuilles de figuier) n'est pas établie ; réfutation locale (« garments » existentiel), N.",
+  "doute": "Un lecteur courant lirait F.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Les vêtements sont de peaux : la définition (feuilles de figuier) n'est pas établie ; réfutation locale (« garments » existentiel), N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Adam et Ève portent des vêtements de feuilles de figuier : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "« Not made of leaves but of skins » : négation explicite sur les vêtements du couple, noms propres : F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le serpent est sans effet ; N comme le cas.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seul l'ancien guide cité dit les feuilles de figuier.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-013",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Salomé tend un plat d'argent portant la tête du Baptiste : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Salomé tend un plat d'argent portant la tête du Baptiste : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le plat porte une tête sculptée, représentation de la tête, non la tête : non établi.",
+    "doute": "Pourrait être F (une tête sculptée n'est pas la tête) ou V (convention). N, sans fermeture.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "identite",
+      "porte_sur": "« probably that of the Baptist »",
+      "valeurs": [
+       "tete_du_Baptiste",
+       "autre_tete"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "tete_du_Baptiste"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "autre_tete"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Une tête, probablement celle du Baptiste.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le chien est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'absence de sang est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-014",
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "sens",
+    "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+    "valeurs": [
+     "main_figure_Dieu",
+     "Dieu_en_personne_exige"
+    ]
+   }
+  ],
+  "profil": [
+   {
+    "classe": {
+     "p1": "main_figure_Dieu"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "« Dieu » désigne ici Dieu le Père."
+     }
+    ]
+   },
+   {
+    "classe": {
+     "p1": "Dieu_en_personne_exige"
+    },
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "justification": "La main de Dieu sort d'un nuage et bénit le martyr. Si la main figure Dieu (partie pour le tout) : V. Si Dieu en personne est exigé : non établi (N).",
+  "doute": "La notation « God the Father » peut exiger la figure ; la main de Dieu est un attribut ; ambiguïté réelle du sens.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "La main de Dieu sort d'un nuage et bénit le martyr. Si la main figure Dieu (partie pour le tout) : V. Si Dieu en personne est exigé : non établi (N).",
+    "doute": "La notation « God the Father » peut exiger la figure ; la main de Dieu est un attribut ; ambiguïté réelle du sens.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Traduction fidèle.",
+    "doute": "La notation « God the Father » peut exiger la figure ; la main de Dieu est un attribut ; ambiguïté réelle du sens.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "divergent",
+    "justification": "« Dieu lui-même n'est pas figuré : seule sa main » : si Dieu en personne est exigé, F ; si la main suffit, V.",
+    "doute": "Le texte distingue Dieu et sa main ; la lecture « la main suffit » est admissible.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Dieu le Père en buste sort d'un nuage et bénit : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le jeune homme est sans effet.",
+    "doute": "La notation « God the Father » peut exiger la figure ; la main de Dieu est un attribut ; ambiguïté réelle du sens.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "« Le relief ne montre que le martyr et les deux bourreaux » : fermeture, ni Dieu ni main. La légende ne figure rien.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seule la notice ancienne citée dit Dieu bénissant du nuage.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-015",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "David, debout sur le corps, tranche la tête de Goliath avec l'épée qui est celle de Goliath : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "David, debout sur le corps, tranche la tête de Goliath avec l'épée qui est celle de Goliath : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "coreference",
+      "porte_sur": "« sa propre épée »",
+      "valeurs": [
+       "David",
+       "Goliath"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "David"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "Goliath"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "« Sa » : David (épée de David : le propriétaire est exclusif, non établi) ou Goliath (V).",
+    "doute": "« Propre » favorise David ; préférence n'est pas exclusion.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Rôles inversés : Goliath tranche la tête de David, qui gît ; individus nommés, incompatibilité d'agent et de victime : F.",
+    "doute": "F par incompatibilité analytique, sans négation dite.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "David s'apprête à trancher : projeté, non commencé ; N, pas F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Saül est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-016",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "Baiser l'anneau que porte un évêque, c'est baiser sa main (l'anneau est à la main)."
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "justification": "Elle baise l'anneau de l'évêque : l'anneau n'est pas une partie de la main ; baiser l'anneau vaut baiser la main sous cette hypothèse.",
+  "doute": "Sans l'hypothèse la valeur serait N.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Baiser l'anneau que porte un évêque, c'est baiser sa main (l'anneau est à la main)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Elle baise l'anneau de l'évêque : l'anneau n'est pas une partie de la main ; baiser l'anneau vaut baiser la main sous cette hypothèse.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Baiser l'anneau que porte un évêque, c'est baiser sa main (l'anneau est à la main)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Elle baise la main de l'évêque : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'évêque baise la main d'une paysanne : rôles inversés ; la définition existentielle n'est pas établie ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« Elle ne baise pas sa main mais son anneau » : négation sur cette femme seulement (existentiel sans fermeture) ; N.",
+    "doute": "Un lecteur courant lirait F ; la négation contredit l'hypothèse de l'anneau.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Baiser l'anneau que porte un évêque, c'est baiser sa main (l'anneau est à la main)."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le foulard est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seul le catalogue cité dit qu'elle baise la main.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-017",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Tobie saisit le poisson au bord de l'eau, avant de le vider : la saisie précède la vidange dite : V.",
+  "doute": "Phrase elliptique : rattachement de « à droite, sous le regard… » ambigu ; la saisie avant la vidange est dite quel que soit le rattachement.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Phrase embrouillée mais la saisie est dite avant la vidange.",
+    "doute": "Phrase elliptique : rattachement de « à droite, sous le regard… » ambigu ; la saisie avant la vidange est dite quel que soit le rattachement.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": "Phrase elliptique : rattachement de « à droite, sous le regard… » ambigu ; la saisie avant la vidange est dite quel que soit le rattachement.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Il vide le poisson avant de le saisir : ordre inverse de la définition, pour le même poisson ; incompatibilité d'ordre, individus définis : F.",
+    "doute": "F par incompatibilité d'ordre ; une autre saisie n'est pas exclue en monde ouvert.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Il saisit le poisson, la vidange est ultérieure (« il le videra plus tard ») : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "La saisie figurée est celle que le livre de Tobie place avant la vidange."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le panneau montre la capture ; l'ordre « avant la vidange » vient du livre de Tobie, qui raconte, sans figuration.",
+    "doute": "Sans l'abduction : N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le chien est sans effet.",
+    "doute": "Phrase elliptique : rattachement de « à droite, sous le regard… » ambigu ; la saisie avant la vidange est dite quel que soit le rattachement.",
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-018",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "Dans le récit de la Genèse, les sacrifices précèdent le meurtre ; le registre inférieur précède le supérieur."
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "justification": "Sacrifices et meurtre sont figurés ; leur ordre n'est pas dit, il vient du récit biblique.",
+  "doute": "Sans l'hypothèse : N.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Dans le récit de la Genèse, les sacrifices précèdent le meurtre ; le registre inférieur précède le supérieur."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Sacrifices et meurtre sont figurés ; leur ordre n'est pas dit, il vient du récit biblique.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Dans le récit de la Genèse, les sacrifices précèdent le meurtre ; le registre inférieur précède le supérieur."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Les sacrifices précèdent le meurtre : dit.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Abel tue Caïn : rôles inversés ; individus nommés : F.",
+    "doute": "F par incompatibilité analytique.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Dans le récit de la Genèse, les sacrifices précèdent le meurtre ; le registre inférieur précède le supérieur."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "La main sort d'un nuage : sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Dans le récit de la Genèse, les sacrifices précèdent le meurtre ; le registre inférieur précède le supérieur."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "L'absence de fumée est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-019",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Zachée grimpe dans un sycomore pour voir le Christ : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Zachée grimpe dans un sycomore pour voir le Christ : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "Zachée grimpe, comme le dit l'Évangile, pour voir le Christ qui passe."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le panneau montre Zachée grimpant tandis que le Christ passe ; le but vient de l'Évangile, qui raconte.",
+    "doute": "Sans l'abduction : N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Le Christ grimpe et Zachée passe sur la route : rôles inversés ; individus nommés, F.",
+    "doute": "F par incompatibilité analytique.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La femme est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Il est au pied de l'arbre, s'apprêtant à grimper : projeté ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-020",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Moïse lève son bâton pour frapper : action préparatoire, non commencée ; l'eau n'est pas dite : N.",
+  "doute": "Les cruches vides font penser que l'eau n'a pas jailli : pas une négation dite.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Moïse lève son bâton pour frapper : action préparatoire, non commencée ; l'eau n'est pas dite : N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Il frappe et l'eau jaillit : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "« Ne le frappe pas encore » : négation explicite, individu nommé ; F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Aaron est sans effet ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-021",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "abduction",
+      "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "justification": "Le guetteur allume le feu ; le but vient du chroniqueur cité sur le cartel, qui raconte.",
+  "doute": "Alternative : non_certifiee (but dit par une source citée) ou N.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le guetteur allume le feu ; le but vient du chroniqueur cité sur le cartel, qui raconte.",
+    "doute": "Alternative : non_certifiee (but dit par une source citée) ou N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Traduction fidèle.",
+    "doute": "Alternative : non_certifiee (but dit par une source citée) ou N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le but est dit par l'auteur : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps lights »",
+      "valeurs": [
+       "allume",
+       "n_allume_pas"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "allume"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "n_allume_pas"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Il allume peut-être le feu ; but selon le chroniqueur.",
+    "doute": "Alternative : non_certifiee (but dit par une source citée) ou N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Les mouettes sont sans effet.",
+    "doute": "Alternative : non_certifiee (but dit par une source citée) ou N.",
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-022",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Le Christ sort du tombeau pendant que les soldats dorment : V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le Christ sort du tombeau pendant que les soldats dorment : V.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Les soldats sont réveillés et s'enfuient : incompatible avec dormir ; groupe défini, F. Le Christ est déjà sorti : accompli.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même contenu que le cas.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Seule la notice ancienne citée dit la scène.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'absence d'ange est sans effet.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-023",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "ecartee",
+  "justification": "Pierre renie le Christ ; le coq ne chante pas : négation explicite, coq défini : F.",
+  "doute": "Si la négation sur ce coq était locale, N.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Pierre renie le Christ ; le coq ne chante pas : négation explicite, coq défini : F.",
+    "doute": "Si la négation sur ce coq était locale, N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Traduction fidèle.",
+    "doute": "Si la négation sur ce coq était locale, N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« may be crowing »",
+      "valeurs": [
+       "chante",
+       "ne_chante_pas"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "chante"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "ne_chante_pas"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Le coq chante peut-être.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "La servante renie, Pierre se chauffe ; le coq ne chante pas : F.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Le coq ne chante pas : F.",
+    "doute": "Si la négation sur ce coq était locale, N.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Pierre est parti en pleurant, le coq chante ; le reniement n'est pas dit en cours : N.",
+    "doute": "Un lecteur courant lirait F.",
+    "traduction_infidele": false
+   },
+   {
+    "n": 6,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Il renie pendant que le coq chante : V.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ },
+ {
+  "id": "ep-024",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Elle essuie les pieds avec ses cheveux ; elle ne les lave pas de ses larmes : réfutation sur cette femme, existentiel sans fermeture : N.",
+  "doute": "Un lecteur courant lirait F.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Elle essuie les pieds avec ses cheveux ; elle ne les lave pas de ses larmes : réfutation sur cette femme, existentiel sans fermeture : N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 2,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps washed »",
+      "valeurs": [
+       "a_lave",
+       "n_a_pas_lave"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": "a_lave"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "n_a_pas_lave"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Elle a peut-être lavé les pieds de ses larmes avant.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La négation concerne le serviteur ; la femme n'est pas dite laver ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le pharisien est sans effet ; N.",
+    "doute": null,
+    "traduction_infidele": false
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même femme figurée deux fois : lavage puis essuyage : V.",
+    "doute": null,
+    "traduction_infidele": false
+   }
+  ]
+ }
+]

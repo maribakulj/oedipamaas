@@ -1,0 +1,899 @@
+[
+ {
+  "cle": [
+   "fr",
+   "ee-014",
+   "1",
+   "bâtir",
+   "200226882",
+   "build"
+  ],
+  "mot": "bâtir",
+  "classe": "douteux",
+  "raison": "build « develop and grow » : sens figuré voisin de construire ; la tour est construite"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "base",
+   "tombe",
+   "103455033",
+   "tomb"
+  ],
+  "mot": "tombe",
+  "classe": "plausible",
+  "raison": "tombe = tomb/grave"
+ },
+ {
+  "cle": [
+   "fr",
+   "dc-022",
+   "1",
+   "pomme",
+   "107739125",
+   "apple"
+  ],
+  "mot": "pomme",
+  "classe": "plausible",
+  "raison": "apple"
+ },
+ {
+  "cle": [
+   "fr",
+   "sa-011",
+   "1",
+   "eau",
+   "104562658",
+   "water"
+  ],
+  "mot": "eau",
+  "classe": "absurde",
+  "raison": "« water supply, water system » : une installation ; le texte verse de l'eau"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "3",
+   "cheval",
+   "103624767",
+   "knight"
+  ],
+  "mot": "cheval",
+  "classe": "absurde",
+  "raison": "pièce d'échecs (cavalier) pour le cheval du chevalier"
+ },
+ {
+  "cle": [
+   "fr",
+   "sa-011",
+   "1",
+   "verser",
+   "202069551",
+   "pour"
+  ],
+  "mot": "verser",
+  "classe": "plausible",
+  "raison": "pour : verser l'eau"
+ },
+ {
+  "cle": [
+   "fr",
+   "rq-008",
+   "base",
+   "nu",
+   "103835197",
+   "nude"
+  ],
+  "mot": "nu",
+  "classe": "douteux",
+  "raison": "« nude painting » : le genre du nu, alors que le texte dit des figures nues"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "3",
+   "veiller",
+   "202128653",
+   "watch"
+  ],
+  "mot": "veiller",
+  "classe": "douteux",
+  "raison": "watch « observe with attention » : voisin de veiller sur (watch over)"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "2",
+   "tombe",
+   "103455033",
+   "tomb"
+  ],
+  "mot": "tombe",
+  "classe": "plausible",
+  "raison": "tomb/grave"
+ },
+ {
+  "cle": [
+   "fr",
+   "rq-008",
+   "6",
+   "nu",
+   "103835197",
+   "nude"
+  ],
+  "mot": "nu",
+  "classe": "douteux",
+  "raison": "comme 6"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "2",
+   "chevalier",
+   "103624767",
+   "knight"
+  ],
+  "mot": "chevalier",
+  "classe": "absurde",
+  "raison": "pièce d'échecs pour un chevalier"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "2",
+   "cheval",
+   "103624767",
+   "knight"
+  ],
+  "mot": "cheval",
+  "classe": "absurde",
+  "raison": "pièce d'échecs pour le cheval"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-022",
+   "0",
+   "dévorer",
+   "201197014",
+   "devour"
+  ],
+  "mot": "dévorer",
+  "classe": "plausible",
+  "raison": "devour"
+ },
+ {
+  "cle": [
+   "fr",
+   "ee-014",
+   "1",
+   "maçon",
+   "110111144",
+   "mason"
+  ],
+  "mot": "maçon",
+  "classe": "absurde",
+  "raison": "Freemason (franc-maçon) pour des maçons qui bâtissent"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "3",
+   "bague",
+   "102785191",
+   "ring"
+  ],
+  "mot": "bague",
+  "classe": "absurde",
+  "raison": "baguage d'oiseau pour un anneau"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "5",
+   "ange",
+   "109197660",
+   "angel"
+  ],
+  "mot": "ange",
+  "classe": "absurde",
+  "raison": "Angel Falls (chutes) pour un ange"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "1",
+   "dame",
+   "109989290",
+   "lady"
+  ],
+  "mot": "dame",
+  "classe": "plausible",
+  "raison": "dame = lady"
+ },
+ {
+  "cle": [
+   "fr",
+   "nr-009",
+   "0",
+   "bataille",
+   "100788973",
+   "battle"
+  ],
+  "mot": "bataille",
+  "classe": "absurde",
+  "raison": "« energetic attempt » pour une bataille (peintre de batailles)"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "2",
+   "remettre",
+   "202000133",
+   "hand"
+  ],
+  "mot": "remettre",
+  "classe": "absurde",
+  "raison": "hand « guide or usher somewhere » pour remettre une bague"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "base",
+   "veiller",
+   "202128653",
+   "watch"
+  ],
+  "mot": "veiller",
+  "classe": "douteux",
+  "raison": "comme 7"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "2",
+   "ange",
+   "109197660",
+   "angel"
+  ],
+  "mot": "ange",
+  "classe": "absurde",
+  "raison": "chutes Angel"
+ },
+ {
+  "cle": [
+   "fr",
+   "sa-011",
+   "1",
+   "bassin",
+   "102801525",
+   "basin"
+  ],
+  "mot": "bassin",
+  "classe": "plausible",
+  "raison": "basin : récipient"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "base",
+   "ange",
+   "109197660",
+   "angel"
+  ],
+  "mot": "ange",
+  "classe": "absurde",
+  "raison": "chutes Angel"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "5",
+   "foudre",
+   "107412993",
+   "lightning"
+  ],
+  "mot": "foudre",
+  "classe": "plausible",
+  "raison": "lightning"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "5",
+   "voilier",
+   "104128837",
+   "sailing vessel"
+  ],
+  "mot": "voilier",
+  "classe": "plausible",
+  "raison": "sailing vessel"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "4",
+   "veiller",
+   "202128653",
+   "watch"
+  ],
+  "mot": "veiller",
+  "classe": "douteux",
+  "raison": "comme 7"
+ },
+ {
+  "cle": [
+   "fr",
+   "sa-011",
+   "1",
+   "servante",
+   "110282672",
+   "maidservant"
+  ],
+  "mot": "servante",
+  "classe": "plausible",
+  "raison": "maid"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-022",
+   "0",
+   "rive",
+   "109415584",
+   "riverbank"
+  ],
+  "mot": "rive",
+  "classe": "plausible",
+  "raison": "riverbank"
+ },
+ {
+  "cle": [
+   "fr",
+   "dc-022",
+   "1",
+   "donner",
+   "200108604",
+   "give"
+  ],
+  "mot": "donner",
+  "classe": "douteux",
+  "raison": "give « proffer a body part » : transfert voisin, sens restreint à une partie du corps"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "2",
+   "voilier",
+   "104128837",
+   "sailing vessel"
+  ],
+  "mot": "voilier",
+  "classe": "plausible",
+  "raison": "sailing vessel"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-018",
+   "1",
+   "tuer",
+   "202482425",
+   "slay"
+  ],
+  "mot": "tuer",
+  "classe": "plausible",
+  "raison": "slay/murder"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "1",
+   "bague",
+   "102785191",
+   "ring"
+  ],
+  "mot": "bague",
+  "classe": "absurde",
+  "raison": "baguage d'oiseau"
+ },
+ {
+  "cle": [
+   "fr",
+   "dc-022",
+   "1",
+   "fille",
+   "109992837",
+   "girl"
+  ],
+  "mot": "fille",
+  "classe": "douteux",
+  "raison": "« daughter/girl » (descendante) pour une jeune fille"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "3",
+   "dame",
+   "109989290",
+   "lady"
+  ],
+  "mot": "dame",
+  "classe": "plausible",
+  "raison": "lady"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "base",
+   "bague",
+   "102785191",
+   "ring"
+  ],
+  "mot": "bague",
+  "classe": "absurde",
+  "raison": "baguage d'oiseau"
+ },
+ {
+  "cle": [
+   "fr",
+   "dc-022",
+   "1",
+   "homme",
+   "109871364",
+   "young man"
+  ],
+  "mot": "homme",
+  "classe": "douteux",
+  "raison": "« boyfriend, fellow, beau » pour jeune homme : voisin, pas le sens de homme"
+ },
+ {
+  "cle": [
+   "fr",
+   "sa-011",
+   "1",
+   "cruche",
+   "103603722",
+   "jug"
+  ],
+  "mot": "cruche",
+  "classe": "plausible",
+  "raison": "jug"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-022",
+   "0",
+   "vache",
+   "101887787",
+   "cow"
+  ],
+  "mot": "vache",
+  "classe": "plausible",
+  "raison": "cow"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "1",
+   "chevalier",
+   "103624767",
+   "knight"
+  ],
+  "mot": "chevalier",
+  "classe": "absurde",
+  "raison": "pièce d'échecs"
+ },
+ {
+  "cle": [
+   "fr",
+   "nr-009",
+   "0",
+   "cavalerie",
+   "108389710",
+   "cavalry"
+  ],
+  "mot": "cavalerie",
+  "classe": "plausible",
+  "raison": "cavalry"
+ },
+ {
+  "cle": [
+   "fr",
+   "rq-008",
+   "6",
+   "grâce",
+   "104640356",
+   "grace"
+  ],
+  "mot": "grâce",
+  "classe": "absurde",
+  "raison": "disposition à la bonté pour les Trois Grâces (déesses)"
+ },
+ {
+  "cle": [
+   "fr",
+   "ee-014",
+   "1",
+   "tour",
+   "104460130",
+   "tower"
+  ],
+  "mot": "tour",
+  "classe": "plausible",
+  "raison": "tower"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-018",
+   "1",
+   "offrir",
+   "200706557",
+   "offer"
+  ],
+  "mot": "offrir",
+  "classe": "absurde",
+  "raison": "offer « put forward for consideration » pour offrir un sacrifice"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "3",
+   "ange",
+   "109197660",
+   "angel"
+  ],
+  "mot": "ange",
+  "classe": "absurde",
+  "raison": "chutes Angel"
+ },
+ {
+  "cle": [
+   "fr",
+   "rq-008",
+   "base",
+   "grâce",
+   "104640356",
+   "grace"
+  ],
+  "mot": "grâce",
+  "classe": "absurde",
+  "raison": "comme 40"
+ },
+ {
+  "cle": [
+   "fr",
+   "nr-009",
+   "0",
+   "charge",
+   "100731222",
+   "charge"
+  ],
+  "mot": "charge",
+  "classe": "absurde",
+  "raison": "mission pour une charge de cavalerie"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "2",
+   "bague",
+   "102785191",
+   "ring"
+  ],
+  "mot": "bague",
+  "classe": "absurde",
+  "raison": "baguage d'oiseau"
+ },
+ {
+  "cle": [
+   "fr",
+   "nr-009",
+   "0",
+   "tableau",
+   "104144782",
+   "scene"
+  ],
+  "mot": "tableau",
+  "classe": "douteux",
+  "raison": "« scene, view » (art graphique) : voisin de tableau (peinture)"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "2",
+   "foudre",
+   "107412993",
+   "lightning"
+  ],
+  "mot": "foudre",
+  "classe": "plausible",
+  "raison": "lightning"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "base",
+   "cheval",
+   "103624767",
+   "knight"
+  ],
+  "mot": "cheval",
+  "classe": "absurde",
+  "raison": "pièce d'échecs"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "4",
+   "tombe",
+   "103455033",
+   "tomb"
+  ],
+  "mot": "tombe",
+  "classe": "plausible",
+  "raison": "tomb"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "5",
+   "veiller",
+   "202128653",
+   "watch"
+  ],
+  "mot": "veiller",
+  "classe": "douteux",
+  "raison": "comme 7"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "2",
+   "frapper",
+   "201123887",
+   "strike"
+  ],
+  "mot": "frapper",
+  "classe": "absurde",
+  "raison": "strike « offensive assault against an enemy » (militaire) pour la foudre qui frappe"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "5",
+   "tombe",
+   "103455033",
+   "tomb"
+  ],
+  "mot": "tombe",
+  "classe": "plausible",
+  "raison": "tomb"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-018",
+   "1",
+   "sacrifice",
+   "100130846",
+   "sacrifice"
+  ],
+  "mot": "sacrifice",
+  "classe": "absurde",
+  "raison": "sacrifice de baseball"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "1",
+   "remettre",
+   "202000133",
+   "hand"
+  ],
+  "mot": "remettre",
+  "classe": "absurde",
+  "raison": "guide/usher pour remettre une bague"
+ },
+ {
+  "cle": [
+   "fr",
+   "ep-002",
+   "5",
+   "frapper",
+   "201123887",
+   "strike"
+  ],
+  "mot": "frapper",
+  "classe": "absurde",
+  "raison": "assaut militaire"
+ },
+ {
+  "cle": [
+   "fr",
+   "co-014",
+   "4",
+   "ange",
+   "109197660",
+   "angel"
+  ],
+  "mot": "ange",
+  "classe": "absurde",
+  "raison": "chutes Angel"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "base",
+   "chevalier",
+   "103624767",
+   "knight"
+  ],
+  "mot": "chevalier",
+  "classe": "absurde",
+  "raison": "pièce d'échecs"
+ },
+ {
+  "cle": [
+   "fr",
+   "mn-012",
+   "3",
+   "chevalier",
+   "103624767",
+   "knight"
+  ],
+  "mot": "chevalier",
+  "classe": "absurde",
+  "raison": "pièce d'échecs"
+ },
+ {
+  "cle": [
+   "en",
+   "co-016",
+   "4",
+   "girl",
+   "109992837",
+   "child"
+  ],
+  "mot": "girl",
+  "classe": "douteux",
+  "raison": "« daughter, girl » (descendante) pour a little girl ; le type est child"
+ },
+ {
+  "cle": [
+   "en",
+   "co-016",
+   "1",
+   "girl",
+   "109992837",
+   "child"
+  ],
+  "mot": "girl",
+  "classe": "douteux",
+  "raison": "comme 60"
+ },
+ {
+  "cle": [
+   "en",
+   "ee-023",
+   "1",
+   "hand",
+   "202230772",
+   "give"
+  ],
+  "mot": "hand",
+  "classe": "plausible",
+  "raison": "hand = remettre"
+ },
+ {
+  "cle": [
+   "en",
+   "co-016",
+   "5",
+   "girl",
+   "109992837",
+   "child"
+  ],
+  "mot": "girl",
+  "classe": "douteux",
+  "raison": "comme 60"
+ },
+ {
+  "cle": [
+   "en",
+   "co-016",
+   "4",
+   "shepherd",
+   "110587605",
+   "hand"
+  ],
+  "mot": "shepherd",
+  "classe": "plausible",
+  "raison": "berger ; le type visé hand (ouvrier) est atteint par l'hyperonymie"
+ },
+ {
+  "cle": [
+   "en",
+   "ee-023",
+   "4",
+   "hand",
+   "202230772",
+   "give"
+  ],
+  "mot": "hand",
+  "classe": "plausible",
+  "raison": "hand = remettre"
+ },
+ {
+  "cle": [
+   "en",
+   "co-014",
+   "0",
+   "grave",
+   "103455033",
+   "tomb"
+  ],
+  "mot": "grave",
+  "classe": "plausible",
+  "raison": "grave = tomb"
+ },
+ {
+  "cle": [
+   "en",
+   "co-016",
+   "base",
+   "girl",
+   "109992837",
+   "child"
+  ],
+  "mot": "girl",
+  "classe": "douteux",
+  "raison": "comme 60"
+ },
+ {
+  "cle": [
+   "en",
+   "ee-023",
+   "base",
+   "hand",
+   "202230772",
+   "give"
+  ],
+  "mot": "hand",
+  "classe": "plausible",
+  "raison": "hand = remettre"
+ }
+]

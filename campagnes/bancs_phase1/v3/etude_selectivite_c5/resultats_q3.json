@@ -1,0 +1,1535 @@
+{
+ "K_faits": {
+  "faits_sens_K4": 5416,
+  "faits_inclus_K4": 242,
+  "faits_sens_K5": 271726,
+  "faits_inclus_K5": 25587,
+  "faits_inclus_K5_hypotheses_connaissance_non_attestee": 25587
+ },
+ "fr_positif": {
+  "textes_mesures": 99,
+  "codes_total": 25456,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 1991,
+    "par_texte": 20.11,
+    "part_pct": 7.8,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.27
+   },
+   {
+    "valeur": "2",
+    "codes": 3131,
+    "par_texte": 31.63,
+    "part_pct": 12.3,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.73
+   },
+   {
+    "valeur": "3",
+    "codes": 3949,
+    "par_texte": 39.89,
+    "part_pct": 15.5,
+    "part_index_pct": 4.4,
+    "enrichissement": 3.52
+   },
+   {
+    "valeur": "4",
+    "codes": 14501,
+    "par_texte": 146.47,
+    "part_pct": 57.0,
+    "part_index_pct": 17.0,
+    "enrichissement": 3.35
+   },
+   {
+    "valeur": "6",
+    "codes": 349,
+    "par_texte": 3.53,
+    "part_pct": 1.4,
+    "part_index_pct": 0.1,
+    "enrichissement": 14.0
+   },
+   {
+    "valeur": "7",
+    "codes": 854,
+    "par_texte": 8.63,
+    "part_pct": 3.4,
+    "part_index_pct": 17.4,
+    "enrichissement": 0.2
+   },
+   {
+    "valeur": "8",
+    "codes": 93,
+    "par_texte": 0.94,
+    "part_pct": 0.4,
+    "part_index_pct": 1.9,
+    "enrichissement": 0.21
+   },
+   {
+    "valeur": "9",
+    "codes": 588,
+    "par_texte": 5.94,
+    "part_pct": 2.3,
+    "part_index_pct": 26.2,
+    "enrichissement": 0.09
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 3192,
+    "par_texte": 32.24,
+    "part_pct": 12.5,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.17
+   },
+   {
+    "valeur": "41",
+    "codes": 2673,
+    "par_texte": 27.0,
+    "part_pct": 10.5,
+    "part_index_pct": 2.5,
+    "enrichissement": 4.23
+   },
+   {
+    "valeur": "46",
+    "codes": 2325,
+    "par_texte": 23.48,
+    "part_pct": 9.1,
+    "part_index_pct": 2.5,
+    "enrichissement": 3.69
+   },
+   {
+    "valeur": "48",
+    "codes": 1995,
+    "par_texte": 20.15,
+    "part_pct": 7.8,
+    "part_index_pct": 1.9,
+    "enrichissement": 4.1
+   },
+   {
+    "valeur": "25",
+    "codes": 1840,
+    "par_texte": 18.59,
+    "part_pct": 7.2,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.8
+   },
+   {
+    "valeur": "49",
+    "codes": 1621,
+    "par_texte": 16.37,
+    "part_pct": 6.4,
+    "part_index_pct": 2.0,
+    "enrichissement": 3.23
+   },
+   {
+    "valeur": "47",
+    "codes": 1479,
+    "par_texte": 14.94,
+    "part_pct": 5.8,
+    "part_index_pct": 1.9,
+    "enrichissement": 3.05
+   },
+   {
+    "valeur": "11",
+    "codes": 1273,
+    "par_texte": 12.86,
+    "part_pct": 5.0,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.21
+   },
+   {
+    "valeur": "44",
+    "codes": 1221,
+    "par_texte": 12.33,
+    "part_pct": 4.8,
+    "part_index_pct": 1.4,
+    "enrichissement": 3.36
+   },
+   {
+    "valeur": "43",
+    "codes": 1162,
+    "par_texte": 11.74,
+    "part_pct": 4.6,
+    "part_index_pct": 2.0,
+    "enrichissement": 2.25
+   },
+   {
+    "valeur": "45",
+    "codes": 1091,
+    "par_texte": 11.02,
+    "part_pct": 4.3,
+    "part_index_pct": 1.3,
+    "enrichissement": 3.34
+   },
+   {
+    "valeur": "42",
+    "codes": 934,
+    "par_texte": 9.43,
+    "part_pct": 3.7,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.41
+   },
+   {
+    "valeur": "73",
+    "codes": 601,
+    "par_texte": 6.07,
+    "part_pct": 2.4,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.45
+   },
+   {
+    "valeur": "23",
+    "codes": 598,
+    "par_texte": 6.04,
+    "part_pct": 2.3,
+    "part_index_pct": 1.1,
+    "enrichissement": 2.16
+   },
+   {
+    "valeur": "33",
+    "codes": 380,
+    "par_texte": 3.84,
+    "part_pct": 1.5,
+    "part_index_pct": 0.6,
+    "enrichissement": 2.43
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 34,
+   "top5_pct": 47.2,
+   "top10_pct": 73.8,
+   "top20_pct": 94.2
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 21533,
+   "par_texte": 217.51,
+   "part_pct": 84.6,
+   "premier_chiffre_part_pct": {
+    "1": 7.4,
+    "2": 12.2,
+    "3": 14.9,
+    "4": 58.4,
+    "6": 1.3,
+    "7": 3.3,
+    "8": 0.3,
+    "9": 2.3
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 17119,
+   "par_texte": 172.92,
+   "part_pct": 67.2,
+   "premier_chiffre_part_pct": {
+    "1": 8.7,
+    "2": 12.1,
+    "3": 13.3,
+    "4": 58.0,
+    "6": 1.8,
+    "7": 3.4,
+    "8": 0.5,
+    "9": 2.3
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 20535,
+   "part_pct": 80.7,
+   "feuilles_par_texte": {
+    "moy": 207.42,
+    "med": 212,
+    "p90": 287,
+    "max": 417
+   },
+   "codes_non_feuilles": 4921
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 9323,
+   "part_pct": 36.6
+  },
+  "racines_par_texte": {
+   "moy": 162.96,
+   "med": 173,
+   "p90": 214,
+   "max": 269
+  },
+  "codes_par_racine_moyenne": 1.58,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 3.84,
+   "med": 4,
+   "p90": 5,
+   "max": 6
+  }
+ },
+ "fr_negatif": {
+  "textes_mesures": 99,
+  "codes_total": 24013,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 1718,
+    "par_texte": 17.35,
+    "part_pct": 7.2,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.25
+   },
+   {
+    "valeur": "2",
+    "codes": 2994,
+    "par_texte": 30.24,
+    "part_pct": 12.5,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.78
+   },
+   {
+    "valeur": "3",
+    "codes": 3692,
+    "par_texte": 37.29,
+    "part_pct": 15.4,
+    "part_index_pct": 4.4,
+    "enrichissement": 3.5
+   },
+   {
+    "valeur": "4",
+    "codes": 13754,
+    "par_texte": 138.93,
+    "part_pct": 57.3,
+    "part_index_pct": 17.0,
+    "enrichissement": 3.37
+   },
+   {
+    "valeur": "6",
+    "codes": 354,
+    "par_texte": 3.58,
+    "part_pct": 1.5,
+    "part_index_pct": 0.1,
+    "enrichissement": 15.0
+   },
+   {
+    "valeur": "7",
+    "codes": 837,
+    "par_texte": 8.45,
+    "part_pct": 3.5,
+    "part_index_pct": 17.4,
+    "enrichissement": 0.2
+   },
+   {
+    "valeur": "8",
+    "codes": 93,
+    "par_texte": 0.94,
+    "part_pct": 0.4,
+    "part_index_pct": 1.9,
+    "enrichissement": 0.21
+   },
+   {
+    "valeur": "9",
+    "codes": 571,
+    "par_texte": 5.77,
+    "part_pct": 2.4,
+    "part_index_pct": 26.2,
+    "enrichissement": 0.09
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 2945,
+    "par_texte": 29.75,
+    "part_pct": 12.3,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.08
+   },
+   {
+    "valeur": "41",
+    "codes": 2589,
+    "par_texte": 26.15,
+    "part_pct": 10.8,
+    "part_index_pct": 2.5,
+    "enrichissement": 4.35
+   },
+   {
+    "valeur": "46",
+    "codes": 2203,
+    "par_texte": 22.25,
+    "part_pct": 9.2,
+    "part_index_pct": 2.5,
+    "enrichissement": 3.71
+   },
+   {
+    "valeur": "25",
+    "codes": 1773,
+    "par_texte": 17.91,
+    "part_pct": 7.4,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.86
+   },
+   {
+    "valeur": "48",
+    "codes": 1760,
+    "par_texte": 17.78,
+    "part_pct": 7.3,
+    "part_index_pct": 1.9,
+    "enrichissement": 3.84
+   },
+   {
+    "valeur": "49",
+    "codes": 1572,
+    "par_texte": 15.88,
+    "part_pct": 6.5,
+    "part_index_pct": 2.0,
+    "enrichissement": 3.32
+   },
+   {
+    "valeur": "47",
+    "codes": 1488,
+    "par_texte": 15.03,
+    "part_pct": 6.2,
+    "part_index_pct": 1.9,
+    "enrichissement": 3.25
+   },
+   {
+    "valeur": "44",
+    "codes": 1141,
+    "par_texte": 11.53,
+    "part_pct": 4.8,
+    "part_index_pct": 1.4,
+    "enrichissement": 3.33
+   },
+   {
+    "valeur": "11",
+    "codes": 1125,
+    "par_texte": 11.36,
+    "part_pct": 4.7,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.2
+   },
+   {
+    "valeur": "43",
+    "codes": 1078,
+    "par_texte": 10.89,
+    "part_pct": 4.5,
+    "part_index_pct": 2.0,
+    "enrichissement": 2.21
+   },
+   {
+    "valeur": "45",
+    "codes": 1030,
+    "par_texte": 10.4,
+    "part_pct": 4.3,
+    "part_index_pct": 1.3,
+    "enrichissement": 3.35
+   },
+   {
+    "valeur": "42",
+    "codes": 893,
+    "par_texte": 9.02,
+    "part_pct": 3.7,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.45
+   },
+   {
+    "valeur": "23",
+    "codes": 607,
+    "par_texte": 6.13,
+    "part_pct": 2.5,
+    "part_index_pct": 1.1,
+    "enrichissement": 2.32
+   },
+   {
+    "valeur": "73",
+    "codes": 596,
+    "par_texte": 6.02,
+    "part_pct": 2.5,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.47
+   },
+   {
+    "valeur": "33",
+    "codes": 381,
+    "par_texte": 3.85,
+    "part_pct": 1.6,
+    "part_index_pct": 0.6,
+    "enrichissement": 2.59
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 35,
+   "top5_pct": 46.9,
+   "top10_pct": 73.6,
+   "top20_pct": 94.3
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 20137,
+   "par_texte": 203.4,
+   "part_pct": 83.9,
+   "premier_chiffre_part_pct": {
+    "1": 6.7,
+    "2": 12.3,
+    "3": 14.3,
+    "4": 59.1,
+    "6": 1.4,
+    "7": 3.4,
+    "8": 0.3,
+    "9": 2.4
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 16260,
+   "par_texte": 164.24,
+   "part_pct": 67.7,
+   "premier_chiffre_part_pct": {
+    "1": 7.9,
+    "2": 12.7,
+    "3": 13.1,
+    "4": 58.1,
+    "6": 1.9,
+    "7": 3.5,
+    "8": 0.5,
+    "9": 2.3
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 19428,
+   "part_pct": 80.9,
+   "feuilles_par_texte": {
+    "moy": 196.24,
+    "med": 196,
+    "p90": 277,
+    "max": 386
+   },
+   "codes_non_feuilles": 4585
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 8510,
+   "part_pct": 35.4
+  },
+  "racines_par_texte": {
+   "moy": 156.6,
+   "med": 157,
+   "p90": 213,
+   "max": 254
+  },
+  "codes_par_racine_moyenne": 1.55,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 3.81,
+   "med": 4,
+   "p90": 5,
+   "max": 5
+  }
+ },
+ "fr_indetermine": {
+  "textes_mesures": 96,
+  "codes_total": 20515,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 1439,
+    "par_texte": 14.99,
+    "part_pct": 7.0,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.25
+   },
+   {
+    "valeur": "2",
+    "codes": 2497,
+    "par_texte": 26.01,
+    "part_pct": 12.2,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.71
+   },
+   {
+    "valeur": "3",
+    "codes": 3252,
+    "par_texte": 33.88,
+    "part_pct": 15.9,
+    "part_index_pct": 4.4,
+    "enrichissement": 3.61
+   },
+   {
+    "valeur": "4",
+    "codes": 11756,
+    "par_texte": 122.46,
+    "part_pct": 57.3,
+    "part_index_pct": 17.0,
+    "enrichissement": 3.37
+   },
+   {
+    "valeur": "6",
+    "codes": 315,
+    "par_texte": 3.28,
+    "part_pct": 1.5,
+    "part_index_pct": 0.1,
+    "enrichissement": 15.0
+   },
+   {
+    "valeur": "7",
+    "codes": 726,
+    "par_texte": 7.56,
+    "part_pct": 3.5,
+    "part_index_pct": 17.4,
+    "enrichissement": 0.2
+   },
+   {
+    "valeur": "8",
+    "codes": 95,
+    "par_texte": 0.99,
+    "part_pct": 0.5,
+    "part_index_pct": 1.9,
+    "enrichissement": 0.26
+   },
+   {
+    "valeur": "9",
+    "codes": 435,
+    "par_texte": 4.53,
+    "part_pct": 2.1,
+    "part_index_pct": 26.2,
+    "enrichissement": 0.08
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 2627,
+    "par_texte": 27.36,
+    "part_pct": 12.8,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.26
+   },
+   {
+    "valeur": "41",
+    "codes": 2141,
+    "par_texte": 22.3,
+    "part_pct": 10.4,
+    "part_index_pct": 2.5,
+    "enrichissement": 4.21
+   },
+   {
+    "valeur": "46",
+    "codes": 2020,
+    "par_texte": 21.04,
+    "part_pct": 9.8,
+    "part_index_pct": 2.5,
+    "enrichissement": 3.98
+   },
+   {
+    "valeur": "48",
+    "codes": 1498,
+    "par_texte": 15.6,
+    "part_pct": 7.3,
+    "part_index_pct": 1.9,
+    "enrichissement": 3.82
+   },
+   {
+    "valeur": "25",
+    "codes": 1465,
+    "par_texte": 15.26,
+    "part_pct": 7.1,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.77
+   },
+   {
+    "valeur": "49",
+    "codes": 1314,
+    "par_texte": 13.69,
+    "part_pct": 6.4,
+    "part_index_pct": 2.0,
+    "enrichissement": 3.25
+   },
+   {
+    "valeur": "47",
+    "codes": 1293,
+    "par_texte": 13.47,
+    "part_pct": 6.3,
+    "part_index_pct": 1.9,
+    "enrichissement": 3.31
+   },
+   {
+    "valeur": "43",
+    "codes": 934,
+    "par_texte": 9.73,
+    "part_pct": 4.6,
+    "part_index_pct": 2.0,
+    "enrichissement": 2.24
+   },
+   {
+    "valeur": "44",
+    "codes": 928,
+    "par_texte": 9.67,
+    "part_pct": 4.5,
+    "part_index_pct": 1.4,
+    "enrichissement": 3.17
+   },
+   {
+    "valeur": "11",
+    "codes": 916,
+    "par_texte": 9.54,
+    "part_pct": 4.5,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.19
+   },
+   {
+    "valeur": "45",
+    "codes": 889,
+    "par_texte": 9.26,
+    "part_pct": 4.3,
+    "part_index_pct": 1.3,
+    "enrichissement": 3.38
+   },
+   {
+    "valeur": "42",
+    "codes": 739,
+    "par_texte": 7.7,
+    "part_pct": 3.6,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.37
+   },
+   {
+    "valeur": "23",
+    "codes": 541,
+    "par_texte": 5.64,
+    "part_pct": 2.6,
+    "part_index_pct": 1.1,
+    "enrichissement": 2.42
+   },
+   {
+    "valeur": "73",
+    "codes": 515,
+    "par_texte": 5.36,
+    "part_pct": 2.5,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.48
+   },
+   {
+    "valeur": "61",
+    "codes": 315,
+    "par_texte": 3.28,
+    "part_pct": 1.5,
+    "part_index_pct": 0.1,
+    "enrichissement": 23.85
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 34,
+   "top5_pct": 47.5,
+   "top10_pct": 73.8,
+   "top20_pct": 94.7
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 16125,
+   "par_texte": 167.97,
+   "part_pct": 78.6,
+   "premier_chiffre_part_pct": {
+    "1": 6.6,
+    "2": 11.8,
+    "3": 15.2,
+    "4": 59.0,
+    "6": 1.5,
+    "7": 3.5,
+    "8": 0.4,
+    "9": 2.1
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 13950,
+   "par_texte": 145.31,
+   "part_pct": 68.0,
+   "premier_chiffre_part_pct": {
+    "1": 8.0,
+    "2": 12.3,
+    "3": 13.8,
+    "4": 57.4,
+    "6": 2.0,
+    "7": 3.6,
+    "8": 0.6,
+    "9": 2.2
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 16639,
+   "part_pct": 81.1,
+   "feuilles_par_texte": {
+    "moy": 173.32,
+    "med": 164.5,
+    "p90": 267,
+    "max": 406
+   },
+   "codes_non_feuilles": 3876
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 7004,
+   "part_pct": 34.1
+  },
+  "racines_par_texte": {
+   "moy": 140.74,
+   "med": 137.0,
+   "p90": 212,
+   "max": 283
+  },
+  "codes_par_racine_moyenne": 1.52,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 3.62,
+   "med": 4.0,
+   "p90": 4,
+   "max": 5
+  }
+ },
+ "en_positif": {
+  "textes_mesures": 100,
+  "codes_total": 6961,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 696,
+    "par_texte": 6.96,
+    "part_pct": 10.0,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.35
+   },
+   {
+    "valeur": "2",
+    "codes": 797,
+    "par_texte": 7.97,
+    "part_pct": 11.4,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.53
+   },
+   {
+    "valeur": "3",
+    "codes": 1441,
+    "par_texte": 14.41,
+    "part_pct": 20.7,
+    "part_index_pct": 4.3,
+    "enrichissement": 4.81
+   },
+   {
+    "valeur": "4",
+    "codes": 3551,
+    "par_texte": 35.51,
+    "part_pct": 51.0,
+    "part_index_pct": 16.8,
+    "enrichissement": 3.04
+   },
+   {
+    "valeur": "6",
+    "codes": 11,
+    "par_texte": 0.11,
+    "part_pct": 0.2,
+    "part_index_pct": 0.1,
+    "enrichissement": 2.0
+   },
+   {
+    "valeur": "7",
+    "codes": 323,
+    "par_texte": 3.23,
+    "part_pct": 4.6,
+    "part_index_pct": 17.6,
+    "enrichissement": 0.26
+   },
+   {
+    "valeur": "8",
+    "codes": 3,
+    "par_texte": 0.03,
+    "part_pct": 0.0,
+    "part_index_pct": 1.9,
+    "enrichissement": 0.0
+   },
+   {
+    "valeur": "9",
+    "codes": 139,
+    "par_texte": 1.39,
+    "part_pct": 2.0,
+    "part_index_pct": 26.3,
+    "enrichissement": 0.08
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 957,
+    "par_texte": 9.57,
+    "part_pct": 13.7,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.64
+   },
+   {
+    "valeur": "41",
+    "codes": 703,
+    "par_texte": 7.03,
+    "part_pct": 10.1,
+    "part_index_pct": 2.4,
+    "enrichissement": 4.14
+   },
+   {
+    "valeur": "46",
+    "codes": 565,
+    "par_texte": 5.65,
+    "part_pct": 8.1,
+    "part_index_pct": 2.4,
+    "enrichissement": 3.33
+   },
+   {
+    "valeur": "49",
+    "codes": 541,
+    "par_texte": 5.41,
+    "part_pct": 7.8,
+    "part_index_pct": 2.0,
+    "enrichissement": 3.97
+   },
+   {
+    "valeur": "11",
+    "codes": 528,
+    "par_texte": 5.28,
+    "part_pct": 7.6,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.32
+   },
+   {
+    "valeur": "25",
+    "codes": 454,
+    "par_texte": 4.54,
+    "part_pct": 6.5,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.53
+   },
+   {
+    "valeur": "45",
+    "codes": 354,
+    "par_texte": 3.54,
+    "part_pct": 5.1,
+    "part_index_pct": 1.3,
+    "enrichissement": 3.99
+   },
+   {
+    "valeur": "32",
+    "codes": 350,
+    "par_texte": 3.5,
+    "part_pct": 5.0,
+    "part_index_pct": 0.4,
+    "enrichissement": 11.71
+   },
+   {
+    "valeur": "48",
+    "codes": 329,
+    "par_texte": 3.29,
+    "part_pct": 4.7,
+    "part_index_pct": 1.9,
+    "enrichissement": 2.48
+   },
+   {
+    "valeur": "44",
+    "codes": 300,
+    "par_texte": 3.0,
+    "part_pct": 4.3,
+    "part_index_pct": 1.4,
+    "enrichissement": 3.07
+   },
+   {
+    "valeur": "42",
+    "codes": 284,
+    "par_texte": 2.84,
+    "part_pct": 4.1,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.74
+   },
+   {
+    "valeur": "43",
+    "codes": 248,
+    "par_texte": 2.48,
+    "part_pct": 3.6,
+    "part_index_pct": 2.0,
+    "enrichissement": 1.79
+   },
+   {
+    "valeur": "47",
+    "codes": 227,
+    "par_texte": 2.27,
+    "part_pct": 3.3,
+    "part_index_pct": 1.9,
+    "enrichissement": 1.72
+   },
+   {
+    "valeur": "22",
+    "codes": 185,
+    "par_texte": 1.85,
+    "part_pct": 2.7,
+    "part_index_pct": 0.2,
+    "enrichissement": 12.03
+   },
+   {
+    "valeur": "73",
+    "codes": 170,
+    "par_texte": 1.7,
+    "part_pct": 2.4,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.46
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 33,
+   "top5_pct": 47.3,
+   "top10_pct": 73.0,
+   "top20_pct": 95.8
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 5574,
+   "par_texte": 55.74,
+   "part_pct": 80.1,
+   "premier_chiffre_part_pct": {
+    "1": 9.5,
+    "2": 11.1,
+    "3": 19.5,
+    "4": 53.1,
+    "6": 0.2,
+    "7": 4.4,
+    "8": 0.1,
+    "9": 2.1
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 5191,
+   "par_texte": 51.91,
+   "part_pct": 74.6,
+   "premier_chiffre_part_pct": {
+    "1": 11.1,
+    "2": 12.2,
+    "3": 18.6,
+    "4": 50.6,
+    "6": 0.2,
+    "7": 4.9,
+    "8": 0.0,
+    "9": 2.4
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 5859,
+   "part_pct": 84.2,
+   "feuilles_par_texte": {
+    "moy": 58.59,
+    "med": 56.0,
+    "p90": 84,
+    "max": 117
+   },
+   "codes_non_feuilles": 1102
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 1731,
+   "part_pct": 24.9
+  },
+  "racines_par_texte": {
+   "moy": 52.3,
+   "med": 51.0,
+   "p90": 78,
+   "max": 105
+  },
+  "codes_par_racine_moyenne": 1.33,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 3.07,
+   "med": 3.0,
+   "p90": 4,
+   "max": 5
+  }
+ },
+ "en_negatif": {
+  "textes_mesures": 100,
+  "codes_total": 6417,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 669,
+    "par_texte": 6.69,
+    "part_pct": 10.4,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.37
+   },
+   {
+    "valeur": "2",
+    "codes": 692,
+    "par_texte": 6.92,
+    "part_pct": 10.8,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.4
+   },
+   {
+    "valeur": "3",
+    "codes": 1295,
+    "par_texte": 12.95,
+    "part_pct": 20.2,
+    "part_index_pct": 4.3,
+    "enrichissement": 4.7
+   },
+   {
+    "valeur": "4",
+    "codes": 3270,
+    "par_texte": 32.7,
+    "part_pct": 51.0,
+    "part_index_pct": 16.8,
+    "enrichissement": 3.04
+   },
+   {
+    "valeur": "6",
+    "codes": 11,
+    "par_texte": 0.11,
+    "part_pct": 0.2,
+    "part_index_pct": 0.1,
+    "enrichissement": 2.0
+   },
+   {
+    "valeur": "7",
+    "codes": 337,
+    "par_texte": 3.37,
+    "part_pct": 5.3,
+    "part_index_pct": 17.6,
+    "enrichissement": 0.3
+   },
+   {
+    "valeur": "9",
+    "codes": 143,
+    "par_texte": 1.43,
+    "part_pct": 2.2,
+    "part_index_pct": 26.3,
+    "enrichissement": 0.08
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 867,
+    "par_texte": 8.67,
+    "part_pct": 13.5,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.56
+   },
+   {
+    "valeur": "41",
+    "codes": 562,
+    "par_texte": 5.62,
+    "part_pct": 8.8,
+    "part_index_pct": 2.4,
+    "enrichissement": 3.59
+   },
+   {
+    "valeur": "46",
+    "codes": 552,
+    "par_texte": 5.52,
+    "part_pct": 8.6,
+    "part_index_pct": 2.4,
+    "enrichissement": 3.53
+   },
+   {
+    "valeur": "11",
+    "codes": 522,
+    "par_texte": 5.22,
+    "part_pct": 8.1,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.34
+   },
+   {
+    "valeur": "49",
+    "codes": 512,
+    "par_texte": 5.12,
+    "part_pct": 8.0,
+    "part_index_pct": 2.0,
+    "enrichissement": 4.08
+   },
+   {
+    "valeur": "25",
+    "codes": 374,
+    "par_texte": 3.74,
+    "part_pct": 5.8,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.26
+   },
+   {
+    "valeur": "45",
+    "codes": 348,
+    "par_texte": 3.48,
+    "part_pct": 5.4,
+    "part_index_pct": 1.3,
+    "enrichissement": 4.26
+   },
+   {
+    "valeur": "48",
+    "codes": 312,
+    "par_texte": 3.12,
+    "part_pct": 4.9,
+    "part_index_pct": 1.9,
+    "enrichissement": 2.55
+   },
+   {
+    "valeur": "32",
+    "codes": 306,
+    "par_texte": 3.06,
+    "part_pct": 4.8,
+    "part_index_pct": 0.4,
+    "enrichissement": 11.1
+   },
+   {
+    "valeur": "42",
+    "codes": 285,
+    "par_texte": 2.85,
+    "part_pct": 4.4,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.98
+   },
+   {
+    "valeur": "44",
+    "codes": 273,
+    "par_texte": 2.73,
+    "part_pct": 4.3,
+    "part_index_pct": 1.4,
+    "enrichissement": 3.03
+   },
+   {
+    "valeur": "43",
+    "codes": 224,
+    "par_texte": 2.24,
+    "part_pct": 3.5,
+    "part_index_pct": 2.0,
+    "enrichissement": 1.75
+   },
+   {
+    "valeur": "47",
+    "codes": 202,
+    "par_texte": 2.02,
+    "part_pct": 3.1,
+    "part_index_pct": 1.9,
+    "enrichissement": 1.66
+   },
+   {
+    "valeur": "73",
+    "codes": 181,
+    "par_texte": 1.81,
+    "part_pct": 2.8,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.53
+   },
+   {
+    "valeur": "71",
+    "codes": 156,
+    "par_texte": 1.56,
+    "part_pct": 2.4,
+    "part_index_pct": 12.2,
+    "enrichissement": 0.2
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 32,
+   "top5_pct": 47.0,
+   "top10_pct": 72.3,
+   "top20_pct": 95.5
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 5274,
+   "par_texte": 52.74,
+   "part_pct": 82.2,
+   "premier_chiffre_part_pct": {
+    "1": 10.2,
+    "2": 10.4,
+    "3": 18.5,
+    "4": 52.9,
+    "6": 0.2,
+    "7": 5.2,
+    "9": 2.5
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 4804,
+   "par_texte": 48.04,
+   "part_pct": 74.9,
+   "premier_chiffre_part_pct": {
+    "1": 11.3,
+    "2": 11.5,
+    "3": 18.5,
+    "4": 50.0,
+    "6": 0.2,
+    "7": 5.7,
+    "9": 2.7
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 5447,
+   "part_pct": 84.9,
+   "feuilles_par_texte": {
+    "moy": 54.47,
+    "med": 54.5,
+    "p90": 83,
+    "max": 108
+   },
+   "codes_non_feuilles": 970
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 1503,
+   "part_pct": 23.4
+  },
+  "racines_par_texte": {
+   "moy": 49.14,
+   "med": 48.0,
+   "p90": 71,
+   "max": 91
+  },
+  "codes_par_racine_moyenne": 1.31,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 2.94,
+   "med": 3.0,
+   "p90": 4,
+   "max": 5
+  }
+ },
+ "en_indetermine": {
+  "textes_mesures": 100,
+  "codes_total": 5341,
+  "premier_chiffre": [
+   {
+    "valeur": "1",
+    "codes": 541,
+    "par_texte": 5.41,
+    "part_pct": 10.1,
+    "part_index_pct": 28.4,
+    "enrichissement": 0.36
+   },
+   {
+    "valeur": "2",
+    "codes": 523,
+    "par_texte": 5.23,
+    "part_pct": 9.8,
+    "part_index_pct": 4.5,
+    "enrichissement": 2.18
+   },
+   {
+    "valeur": "3",
+    "codes": 1170,
+    "par_texte": 11.7,
+    "part_pct": 21.9,
+    "part_index_pct": 4.3,
+    "enrichissement": 5.09
+   },
+   {
+    "valeur": "4",
+    "codes": 2728,
+    "par_texte": 27.28,
+    "part_pct": 51.1,
+    "part_index_pct": 16.8,
+    "enrichissement": 3.04
+   },
+   {
+    "valeur": "6",
+    "codes": 10,
+    "par_texte": 0.1,
+    "part_pct": 0.2,
+    "part_index_pct": 0.1,
+    "enrichissement": 2.0
+   },
+   {
+    "valeur": "7",
+    "codes": 280,
+    "par_texte": 2.8,
+    "part_pct": 5.2,
+    "part_index_pct": 17.6,
+    "enrichissement": 0.3
+   },
+   {
+    "valeur": "8",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0,
+    "part_index_pct": 1.9,
+    "enrichissement": 0.0
+   },
+   {
+    "valeur": "9",
+    "codes": 88,
+    "par_texte": 0.88,
+    "part_pct": 1.6,
+    "part_index_pct": 26.3,
+    "enrichissement": 0.06
+   }
+  ],
+  "deux_premiers_caracteres_top15": [
+   {
+    "valeur": "31",
+    "codes": 754,
+    "par_texte": 7.54,
+    "part_pct": 14.1,
+    "part_index_pct": 3.0,
+    "enrichissement": 4.77
+   },
+   {
+    "valeur": "49",
+    "codes": 473,
+    "par_texte": 4.73,
+    "part_pct": 8.9,
+    "part_index_pct": 2.0,
+    "enrichissement": 4.53
+   },
+   {
+    "valeur": "41",
+    "codes": 469,
+    "par_texte": 4.69,
+    "part_pct": 8.8,
+    "part_index_pct": 2.4,
+    "enrichissement": 3.6
+   },
+   {
+    "valeur": "46",
+    "codes": 449,
+    "par_texte": 4.49,
+    "part_pct": 8.4,
+    "part_index_pct": 2.4,
+    "enrichissement": 3.45
+   },
+   {
+    "valeur": "11",
+    "codes": 444,
+    "par_texte": 4.44,
+    "part_pct": 8.3,
+    "part_index_pct": 23.9,
+    "enrichissement": 0.35
+   },
+   {
+    "valeur": "25",
+    "codes": 289,
+    "par_texte": 2.89,
+    "part_pct": 5.4,
+    "part_index_pct": 2.6,
+    "enrichissement": 2.1
+   },
+   {
+    "valeur": "45",
+    "codes": 287,
+    "par_texte": 2.87,
+    "part_pct": 5.4,
+    "part_index_pct": 1.3,
+    "enrichissement": 4.22
+   },
+   {
+    "valeur": "48",
+    "codes": 285,
+    "par_texte": 2.85,
+    "part_pct": 5.3,
+    "part_index_pct": 1.9,
+    "enrichissement": 2.8
+   },
+   {
+    "valeur": "32",
+    "codes": 281,
+    "par_texte": 2.81,
+    "part_pct": 5.3,
+    "part_index_pct": 0.4,
+    "enrichissement": 12.25
+   },
+   {
+    "valeur": "44",
+    "codes": 219,
+    "par_texte": 2.19,
+    "part_pct": 4.1,
+    "part_index_pct": 1.4,
+    "enrichissement": 2.92
+   },
+   {
+    "valeur": "42",
+    "codes": 213,
+    "par_texte": 2.13,
+    "part_pct": 4.0,
+    "part_index_pct": 1.5,
+    "enrichissement": 2.68
+   },
+   {
+    "valeur": "47",
+    "codes": 169,
+    "par_texte": 1.69,
+    "part_pct": 3.2,
+    "part_index_pct": 1.9,
+    "enrichissement": 1.67
+   },
+   {
+    "valeur": "43",
+    "codes": 164,
+    "par_texte": 1.64,
+    "part_pct": 3.1,
+    "part_index_pct": 2.0,
+    "enrichissement": 1.54
+   },
+   {
+    "valeur": "73",
+    "codes": 156,
+    "par_texte": 1.56,
+    "part_pct": 2.9,
+    "part_index_pct": 5.3,
+    "enrichissement": 0.55
+   },
+   {
+    "valeur": "71",
+    "codes": 124,
+    "par_texte": 1.24,
+    "part_pct": 2.3,
+    "part_index_pct": 12.2,
+    "enrichissement": 0.19
+   }
+  ],
+  "concentration_deux_premiers_caracteres": {
+   "branches_distinctes": 32,
+   "top5_pct": 48.5,
+   "top10_pct": 74.0,
+   "top20_pct": 96.5
+  },
+  "sous_ensemble_hors_vocabulaire_K4": {
+   "codes": 4170,
+   "par_texte": 41.7,
+   "part_pct": 78.1,
+   "premier_chiffre_part_pct": {
+    "1": 9.7,
+    "2": 9.9,
+    "3": 21.0,
+    "4": 52.4,
+    "6": 0.2,
+    "7": 4.9,
+    "8": 0.0,
+    "9": 1.9
+   }
+  },
+  "sous_ensemble_avec_inclusion_obligatoire": {
+   "codes": 3988,
+   "par_texte": 39.88,
+   "part_pct": 74.7,
+   "premier_chiffre_part_pct": {
+    "1": 11.0,
+    "2": 11.0,
+    "3": 19.8,
+    "4": 50.8,
+    "6": 0.2,
+    "7": 5.1,
+    "8": 0.0,
+    "9": 2.2
+   }
+  },
+  "feuilles": {
+   "codes_feuilles": 4510,
+   "part_pct": 84.4,
+   "feuilles_par_texte": {
+    "moy": 45.1,
+    "med": 42.0,
+    "p90": 70,
+    "max": 102
+   },
+   "codes_non_feuilles": 831
+  },
+  "codes_avec_un_ancetre_conclu_dans_le_meme_texte": {
+   "codes": 1260,
+   "part_pct": 23.6
+  },
+  "racines_par_texte": {
+   "moy": 40.81,
+   "med": 38.5,
+   "p90": 63,
+   "max": 93
+  },
+  "codes_par_racine_moyenne": 1.31,
+  "plus_longue_lignee_conclue_par_texte": {
+   "moy": 2.88,
+   "med": 3.0,
+   "p90": 4,
+   "max": 4
+  }
+ }
+}

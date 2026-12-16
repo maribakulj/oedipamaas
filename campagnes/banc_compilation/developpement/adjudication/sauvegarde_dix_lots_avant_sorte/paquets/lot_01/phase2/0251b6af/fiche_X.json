@@ -1,0 +1,152 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0251b6af",
+  "notation": "12A751",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "going to the synagogue ~ personal duties in Jewish life",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« giving hospitality ~ personal duties in Jewish life » : le « ~ Y » est commun à toutes les sœurs",
+     "notation": "12A752"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12A75",
+   "mots": "personal duties ~ Jewish life",
+   "description": "le parent donne le même aspect, plus large"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'action d'aller à la synagogue, traitée sous l'aspect des devoirs personnels dans la vie juive",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:go",
+      "mots": "going"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:synagogue",
+      "mots": "synagogue"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "lieu",
+      "participant": "e2",
+      "mots": "to the synagogue"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:duty",
+      "mots": "duties"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:personal",
+      "mots": "personal"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:life",
+      "mots": "life"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e6",
+      "propriete": "lex:jewish",
+      "mots": "Jewish"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e4",
+      "relation": "lex:in",
+      "vers": "e6",
+      "mots": "in"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un « ~ » : D9 aspect, Φ par un `theme` (4.3). Y = « personal duties in Jewish life » est commun à toutes les sœurs : non distinctif ; seul « going to the synagogue » est la différence. Pas d'agent dit : aucun référent de figure. Rôle `lieu` pour la destination (choix)."
+}

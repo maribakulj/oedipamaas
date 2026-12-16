@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73G325",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/080c0b53.json",
+  "empreinte": "f1a9802fd0e65ffe4276257721c26de2dd9b92757ab033d724373e6ddb2ec145"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/080c0b53/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/080c0b53/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "pas de distincts entre le cinquième ange et les sept anges",
+   "valeur_Y": "distincts entre le cinquième ange et les sept anges",
+   "valeur_premiere": "pas de distincts (l1 et l2)",
+   "decision": "distincts entre le cinquième ange et le groupe des sept (Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the fifth of the seven angels » : « of » suivi d'une figure, relevé en D4 par les deux fiches"
+    }
+   ],
+   "motif": "Les deux fiches relèvent un D4 sur « the fifth of the seven angels » ; le 3.7 en écrit le Φ avec une relation du possédé vers le possesseur et distincts entre eux. Un ange n'est pas le groupe dont il fait partie : la distinction est vraie, et X l'omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première gardait deux lectures du numéral (cardinalité figurée ou épithète d'ensemble) et un D13 sur « fifth » ; les deux fiches lisent « the seven angels » comme le nom d'un ensemble connu (la scène n'a qu'un ange qui sonne, comme en 73G3261) et ne relèvent pas de D13, points sur lesquels elles s'accordent."
+ },
+ "fiche_adjugee": "adjugees/080c0b53.json",
+ "regles_creees": []
+}

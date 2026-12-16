@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4386ae04",
+  "notation": "46C5131",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "46C513",
+   "mots": "voyageur en cours de route",
+   "description": "le parent : un voyageur en route ; le libellé ne nomme pas le demandeur"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "demander le chemin",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "demander",
+      "predicat": "lex:demander"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "chemin",
+      "sorte": "individu",
+      "type": "lex:chemin"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "le chemin",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), demander), type(v(e2), chemin), role(v(e1), patient, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : un verbe à un seul participant nommé, qui est un objet. Le demandeur (le voyageur du parent) n'est pas dans le libellé. Rôle patient : choix du guide pour l'objet d'un verbe transitif."
+}

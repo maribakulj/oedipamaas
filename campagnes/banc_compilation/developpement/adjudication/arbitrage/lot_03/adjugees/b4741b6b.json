@@ -1,0 +1,165 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b4741b6b",
+  "notation": "95A(ANCHISES)4",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Anchises - aggressive, unfriendly activities and relationships",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95A(ANCHISES)4 : nom entre parenthèses + suffixe 4 ; le libellé nomme « Anchises »"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Anchises » : même personne",
+     "notation": "95A(ANCHISES)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aggressive, unfriendly",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« agressives, hostiles » : deux adjectifs aussi ; les mots-clés « aggression », « unfriendliness » sont des dérivés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activities and relationships",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations » : deux noms aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« aggression », « fighting », « quarrelling », « unfriendliness » : ne donnent pas un seul terme"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "relationships",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "aggressive, unfriendly activities and aggressive, unfriendly relationships",
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« non-aggressive, friendly or neutral activities and relationships » (95A(ANCHISES)5) : le même gabarit, qui partage activités et relations entre les deux sœurs",
+     "notation": "95A(ANCHISES)5"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Anchise (histoire d'), agent d'activités ou de relations agressives ou hostiles (adjectifs distribués aux deux noms)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ANCHISES",
+      "mots": "Anchises"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:activity",
+        "lex:relationship"
+       ]
+      },
+      "mots": "activities and relationships"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:aggressive",
+        "lex:unfriendly"
+       ]
+      },
+      "mots": "aggressive, unfriendly"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "activities and relationships"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANCHISES']), ou([evenement(v(e2), activity), evenement(v(e2), relationship)]), ou([propriete(v(e2), aggressive), propriete(v(e2), unfriendly)]), role(v(e2), agent, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les adjectifs ne portent que sur « activities » ; « relationships » est sans restriction",
+   "point_structurel": "ellipse",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "95A(ANCHISES)5 : « non-aggressive, friendly or neutral activities and relationships » : les relations amicales ou neutres y sont reprises, donc exclues de la présente notation",
+     "notation": "95A(ANCHISES)5"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche X. Seule la portée sur les deux noms est commune aux deux libellés."
+}

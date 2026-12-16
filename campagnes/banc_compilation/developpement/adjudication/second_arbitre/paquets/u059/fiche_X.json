@@ -1,0 +1,202 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "da56f995",
+  "notation": "11HH(GENEVIEVE)81",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "post-mortem occurrences ~ St. Genevieve - finding, transportation of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11HH(GENEVIEVE)81 : nom entre parenthèses puis suffixe 81 ; le libellé nomme St. Genevieve"
+    },
+    {
+     "source": "parent",
+     "citation": "« post-mortem occurrences ~ St. Genevieve »",
+     "notation": "11HH(GENEVIEVE)8"
+    },
+    {
+     "source": "soeurs",
+     "citation": "11HH(GENEVIEVE)84 « … - beatification, canonization of female saint » : le même gabarit",
+     "notation": "11HH(GENEVIEVE)84"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "post-mortem occurrences ~ St. Genevieve - finding, transportation of relics of female saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "le parent porte le même « ~ St. Genevieve »",
+     "notation": "11HH(GENEVIEVE)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "finding, transportation",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« finding » est le seul des deux termes exact parmi les mots-clés ; « transporting » est dérivé de « transportation » et ne compte pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la découverte ou la translation des reliques de sainte Geneviève, parmi les événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "GENEVIEVE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Genevieve"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "marque": "difference",
+      "mots": "female"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:occurrence",
+      "marque": "non_distinctif",
+      "mots": "occurrences"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:post-mortem",
+      "marque": "non_distinctif",
+      "mots": "post-mortem"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:finding",
+        "lex:transportation"
+       ]
+      },
+      "marque": "difference",
+      "mots": "finding, transportation"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "marque": "difference",
+      "mots": "relics"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e8",
+      "marque": "difference",
+      "mots": "relics"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e8",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« ~ St. Genevieve » : les événements posthumes traités sous l'aspect de la sainte"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées mais un seul parent dans la feuille (11HH(GENEVIEVE)8). D8 (nom, suffixe 81), D9 (« ~ », même theme que le parent), D1 « finding, transportation » : synonymes par la règle des mots-clés (« finding » exact seul) ; Φ identique à l'énumération. « of … female saint » : générique de X, pas de D4."
+}

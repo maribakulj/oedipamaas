@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses XIII:1-122)",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/46fb8b61.json",
+    "empreinte": "36e7c2f9047ee82c4a6f9f522161b7453c85367f4957932e28a76248dcff22b8"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/46fb8b61/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/46fb8b61/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:sur du débat vers les armes",
+      "valeur_Y": "rôle theme des armes dans le débat",
+      "valeur_premiere": "relation lex:sur",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Le débat sur les armes » : « sur » introduit l'objet du débat"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« The debate over the arms » : de même, une préposition"
+        }
+      ],
+      "motif": "Les deux Φ disent un débat qui porte sur les armes, figurées dans les deux (référent entite) : même lecture (§ 4.2). Le 5.6 ne donne de rôle au sujet d'un débat que comme contenu d'une parole, non figuré (concept), ce qu'aucune des deux fiches n'écrit ; pour un complément prépositionnel figuré, le 5.2 (et 5.7) fait une relation qui prend le mot du libellé : je retiens X.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/46fb8b61.json",
+  "regles_creees": []
+}

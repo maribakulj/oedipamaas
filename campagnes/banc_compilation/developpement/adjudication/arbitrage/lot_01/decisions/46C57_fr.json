@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46C57",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/16dad2a5.json",
+  "empreinte": "e31daad85425a221b51e938c470acc9b1e5cc6891e239c76c25519e9241d13a8"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/16dad2a5/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/16dad2a5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent (individu) de type union des trois termes",
+   "valeur_Y": "un événement de prédicat union des trois termes",
+   "valeur_premiere": "un événement (comme Y)",
+   "decision": "un événement (Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« voyage imaginaire ; voyage vers un autre monde, accès à un autre monde » : des noms d'action"
+    }
+   ],
+   "motif": "Le 5.6 écrit un nom d'action par un événement de prédicat le nom (« mort », « creation ») ; « voyage » et « accès » en sont. Le référent de X fait d'un voyage une chose figurée.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première relevait deux D1 (le point-virgule et la virgule), avec deux fonctions ; les deux fiches en relèvent un seul, sur toute la liste, point sur lequel elles s'accordent. Φ est le même."
+ },
+ "fiche_adjugee": "adjugees/16dad2a5.json",
+ "regles_creees": []
+}

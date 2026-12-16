@@ -1,0 +1,190 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3ca8da33",
+    "notation": "71W64(Job 38:7)",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "God speaks to Job",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe avec deux figures : Dieu, l'agent, et Job, le destinataire"
+        },
+        {
+          "source": "parent",
+          "citation": "« God speaks to Job from out of the whirlwind »",
+          "notation": "71W64(...)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "when the morning stars sang together ~ God speaks to Job",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » partage le libellé"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'Behold Behemoth' ~ God speaks to Job » : le même gabarit",
+          "notation": "71W64(Job 40:15-24)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71W64(...)",
+      "mots": "from out of the whirlwind",
+      "description": "Dieu parle du milieu d'une tornade ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les étoiles du matin chantant ensemble, traitées sous l'aspect de Dieu parlant à Job",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:morning_star",
+            "marque": "difference",
+            "mots": "morning stars"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:sing",
+            "marque": "difference",
+            "mots": "sang"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "morning stars sang"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:together",
+            "marque": "difference",
+            "mots": "together"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "GOD",
+            "marque": "non_distinctif",
+            "mots": "God"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:speak",
+            "marque": "non_distinctif",
+            "mots": "speaks"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e5",
+            "marque": "non_distinctif",
+            "mots": "God speaks"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JOB",
+            "marque": "non_distinctif",
+            "mots": "Job"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "destinataire",
+            "participant": "e8",
+            "marque": "non_distinctif",
+            "mots": "to Job"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "entre": [
+              "e5",
+              "e8"
+            ],
+            "marque": "non_distinctif",
+            "mots": "to"
+          },
+          {
+            "id": "e11",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e5",
+              "e6",
+              "e7",
+              "e8",
+              "e9",
+              "e10"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e11"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Règle du « ~ » (4.3) : X (les étoiles qui chantent) est le sujet, la scène « God speaks to Job » ne vaut que dans l'aspect. « when » n'est pas un déclencheur ; je lis le chant des étoiles comme figuré (mots-clés « morning star », « singing »), non comme un simple repère de temps (3.10), parce que « when » le rend simultané. Un seul chanteur collectif : pas de D2. « morning star » en un type (mots-clés). Y est dans le parent et toutes les sœurs : non distinctif."
+}

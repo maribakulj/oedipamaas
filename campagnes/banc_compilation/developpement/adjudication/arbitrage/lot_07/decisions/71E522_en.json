@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E522",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/5fcdb740.json",
+    "empreinte": "d4479bfea4e311fc5ae6b4d08751a5786d6f90c9b1a36558d4da8907d9e8665c"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/5fcdb740/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/5fcdb740/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:to des Israélites vers le Jourdain",
+      "valeur_Y": "rôle lieu de l'événement come vers le Jourdain",
+      "valeur_premiere": "relation lex:to, comme X",
+      "decision": "relation lex:to de la figure vers le lieu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Israelites come to the Jordan » : « to » introduit le but du déplacement"
+        }
+      ],
+      "motif": "R-3 : le but d'un déplacement introduit par une préposition s'écrit par une relation lex:<préposition> de la figure vers le lieu, non par le rôle lieu (et 3.6 : « des relations de la figure (non de l'événement) »).",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5fcdb740.json",
+  "regles_creees": []
+}

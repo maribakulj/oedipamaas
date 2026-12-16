@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c47b6874",
+  "notation": "11H(BERNARD)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "Cistercian monk and abbot",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux fonctions coordonnées, en apposition à un nom propre : un seul individu"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« moine cistercien et abbé »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure nommée est un saint (gabarit du parent) ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bernard de Clairvaux, moine cistercien et abbé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "BERNARD",
+       "BERNARD OF CLAIRVAUX"
+      ],
+      "mots": "Bernard of Clairvaux",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:monk",
+        "lex:abbot"
+       ]
+      },
+      "mots": "monk and abbot",
+      "id": "e2"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:cistercian",
+      "mots": "Cistercian",
+      "id": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "beehive, chained dragon, crucifix, cross with instruments of the Passion, (three) mitre at his feet, white dog",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BERNARD', 'BERNARD OF CLAIRVAUX']), et([type(v(e1), monk), type(v(e1), abbot)]), propriete(v(e1), cistercian)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche X. Clés BERNARD, BERNARD OF CLAIRVAUX : accord de X et Y, non rouvert (les mots-clés donnent « Bernard of Clairvaux (St.) »)."
+}

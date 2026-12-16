@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92C5911",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u120.json",
+    "empreinte": "a5f7b3a186919b59ef4713d13cf7b1795563ad54a683d5268aacc994ba8ac543"
+  },
+  "fiches": {
+    "X": "paquets/u120/fiche_X.json",
+    "Y": "paquets/u120/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement lex:enterrer et propriété lex:vivant",
+      "valeur_Y": "événement lex:enterrer et propriété lex:vivant",
+      "valeur_premiere": "un seul prédicat composé lex:enterrer_vivant",
+      "decision": "« enterrée vivante » : un seul prédicat composé lex:enterrer_vivant, patient la Vestale ; ni propriété lex:vivant ni prédicat lex:enterrer seul",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« enterrer vivant » : le groupe entier (en anglais : « burying alive »)"
+        }
+      ],
+      "motif": "Le 5.2 : hors d'une union, un groupe de mots s'écrit en un seul type composé si les mots-clés le donnent entier ; c'est le cas. L'accord des fiches sur la décomposition contredit ce texte (O-9) : accord rouvert, compté à part. Doute noté au bilan : le 5.2 parle de « type composé », appliqué ici à un prédicat.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u120.json",
+  "regles_creees": []
+}

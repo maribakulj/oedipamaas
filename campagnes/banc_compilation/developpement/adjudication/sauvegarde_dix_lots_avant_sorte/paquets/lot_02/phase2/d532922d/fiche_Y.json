@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d532922d",
+  "notation": "71G",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71",
+   "mots": "Old Testament",
+   "description": "l'Ancien Testament, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Saül, figure nommée (le préfixe « story of »)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SAUL",
+      "marque": "difference",
+      "mots": "Saul"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['SAUL'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute de gabarit : « story of » n'est pas entre parenthèses ici, mais joue le rôle du préfixe « (story of) » (4.9), commun à « story of David », « story of Solomon »… Je n'ai relevé ni D4 (« of » + figure) ni theme. Lecture alternative possible : « story » comme mot de rubrique (theme, L1, non représentable). Le guide ne règle pas ce cas."
+}

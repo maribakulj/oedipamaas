@@ -1,0 +1,135 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ff1dcede",
+  "notation": "11H(JOHN)1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN)1 : un nom entre parenthèses suivi du suffixe 1 ; le libellé nomme le saint"
+    },
+    {
+     "source": "parent",
+     "citation": "« the apostle John the Evangelist; possible attributes: … »",
+     "notation": "11H(JOHN)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : X ~ Y"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« post-mortem occurrences ~ St. John » : même forme",
+     "notation": "11H(JOHN)8"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(JOHN)",
+   "mots": "the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll",
+   "description": "le parent : l'apôtre et ses attributs facultatifs ; le libellé ne reprend pas l'apostolat"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des aspects spécifiques, traités sous l'aspect de saint Jean l'Évangéliste",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "specific aspects",
+      "sorte": "concept",
+      "type": "lex:specific_aspect"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "John the Evangelist",
+      "sorte": "individu",
+      "nom": [
+       "JOHN",
+       "JOHN THE EVANGELIST"
+      ]
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e2",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« specific aspects » : mot de rubrique ; le « ~ » s'écrit en theme (4.3) avec X = aspects et Y = Jean : le guide ne dit pas lequel est sujet quand X est un mot de rubrique. « St. » : un titre, type lex:saint. Clés : celle de la notation, puis le nom du libellé."
+}

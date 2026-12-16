@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b11b4ded",
+  "notation": "94I32",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Télémaque en conflit avec les prétendants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en conflit avec » : le « avec » est régi par le nom d'état « conflit » ; deux figures"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Telemachus in strife with the suitors »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » de « en conflit » n'est pas un D5 de rôle : locution prépositive (doute, le guide ne le dit pas)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94I3",
+   "mots": "Pénélope, Télémaque et les prétendants (Homère, Odyssée I-IV)",
+   "description": "le parent renvoie à l'Odyssée I-IV ; non repris"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Télémaque en conflit avec les prétendants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "TELEMAQUE",
+      "mots": "Télémaque",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:prétendant",
+      "mots": "prétendants",
+      "id": "e2"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:conflit",
+      "mots": "en conflit",
+      "id": "e3"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Télémaque en conflit",
+      "id": "e4"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "co_agent",
+      "participant": "e2",
+      "mots": "avec les prétendants",
+      "id": "e5"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "avec",
+      "id": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['TELEMAQUE']), type(v(e2), 'prétendant'), evenement(v(e3), conflit), role(v(e3), agent, v(e1)), role(v(e3), agent, v(e2)), distincts(v(e1), v(e2))])",
+    "ajout": "les prétendants sont agents du conflit, et non seulement co-agents",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "co_agent : « avec » régi par le nom d'état"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 sur « en conflit avec » (« avec » régi : participant co_agent, 3.5, plus forte en Q). Le « en » de « en conflit » : locution, pas de D5 (doute ; sinon déclencheur littéral). Télémaque et les prétendants sont dans le parent et les sœurs : non distinctifs."
+}

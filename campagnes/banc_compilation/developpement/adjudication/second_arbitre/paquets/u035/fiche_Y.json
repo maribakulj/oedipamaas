@@ -1,0 +1,168 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fd3cc35a",
+  "notation": "71W64(Job 41)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "God speaks to Job",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« speaks to » : un verbe dont les deux participants, God et Job, sont des figures"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Dieu parle à Job »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Can you draw out Leviathan' ~ God speaks to Job",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre une citation et « God speaks to Job »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« when the morning stars sang together ~ God speaks to Job » : le même gabarit",
+     "notation": "71W64(Job 38:7)"
+    },
+    {
+     "source": "parent",
+     "citation": "« God speaks to Job from out of the whirlwind (with BOOK CHAPTER:VERSE) »",
+     "notation": "71W64(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le passage « Can you draw out Leviathan », traité sous l'aspect de Dieu qui parle à Job",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "source_texte",
+      "marque": "difference",
+      "mots": "Can you draw out Leviathan",
+      "reference": "Can you draw out Leviathan"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "God",
+      "sorte": "individu",
+      "nom": "GOD"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Job",
+      "sorte": "individu",
+      "nom": "JOB"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "speaks",
+      "predicat": "lex:speak"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "God speaks to Job",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "God speaks to Job",
+      "evenement": "e4",
+      "role": "destinataire",
+      "participant": "e3"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "God speaks to Job",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e1"
+      ],
+      "limite": "L2"
+     },
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (God, Job) et D9 (« ~ »). Le « ~ Y » est dans toutes les sœurs : non distinctif ; la citation distingue. La citation désigne un passage (source_texte, comme un titre : sa syntaxe interne ne compte pas) ; pas de D6 (aucun livre + numéros dans le libellé). La référence « Job 41 » est dans la notation seule."
+}

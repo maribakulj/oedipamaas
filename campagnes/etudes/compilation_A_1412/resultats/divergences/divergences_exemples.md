@@ -1,0 +1,258 @@
+# Divergences en/fr : exemples (6 par catégorie, ordre sha256)
+
+## connecteur_atome_vs_et : 312 notations
+
+- **48C761**
+  - en : `musical box` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'musical box')`
+  - fr : `boîte à musique` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_1),boîte),type(v(e_1_3),musique),relation(v(e_1_1),à,v(e_1_3))])`
+- **42C4**
+  - en : `youth culture` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'youth culture')`
+  - fr : `culture jeune` ; type classe, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(e_1_1),culture),propriete(v(e_1_1),jeune)])`
+- **42E214**
+  - en : `funeral parlour` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'funeral parlour')`
+  - fr : `dépôt mortuaire` ; type classe, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(e_1_1),dépôt),propriete(v(e_1_1),mortuaire)])`
+- **42A51**
+  - en : `toddler` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),toddler)`
+  - fr : `petit enfant` ; type classe, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(e_1_2),enfant),propriete(v(e_1_2),petit)])`
+- **49D65**
+  - en : `descriptive geometry` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'descriptive geometry')`
+  - fr : `géométrie descriptive` ; type classe, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(e_1_1),géométrie),propriete(v(e_1_1),descriptif)])`
+- **98C(SEMIRAMIS)4**
+  - en : `aggressive relationships of queen Semiramis` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['SEMIRAMIS'])`
+  - fr : `souffrance, mésaventures de la reine Sémiramis` ; type scene, statut compilee, et (7 atomes), raisons -
+    - requête : `et([type(v(e_1_1),souffrance),type(v(e_1_3),mésaventure),type(v(e_1_6),reine),nom(v(e_1_7),['SEMIRAMIS']),relation(v(e_1_3),de,v(e_1_6)),meme(v(e_1_1),v(e_1_3)),meme(v(e_1_6),v(e_1_7))])`
+## connecteur_atome_vs_ou : 124 notations
+
+- **31B7**
+  - en : `wise man` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'wise man')`
+  - fr : `homme sage, savant` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_1),homme),propriete(v(e_1_1),sage)]),type(v(e_1_4),savant)])`
+- **41C695**
+  - en : `fat, lard` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_3),lard)`
+  - fr : `graisse, lard` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([type(v(e_1_1),graisse),type(v(e_1_3),lard)])`
+- **44B1**
+  - en : `ruler, sovereign` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),ruler)`
+  - fr : `souverain, monarque` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([type(v(e_1_1),souverain),type(v(e_1_3),monarque)])`
+- **45B81**
+  - en : `veteran` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),veteran)`
+  - fr : `vétéran, ancien combattant` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_4),combattant),propriete(v(e_1_4),ancien)]),type(v(e_1_1),vétéran)])`
+- **48C73331**
+  - en : `grand piano` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_2),'grand piano')`
+  - fr : `piano à queue, de concert` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_1),piano),type(v(e_1_3),queue),relation(v(e_1_1),à,v(e_1_3))]),type(v(e_1_6),concert)])`
+- **46C13171**
+  - en : `groom` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),groom)`
+  - fr : `valet d'écurie, palefrenier` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_1),valet),type(v(e_1_3),écurie),relation(v(e_1_1),de,v(e_1_3))]),type(v(e_1_5),palefrenier)])`
+## connecteur_et_vs_ou : 74 notations
+
+- **93F3**
+  - en : `the golden apples of the Hesperides` ; type classe, statut compilee, et (4 atomes), raisons -
+    - requête : `et([type(v(e_1_3),apple),nom(v(e_1_6),['HESPERIDES']),propriete(v(e_1_3),golden),relation(v(e_1_3),of,v(e_1_6))])`
+  - fr : `les pommes d'or des Hespérides` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([nom(v(e_1_6),['HESPERIDES']),type(v(e_1_2),pomme)])`
+- **73D662**
+  - en : `one or both of the malefactors on their crosses` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_6),malefactor),type(v(e_1_9),cross),relation(v(e_1_6),on,v(e_1_9))])`
+  - fr : `un larron, ou les deux, sur leur croix` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([type(v(e_1_10),croix),type(v(e_1_2),larron)])`
+- **11M11**
+  - en : `temple of 'Sapientia', with seven columns` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([type(v(e_1_1),temple),type(v(e_1_9),column)])`
+  - fr : `le temple de 'Sapientia' aux sept colonnes` ; type classe, statut compilee, et (5 atomes), raisons -
+    - requête : `et([type(v(e_1_2),temple),type(v(e_1_9),colonne),nom(v(e_1_5),['SAPIENTIA']),relation(v(e_1_2),de,v(e_1_5)),relation(v(e_1_2),aux,v(e_1_9))])`
+- **94I82**
+  - en : `Ulysses with his father Laertes` ; type classe, statut compilee, et (6 atomes), raisons -
+    - requête : `et([type(v(e_1_4),father),nom(v(e_1_1),['ULYSSES']),nom(v(e_1_5),['LAERTES']),relation(v(e_1_1),with,v(e_1_4)),meme(v(e_1_4),v(e_1_5)),distincts(v(e_1_1),v(e_1_5))])`
+  - fr : `Ulysse et son père, Laërte` ; type classe, statut compilee, ou (3 atomes), raisons -
+    - requête : `ou([nom(v(e_1_1),['ULYSSE']),nom(v(e_1_6),['LAERTE']),type(v(e_1_4),père)])`
+- **11D423**
+  - en : `the Sacred Blood` ; type classe, statut compilee, et (2 atomes), raisons -
+    - requête : `et([nom(v(e_1_3),['BLOOD']),propriete(v(e_1_3),sacred)])`
+  - fr : `le Précieux sang, le sang du Christ` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_3),sang),propriete(v(e_1_3),précieux)]),et([type(v(e_1_6),sang),nom(v(e_1_8),['CHRIST']),meme(v(e_1_6),v(e_1_8))])])`
+- **94I14**
+  - en : `Ulysses with Aeolus (Homer, Odyssey X)` ; type classe, statut compilee, et (4 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['ULYSSES']),nom(v(e_1_3),['AEOLUS']),relation(v(e_1_1),with,v(e_1_3)),distincts(v(e_1_1),v(e_1_3))])`
+  - fr : `Ulysse et Éole (Homère, Odyssée X)` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([nom(v(e_1_1),['ULYSSE']),nom(v(e_1_3),['EOLE'])])`
+## nombre_d_atomes_different_de_plus_de_2 : 121 notations
+
+- **96C(ASCANIUS)51**
+  - en : `Ascanius (Julus) founding Alba Longa` ; type scene, statut compilee, et (6 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['ASCANIUS','JULUS']),nom(v(e_1_3),['ALBA LONGA']),evenement(v(v_1_2),found),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_3)),distincts(v(e_1_1),v(e_1_3))])`
+  - fr : `Ascagne (Iule) fonde Albe la Longue` ; type scene, statut compilee, et (10 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['ASCAGNE','ASCANIUS','IULE']),nom(v(e_1_3),['ALBE']),nom(v(e_1_5),['LONGUE']),evenement(v(v_1_2),fonder),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_3)),meme(v(e_1_3),v(e_1_5)),distincts(v(e_1_1),v(e_1_3)),distincts(v(e_1_1),v(e_1_5)),distincts(v(e_1_3),v(e_1_5))])`
+- **73C71111**
+  - en : `two disciples of John the Baptist follow Christ` ; type scene, statut compilee, et (12 atomes), raisons -
+    - requête : `et([type(v(e_1_2),disciple),nom(v(e_1_4),['JOHN']),nom(v(e_1_6),['BAPTIST']),nom(v(e_1_8),['CHRIST']),evenement(v(v_1_7),follow),role(v(v_1_7),agent,v(e_1_2)),role(v(v_1_7),patient,v(e_1_8)),relation(v(e_1_2),of,v(e_1_4)),meme(v(e_1_4),v(e_1_6)),distincts(v(e_1_4),v(e_1_6)),distincts(v(e_1_4),v(e_1_8)),distincts(v(e_1_6),v(e_1_8))])`
+  - fr : `deux disciples de Jean Baptiste suivent Jésus-Christ` ; type scene, statut compilee, et (8 atomes), raisons -
+    - requête : `et([type(v(e_1_2),disciple),nom(v(e_1_4),['JEAN BAPTISTE']),nom(v(e_1_7),['JESUS-CHRIST']),evenement(v(v_1_6),suivre),role(v(v_1_6),agent,v(e_1_2)),role(v(v_1_6),patient,v(e_1_7)),relation(v(e_1_2),de,v(e_1_4)),distincts(v(e_1_4),v(e_1_7))])`
+- **12H13(BUDDHA)1**
+  - en : `early life, prime youth of Buddha` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['BUDDHA'])`
+  - fr : `petite enfance, première partie de la vie de Bouddha` ; type scene, statut compilee, et (9 atomes), raisons -
+    - requête : `et([type(v(e_1_2),enfance),type(v(e_1_5),partie),type(v(e_1_8),vie),nom(v(e_1_10),['BOUDDHA','BUDDHA']),propriete(v(e_1_2),petit),propriete(v(e_1_5),premier),relation(v(e_1_8),de,v(e_1_10)),relation(v(e_1_5),de,v(e_1_8)),meme(v(e_1_2),v(e_1_5))])`
+- **11M11**
+  - en : `temple of 'Sapientia', with seven columns` ; type classe, statut compilee, ou (2 atomes), raisons -
+    - requête : `ou([type(v(e_1_1),temple),type(v(e_1_9),column)])`
+  - fr : `le temple de 'Sapientia' aux sept colonnes` ; type classe, statut compilee, et (5 atomes), raisons -
+    - requête : `et([type(v(e_1_2),temple),type(v(e_1_9),colonne),nom(v(e_1_5),['SAPIENTIA']),relation(v(e_1_2),de,v(e_1_5)),relation(v(e_1_2),aux,v(e_1_9))])`
+- **71E121**
+  - en : `journey of the Israelites from Succoth to the Red Sea (Exodus 13:17-20)` ; type scene, statut compilee, et (11 atomes), raisons -
+    - requête : `et([type(v(e_1_1),journey),nom(v(e_1_10),['SEA']),nom(v(e_1_4),['ISRAELITES']),nom(v(e_1_6),['SUCCOTH']),propriete(v(e_1_10),red),relation(v(e_1_6),to,v(e_1_10)),relation(v(e_1_1),of,v(e_1_4)),relation(v(e_1_1),from,v(e_1_6)),distincts(v(e_1_10),v(e_1_4)),distincts(v(e_1_10),v(e_1_6)),distincts(v(e_1_4),v(e_1_6))])`
+  - fr : `déplacement des Israélites de Sukkot à la mer Rouge (Exode 13:17-20)` ; type scene, statut compilee, et (8 atomes), raisons -
+    - requête : `et([relation(v(e_1_1),de,v(e_1_3)),type(v(e_1_1),déplacement),type(v(e_1_3),israélite),type(v(e_1_8),mer),nom(v(e_1_5),['SUKKOT']),propriete(v(e_1_8),rouge),relation(v(e_1_3),de,v(e_1_5)),relation(v(e_1_1),à,v(e_1_8))])`
+- **11H(LUKE)111**
+  - en : `St. Luke as patron of painters` ; type scene, statut compilee, et (7 atomes), raisons -
+    - requête : `et([type(v(e_1_1),st),type(v(e_1_5),patron),type(v(e_1_7),painter),nom(v(e_1_3),['LUC','LUKE']),relation(v(e_1_1),as,v(e_1_5)),relation(v(e_1_5),of,v(e_1_7)),meme(v(e_1_1),v(e_1_3))])`
+  - fr : `St Luc, patron des peintres` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['LUC','LUKE'])`
+## relation_dans_une_langue_seulement : 535 notations
+
+- **42E24**
+  - en : `address at open grave` ; type scene, statut compilee, et (4 atomes), raisons -
+    - requête : `et([type(v(e_1_4),grave),propriete(v(e_1_4),open),evenement(v(v_1_1),address),role(v(v_1_1),lieu,v(e_1_4))])`
+  - fr : `discours à la tombe ouverte` ; type scene, statut compilee, et (4 atomes), raisons -
+    - requête : `et([type(v(e_1_1),discours),type(v(e_1_4),tombe),propriete(v(e_1_4),ouvert),relation(v(e_1_1),à,v(e_1_4))])`
+- **71F527**
+  - en : `the Levite travels on an ass with his dead concubine` ; type scene, statut compilee, et (8 atomes), raisons -
+    - requête : `et([type(v(e_1_10),concubine),type(v(e_1_6),ass),nom(v(e_1_2),['LEVITE']),propriete(v(e_1_10),dead),evenement(v(v_1_3),travel),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),lieu,v(e_1_6)),relation(v(e_1_6),with,v(e_1_10))])`
+  - fr : `le Lévite chemine sur un âne avec sa concubine morte` ; type scene, statut compilee, et (8 atomes), raisons -
+    - requête : `et([type(v(e_1_6),âne),type(v(e_1_9),concubine),nom(v(e_1_2),['LEVITE']),propriete(v(e_1_9),mourir),evenement(v(v_1_3),cheminer),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),instrument,v(e_1_9)),role(v(v_1_3),lieu,v(e_1_6))])`
+- **71M911**
+  - en : `two angels swaddle the infant Elijah in flames` ; type scene, statut compilee, et (9 atomes), raisons -
+    - requête : `et([type(v(e_1_2),angel),type(v(e_1_5),infant),type(v(e_1_8),flame),nom(v(e_1_6),['ELIJAH']),evenement(v(v_1_3),swaddle),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),lieu,v(e_1_8)),role(v(v_1_3),patient,v(e_1_5)),role(v(v_1_3),patient,v(e_1_6))])`
+  - fr : `deux anges enveloppent l'enfant, Élie, dans des couches en feu` ; type scene, statut compilee, et (11 atomes), raisons -
+    - requête : `et([type(v(e_1_11),couche),type(v(e_1_13),feu),type(v(e_1_2),ange),type(v(e_1_5),enfant),nom(v(e_1_7),['ELIE']),evenement(v(v_1_3),envelopper),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),lieu,v(e_1_11)),role(v(v_1_3),patient,v(e_1_5)),relation(v(e_1_11),en,v(e_1_13)),meme(v(e_1_5),v(e_1_7))])`
+- **73D31**
+  - en : `Gethsemane, Mount of Olives, 'Oelberg' (Matthew 26:36-56; Mark 14:32-52; Luke 22:39-53; John 18:1-12)` ; type classe, statut compilee, ou (3 atomes), raisons -
+    - requête : `ou([et([nom(v(e_1_3),['MOUNT']),nom(v(e_1_5),['OLIVES']),relation(v(e_1_3),of,v(e_1_5)),distincts(v(e_1_3),v(e_1_5))]),nom(v(e_1_1),['GETHSEMANE']),nom(v(e_1_8),['OELBERG'])])`
+  - fr : `Gethsémani, le mont des Oliviers, 'Oelberg' (Matthieu 26:36-56; Marc 14:32-52; Luc 22:39-53; Jean 18:1-12)` ; type classe, statut compilee, ou (3 atomes), raisons -
+    - requête : `ou([et([type(v(e_1_4),mont),nom(v(e_1_6),['OLIVIERS']),meme(v(e_1_4),v(e_1_6))]),nom(v(e_1_1),['GETHSEMANI']),nom(v(e_1_9),['OELBERG'])])`
+- **48C8131**
+  - en : `backdrop` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),backdrop)`
+  - fr : `toile de fond` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_1),toile),type(v(e_1_3),fond),relation(v(e_1_1),de,v(e_1_3))])`
+- **42E45**
+  - en : `'In memoriam'-card` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_3),memoriam),type(v(e_1_6),card),meme(v(e_1_3),v(e_1_6))])`
+  - fr : `carte à la mémoire de, 'In memoriam'` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_1),carte),type(v(e_1_4),mémoire),relation(v(e_1_1),à,v(e_1_4))])`
+## statut_en_compilee_fr_partielle : 2700 notations
+
+- **43A375**
+  - en : `illusionist, conjurer, juggler, 'legerdemain'` ; type classe, statut compilee, ou (3 atomes), raisons -
+    - requête : `ou([type(v(e_1_1),illusionist),type(v(e_1_3),conjurer),type(v(e_1_5),juggler)])`
+  - fr : `illusionniste, prestidigitateur, jongleur, tours de passe-passe` ; type classe, statut partielle, ou (4 atomes), raisons non_couvert,non_lie
+    - requête : `ou([et([type(v(e_1_1),illusionniste),type(v(e_1_9),'passe-passe')]),et([type(v(e_1_3),prestidigitateur),type(v(e_1_9),'passe-passe')]),et([type(v(e_1_5),jongleur),type(v(e_1_9),'passe-passe')]),et([type(v(e_1_7),tour),type(v(e_1_9),'passe-passe'),relation(v(e_1_7),de,v(e_1_9))])])`
+- **23E**
+  - en : `seasons of the year represented by scenes showing human activities, usually in a landscape` ; type scene, statut compilee, et (13 atomes), raisons -
+    - requête : `et([type(v(e_1_10),'human activity'),type(v(e_1_1),season),type(v(e_1_15),landscape),type(v(e_1_4),year),type(v(e_1_7),scene),evenement(v(v_1_5),represent),evenement(v(v_1_8),show),role(v(v_1_5),agent,v(e_1_7)),role(v(v_1_5),patient,v(e_1_4)),role(v(v_1_8),agent,v(e_1_7)),role(v(v_1_8),lieu,v(e_1_15)),role(v(v_1_8),patient,v(e_1_10)),relation(v(e_1_1),of,v(e_1_4))])`
+  - fr : `saisons de l'année exprimées par des activités humaines, généralement situées dans un paysage` ; type scene, statut partielle, et (10 atomes), raisons non_lie
+    - requête : `et([type(v(e_1_1),saison),type(v(e_1_15),paysage),type(v(e_1_4),année),type(v(e_1_8),activité),propriete(v(e_1_8),situer),propriete(v(e_1_8),humain),evenement(v(v_1_5),exprimer),role(v(v_1_5),agent,v(e_1_8)),role(v(v_1_5),patient,v(e_1_1)),relation(v(e_1_1),de,v(e_1_4))])`
+- **95B(ERIGONE)61**
+  - en : `Erigone, led by the faithful dog Maera, discovers the grave of her father Icarius` ; type gabarit, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(x),erigone),type(v(x),heroine)])`
+  - fr : `Érigone découvre la tombe de son père, Icare, sous la conduite de son fidèle chien Maera` ; type gabarit, statut partielle, et (2 atomes), raisons nom_sans_traduction
+    - requête : `et([type(v(x),erigone),type(v(x),héroïnes)])`
+- **94R(CASTOR)79**
+  - en : `one of the Dioscuri: Castor, the horse-tamer - veneration, honoured by` ; type gabarit, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(x),castor),ou([type(v(x),castor),type(v(x),pollux)])])`
+  - fr : `CASTOR (le dompteur de chevaux) ~ un seul des Dioscures - culte, honoré par` ; type gabarit, statut partielle, et (2 atomes), raisons nom_sans_traduction
+    - requête : `et([type(v(x),castor),ou([type(v(x),castor),type(v(x),pollux)])])`
+- **92C441**
+  - en : `Venus punishing Cupid` ; type scene, statut compilee, et (6 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['APHRODITE','VENUS']),nom(v(e_1_3),['CUPID']),evenement(v(v_1_2),punish),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_3)),distincts(v(e_1_1),v(e_1_3))])`
+  - fr : `Vénus punissant Cupidon` ; type scene, statut partielle, et (3 atomes), raisons non_couvert,non_lie,personne_heritee_non_liee
+    - requête : `et([nom(v(e_1_1),['APHRODITE','VENUS']),nom(v(e_1_3),['CUPIDON']),distincts(v(e_1_1),v(e_1_3))])`
+- **95A(GERYON)11**
+  - en : `the monster Geryon - birth` ; type gabarit, statut compilee, et (2 atomes), raisons -
+    - requête : `et([type(v(x),geryon),type(v(x),hero)])`
+  - fr : `(histoire du monstre) Géryon - naissance` ; type gabarit, statut partielle, et (2 atomes), raisons nom_sans_traduction
+    - requête : `et([type(v(x),geryon),type(v(x),héros)])`
+## statut_fr_compilee_en_partielle : 2422 notations
+
+- **98B(JUBELLIUS TAUREA, T.)6**
+  - en : `suffering, misfortune of T. Jubellius Taurea` ; type scene, statut partielle, et (5 atomes), raisons evenement_sans_participant,non_lie,personne_heritee_non_liee
+    - requête : `et([type(v(e_1_3),misfortune),type(v(e_1_5),t),nom(v(e_1_7),['JUBELLIUS TAUREA','JUBELLIUS TAUREA, T.']),evenement(v(v_1_1),suffer),relation(v(e_1_3),of,v(e_1_5))])`
+  - fr : `souffrance, mésaventures de Jubellius Taurea` ; type scene, statut compilee, et (5 atomes), raisons -
+    - requête : `et([type(v(e_1_1),souffrance),type(v(e_1_3),mésaventure),nom(v(e_1_5),['JUBELLIUS TAUREA','JUBELLIUS TAUREA, T.']),relation(v(e_1_3),de,v(e_1_5)),meme(v(e_1_1),v(e_1_3))])`
+- **71N1311**
+  - en : `Elisha dining with the Shunammite woman` ; type scene, statut partielle, et (7 atomes), raisons non_lie
+    - requête : `et([type(v(e_1_6),woman),nom(v(e_1_1),['ELISHA']),nom(v(e_1_5),['SHUNAMMITE']),evenement(v(v_1_2),dine),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_6)),distincts(v(e_1_1),v(e_1_5))])`
+  - fr : `Élisée mangeant avec la Shounamite` ; type scene, statut compilee, et (6 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['ELISEE']),nom(v(e_1_5),['SHOUNAMITE']),evenement(v(v_1_2),manger),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),instrument,v(e_1_5)),distincts(v(e_1_1),v(e_1_5))])`
+- **45C32**
+  - en : `food reserves` ; type classe, statut partielle, et (2 atomes), raisons non_lie
+    - requête : `et([type(v(e_1_1),food),type(v(e_1_2),reserve)])`
+  - fr : `réserves de vivres` ; type classe, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_1),réserve),type(v(e_1_3),vivres),relation(v(e_1_1),de,v(e_1_3))])`
+- **94S34**
+  - en : `Bellerophon and Pegasus fight the Amazons` ; type scene, statut partielle, et (9 atomes), raisons non_lie
+    - requête : `et([nom(v(e_1_1),['BELLEROPHON']),nom(v(e_1_3),['PEGASUS']),nom(v(e_1_6),['AMAZONS']),evenement(v(v_1_4),fight),role(v(v_1_4),agent,v(e_1_1)),role(v(v_1_4),patient,v(e_1_6)),distincts(v(e_1_1),v(e_1_3)),distincts(v(e_1_1),v(e_1_6)),distincts(v(e_1_3),v(e_1_6))])`
+  - fr : `Bellérophon sur Pégase combat les Amazones` ; type scene, statut compilee, et (10 atomes), raisons -
+    - requête : `et([nom(v(e_1_1),['BELLEROPHON']),nom(v(e_1_3),['PEGASE']),nom(v(e_1_6),['AMAZONES']),evenement(v(v_1_4),combattre),role(v(v_1_4),agent,v(e_1_1)),role(v(v_1_4),patient,v(e_1_6)),relation(v(e_1_1),sur,v(e_1_3)),distincts(v(e_1_1),v(e_1_3)),distincts(v(e_1_1),v(e_1_6)),distincts(v(e_1_3),v(e_1_6))])`
+- **25H13811**
+  - en : `sea-wall` ; type classe, statut partielle, atome (1 atomes), raisons non_couvert
+    - requête : `type(v(e_1_1),'sea-wall')`
+  - fr : `digue` ; type classe, statut compilee, atome (1 atomes), raisons -
+    - requête : `type(v(e_1_1),digue)`
+- **31A4412**
+  - en : `'Scopodes', 'Sciapodes', i.e. beings with one leg` ; type classe, statut partielle, et (4 atomes), raisons non_lie
+    - requête : `et([type(v(e_1_11),e),type(v(e_1_13),being),type(v(e_1_16),leg),relation(v(e_1_13),with,v(e_1_16))])`
+  - fr : `'Scopodes', 'Sciapodes' : êtres à une seule jambe` ; type classe, statut compilee, et (4 atomes), raisons -
+    - requête : `et([type(v(e_1_13),jambe),type(v(e_1_9),être),propriete(v(e_1_13),seul),relation(v(e_1_9),à,v(e_1_13))])`
+## type_de_libelle_different : 19 notations
+
+- **11H(PHILIP NERI)41**
+  - en : `St. Philip Neri meeting Charles Borromeo` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['CHARLES BORROMEE','CHARLES BORROMEO','PHILIP NERI','PHILIPPE NERI'])`
+  - fr : `St Philippe Neri rencontre St Charles Borromée` ; type scene, statut compilee, et (8 atomes), raisons -
+    - requête : `et([type(v(e_1_1),st),type(v(e_1_5),st),nom(v(e_1_1),['ORATORY PHILIP NERI','PHILIP NERI','PHILIPPE NERI']),nom(v(e_1_5),['CHARLES BORROMEE']),evenement(v(v_1_4),rencontrer),role(v(v_1_4),agent,v(e_1_1)),role(v(v_1_4),patient,v(e_1_5)),distincts(v(e_1_1),v(e_1_5))])`
+- **11H(KILIAN)0**
+  - en : `saint Kilian represented in a group` ; type scene, statut compilee, et (6 atomes), raisons -
+    - requête : `et([type(v(e_1_1),saint),type(v(e_1_6),group),nom(v(e_1_1),['KILIAN']),evenement(v(v_1_3),represent),role(v(v_1_3),agent,v(e_1_1)),role(v(v_1_3),lieu,v(e_1_6))])`
+  - fr : `saint Kilian représenté en groupe` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['KILIAN'])`
+- **98B(CAESAR)4**
+  - en : `aggressive relationships of C. Julius Caesar` ; type scene, statut compilee, et (6 atomes), raisons -
+    - requête : `et([type(v(e_1_2),relationship),type(v(e_1_4),c),nom(v(e_1_6),['CAESAR','JULES CESAR','JULIUS CAESAR']),propriete(v(e_1_2),aggressive),relation(v(e_1_2),of,v(e_1_4)),meme(v(e_1_2),v(e_1_6))])`
+  - fr : `relations agressives de Jules César` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['CAESAR','JULES CESAR','JULIUS CAESAR'])`
+- **11I62(SOLOMON)34**
+  - en : `Solomon as teacher` ; type scene, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_3),teacher),nom(v(e_1_1),['SOLOMON']),relation(v(e_1_1),as,v(e_1_3))])`
+  - fr : `Salomon enseignant` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['SALOMON','SOLOMON'])`
+- **11H(LUKE)111**
+  - en : `St. Luke as patron of painters` ; type scene, statut compilee, et (7 atomes), raisons -
+    - requête : `et([type(v(e_1_1),st),type(v(e_1_5),patron),type(v(e_1_7),painter),nom(v(e_1_3),['LUC','LUKE']),relation(v(e_1_1),as,v(e_1_5)),relation(v(e_1_5),of,v(e_1_7)),meme(v(e_1_1),v(e_1_3))])`
+  - fr : `St Luc, patron des peintres` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['LUC','LUKE'])`
+- **11I62(DAVID)35**
+  - en : `David's four musicians` ; type scene, statut compilee, et (3 atomes), raisons -
+    - requête : `et([type(v(e_1_4),musician),nom(v(e_1_1),['DAVID']),relation(v(e_1_4),'\'s',v(e_1_1))])`
+  - fr : `les quatre musiciens de David` ; type individu, statut compilee, atome (1 atomes), raisons -
+    - requête : `nom(v(p),['DAVID'])`

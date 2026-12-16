@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94L3322",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u089.json",
+    "empreinte": "569b883d4bda965ed561e6828101b8cb70157fd0efecd0c1e527260ddeb1af97"
+  },
+  "fiches": {
+    "X": "paquets/u089/fiche_X.json",
+    "Y": "paquets/u089/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e13",
+      "valeur_X": "Hespérides (e13) : non_distinctif",
+      "valeur_Y": "Hespérides (e11) : difference",
+      "valeur_premiere": "Hespérides : non_distinctif (impliquées par le parent)",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« (11) les pommes des Hespérides sont enlevées par Hercule »",
+          "notation": "94L332"
+        }
+      ],
+      "motif": "§ 6 : un élément que le libellé d'un parent implique est non_distinctif. Le parent nomme les Hespérides.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u089.json",
+  "regles_creees": []
+}

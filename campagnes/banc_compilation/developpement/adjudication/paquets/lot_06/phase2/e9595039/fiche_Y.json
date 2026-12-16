@@ -1,0 +1,90 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e9595039",
+  "notation": "41AA193",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "houseboat - AA - civic architecture: inside",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« other dwelling types - AA - civic architecture: inside » : la qualification",
+     "notation": "41AA19"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« tent - AA - civic architecture: inside » : la même qualification",
+     "notation": "41AA191"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une péniche aménagée, vue en architecture civile, intérieur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:houseboat",
+      "mots": "houseboat"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:architecture",
+      "mots": "architecture"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:civic",
+      "mots": "civic"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:inside",
+      "mots": "inside"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), houseboat), type(v(x), architecture), propriete(v(x), civic), type(v(x), inside)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Deux parents (4.10) : 41A193 donne « houseboat », 41AA19 la qualification : tout non distinctif. Doute : le « : » de « civic architecture: inside » est pris en catégorie (inside = espèce), et Φ le rend en types sur la péniche ; le sens de « inside » (intérieur de la péniche ?) n'est pas tranché. « - AA - » n'est pas une construction."
+}

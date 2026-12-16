@@ -1,0 +1,766 @@
+{
+ "sens_compares": 251,
+ "sens_x71_incoherents_exclus_du_pairage": 1,
+ "g0_desaccords_sans_decision": 0,
+ "variantes": {
+  "global": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|non": 3,
+    "incertain|oui": 2,
+    "non|non": 128,
+    "non|oui": 7,
+    "oui|non": 25,
+    "oui|oui": 85
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.376,
+   "ecart_g0_moins_x71": -0.064,
+   "IC95_ecart": [
+    -0.108,
+    -0.02
+   ],
+   "x71_oui_g0_pas_oui": 25,
+   "g0_oui_x71_pas_oui": 9,
+   "p_mcnemar_exact": 0.009,
+   "kappa_ternaire": 0.703,
+   "kappa_binaire": 0.72,
+   "IC95_kappa_binaire": [
+    0.626,
+    0.803
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": true,
+    "|ecart|_<=_0,10": true,
+    "satisfait": true
+   }
+  },
+  "abc": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|incertain": 1,
+    "incertain|non": 2,
+    "incertain|oui": 2,
+    "non|non": 128,
+    "non|oui": 7,
+    "oui|incertain": 1,
+    "oui|non": 32,
+    "oui|oui": 77
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.344,
+   "ecart_g0_moins_x71": -0.096,
+   "IC95_ecart": [
+    -0.148,
+    -0.048
+   ],
+   "x71_oui_g0_pas_oui": 33,
+   "g0_oui_x71_pas_oui": 9,
+   "p_mcnemar_exact": 0.0003,
+   "kappa_ternaire": 0.647,
+   "kappa_binaire": 0.651,
+   "IC95_kappa_binaire": [
+    0.551,
+    0.739
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": true,
+    "|ecart|_<=_0,10": true,
+    "satisfait": true
+   }
+  },
+  "ab": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|oui": 5,
+    "non|incertain": 1,
+    "non|non": 85,
+    "non|oui": 49,
+    "oui|incertain": 2,
+    "oui|non": 9,
+    "oui|oui": 99
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.612,
+   "ecart_g0_moins_x71": 0.172,
+   "IC95_ecart": [
+    0.112,
+    0.232
+   ],
+   "x71_oui_g0_pas_oui": 11,
+   "g0_oui_x71_pas_oui": 54,
+   "p_mcnemar_exact": 0.0,
+   "kappa_ternaire": 0.499,
+   "kappa_binaire": 0.494,
+   "IC95_kappa_binaire": [
+    0.396,
+    0.59
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": false,
+    "|ecart|_<=_0,10": false,
+    "satisfait": false
+   }
+  },
+  "representable": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|oui": 5,
+    "non|non": 83,
+    "non|oui": 52,
+    "oui|incertain": 1,
+    "oui|non": 8,
+    "oui|oui": 101
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.632,
+   "ecart_g0_moins_x71": 0.192,
+   "IC95_ecart": [
+    0.136,
+    0.252
+   ],
+   "x71_oui_g0_pas_oui": 9,
+   "g0_oui_x71_pas_oui": 57,
+   "p_mcnemar_exact": 0.0,
+   "kappa_ternaire": 0.497,
+   "kappa_binaire": 0.488,
+   "IC95_kappa_binaire": [
+    0.39,
+    0.584
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": false,
+    "|ecart|_<=_0,10": false,
+    "satisfait": false
+   }
+  },
+  "litteral": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|oui": 5,
+    "non|incertain": 2,
+    "non|non": 29,
+    "non|oui": 104,
+    "oui|incertain": 1,
+    "oui|non": 1,
+    "oui|oui": 108
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.868,
+   "ecart_g0_moins_x71": 0.428,
+   "IC95_ecart": [
+    0.368,
+    0.492
+   ],
+   "x71_oui_g0_pas_oui": 2,
+   "g0_oui_x71_pas_oui": 109,
+   "p_mcnemar_exact": 0.0,
+   "kappa_ternaire": 0.183,
+   "kappa_binaire": 0.184,
+   "IC95_kappa_binaire": [
+    0.115,
+    0.252
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": false,
+    "|ecart|_<=_0,10": false,
+    "satisfait": false
+   }
+  },
+  "usuel": {
+   "n_sens": 250,
+   "croise_x71_g0": {
+    "incertain|incertain": 1,
+    "incertain|non": 2,
+    "incertain|oui": 2,
+    "non|non": 128,
+    "non|oui": 7,
+    "oui|non": 30,
+    "oui|oui": 80
+   },
+   "part_oui_x71": 0.44,
+   "part_oui_g0": 0.356,
+   "ecart_g0_moins_x71": -0.084,
+   "IC95_ecart": [
+    -0.132,
+    -0.036
+   ],
+   "x71_oui_g0_pas_oui": 30,
+   "g0_oui_x71_pas_oui": 9,
+   "p_mcnemar_exact": 0.0011,
+   "kappa_ternaire": 0.67,
+   "kappa_binaire": 0.677,
+   "IC95_kappa_binaire": [
+    0.579,
+    0.765
+   ],
+   "C5": {
+    "kappa_binaire_>=_0,60": true,
+    "|ecart|_<=_0,10": true,
+    "satisfait": true
+   }
+  }
+ },
+ "association_avec_E2_x71": {
+  "n_elements_E2_oui_ou_non": 198,
+  "global": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.605,
+   "difference": 0.012,
+   "IC95_boot_fiche": [
+    -0.069,
+    0.112
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  },
+  "abc": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.587,
+   "difference": 0.03,
+   "IC95_boot_fiche": [
+    -0.061,
+    0.131
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  },
+  "ab": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.394,
+   "difference": 0.223,
+   "IC95_boot_fiche": [
+    0.118,
+    0.336
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  },
+  "representable": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.367,
+   "difference": 0.249,
+   "IC95_boot_fiche": [
+    0.141,
+    0.364
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  },
+  "litteral": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.27,
+   "difference": 0.347,
+   "IC95_boot_fiche": [
+    0.264,
+    0.424
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  },
+  "usuel": {
+   "phi_E3_x71_E2": 0.617,
+   "phi_E3_g0_E2": 0.612,
+   "difference": 0.005,
+   "IC95_boot_fiche": [
+    -0.074,
+    0.104
+   ],
+   "lecture": "différence > 0 : E3 de X7.1 plus lié à E2 que l'E3 sens seul (halo possible, ou information du texte)"
+  }
+ },
+ "sens_spec_sur_appuis": {
+  "x71": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     16,
+     16,
+     [
+      0.806,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     106,
+     167,
+     [
+      0.559,
+      0.704
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.519,
+     0.752
+    ],
+    "RV+": 2.74
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     37,
+     37,
+     [
+      0.906,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     85,
+     121,
+     [
+      0.616,
+      0.777
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.616,
+     0.78
+    ],
+    "RV+": 3.36
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     53,
+     53,
+     [
+      0.932,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     191,
+     288,
+     [
+      0.607,
+      0.715
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.574,
+     0.737
+    ],
+    "RV+": 2.97
+   }
+  },
+  "global": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     13,
+     16,
+     [
+      0.57,
+      0.934
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     118,
+     167,
+     [
+      0.634,
+      0.77
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.597,
+     0.811
+    ],
+    "RV+": 2.77
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     35,
+     37,
+     [
+      0.823,
+      0.985
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     85,
+     121,
+     [
+      0.616,
+      0.777
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.626,
+     0.783
+    ],
+    "RV+": 3.18
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     48,
+     53,
+     [
+      0.797,
+      0.959
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     203,
+     288,
+     [
+      0.65,
+      0.755
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.628,
+     0.773
+    ],
+    "RV+": 3.07
+   }
+  },
+  "abc": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     13,
+     16,
+     [
+      0.57,
+      0.934
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     124,
+     167,
+     [
+      0.671,
+      0.803
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.623,
+     0.847
+    ],
+    "RV+": 3.16
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     33,
+     37,
+     [
+      0.753,
+      0.957
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     86,
+     121,
+     [
+      0.624,
+      0.784
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.632,
+     0.783
+    ],
+    "RV+": 3.08
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     46,
+     53,
+     [
+      0.752,
+      0.935
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     210,
+     288,
+     [
+      0.675,
+      0.777
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.66,
+     0.796
+    ],
+    "RV+": 3.2
+   }
+  },
+  "ab": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     15,
+     16,
+     [
+      0.717,
+      0.989
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     76,
+     167,
+     [
+      0.381,
+      0.531
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.341,
+     0.554
+    ],
+    "RV+": 1.72
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     34,
+     37,
+     [
+      0.787,
+      0.972
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     61,
+     121,
+     [
+      0.416,
+      0.592
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.417,
+     0.589
+    ],
+    "RV+": 1.85
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     49,
+     53,
+     [
+      0.821,
+      0.97
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     137,
+     288,
+     [
+      0.419,
+      0.533
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.402,
+     0.547
+    ],
+    "RV+": 1.76
+   }
+  },
+  "representable": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     15,
+     16,
+     [
+      0.717,
+      0.989
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     68,
+     167,
+     [
+      0.336,
+      0.483
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.303,
+     0.506
+    ],
+    "RV+": 1.58
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     34,
+     37,
+     [
+      0.787,
+      0.972
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     54,
+     121,
+     [
+      0.361,
+      0.535
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.337,
+     0.553
+    ],
+    "RV+": 1.66
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     49,
+     53,
+     [
+      0.821,
+      0.97
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     122,
+     288,
+     [
+      0.368,
+      0.481
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.351,
+     0.498
+    ],
+    "RV+": 1.6
+   }
+  },
+  "litteral": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     16,
+     16,
+     [
+      0.806,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     28,
+     167,
+     [
+      0.119,
+      0.232
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.082,
+     0.275
+    ],
+    "RV+": 1.2
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     37,
+     37,
+     [
+      0.906,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     26,
+     121,
+     [
+      0.151,
+      0.296
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.127,
+     0.306
+    ],
+    "RV+": 1.27
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     53,
+     53,
+     [
+      0.932,
+      1.0
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     54,
+     288,
+     [
+      0.147,
+      0.237
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.118,
+     0.257
+    ],
+    "RV+": 1.23
+   }
+  },
+  "usuel": {
+   "fr": {
+    "E3_oui_parmi_ok": [
+     13,
+     16,
+     [
+      0.57,
+      0.934
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     123,
+     167,
+     [
+      0.665,
+      0.797
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.62,
+     0.838
+    ],
+    "RV+": 3.08
+   },
+   "en": {
+    "E3_oui_parmi_ok": [
+     35,
+     37,
+     [
+      0.823,
+      0.985
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     86,
+     121,
+     [
+      0.624,
+      0.784
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.628,
+     0.795
+    ],
+    "RV+": 3.27
+   },
+   "tous": {
+    "E3_oui_parmi_ok": [
+     48,
+     53,
+     [
+      0.797,
+      0.959
+     ]
+    ],
+    "E3_pas_oui_parmi_erreurs": [
+     209,
+     288,
+     [
+      0.671,
+      0.774
+     ]
+    ],
+    "IC95_boot_fiche_specificite": [
+     0.648,
+     0.793
+    ],
+    "RV+": 3.3
+   }
+  }
+ }
+}

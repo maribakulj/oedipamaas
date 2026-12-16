@@ -1,0 +1,75 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "09e564f7",
+  "notation": "41A3914",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "toilettes, cabinets",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lavatory, water-closet » : deux termes, la règle 1 ne joue pas"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« toilettes » seul parmi les termes (« WC » n'en est pas un) : règle 2 du départage"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41A391",
+   "mots": "alimentation en eau et système d'écoulement, conduites (d'une maison ou d'un édifice)",
+   "description": "l'installation d'eau et d'écoulement d'un bâtiment, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des toilettes ou cabinets (un même objet)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "toilettes, cabinets",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:toilette",
+        "lex:cabinet"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), toilette), type(v(x1), cabinet)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D1 « toilettes, cabinets » : synonymes (3.2, un seul terme en mot-clé) ; une union sur un référent. Lemmes au singulier (5.2), le sens restant ouvert. Le parent (alimentation en eau) n'implique pas les toilettes : différence ; il va en contexte."
+}

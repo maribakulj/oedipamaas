@@ -1,0 +1,412 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "48552508",
+  "notation": "71E31211",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "deux trompettes d'argent",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« deux trompettes d'argent » : un nombre précis dans un récit (Nombres) ; l'ensemble est aussi connu"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« signaux annonçant la levée du camp ~ le livre des Nombres » : ne tranche pas",
+     "notation": "71E3121"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "faites et utilisées",
+   "description": "deux participes passifs coordonnés, de même sujet : deux événements successifs (fabrication, usage)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » entre deux participes : D1 sans fonction de la liste"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "deux trompettes d'argent sont faites et utilisées à rassembler le peuple ~ le livre des Nombres",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » partage le libellé"
+    },
+    {
+     "source": "parent",
+     "citation": "« signaux annonçant la levée du camp ~ le livre des Nombres » : le même aspect",
+     "notation": "71E3121"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "deux trompettes d'argent (deux exigées) faites et utilisées pour rassembler le peuple, sous l'aspect du livre des Nombres",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "trompettes",
+      "sorte": "collection",
+      "type": "lex:trompette"
+     },
+     {
+      "nature": "nombre",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "deux",
+      "porte_sur": "e1",
+      "valeur": 2
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "argent",
+      "sorte": "individu",
+      "type": "lex:argent"
+     },
+     {
+      "nature": "relation",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "d'argent",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3"
+     },
+     {
+      "nature": "evenement",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "faites",
+      "predicat": "lex:faire"
+     },
+     {
+      "nature": "role",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "trompettes d'argent sont faites",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "nature": "evenement",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "utilisées",
+      "predicat": "lex:utiliser"
+     },
+     {
+      "nature": "role",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "trompettes d'argent sont faites et utilisées",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "nature": "evenement",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "rassembler",
+      "predicat": "lex:rassembler"
+     },
+     {
+      "nature": "role",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "utilisées à rassembler",
+      "evenement": "e9",
+      "role": "instrument",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "peuple",
+      "sorte": "entite",
+      "type": "lex:peuple"
+     },
+     {
+      "nature": "role",
+      "id": "e12",
+      "marque": "difference",
+      "mots": "rassembler le peuple",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e11"
+     },
+     {
+      "nature": "referent",
+      "id": "e13",
+      "marque": "non_distinctif",
+      "mots": "livre",
+      "sorte": "concept",
+      "type": "lex:livre"
+     },
+     {
+      "nature": "referent",
+      "id": "e14",
+      "marque": "non_distinctif",
+      "mots": "Nombres",
+      "sorte": "concept",
+      "nom": "NOMBRES"
+     },
+     {
+      "nature": "relation",
+      "id": "e15",
+      "marque": "non_distinctif",
+      "mots": "des",
+      "de": "e13",
+      "relation": "lex:de",
+      "vers": "e14"
+     },
+     {
+      "nature": "theme",
+      "id": "e16",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e5",
+       "e7",
+       "e9",
+       "e11"
+      ],
+      "aspect": [
+       "e13",
+       "e14",
+       "e15"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e16"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des trompettes d'argent (la paire connue, sans nombre exigé) faites et utilisées pour rassembler le peuple, sous l'aspect du livre des Nombres",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "trompettes",
+      "sorte": "entite",
+      "type": "lex:trompette"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "argent",
+      "sorte": "individu",
+      "type": "lex:argent"
+     },
+     {
+      "nature": "relation",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "d'argent",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "nature": "evenement",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "faites",
+      "predicat": "lex:faire"
+     },
+     {
+      "nature": "role",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "trompettes d'argent sont faites",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "nature": "evenement",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "utilisées",
+      "predicat": "lex:utiliser"
+     },
+     {
+      "nature": "role",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "trompettes d'argent sont faites et utilisées",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "nature": "evenement",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "rassembler",
+      "predicat": "lex:rassembler"
+     },
+     {
+      "nature": "role",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "utilisées à rassembler",
+      "evenement": "e8",
+      "role": "instrument",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "peuple",
+      "sorte": "entite",
+      "type": "lex:peuple"
+     },
+     {
+      "nature": "role",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "rassembler le peuple",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e10"
+     },
+     {
+      "nature": "referent",
+      "id": "e12",
+      "marque": "non_distinctif",
+      "mots": "livre",
+      "sorte": "concept",
+      "type": "lex:livre"
+     },
+     {
+      "nature": "referent",
+      "id": "e13",
+      "marque": "non_distinctif",
+      "mots": "Nombres",
+      "sorte": "concept",
+      "nom": "NOMBRES"
+     },
+     {
+      "nature": "relation",
+      "id": "e14",
+      "marque": "non_distinctif",
+      "mots": "des",
+      "de": "e12",
+      "relation": "lex:de",
+      "vers": "e13"
+     },
+     {
+      "nature": "theme",
+      "id": "e15",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e4",
+       "e6",
+       "e8",
+       "e10"
+      ],
+      "aspect": [
+       "e12",
+       "e13",
+       "e14"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e15"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Aucune source n'exclut une précision du numéral (4.6). « et » entre deux participes : D1 `autre`. Le « ~ le livre des Nombres » est dans le parent : non distinctif, non représentable (L1). « d'argent » : « de » + matière, relation lex:de. Les sujets du theme incluent des événements (choix)."
+}

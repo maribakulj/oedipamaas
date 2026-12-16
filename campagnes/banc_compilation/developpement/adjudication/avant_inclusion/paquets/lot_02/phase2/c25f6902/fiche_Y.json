@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c25f6902",
+  "notation": "11H(ALOYSIUS GONZAGA)33",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Louis de Gonzague renonce au monde",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ALOYSIUS GONZAGA)33 : un nom entre parenthèses suivi du suffixe 33"
+    },
+    {
+     "source": "parent",
+     "citation": "11H(ALOYSIUS GONZAGA)3",
+     "notation": "« dévotion personnelle de St Louis de Gonzague » : le libellé nomme la personne"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ALOYSIUS GONZAGA)3",
+   "mots": "dévotion personnelle de St Louis de Gonzague",
+   "description": "le parent : la dévotion personnelle ; le libellé en précise une espèce"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Louis de Gonzague renonce au monde",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ALOYSIUS GONZAGA",
+       "LOUIS DE GONZAGUE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Louis de Gonzague"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:monde",
+      "marque": "difference",
+      "mots": "monde"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:renoncer",
+      "marque": "difference",
+      "mots": "renonce"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "St Louis de Gonzague renonce"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "renonce au monde"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ALOYSIUS GONZAGA', 'LOUIS DE GONZAGUE']), type(v(x), saint), type(v(y), monde), evenement(v(z), renoncer), role(v(z), agent, v(x)), role(v(z), patient, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 seul : un verbe et une seule figure (le monde est une notion, non une figure) : pas de D2. « de Gonzague » fait partie du nom (clé), non une origine. « St » est un titre : un type. Renoncer à : le complément est écrit en patient (choix)."
+}

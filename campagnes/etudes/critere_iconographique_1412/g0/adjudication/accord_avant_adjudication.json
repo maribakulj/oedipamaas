@@ -1,0 +1,293 @@
+{
+ "synsets_compares": 251,
+ "champs": {
+  "representable": {
+   "accord_brut": [
+    236,
+    251
+   ],
+   "kappa_ternaire": 0.875,
+   "IC95_kappa_ternaire": [
+    0.812,
+    0.933
+   ],
+   "kappa_binaire_oui_contre_reste": 0.875,
+   "IC95_kappa_binaire": [
+    0.814,
+    0.933
+   ],
+   "AC1_ternaire": 0.922,
+   "IC95_AC1": [
+    0.88,
+    0.958
+   ],
+   "marges_A": {
+    "oui": 159,
+    "non": 92
+   },
+   "marges_B": {
+    "oui": 146,
+    "non": 105
+   },
+   "matrice_A_B": {
+    "non|non": 91,
+    "non|oui": 1,
+    "oui|non": 14,
+    "oui|oui": 145
+   },
+   "part_incertain_A_B": [
+    0.0,
+    0.0
+   ],
+   "desaccords_polaires_oui_non": 15,
+   "recevabilite_C1": {
+    "kappa_>=_0,67": true,
+    "borne_inf_>=_0,60": true,
+    "test_retest_>=_0,85": true,
+    "incertain_<=_15_%": true
+   }
+  },
+  "litteral": {
+   "accord_brut": [
+    243,
+    251
+   ],
+   "kappa_ternaire": 0.857,
+   "IC95_kappa_ternaire": [
+    0.743,
+    0.941
+   ],
+   "kappa_binaire_oui_contre_reste": 0.857,
+   "IC95_kappa_binaire": [
+    0.743,
+    0.942
+   ],
+   "AC1_ternaire": 0.964,
+   "IC95_AC1": [
+    0.938,
+    0.987
+   ],
+   "marges_A": {
+    "oui": 218,
+    "non": 33
+   },
+   "marges_B": {
+    "oui": 220,
+    "non": 31
+   },
+   "matrice_A_B": {
+    "non|non": 28,
+    "non|oui": 5,
+    "oui|non": 3,
+    "oui|oui": 215
+   },
+   "part_incertain_A_B": [
+    0.0,
+    0.0
+   ],
+   "desaccords_polaires_oui_non": 8,
+   "recevabilite_C1": {
+    "kappa_>=_0,67": true,
+    "borne_inf_>=_0,60": true,
+    "test_retest_>=_0,85": true,
+    "incertain_<=_15_%": true
+   }
+  },
+  "usuel": {
+   "accord_brut": [
+    232,
+    251
+   ],
+   "kappa_ternaire": 0.831,
+   "IC95_kappa_ternaire": [
+    0.756,
+    0.895
+   ],
+   "kappa_binaire_oui_contre_reste": 0.838,
+   "IC95_kappa_binaire": [
+    0.757,
+    0.909
+   ],
+   "AC1_ternaire": 0.903,
+   "IC95_AC1": [
+    0.857,
+    0.943
+   ],
+   "marges_A": {
+    "non": 161,
+    "oui": 90
+   },
+   "marges_B": {
+    "non": 175,
+    "oui": 74,
+    "incertain": 2
+   },
+   "matrice_A_B": {
+    "non|incertain": 1,
+    "non|non": 159,
+    "non|oui": 1,
+    "oui|incertain": 1,
+    "oui|non": 16,
+    "oui|oui": 73
+   },
+   "part_incertain_A_B": [
+    0.0,
+    0.008
+   ],
+   "desaccords_polaires_oui_non": 17,
+   "recevabilite_C1": {
+    "kappa_>=_0,67": true,
+    "borne_inf_>=_0,60": true,
+    "test_retest_>=_0,85": true,
+    "incertain_<=_15_%": true
+   }
+  },
+  "e3_global": {
+   "accord_brut": [
+    233,
+    251
+   ],
+   "kappa_ternaire": 0.842,
+   "IC95_kappa_ternaire": [
+    0.765,
+    0.909
+   ],
+   "kappa_binaire_oui_contre_reste": 0.842,
+   "IC95_kappa_binaire": [
+    0.765,
+    0.91
+   ],
+   "AC1_ternaire": 0.907,
+   "IC95_AC1": [
+    0.865,
+    0.944
+   ],
+   "marges_A": {
+    "non": 159,
+    "oui": 92
+   },
+   "marges_B": {
+    "non": 169,
+    "oui": 82
+   },
+   "matrice_A_B": {
+    "non|non": 155,
+    "non|oui": 4,
+    "oui|non": 14,
+    "oui|oui": 78
+   },
+   "part_incertain_A_B": [
+    0.0,
+    0.0
+   ],
+   "desaccords_polaires_oui_non": 18,
+   "recevabilite_C1": {
+    "kappa_>=_0,67": true,
+    "borne_inf_>=_0,60": true,
+    "test_retest_>=_0,85": true,
+    "incertain_<=_15_%": true
+   }
+  }
+ },
+ "test_retest": {
+  "representable": {
+   "A": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "B": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "agrege": {
+    "accord": [
+     50,
+     50
+    ],
+    "part": 1.0
+   }
+  },
+  "litteral": {
+   "A": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "B": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "agrege": {
+    "accord": [
+     50,
+     50
+    ],
+    "part": 1.0
+   }
+  },
+  "usuel": {
+   "A": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "B": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "agrege": {
+    "accord": [
+     50,
+     50
+    ],
+    "part": 1.0
+   }
+  },
+  "e3_global": {
+   "A": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "B": {
+    "accord": [
+     25,
+     25
+    ],
+    "kappa": 1.0
+   },
+   "agrege": {
+    "accord": [
+     50,
+     50
+    ],
+    "part": 1.0
+   }
+  }
+ },
+ "synsets_en_desaccord": 41,
+ "desaccords_par_champ": {
+  "representable": 15,
+  "litteral": 8,
+  "usuel": 19,
+  "e3_global": 18
+ }
+}

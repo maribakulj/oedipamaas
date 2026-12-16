@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ebd167c2",
+  "notation": "44BB16511",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un cortège de couronnement, d'une souveraine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "procession",
+      "sorte": "individu",
+      "type": "lex:procession"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "coronation",
+      "porte_sur": "e1",
+      "propriete": "lex:coronation"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "ruler",
+      "sorte": "individu",
+      "type": "lex:ruler"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e3",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "herite": true,
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), procession), propriete(v(x1), coronation), type(v(x2), ruler), propriete(v(x2), female), relation(v(x1), of, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de construction pour « - BB - » (4.10). Deux parents : 44B16511 (coronation procession) et 44BB1651 (… installation of a ruler - BB - female ruler) ; tout est non distinctif. Doute : la relation lex:of de la procession vers la souveraine n'est pas dite par le libellé ; elle est fixée par le parent qualifié (installation of a ruler), comme pour le brigandage du § 6."
+}

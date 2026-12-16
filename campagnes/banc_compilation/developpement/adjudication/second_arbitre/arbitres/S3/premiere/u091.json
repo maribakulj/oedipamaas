@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4e1db6a1",
+  "notation": "25FF24(BISON)",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "hoofed animals: bison - FF - fabulous animals",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« hoofed animals: bison » : le bison, espèce d'animal à sabots",
+     "notation": "25F24(BISON)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "25FF24(...)",
+   "mots": "fabulous animals ~ hoofed animals",
+   "description": "le rapport « ~ » du parent qualifié, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un bison, animal à sabots, qui est un animal fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animals"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:hoofed",
+      "marque": "non_distinctif",
+      "mots": "hoofed"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:bison",
+      "marque": "non_distinctif",
+      "mots": "bison"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:fabulous",
+      "marque": "non_distinctif",
+      "mots": "fabulous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), animal), propriete(v(x), hoofed), type(v(x), bison), propriete(v(x), fabulous)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées : pas de construction pour « - FF - », pas de D8 (aucun suffixe). Φ conjoint la base et la qualification sur un seul référent, que fixe le parent qualifié 25FF24(...) (l'animal fabuleux est l'animal à sabots nommé). « hoofed animals » se décompose (aucune source n'en fait un mot) ; le second « animals » redit le type déjà posé. Chaque élément est impliqué par l'un des deux parents : aucune différence (6)."
+}

@@ -1,0 +1,23 @@
+### 9c3a7fe7 — 73E78 (fr)
+
+- **Libellé (fr)** : l'Assomption de Marie combinée avec son Couronnement
+- **Libellé (en)** : assumption of Mary combined with her coronation
+- **Parent(s)** :
+  - 73E7 — en : Mary's death, assumption and coronation (sometimes some of the 'daughters of the Hebrews' present) ; fr : la mort de Marie, l'assomption et le couronnement (parfois en présence de quelques-unes des 'filles des Hébreux')
+- **Sœurs** :
+  - 73E71 — en : the annunciation of Mary's death by an angel (Gabriel) with a palm branch ; fr : l'annonce à Marie de sa mort imminente par un ange (Gabriel) tenant une branche de palmier
+  - 73E72 — en : the miraculous gathering of the apostles: each of them is brought on a cloud to Mary on her deathbed ; fr : le rassemblement miraculeux des apôtres : chacun d'eux est amené sur une nuée vers Marie sur son lit de mort
+  - 73E73 — en : Mary receives her last communion from John the Evangelist or from Christ ; fr : Marie reçoit la dernière communion de Jean l'Évangéliste, ou de Jésus-Christ
+  - 73E74 — en : the Dormition: Mary on her deathbed; the apostles are gathered around her (John the Evangelist may be shown sleeping or dreaming) ; fr : la Dormition : Marie sur son lit de mort entourée des apôtres (il se peut que Jean l'Évangéliste soit représenté dormant ou songeur)
+  - 73E75 — en : the entombment of Mary ; fr : la mise au tombeau de Marie
+  - 73E76 — en : Christ raises Mary from the dead ; fr : Jésus-Christ rappelle Marie à la vie
+  - 73E77 — en : the assumption of Mary ('assumptio corporis'): she is borne into heaven by angels ; fr : l'Assomption de Marie ('assumptio corporis') : elle est portée au ciel par des anges
+  - 73E79 — en : coronation of Mary in heaven (usually the Holy Trinity present) ; fr : Couronnement de Marie au ciel (généralement en présence de la Sainte Trinité)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - coronation
+  - crowning
+- **Mots-clés (fr)** :
+  - couronnement
+  - couronner
+- **Notes** : non disponibles dans la base

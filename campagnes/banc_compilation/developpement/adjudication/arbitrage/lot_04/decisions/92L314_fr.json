@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92L314",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/940661ef.json",
+    "empreinte": "39f0a9ce66a536b9632a5bb5d6bef4ef4ae32dc8522eb62fc82837b6c00431f9"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/940661ef/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/940661ef/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "residu : sauf « 92L311 (hamadryades), 92L312 (naïades), 92L313 (oréades) » ; mots « autres types »",
+      "valeur_Y": "residu : sauf « 92L311, 92L312, 92L313 » ; mots « autres types de nymphe(s) »",
+      "valeur_premiere": "residu : sauf en description ; nymphe en sorte individu",
+      "decision": "residu dont le sauf nomme les sœurs par leurs notations",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "92L311 « (Hama)dryades… », 92L312 « Naïades… », 92L313 « Oréades… »",
+          "notation": "92L311"
+        }
+      ],
+      "motif": "Même lecture. Le 4.5 veut le sauf nommé par les notations des sœurs ; Y les donne seules, X y ajoute des noms : l'écriture la plus simple est retenue (4.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait à la nymphe la sorte individu (R-8 : « nymphe(s) » prend la sorte du singulier) ; les deux fiches s'accordent sur entite. L'accord est contraire à R-8, née après lui : il n'est pas rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/940661ef.json",
+  "regles_creees": []
+}

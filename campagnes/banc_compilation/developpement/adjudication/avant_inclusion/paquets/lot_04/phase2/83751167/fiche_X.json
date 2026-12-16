@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "83751167",
+  "notation": "47I15(HOE)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "agricultural implements: hoe",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« agricultural implements (with NAME) » : l'espèce remplit la place du nom",
+     "notation": "47I15(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« agricultural implements: coulter » : même gabarit",
+     "notation": "47I15(COULTER)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un outil agricole qui est une houe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:implement",
+      "marque": "non_distinctif",
+      "mots": "implements"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:agricultural",
+      "marque": "non_distinctif",
+      "mots": "agricultural"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:hoe",
+      "marque": "difference",
+      "mots": "hoe"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), implement), propriete(v(e1), agricultural), type(v(e1), hoe)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 `categorie` ; pas de D8 (aucun suffixe). « agricultural implements » décomposé : aucun mot-clé ne le donne entier (5.2). Seule l'espèce distingue."
+}

@@ -1,0 +1,39 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25G41(ORCHID)",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/e16abbfb.json",
+  "empreinte": "1bcae519bbd2bf9b785e7550da224f4a3e75a19933be544663af0fd016c5b749"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/e16abbfb/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/e16abbfb/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e1 (« fleurs », type lex:fleur, plus le type lex:orchidée) : individu",
+   "valeur_Y": "sorte de e1 : entite",
+   "valeur_premiere": "sorte de e1 : individu",
+   "decision": "sorte de e1 : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent que par la sorte de e1, qui ne passe pas dans q_ref. « fleurs » est le pluriel du gabarit commun aux sœurs ; « orchidée », au singulier, nomme la figure : la sorte suit le mot de l'espèce (R-4).",
+   "regles": [
+    "R-4"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/e16abbfb.json",
+ "regles_creees": []
+}

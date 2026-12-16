@@ -1,0 +1,78 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b88489c2",
+  "notation": "25G3(PINE)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "arbres : pin",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« arbres (avec NOM) » : « pin » remplit la place du nom, une espèce d'arbre",
+     "notation": "25G3(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« arbres : acacia » : même gabarit",
+     "notation": "25G3(ACACIA)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« pin »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des arbres qui sont des pins",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:arbre",
+      "marque": "non_distinctif",
+      "mots": "arbres"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:pin",
+      "marque": "difference",
+      "mots": "pin"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), arbre), type(v(x), pin)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Pas de D8 (aucun suffixe). Catégorie : un type de plus sur le même référent (4.3). Toutes les sœurs disent « arbres » : non distinctif ; « pin » distingue."
+}

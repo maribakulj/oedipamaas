@@ -1,0 +1,137 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "96e81815",
+  "notation": "11H(BONAVENTURA)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "cardinal bishop of Albano and Minister General of the Franciscan Order",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux fonctions (évêque, ministre général) coordonnées, en apposition au nom de la figure"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "gabarit des saints nommés : un saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bonaventura, évêque cardinal d'Albano et ministre général de l'ordre franciscain",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "BONAVENTURA",
+      "mots": "Bonaventura"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:cardinal",
+      "mots": "cardinal"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:bishop",
+        "lex:minister"
+       ]
+      },
+      "mots": "bishop of Albano and Minister General"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:general",
+      "mots": "General"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ALBANO",
+      "mots": "Albano"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "mots": "of"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:order",
+      "mots": "Order"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e7",
+      "propriete": "lex:franciscan",
+      "mots": "Franciscan"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e7",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book, cardinal's hat (sometimes hanging from a tree), crucifix (sometimes flowering)",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BONAVENTURA']), type(v(x), cardinal), type(v(x), bishop), type(v(x), minister), propriete(v(x), general), nom(v(x2), ['ALBANO']), relation(v(x), of, v(x2)), type(v(x3), order), propriete(v(x3), franciscan), relation(v(x), of, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Minister General » décomposé (type minister + propriété general), faute de source qui en fasse un mot ; « Franciscan Order » décomposé (type order + propriété). « of … Order » : une chose, relation sans D4. Les « sometimes » sont dans la liste facultative."
+}

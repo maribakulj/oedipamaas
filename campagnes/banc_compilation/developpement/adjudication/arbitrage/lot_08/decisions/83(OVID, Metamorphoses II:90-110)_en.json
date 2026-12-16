@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses II:90-110)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/4bec324f.json",
+    "empreinte": "3da72520ea59cd0b012bb97f99136fab1c176e5827f4e9e44f0cecea43b8e895"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/4bec324f/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/4bec324f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un événement lex:insist_on_driving, le char patient",
+      "valeur_Y": "événement lex:insist ; concept lex:drive_the_chariot, rôle theme",
+      "valeur_premiere": "événement lex:insist ; concept lex:drive_the_chariot, rôle theme",
+      "decision": "l'insistance figurée ; son objet, non figuré, en concept lex:drive_the_chariot, rôle theme",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Phaéton insiste pour conduire le char » : un but introduit par « pour »"
+        }
+      ],
+      "motif": "R-25 : un but introduit par « pour » est marqué non figuré, de sorte concept ; R-27 : l'objet d'une demande est un contenu, theme. X fait du char le patient de l'insistance.",
+      "regles": [
+        "R-25",
+        "R-27"
+      ]
+    },
+    {
+      "point": "marquage:e1",
+      "valeur_X": "Phaéton : difference",
+      "valeur_Y": "Phaéton : non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Phaethon’s fall, Callisto, Coronis, Aglauros, Europa » : une liste de noms",
+          "notation": "83(OVID, Metamorphoses II)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« The Palace of the Sun », « The mountains burn » : toutes les sœurs ne nomment pas Phaéton"
+        }
+      ],
+      "motif": "R-32 : un parent fait d'une liste de noms n'implique aucun d'eux ; le nom est une différence si toutes les sœurs ne le contiennent pas.",
+      "regles": [
+        "R-32"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/4bec324f.json",
+  "regles_creees": []
+}

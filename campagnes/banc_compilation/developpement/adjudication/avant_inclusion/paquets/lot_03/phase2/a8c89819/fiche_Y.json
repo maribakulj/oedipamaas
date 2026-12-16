@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a8c89819",
+  "notation": "71F21865",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Abimelech with an army",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre une figure et un groupe qui l'accompagne"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Abimélek avec une armée se met en embuscade » : l'armée est un compagnon, non un agent (3.6)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F2186",
+   "mots": "disagreement between the Shechemites and Abimelech",
+   "description": "l'épisode se situe dans le désaccord entre les Sichémites et Abimélek ; non repris"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek, avec une armée, en embuscade devant Sichem",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ABIMELECH",
+      "mots": "Abimelech",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:army",
+      "mots": "army",
+      "id": "e2"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "mots": "with",
+      "id": "e3"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "with",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:ambush",
+      "mots": "ambush",
+      "id": "e5"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e5",
+      "mots": "in",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "SHECHEM",
+      "mots": "Shechem",
+      "id": "e7"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:before",
+      "vers": "e7",
+      "mots": "before",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ABIMELECH']), type(v(e2), army), relation(v(e1), with, v(e2)), distincts(v(e1), v(e2)), type(v(e5), ambush), relation(v(e1), in, v(e5)), nom(v(e7), ['SHECHEM']), relation(v(e1), before, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'armée seule est en embuscade, Abimélek ailleurs (« in ambush » rattaché à « army »)",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Abimélek avec une armée se met en embuscade devant Sichem » : Abimélek est le sujet de « se met en embuscade »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Pas de verbe en anglais : D3 seul. « in ambush » et « before Shechem » : relations de la figure (3.6), sans construction. Le rattachement de « in ambush » à Abimelech vient du français (sujet du verbe). Abimelech est dans le parent : non distinctif."
+}

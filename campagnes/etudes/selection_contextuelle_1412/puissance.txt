@@ -1,0 +1,43 @@
+== Intervalles de Wilson à 95 % sur le jeu manuel de développement (60 sens fr)
+absurdes: 28/60 = 46.7%  [34.6% ; 59.1%]
+douteux: 11/60 = 18.3%  [10.6% ; 29.9%]
+plausibles: 21/60 = 35.0%  [24.2% ; 47.6%]
+accord règle RG3 / manuel : 38/60 = 63.3%  [50.7 ; 74.4]
+RG3 repère 23/28 absurdes : 82.1%  [64.4 ; 92.1]
+
+== Nombre d'occurrences appariées (test de McNemar, bilatéral) pour détecter un écart delta, d = part de paires discordantes
+alpha, puissance, effet de plan (deff) appliqué ensuite : deff = 1+(m-1)*rho, m occurrences par texte, rho corrélation intra-texte
+-- alpha=0.05, puissance=0.8
+delta \ d      0.20     0.30     0.40
+ 0.05            626      940     1254
+ 0.08            243      366      489
+ 0.10            155      234      312
+ 0.15             68      103      138
+-- alpha=0.01, puissance=0.9
+delta \ d      0.20     0.30     0.40
+ 0.05           1186     1781     2376
+ 0.08            461      693      926
+ 0.10            293      442      591
+ 0.15            128      194      260
+
+deff pour m=5, rho=0.10 -> 1.4  ; m=5, rho=0.25 -> 2.0
+== Ecart minimal détectable (alpha=0.05, puissance 0.8), n occurrences effectives = n/deff
+n=   60  deff1.0: d0.3 -> 0.194 ; deff1.4: -> 0.228 ; deff2.0 -> 0.269
+n=  200  deff1.0: d0.3 -> 0.108 ; deff1.4: -> 0.127 ; deff2.0 -> 0.152
+n=  400  deff1.0: d0.3 -> 0.076 ; deff1.4: -> 0.090 ; deff2.0 -> 0.108
+n=  600  deff1.0: d0.3 -> 0.063 ; deff1.4: -> 0.074 ; deff2.0 -> 0.088
+n=  900  deff1.0: d0.3 -> 0.051 ; deff1.4: -> 0.060 ; deff2.0 -> 0.072
+n= 1000  deff1.0: d0.3 -> 0.048 ; deff1.4: -> 0.057 ; deff2.0 -> 0.068
+n= 1200  deff1.0: d0.3 -> 0.044 ; deff1.4: -> 0.052 ; deff2.0 -> 0.063
+n= 2000  deff1.0: d0.3 -> 0.034 ; deff1.4: -> 0.041 ; deff2.0 -> 0.048
+
+== Précision de l'alpha de Krippendorff (2 annotateurs, 3 classes 50/30/20, accord brut 85 %), 400 simulations
+items=  100  alpha moyen 0.762  intervalle empirique 95 % [0.647 ; 0.873]
+items=  300  alpha moyen 0.764  intervalle empirique 95 % [0.692 ; 0.823]
+items=  600  alpha moyen 0.762  intervalle empirique 95 % [0.716 ; 0.807]
+items= 1500  alpha moyen 0.762  intervalle empirique 95 % [0.731 ; 0.789]
+
+== Effet sur la précision du codage : 300 couples (QUALIFICATION_HUMAINE § 1), part de paires discordantes faible (le classement ne change que quelles preuves sont mises en avant)
+d=0.05: ecart minimal détectable n=300 deff1.0 -> 0.036 ; deff2.0 (couples groupés par texte) -> 0.051
+d=0.10: ecart minimal détectable n=300 deff1.0 -> 0.051 ; deff2.0 (couples groupés par texte) -> 0.072
+d=0.20: ecart minimal détectable n=300 deff1.0 -> 0.072 ; deff2.0 (couples groupés par texte) -> 0.101

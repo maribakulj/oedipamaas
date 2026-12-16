@@ -1,0 +1,2 @@
+Counter({'total': 989, 'plus_de_var_fr': 653, '-iii': 541, 'iiiii': 372, 'plus_de_var_en': 318, 'rel_fr_seul': 279, 'rel_en_seul': 116, 'i-iii': 50, 'iii': 13, 'iiiiii': 8, 'i-': 3, 'ii': 2})
+[(('classe', 'classe'), 583), (('scene', 'scene'), 392), (('scene', 'individu'), 8), (('individu', 'scene'), 6)]

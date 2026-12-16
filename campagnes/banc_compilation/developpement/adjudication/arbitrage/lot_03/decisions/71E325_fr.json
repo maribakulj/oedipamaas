@@ -1,0 +1,62 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E325",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/16c1f3a7.json",
+  "empreinte": "4e1702b6f0c24eee7bf9bcb48026e3dc9a62ff9db77bfdf70064fc79b147271c"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/16c1f3a7/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/16c1f3a7/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "relation lex:en_route_vers",
+   "valeur_Y": "propriété lex:en_route et relation lex:vers",
+   "valeur_premiere": "relation lex:en_route_vers",
+   "decision": "relation lex:en_route_vers",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« en route vers la vallée »"
+    }
+   ],
+   "motif": "Même lecture. 5.2 garde ensemble un participe et la préposition qui porte la relation (« dotés de ») ; la locution « en route vers » s'écrit de même, une relation de la figure vers le but (3.6) : l'écriture la plus simple.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e2 « vallée » individu",
+   "valeur_Y": "point de sorte : e3 « vallée » entite",
+   "valeur_premiere": "individu",
+   "decision": "individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« la vallée des Moabites » : un singulier"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/16c1f3a7.json",
+ "regles_creees": []
+}

@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c93bd9f0",
+  "notation": "92G47",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« allegory », « patron », « patroness » : « allegory » n'est qu'un mot dérivé d'un terme (3.2, cas de 96A347)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier sans déterminant, complément tronqué (3.9)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de Momus sous ses aspects spécifiques ou allégoriques, ou bien Momus figuré comme patron",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOMUS",
+      "marque": "non_distinctif",
+      "mots": "Momus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      },
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects"
+     },
+     {
+      "id": "e3",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:patron",
+      "marque": "difference",
+      "mots": "patron"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3"
+       ],
+       [
+        "e4"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "la figure traitée sous l'aspect des rubriques « specific aspects, allegorical aspects »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Momus toujours figuré comme patron, sous des aspects spécifiques ou allégoriques",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« … - triumph » : une image du triomphe relève de la notation sans montrer la figure en patron",
+     "notation": "92G478"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Gabarit du 4.9 (cas cité de 96A347) : « specific aspects, allegorical aspects » est un mot de rubrique (theme, L1) et un D1 d'énumération ; « as patron of » : D5 tronqué, le type patron sur Momus (3.9). La virgule devant « as patron of » joint des éléments de nature différente : j'écris une disjonction entre le theme et le rôle de patron, car l'enfant « triumph » exclut le patron conjoint. « (story of) » : gabarit. Momus vient du parent."
+}

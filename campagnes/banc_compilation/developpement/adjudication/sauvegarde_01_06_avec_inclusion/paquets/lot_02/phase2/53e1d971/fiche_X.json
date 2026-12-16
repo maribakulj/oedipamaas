@@ -1,0 +1,167 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "53e1d971",
+  "notation": "11H(JOSEPH)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the foster-father of Christ",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « foster-father » avec « of » + figure (Christ)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "husband of Mary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « husband » avec « of » + figure (Mary)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM) / male saints (with NAME)",
+   "description": "le personnage est un saint ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Joseph de Nazareth, père adoptif du Christ et époux de Marie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOSEPH",
+      "marque": "difference",
+      "mots": "Joseph"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:foster_father",
+      "marque": "difference",
+      "mots": "foster-father"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "marque": "difference",
+      "mots": "Christ"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of Christ"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "of Christ"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NAZARETH",
+      "marque": "difference",
+      "mots": "Nazareth"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "of Nazareth"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:husband",
+      "marque": "difference",
+      "mots": "husband"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARY",
+      "marque": "difference",
+      "mots": "Mary"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "of Mary"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e9"
+      ],
+      "marque": "difference",
+      "mots": "of Mary"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "flowering rod or wand, lily, carpenter's tools",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['JOSEPH']), type(v(e1), foster_father), nom(v(e3), ['CHRIST']), relation(v(e1), of, v(e3)), distincts(v(e1), v(e3)), nom(v(e6), ['NAZARETH']), relation(v(e1), of, v(e6)), type(v(e1), husband), nom(v(e9), ['MARY']), relation(v(e1), of, v(e9)), distincts(v(e1), v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux D4 (noms de parenté + figure). Pas de D1 : les virgules séparent des appositions autour du nom, non des termes coordonnés (2.1). Le possédé « foster-father » est Joseph lui-même (apposition) : relation de lui vers le Christ. « of Nazareth » : un lieu. Les attributs, avec « or », sont facultatifs."
+}

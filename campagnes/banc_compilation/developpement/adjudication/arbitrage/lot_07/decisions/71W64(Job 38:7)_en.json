@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71W64(Job 38:7)",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/3ca8da33.json",
+    "empreinte": "c663a1d43aa1a70953800a683d713480814791907e23632d1cd7a5982b1ad84f"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/3ca8da33/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/3ca8da33/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [e1] (les étoiles)",
+      "valeur_Y": "theme : sujets [e1, e2, e3, e4] (les étoiles, le chant, le rôle, la propriété)",
+      "valeur_premiere": "sujets [e1], comme X",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« when the morning stars sang together ~ God speaks to Job » : X du « ~ » a un seul référent, les étoiles du matin"
+        }
+      ],
+      "motif": "4.3 (aspect) : un « ~ » s'écrit par un theme dont les sujets sont « les référents de X ». L'événement, son rôle et sa propriété ne sont pas des référents : ils restent dans Φ, hors des sujets. Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3ca8da33.json",
+  "regles_creees": []
+}

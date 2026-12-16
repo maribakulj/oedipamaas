@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u060.json",
+  "empreinte": "a392d092e9404d2629c797f6ca5039d7642d1beb2962996d4d7717265a1b8aa0"
+ },
+ "fiches": {
+  "X": "paquets/u060/fiche_X.json",
+  "Y": "paquets/u060/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« personified or symbolized » : deux propriétés en union, lecture représentable",
+   "valeur_Y": "deux propriétés en union, lecture représentable",
+   "valeur_premiere": "un élément symbole : une figure (union lex:personification / lex:symbol) qui symbolise la théosophie ; lecture non_representable (L9)",
+   "decision": "« personified or symbolized » : un élément symbole (la figure qui personnifie ou symbolise, et la doctrine symbolisée) ; lecture non_representable, limite L9",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … doctrines personified or symbolized » : la doctrine est figurée par une personnification ou un symbole"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« personification », « symbol »"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 7.3, qui range la personnification sous L9, un lien de symbolisation absent du langage ; la règle fixe du 7.2 rend non représentable une lecture qui contient un symbole. Deux propriétés de la doctrine disent qu'elle est elle-même figurée avec une qualité, et la requête déclarée équivalente omet le lien.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u060.json",
+ "regles_creees": []
+}

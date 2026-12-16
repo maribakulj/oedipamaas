@@ -1,0 +1,69 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F26121",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/9609632f.json",
+  "empreinte": "43091d7cd3cc3e61d4ec333672b8558dd833d78c11ce45c36c92f6e53eaf628e"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/9609632f/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/9609632f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D2 sur toute la phrase, « Philippe ressuscite des morts et guérit des malades »",
+   "valeur_Y": "deux D2 : « Philippe ressuscite des morts » et « guérit des malades »",
+   "valeur_premiere": "comme Y",
+   "decision": "deux D2, un par verbe (étendues de Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« ressuscite des morts » et « guérit des malades » : deux verbes, chacun avec deux figures (Philippe et ses patients)"
+    }
+   ],
+   "motif": "Un déclencheur donne une construction (2.1) : chaque verbe à deux figures est un D2. Le D2 unique de X réunit deux déclencheurs, comme en 73F2148.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "pas de distincts entre les morts et les malades",
+   "valeur_Y": "distincts entre les morts et les malades",
+   "valeur_premiere": "comme X",
+   "decision": "distincts entre les morts et les malades (Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« des morts » et « des malades » : deux groupes de figures, patients de deux actes différents"
+    }
+   ],
+   "motif": "Le 5.8 écrit distincts entre deux référents que le libellé présente comme deux figures ; les morts que Philippe ressuscite et les malades qu'il guérit en sont (R-17). Sans distincts, un seul groupe pourrait tout satisfaire (3.3).",
+   "regles": [
+    "R-17"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'écrivait pas la distinction des morts et des malades, que R-17 demande."
+ },
+ "fiche_adjugee": "adjugees/9609632f.json",
+ "regles_creees": [
+  "R-17"
+ ]
+}

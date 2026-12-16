@@ -1,0 +1,255 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4c8ff123",
+    "notation": "12H13(VISHNU)9",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Visnu, protecteur et conservateur du monde - descendants, compagnons, suite, etc. de divinités non-chrétiennes",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 12H13(VISHNU)9 : un nom entre parenthèses suivi du suffixe 9"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Visnu, protecteur et conservateur du monde - exploits majeurs d'une divinité non-chrétienne » : le générique tient la place du nom (4.9)",
+          "notation": "12H13(VISHNU)3"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "protecteur et conservateur",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de fonction coordonnés, en apposition à « Visnu »"
+        },
+        {
+          "source": "parent",
+          "citation": "« Visnu, protecteur et conservateur du monde »",
+          "notation": "12H13(VISHNU)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "descendants, compagnons, suite, etc.",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« offspring, companion(s), train, etc. » : trois termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« compagnon », « progéniture », « suite » : plusieurs termes, non un seul (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "descendants, compagnons, suite et autres du même genre de divinités non-chrétiennes",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » à la fin d'une liste, traité comme « and others » (R-23)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Visnu, protecteur et conservateur du monde, divinité non chrétienne, et ses descendants, ses compagnons ou sa suite (ou un autre de son entourage du même genre), distincts de lui",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "VISHNU",
+              "VISNU"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Visnu"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:protecteur",
+                "lex:conservateur"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "protecteur et conservateur"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:monde",
+            "marque": "non_distinctif",
+            "mots": "monde"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "du"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:divinité",
+            "marque": "difference",
+            "mots": "divinités"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:non_chrétien",
+            "marque": "difference",
+            "mots": "non-chrétiennes"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:descendant",
+                "lex:compagnon",
+                "lex:suite"
+              ]
+            },
+            "marque": "difference",
+            "mots": "descendants, compagnons, suite"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "de divinités"
+          },
+          {
+            "id": "e9",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e7"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e10",
+            "nature": "autre",
+            "description": "etc. : un autre être de l'entourage de Visnu, du même genre que ses descendants, compagnons ou suite",
+            "porte_sur": [
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "etc."
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e7",
+                "e8",
+                "e9"
+              ],
+              [
+                "e10"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "et([nom(v(x), ['VISHNU', 'VISNU']), type(v(x), protecteur), type(v(x), conservateur), type(v(m), monde), relation(v(x), de, v(m)), type(v(x), 'divinité'), propriete(v(x), 'non_chrétien'), ou([type(v(y), descendant), type(v(y), compagnon), type(v(y), suite)]), relation(v(y), de, v(x)), distincts(v(x), v(y))])",
+        "ajout": "l'un des termes nommés (descendants, compagnons, suite), et non un autre être du même genre",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e10"
+            ],
+            "limite": "autre",
+            "description": "« etc. » : un autre du même genre, sans expression dans le langage (R-23)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Visnu, et une autre divinité non chrétienne dont on figure les descendants ou compagnons",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - exploits majeurs d'une divinité non-chrétienne » : le gabarit où le générique désigne Visnu",
+          "notation": "12H13(VISHNU)3"
+        },
+        {
+          "source": "parent",
+          "citation": "« Visnu, protecteur et conservateur du monde » : la notation est celle de Visnu",
+          "notation": "12H13(VISHNU)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« de divinités non-chrétiennes » est le générique qui reprend Visnu (4.9) : pas de D4, mais Φ écrit la relation des termes vers lui (comme R-24) et leur distinction. « etc. » suit R-23 : disjonction, plus forte. Le générique manque à la sœur 4 (« … hostiles de Visnu ») : différence, mécaniquement. Épithètes : une conjonction (3.12) ; « du monde », complément commun hors de l'étendue."
+}

@@ -1,0 +1,109 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e57f54ad",
+  "notation": "73D431",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "14 stations franciscaines",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "73D431(...) « the 14 Franciscan stations of the cross (with NUMBER of station) » : un enfant par station, une seule station relève de la notation",
+     "notation": "73D431(...)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Chemin de la croix franciscain », « quatorze » : l'ensemble nommé"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des stations franciscaines du chemin de la croix (l'ensemble des quatorze, nommé)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:station",
+      "mots": "stations"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:franciscain",
+      "mots": "franciscaines"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:chemin_de_la_croix",
+      "mots": "chemin de la croix"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), station), propriete(v(e1), franciscain), type(v(e3), chemin_de_la_croix), relation(v(e1), de, v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'image doit figurer quatorze stations",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« with NUMBER of station » : une image d'une seule station relève de la notation",
+     "notation": "73D431(...)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche Y (notation ajoutée à l'appui de la lecture écartée). Le chemin de la croix, au singulier et non marqué comme non figuré : individu ; impliqué par le parent : non distinctif."
+}

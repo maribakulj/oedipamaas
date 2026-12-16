@@ -1,0 +1,352 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "92670c1b",
+  "notation": "73G412",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Michael and his angels",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom propre et un groupe de figures, sans prédicat entre eux"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "the dragon and his followers",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom commun de figure et un groupe de figures, sans prédicat entre eux"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Devil, Satan",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Satan » est le seul des deux termes parmi les mots-clés (3.2, source 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« le Diable, Satan » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Michael and his angels fighting against the dragon and his followers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « fighting against » : Michael, ses anges, le dragon et ses partisans sont des figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his angels",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent Michael"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c6",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his followers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent « the dragon »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c7",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "Michael and his angels fighting against the dragon and his followers; the dragon (Devil, Satan) is cast out of heaven",
+   "description": "point-virgule coordonnant deux propositions (le combat, l'expulsion) : un épisode à deux scènes",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ; » entre deux propositions d'un même épisode : le combat, puis l'expulsion du dragon"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Michel et ses anges combattent le dragon et ses partisans ; le dragon est précipité du ciel",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "MICHAEL"
+      ],
+      "marque": "difference",
+      "mots": "Michael"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:angel",
+      "marque": "difference",
+      "mots": "angels"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:dragon",
+      "marque": "non_distinctif",
+      "mots": "dragon"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:follower",
+      "marque": "difference",
+      "mots": "followers"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e5",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e9",
+      "nature": "type",
+      "porte_sur": "e5",
+      "type": {
+       "union": [
+        "lex:devil",
+        "lex:satan"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Devil, Satan"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "predicat": "lex:fight",
+      "marque": "difference",
+      "mots": "fighting"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e10",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "fighting"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e10",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "fighting"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "against the dragon"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "against the dragon"
+     },
+     {
+      "id": "e15",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "against"
+     },
+     {
+      "id": "e16",
+      "nature": "evenement",
+      "predicat": "lex:cast_out",
+      "marque": "difference",
+      "mots": "cast out"
+     },
+     {
+      "id": "e17",
+      "nature": "role",
+      "evenement": "e16",
+      "role": "patient",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "the dragon"
+     },
+     {
+      "id": "e18",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:heaven",
+      "marque": "difference",
+      "mots": "heaven"
+     },
+     {
+      "id": "e19",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:out_of",
+      "vers": "e18",
+      "marque": "difference",
+      "mots": "out of"
+     },
+     {
+      "id": "e20",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "against"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "against"
+     },
+     {
+      "id": "e22",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "against"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['MICHAEL']), type(v(x2), angel), relation(v(x2), of, v(x1)), distincts(v(x1), v(x2)), type(v(x3), dragon), type(v(x4), follower), relation(v(x4), of, v(x3)), distincts(v(x3), v(x4)), ou([type(v(x3), devil), type(v(x3), satan)]), evenement(v(e5), fight), role(v(e5), agent, v(x1)), role(v(e5), agent, v(x2)), role(v(e5), patient, v(x3)), role(v(e5), patient, v(x4)), distincts(v(x1), v(x3)), evenement(v(e6), cast_out), role(v(e6), patient, v(x3)), type(v(x7), heaven), relation(v(x3), out_of, v(x7)), distincts(v(x1), v(x4)), distincts(v(x2), v(x3)), distincts(v(x2), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : D1 coprésences, D4, D2 (le combat), synonymes « Devil, Satan » (accord des fiches, gardé : O-10, R-15) et D1 `autre` sur le « ; ». Adversaires patients (R-14), distincts agent/patient (5.8). « cast out of heaven » : une seule figure, relation de la figure (R-3). Le dragon est dans le parent : non distinctif."
+}

@@ -1,0 +1,199 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a69192d5",
+  "notation": "11H(PETER CANISIUS)13",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. Peter Canisius - male saint as founder of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(PETER CANISIUS)13 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter Canisius » : le libellé nomme la personne",
+     "notation": "11H(PETER CANISIUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Peter Canisius - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » ; le tiret n'est pas une marque"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter Canisius » : même « ~ »",
+     "notation": "11H(PETER CANISIUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier sans déterminant : une seule figure, dans un rôle"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint as patron, protector, intercessor » : même gabarit",
+     "notation": "11H(PETER CANISIUS)11"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les aspects spécifiques, sous l'aspect de saint Pierre Canisius, saint fondateur d'un Ordre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "specific aspects",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:specific",
+      "mots": "specific",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETER CANISIUS",
+      "mots": "Peter Canisius",
+      "id": "e3"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e3",
+      "type": "lex:saint",
+      "mots": "St.",
+      "id": "e4"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": "lex:male",
+      "mots": "male",
+      "id": "e5"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "type": "lex:founder",
+      "mots": "founder",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:order",
+      "mots": "Order",
+      "id": "e7"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e7",
+      "mots": "of",
+      "id": "e8"
+     },
+     {
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "mots": "~",
+      "id": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre les aspects et la personne"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D5 meme_figure : « male saint » reprend X (4.9), un seul référent ; « St. » et « male saint » donnent le même type saint (un seul élément, doublon écarté). Le « ~ » est écrit à la lettre (X = « specific aspects », sujets ; Y = la personne, aspect) : les éléments de Y ne valent que dans l'aspect (5.12). « of Order » : une chose, relation lex:of."
+}

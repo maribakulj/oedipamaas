@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c8733ae7",
+  "notation": "94L5",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-aggressive, friendly or neutral",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre des adjectifs de même niveau"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« aggressive, unfriendly activities… » : la série opposée, sur le même gabarit",
+     "notation": "94L4"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activities and relationships",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations » : deux termes"
+    },
+    {
+     "source": "enfants",
+     "citation": "« Hercules and the carter » : une relation; 94L54 « the drunken Hercules » : une activité",
+     "notation": "94L55"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94L",
+   "mots": "(story of) Hercules (Heracles)",
+   "description": "l'histoire d'Hercule"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des activités ou des relations d'Hercule, non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HERCULES",
+      "mots": "Hercules"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:activity",
+        "lex:relationship"
+       ]
+      },
+      "mots": "activities and relationships"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:non_aggressive",
+        "lex:friendly",
+        "lex:neutral"
+       ]
+      },
+      "mots": "non-aggressive, friendly or neutral"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "of Hercules"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(h),['HERCULES']), ou([evenement(v(e),activity), evenement(v(e),relationship)]), ou([propriete(v(e),non_aggressive), propriete(v(e),friendly), propriete(v(e),neutral)]), role(v(e),agent,v(h))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« non- » n'est pas une exclusion (4.4). « of Hercules » après un nom d'action : pas de D4, agent (5.6). Les adjectifs portent sur les événements (propriété d'un événement) : le guide ne dit pas si la propriété d'un événement est dans le langage; je la tiens pour exprimable. Le « or » : alternative explicite (3.2)."
+}

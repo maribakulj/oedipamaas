@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11P110",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/b118c166.json",
+  "empreinte": "f2277272b68d9c141522f97aafb18f17b8ad9125c88454da543160e3e0cf5c0f"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/b118c166/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/b118c166/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "mots de l'union : « Église (ou de la Religion) »",
+   "valeur_Y": "mots : « l'Église (ou de la Religion) »",
+   "valeur_premiere": "« l'Église (ou de la Religion) »",
+   "decision": "les mots de Y, qui couvrent l'étendue du D1",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« triomphe de l'Église (ou de la Religion) »"
+    }
+   ],
+   "motif": "Unité venue par O-4 (X indéterminé à R-F1). Φ est le même ; seuls les mots de l'union diffèrent. Avec les mots de Y, l'union porte toute l'étendue du D1 (« l'Église (ou de la Religion) ») et R-F1 est satisfait ; ceux de X en laissent l'article dehors. Le D1, l'union et l'agent sont l'accord des fiches, conforme au 3.2 et au 5.6.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/b118c166.json",
+ "regles_creees": []
+}

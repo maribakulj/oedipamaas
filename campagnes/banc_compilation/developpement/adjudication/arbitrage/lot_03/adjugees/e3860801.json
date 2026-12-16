@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3860801",
+  "notation": "11H(IGNATIUS)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints",
+   "description": "un saint (homme), gabarit du parent que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ignace de Loyola, fondateur de l'ordre des Jésuites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "IGNATIUS",
+      "marque": "difference",
+      "mots": "Ignatius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "marque": "difference",
+      "mots": "founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "JESUIT ORDER",
+      "marque": "difference",
+      "mots": "Jesuit Order"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LOYOLA",
+      "marque": "difference",
+      "mots": "Loyola"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "of Loyola"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book (with 'ad majorem Dei gloriam'), demon, dragon under feet, flames, flaming heart, globe, IHS monogram, skull (with crown), tears in eyes, torch",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['IGNATIUS']), type(v(e1), founder), nom(v(e3), ['JESUIT ORDER']), relation(v(e1), of, v(e3)), nom(v(e5), ['LOYOLA']), relation(v(e1), of, v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la lecture première (clé IGNATIUS, « of Loyola » relation vers un lieu), l'Ordre en nom de groupe comme Y (5.3 : majuscule dans les deux langues, sans article indéfini)."
+}

@@ -1,0 +1,140 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3138bc92",
+    "notation": "71C11822",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Abraham chasse les oiseaux",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« chasse » : un verbe dont les deux participants, Abraham et les oiseaux (des animaux), sont des figures"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Abraham chases away the birds »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« les oiseaux qui s'abattent sur les carcasses » : les carcasses sont lues comme un objet, non comme une figure : pas de second D2 (doute)"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Abraham chasse des oiseaux ; ces oiseaux s'abattent sur des carcasses",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Abraham",
+            "sorte": "individu",
+            "nom": "ABRAHAM"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "oiseaux",
+            "sorte": "entite",
+            "type": "lex:oiseau"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "chasse",
+            "predicat": "lex:chasser"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "Abraham chasse",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "chasse les oiseaux",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "Abraham chasse les oiseaux",
+            "entre": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "s'abattent",
+            "predicat": "lex:s_abattre"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "qui s'abattent",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e2"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "carcasses",
+            "sorte": "entite",
+            "type": "lex:carcasse"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "sur",
+            "de": "e2",
+            "relation": "lex:sur",
+            "vers": "e9"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ABRAHAM']), type(v(e2), oiseau), evenement(v(e3), chasser), role(v(e3), agent, v(e1)), role(v(e3), patient, v(e2)), distincts(v(e1), v(e2)), evenement(v(e7), s_abattre), role(v(e7), agent, v(e2)), type(v(e9), carcasse), relation(v(e2), sur, v(e9))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après X. Un D2 (« chasse » : Abraham et les oiseaux). La relative n'a qu'une figure : pas de D2 ; les carcasses sont le lieu où s'abattent les oiseaux, écrit par une relation lex:sur des oiseaux vers les carcasses (R-3). Abraham est dans le parent et dans toutes les sœurs : non distinctif."
+}

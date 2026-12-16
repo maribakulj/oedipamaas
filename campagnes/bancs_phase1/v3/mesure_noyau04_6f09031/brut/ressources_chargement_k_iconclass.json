@@ -1,0 +1,15 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/scripts/chargement_k.pl",
+  "/home/user/donnees/base",
+  "--k",
+  "/home/user/donnees/k/iconclass_04"
+ ],
+ "code": 0,
+ "duree_s": 110.0,
+ "cpu_utilisateur_s": 125.8,
+ "cpu_systeme_s": 8.5,
+ "pic_memoire_residente_Go": 2.93
+}

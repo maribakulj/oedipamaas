@@ -1,0 +1,75 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11Q73112",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/e0a519f4.json",
+    "empreinte": "e52b326b5096d306ddbf5fb76f8ce4642f3c8191073104990e4e5895c9a720e8"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/e0a519f4/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/e0a519f4/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "e1 référent lex:partie : non_distinctif",
+      "valeur_Y": "e1 référent lex:partie : difference",
+      "valeur_premiere": "référent lex:partie : non_distinctif",
+      "decision": "e1 (référent lex:partie) est non_distinctif.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "first part of the Holy Mass",
+          "notation": "11Q73111"
+        },
+        {
+          "source": "soeurs",
+          "citation": "third part of the Holy Mass, 'Post communio'",
+          "notation": "11Q73113"
+        }
+      ],
+      "motif": "Les deux sœurs, toutes les sœurs de la feuille, disent « part of the Holy Mass » : elles contiennent la partie et sa relation à la messe, qui sont donc non_distinctif (§ 6) ; seul l'ordinal distingue. Le commentaire de Y le dit lui-même.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 relation lex:de vers la messe : non_distinctif",
+      "valeur_Y": "e4 relation lex:de vers la messe : difference",
+      "valeur_premiere": "relation lex:de vers la messe : non_distinctif",
+      "decision": "e4 (relation lex:de vers la messe) est non_distinctif.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "first part of the Holy Mass",
+          "notation": "11Q73111"
+        },
+        {
+          "source": "soeurs",
+          "citation": "third part of the Holy Mass, 'Post communio'",
+          "notation": "11Q73113"
+        }
+      ],
+      "motif": "Les deux sœurs, toutes les sœurs de la feuille, disent « part of the Holy Mass » : elles contiennent la partie et sa relation à la messe, qui sont donc non_distinctif (§ 6) ; seul l'ordinal distingue. Le commentaire de Y le dit lui-même.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/e0a519f4.json"
+}

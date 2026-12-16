@@ -1,0 +1,27 @@
+{
+  "id": "99671e82",
+  "notation": "73F29221",
+  "langue": "fr",
+  "annotateur": "J",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "de l'or et de l'argent",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:or, lex:argent) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:or",
+          "lex:argent"
+        ],
+        "element": "e5"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 2 termes (lex:or, lex:argent) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/J/fiches.json"
+}

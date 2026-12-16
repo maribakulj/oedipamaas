@@ -1,0 +1,111 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(PETER CANISIUS)13",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/a69192d5.json",
+  "empreinte": "ffa7795f480be971e9166b98d1c2e4102e8b2089a0471f37dc6f0f3da38d2104"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/a69192d5/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/a69192d5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 D8 subdivision",
+   "valeur_Y": "pas de D8",
+   "valeur_premiere": "c1 D8 subdivision",
+   "decision": "D8",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« specific aspects ~ St. Peter Canisius - male saint as founder of Order » (notation 11H(PETER CANISIUS)13, à suffixe)"
+    }
+   ],
+   "motif": "2.1 : D8 quand la notation a la forme Racine(NOM)Suffixe ; le suffixe est 13. Un déclencheur oublié est une erreur (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme : sujets les aspects spécifiques ; aspect Pierre Canisius et ce qui suit",
+   "valeur_Y": "theme : sujets Pierre Canisius ; aspect les aspects spécifiques",
+   "valeur_premiere": "theme : sujets le saint",
+   "decision": "theme de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« specific aspects ~ St. Peter Canisius »"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter Canisius »",
+     "notation": "11H(PETER CANISIUS)1"
+    }
+   ],
+   "motif": "4.3 : un « ~ » s'écrit toujours par un theme, sujets les référents de ce qui le précède, aspect les éléments de ce qui le suit. Le 4.9 (rubrique, sujets X) ne vise que le mot de rubrique après le tiret « X - aspect », forme qui n'est pas celle de ce libellé.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : « Order » individu",
+   "valeur_Y": "point de sorte : « Order » entite",
+   "valeur_premiere": "individu",
+   "decision": "individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« founder of Order » : un singulier"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "type lex:saint (fondu avec « St. ») et propriété lex:male",
+   "valeur_Y": "type lex:saint et propriété lex:male",
+   "valeur_premiere": "type lex:male_saint",
+   "decision": "type lex:male_saint",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre » : « male saint » se dit d'un seul mot"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : le 4.9 écrit le générique en un type de plus ; le 5.2 en fait un seul type quand l'autre langue le dit d'un mot.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Orientation du theme : la lecture première prenait le saint pour sujet ; le 4.3 donne pour sujets ce qui précède le « ~ »."
+ },
+ "fiche_adjugee": "adjugees/a69192d5.json",
+ "regles_creees": []
+}

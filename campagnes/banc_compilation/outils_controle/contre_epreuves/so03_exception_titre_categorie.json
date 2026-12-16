@@ -1,0 +1,77 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "so03",
+    "notation": "84(CINDERELLA)",
+    "langue": "fr"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "contes et contes de fées",
+      "indices": [],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "Cendrillon",
+      "indices": [],
+      "contre_indices": [],
+      "precisions": {
+        "reference_texte": [
+          "titre_d_oeuvre"
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "contes et contes de fées : Cendrillon",
+      "indices": [],
+      "contre_indices": [],
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      }
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "contes et contes de fées : Cendrillon",
+            "marque": "difference",
+            "mots": "contes et contes de fées : Cendrillon"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "3.10 : la catégorie d'un titre n'est pas un référent ; elle entre dans la reference du source_texte."
+}

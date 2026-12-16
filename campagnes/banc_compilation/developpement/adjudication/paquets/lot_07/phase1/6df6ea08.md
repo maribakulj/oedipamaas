@@ -1,0 +1,21 @@
+### 6df6ea08 — 11S714 (en)
+
+- **Libellé (en)** : freedom, 'Libertas' ~ one of the seven gifts of the body
+- **Libellé (fr)** : liberté, 'Libertas' ~ un de sept dons du corps
+- **Parent(s)** :
+  - 11S71 — en : the seven gifts of the body ('les dons du corps') ; fr : les sept dons du corps
+- **Sœurs** :
+  - 11S711 — en : beauty, 'Pulchritudo' ~ one of the seven gifts of the body ; fr : beauté, 'Pulchritudo' ~ un de sept dons du corps
+  - 11S712 — en : agility, 'Velocitas' ~ one of the seven gifts of the body ; fr : agilité, 'Velocitas' ~ un de sept dons du corps
+  - 11S713 — en : fortitude, strength, 'Fortitudo' ~ one of the seven gifts of the body ; fr : force, vigueur, 'Fortitudo' ~ un de sept dons du corps
+  - 11S715 — en : impassibility, 'Impassibilitas' ~ one of the seven gifts of the body ; fr : impassibilité, 'Impassibilitas' ~ un de sept dons du corps
+  - 11S716 — en : voluptuousness, pleasure, 'Voluptas' ~ one of the seven gifts of the body ; fr : volupté, plaisir, 'Voluptas' ~ un de sept dons du corps
+  - 11S717 — en : eternal life, 'Vitae aeternitas' ~ one of the seven gifts of the body ; fr : vie éternelle, 'Vita aeternatis' ~ un de sept dons du corps
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Libertas
+  - freedom
+- **Mots-clés (fr)** :
+  - Libertas
+  - liberté
+- **Notes** : non disponibles dans la base

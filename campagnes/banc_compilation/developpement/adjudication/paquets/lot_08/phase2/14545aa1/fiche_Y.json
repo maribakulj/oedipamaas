@@ -1,0 +1,363 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "14545aa1",
+  "notation": "71Y2(Eccles. 1:4)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "a generation goes and a generation comes",
+   "description": "deux propositions coordonnées du verset : deux événements en parallèle (une génération s'en va, une autre vient)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux propositions à verbe : D1 sans fonction de la liste"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'a generation goes and a generation comes ...' ~ the three ages of man",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » partage le libellé : le verset, puis l'aspect « the three ages of man »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« three », « age », « generation »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "three ages",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« the three ages of man » : une expression qui peut nommer un ensemble connu"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« three » seul : ne tranche pas"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "three ages of man",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure générique (man), tête « ages » qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Y2(...)",
+   "mots": "book of Ecclesiastes, the Preacher (with BOOK CHAPTER:VERSE)",
+   "description": "le livre de l'Ecclésiaste ; la référence (Eccles. 1:4) est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le verset « une génération s'en va et une génération vient » traité sous l'aspect des trois âges de l'homme (le nombre trois exigé)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "sorte": "entite",
+      "type": "lex:generation"
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "goes",
+      "predicat": "lex:go"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "sorte": "entite",
+      "type": "lex:generation"
+     },
+     {
+      "nature": "evenement",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "comes",
+      "predicat": "lex:come"
+     },
+     {
+      "nature": "role",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "ages",
+      "sorte": "collection",
+      "type": "lex:age"
+     },
+     {
+      "nature": "nombre",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "three",
+      "porte_sur": "e7",
+      "valeur": 3
+     },
+     {
+      "nature": "referent",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "man",
+      "sorte": "individu",
+      "type": "lex:man"
+     },
+     {
+      "nature": "relation",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e9"
+     },
+     {
+      "nature": "distincts",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "three ages of man",
+      "entre": [
+       "e7",
+       "e9"
+      ]
+     },
+     {
+      "nature": "theme",
+      "id": "e12",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e4"
+      ],
+      "aspect": [
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le verset traité sous l'aspect des âges de l'homme, ensemble connu des trois âges (sans nombre exigé)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "sorte": "entite",
+      "type": "lex:generation"
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "goes",
+      "predicat": "lex:go"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "sorte": "entite",
+      "type": "lex:generation"
+     },
+     {
+      "nature": "evenement",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "comes",
+      "predicat": "lex:come"
+     },
+     {
+      "nature": "role",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "ages",
+      "sorte": "entite",
+      "type": "lex:age"
+     },
+     {
+      "nature": "referent",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "man",
+      "sorte": "individu",
+      "type": "lex:man"
+     },
+     {
+      "nature": "relation",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e8"
+     },
+     {
+      "nature": "distincts",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "three ages of man",
+      "entre": [
+       "e7",
+       "e8"
+      ]
+     },
+     {
+      "nature": "theme",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e4"
+      ],
+      "aspect": [
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Doutes : le « and » entre deux propositions est un D1 `autre` ; le verset cité est écrit comme événements (le libellé le cite, la notation donne la référence) ; le « man » générique est pris pour une figure (D4). Aucune source ne tranche entre cardinalité figurée et ensemble connu pour « the three ages ». Non représentable (theme, L1)."
+}

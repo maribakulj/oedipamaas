@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25KK1",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/38df9919.json",
+    "empreinte": "e829262808734dfc737ddce64943a0615d0f2e399594ae4733cb594dc5d7ff40"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/38df9919/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/38df9919/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D13 « tropical » (tete_elidee) ; D1 « tropical and sub-tropical regions »",
+      "valeur_Y": "pas de D13 ; D1 « tropical and sub-tropical »",
+      "valeur_premiere": "D13 « tropical » ; D1 « tropical and sub-tropical regions »",
+      "decision": "D13 relevé, D1 avec la tête commune (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« tropical and sub-tropical regions » : « tropical » n'a gardé que son modificateur"
+        }
+      ],
+      "motif": "Le 3.11 reconnaît tete_elidee à un segment qui n'a gardé que son modificateur ; « tropical » est pour « tropical regions ». Le D1 va alors du premier terme au dernier, « regions » compris, comme « armes à manche et d'hast » (3.11, 2.2).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un référent de type union (tropical_region | sub_tropical_region)",
+      "valeur_Y": "référent lex:region, propriété union (tropical | sub_tropical)",
+      "valeur_premiere": "type union (tropical_region | sub_tropical_region)",
+      "decision": "écriture de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« tropical and sub-tropical regions »"
+        }
+      ],
+      "motif": "Le 3.11 (Dans Φ) : Φ est la lecture restituée, chaque terme un type composé dans l'union (5.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/38df9919.json",
+  "regles_creees": []
+}

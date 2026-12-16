@@ -1,0 +1,142 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c15a11e9",
+  "notation": "71L2113",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "le roi Ozias tient une grande armée",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe, « tient », et deux figures : un roi et une armée (un groupe de personnes)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "l'armée est un nom collectif : figure ou objet ? Je la compte comme figure (D3 « avec une armée » du guide)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71L211",
+   "mots": "activités publiques d'Ozias",
+   "description": "les activités publiques d'Ozias"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le roi Ozias tient une grande armée sur pied de guerre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "OZIAS",
+      "mots": "Ozias"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:roi",
+      "mots": "roi"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:tenir",
+      "mots": "tient"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Ozias tient"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:armée",
+      "mots": "grande armée"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "propriete": "lex:grand",
+      "mots": "grande"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "tient une grande armée"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:pied_de_guerre",
+      "mots": "pied de guerre"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:sur",
+      "vers": "e8",
+      "mots": "sur"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "mots": "tient"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['OZIAS']), type(v(e1), roi), evenement(v(e3), tenir), role(v(e3), agent, v(e1)), type(v(e5), 'armée'), propriete(v(e5), grand), role(v(e3), patient, v(e5)), type(v(e8), pied_de_guerre), relation(v(e5), sur, v(e8)), distincts(v(e1), v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : j'ai compté l'armée comme une figure (groupe de personnes). « sur pied de guerre » : un seul type, car l'autre langue le dit en une locution (« ready for battle »), sans mot unique : choix faible (5.2). Ozias est dans le parent et toutes les sœurs : non distinctif."
+}

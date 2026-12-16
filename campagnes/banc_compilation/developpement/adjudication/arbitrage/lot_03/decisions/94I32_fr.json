@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94I32",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/b11b4ded.json",
+  "empreinte": "94a458820322b85d8ac092aeea4e5bddacaeaa23afc60cc4acdb71f5b2eb47f4"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/b11b4ded/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/b11b4ded/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e6",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Pénélope, Télémaque et les prétendants » : deux figures coordonnées, donc distinctes",
+     "notation": "94I3"
+    }
+   ],
+   "motif": "§ 6 : la règle vaut pour les contraintes prises avec leurs termes ; le parent coordonne Télémaque et les prétendants.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/b11b4ded.json",
+ "regles_creees": []
+}

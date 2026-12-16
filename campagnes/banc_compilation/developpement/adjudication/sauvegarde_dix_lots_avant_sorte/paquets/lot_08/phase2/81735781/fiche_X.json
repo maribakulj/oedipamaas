@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "81735781",
+  "notation": "31A35",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "touch, feeling",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« le toucher » : un seul mot pour deux termes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "five senses",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the five senses » : le numéral nomme l'ensemble connu, dont un seul est figuré"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of » : un seul sens, non cinq (pas de cardinalité figurée)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31A3",
+   "mots": "the (five) senses",
+   "description": "les cinq sens ; le libellé reprend « five senses » en glose"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le toucher, l'un des cinq sens",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x),touch), type(v(x),feeling)]), type(v(s),sense), propriete(v(s),five), relation(v(x),one_of,v(s))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "touch, feeling",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:touch",
+        "lex:feeling"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "senses",
+      "sorte": "concept",
+      "type": "lex:sense"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "five",
+      "porte_sur": "e2",
+      "propriete": "lex:five"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "one of",
+      "de": "e1",
+      "relation": "lex:one_of",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Synonymes (l'autre langue : un mot). « (one of the five senses) » : glose, D12 épithète d'un ensemble : « five » en propriété, sans élément nombre (4.6). Doute : la glose peut aussi se lire comme concept marqué ; le sens reste ouvert."
+}

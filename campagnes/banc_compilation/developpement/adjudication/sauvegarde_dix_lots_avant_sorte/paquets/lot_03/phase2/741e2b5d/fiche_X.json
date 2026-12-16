@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "741e2b5d",
+  "notation": "11C14",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbol of God the Father",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure divine, après un nom qui n'est pas un nom d'action (D4)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(pillar of) fire ~ symbol of God the Father",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the all-seeing eye … ~ symbol of God the Father » et les autres : « ~ symbol of God the Father » partout",
+     "notation": "11C11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "du feu (éventuellement une colonne de feu), traité comme symbole de Dieu le Père",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:fire",
+      "mots": "fire"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GOD THE FATHER",
+      "mots": "God the Father"
+     },
+     {
+      "id": "e3",
+      "nature": "symbole",
+      "marque": "non_distinctif",
+      "symbole": "e1",
+      "symbolise": "e2",
+      "mots": "symbol of"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "(pillar of)",
+     "marqueur": "parenthèse facultative"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L9",
+      "description": "un lien de symbolisation"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute sur « symbol of God the Father » : D4 par la lettre (« of » + figure), mais le sens est une symbolisation : j'écris un élément symbole (L9) dans l'aspect du « ~ », non une relation lex:of ; le guide ne dit pas comment lire « symbol of » sans « as ». « (pillar of) » : parenthèse facultative, hors Φ."
+}

@@ -1,0 +1,81 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b5c4c3f2",
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une vestale enterrée vivante pour relations charnelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:vestale",
+      "mots": "Vestale",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:vivant",
+      "mots": "vivante",
+      "id": "e2"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:enterrer",
+      "mots": "enterrée",
+      "id": "e3"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Vestale enterrée",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:relation_charnelle",
+      "mots": "relations charnelles",
+      "id": "e5"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e3",
+      "relation": "lex:pour",
+      "vers": "e5",
+      "mots": "pour",
+      "id": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), vestale), propriete(v(e1), vivant), evenement(v(e3), enterrer), role(v(e3), patient, v(e1)), type(v(e5), relation_charnelle), relation(v(e3), pour, v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Une seule figure : pas de D2 (l'exécuteur n'est pas dit). « relations charnelles » en un type (l'anglais « fornication » : un seul mot, 5.2). Cause « pour » : relation de l'événement vers un concept (choix non réglé). La vestale est dans le parent : non distinctif."
+}

@@ -1,0 +1,36 @@
+{
+  "id": "8735e83f",
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "miscellaneous religions, cults and doctrines",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 3 termes sur e1 dont les mots « religions, cults and doctrines » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    },
+    {
+      "id": "c4",
+      "lecture": "l1",
+      "etendue": "personified or symbolized",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:personified, lex:symbolized) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:personified",
+          "lex:symbolized"
+        ],
+        "element": "e4"
+      }
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c3 (enumeration, lecture l1) : union de 3 termes sur e1 dont les mots « religions, cults and doctrines » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

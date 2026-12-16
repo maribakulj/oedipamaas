@@ -1,0 +1,43 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "563b719d", "notation": "47I15(SCYTHE)", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["deux_points_aspects"],
+      "etendue": "matériel agricole : faux",
+      "precisions": {"deux_points_aspects": ["categorie"]},
+      "indices": [
+        {"source": "parent", "notation": "47I15(...)", "citation": "« matériel agricole (avec NOM) » : « faux » remplit la place du nom, une espèce de ce matériel"},
+        {"source": "soeurs", "notation": "47I15(SICKLE)", "citation": "« matériel agricole : faucille » : le même gabarit"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une faux, matériel agricole",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:matériel", "marque": "non_distinctif", "mots": "matériel"},
+          {"id": "e2", "nature": "propriete", "porte_sur": "e1", "propriete": "lex:agricole", "marque": "non_distinctif", "mots": "agricole"},
+          {"id": "e3", "nature": "type", "porte_sur": "e1", "type": "lex:faux", "marque": "difference", "mots": "faux"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), 'matériel'), propriete(v(x), agricole), type(v(x), faux)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D9 de catégorie : la catégorie est un type de plus sur le même référent (4.3, 5.13), non distinctive (parent et toutes les sœurs) ; « faux » distingue. « matériel agricole » se décompose : l'autre langue a deux mots, aucun mot-clé ne le donne entier (5.2). Sorte individu (R-4). Pas de D8 : pas de suffixe. Le sens de « faux » reste ouvert."
+}

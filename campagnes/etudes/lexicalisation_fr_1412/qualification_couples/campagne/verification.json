@@ -1,0 +1,378 @@
+{
+ "A_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P1.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md",
+   "lot_06.md",
+   "lot_07.md",
+   "lot_08.md"
+  ]
+ },
+ "A_consigne_egale_a_l_extrait_p1_de_CONSIGNES": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_egale_a_celle_du_pilote2": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_sans_jugement_2_ni_terme_interdit": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_01_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_02_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_03_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_04_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_05_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_06_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_06_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_06_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_07_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_07_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_07_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_08_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_08_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_08_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "A_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   115,
+   115,
+   115,
+   114,
+   114,
+   114,
+   114,
+   114
+  ]
+ },
+ "A_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 8 lots, 915 éléments, union égale à la feuille p1_A.md (mêmes blocs, même ordre)"
+ },
+ "A_ids_dans_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "B_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P1.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md",
+   "lot_06.md",
+   "lot_07.md",
+   "lot_08.md"
+  ]
+ },
+ "B_consigne_egale_a_l_extrait_p1_de_CONSIGNES": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_egale_a_celle_du_pilote2": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_sans_jugement_2_ni_terme_interdit": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_01_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_02_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_03_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_04_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_05_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_06_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_06_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_06_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_07_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_07_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_07_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_08_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_08_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_08_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "B_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   115,
+   115,
+   115,
+   114,
+   114,
+   114,
+   114,
+   114
+  ]
+ },
+ "B_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 8 lots, 915 éléments, union égale à la feuille p1_B.md (mêmes blocs, même ordre)"
+ },
+ "B_ids_dans_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_memes_ids_ordres_differents": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 11.44,
+   "ddl": 14
+  }
+ },
+ "B_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 7.68,
+   "ddl": 14
+  }
+ }
+}

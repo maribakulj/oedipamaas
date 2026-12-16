@@ -1,0 +1,73 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7dc76976",
+    "notation": "48CC73513",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une flûte traversière, en plein air",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:flûte",
+            "marque": "non_distinctif",
+            "mots": "flûte"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:traversier",
+            "marque": "non_distinctif",
+            "mots": "traversière"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:air",
+            "marque": "non_distinctif",
+            "mots": "air"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:plein",
+            "marque": "non_distinctif",
+            "mots": "plein"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "en"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(f), 'flûte'), propriete(v(f), traversier), type(v(a), air), propriete(v(a), plein), relation(v(f), en, v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées (4.10) : 48C73513 donne la flûte traversière, 48CC7351 le plein air ; tout est non distinctif (§ 6). « en plein air » est un cadre de lieu sans verbe (5.6) : relation de la flûte vers le lieu, rattachement fixé par le parent qualifié. Aucune source ne fait de « flûte traversière » ni de « plein air » un seul mot (5.2) : décomposés ; le lemme masculin de l'adjectif est un choix que le guide ne règle pas."
+}

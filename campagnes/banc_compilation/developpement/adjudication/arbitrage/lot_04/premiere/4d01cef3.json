@@ -1,0 +1,141 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4d01cef3",
+    "notation": "49E3951",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Magnum opus: les quatre étapes originales de la transmutation",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Magnum opus: étapes supplémentaires de la transmutation » : le même contexte, d'autres étapes",
+          "notation": "49E3952"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "quatre étapes",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "enfants",
+          "citation": "« nigredo (oeuvre au noir) » : une seule des quatre étapes",
+          "notation": "49E39511"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« quatre »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "dans le Magnum opus, les étapes originales (l'ensemble connu des quatre) de la transmutation",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:magnum_opus",
+            "marque": "difference",
+            "mots": "Magnum opus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:étape",
+            "marque": "difference",
+            "mots": "étapes"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:original",
+            "marque": "difference",
+            "mots": "originales"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:transmutation",
+            "marque": "difference",
+            "mots": "transmutation"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "de la transmutation"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(m), magnum_opus), type(v(s), 'étape'), propriete(v(s), original), evenement(v(t), transmutation), relation(v(s), de, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les quatre étapes, toutes figurées",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« nigredo (oeuvre au noir) » relève de la notation et ne montre qu'une étape",
+          "notation": "49E39511"
+        },
+        {
+          "source": "enfants",
+          "citation": "« rubedo (oeuvre au rouge) » : de même",
+          "notation": "49E39514"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 : le Magnum opus est un contexte que les étapes ne contiennent pas (contexte_restrictif, exigé dans Φ). « les quatre étapes originales » nomme un ensemble connu ; les enfants, une étape chacun, excluent le nombre figuré : pas d'élément nombre (4.6). « Magnum opus » : un nom commun à majuscule, un seul type (mots-clés) (5.2, 5.3). Une seule sœur sur trois a le Magnum opus : tout distingue. Aucune relation entre l'œuvre et les étapes n'est dite."
+}

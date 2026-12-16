@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3ef17b5c",
+  "notation": "57A7",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Benevolence, Beneficence",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Bienfaisance, Bienveillance » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« beneficence » et « benevolence » : les deux termes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Beneficio', 'Benevolenza o Affettione'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "les mêmes deux noms italiens"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Beneficio », « Benevolenza o Affettione » : deux mots-clés séparés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après des noms cités"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Conscience; 'Coscienza' (Ripa) » : le même gabarit",
+     "notation": "57A3"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la figure que Ripa nomme « Beneficio » ou « Benevolenza o Affettione » : bienveillance ou bienfaisance",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BENEFICIO",
+       "BENEVOLENZA O AFFETTIONE"
+      ],
+      "id": "e1",
+      "marque": "difference",
+      "mots": "'Beneficio', 'Benevolenza o Affettione'"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:benevolence",
+        "lex:beneficence"
+       ]
+      },
+      "id": "e2",
+      "marque": "difference",
+      "mots": "Benevolence, Beneficence"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['BENEFICIO','BENEVOLENZA O AFFETTIONE']), ou([type(v(x),benevolence), type(v(x),beneficence)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même traitement que 53A22 : deux listes, un D1 chacune ; « o » dans « Benevolenza o Affettione » est un mot du nom italien cité, non un « or » du guide, donc pas de D1. Départage 3.2 : énumération. Les enfants (magnanimité, tolérance…) sont des espèces de la bienveillance, sans effet ici. « (Ripa) » est un renvoi, hors Φ."
+}

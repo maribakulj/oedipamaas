@@ -1,0 +1,184 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52108caf",
+  "notation": "71H15211",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la tête de Goliath",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » + une figure après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "ne tient pas la tête de Goliath",
+   "precisions": {
+    "exclusion": [
+     "negation"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ne … pas » : négation du verbe « tient »"
+    },
+    {
+     "source": "parent",
+     "citation": "« David tient la tête de Goliath » : le libellé nie ce que le parent dit",
+     "notation": "71H1521"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H1521",
+   "mots": "les femmes d'Israël viennent à la rencontre de David en chantant, dansant et jouant du tambourin et de la lyre",
+   "description": "le détail du triomphe, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le triomphe de David, sans que David tienne la tête de Goliath",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "David",
+      "sorte": "individu",
+      "nom": "DAVID"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "triomphe",
+      "predicat": "lex:triomphe"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "de David",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "tient",
+      "predicat": "lex:tenir"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "David ne tient",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "tête",
+      "sorte": "individu",
+      "type": "lex:tête"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Goliath",
+      "sorte": "individu",
+      "nom": "GOLIATH"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "de",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "la tête",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e6"
+     },
+     {
+      "id": "e11",
+      "nature": "exclusion",
+      "marque": "difference",
+      "mots": "ne tient pas la tête de Goliath",
+      "portee": [
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "description": "David ne tient pas la tête de Goliath"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L4",
+      "description": "David ne tient pas la tête de Goliath"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D4 et D10 (négation). « ; » sépare un nom et une proposition : pas de D1 (doute). Le contenu nié vient du parent (« David tient la tête de Goliath ») : ses éléments sont non distinctifs, la négation est la différence. Non représentable (L4)."
+}

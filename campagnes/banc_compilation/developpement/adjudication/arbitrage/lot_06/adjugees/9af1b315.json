@@ -1,0 +1,166 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "9af1b315",
+    "notation": "92I7117",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "specific aspects, allegorical aspects",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« allegory », « patron », « patroness » : aucun n'est un terme entier de la coordination (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« aspects spécifiques, aspects allégoriques » : les deux termes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "as patron of",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« as » suivi d'un nom au singulier, complément tronqué (3.9)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« patron », « patroness »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Méduse (l'une des Gorgones), traitée sous ses aspects spécifiques ou allégoriques, ou bien représentée comme protectrice",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MEDUSA",
+            "marque": "non_distinctif",
+            "mots": "Medusa"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "GORGONS",
+            "marque": "non_distinctif",
+            "mots": "Gorgons"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:one_of",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "one of"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:specific_aspect",
+                "lex:allegorical_aspect"
+              ]
+            },
+            "marque": "difference",
+            "mots": "specific aspects, allegorical aspects"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "aspects"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:patron",
+            "marque": "difference",
+            "mots": "patron"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e5",
+                "e6"
+              ],
+              [
+                "e7"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « aspects » (4.9) : Méduse traitée au sujet de ses aspects"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Méduse à la fois traitée sous ses aspects et représentée comme protectrice (les trois membres conjoints)",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "92I71178",
+          "citation": "« Medusa (one of the Gorgons) - triumph » relève de la notation sans montrer Méduse protectrice"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjudication (A6). Pas de D8. Après le tiret, « specific aspects, allegorical aspects, as patron of » est la rubrique du 4.9 : un theme de sujet Méduse (L1). Le D1 ne coordonne que les deux « aspects », de même nature ; « as patron of » est un D5 tronqué : le type patron sur la figure (3.9). Les membres de la rubrique sont en disjonction : l'enfant « triumph » relève de la notation sans Méduse protectrice. « (one of the Gorgons) » : les Gorgones, groupe nommé (5.3), sans D4 (accord des deux fiches)."
+}

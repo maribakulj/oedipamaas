@@ -1,0 +1,3176 @@
+{
+ "titre": "Feuille d'annotation : précision de l'indexation libre (langue des textes : fr)",
+ "langue_du_texte": "fr",
+ "question": "« La description justifie-t-elle d'attribuer cette notation à l'œuvre décrite ? »",
+ "table_des_reponses": [
+  "| réponse | sens |",
+  "|---|---|",
+  "| `juste` | La description dit, ou implique nécessairement, que l'image montre le contenu de la notation. |",
+  "| `fausse` | La description ne permet pas d'attribuer ce contenu, ou elle l'exclut. Cela comprend un sens du mot étranger au texte (« ange » lu comme une chute d'eau) et un événement seulement évoqué (antérieur, rapporté, nié). |",
+  "| `indecidable` | La description est trop vague pour trancher, dans un sens comme dans l'autre. |"
+ ],
+ "accompagnement_des_reponses": [
+  "Chaque réponse est accompagnée :",
+  "- d'une justification d'une ligne ;",
+  "- pour une réponse `juste` seulement, d'une marque de spécificité : `adequate`, ou `trop_generale` si le code est juste mais qu'un code plus précis serait attendu."
+ ],
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier json, une liste d'objets, un par élément de la feuille, avec les clés ci-dessous.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "juste | fausse | indecidable",
+   "specificite": "adequate | trop_generale ; pour une réponse juste seulement (la clé est absente pour fausse et indecidable)",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "juste",
+    "specificite": "adequate",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "fausse",
+    "justification": "..."
+   },
+   {
+    "id": "00000002",
+    "reponse": "indecidable",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "5f201a4c",
+   "texte": "Une main gravée en noir et blanc, dont rien ne permet de juger la couleur de peau.",
+   "notation": "31A25",
+   "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+   "libelle_en": "postures and gestures of arms and hands",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    }
+   ]
+  },
+  {
+   "id": "1a801539",
+   "texte": "L'apôtre Philippe, cloué la tête en bas sur une croix, est dressé par ses bourreaux devant le temple de Hiérapolis.",
+   "notation": "73D82(CROSS)",
+   "libelle_langue_du_texte": "la croix ~ instrument de la Passion",
+   "libelle_en": "cross ~ instruments of the Passion",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "73",
+     "libelle_langue_du_texte": "Nouveau Testament",
+     "libelle_en": "New Testament"
+    },
+    {
+     "notation": "73D",
+     "libelle_langue_du_texte": "la Passion de Jésus-Christ",
+     "libelle_en": "Passion of Christ"
+    },
+    {
+     "notation": "73D8",
+     "libelle_langue_du_texte": "les instruments de la Passion et les cinq plaies",
+     "libelle_en": "the instruments of the Passion and the five wounded limbs"
+    },
+    {
+     "notation": "73D82",
+     "libelle_langue_du_texte": "un seul instrument de la Passion",
+     "libelle_en": "single instruments of the Passion"
+    },
+    {
+     "notation": "73D82(...)",
+     "libelle_langue_du_texte": "un seul instrument de la Passion (avec NOM)",
+     "libelle_en": "single instruments of the Passion (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "7ba76600",
+   "texte": "Un vieil homme pose la main sur l'épaule de son jeune compagnon, qui se tourne vers lui.",
+   "notation": "46C223",
+   "libelle_langue_du_texte": "port",
+   "libelle_en": "harbour",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46C",
+     "libelle_langue_du_texte": "trafic et transport",
+     "libelle_en": "traffic and transport"
+    },
+    {
+     "notation": "46C2",
+     "libelle_langue_du_texte": "trafic maritime",
+     "libelle_en": "traffic on the water"
+    },
+    {
+     "notation": "46C22",
+     "libelle_langue_du_texte": "entrer au port",
+     "libelle_en": "harbouring"
+    }
+   ]
+  },
+  {
+   "id": "654aac20",
+   "texte": "Un crieur des morts en habit noir, clochette à la main, va de porte en porte annoncer à voix haute le décès d'un habitant du village.",
+   "notation": "11P3154",
+   "libelle_langue_du_texte": "habit, costume",
+   "libelle_en": "habit, frock",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11P",
+     "libelle_langue_du_texte": "l'Église (en tant qu'institution)",
+     "libelle_en": "the Church (as institution)"
+    },
+    {
+     "notation": "11P3",
+     "libelle_langue_du_texte": "structure, dignitaires, religieux et autres préposés du culte des Églises et institutions apparentées",
+     "libelle_en": "organization, functionaries and dignitaries in churches and in related institutions"
+    },
+    {
+     "notation": "11P31",
+     "libelle_langue_du_texte": "structure, dignitaires, religieux et autres préposés du culte de l'Église catholique (apostolique et romaine); le clergé en général",
+     "libelle_en": "organization, functionaries and dignitaries in Roman Catholic church; clergy in general"
+    },
+    {
+     "notation": "11P315",
+     "libelle_langue_du_texte": "ordres monastiques, la vie monacale ~ Église catholique",
+     "libelle_en": "monastic orders, monastic life ~ Roman Catholic church"
+    }
+   ]
+  },
+  {
+   "id": "5cd39229",
+   "texte": "Un brasero est posé dans la pièce ; on ne voit pas s'il est allumé.",
+   "notation": "31A2757",
+   "libelle_langue_du_texte": "la roue (tourner latéralement sur soi-même)",
+   "libelle_en": "the cartwheel (lateral somersault)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A27",
+     "libelle_langue_du_texte": "mouvements du corps humain",
+     "libelle_en": "movements of the human body"
+    },
+    {
+     "notation": "31A275",
+     "libelle_langue_du_texte": "quelques autres mouvements",
+     "libelle_en": "some other movements"
+    }
+   ]
+  },
+  {
+   "id": "0537c9d2",
+   "texte": "Une figure allégorique de la Raison, femme calme et posée, tient une règle et un compas et regarde droit devant elle.",
+   "notation": "43B5",
+   "libelle_langue_du_texte": "plage (comme lieu de récréation)",
+   "libelle_en": "beach (as place of recreation)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "43",
+     "libelle_langue_du_texte": "récréation, réjouissance",
+     "libelle_en": "recreation, amusement"
+    },
+    {
+     "notation": "43B",
+     "libelle_langue_du_texte": "récréation",
+     "libelle_en": "recreation"
+    }
+   ]
+  },
+  {
+   "id": "9b7a677f",
+   "texte": "Un homme nu est étendu de tout son long sur le flanc gauche, la tête appuyée sur son bras replié.",
+   "notation": "33A53",
+   "libelle_langue_du_texte": "bras dessus, bras dessous (amis)",
+   "libelle_en": "arm in arm (friends)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations entre personnes individuelles",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33A",
+     "libelle_langue_du_texte": "relations non-agressives",
+     "libelle_en": "non-aggressive relationships"
+    },
+    {
+     "notation": "33A5",
+     "libelle_langue_du_texte": "amis",
+     "libelle_en": "friends"
+    }
+   ]
+  },
+  {
+   "id": "9a37773b",
+   "texte": "Un soldat, monté sur une échelle, cloue au sommet de la croix la tablette portant l'inscription « Jésus de Nazareth, roi des Juifs ».",
+   "notation": "44G321(CROSS)",
+   "libelle_langue_du_texte": "instruments de torture, exécution ou punition : croix",
+   "libelle_en": "instruments of torture, execution or punishment: cross",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "l'état, la nation; la loi; la vie politique",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44G",
+     "libelle_langue_du_texte": "loi et jurisprudence",
+     "libelle_en": "law and jurisprudence"
+    },
+    {
+     "notation": "44G3",
+     "libelle_langue_du_texte": "lois pénales; punition",
+     "libelle_en": "criminal law; punishment"
+    },
+    {
+     "notation": "44G32",
+     "libelle_langue_du_texte": "bourreau",
+     "libelle_en": "executioner, hangman"
+    },
+    {
+     "notation": "44G321",
+     "libelle_langue_du_texte": "instruments de torture, exécution ou punition",
+     "libelle_en": "instruments of torture, execution or punishment"
+    },
+    {
+     "notation": "44G321(...)",
+     "libelle_langue_du_texte": "instruments de torture, exécution ou punition (avec NOM)",
+     "libelle_en": "instruments of torture, execution or punishment (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "1e40a3f1",
+   "texte": "Dans l'atelier d'imprimerie, un pressier abaisse le barreau de la presse pour tirer une feuille fraîchement encrée.",
+   "notation": "46D",
+   "libelle_langue_du_texte": "la presse, le journalisme",
+   "libelle_en": "press, journalism",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    }
+   ]
+  },
+  {
+   "id": "c317d60b",
+   "texte": "Un mendiant boiteux, une jambe de bois sous le genou, s'appuie sur un bâton au coin de la rue.",
+   "notation": "31A28",
+   "libelle_langue_du_texte": "l'homme et son ombre",
+   "libelle_en": "man and his shadow",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    }
+   ]
+  },
+  {
+   "id": "43288b43",
+   "texte": "À l'arrière du vaisseau, sous la poupe, un tableau sculpté et doré représente les armes du roi entre deux sirènes.",
+   "notation": "25F29",
+   "libelle_langue_du_texte": "autres mammifères",
+   "libelle_en": "other mammals",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25F",
+     "libelle_langue_du_texte": "animaux",
+     "libelle_en": "animals"
+    },
+    {
+     "notation": "25F2",
+     "libelle_langue_du_texte": "mammifères",
+     "libelle_en": "mammals"
+    }
+   ]
+  },
+  {
+   "id": "d1bb9186",
+   "texte": "Dans une nature morte, une coquille de noix ordinaire, brisée, repose sur une assiette près d'un casse-noix.",
+   "notation": "46B3311",
+   "libelle_langue_du_texte": "balance, bascule",
+   "libelle_en": "scales",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46B",
+     "libelle_langue_du_texte": "commerce, affaires et finance",
+     "libelle_en": "trade, commerce and finance"
+    },
+    {
+     "notation": "46B3",
+     "libelle_langue_du_texte": "moyens et méthodes auxiliaires du commerce et de la finance",
+     "libelle_en": "auxiliary means and methods in trade and finance"
+    },
+    {
+     "notation": "46B33",
+     "libelle_langue_du_texte": "peser",
+     "libelle_en": "weighing"
+    },
+    {
+     "notation": "46B331",
+     "libelle_langue_du_texte": "instruments pour peser",
+     "libelle_en": "weighing-instruments"
+    }
+   ]
+  },
+  {
+   "id": "b5f0e916",
+   "texte": "Une jeune femme baisse les yeux vers le sol, le menton rentré, le regard tourné vers ses mains.",
+   "notation": "45B431",
+   "libelle_langue_du_texte": "promotion (honneurs militaires)",
+   "libelle_en": "promotion (military honour)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "45",
+     "libelle_langue_du_texte": "guerre, affaires militaires",
+     "libelle_en": "warfare; military affairs"
+    },
+    {
+     "notation": "45B",
+     "libelle_langue_du_texte": "le soldat; la vie soldatesque",
+     "libelle_en": "the soldier; the soldier's life"
+    },
+    {
+     "notation": "45B4",
+     "libelle_langue_du_texte": "discipline",
+     "libelle_en": "discipline"
+    },
+    {
+     "notation": "45B43",
+     "libelle_langue_du_texte": "honneurs militaires",
+     "libelle_en": "military honours"
+    }
+   ]
+  },
+  {
+   "id": "ca910b37",
+   "texte": "Une planche d'un manuel d'éducation du XIXe siècle, sans aucun détail figuré, illustre sous le titre « Dangers de l'enfance » le thème des jeux sexuels entre enfants, par deux silhouettes d'enfants qu'une mère sépare.",
+   "notation": "11B13",
+   "libelle_langue_du_texte": "Trinité représentée par trois animaux n'ayant qu'une tête",
+   "libelle_en": "Trinity represented by three animals sharing one head",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11B",
+     "libelle_langue_du_texte": "la Sainte Trinité, 'Trinitas coelestis'; le Père, le Fils et le Saint-Esprit ~ religion chrétienne",
+     "libelle_en": "the Holy Trinity, 'Trinitas coelestis'; Father, Son and Holy Ghost ~ Christian religion"
+    },
+    {
+     "notation": "11B1",
+     "libelle_langue_du_texte": "la Trinité représentée par des symboles triples",
+     "libelle_en": "Trinity represented by tripartite symbols"
+    }
+   ]
+  },
+  {
+   "id": "e1f17a37",
+   "texte": "Sainte Élisabeth de Portugal, couronnée et voilée, ouvre son manteau devant le roi, et les pains qu'elle portait aux pauvres se changent en roses.",
+   "notation": "41C75",
+   "libelle_langue_du_texte": "drogues",
+   "libelle_en": "drugs",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41C",
+     "libelle_langue_du_texte": "nutrition, alimentation, aliments",
+     "libelle_en": "nutrition, nourishment"
+    },
+    {
+     "notation": "41C7",
+     "libelle_langue_du_texte": "boissons, stimulants, drogues",
+     "libelle_en": "drinks, stimulants, drugs"
+    }
+   ]
+  },
+  {
+   "id": "8e022f11",
+   "texte": "Un portefaix est assis près d'un lourd tonneau, la main sur le ventre.",
+   "notation": "31A253",
+   "libelle_langue_du_texte": "positions et gestes des bras et des mains par rapport à la tête",
+   "libelle_en": "postures and gestures of arms and hands in relation to the head",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ]
+  },
+  {
+   "id": "c74d375d",
+   "texte": "Un reliquaire est porté en procession vers une église ; aucune inscription n'indique de quel saint il contient les restes.",
+   "notation": "11P16",
+   "libelle_langue_du_texte": "la (vraie) Église vs. d'autres églises et concepts",
+   "libelle_en": "the (True) Church vs. other churches and ideas",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11P",
+     "libelle_langue_du_texte": "l'Église (en tant qu'institution)",
+     "libelle_en": "the Church (as institution)"
+    },
+    {
+     "notation": "11P1",
+     "libelle_langue_du_texte": "représentations allégoriques et symboliques ~ l'Église et la Religion",
+     "libelle_en": "allegorical and symbolical representations ~ the Church and Religion"
+    }
+   ]
+  },
+  {
+   "id": "be094748",
+   "texte": "Un jeune homme goûte du bout de la langue une pincée de sel prise dans une salière et grimace devant ce goût salé.",
+   "notation": "11I4261",
+   "libelle_langue_du_texte": "Tétramorphe : figure humaine à quatre têtes différentes, celle d'un homme, d'un boeuf, d'un d'aigle et d'un lion",
+   "libelle_en": "Tetramorph: human figure with four different heads (human head, ox, eagle, lion)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11I",
+     "libelle_langue_du_texte": "prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+     "libelle_en": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)"
+    },
+    {
+     "notation": "11I4",
+     "libelle_langue_du_texte": "les évangélistes, généralement tenant des livres ou des rouleaux (hors du contexte biblique)",
+     "libelle_en": "evangelists, usually with books or scrolls (not in biblical context)"
+    },
+    {
+     "notation": "11I42",
+     "libelle_langue_du_texte": "les quatre symboles des évangélistes, 'les Bêtes de l'Apocalypse'",
+     "libelle_en": "the four symbols of the evangelists, 'the apocalyptic beasts'"
+    },
+    {
+     "notation": "11I426",
+     "libelle_langue_du_texte": "le Tétramorphe : figure humaine à quatre ou six ailes",
+     "libelle_en": "the Tetramorph: human figure with four or six wings"
+    }
+   ]
+  },
+  {
+   "id": "586f8a63",
+   "texte": "Dans une vue topographique fidèle d'une vallée des Alpes, une cascade tombe entre des rochers, notée sur le motif avec ses chalets et ses sapins.",
+   "notation": "31A311",
+   "libelle_langue_du_texte": "lunettes",
+   "libelle_en": "eyeglasses, spectacles",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A3",
+     "libelle_langue_du_texte": "les (cinq) sens",
+     "libelle_en": "the (five) senses"
+    },
+    {
+     "notation": "31A31",
+     "libelle_langue_du_texte": "la vue, vision (un des cinq sens)",
+     "libelle_en": "sight, looking (one of the five senses)"
+    }
+   ]
+  },
+  {
+   "id": "326d9712",
+   "texte": "Une figure allégorique de la Vulgarité, femme débraillée qui rit à gorge déployée, mange avec les doigts et s'essuie la bouche sur sa manche.",
+   "notation": "33A61",
+   "libelle_langue_du_texte": "secours, assistance (à un compagnon en péril)",
+   "libelle_en": "help (to an endangered fellow man)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations entre personnes individuelles",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33A",
+     "libelle_langue_du_texte": "relations non-agressives",
+     "libelle_en": "non-aggressive relationships"
+    },
+    {
+     "notation": "33A6",
+     "libelle_langue_du_texte": "sauver un compagnon en péril",
+     "libelle_en": "saving an endangered fellow man"
+    }
+   ]
+  },
+  {
+   "id": "adffc692",
+   "texte": "Joseph d'Arimathie, tenant les clous et la couronne d'épines, descend le corps du Christ de la croix avec Nicodème.",
+   "notation": "22A31",
+   "libelle_langue_du_texte": "états des corps, d'agrégation",
+   "libelle_en": "states of matter",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "22",
+     "libelle_langue_du_texte": "phénomène naturel",
+     "libelle_en": "natural phenomena"
+    },
+    {
+     "notation": "22A",
+     "libelle_langue_du_texte": "la matière",
+     "libelle_en": "matter"
+    },
+    {
+     "notation": "22A3",
+     "libelle_langue_du_texte": "phénomènes physiques",
+     "libelle_en": "physical phenomena"
+    }
+   ]
+  },
+  {
+   "id": "58561fe5",
+   "texte": "Au centre d'une place de marché animée, entre les étals de légumes et les paniers de volailles, s'élève une haute croix de pierre sur un socle à degrés.",
+   "notation": "73F2129",
+   "libelle_langue_du_texte": "Pierre et la fille du jardinier",
+   "libelle_en": "Peter and the daughter of the gardener",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "73",
+     "libelle_langue_du_texte": "Nouveau Testament",
+     "libelle_en": "New Testament"
+    },
+    {
+     "notation": "73F",
+     "libelle_langue_du_texte": "vies et actes des apôtres de Jésus-Christ; les épîtres",
+     "libelle_en": "lives and acts of the apostles of Christ; epistles"
+    },
+    {
+     "notation": "73F2",
+     "libelle_langue_du_texte": "vies et actes des apôtres (1re part.)",
+     "libelle_en": "lives and acts of the apostles (part I)"
+    },
+    {
+     "notation": "73F21",
+     "libelle_langue_du_texte": "vie et actes de Pierre",
+     "libelle_en": "life and acts of Peter"
+    },
+    {
+     "notation": "73F212",
+     "libelle_langue_du_texte": "miracles de Pierre (parfois avec l'assistance d'autres)",
+     "libelle_en": "miracles of Peter (sometimes in co-operation with others)"
+    }
+   ]
+  },
+  {
+   "id": "ae289317",
+   "texte": "Une bannière à l'image de sainte Gertrude de Helfta est portée dans une église ; on ne sait à quelle occasion.",
+   "notation": "41A3912",
+   "libelle_langue_du_texte": "pompe",
+   "libelle_en": "pump",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "logement",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A3",
+     "libelle_langue_du_texte": "parties (d'une maison ou d'un bâtiment)",
+     "libelle_en": "parts (of house or building)"
+    },
+    {
+     "notation": "41A39",
+     "libelle_langue_du_texte": "tuyauterie et installation électrique",
+     "libelle_en": "piping and wiring"
+    },
+    {
+     "notation": "41A391",
+     "libelle_langue_du_texte": "alimentation en eau et système d'écoulement, conduites (d'une maison ou d'un édifice)",
+     "libelle_en": "water-supply and draining, pipework (in or on house or building)"
+    }
+   ]
+  },
+  {
+   "id": "0570ac33",
+   "texte": "Pilate, assis à sa table, trace de sa main sur une tablette l'inscription « Jésus de Nazareth, roi des Juifs » destinée à la croix.",
+   "notation": "47D8(CHAIN)",
+   "libelle_langue_du_texte": "instruments et accessoires des métiers et industries : chaîne",
+   "libelle_en": "tools, aids, implements ~ crafts and industries: chain",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47D",
+     "libelle_langue_du_texte": "machines, parties de machines; instruments et appareils",
+     "libelle_en": "machines; parts of machines; tools and appliances"
+    },
+    {
+     "notation": "47D8",
+     "libelle_langue_du_texte": "instruments, accessoires ~ métiers et industries",
+     "libelle_en": "tools, aids, implements ~ crafts and industries"
+    },
+    {
+     "notation": "47D8(...)",
+     "libelle_langue_du_texte": "instruments, accessoires ~ métiers et industries (avec NOM)",
+     "libelle_en": "tools, aids, implements ~ crafts and industries (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "9594e1a2",
+   "texte": "Dans une ville ravagée par une épidémie de « grosse vérole », des dizaines de malades couverts de chancres et de pustules s'entassent dans un hospice, où un médecin leur administre du mercure.",
+   "notation": "47C22",
+   "libelle_langue_du_texte": "entasser (processus industriel)",
+   "libelle_en": "heaping up (industrial process)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47C",
+     "libelle_langue_du_texte": "procédés de fabrication, traitement des matières",
+     "libelle_en": "industrial processes, handling of materials"
+    },
+    {
+     "notation": "47C2",
+     "libelle_langue_du_texte": "déplacer, déménager (processus industriel)",
+     "libelle_en": "displacing, removing (industrial processes)"
+    }
+   ]
+  },
+  {
+   "id": "434fc1c3",
+   "texte": "Une affiche de maternité montre une jeune femme enceinte, souriante, tenant un test de grossesse positif, à côté d'un calendrier de naissance.",
+   "notation": "47F14",
+   "libelle_langue_du_texte": "test, épreuve, essai (~ production)",
+   "libelle_en": "test, trial (~ production)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47F",
+     "libelle_langue_du_texte": "avant et après la production",
+     "libelle_en": "before and after production"
+    },
+    {
+     "notation": "47F1",
+     "libelle_langue_du_texte": "projeter, concevoir, élaborer un plan ~ production",
+     "libelle_en": "planning, designing ~ production"
+    }
+   ]
+  },
+  {
+   "id": "307b4e5f",
+   "texte": "Dans une vue topographique fidèle d'une vallée des Alpes, une cascade tombe entre des rochers, notée sur le motif avec ses chalets et ses sapins.",
+   "notation": "25H12",
+   "libelle_langue_du_texte": "vallon, vallée",
+   "libelle_en": "dale, valley",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25H",
+     "libelle_langue_du_texte": "paysage",
+     "libelle_en": "landscapes"
+    },
+    {
+     "notation": "25H1",
+     "libelle_langue_du_texte": "paysage de la zone tempérée",
+     "libelle_en": "landscapes in the temperate zone"
+    }
+   ]
+  },
+  {
+   "id": "355393d0",
+   "texte": "Une longue galerie éclairée par de hautes fenêtres, où se promènent quelques visiteurs ; ce qu'ils regardent reste hors du cadre.",
+   "notation": "41A2111",
+   "libelle_langue_du_texte": "galerie (long couloir)",
+   "libelle_en": "gallery (spacious corridor)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "logement",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A2",
+     "libelle_langue_du_texte": "intérieur de maison",
+     "libelle_en": "interior of the house"
+    },
+    {
+     "notation": "41A21",
+     "libelle_langue_du_texte": "vestibule, entrée, hall",
+     "libelle_en": "vestibule, hall"
+    },
+    {
+     "notation": "41A211",
+     "libelle_langue_du_texte": "corridor",
+     "libelle_en": "corridor"
+    }
+   ]
+  },
+  {
+   "id": "e4399452",
+   "texte": "Sainte Afre d'Augsbourg, liée à un arbre mort au milieu d'un tas de bois, est brûlée vive sur le bûcher.",
+   "notation": "97O",
+   "libelle_langue_du_texte": "métamorphoses d'objets, de plantes et de fleurs",
+   "libelle_en": "metamorphoses of objects, plants and flowers",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Mythologie et Histoire de l'Antiquité Classique",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "97",
+     "libelle_langue_du_texte": "métamorphoses ~ mythologie de l'antiquité classique",
+     "libelle_en": "metamorphoses ~ classical mythology"
+    }
+   ]
+  },
+  {
+   "id": "4feeb8be",
+   "texte": "Une coupe anatomique de la tête d'un homme barbu montre la cavité nasale, ses cornets et sa cloison.",
+   "notation": "41D1",
+   "libelle_langue_du_texte": "mode",
+   "libelle_en": "fashion",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41D",
+     "libelle_langue_du_texte": "mode, habillement",
+     "libelle_en": "fashion, clothing"
+    }
+   ]
+  },
+  {
+   "id": "c88bab60",
+   "texte": "Un barbier se tient derrière un jeune homme assis, le linge noué à son cou ; il n'a encore rien commencé.",
+   "notation": "43A425",
+   "libelle_langue_du_texte": "décoration et illumination des rues, places, etc. (~ entrée solennelle, etc.)",
+   "libelle_en": "decoration and illumination of streets, squares, etc. (~ triumphal entry, etc.)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "43",
+     "libelle_langue_du_texte": "récréation, réjouissance",
+     "libelle_en": "recreation, amusement"
+    },
+    {
+     "notation": "43A",
+     "libelle_langue_du_texte": "festivités, fêtes",
+     "libelle_en": "festivities"
+    },
+    {
+     "notation": "43A4",
+     "libelle_langue_du_texte": "fêtes publiques",
+     "libelle_en": "public festivities"
+    },
+    {
+     "notation": "43A42",
+     "libelle_langue_du_texte": "joyeuse entrée, entrée solennelle, accueil public",
+     "libelle_en": "triumphal entry and public reception, pageant, 'entrée solennelle', 'joyeuse entrée'"
+    }
+   ]
+  },
+  {
+   "id": "2b226308",
+   "texte": "Sainte Gertrude de Helfta, en habit cistercien, contemple en vision l'Enfant Jésus qui repose dans son cœur enflammé.",
+   "notation": "23K32",
+   "libelle_langue_du_texte": "août et ses 'travaux'",
+   "libelle_en": "August and its 'labours'",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "23",
+     "libelle_langue_du_texte": "le temps",
+     "libelle_en": "time"
+    },
+    {
+     "notation": "23K",
+     "libelle_langue_du_texte": "les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'",
+     "libelle_en": "the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months'"
+    },
+    {
+     "notation": "23K3",
+     "libelle_langue_du_texte": "les mois du troisième quart de l'année ~ activités humaines (juillet, août et septembre et leurs 'travaux')",
+     "libelle_en": "the months of the third quarter of the year ~ human activities (the 'labours' of July, August and September)"
+    }
+   ]
+  },
+  {
+   "id": "a3ea47c6",
+   "texte": "Saint Fidèle de Sigmaringen, en habit de capucin, remet la règle d'un ordre nouveau à des frères agenouillés qui la reçoivent comme de leur fondateur.",
+   "notation": "42G222",
+   "libelle_langue_du_texte": "frères et soeurs (parenté au second degré)",
+   "libelle_en": "brothers or sisters (second degree family relationships)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "famille, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42G",
+     "libelle_langue_du_texte": "famille, liens de parenté, descendance",
+     "libelle_en": "family, relationship, descent"
+    },
+    {
+     "notation": "42G2",
+     "libelle_langue_du_texte": "liens de parenté (au premier, second, troisième et quatrième degré)",
+     "libelle_en": "family relationships (first, second, third and fourth degree), generations"
+    },
+    {
+     "notation": "42G22",
+     "libelle_langue_du_texte": "parenté au second degré",
+     "libelle_en": "second degree family relationships"
+    }
+   ]
+  },
+  {
+   "id": "a812cb21",
+   "texte": "Après le passage de la mer Rouge, les Israélites cheminent dans le désert, recueillent la manne et boivent l'eau jaillie du rocher, en route vers le mont Sinaï.",
+   "notation": "31A22552",
+   "libelle_langue_du_texte": "empreinte du pied, trace",
+   "libelle_en": "foot-print, track",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A225",
+     "libelle_langue_du_texte": "membres inférieurs",
+     "libelle_en": "legs"
+    },
+    {
+     "notation": "31A2255",
+     "libelle_langue_du_texte": "pied",
+     "libelle_en": "foot"
+    }
+   ]
+  },
+  {
+   "id": "db381c0e",
+   "texte": "Sur la table de l'alchimiste est posé un pélican naturalisé, l'oiseau au grand bec à poche, parmi les livres et les cornues.",
+   "notation": "31A255",
+   "libelle_langue_du_texte": "positions et gestes des mains et des doigts",
+   "libelle_en": "postures and gestures of hand and fingers",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ]
+  },
+  {
+   "id": "b21ae6a1",
+   "texte": "Le Christ ressuscité, tenant l'étendard, est assis sur son tombeau dont le couvercle est encore fermé, les sceaux intacts.",
+   "notation": "42E31",
+   "libelle_langue_du_texte": "tombe, tombeau",
+   "libelle_en": "grave, tomb",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "42",
+     "libelle_langue_du_texte": "famille, descendance",
+     "libelle_en": "family, descendance"
+    },
+    {
+     "notation": "42E",
+     "libelle_langue_du_texte": "rites d'enterrement",
+     "libelle_en": "burial rites"
+    },
+    {
+     "notation": "42E3",
+     "libelle_langue_du_texte": "tombe, tombeau et autres monuments funéraires",
+     "libelle_en": "grave, tomb and other grave-forms and grave-markers"
+    }
+   ]
+  },
+  {
+   "id": "a3c261b9",
+   "texte": "Un homme assis au salon tient devant ses yeux un stéréoscope et y regarde une carte photographique à double vue.",
+   "notation": "23B9",
+   "libelle_langue_du_texte": "autres périodes",
+   "libelle_en": "other periods",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "23",
+     "libelle_langue_du_texte": "le temps",
+     "libelle_en": "time"
+    },
+    {
+     "notation": "23B",
+     "libelle_langue_du_texte": "période de plus d'une année",
+     "libelle_en": "period of more than one year"
+    }
+   ]
+  },
+  {
+   "id": "77340355",
+   "texte": "Dans un coin d'atelier de peintre sont rassemblés un chevalet, une palette chargée de couleurs, des pinceaux dans un pot, un mannequin articulé et un appuie-main.",
+   "notation": "47D8(WEDGE)",
+   "libelle_langue_du_texte": "instruments et accessoires des métiers et industries : coin (pour fendre le bois)",
+   "libelle_en": "tools, aids, implements ~ crafts and industries: wedge",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47D",
+     "libelle_langue_du_texte": "machines, parties de machines; instruments et appareils",
+     "libelle_en": "machines; parts of machines; tools and appliances"
+    },
+    {
+     "notation": "47D8",
+     "libelle_langue_du_texte": "instruments, accessoires ~ métiers et industries",
+     "libelle_en": "tools, aids, implements ~ crafts and industries"
+    },
+    {
+     "notation": "47D8(...)",
+     "libelle_langue_du_texte": "instruments, accessoires ~ métiers et industries (avec NOM)",
+     "libelle_en": "tools, aids, implements ~ crafts and industries (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "cd2dbc86",
+   "texte": "Sur la table de l'alchimiste repose un « pélican », flacon de verre dont les deux bras recourbés ramènent dans la panse le liquide distillé.",
+   "notation": "41A713",
+   "libelle_langue_du_texte": "dessus de table, etc.",
+   "libelle_en": "cover for table, etc.",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "logement",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A7",
+     "libelle_langue_du_texte": "mobilier et équipement ménager",
+     "libelle_en": "furniture and household effects"
+    },
+    {
+     "notation": "41A71",
+     "libelle_langue_du_texte": "meubles pour déposer des choses",
+     "libelle_en": "furniture to put things on"
+    }
+   ]
+  },
+  {
+   "id": "a3ec9297",
+   "texte": "Le prophète Isaïe est agenouillé près d'un autel où brûle un feu ; un ange se tient derrière lui.",
+   "notation": "73F2131",
+   "libelle_langue_du_texte": "Corneille, le centurion et l'ange",
+   "libelle_en": "Cornelius the Centurion and the angel",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "73",
+     "libelle_langue_du_texte": "Nouveau Testament",
+     "libelle_en": "New Testament"
+    },
+    {
+     "notation": "73F",
+     "libelle_langue_du_texte": "vies et actes des apôtres de Jésus-Christ; les épîtres",
+     "libelle_en": "lives and acts of the apostles of Christ; epistles"
+    },
+    {
+     "notation": "73F2",
+     "libelle_langue_du_texte": "vies et actes des apôtres (1re part.)",
+     "libelle_en": "lives and acts of the apostles (part I)"
+    },
+    {
+     "notation": "73F21",
+     "libelle_langue_du_texte": "vie et actes de Pierre",
+     "libelle_en": "life and acts of Peter"
+    },
+    {
+     "notation": "73F213",
+     "libelle_langue_du_texte": "Pierre et Corneille, le centurion (Actes 10)",
+     "libelle_en": "Peter and Cornelius the Centurion (Acts 10)"
+    }
+   ]
+  },
+  {
+   "id": "9b0d2e5f",
+   "texte": "Saint Pantaléon, médecin, ses instruments chirurgicaux posés près de lui, se tient debout dans un paysage.",
+   "notation": "25H2324",
+   "libelle_langue_du_texte": "détroits, bras, manche",
+   "libelle_en": "straits, narrows",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25H",
+     "libelle_langue_du_texte": "paysage",
+     "libelle_en": "landscapes"
+    },
+    {
+     "notation": "25H2",
+     "libelle_langue_du_texte": "paysages avec étendues d'eau, vues maritimes (en zone tempérée)",
+     "libelle_en": "landscapes with waters, waterscapes, seascapes (in the temperate zone)"
+    },
+    {
+     "notation": "25H23",
+     "libelle_langue_du_texte": "mer (vue maritime)",
+     "libelle_en": "sea (seascape)"
+    },
+    {
+     "notation": "25H232",
+     "libelle_langue_du_texte": "mers particulières, etc.",
+     "libelle_en": "particular seas, etc."
+    }
+   ]
+  },
+  {
+   "id": "8d78d6eb",
+   "texte": "Saint Thomas d'Aquin, en habit dominicain, l'étoile sur la poitrine, gît sur son lit de mort à l'abbaye de Fossanova, entouré de moines en larmes.",
+   "notation": "41A761",
+   "libelle_langue_du_texte": "lit",
+   "libelle_en": "bed",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "logement",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A7",
+     "libelle_langue_du_texte": "mobilier et équipement ménager",
+     "libelle_en": "furniture and household effects"
+    },
+    {
+     "notation": "41A76",
+     "libelle_langue_du_texte": "meubles pour s'étendre dessus ou dedans",
+     "libelle_en": "furniture to lie on or in"
+    }
+   ]
+  },
+  {
+   "id": "b4151699",
+   "texte": "À l'avant du vaisseau, sous le beaupré, une figure de proue sculptée et dorée représente une sirène aux bras croisés.",
+   "notation": "61F",
+   "libelle_langue_du_texte": "noms de bâtiments historiques, d'endroits, de rues, etc.",
+   "libelle_en": "names of historical buildings, sites, streets, etc.",
+   "ancetres": [
+    {
+     "notation": "6",
+     "libelle_langue_du_texte": "Histoire",
+     "libelle_en": "History"
+    },
+    {
+     "notation": "61",
+     "libelle_langue_du_texte": "événements et situations historiques; personnages historiques",
+     "libelle_en": "historical events and situations; historical persons"
+    }
+   ]
+  },
+  {
+   "id": "49a8f0a1",
+   "texte": "Un reliquaire est porté en procession vers une église ; aucune inscription n'indique de quel saint il contient les restes.",
+   "notation": "44B197",
+   "libelle_langue_du_texte": "manteau, robe, tenue (insigne de souveraineté)",
+   "libelle_en": "mantle, gown, dress (symbol of sovereignty)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "l'état, la nation; la loi; la vie politique",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44B",
+     "libelle_langue_du_texte": "le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)",
+     "libelle_en": "government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)"
+    },
+    {
+     "notation": "44B1",
+     "libelle_langue_du_texte": "souverain, monarque",
+     "libelle_en": "ruler, sovereign"
+    },
+    {
+     "notation": "44B19",
+     "libelle_langue_du_texte": "insignes et symboles de souveraineté (couronne, diadème, sceptre, globe, sceau, étendard, manteau, pectoral)",
+     "libelle_en": "insignia and symbols of sovereignty (crown, diadem, sceptre, orb, seal, standard, cloak, pectoral)"
+    }
+   ]
+  },
+  {
+   "id": "e8b1fff5",
+   "texte": "Saint Pantaléon, médecin, ses instruments chirurgicaux posés près de lui, se tient debout dans un paysage.",
+   "notation": "11Q7551",
+   "libelle_langue_du_texte": "tronc, aumônière",
+   "libelle_en": "offertory-box, offertory-bag",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "le culte de Dieu",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q7",
+     "libelle_langue_du_texte": "culte public et liturgie des Églises chrétiennes",
+     "libelle_en": "public worship and liturgy of the Christian churches"
+    },
+    {
+     "notation": "11Q75",
+     "libelle_langue_du_texte": "sacramental",
+     "libelle_en": "sacramentalia"
+    },
+    {
+     "notation": "11Q755",
+     "libelle_langue_du_texte": "faire l'aumône; la collecte",
+     "libelle_en": "giving alms; collection"
+    }
+   ]
+  },
+  {
+   "id": "3ecb97e8",
+   "texte": "Dans le port, plusieurs navires sont à sec sur la cale, et l'on voit nettement leurs gouvernails à l'arrière des coques.",
+   "notation": "43C12",
+   "libelle_langue_du_texte": "la pêche (sport)",
+   "libelle_en": "fishing (sports)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "43",
+     "libelle_langue_du_texte": "récréation, réjouissance",
+     "libelle_en": "recreation, amusement"
+    },
+    {
+     "notation": "43C",
+     "libelle_langue_du_texte": "sports, jeux et performances physiques",
+     "libelle_en": "sports, games and physical performances"
+    },
+    {
+     "notation": "43C1",
+     "libelle_langue_du_texte": "sports, jeux ~ animaux",
+     "libelle_en": "sports, games ~ animals"
+    }
+   ]
+  },
+  {
+   "id": "510c8db0",
+   "texte": "Un jeune homme goûte du bout de la langue une pincée de sel prise dans une salière et grimace devant ce goût salé.",
+   "notation": "31D12",
+   "libelle_langue_du_texte": "jeune homme, adolescent",
+   "libelle_en": "youth, young man, adolescent",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31D",
+     "libelle_langue_du_texte": "la vie humaine et ses différents âges (jeune, adulte, vieux, etc.)",
+     "libelle_en": "human life and its ages (young, adult, old, etc.)"
+    },
+    {
+     "notation": "31D1",
+     "libelle_langue_du_texte": "les âges de l'homme",
+     "libelle_en": "the ages of man"
+    }
+   ]
+  },
+  {
+   "id": "23829dc0",
+   "texte": "Un portail en plein cintre orné d'un tympan sculpté est dessiné isolément, sans l'édifice qu'il ouvre.",
+   "notation": "47C622",
+   "libelle_langue_du_texte": "dessiner (processus industriel)",
+   "libelle_en": "drawing (industrial process)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47C",
+     "libelle_langue_du_texte": "procédés de fabrication, traitement des matières",
+     "libelle_en": "industrial processes, handling of materials"
+    },
+    {
+     "notation": "47C6",
+     "libelle_langue_du_texte": "malaxer, façonner, mouler, couler, etc. (processus industriel)",
+     "libelle_en": "mixing, moulding, casting, etc. (industrial processes)"
+    },
+    {
+     "notation": "47C62",
+     "libelle_langue_du_texte": "modeler, dessiner (processus industriel)",
+     "libelle_en": "moulding, drawing (industrial process)"
+    }
+   ]
+  },
+  {
+   "id": "3a42e7cd",
+   "texte": "Sur le rivage de l'île de Calypso, Ulysse abat des arbres et assemble avec ardeur le radeau qui doit le ramener à Ithaque.",
+   "notation": "25K24",
+   "libelle_langue_du_texte": "île (en régions polaires)",
+   "libelle_en": "island (in polar regions)",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25K",
+     "libelle_langue_du_texte": "paysages en zone non tempérée, paysages exotiques",
+     "libelle_en": "landscapes in the non-temperate zone, exotic landscapes"
+    },
+    {
+     "notation": "25K2",
+     "libelle_langue_du_texte": "paysages polaires",
+     "libelle_en": "landscapes in polar regions"
+    }
+   ]
+  },
+  {
+   "id": "ebd13eba",
+   "texte": "Un mendiant boiteux, une jambe de bois sous le genou, s'appuie sur un bâton au coin de la rue.",
+   "notation": "31A2252",
+   "libelle_langue_du_texte": "genou",
+   "libelle_en": "knee",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A225",
+     "libelle_langue_du_texte": "membres inférieurs",
+     "libelle_en": "legs"
+    }
+   ]
+  },
+  {
+   "id": "d7f2a7b6",
+   "texte": "Une main gravée en noir et blanc, dont rien ne permet de juger la couleur de peau.",
+   "notation": "45C1",
+   "libelle_langue_du_texte": "armes",
+   "libelle_en": "weapons",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "45",
+     "libelle_langue_du_texte": "guerre, affaires militaires",
+     "libelle_en": "warfare; military affairs"
+    },
+    {
+     "notation": "45C",
+     "libelle_langue_du_texte": "équipement et approvisionnement (de l'armée)",
+     "libelle_en": "(military) equipment and supply"
+    }
+   ]
+  },
+  {
+   "id": "a88781cf",
+   "texte": "Un reliquaire est porté en procession vers une église ; aucune inscription n'indique de quel saint il contient les restes.",
+   "notation": "11P162",
+   "libelle_langue_du_texte": "l'Église ou la Religion chrétienne vs. le paganisme et l'incroyance",
+   "libelle_en": "the Church or Christian religion vs. paganism and unbelief",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11P",
+     "libelle_langue_du_texte": "l'Église (en tant qu'institution)",
+     "libelle_en": "the Church (as institution)"
+    },
+    {
+     "notation": "11P1",
+     "libelle_langue_du_texte": "représentations allégoriques et symboliques ~ l'Église et la Religion",
+     "libelle_en": "allegorical and symbolical representations ~ the Church and Religion"
+    },
+    {
+     "notation": "11P16",
+     "libelle_langue_du_texte": "la (vraie) Église vs. d'autres églises et concepts",
+     "libelle_en": "the (True) Church vs. other churches and ideas"
+    }
+   ]
+  },
+  {
+   "id": "9bc85d3c",
+   "texte": "Le Christ ressuscité, tenant l'étendard, est assis sur son tombeau dont le couvercle est encore fermé, les sceaux intacts.",
+   "notation": "49L65",
+   "libelle_langue_du_texte": "sceau, cachet, timbre",
+   "libelle_en": "seal, stamp",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "éducation, science et le savoir",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49L",
+     "libelle_langue_du_texte": "écriture et lettres",
+     "libelle_en": "writing and letters"
+    },
+    {
+     "notation": "49L6",
+     "libelle_langue_du_texte": "accessoires d'écriture",
+     "libelle_en": "writing accessories"
+    }
+   ]
+  },
+  {
+   "id": "a474bf3e",
+   "texte": "Sur le canal, un cheval de trait avançant sur le chemin de halage tire à la corde une lourde péniche chargée de charbon.",
+   "notation": "46C11",
+   "libelle_langue_du_texte": "route, chemin",
+   "libelle_en": "road, path",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46C",
+     "libelle_langue_du_texte": "trafic et transport",
+     "libelle_en": "traffic and transport"
+    },
+    {
+     "notation": "46C1",
+     "libelle_langue_du_texte": "trafic, circulation sur terre",
+     "libelle_en": "traffic on land"
+    }
+   ]
+  },
+  {
+   "id": "acf02b19",
+   "texte": "Une vieille femme, son bonnet ôté, laisse voir son crâne chauve et luisant, que sa servante s'apprête à couvrir d'une perruque.",
+   "notation": "48B111",
+   "libelle_langue_du_texte": "articles, accessoires d'atelier (en général)",
+   "libelle_en": "studio requisites (artist in general)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48B",
+     "libelle_langue_du_texte": "l'artiste (en général)",
+     "libelle_en": "artist (in general)"
+    },
+    {
+     "notation": "48B1",
+     "libelle_langue_du_texte": "l'artiste au travail, dans son atelier",
+     "libelle_en": "artist at work, in his workshop"
+    },
+    {
+     "notation": "48B11",
+     "libelle_langue_du_texte": "l'atelier, le studio de l'artiste (en général)",
+     "libelle_en": "workshop, studio of the artist (in general)"
+    }
+   ]
+  },
+  {
+   "id": "996042d4",
+   "texte": "Sainte Barbe se tient debout près de sa tour, un livre à la main.",
+   "notation": "91B3",
+   "libelle_langue_du_texte": "les Hécatonchires (Centimani), dotés de cent mains",
+   "libelle_en": "the Centimani (Hecatoncheires), the Hundred-handed Ones",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Mythologie et Histoire de l'Antiquité Classique",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "91",
+     "libelle_langue_du_texte": "mythes de la création : cosmogonie, théogonie et origine de l'homme",
+     "libelle_en": "myths about creation: cosmogony, theogony, and the origin of man"
+    },
+    {
+     "notation": "91B",
+     "libelle_langue_du_texte": "progéniture d'Uranus et de Gaia (les Titans, Cyclopes, Hécatonchires)",
+     "libelle_en": "offspring of Uranus and Gaea (Titans, Cyclopes, Centimani)"
+    }
+   ]
+  },
+  {
+   "id": "fb0c192e",
+   "texte": "Sur le canal glisse une péniche chargée de charbon ; on ne voit ni ce qui la tire ni ce qui la fait avancer.",
+   "notation": "41B12(COAL)",
+   "libelle_langue_du_texte": "mode de combustion (avec NOM du combustible) : charbon",
+   "libelle_en": "burning as process: coal",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41B",
+     "libelle_langue_du_texte": "chauffage, éclairage, ventilation",
+     "libelle_en": "heating, lighting, ventilating"
+    },
+    {
+     "notation": "41B1",
+     "libelle_langue_du_texte": "feu ouvert (en général)",
+     "libelle_en": "open fire (in general)"
+    },
+    {
+     "notation": "41B12",
+     "libelle_langue_du_texte": "mode de combustion",
+     "libelle_en": "burning as process"
+    },
+    {
+     "notation": "41B12(...)",
+     "libelle_langue_du_texte": "mode de combustion (avec NOM du combustible)",
+     "libelle_en": "burning as process (with NAME of fuel)"
+    }
+   ]
+  },
+  {
+   "id": "713894c3",
+   "texte": "Une figure allégorique de la Vieillesse, vieille femme ridée et voûtée, s'appuie sur une béquille près d'un édifice en ruine envahi de lierre.",
+   "notation": "31D150",
+   "libelle_langue_du_texte": "Age Adulte (femme), féminité",
+   "libelle_en": "Womanhood",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31D",
+     "libelle_langue_du_texte": "la vie humaine et ses différents âges (jeune, adulte, vieux, etc.)",
+     "libelle_en": "human life and its ages (young, adult, old, etc.)"
+    },
+    {
+     "notation": "31D1",
+     "libelle_langue_du_texte": "les âges de l'homme",
+     "libelle_en": "the ages of man"
+    },
+    {
+     "notation": "31D15",
+     "libelle_langue_du_texte": "femme adulte",
+     "libelle_en": "adult woman"
+    }
+   ]
+  },
+  {
+   "id": "c61fd995",
+   "texte": "Sainte Élisabeth de Portugal, couronnée et voilée, ouvre son manteau devant le roi, et les pains qu'elle portait aux pauvres se changent en roses.",
+   "notation": "47H6",
+   "libelle_langue_du_texte": "tissu, étoffe",
+   "libelle_en": "textile fabric, cloth",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47H",
+     "libelle_langue_du_texte": "industrie du textile et de l'habillement",
+     "libelle_en": "textile industry and clothing industry"
+    }
+   ]
+  },
+  {
+   "id": "cad91546",
+   "texte": "Un reliquaire est porté en procession vers une église ; aucune inscription n'indique de quel saint il contient les restes.",
+   "notation": "25F972",
+   "libelle_langue_du_texte": "monstres avec parties du corps, membres, organes, etc. anormalement petits",
+   "libelle_en": "monsters with parts, limbs, organs, etc. smaller than normal",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25F",
+     "libelle_langue_du_texte": "animaux",
+     "libelle_en": "animals"
+    },
+    {
+     "notation": "25F9",
+     "libelle_langue_du_texte": "animaux contrefaits; monstres",
+     "libelle_en": "mis-shapen animals; monsters"
+    },
+    {
+     "notation": "25F97",
+     "libelle_langue_du_texte": "monstres avec parties du corps, membres, organes, etc. de conformation anormale",
+     "libelle_en": "monsters with parts, limbs, organs, etc. of abnormal shape"
+    }
+   ]
+  },
+  {
+   "id": "f053c4a5",
+   "texte": "Dans une ville ravagée par une épidémie de « grosse vérole », des dizaines de malades couverts de chancres et de pustules s'entassent dans un hospice, où un médecin leur administre du mercure.",
+   "notation": "32B3",
+   "libelle_langue_du_texte": "peuples et nationalités (autres que préhistoriques ou «historiques»)",
+   "libelle_en": "peoples and nationalities (other than prehistoric or 'historical')",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "32",
+     "libelle_langue_du_texte": "types humains; peuples et nationalités",
+     "libelle_en": "human types; peoples and nationalities"
+    },
+    {
+     "notation": "32B",
+     "libelle_langue_du_texte": "les peuples; groupes ethniques; nationalités",
+     "libelle_en": "peoples; ethnic groups; nationalities"
+    }
+   ]
+  },
+  {
+   "id": "2d92c58e",
+   "texte": "Des moines portent en procession vers une nouvelle église le reliquaire contenant le chef de saint Jean Baptiste, retrouvé sous des ruines.",
+   "notation": "31A2711",
+   "libelle_langue_du_texte": "marcher",
+   "libelle_en": "walking",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A27",
+     "libelle_langue_du_texte": "mouvements du corps humain",
+     "libelle_en": "movements of the human body"
+    },
+    {
+     "notation": "31A271",
+     "libelle_langue_du_texte": "mouvement du corps humain vers l'avant",
+     "libelle_en": "forward movement of the human body"
+    }
+   ]
+  },
+  {
+   "id": "b264dfdf",
+   "texte": "Une coquille de noix est nommée dans le titre de la gravure, mais la feuille a été découpée et l'image manque.",
+   "notation": "31F3",
+   "libelle_langue_du_texte": "danse macabre; la Mort en compagnie d'une ou de plusieurs personnes",
+   "libelle_en": "dance of Death; Death together with one or more human beings",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31F",
+     "libelle_langue_du_texte": "symboles et personnifications de la Mort",
+     "libelle_en": "symbols and personifications of Death"
+    }
+   ]
+  },
+  {
+   "id": "1401f6ff",
+   "texte": "Dans un coin d'atelier de peintre sont rassemblés un chevalet, une palette chargée de couleurs, des pinceaux dans un pot, un mannequin articulé et un appuie-main.",
+   "notation": "48C83",
+   "libelle_langue_du_texte": "acteur, artiste (dans ses moments de loisir)",
+   "libelle_en": "performer, artiste (non-work situations)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48C",
+     "libelle_langue_du_texte": "les arts; les artistes",
+     "libelle_en": "the arts; artists"
+    },
+    {
+     "notation": "48C8",
+     "libelle_langue_du_texte": "les arts de la scène : ballet, théâtre, drame musical, film",
+     "libelle_en": "the arts of the stage: ballet, theatre, musical drama, motion picture"
+    }
+   ]
+  },
+  {
+   "id": "01cecc8e",
+   "texte": "Longtemps après son supplice, sainte Afre d'Augsbourg apparaît en songe à un évêque endormi pour lui indiquer l'emplacement de son tombeau.",
+   "notation": "11P3113",
+   "libelle_langue_du_texte": "archevêque, évêque, etc. (Église catholique)",
+   "libelle_en": "archbishop, bishop, etc. (Roman Catholic)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11P",
+     "libelle_langue_du_texte": "l'Église (en tant qu'institution)",
+     "libelle_en": "the Church (as institution)"
+    },
+    {
+     "notation": "11P3",
+     "libelle_langue_du_texte": "structure, dignitaires, religieux et autres préposés du culte des Églises et institutions apparentées",
+     "libelle_en": "organization, functionaries and dignitaries in churches and in related institutions"
+    },
+    {
+     "notation": "11P31",
+     "libelle_langue_du_texte": "structure, dignitaires, religieux et autres préposés du culte de l'Église catholique (apostolique et romaine); le clergé en général",
+     "libelle_en": "organization, functionaries and dignitaries in Roman Catholic church; clergy in general"
+    },
+    {
+     "notation": "11P311",
+     "libelle_langue_du_texte": "hiérarchie de l'Église catholique : hiérarchie de juridiction",
+     "libelle_en": "hierarchy of jurisdiction ~ Roman Catholic church"
+    }
+   ]
+  },
+  {
+   "id": "0b0e106c",
+   "texte": "Aux Enfers, Thésée et Pirithoüs restent assis, captifs, sur leur rocher, sans espoir de délivrance.",
+   "notation": "97H",
+   "libelle_langue_du_texte": "métamorphoses d'hommes en eau, air ou un autre élément",
+   "libelle_en": "metamorphoses of male persons into water, air, or other elements",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Mythologie et Histoire de l'Antiquité Classique",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "97",
+     "libelle_langue_du_texte": "métamorphoses ~ mythologie de l'antiquité classique",
+     "libelle_en": "metamorphoses ~ classical mythology"
+    }
+   ]
+  },
+  {
+   "id": "f8768ca5",
+   "texte": "Une petite chapelle de pèlerinage s'ouvre par un modeste portail en plein cintre, orné d'un tympan sculpté.",
+   "notation": "11Q621",
+   "libelle_langue_du_texte": "pèlerin(s)",
+   "libelle_en": "pilgrim(s)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "le culte de Dieu",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q6",
+     "libelle_langue_du_texte": "coutumes pieuses",
+     "libelle_en": "pious customs"
+    },
+    {
+     "notation": "11Q62",
+     "libelle_langue_du_texte": "pèlerinage, pèlerin(s) en chemin",
+     "libelle_en": "pilgrimage, pilgrim(s) under way"
+    }
+   ]
+  },
+  {
+   "id": "b9c567b3",
+   "texte": "Une figure allégorique de la Discorde conjugale : un homme et une femme se disputent une chaîne d'or rompue, un chien et un chat se battant à leurs pieds.",
+   "notation": "25I14511",
+   "libelle_langue_du_texte": "pont de ville avec constructions : magasins, maisons, etc., p.ex. le Ponte Vecchio à Florence",
+   "libelle_en": "bridge in city with structures, i.e. shops, houses, e.g. Ponte Vecchio in Florence",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25I",
+     "libelle_langue_du_texte": "vue de ville et paysage avec constructions façonnées par l'homme",
+     "libelle_en": "city-view, and landscape with man-made constructions"
+    },
+    {
+     "notation": "25I1",
+     "libelle_langue_du_texte": "vue de ville en général; 'veduta'",
+     "libelle_en": "city-view in general; 'veduta'"
+    },
+    {
+     "notation": "25I14",
+     "libelle_langue_du_texte": "route publique",
+     "libelle_en": "public road"
+    },
+    {
+     "notation": "25I145",
+     "libelle_langue_du_texte": "canaux, étendues d'eau (dans une ville)",
+     "libelle_en": "canals, waters (in city)"
+    },
+    {
+     "notation": "25I1451",
+     "libelle_langue_du_texte": "pont franchissant un cours d'eau dans une ville",
+     "libelle_en": "bridge in city across river, canal, etc."
+    }
+   ]
+  },
+  {
+   "id": "5f4ed267",
+   "texte": "Des clercs déposent les reliques de saint Ewald dans une châsse ; la partie de la scène où se pressent des malades est effacée.",
+   "notation": "23A3",
+   "libelle_langue_du_texte": "le passé, le présent et le future",
+   "libelle_en": "past, present and future",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "23",
+     "libelle_langue_du_texte": "le temps",
+     "libelle_en": "time"
+    },
+    {
+     "notation": "23A",
+     "libelle_langue_du_texte": "allégorie du Temps et de l'Éternité",
+     "libelle_en": "allegory of Time and Eternity"
+    }
+   ]
+  },
+  {
+   "id": "c5badcce",
+   "texte": "Une coquille de noix est nommée dans le titre de la gravure, mais la feuille a été découpée et l'image manque.",
+   "notation": "45E1",
+   "libelle_langue_du_texte": "communication (militaire)",
+   "libelle_en": "communication (military)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "45",
+     "libelle_langue_du_texte": "guerre, affaires militaires",
+     "libelle_en": "warfare; military affairs"
+    },
+    {
+     "notation": "45E",
+     "libelle_langue_du_texte": "communication et transport (militaire)",
+     "libelle_en": "communication and transport"
+    }
+   ]
+  },
+  {
+   "id": "1576067e",
+   "texte": "Depuis une chaloupe, des pêcheurs lancent leurs filets sur un banc de harengs près de la banquise.",
+   "notation": "49E3949",
+   "libelle_langue_du_texte": "autres substances",
+   "libelle_en": "other substances",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "éducation, science et le savoir",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49E",
+     "libelle_langue_du_texte": "science et technologie",
+     "libelle_en": "science and technology"
+    },
+    {
+     "notation": "49E3",
+     "libelle_langue_du_texte": "chimie",
+     "libelle_en": "chemistry"
+    },
+    {
+     "notation": "49E39",
+     "libelle_langue_du_texte": "alchimie",
+     "libelle_en": "alchemy"
+    },
+    {
+     "notation": "49E394",
+     "libelle_langue_du_texte": "substances alchimiques",
+     "libelle_en": "alchemistic substances"
+    }
+   ]
+  },
+  {
+   "id": "c5c31a05",
+   "texte": "Sur l'étal d'un colporteur s'entassent des livres imprimés, des almanachs, des gazettes et des feuilles volantes illustrées de gravures.",
+   "notation": "47G",
+   "libelle_langue_du_texte": "la construction",
+   "libelle_en": "building activities",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    }
+   ]
+  },
+  {
+   "id": "e9ccd788",
+   "texte": "Depuis le pont d'un navire, une lueur rouge monte dans la nuit ; on ne sait si c'est une fusée ou un incendie.",
+   "notation": "46C21",
+   "libelle_langue_du_texte": "navires (en général)",
+   "libelle_en": "ships (in general)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46C",
+     "libelle_langue_du_texte": "trafic et transport",
+     "libelle_en": "traffic and transport"
+    },
+    {
+     "notation": "46C2",
+     "libelle_langue_du_texte": "trafic maritime",
+     "libelle_en": "traffic on the water"
+    }
+   ]
+  },
+  {
+   "id": "c89cbd22",
+   "texte": "Devant le pape et une assemblée de cardinaux, une bannière à l'image de sainte Gertrude de Helfta au cœur enflammé est dévoilée lors de la cérémonie de sa canonisation.",
+   "notation": "46A821",
+   "libelle_langue_du_texte": "communautés, groupes",
+   "libelle_en": "communities, groups",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "46",
+     "libelle_langue_du_texte": "la vie sociale et économique, le transport et les communications",
+     "libelle_en": "social and economic life, transport and communication"
+    },
+    {
+     "notation": "46A",
+     "libelle_langue_du_texte": "la vie communautaire",
+     "libelle_en": "communal life"
+    },
+    {
+     "notation": "46A8",
+     "libelle_langue_du_texte": "modes inhabituels de vie",
+     "libelle_en": "unusual manners of living"
+    },
+    {
+     "notation": "46A82",
+     "libelle_langue_du_texte": "communautés idéalistes, retour à la nature",
+     "libelle_en": "idealistic communities, 'back to nature'"
+    }
+   ]
+  },
+  {
+   "id": "d19a3393",
+   "texte": "Une figure allégorique de la Vulgarité, femme débraillée qui rit à gorge déployée, mange avec les doigts et s'essuie la bouche sur sa manche.",
+   "notation": "31A255",
+   "libelle_langue_du_texte": "positions et gestes des mains et des doigts",
+   "libelle_en": "postures and gestures of hand and fingers",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ]
+  },
+  {
+   "id": "8daf2cde",
+   "texte": "Saint Thomas d'Aquin, en habit dominicain, l'étoile sur la poitrine, gît sur son lit de mort à l'abbaye de Fossanova, entouré de moines en larmes.",
+   "notation": "41D",
+   "libelle_langue_du_texte": "mode, habillement",
+   "libelle_en": "fashion, clothing",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    }
+   ]
+  },
+  {
+   "id": "8271f4f4",
+   "texte": "Une grande cathédrale s'ouvre par un immense portail en plein cintre, orné d'un tympan sculpté.",
+   "notation": "31B",
+   "libelle_langue_du_texte": "esprit",
+   "libelle_en": "mind, spirit",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    }
+   ]
+  },
+  {
+   "id": "c1a5d756",
+   "texte": "La frise est presque entièrement effacée ; seuls subsistent quelques traits courbes, végétaux ou simples volutes.",
+   "notation": "23K33",
+   "libelle_langue_du_texte": "septembre et ses 'travaux'",
+   "libelle_en": "September and its 'labours'",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "23",
+     "libelle_langue_du_texte": "le temps",
+     "libelle_en": "time"
+    },
+    {
+     "notation": "23K",
+     "libelle_langue_du_texte": "les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'",
+     "libelle_en": "the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months'"
+    },
+    {
+     "notation": "23K3",
+     "libelle_langue_du_texte": "les mois du troisième quart de l'année ~ activités humaines (juillet, août et septembre et leurs 'travaux')",
+     "libelle_en": "the months of the third quarter of the year ~ human activities (the 'labours' of July, August and September)"
+    }
+   ]
+  },
+  {
+   "id": "a10c6f79",
+   "texte": "Un crieur des morts en habit noir, clochette à la main, va de porte en porte annoncer à voix haute le décès d'un habitant du village.",
+   "notation": "41A32",
+   "libelle_langue_du_texte": "porte",
+   "libelle_en": "door",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "41",
+     "libelle_langue_du_texte": "aspects matériels de la vie journalière",
+     "libelle_en": "material aspects of daily life"
+    },
+    {
+     "notation": "41A",
+     "libelle_langue_du_texte": "logement",
+     "libelle_en": "housing"
+    },
+    {
+     "notation": "41A3",
+     "libelle_langue_du_texte": "parties (d'une maison ou d'un bâtiment)",
+     "libelle_en": "parts (of house or building)"
+    }
+   ]
+  },
+  {
+   "id": "c219ca3f",
+   "texte": "Un barbier, ciseaux à la main, coupe les cheveux d'un jeune homme assis, dont les mèches tombent sur le linge noué à son cou.",
+   "notation": "44G22",
+   "libelle_langue_du_texte": "police",
+   "libelle_en": "police",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "44",
+     "libelle_langue_du_texte": "l'état, la nation; la loi; la vie politique",
+     "libelle_en": "state; law; political life"
+    },
+    {
+     "notation": "44G",
+     "libelle_langue_du_texte": "loi et jurisprudence",
+     "libelle_en": "law and jurisprudence"
+    },
+    {
+     "notation": "44G2",
+     "libelle_langue_du_texte": "sécurité publique",
+     "libelle_en": "public safety"
+    }
+   ]
+  },
+  {
+   "id": "3f6b331a",
+   "texte": "Un portefaix est assis près d'un lourd tonneau, la main sur le ventre.",
+   "notation": "31A254",
+   "libelle_langue_du_texte": "positions et gestes du (des) bras et de la (des) main(s) en relation avec une autre personne",
+   "libelle_en": "postures and gestures of arm(s) and hand(s) in relation to another person",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ]
+  },
+  {
+   "id": "3fe79cf4",
+   "texte": "Un groupe d'ouvriers désœuvrés attend devant les grilles fermées d'une filature ; une pancarte annonce qu'on n'embauche plus, et l'un d'eux serre sa casquette, les mains vides.",
+   "notation": "47F12",
+   "libelle_langue_du_texte": "dessin, projet, plan (~ production)",
+   "libelle_en": "design, plan (~ production)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "métiers et industrie",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47F",
+     "libelle_langue_du_texte": "avant et après la production",
+     "libelle_en": "before and after production"
+    },
+    {
+     "notation": "47F1",
+     "libelle_langue_du_texte": "projeter, concevoir, élaborer un plan ~ production",
+     "libelle_en": "planning, designing ~ production"
+    }
+   ]
+  },
+  {
+   "id": "7764e509",
+   "texte": "Le fond d'une caverne où des ombres se projettent sur la paroi ; on ne voit ni qui les projette ni qui les regarde.",
+   "notation": "22C8",
+   "libelle_langue_du_texte": "ombre",
+   "libelle_en": "shadow",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "22",
+     "libelle_langue_du_texte": "phénomène naturel",
+     "libelle_en": "natural phenomena"
+    },
+    {
+     "notation": "22C",
+     "libelle_langue_du_texte": "lumière",
+     "libelle_en": "light"
+    }
+   ]
+  },
+  {
+   "id": "d31d03c1",
+   "texte": "Sur l'étal d'un colporteur s'entassent des livres manuscrits, des registres calligraphiés et des feuilles copiées à la main, sans aucune page imprimée.",
+   "notation": "11I3",
+   "libelle_langue_du_texte": "les douze apôtres (en groupe), généralement avec des livres ou des rouleaux (hors du contexte biblique)",
+   "libelle_en": "the twelve apostles (as a group), usually with books or scrolls (not in biblical context)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11I",
+     "libelle_langue_du_texte": "prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+     "libelle_en": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)"
+    }
+   ]
+  },
+  {
+   "id": "34e86de4",
+   "texte": "Dans une vue topographique fidèle d'une vallée des Alpes, une cascade tombe entre des rochers, notée sur le motif avec ses chalets et ses sapins.",
+   "notation": "31A2731",
+   "libelle_langue_du_texte": "tomber",
+   "libelle_en": "falling",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A27",
+     "libelle_langue_du_texte": "mouvements du corps humain",
+     "libelle_en": "movements of the human body"
+    },
+    {
+     "notation": "31A273",
+     "libelle_langue_du_texte": "mouvement passif",
+     "libelle_en": "passive motion"
+    }
+   ]
+  },
+  {
+   "id": "c3b4752f",
+   "texte": "Des hommes enchaînés au fond d'une caverne regardent les ombres projetées sur la paroi par un feu allumé derrière eux, tandis que l'un d'eux s'échappe vers la lumière du jour.",
+   "notation": "48C821",
+   "libelle_langue_du_texte": "directeur, producteur, réalisateur",
+   "libelle_en": "director, producer ~ the stage",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48C",
+     "libelle_langue_du_texte": "les arts; les artistes",
+     "libelle_en": "the arts; artists"
+    },
+    {
+     "notation": "48C8",
+     "libelle_langue_du_texte": "les arts de la scène : ballet, théâtre, drame musical, film",
+     "libelle_en": "the arts of the stage: ballet, theatre, musical drama, motion picture"
+    },
+    {
+     "notation": "48C82",
+     "libelle_langue_du_texte": "personnes associées au théâtre",
+     "libelle_en": "people associated with the stage"
+    }
+   ]
+  },
+  {
+   "id": "904ab23d",
+   "texte": "Une servante se tient la main sur la poignée de la lourde porte de la maison.",
+   "notation": "25D12(MARBLE)",
+   "libelle_langue_du_texte": "autres types de pierres non précieuse : marbre",
+   "libelle_en": "kinds of non-precious stone: marble",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "25",
+     "libelle_langue_du_texte": "la terre, le monde en tant que corps céleste",
+     "libelle_en": "earth, world as celestial body"
+    },
+    {
+     "notation": "25D",
+     "libelle_langue_du_texte": "types de roches; minerais et métaux; types de terre",
+     "libelle_en": "rock types; minerals and metals; soil types"
+    },
+    {
+     "notation": "25D1",
+     "libelle_langue_du_texte": "types de roches",
+     "libelle_en": "rock types"
+    },
+    {
+     "notation": "25D12",
+     "libelle_langue_du_texte": "types de pierres non précieuses",
+     "libelle_en": "kinds of non-precious stone"
+    },
+    {
+     "notation": "25D12(...)",
+     "libelle_langue_du_texte": "types de pierres non précieuse (avec NOM)",
+     "libelle_en": "kinds of non-precious stone (with NAME)"
+    }
+   ]
+  },
+  {
+   "id": "81e785ce",
+   "texte": "Sur la route de Damas, Saul, aveuglé par une lumière venue du ciel, est jeté à bas de son cheval tandis que le Christ lui apparaît dans les nuées.",
+   "notation": "45C2",
+   "libelle_langue_du_texte": "habit militaire et autre équipement (uniforme, képi, calot, casque, etc.)",
+   "libelle_en": "military clothing and other equipment (uniforms, cap, armour, helmet, etc.)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "45",
+     "libelle_langue_du_texte": "guerre, affaires militaires",
+     "libelle_en": "warfare; military affairs"
+    },
+    {
+     "notation": "45C",
+     "libelle_langue_du_texte": "équipement et approvisionnement (de l'armée)",
+     "libelle_en": "(military) equipment and supply"
+    }
+   ]
+  },
+  {
+   "id": "6ff0384f",
+   "texte": "Un homme assis à son bureau se tient la joue à deux mains, grimaçant sous une rage de dents, un mouchoir noué autour de la mâchoire.",
+   "notation": "33C333",
+   "libelle_langue_du_texte": "choix entre richesse et jeunesse",
+   "libelle_en": "choice between wealth and youth",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "33",
+     "libelle_langue_du_texte": "relations entre personnes individuelles",
+     "libelle_en": "relations between individual persons"
+    },
+    {
+     "notation": "33C",
+     "libelle_langue_du_texte": "relations entre les sexes",
+     "libelle_en": "relations between the sexes"
+    },
+    {
+     "notation": "33C3",
+     "libelle_langue_du_texte": "amour non réciproque; poursuite; choix difficile",
+     "libelle_en": "one-sided courting; pursuit; difficult choice"
+    },
+    {
+     "notation": "33C33",
+     "libelle_langue_du_texte": "le choix (difficile) ~ faire la cour",
+     "libelle_en": "the (difficult) choice ~ courting"
+    }
+   ]
+  },
+  {
+   "id": "e37e089f",
+   "texte": "Un soldat, monté sur une échelle, cloue au sommet de la croix la tablette portant l'inscription « Jésus de Nazareth, roi des Juifs ».",
+   "notation": "45D313",
+   "libelle_langue_du_texte": "(simple) soldat",
+   "libelle_en": "private soldier",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "45",
+     "libelle_langue_du_texte": "guerre, affaires militaires",
+     "libelle_en": "warfare; military affairs"
+    },
+    {
+     "notation": "45D",
+     "libelle_langue_du_texte": "insignes; division des forces armées; rangs",
+     "libelle_en": "insignia; division of armed forces; ranks"
+    },
+    {
+     "notation": "45D3",
+     "libelle_langue_du_texte": "rangs (dans l'armée, la marine, l'armée de l'air)",
+     "libelle_en": "ranks (in the army, navy, air force)"
+    },
+    {
+     "notation": "45D31",
+     "libelle_langue_du_texte": "rangs de l'armée",
+     "libelle_en": "ranks in the army"
+    }
+   ]
+  },
+  {
+   "id": "e10928e8",
+   "texte": "Une vieille femme garde son bonnet bien serré sur la tête, tandis que sa servante tient une perruque.",
+   "notation": "34F",
+   "libelle_langue_du_texte": "l'homme et l'animal (sauvage)",
+   "libelle_en": "man and (wild) animal",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "34",
+     "libelle_langue_du_texte": "l'homme et l'animal",
+     "libelle_en": "man and animal"
+    }
+   ]
+  },
+  {
+   "id": "05a445aa",
+   "texte": "Une figure allégorique de la Comédie, femme rieuse chaussée de socques, tient un masque grimaçant et une trompette, des fleurs à ses pieds.",
+   "notation": "71O8111",
+   "libelle_langue_du_texte": "Ninive pleine de carcasses et de cadavres (Nahum 3:3)",
+   "libelle_en": "Nineveh full of carcasses and corpses (Nahum 3:3)",
+   "ancetres": [
+    {
+     "notation": "7",
+     "libelle_langue_du_texte": "Bible",
+     "libelle_en": "Bible"
+    },
+    {
+     "notation": "71",
+     "libelle_langue_du_texte": "Ancien Testament",
+     "libelle_en": "Old Testament"
+    },
+    {
+     "notation": "71O",
+     "libelle_langue_du_texte": "les prophètes (avant et après la captivité à Babylone)",
+     "libelle_en": "prophets (before and during the Babylonian Captivity)"
+    },
+    {
+     "notation": "71O8",
+     "libelle_langue_du_texte": "le livre de Nahum",
+     "libelle_en": "the book of Nahum"
+    },
+    {
+     "notation": "71O81",
+     "libelle_langue_du_texte": "les prophéties de Nahum",
+     "libelle_en": "Nahum's prophecies"
+    },
+    {
+     "notation": "71O811",
+     "libelle_langue_du_texte": "annonce de la chute de Ninive ~ prophétie de Nahum",
+     "libelle_en": "announcement of the fall of Nineveh ~ prophecy of Nahum"
+    }
+   ]
+  },
+  {
+   "id": "aea0133a",
+   "texte": "Sainte Gudule enfant est confiée à sa marraine Gertrude de Nivelles, qui lui apprend à lire dans un livre ; une petite lanterne est posée à leurs pieds.",
+   "notation": "11I3",
+   "libelle_langue_du_texte": "les douze apôtres (en groupe), généralement avec des livres ou des rouleaux (hors du contexte biblique)",
+   "libelle_en": "the twelve apostles (as a group), usually with books or scrolls (not in biblical context)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11I",
+     "libelle_langue_du_texte": "prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+     "libelle_en": "prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)"
+    }
+   ]
+  },
+  {
+   "id": "3641987f",
+   "texte": "Le Christ ressuscité, tenant l'étendard, est assis au bord d'un tombeau dont le couvercle est hors du cadre.",
+   "notation": "31A2215",
+   "libelle_langue_du_texte": "tête (parties internes)",
+   "libelle_en": "head (internal)",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A221",
+     "libelle_langue_du_texte": "tête (humaine)",
+     "libelle_en": "head (human)"
+    }
+   ]
+  },
+  {
+   "id": "99e306c9",
+   "texte": "Vue de l'intérieur de l'église, une voûte en berceau couvre la nef, sans aucune coupole.",
+   "notation": "11Q712",
+   "libelle_langue_du_texte": "église (extérieur)",
+   "libelle_en": "church (exterior)",
+   "ancetres": [
+    {
+     "notation": "1",
+     "libelle_langue_du_texte": "Religion et Magie",
+     "libelle_en": "Religion and Magic"
+    },
+    {
+     "notation": "11",
+     "libelle_langue_du_texte": "Religion chrétienne",
+     "libelle_en": "Christian religion"
+    },
+    {
+     "notation": "11Q",
+     "libelle_langue_du_texte": "le culte de Dieu",
+     "libelle_en": "the worship of God"
+    },
+    {
+     "notation": "11Q7",
+     "libelle_langue_du_texte": "culte public et liturgie des Églises chrétiennes",
+     "libelle_en": "public worship and liturgy of the Christian churches"
+    },
+    {
+     "notation": "11Q71",
+     "libelle_langue_du_texte": "lieu de culte et son matériel ~ Églises chrétiennes",
+     "libelle_en": "the place of worship and its equipment ~ Christian churches"
+    }
+   ]
+  },
+  {
+   "id": "26ba8196",
+   "texte": "Un jeune homme couronné de laurier tient une plume.",
+   "notation": "49L51",
+   "libelle_langue_du_texte": "plume",
+   "libelle_en": "pen",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "49",
+     "libelle_langue_du_texte": "éducation, science et le savoir",
+     "libelle_en": "education, science and learning"
+    },
+    {
+     "notation": "49L",
+     "libelle_langue_du_texte": "écriture et lettres",
+     "libelle_en": "writing and letters"
+    },
+    {
+     "notation": "49L5",
+     "libelle_langue_du_texte": "outil pour écrire",
+     "libelle_en": "writing tools"
+    }
+   ]
+  },
+  {
+   "id": "40bac927",
+   "texte": "Un rouleau chinois représente, selon les croyances taoïstes, le tonnerre comme un cercle de tambours battus dans les nuées et l'arc-en-ciel comme un dragon qui boit l'eau des rivières.",
+   "notation": "23K31",
+   "libelle_langue_du_texte": "juillet et ses 'travaux'",
+   "libelle_en": "July and its 'labours'",
+   "ancetres": [
+    {
+     "notation": "2",
+     "libelle_langue_du_texte": "Nature",
+     "libelle_en": "Nature"
+    },
+    {
+     "notation": "23",
+     "libelle_langue_du_texte": "le temps",
+     "libelle_en": "time"
+    },
+    {
+     "notation": "23K",
+     "libelle_langue_du_texte": "les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'",
+     "libelle_en": "the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months'"
+    },
+    {
+     "notation": "23K3",
+     "libelle_langue_du_texte": "les mois du troisième quart de l'année ~ activités humaines (juillet, août et septembre et leurs 'travaux')",
+     "libelle_en": "the months of the third quarter of the year ~ human activities (the 'labours' of July, August and September)"
+    }
+   ]
+  },
+  {
+   "id": "dd1b1117",
+   "texte": "Des hommes enchaînés au fond d'une caverne regardent les ombres projetées sur la paroi par un feu allumé derrière eux, tandis que l'un d'eux s'échappe vers la lumière du jour.",
+   "notation": "48C1612",
+   "libelle_langue_du_texte": "chapiteau (~ colonne, pilier)",
+   "libelle_en": "capital (~ column, pillar)",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48C",
+     "libelle_langue_du_texte": "les arts; les artistes",
+     "libelle_en": "the arts; artists"
+    },
+    {
+     "notation": "48C1",
+     "libelle_langue_du_texte": "l'architecture",
+     "libelle_en": "architecture"
+    },
+    {
+     "notation": "48C16",
+     "libelle_langue_du_texte": "détail architectural",
+     "libelle_en": "architectural detail"
+    },
+    {
+     "notation": "48C161",
+     "libelle_langue_du_texte": "colonne, pilier ~ architecture",
+     "libelle_en": "column, pillar ~ architecture"
+    }
+   ]
+  },
+  {
+   "id": "432581f2",
+   "texte": "Dans un salon lambrissé, près d'une cheminée, trois jeunes gens assis autour d'une table jouent ensemble du luth, de la flûte et de la viole.",
+   "notation": "48C7351",
+   "libelle_langue_du_texte": "flûte, 'aulos', flageolet",
+   "libelle_en": "flute, aulos, tibia",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Société, Civilisation, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "48",
+     "libelle_langue_du_texte": "art",
+     "libelle_en": "art"
+    },
+    {
+     "notation": "48C",
+     "libelle_langue_du_texte": "les arts; les artistes",
+     "libelle_en": "the arts; artists"
+    },
+    {
+     "notation": "48C7",
+     "libelle_langue_du_texte": "musique",
+     "libelle_en": "music"
+    },
+    {
+     "notation": "48C73",
+     "libelle_langue_du_texte": "instruments de musique, groupe d'instruments de musique",
+     "libelle_en": "musical instruments; group of musical instruments"
+    },
+    {
+     "notation": "48C735",
+     "libelle_langue_du_texte": "instruments à vent",
+     "libelle_en": "wind instruments"
+    }
+   ]
+  },
+  {
+   "id": "34e93147",
+   "texte": "Sainte Thérèse d'Avila, en habit de carmélite, meurt dans son lit au couvent d'Alba de Tormes, entourée de ses sœurs en prière.",
+   "notation": "92B",
+   "libelle_langue_du_texte": "les principaux dieux du Ciel, et leur suite",
+   "libelle_en": "the great gods of Heaven, and their train",
+   "ancetres": [
+    {
+     "notation": "9",
+     "libelle_langue_du_texte": "Mythologie et Histoire de l'Antiquité Classique",
+     "libelle_en": "Classical Mythology and Ancient History"
+    },
+    {
+     "notation": "92",
+     "libelle_langue_du_texte": "dieux ~ mythologie de l'antiquité classique",
+     "libelle_en": "gods ~ classical mythology"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(JOHN)1",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/ff1dcede.json",
+  "empreinte": "7e951b9dfdef2c8fb3ec917766860f37608fe459d322f0236d14a9909c09c3c9"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/ff1dcede/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/ff1dcede/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« specific aspects » : un type composé lex:specific_aspect",
+   "valeur_Y": "type lex:aspect et propriété lex:specific",
+   "valeur_premiere": "type lex:aspect et propriété lex:specific",
+   "decision": "décomposé : type lex:aspect, propriété lex:specific",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques ~ St Jean l 'Évangéliste » : deux mots aussi en français"
+    }
+   ],
+   "motif": "5.2 : hors d'une union, un groupe de mots ne fait un seul type que si une source le montre (autre langue d'un seul mot, mots-clés, mot de genre). L'autre langue a deux mots et l'unité n'a pas de mots-clés : la tête est le type, l'adjectif une propriété.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« the Evangelist » : seconde clé JOHN THE EVANGELIST",
+   "valeur_Y": "« the Evangelist » : surnom, ni clé ni élément",
+   "valeur_premiere": "un élément type lex:evangelist sur Jean",
+   "decision": "un élément type lex:evangelist (non_distinctif)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« St. John the Evangelist » : « Evangelist » est un nom commun à majuscule"
+    },
+    {
+     "source": "parent",
+     "citation": "« the apostle John the Evangelist » : la même désignation, qui l'implique",
+     "notation": "11H(JOHN)"
+    }
+   ],
+   "motif": "5.3 : un nom commun à majuscule est un type, non une clé ; R-15 : seule une épithète adjectivale (« the Elder ») est un surnom, une désignation de tête nominale est un type. « Evangelist » n'est ni une variante du nom (clé) ni un adjectif (surnom).",
+   "regles": [
+    "R-15"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/ff1dcede.json",
+ "regles_creees": []
+}

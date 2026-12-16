@@ -1,0 +1,232 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8b871800",
+  "notation": "11I62(JABAL)5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Jabal (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(JABAL)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "Jabal (not in biblical context) : le libellé répète le nom",
+     "notation": "11I62(JABAL)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (not in biblical context) » : une marque entre parenthèses"
+    },
+    {
+     "source": "parent",
+     "citation": "Jabal (not in biblical context) : la même marque",
+     "notation": "11I62(JABAL)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "legendary/historical",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs : l'un ou l'autre"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« adjonctions légendaires/historiques » : même « / »"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jabal, hors du contexte biblique ; rubrique des adjonctions légendaires ou historiques à la vie des personnages masculins de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jabal",
+      "sorte": "individu",
+      "nom": "JABAL"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "biblical context",
+      "sorte": "concept",
+      "type": "lex:biblical_context"
+     },
+     {
+      "id": "e3",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(not in biblical context)",
+      "portee": [
+       "e2"
+      ],
+      "description": "hors du contexte biblique : l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "addition",
+      "sorte": "concept",
+      "type": "lex:addition"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "legendary/historical",
+      "porte_sur": "e4",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "life-story",
+      "sorte": "concept",
+      "type": "lex:life_story"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "to",
+      "de": "e4",
+      "relation": "lex:to",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "persons",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "male",
+      "porte_sur": "e1",
+      "propriete": "lex:male"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Old Testament",
+      "sorte": "concept",
+      "nom": "OLD TESTAMENT"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "addition",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "l'exclusion « not in biblical context »"
+     },
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "la rubrique : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D4 : « male persons » reprend X (3.7, 4.9). Le « / » : un « or » entre adjectifs (propriété en union). Le « (not in biblical context) » est répété du parent : non distinctif (4.4). « Old Testament » écrit comme un nom ; la rubrique est le theme du mot de rubrique « addition » (4.9)."
+}

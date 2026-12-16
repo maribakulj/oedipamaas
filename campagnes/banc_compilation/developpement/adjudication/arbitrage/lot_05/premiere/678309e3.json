@@ -1,0 +1,174 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "678309e3",
+    "notation": "11H(JOHN OF CAPESTRANO)9",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the Franciscan friar John of Capestrano; possible attributes: (monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet - portrait of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(JOHN OF CAPESTRANO)9 : un nom entre parenthèses suivi du suffixe 9"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - early life of male saint » : « male saint » tient la place du nom",
+          "notation": "11H(JOHN OF CAPESTRANO)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "portrait of male saint",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« portrait » : un mot de genre (4.1), suivi de son sujet"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« portrait »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un portrait de Jean de Capistran, frère franciscain, saint",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "John",
+            "sorte": "individu",
+            "nom": [
+              "JOHN OF CAPESTRANO",
+              "JOHN"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "friar",
+            "porte_sur": "e1",
+            "type": "lex:friar"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "Franciscan",
+            "porte_sur": "e1",
+            "propriete": "lex:franciscan"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Capestrano",
+            "sorte": "individu",
+            "nom": "CAPESTRANO"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "male saint",
+            "porte_sur": "e1",
+            "type": "lex:male_saint"
+          },
+          {
+            "id": "e7",
+            "nature": "genre",
+            "marque": "difference",
+            "mots": "portrait",
+            "genre": "lex:portrait"
+          },
+          {
+            "id": "e8",
+            "nature": "sujet_oeuvre",
+            "marque": "difference",
+            "mots": "of",
+            "sujets": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "(monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L3",
+            "description": "le lien entre le portrait et le saint qu'il représente"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le portrait d'un autre saint, distinct de Jean de Capistran",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - early life of male saint » : le gabarit, où le générique désigne Jean de Capistran",
+          "notation": "11H(JOHN OF CAPESTRANO)2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D8 et D7 (portrait, genre et sujet : L3). « of Capestrano » est une origine : relation vers un lieu, non une clé (5.3) ; la clé de la notation vient d'abord. « male saint » reprend la figure (4.9). Les attributs possibles, jusqu'au tiret, sont facultatifs, avec leurs « with ». Seul le portrait distingue."
+}

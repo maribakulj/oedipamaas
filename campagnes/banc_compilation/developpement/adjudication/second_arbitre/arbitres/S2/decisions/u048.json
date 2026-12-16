@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48C3535",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u048.json",
+  "empreinte": "cedacce2e3399b5faf9454a929801fdb0a292157356941cc9d145338254af265"
+ },
+ "fiches": {
+  "X": "paquets/u048/fiche_X.json",
+  "Y": "paquets/u048/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "référent de sorte processus, type union damascening/niello_ing",
+   "valeur_Y": "événement de prédicat union damascening/niello_ing",
+   "valeur_premiere": "événement de prédicat l'union lex:damascene / lex:niello (noms d'action, R-16 pour le lemme)",
+   "decision": "un événement de prédicat l'union des deux noms d'action",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« damascening, niello-ing ~ applied arts » : deux noms d'action"
+    }
+   ],
+   "motif": "Le 5.6 écrit un nom d'action comme un événement de prédicat le nom. Le référent de sorte processus portant un type (X) est la traduction nr1 d'un événement (5.6, dernier alinéa) : les deux Φ disent la même chose, l'écriture retenue est celle du § 5. Le lemme (gérondif, R-16) n'est pas le point.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u048.json",
+ "regles_creees": []
+}

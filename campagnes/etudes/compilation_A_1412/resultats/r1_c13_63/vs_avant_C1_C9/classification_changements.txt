@@ -1,0 +1,30 @@
+Lignes non compilee avant (par classe de changement) :
+  inchangee	46663
+  partielle_C8_C9_seule_plus_raisons	1
+  partielle_par_autre_raison_modifiee	16643
+  partielle_par_raison_de_correction_plus_raisons	4466
+  raisons_non_prolongees	43
+Lignes compilee avant :
+  compilee_inchangee	11249
+  partielle_requete_inchangee_raisons_prolongees	2329
+Raisons ajoutees a des lignes deja non compilee avant (par nom) :
+  collision_de_soeurs	6456
+  contexte_coupe	6
+  coordination_non_resolue	12
+  divergence_des_langues	18913
+  groupe_lu_comme_union	8
+  non_couvert	8
+  possessif_non_lie	339
+Lignes compilee -> partielle dont UNE SEULE raison (par nom) a ete ajoutee (L-raison) :
+  en-collision_de_soeurs	3
+  en-contexte_coupe	3
+  en-coordination_non_resolue	33
+  en-divergence_des_langues	586
+  en-groupe_lu_comme_union	31
+  en-non_couvert	23
+  en-possessif_non_lie	129
+  fr-collision_de_soeurs	6
+  fr-coordination_non_resolue	31
+  fr-divergence_des_langues	1204
+  fr-groupe_lu_comme_union	31
+  fr-possessif_non_lie	130

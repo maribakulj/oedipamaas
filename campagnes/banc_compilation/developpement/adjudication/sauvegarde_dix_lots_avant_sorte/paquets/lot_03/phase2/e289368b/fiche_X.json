@@ -1,0 +1,56 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e289368b",
+  "notation": "44G3191",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mise en liberté, sous caution",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:mise_en_liberté",
+      "mots": "mise en liberté"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:caution",
+      "mots": "caution"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:sous",
+      "vers": "e2",
+      "mots": "sous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), 'mise_en_liberté'), type(v(e2), caution), relation(v(e1), sous, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « sous caution » est une condition (type et relation), non un D5 (« sous la forme de »). L'événement vient du parent (« mise en liberté, élargissement de détenus ») : non distinctif ; la caution est la différence. « mise en liberté » écrit en un seul prédicat (locution nominale)."
+}

@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "29092501",
+  "notation": "11H(JOHN GUALBERTO)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "moine bénédictin, fondateur de la congrégation bénédictine de Valombreuse",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de fonction juxtaposés par une virgule, en apposition à Jean Gualbert : une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Benedictine monk, founder of the Order of Vallombrosa » : les deux fonctions du même saint"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "Jean Gualbert est un saint par le gabarit du parent ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jean Gualbert, à la fois moine bénédictin et fondateur de la congrégation bénédictine de Valombreuse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Jean Gualbert",
+      "sorte": "individu",
+      "nom": [
+       "JOHN GUALBERTO",
+       "JEAN GUALBERT"
+      ]
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "moine bénédictin, fondateur",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:moine",
+        "lex:fondateur"
+       ]
+      }
+     },
+     {
+      "nature": "propriete",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "bénédictin",
+      "porte_sur": "e1",
+      "propriete": "lex:bénédictin"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "congrégation",
+      "sorte": "individu",
+      "type": "lex:congrégation"
+     },
+     {
+      "nature": "propriete",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "bénédictine",
+      "porte_sur": "e4",
+      "propriete": "lex:bénédictin"
+     },
+     {
+      "nature": "relation",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "de la congrégation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "Valombreuse",
+      "sorte": "individu",
+      "nom": "VALOMBREUSE"
+     },
+     {
+      "nature": "relation",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "de Valombreuse",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre, crucifix, foulant aux pieds le diable (ou un hérétique), tau",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['JOHN GUALBERTO', 'JEAN GUALBERT']), et([type(v(x1), moine), type(v(x1), fondateur)]), propriete(v(x1), 'bénédictin'), type(v(x2), 'congrégation'), propriete(v(x2), 'bénédictin'), relation(v(x1), de, v(x2)), nom(v(x3), ['VALOMBREUSE']), relation(v(x2), de, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : la virgule entre « moine bénédictin » et « fondateur de… » est prise pour un D1 d'épithètes (3.12) : même Φ sans D1 (types sur un référent). « bénédictin / bénédictine » : même lemme. « de la congrégation » (chose) et « de Valombreuse » (lieu) : relations lex:de. Attributs facultatifs, ses « ou » aussi."
+}

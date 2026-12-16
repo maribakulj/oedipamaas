@@ -1,0 +1,247 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fdb022ba",
+  "notation": "98B(PAETUS)8",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(PAETUS)8 : un nom entre parenthèses suivi du suffixe 8 ; le libellé nomme Paetus"
+    },
+    {
+     "source": "parent",
+     "citation": "« Paetus, the husband of Arria »",
+     "notation": "98B(PAETUS)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the husband of Arria",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté (husband) avec son complément « of Arria », une figure"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux adjectifs coordonnés par une virgule, qualités d'un même nom (extensions)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » partage le libellé (le tiret n'est pas un D9)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - post-mortem occurrences ~ person from classical history » : le même « ~ »",
+     "notation": "98B(PAETUS)7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des adjonctions fabuleuses, manifestement légendaires, à l'histoire de Paetus (le mari d'Arria), traitées sous l'aspect d'un personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Paetus",
+      "sorte": "individu",
+      "nom": "PAETUS"
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "husband",
+      "porte_sur": "e1",
+      "type": "lex:husband"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "Arria",
+      "sorte": "individu",
+      "nom": "ARRIA"
+     },
+     {
+      "nature": "relation",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "of Arria",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "nature": "distincts",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "the husband of Arria",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "nature": "referent",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "extensions",
+      "sorte": "entite",
+      "type": "lex:extension"
+     },
+     {
+      "nature": "propriete",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "fabulous, clearly legendary",
+      "porte_sur": "e6",
+      "propriete": {
+       "conjonction": [
+        "lex:fabulous",
+        "lex:legendary"
+       ]
+      }
+     },
+     {
+      "nature": "theme",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "extensions",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ]
+     },
+     {
+      "nature": "type",
+      "id": "e9",
+      "marque": "non_distinctif",
+      "mots": "person",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "nature": "referent",
+      "id": "e10",
+      "marque": "non_distinctif",
+      "mots": "history",
+      "sorte": "concept",
+      "type": "lex:history"
+     },
+     {
+      "nature": "propriete",
+      "id": "e11",
+      "marque": "non_distinctif",
+      "mots": "classical",
+      "porte_sur": "e10",
+      "propriete": "lex:classical"
+     },
+     {
+      "nature": "relation",
+      "id": "e12",
+      "marque": "non_distinctif",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e10"
+     },
+     {
+      "nature": "theme",
+      "id": "e13",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e6"
+      ],
+      "aspect": [
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1"
+     },
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Beaucoup de doutes : (1) « extensions » traité comme mot de rubrique (4.9) : theme t1 ; (2) le « ~ » : theme t2, dont le Y est le générique qui reprend Paetus (4.9), écrit dans l'aspect seulement ; (3) « clearly » n'est pas écrit (adverbe, aucune règle). Le D1 des deux adjectifs : épithètes coordonnées, au sens large (3.12)."
+}

@@ -1,0 +1,120 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c15a11e9",
+    "notation": "71L2113",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "le roi Ozias tient une grande armée",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe dont l'agent (Ozias) et l'objet (une armée, groupe de personnes) sont des figures"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71L211",
+      "mots": "activités publiques",
+      "description": "la rubrique des activités publiques d'Ozias"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le roi Ozias tient sur pied de guerre une grande armée",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Ozias",
+            "sorte": "individu",
+            "nom": "OZIAS"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "roi",
+            "porte_sur": "e1",
+            "type": "lex:roi"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "tient",
+            "predicat": "lex:tenir_sur_pied_de_guerre"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "le roi Ozias tient",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "armée",
+            "sorte": "entite",
+            "type": "lex:armée"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "grande",
+            "porte_sur": "e5",
+            "propriete": "lex:grand"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "tient une grande armée",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e5"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "tient",
+            "entre": [
+              "e1",
+              "e5"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['OZIAS']), type(v(e1), roi), evenement(v(e3), tenir_sur_pied_de_guerre), role(v(e3), agent, v(e1)), type(v(e5), 'armée'), propriete(v(e5), grand), role(v(e3), patient, v(e5)), distincts(v(e1), v(e5))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« tenir … sur pied de guerre » est une locution verbale, gardée en un seul prédicat (5.2), plutôt qu'un « pied » de « guerre » figuré. L'armée, groupe de personnes, fait le second participant figure : D2 ; objet direct en patient (R-7). Ozias est dans le parent (non distinctif) ; le titre de roi ne l'est pas. Les « activités publiques » du parent restent hors de Φ."
+}

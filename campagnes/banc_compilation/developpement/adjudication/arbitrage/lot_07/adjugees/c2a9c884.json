@@ -1,0 +1,46 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c2a9c884",
+    "notation": "44B23",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "44B2",
+      "mots": "governmental and representative bodies",
+      "description": "les grands corps d'État"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un corps municipal",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:corps_municipal",
+            "mots": "corps municipal"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "type(v(x),corps_municipal)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur. Un seul type : le mot-clé « corps municipal » le donne entier (5.2). Sorte `entite` (nom collectif)."
+}

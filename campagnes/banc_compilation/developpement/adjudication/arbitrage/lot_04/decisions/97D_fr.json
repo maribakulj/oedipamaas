@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97D",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d4e1eef9.json",
+    "empreinte": "21e272e59cb89476c55b55a8837017bb8161ce4826fdef0f7f0955e10153ff64"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d4e1eef9/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d4e1eef9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "autre e5 : « résultat de la transformation : la métamorphose aboutit aux oiseaux »",
+      "valeur_Y": "autre e5 : « résultat de la transformation »",
+      "valeur_premiere": "autre e5 : « résultat de la transformation : les hommes deviennent des oiseaux »",
+      "decision": "élément autre de description « résultat de la transformation »",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« métamorphoses d'hommes en oiseaux » : « en » de résultat après un nom de transformation"
+        }
+      ],
+      "motif": "Seule la description de l'élément autre diffère : même lecture. Le 5.6 fixe la description « résultat de la transformation » ; Y la reprend telle quelle (même choix qu'en 97A).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d4e1eef9.json",
+  "regles_creees": []
+}

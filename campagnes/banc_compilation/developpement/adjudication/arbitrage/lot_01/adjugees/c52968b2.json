@@ -1,0 +1,198 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c52968b2",
+  "notation": "95B(HERO & LEANDER)7",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire d') Héro et Léandre - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Héro et Léandre",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres d'individus distincts"
+    },
+    {
+     "source": "parent",
+     "notation": "95B(HERO & LEANDER)",
+     "citation": "libellé en : « (story of) Hero and Leander » : le parent est une histoire"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aspects spécifiques, aspects allégoriques",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« specific aspects, allegorical aspects » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie » est un dérivé de « allégoriques » : il ne compte pas ; aucun terme tel quel (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "en tant que protecteur de",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en tant que » : rôle ; complément « de » tronqué (3.9)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« as patron of » : de même, tronqué"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les aspects spécifiques ou allégoriques de Héro et Léandre, en tant que protecteurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Héro",
+      "sorte": "individu",
+      "nom": "HERO"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Léandre",
+      "sorte": "individu",
+      "nom": [
+       "LEANDER",
+       "LEANDRE"
+      ]
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "et",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "aspects spécifiques, aspects allégoriques",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:aspect_spécifique",
+        "lex:aspect_allégorique"
+       ]
+      }
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "protecteur",
+      "porte_sur": "e1",
+      "type": "lex:protecteur"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "protecteur",
+      "porte_sur": "e2",
+      "type": "lex:protecteur"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjudication. D8, D1 « Héro et Léandre » (épisode), D1 « aspects spécifiques, aspects allégoriques » (énumération), D5 « en tant que protecteur de » (tronqué : le type seul). « aspects » : rubrique, theme (L1) ; « protecteur » sur les deux figures (4.9). Parent pris en anglais (E-4). Clés partagées (R-2)."
+}

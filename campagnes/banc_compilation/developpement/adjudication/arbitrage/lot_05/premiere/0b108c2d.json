@@ -1,0 +1,162 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0b108c2d",
+    "notation": "11H(JOHN THE BAPTIST)1",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(JOHN THE BAPTIST)1 : un nom entre parenthèses suivi du suffixe 1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - jeunesse du saint » : « saint » tient la place du nom",
+          "notation": "11H(JOHN THE BAPTIST)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » ; le « : » d'« attributs possibles » ne compte pas"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jean Baptiste, saint, traité sous l'aspect de ses aspects spécifiques",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jean Baptiste",
+            "sorte": "individu",
+            "nom": [
+              "JOHN THE BAPTIST",
+              "JEAN BAPTISTE"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "saint",
+            "porte_sur": "e1",
+            "type": "lex:saint"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "aspects",
+            "sorte": "concept",
+            "type": "lex:aspect"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "spécifiques",
+            "porte_sur": "e3",
+            "propriete": "lex:spécifique"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "~",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3",
+              "e4"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : le saint, au sujet de ses aspects spécifiques"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les aspects spécifiques pour sujet, le saint seulement dans l'aspect, sans être figuré",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« … - saint en tant que patron, protecteur, intercesseur » : le saint est figuré dans ce que couvre la notation",
+          "notation": "11H(JOHN THE BAPTIST)11"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "paraphrase": "un saint distinct de Jean Baptiste",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - jeunesse du saint » : le gabarit, où le générique désigne Jean Baptiste",
+          "notation": "11H(JOHN THE BAPTIST)2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« saint » reprend Jean Baptiste (4.9) : un type sur le même référent ; il est dans toutes les sœurs (non distinctif). Le theme du « ~ » a le saint pour sujet et la rubrique pour aspect (comme au 4.9 ; les enfants figurent le saint). Les attributs possibles sont facultatifs."
+}

@@ -1,0 +1,274 @@
+{
+ "fr_100_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_identiques_tous_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_dans_la_cle_et_langue": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_question_identique_au_protocole": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_position_independante_de_la_strate": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.809
+  }
+ },
+ "fr_id_independant_de_la_strate": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.626
+  }
+ },
+ "fr_caracteristiques_visibles_par_strate_descriptif": {
+  "S1": {
+   "n": 40,
+   "longueur_texte_moy": 123.9,
+   "nb_ancetres_moy": 4.7
+  },
+  "S2": {
+   "n": 60,
+   "longueur_texte_moy": 124.3,
+   "nb_ancetres_moy": 4.3
+  }
+ },
+ "fr_premier_caractere_id_par_strate_descriptif": {
+  "0": {
+   "S2": 4,
+   "S1": 1
+  },
+  "1": {
+   "S1": 2,
+   "S2": 2
+  },
+  "2": {
+   "S2": 2,
+   "S1": 2
+  },
+  "3": {
+   "S2": 6,
+   "S1": 4
+  },
+  "4": {
+   "S2": 4,
+   "S1": 2
+  },
+  "5": {
+   "S1": 3,
+   "S2": 3
+  },
+  "6": {
+   "S1": 1,
+   "S2": 1
+  },
+  "7": {
+   "S2": 2,
+   "S1": 2
+  },
+  "8": {
+   "S2": 4,
+   "S1": 1
+  },
+  "9": {
+   "S1": 6,
+   "S2": 2
+  },
+  "a": {
+   "S2": 5,
+   "S1": 6
+  },
+  "b": {
+   "S2": 4,
+   "S1": 2
+  },
+  "c": {
+   "S2": 11,
+   "S1": 2
+  },
+  "d": {
+   "S2": 4,
+   "S1": 2
+  },
+  "e": {
+   "S2": 4,
+   "S1": 3
+  },
+  "f": {
+   "S1": 1,
+   "S2": 2
+  }
+ },
+ "fr_aucune_valeur_de_strate_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_md_contient_tous_les_ids_dans_le_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "en_100_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_identiques_tous_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_dans_la_cle_et_langue": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "en_question_identique_au_protocole": {
+  "ok": true,
+  "detail": null
+ },
+ "en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "en_position_independante_de_la_strate": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 1.091
+  }
+ },
+ "en_id_independant_de_la_strate": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.422
+  }
+ },
+ "en_caracteristiques_visibles_par_strate_descriptif": {
+  "S1": {
+   "n": 40,
+   "longueur_texte_moy": 115.0,
+   "nb_ancetres_moy": 5.17
+  },
+  "S2": {
+   "n": 60,
+   "longueur_texte_moy": 108.6,
+   "nb_ancetres_moy": 4.07
+  }
+ },
+ "en_premier_caractere_id_par_strate_descriptif": {
+  "0": {
+   "S2": 4,
+   "S1": 1
+  },
+  "1": {
+   "S1": 5,
+   "S2": 7
+  },
+  "2": {
+   "S2": 2,
+   "S1": 1
+  },
+  "3": {
+   "S2": 6,
+   "S1": 3
+  },
+  "4": {
+   "S2": 3,
+   "S1": 2
+  },
+  "5": {
+   "S2": 3,
+   "S1": 6
+  },
+  "6": {
+   "S1": 5,
+   "S2": 4
+  },
+  "7": {
+   "S1": 2,
+   "S2": 4
+  },
+  "8": {
+   "S2": 4,
+   "S1": 4
+  },
+  "9": {
+   "S1": 2,
+   "S2": 2
+  },
+  "a": {
+   "S1": 2,
+   "S2": 3
+  },
+  "b": {
+   "S2": 5,
+   "S1": 1
+  },
+  "c": {
+   "S2": 3
+  },
+  "d": {
+   "S2": 6,
+   "S1": 4
+  },
+  "e": {
+   "S2": 2,
+   "S1": 1
+  },
+  "f": {
+   "S1": 1,
+   "S2": 2
+  }
+ },
+ "en_aucune_valeur_de_strate_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_md_contient_tous_les_ids_dans_le_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "ids_uniques_entre_langues": {
+  "ok": true,
+  "detail": null
+ },
+ "effectifs_40_60_par_langue": {
+  "ok": true,
+  "detail": {
+   "fr|S1": 40,
+   "en|S2": 60,
+   "fr|S2": 60,
+   "en|S1": 40
+  }
+ },
+ "couples_distincts": {
+  "ok": true,
+  "detail": null
+ },
+ "tires_dans_la_population_avec_meme_strate": {
+  "ok": true,
+  "detail": null
+ }
+}

@@ -1,0 +1,12 @@
+ERROR: [Thread main] /home/user/oedipamaas-pref-wt/oedipamaas/socle/commande.pl:7: user:main Stack limit (3.0Gb) exceeded
+ERROR: [Thread main]   Stack sizes: local: 2Kb, global: 1.0Gb, trail: 5.5Mb
+ERROR: [Thread main]   Stack depth: 20, last-call: 40%, Choice points: 7
+ERROR: [Thread main]   In:
+ERROR: [Thread main]     [20] system:read_string(<stream>(0x5644c002f900), _365832, _365834)
+ERROR: [Thread main]     [19] system:setup_call_cleanup(<compound (:)/2>, <compound (:)/2>, <compound (:)/2>)
+ERROR: [Thread main]     [17] oedipamaas:manifeste_du_lot(<compound C'dict'/19>, <compound C'dict'/21>, '/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_production/entrees/lot_4.jsonl', '/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_production/R/lot_4.jsonl', [length:100], 0, 15695.781, 749.3915927410126, _365908)
+ERROR: [Thread main]     [16] oedipamaas:lancer('<garbage_collected>', fr, <compound C'dict'/19>, _365950)
+ERROR: [Thread main]     [14] system:catch(<compound (:)/2>, <compound error/2>, <compound (:)/2>)
+ERROR: [Thread main] 
+ERROR: [Thread main] Use the --stack_limit=size[KMG] command line option or
+ERROR: [Thread main] ?- set_prolog_flag(stack_limit, 6_442_450_944). to double the limit.

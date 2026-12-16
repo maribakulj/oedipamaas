@@ -1,0 +1,992 @@
+{
+  "specification": "SPEC_V0 (banc de compilation, vague 0)",
+  "commande": "swipl -q -g tirage_dev:main -t halt outils/banc_compilation/tirage_dev.pl -- --base=/home/user/donnees/banc_compilation/entrees --index=/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13_63/index_apres_63.pl --sortie=/home/user/donnees/banc_compilation --note=copies du 15/12 de /home/user/donnees/base/iconclass.pl et libelles_lus.pl, conservees sous entrees/ ; amendement SPEC_V0 par. 9 ; code committe 9695af6",
+  "swi_prolog": "11.0.0",
+  "commit_code": "9695af64e2c22b9003cbd98081716a86c236a6bd",
+  "code_modifie_depuis_le_commit": false,
+  "graines": {
+    "partition": 20261215,
+    "tirage": 20261216
+  },
+  "entrees": {
+    "iconclass_pl": {
+      "chemin": "/home/user/donnees/banc_compilation/entrees/iconclass.pl",
+      "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c"
+    },
+    "libelles_lus_pl": {
+      "chemin": "/home/user/donnees/banc_compilation/entrees/libelles_lus.pl",
+      "sha256": "da4e5bd926d3445170e289a6eefaf4a7df224d54336b798700f9d093d6bb4935"
+    },
+    "index_requetes": {
+      "chemin": "/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13_63/index_apres_63.pl",
+      "sha256": "622db5f7c448d03749d0cf7ffb0e30c95537a38e6e90ad901de2a919d86e3c2b"
+    }
+  },
+  "note_entrees": "copies du 15/12 de /home/user/donnees/base/iconclass.pl et libelles_lus.pl, conservees sous entrees/ ; amendement SPEC_V0 par. 9 ; code committe 9695af6",
+  "code": {
+    "strates.pl": "8d215cd46b23c489c2203272729ae458e90d6963bb89ab6bbccb29f94339bb42",
+    "partition.pl": "1ff042c888975f9f1e71b5010906414a5ccfcc1f4fc9aa52a46a7844ec6483d5",
+    "tirage_dev.pl": "741af760296bfee31f37d2a6b5ba08744b57420e34fc61947aa1a68cb93aab88"
+  },
+  "population": {
+    "total": 79024,
+    "par_langue": [
+      {
+        "langue": "en",
+        "unites": 39527
+      },
+      {
+        "langue": "fr",
+        "unites": 39497
+      }
+    ],
+    "exclus": [
+      {
+        "motif": "gabarit",
+        "langue": "en",
+        "unites": 1184
+      },
+      {
+        "motif": "gabarit",
+        "langue": "fr",
+        "unites": 1182
+      },
+      {
+        "motif": "sans_lecture",
+        "langue": "en",
+        "unites": 1
+      },
+      {
+        "motif": "sans_lecture",
+        "langue": "fr",
+        "unites": 2
+      }
+    ],
+    "unites_sans_lecture": ["31A25363-en", "31A25363-fr", "73C941-fr"]
+  },
+  "partition": {
+    "groupes": 11173,
+    "groupes_developpement": 2846,
+    "unites_developpement": 19744,
+    "part_unites_developpement": 24.9848,
+    "unites_par_partition": [
+      {
+        "partition": "developpement",
+        "unites": 19744
+      },
+      {
+        "partition": "scelle",
+        "unites": 59280
+      }
+    ],
+    "controle": "groupe sur une seule partition ; deux langues ensemble ; fratrie sur une seule partition : verifie sur les donnees, aucun ecart"
+  },
+  "alertes": [],
+  "strates_par_langue": [
+    {
+      "strate": "S0",
+      "langue": "en",
+      "strate_de_tirage": 1140,
+      "dont_developpement": 311,
+      "part_developpement": 27.2807,
+      "portent_la_strate": 1140
+    },
+    {
+      "strate": "S0",
+      "langue": "fr",
+      "strate_de_tirage": 1148,
+      "dont_developpement": 336,
+      "part_developpement": 29.2683,
+      "portent_la_strate": 1148
+    },
+    {
+      "strate": "S1",
+      "langue": "en",
+      "strate_de_tirage": 4362,
+      "dont_developpement": 1121,
+      "part_developpement": 25.6992,
+      "portent_la_strate": 4362
+    },
+    {
+      "strate": "S1",
+      "langue": "fr",
+      "strate_de_tirage": 4622,
+      "dont_developpement": 1202,
+      "part_developpement": 26.0061,
+      "portent_la_strate": 4622
+    },
+    {
+      "strate": "S2",
+      "langue": "en",
+      "strate_de_tirage": 2336,
+      "dont_developpement": 611,
+      "part_developpement": 26.1558,
+      "portent_la_strate": 2695
+    },
+    {
+      "strate": "S2",
+      "langue": "fr",
+      "strate_de_tirage": 1833,
+      "dont_developpement": 488,
+      "part_developpement": 26.6230,
+      "portent_la_strate": 2475
+    },
+    {
+      "strate": "S3",
+      "langue": "en",
+      "strate_de_tirage": 1294,
+      "dont_developpement": 296,
+      "part_developpement": 22.8748,
+      "portent_la_strate": 1565
+    },
+    {
+      "strate": "S3",
+      "langue": "fr",
+      "strate_de_tirage": 1091,
+      "dont_developpement": 255,
+      "part_developpement": 23.3731,
+      "portent_la_strate": 1358
+    },
+    {
+      "strate": "S4",
+      "langue": "en",
+      "strate_de_tirage": 1162,
+      "dont_developpement": 323,
+      "part_developpement": 27.7969,
+      "portent_la_strate": 1705
+    },
+    {
+      "strate": "S4",
+      "langue": "fr",
+      "strate_de_tirage": 599,
+      "dont_developpement": 163,
+      "part_developpement": 27.2120,
+      "portent_la_strate": 865
+    },
+    {
+      "strate": "S5",
+      "langue": "en",
+      "strate_de_tirage": 1449,
+      "dont_developpement": 359,
+      "part_developpement": 24.7757,
+      "portent_la_strate": 2595
+    },
+    {
+      "strate": "S5",
+      "langue": "fr",
+      "strate_de_tirage": 1554,
+      "dont_developpement": 399,
+      "part_developpement": 25.6757,
+      "portent_la_strate": 2982
+    },
+    {
+      "strate": "S6",
+      "langue": "en",
+      "strate_de_tirage": 1091,
+      "dont_developpement": 268,
+      "part_developpement": 24.5646,
+      "portent_la_strate": 1658
+    },
+    {
+      "strate": "S6",
+      "langue": "fr",
+      "strate_de_tirage": 722,
+      "dont_developpement": 185,
+      "part_developpement": 25.6233,
+      "portent_la_strate": 1101
+    },
+    {
+      "strate": "S7",
+      "langue": "en",
+      "strate_de_tirage": 8447,
+      "dont_developpement": 2071,
+      "part_developpement": 24.5176,
+      "portent_la_strate": 13711
+    },
+    {
+      "strate": "S7",
+      "langue": "fr",
+      "strate_de_tirage": 8560,
+      "dont_developpement": 2064,
+      "part_developpement": 24.1121,
+      "portent_la_strate": 13244
+    },
+    {
+      "strate": "S8",
+      "langue": "en",
+      "strate_de_tirage": 116,
+      "dont_developpement": 27,
+      "part_developpement": 23.2759,
+      "portent_la_strate": 1218
+    },
+    {
+      "strate": "S8",
+      "langue": "fr",
+      "strate_de_tirage": 170,
+      "dont_developpement": 42,
+      "part_developpement": 24.7059,
+      "portent_la_strate": 1124
+    },
+    {
+      "strate": "S9",
+      "langue": "en",
+      "strate_de_tirage": 556,
+      "dont_developpement": 108,
+      "part_developpement": 19.4245,
+      "portent_la_strate": 1339
+    },
+    {
+      "strate": "S9",
+      "langue": "fr",
+      "strate_de_tirage": 1058,
+      "dont_developpement": 259,
+      "part_developpement": 24.4802,
+      "portent_la_strate": 2625
+    },
+    {
+      "strate": "S10",
+      "langue": "en",
+      "strate_de_tirage": 240,
+      "dont_developpement": 73,
+      "part_developpement": 30.4167,
+      "portent_la_strate": 904
+    },
+    {
+      "strate": "S10",
+      "langue": "fr",
+      "strate_de_tirage": 264,
+      "dont_developpement": 81,
+      "part_developpement": 30.6818,
+      "portent_la_strate": 910
+    },
+    {
+      "strate": "S11",
+      "langue": "en",
+      "strate_de_tirage": 53,
+      "dont_developpement": 12,
+      "part_developpement": 22.6415,
+      "portent_la_strate": 153
+    },
+    {
+      "strate": "S11",
+      "langue": "fr",
+      "strate_de_tirage": 95,
+      "dont_developpement": 24,
+      "part_developpement": 25.2632,
+      "portent_la_strate": 637
+    },
+    {
+      "strate": "S12",
+      "langue": "en",
+      "strate_de_tirage": 722,
+      "dont_developpement": 164,
+      "part_developpement": 22.7147,
+      "portent_la_strate": 1294
+    },
+    {
+      "strate": "S12",
+      "langue": "fr",
+      "strate_de_tirage": 751,
+      "dont_developpement": 175,
+      "part_developpement": 23.3023,
+      "portent_la_strate": 1349
+    },
+    {
+      "strate": "S13",
+      "langue": "en",
+      "strate_de_tirage": 2297,
+      "dont_developpement": 598,
+      "part_developpement": 26.0340,
+      "portent_la_strate": 14132
+    },
+    {
+      "strate": "S13",
+      "langue": "fr",
+      "strate_de_tirage": 1672,
+      "dont_developpement": 413,
+      "part_developpement": 24.7010,
+      "portent_la_strate": 14116
+    },
+    {
+      "strate": "S14",
+      "langue": "en",
+      "strate_de_tirage": 1186,
+      "dont_developpement": 367,
+      "part_developpement": 30.9444,
+      "portent_la_strate": 7981
+    },
+    {
+      "strate": "S14",
+      "langue": "fr",
+      "strate_de_tirage": 1034,
+      "dont_developpement": 331,
+      "part_developpement": 32.0116,
+      "portent_la_strate": 7997
+    },
+    {
+      "strate": "S15",
+      "langue": "en",
+      "strate_de_tirage": 419,
+      "dont_developpement": 93,
+      "part_developpement": 22.1957,
+      "portent_la_strate": 1002
+    },
+    {
+      "strate": "S15",
+      "langue": "fr",
+      "strate_de_tirage": 422,
+      "dont_developpement": 93,
+      "part_developpement": 22.0379,
+      "portent_la_strate": 1276
+    },
+    {
+      "strate": "S16",
+      "langue": "en",
+      "strate_de_tirage": 442,
+      "dont_developpement": 119,
+      "part_developpement": 26.9231,
+      "portent_la_strate": 2527
+    },
+    {
+      "strate": "S16",
+      "langue": "fr",
+      "strate_de_tirage": 477,
+      "dont_developpement": 111,
+      "part_developpement": 23.2704,
+      "portent_la_strate": 2725
+    },
+    {
+      "strate": "S17",
+      "langue": "en",
+      "strate_de_tirage": 4490,
+      "dont_developpement": 1000,
+      "part_developpement": 22.2717,
+      "portent_la_strate": 4490
+    },
+    {
+      "strate": "S17",
+      "langue": "fr",
+      "strate_de_tirage": 4230,
+      "dont_developpement": 949,
+      "part_developpement": 22.4350,
+      "portent_la_strate": 4230
+    },
+    {
+      "strate": "S18",
+      "langue": "en",
+      "strate_de_tirage": 1635,
+      "dont_developpement": 429,
+      "part_developpement": 26.2385,
+      "portent_la_strate": 1635
+    },
+    {
+      "strate": "S18",
+      "langue": "fr",
+      "strate_de_tirage": 1671,
+      "dont_developpement": 424,
+      "part_developpement": 25.3740,
+      "portent_la_strate": 1671
+    },
+    {
+      "strate": "S19",
+      "langue": "en",
+      "strate_de_tirage": 805,
+      "dont_developpement": 229,
+      "part_developpement": 28.4472,
+      "portent_la_strate": 7816
+    },
+    {
+      "strate": "S19",
+      "langue": "fr",
+      "strate_de_tirage": 898,
+      "dont_developpement": 253,
+      "part_developpement": 28.1737,
+      "portent_la_strate": 7816
+    },
+    {
+      "strate": "S20",
+      "langue": "en",
+      "strate_de_tirage": 51,
+      "dont_developpement": 8,
+      "part_developpement": 15.6863,
+      "portent_la_strate": 542
+    },
+    {
+      "strate": "S20",
+      "langue": "fr",
+      "strate_de_tirage": 1342,
+      "dont_developpement": 337,
+      "part_developpement": 25.1118,
+      "portent_la_strate": 8739
+    },
+    {
+      "strate": "S21",
+      "langue": "en",
+      "strate_de_tirage": 2828,
+      "dont_developpement": 675,
+      "part_developpement": 23.8685,
+      "portent_la_strate": 12996
+    },
+    {
+      "strate": "S21",
+      "langue": "fr",
+      "strate_de_tirage": 2964,
+      "dont_developpement": 689,
+      "part_developpement": 23.2456,
+      "portent_la_strate": 12813
+    },
+    {
+      "strate": "S22",
+      "langue": "en",
+      "strate_de_tirage": 1320,
+      "dont_developpement": 298,
+      "part_developpement": 22.5758,
+      "portent_la_strate": 5289
+    },
+    {
+      "strate": "S22",
+      "langue": "fr",
+      "strate_de_tirage": 1150,
+      "dont_developpement": 262,
+      "part_developpement": 22.7826,
+      "portent_la_strate": 5284
+    },
+    {
+      "strate": "S23",
+      "langue": "en",
+      "strate_de_tirage": 1086,
+      "dont_developpement": 316,
+      "part_developpement": 29.0976,
+      "portent_la_strate": 5376
+    },
+    {
+      "strate": "S23",
+      "langue": "fr",
+      "strate_de_tirage": 1170,
+      "dont_developpement": 333,
+      "part_developpement": 28.4615,
+      "portent_la_strate": 5571
+    }
+  ],
+  "strates_sans_unite_de_tirage": [],
+  "index": {
+    "lignes_lues": 81394,
+    "doublons_identiques": 4,
+    "unites_du_developpement_sans_ligne": 0,
+    "unites_de_la_population_sans_ligne": 0
+  },
+  "tirage": {
+    "unites_en_developpement_avec_ligne": 19744,
+    "tires": 1041,
+    "tires_par_langue": [
+      {
+        "langue": "en",
+        "tires": 526
+      },
+      {
+        "langue": "fr",
+        "tires": 515
+      }
+    ],
+    "cellules": [
+      {
+        "strate": "S0",
+        "langue": "en",
+        "compilee_disponibles": 19,
+        "non_compilee_disponibles": 292,
+        "compilee_tires": 19,
+        "non_compilee_tires": 10,
+        "manque_compilee": 1,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S0",
+        "langue": "fr",
+        "compilee_disponibles": 13,
+        "non_compilee_disponibles": 323,
+        "compilee_tires": 13,
+        "non_compilee_tires": 10,
+        "manque_compilee": 7,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S1",
+        "langue": "en",
+        "compilee_disponibles": 95,
+        "non_compilee_disponibles": 1026,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S1",
+        "langue": "fr",
+        "compilee_disponibles": 86,
+        "non_compilee_disponibles": 1116,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S2",
+        "langue": "en",
+        "compilee_disponibles": 34,
+        "non_compilee_disponibles": 577,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S2",
+        "langue": "fr",
+        "compilee_disponibles": 31,
+        "non_compilee_disponibles": 457,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S3",
+        "langue": "en",
+        "compilee_disponibles": 18,
+        "non_compilee_disponibles": 278,
+        "compilee_tires": 18,
+        "non_compilee_tires": 10,
+        "manque_compilee": 2,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S3",
+        "langue": "fr",
+        "compilee_disponibles": 7,
+        "non_compilee_disponibles": 248,
+        "compilee_tires": 7,
+        "non_compilee_tires": 10,
+        "manque_compilee": 13,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S4",
+        "langue": "en",
+        "compilee_disponibles": 13,
+        "non_compilee_disponibles": 310,
+        "compilee_tires": 13,
+        "non_compilee_tires": 10,
+        "manque_compilee": 7,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S4",
+        "langue": "fr",
+        "compilee_disponibles": 8,
+        "non_compilee_disponibles": 155,
+        "compilee_tires": 8,
+        "non_compilee_tires": 10,
+        "manque_compilee": 12,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S5",
+        "langue": "en",
+        "compilee_disponibles": 12,
+        "non_compilee_disponibles": 347,
+        "compilee_tires": 12,
+        "non_compilee_tires": 10,
+        "manque_compilee": 8,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S5",
+        "langue": "fr",
+        "compilee_disponibles": 15,
+        "non_compilee_disponibles": 384,
+        "compilee_tires": 15,
+        "non_compilee_tires": 10,
+        "manque_compilee": 5,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S6",
+        "langue": "en",
+        "compilee_disponibles": 19,
+        "non_compilee_disponibles": 249,
+        "compilee_tires": 19,
+        "non_compilee_tires": 10,
+        "manque_compilee": 1,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S6",
+        "langue": "fr",
+        "compilee_disponibles": 13,
+        "non_compilee_disponibles": 172,
+        "compilee_tires": 13,
+        "non_compilee_tires": 10,
+        "manque_compilee": 7,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S7",
+        "langue": "en",
+        "compilee_disponibles": 266,
+        "non_compilee_disponibles": 1805,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S7",
+        "langue": "fr",
+        "compilee_disponibles": 285,
+        "non_compilee_disponibles": 1779,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S8",
+        "langue": "en",
+        "compilee_disponibles": 2,
+        "non_compilee_disponibles": 25,
+        "compilee_tires": 2,
+        "non_compilee_tires": 10,
+        "manque_compilee": 18,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S8",
+        "langue": "fr",
+        "compilee_disponibles": 3,
+        "non_compilee_disponibles": 39,
+        "compilee_tires": 3,
+        "non_compilee_tires": 10,
+        "manque_compilee": 17,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S9",
+        "langue": "en",
+        "compilee_disponibles": 8,
+        "non_compilee_disponibles": 100,
+        "compilee_tires": 8,
+        "non_compilee_tires": 10,
+        "manque_compilee": 12,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S9",
+        "langue": "fr",
+        "compilee_disponibles": 20,
+        "non_compilee_disponibles": 239,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S10",
+        "langue": "en",
+        "compilee_disponibles": 14,
+        "non_compilee_disponibles": 59,
+        "compilee_tires": 14,
+        "non_compilee_tires": 10,
+        "manque_compilee": 6,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S10",
+        "langue": "fr",
+        "compilee_disponibles": 15,
+        "non_compilee_disponibles": 66,
+        "compilee_tires": 15,
+        "non_compilee_tires": 10,
+        "manque_compilee": 5,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S11",
+        "langue": "en",
+        "compilee_disponibles": 0,
+        "non_compilee_disponibles": 12,
+        "compilee_tires": 0,
+        "non_compilee_tires": 10,
+        "manque_compilee": 20,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S11",
+        "langue": "fr",
+        "compilee_disponibles": 3,
+        "non_compilee_disponibles": 21,
+        "compilee_tires": 3,
+        "non_compilee_tires": 10,
+        "manque_compilee": 17,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S12",
+        "langue": "en",
+        "compilee_disponibles": 1,
+        "non_compilee_disponibles": 163,
+        "compilee_tires": 1,
+        "non_compilee_tires": 10,
+        "manque_compilee": 19,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S12",
+        "langue": "fr",
+        "compilee_disponibles": 3,
+        "non_compilee_disponibles": 172,
+        "compilee_tires": 3,
+        "non_compilee_tires": 10,
+        "manque_compilee": 17,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S13",
+        "langue": "en",
+        "compilee_disponibles": 1,
+        "non_compilee_disponibles": 597,
+        "compilee_tires": 1,
+        "non_compilee_tires": 10,
+        "manque_compilee": 19,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S13",
+        "langue": "fr",
+        "compilee_disponibles": 3,
+        "non_compilee_disponibles": 410,
+        "compilee_tires": 3,
+        "non_compilee_tires": 10,
+        "manque_compilee": 17,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S14",
+        "langue": "en",
+        "compilee_disponibles": 172,
+        "non_compilee_disponibles": 195,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S14",
+        "langue": "fr",
+        "compilee_disponibles": 131,
+        "non_compilee_disponibles": 200,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S15",
+        "langue": "en",
+        "compilee_disponibles": 1,
+        "non_compilee_disponibles": 92,
+        "compilee_tires": 1,
+        "non_compilee_tires": 10,
+        "manque_compilee": 19,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S15",
+        "langue": "fr",
+        "compilee_disponibles": 2,
+        "non_compilee_disponibles": 91,
+        "compilee_tires": 2,
+        "non_compilee_tires": 10,
+        "manque_compilee": 18,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S16",
+        "langue": "en",
+        "compilee_disponibles": 3,
+        "non_compilee_disponibles": 116,
+        "compilee_tires": 3,
+        "non_compilee_tires": 10,
+        "manque_compilee": 17,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S16",
+        "langue": "fr",
+        "compilee_disponibles": 2,
+        "non_compilee_disponibles": 109,
+        "compilee_tires": 2,
+        "non_compilee_tires": 10,
+        "manque_compilee": 18,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S17",
+        "langue": "en",
+        "compilee_disponibles": 470,
+        "non_compilee_disponibles": 530,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S17",
+        "langue": "fr",
+        "compilee_disponibles": 501,
+        "non_compilee_disponibles": 448,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S18",
+        "langue": "en",
+        "compilee_disponibles": 125,
+        "non_compilee_disponibles": 304,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S18",
+        "langue": "fr",
+        "compilee_disponibles": 115,
+        "non_compilee_disponibles": 309,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S19",
+        "langue": "en",
+        "compilee_disponibles": 4,
+        "non_compilee_disponibles": 225,
+        "compilee_tires": 4,
+        "non_compilee_tires": 10,
+        "manque_compilee": 16,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S19",
+        "langue": "fr",
+        "compilee_disponibles": 5,
+        "non_compilee_disponibles": 248,
+        "compilee_tires": 5,
+        "non_compilee_tires": 10,
+        "manque_compilee": 15,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S20",
+        "langue": "en",
+        "compilee_disponibles": 0,
+        "non_compilee_disponibles": 8,
+        "compilee_tires": 0,
+        "non_compilee_tires": 8,
+        "manque_compilee": 20,
+        "manque_non_compilee": 2
+      },
+      {
+        "strate": "S20",
+        "langue": "fr",
+        "compilee_disponibles": 2,
+        "non_compilee_disponibles": 335,
+        "compilee_tires": 2,
+        "non_compilee_tires": 10,
+        "manque_compilee": 18,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S21",
+        "langue": "en",
+        "compilee_disponibles": 39,
+        "non_compilee_disponibles": 636,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S21",
+        "langue": "fr",
+        "compilee_disponibles": 37,
+        "non_compilee_disponibles": 652,
+        "compilee_tires": 20,
+        "non_compilee_tires": 10,
+        "manque_compilee": 0,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S22",
+        "langue": "en",
+        "compilee_disponibles": 0,
+        "non_compilee_disponibles": 298,
+        "compilee_tires": 0,
+        "non_compilee_tires": 10,
+        "manque_compilee": 20,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S22",
+        "langue": "fr",
+        "compilee_disponibles": 0,
+        "non_compilee_disponibles": 262,
+        "compilee_tires": 0,
+        "non_compilee_tires": 10,
+        "manque_compilee": 20,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S23",
+        "langue": "en",
+        "compilee_disponibles": 10,
+        "non_compilee_disponibles": 306,
+        "compilee_tires": 10,
+        "non_compilee_tires": 10,
+        "manque_compilee": 10,
+        "manque_non_compilee": 0
+      },
+      {
+        "strate": "S23",
+        "langue": "fr",
+        "compilee_disponibles": 2,
+        "non_compilee_disponibles": 331,
+        "compilee_tires": 2,
+        "non_compilee_tires": 10,
+        "manque_compilee": 18,
+        "manque_non_compilee": 0
+      }
+    ],
+    "cellules_avec_manque_compilee": 33,
+    "cellules_avec_manque_non_compilee": 1,
+    "f11": [
+      {
+        "langue": "en",
+        "pool_voisinage_seul": 293,
+        "deja_tires_par_strate": 7,
+        "ajoutes_f11": 23,
+        "manque": 0
+      },
+      {
+        "langue": "fr",
+        "pool_voisinage_seul": 445,
+        "deja_tires_par_strate": 11,
+        "ajoutes_f11": 19,
+        "manque": 0
+      }
+    ]
+  }
+}

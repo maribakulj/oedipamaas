@@ -1,0 +1,11 @@
+{
+  "id": "aa280f55",
+  "notation": "71H711",
+  "langue": "en",
+  "annotateur": "D",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/D/fiches.json"
+}

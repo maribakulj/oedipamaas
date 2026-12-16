@@ -1,0 +1,72 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8673766c",
+    "notation": "97I",
+    "langue": "fr"
+  },
+  "annotateur": "exemple",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "97",
+      "mots": "~ mythologie de l'antiquité classique",
+      "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des métamorphoses dont le résultat est des îles",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:métamorphose",
+            "marque": "non_distinctif",
+            "mots": "métamorphoses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:île",
+            "marque": "difference",
+            "mots": "îles"
+          },
+          {
+            "id": "e3",
+            "nature": "autre",
+            "description": "résultat de la transformation : la métamorphose aboutit aux îles",
+            "porte_sur": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "en"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L5",
+            "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : le « en » de résultat, après un nom de transformation, n'est pas un D5 (2.1, 3.9). Le résultat s'écrit par un élément autre (5.6, L5). Les êtres transformés ne sont pas dans le libellé : ils ne sont pas dans Φ. « métamorphoses » est dans le parent : non distinctif."
+}

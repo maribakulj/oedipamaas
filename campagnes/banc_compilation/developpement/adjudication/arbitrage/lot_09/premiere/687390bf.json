@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "687390bf",
+  "notation": "94F1",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Iliad I)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et un numéro entre parenthèses, après l'intitulé de la scène (3.10)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the debate of the Greeks (Iliad II) » : le même gabarit",
+     "notation": "94F2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94F",
+   "mots": "the tenth year of the Trojan war (part I); the wrath of Achilles",
+   "description": "la dixième année de la guerre de Troie et la colère d'Achille, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la querelle au sujet de Briséis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:quarrel",
+      "marque": "difference",
+      "mots": "quarrel"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BRISEIS",
+      "marque": "difference",
+      "mots": "Briseis"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "about Briseis"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(q), quarrel), nom(v(b), ['BRISEIS']), role(v(q), theme, v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Une seule figure nommée : pas de D2 ; les querelleurs ne sont pas dits. « about Briseis » : ce sur quoi porte la querelle, rôle theme. Le renvoi (Iliad I) est hors de Φ. Le parent nomme la querelle comme borne d'une suite d'épisodes que les sœurs reprennent : il n'implique pas cet épisode (R-32 par analogie) : différence. L'enfant 94F11 (la rançon de Chryséis) n'est pas couvert ; il n'exclut rien (pratique E-8)."
+}

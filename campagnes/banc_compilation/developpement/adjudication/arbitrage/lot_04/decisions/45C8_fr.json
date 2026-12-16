@@ -1,0 +1,69 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "45C8",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/83de8c34.json",
+    "empreinte": "8528e686ba736c619ce2c4df4c439fcf3fb1a683f33e376e256c98d8cf163f4c"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/83de8c34/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/83de8c34/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« soins » : référent entite",
+      "valeur_Y": "« soins » : événement lex:soin",
+      "valeur_premiere": "« soins relatifs à … » : types composés d'un référent",
+      "decision": "« soins » : événement",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« soins relatifs à la religion » : le soin, action de soigner"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« religious and welfare care » : « care », nom d'action"
+        }
+      ],
+      "motif": "Le 5.6 écrit un nom d'action par un événement de prédicat le nom ; « soins » en est un.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [soins, objet]",
+      "valeur_Y": "theme : sujets [soins, objet, relation relatif_à]",
+      "valeur_premiere": "theme : sujets [soins]",
+      "decision": "sujets : les soins et leur objet, sans la relation",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« soins relatifs à la religion et au bien-être physique ~ service militaire »"
+        }
+      ],
+      "motif": "Le 4.3 donne pour sujets les référents de X ; une relation n'est pas un référent.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première relevait un D13 (tete_elidee) et écrivait l'union de deux types composés ; les deux fiches s'accordent sur l'union des seuls compléments, sans ellipse : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/83de8c34.json",
+  "regles_creees": []
+}

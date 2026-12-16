@@ -1,0 +1,202 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3f6fc71d",
+  "notation": "11HH(BRIDGET)6",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the foundress of the Order of Bri(d)gettines, the widow Bridget (Birgitta) of Sweden; possible attributes: band over veil with five red spots, book, candle, heart with cross, inkhorn, pilgrim's hat, staff, wallet - martyrdom, suffering, misfortune, death of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(BRIDGET)6 : un nom entre parenthèses suivi du suffixe 6"
+    },
+    {
+     "source": "parent",
+     "citation": "« the foundress of the Order of Bri(d)gettines, the widow Bridget … » : le même gabarit",
+     "notation": "11HH(BRIDGET)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« personal devotion of St. Bridget »",
+     "notation": "11HH(BRIDGET)3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "martyrdom, suffering, misfortune, death",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« martyre, souffrance, malheurs, mort » : quatre termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune » et « suffering » : deux des termes, pas un seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le martyre, la souffrance, le malheur ou la mort de Brigitte de Suède, fondatrice des Brigittines, veuve et sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bridget",
+      "sorte": "individu",
+      "nom": [
+       "BRIDGET",
+       "BIRGITTA"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "foundress",
+      "porte_sur": "e1",
+      "type": "lex:foundress"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Order",
+      "sorte": "entite",
+      "type": "lex:order"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bri(d)gettines",
+      "sorte": "entite",
+      "type": "lex:bridgettine"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of the Order",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "widow",
+      "porte_sur": "e1",
+      "type": "lex:widow"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Sweden",
+      "sorte": "individu",
+      "nom": "SWEDEN"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of Sweden",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e8"
+     },
+     {
+      "id": "e10",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saint",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e1",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e12",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "martyrdom, suffering, misfortune, death",
+      "predicat": {
+       "union": [
+        "lex:martyrdom",
+        "lex:suffering",
+        "lex:misfortune",
+        "lex:death"
+       ]
+      }
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "of female saint",
+      "evenement": "e12",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "band over veil with five red spots, book, candle, heart with cross, inkhorn, pilgrim's hat, staff, wallet",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BRIDGET', 'BIRGITTA']), type(v(e1), foundress), type(v(e3), order), type(v(e4), bridgettine), relation(v(e3), of, v(e4)), relation(v(e1), of, v(e3)), type(v(e1), widow), nom(v(e8), ['SWEDEN']), relation(v(e1), of, v(e8)), type(v(e1), saint), propriete(v(e1), female), ou([evenement(v(e12), martyrdom), evenement(v(e12), suffering), evenement(v(e12), misfortune), evenement(v(e12), death)]), role(v(e12), patient, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D1 (énumération : deux mots-clés sur quatre). « Bri(d)gettines » : lettres entre parenthèses, écrit en un seul type (lex:bridgettine) : choix non réglé pour un type (le guide n'en parle que pour un nom). Les épithètes sont des types sur un référent (une apposition, pas de D1). La liste facultative n'a aucune construction (pas de D12 sur « five »). « female saint » : le générique qui reprend X."
+}

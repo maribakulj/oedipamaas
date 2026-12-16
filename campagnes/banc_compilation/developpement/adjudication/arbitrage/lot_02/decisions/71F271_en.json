@@ -1,0 +1,84 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71F271",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/b79fcc3a.json",
+    "empreinte": "624dda00933cc2e725f32b392a6b2dabadc2926b3abf4ef8c461382e38239561"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/b79fcc3a/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/b79fcc3a/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D2 d'étendue « forty sons and thirty nephews who ride on seventy ass colts »",
+      "valeur_Y": "D2 d'étendue « Abdon's forty sons and thirty nephews who ride on seventy ass colts »",
+      "valeur_premiere": "D2 d'étendue « forty sons and thirty nephews who ride on seventy ass colts »",
+      "decision": "Étendue du D2 : du premier participant nommé (« forty sons ») au dernier (« seventy ass colts »).",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Abdon's forty sons and thirty nephews who ride on seventy ass colts"
+        }
+      ],
+      "motif": "Le 2.2 fait aller l'étendue d'un D2 du premier participant nommé au dernier, verbe compris. Abdon n'est pas un participant de ride ; « Abdon's » relève du D4, qui a sa propre étendue. Désaccord non signalé par le relevé (constructions appariées).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "l1 : pas de distincts entre les cavaliers (fils, neveux) et les ânons",
+      "valeur_Y": "l1 : distincts fils/ânons (e17) et neveux/ânons (e18)",
+      "valeur_premiere": "pas de distincts entre les cavaliers et les ânons (relations on, R-3)",
+      "decision": "Sous-point distinction (l1) : les fils et les neveux, agents de ride, sont distincts des ânons, patients.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "forty sons and thirty nephews who ride on seventy ass colts"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre l'agent et le patient d'un verbe non réfléchi ; les deux fiches font des ânons le patient de ride, et seul Y en tire la distinction. La lecture première, qui écrivait des relations on (R-3) sans rôle patient, ne la posait pas non plus.",
+      "regles": []
+    },
+    {
+      "point": "l2.phi",
+      "valeur_X": "l2 : pas de distincts entre les cavaliers (fils, neveux) et les ânons",
+      "valeur_Y": "l2 : distincts fils/ânons (e14) et neveux/ânons (e15)",
+      "valeur_premiere": "pas de distincts entre les cavaliers et les ânons (relations on, R-3)",
+      "decision": "Sous-point distinction (l2) : les fils et les neveux, agents de ride, sont distincts des ânons, patients.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "forty sons and thirty nephews who ride on seventy ass colts"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre l'agent et le patient d'un verbe non réfléchi ; les deux fiches font des ânons le patient de ride, et seul Y en tire la distinction. La lecture première, qui écrivait des relations on (R-3) sans rôle patient, ne la posait pas non plus.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « ride on » par des relations lex:on des cavaliers vers les ânons (R-3) ; X et Y s'accordent sur le rôle patient, avant R-3 : accord non rouvert (O-10), listé. Elle donnait aussi au D4 l'étendue « Abdon's forty sons and thirty nephews » : accord de X et Y sur « Abdon's forty sons », non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/b79fcc3a.json"
+}

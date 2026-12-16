@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3438ac5b",
+  "notation": "44G171",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "fire or heat",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« épreuve du feu » : un seul terme"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une ordalie par le feu ou par la chaleur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:ordeal",
+      "mots": "ordeal"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:fire",
+        "lex:heat"
+       ]
+      },
+      "mots": "fire or heat"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:by",
+      "vers": "e2",
+      "mots": "by"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), ordeal), ou([type(v(x2), fire), type(v(x2), heat)]), relation(v(x), by, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« or » explicite : alternative_explicite ; l'autre langue (un seul terme) irait aussi vers des synonymes : même Φ (union). « by » : relation lex:by, non un rôle."
+}

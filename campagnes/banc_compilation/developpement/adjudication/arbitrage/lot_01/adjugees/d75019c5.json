@@ -1,0 +1,217 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d75019c5",
+  "notation": "73F2148",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "King Herod Agrippa speaks to the people; he is smitten by an angel and dies",
+   "description": "coordination d'événements successifs d'une même figure : tous sont exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un point-virgule entre deux propositions"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "is smitten by an angel and dies",
+   "description": "coordination d'événements successifs d'une même figure : tous sont exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux verbes, même sujet « he »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "King Herod Agrippa speaks to the people",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« speaks to » : Hérode et le peuple"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "he is smitten by an angel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "passif : l'ange est l'agent, « he » le patient"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F214",
+   "mots": "Peter persecuted in Jerusalem (Acts 12:1-23)",
+   "description": "l'épisode de la persécution de Pierre ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le roi Hérode Agrippa parle au peuple, est frappé par un ange et meurt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "HEROD AGRIPPA"
+      ],
+      "mots": "Herod Agrippa"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:king",
+      "mots": "King"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:speak",
+      "mots": "speaks"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "King Herod Agrippa speaks"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:people",
+      "mots": "people"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e5",
+      "mots": "to the people"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:smite",
+      "mots": "smitten"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "he"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:angel",
+      "mots": "angel"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e9",
+      "mots": "by an angel"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:die",
+      "mots": "dies"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "dies"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "mots": "speaks to the people"
+     },
+     {
+      "id": "e14",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e9"
+      ],
+      "mots": "smitten by an angel"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HEROD AGRIPPA']), type(v(x1), king), evenement(v(ev3), speak), role(v(ev3), agent, v(x1)), type(v(x5), people), role(v(ev3), destinataire, v(x5)), evenement(v(ev7), smite), role(v(ev7), patient, v(x1)), type(v(x9), angel), role(v(ev7), agent, v(x9)), evenement(v(ev11), die), role(v(ev11), patient, v(x1)), distincts(v(x1), v(x5)), distincts(v(x1), v(x9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Deux D2 (speaks, smitten) ; « dies » n'a qu'une figure. Le « ; » et le « and » sont deux D1 qu'aucune fonction ne décrit (autre) : conjonction des événements. « he » reprend Hérode. Hérode n'est pas chez toutes les sœurs : tout est différence. Le parent (Pierre persécuté) : contexte."
+}

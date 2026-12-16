@@ -1,0 +1,92 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "29",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/0f687859.json",
+  "empreinte": "09c9d757dac6b1e2d1b471969c13751c4fb19fe83607c8879563ac04a3252ba7"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/0f687859/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/0f687859/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c2 D7 genre « représentations surréalistes »",
+   "valeur_Y": "pas de D7",
+   "valeur_premiere": "D7 « représentations surréalistes, fantastiques »",
+   "decision": "pas de D7",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« natural forms in stones, wood, clouds, etc. interpreted as representations » : des choses figurées",
+     "notation": "29D"
+    },
+    {
+     "source": "enfants",
+     "citation": "« animals acting as human beings »",
+     "notation": "29A"
+    }
+   ],
+   "motif": "4.1 : pas de D7 quand une source de la feuille montre que le mot désigne autre chose qu'un genre de l'œuvre ; les enfants déclinent des choses figurées (animaux, plantes, objets, formes « interpreted as representations »).",
+   "regles": []
+  },
+  {
+   "point": "constructions",
+   "valeur_X": "« fantastiques » terme nominal de c1",
+   "valeur_Y": "D13 tete_elidee « fantastiques » (« représentations fantastiques »)",
+   "valeur_premiere": "D1 « surréalistes, fantastiques » (deux adjectifs)",
+   "decision": "D13 tete_elidee",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« représentations surréalistes, fantastiques » : « fantastiques », adjectif au féminin pluriel, sans nom"
+    }
+   ],
+   "motif": "« fantastiques » s'accorde avec « représentations » : ce n'est pas un nom (X l'écrit lex:fantastique). 3.11 : un segment réduit à son modificateur, tête élidée. Φ est le même qu'avec deux adjectifs synonymes.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction : union lex:surréalité | lex:fantastique, ou un genre",
+   "valeur_Y": "union de trois types composés",
+   "valeur_premiere": "disjonction : lex:surréalité, ou un genre (union)",
+   "decision": "union de trois types composés",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« natural forms in stones, wood, clouds, etc. interpreted as representations » : des choses figurées",
+     "notation": "29D"
+    }
+   ],
+   "motif": "Conséquence des deux points de construction.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première relevait un D7 et un second D1 ; les enfants écartent le genre (4.1), et la tête élidée n'emploie pas deux fois la même virgule."
+ },
+ "fiche_adjugee": "adjugees/0f687859.json",
+ "regles_creees": []
+}

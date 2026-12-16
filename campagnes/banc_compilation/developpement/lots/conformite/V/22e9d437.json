@@ -1,0 +1,30 @@
+{
+  "id": "22e9d437",
+  "notation": "11HH(MYRRHOPHORES)83",
+  "langue": "en",
+  "annotateur": "V",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "posthumous deeds, appearances",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e6 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    },
+    {
+      "id": "c3",
+      "lecture": "l2",
+      "etendue": "posthumous deeds, appearances",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e5 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes sur e6 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes. | c3 (enumeration, lecture l2) : union de 2 termes sur e5 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+}

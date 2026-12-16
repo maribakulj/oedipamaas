@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ab15a4a3",
+  "notation": "71E5284",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "the trick of the Gibeonites is found out; Joshua decrees that thenceforth they must be the servants of the Israelites, they must cut wood and carry water",
+   "description": "point-virgule entre deux propositions : deux événements d'un même épisode, cumulés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » entre deux propositions, chacune avec son sujet"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« la ruse des Gabaonites est découverte; Josué ordonne que … »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« Joshua decrees that … » : discours rapporté ; son contenu n'est pas figuré, donc ses D1 (« and ») et D4 (« servants of the Israelites ») ne sont pas relevés (2.1, 5.6) : doute"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la ruse des Gabaonites est découverte ; Josué décrète une servitude des Gabaonites (contenu non figuré)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Gibeonites",
+      "sorte": "entite",
+      "nom": "GIBEONITES"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "trick",
+      "predicat": "lex:trick"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "trick of the Gibeonites",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "found out",
+      "predicat": "lex:find_out"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "is found out",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Joshua",
+      "sorte": "individu",
+      "nom": "JOSHUA"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "decrees",
+      "predicat": "lex:decree"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Joshua decrees",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e6"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "thenceforth they must be the servants of the Israelites, they must cut wood and carry water",
+      "sorte": "concept",
+      "type": "lex:thenceforth_they_must_be_the_servants_of_the_israelites_they_must_cut_wood_and_carry_water"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "decrees that",
+      "evenement": "e7",
+      "role": "theme",
+      "participant": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['GIBEONITES']), evenement(v(e2), trick), role(v(e2), agent, v(e1)), evenement(v(e4), find_out), role(v(e4), patient, v(e2)), nom(v(e6), ['JOSHUA']), evenement(v(e7), decree), role(v(e7), agent, v(e6)), type(v(e9), thenceforth_they_must_be_the_servants_of_the_israelites_they_must_cut_wood_and_carry_water), role(v(e7), theme, v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le contenu de « decrees that … » est un discours rapporté : un concept non figuré (5.6), donc je ne relève pas ses déclencheurs internes (« and », « servants of the Israelites ») ; doute important. Le « ; » est relevé en D1 `autre`. « Gibeonites » : nom de groupe (majuscule dans les deux langues, 5.3). La ruse est dans le parent, Josué dans toutes les sœurs : non distinctifs."
+}

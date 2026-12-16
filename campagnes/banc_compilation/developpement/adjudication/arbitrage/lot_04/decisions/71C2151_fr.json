@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C2151",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/7c9d05ae.json",
+    "empreinte": "9b46538901e538e2f6f7b51380132a2d2c417fee81789a70369eb3b47c2288c8"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/7c9d05ae/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/7c9d05ae/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle lieu de « se promener » pour les champs",
+      "valeur_Y": "relation lex:dans d'Isaac vers les champs",
+      "valeur_premiere": "relation lex:dans d'Isaac vers les champs",
+      "decision": "relation lex:dans (R-3)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Isaac, se promenant dans les champs » : un complément de lieu introduit par « dans »"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu introduit par une préposition s'écrit par une relation de la figure vers le lieu, non par le rôle lieu.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7c9d05ae.json",
+  "regles_creees": []
+}

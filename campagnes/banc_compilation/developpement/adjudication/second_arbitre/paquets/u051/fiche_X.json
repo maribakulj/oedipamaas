@@ -1,0 +1,426 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21d3c13e",
+  "notation": "98B(SABINUS, J.)61",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Julius Sabinus, le chef batave, est traîné devant Vespasien; sa femme Éponine essaie en vain d'exciter la pitié de l'empereur en lui montrant leurs jumeaux",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(SABINUS, J.)61 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« souffrance, mésaventures de Julius Sabinus » : la rubrique parente, dont la scène est un cas",
+     "notation": "98B(SABINUS, J.)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "Julius Sabinus, le chef batave, est traîné devant Vespasien; sa femme Éponine essaie en vain d'exciter la pitié de l'empereur en lui montrant leurs jumeaux",
+   "description": "point-virgule entre deux propositions : deux événements d'une même scène, tous deux exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » entre deux propositions à verbe"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Julius Sabinus, le chef batave, est traîné devant Vespasien",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe passif dont les participants sont deux figures, Julius Sabinus et Vespasien"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "sa femme Éponine essaie en vain d'exciter la pitié de l'empereur en lui montrant leurs jumeaux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbes « essaie d'exciter » et « montrant » : Éponine, l'empereur et leurs jumeaux (figures)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "sa femme",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sa » a pour antécédent « Julius Sabinus »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c6",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "leurs jumeaux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« leurs » : Julius Sabinus et Éponine"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(SABINUS, J.)6",
+   "mots": "souffrance, mésaventures",
+   "description": "la rubrique des souffrances et mésaventures ; la scène en est un cas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Julius Sabinus, chef batave, est traîné devant Vespasien ; sa femme Éponine tente en vain d'émouvoir l'empereur en lui montrant leurs jumeaux",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e30"
+      ],
+      "limite": "L5",
+      "description": "le lien de moyen entre deux événements (gérondif « en … montrant ») n'a pas de rôle dans le langage"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Julius Sabinus",
+      "sorte": "individu",
+      "nom": [
+       "SABINUS J.",
+       "JULIUS SABINUS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "chef",
+      "porte_sur": "e1",
+      "type": "lex:chef"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "batave",
+      "porte_sur": "e1",
+      "propriete": "lex:batave"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Vespasien",
+      "sorte": "individu",
+      "nom": [
+       "VESPASIEN"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "empereur",
+      "porte_sur": "e4",
+      "type": "lex:empereur"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "traîné",
+      "predicat": "lex:traîner"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "traîné",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "devant",
+      "de": "e1",
+      "relation": "lex:devant",
+      "vers": "e4"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "devant",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Éponine",
+      "sorte": "individu",
+      "nom": [
+       "EPONINE"
+      ]
+     },
+     {
+      "id": "e11",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "femme",
+      "porte_sur": "e10",
+      "type": "lex:femme"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "sa",
+      "de": "e10",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "sa femme",
+      "entre": [
+       "e10",
+       "e1"
+      ]
+     },
+     {
+      "id": "e14",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "essaie en vain d'exciter",
+      "predicat": "lex:essayer_d_exciter"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "essaie",
+      "evenement": "e14",
+      "role": "agent",
+      "participant": "e10"
+     },
+     {
+      "id": "e16",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "en vain",
+      "porte_sur": "e14",
+      "propriete": "lex:en_vain"
+     },
+     {
+      "id": "e17",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "pitié",
+      "sorte": "concept",
+      "type": "lex:pitié"
+     },
+     {
+      "id": "e18",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "la pitié",
+      "evenement": "e14",
+      "role": "patient",
+      "participant": "e17"
+     },
+     {
+      "id": "e19",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de l'empereur",
+      "de": "e17",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "id": "e20",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "montrant",
+      "predicat": "lex:montrer"
+     },
+     {
+      "id": "e21",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "montrant",
+      "evenement": "e20",
+      "role": "agent",
+      "participant": "e10"
+     },
+     {
+      "id": "e22",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "lui",
+      "evenement": "e20",
+      "role": "destinataire",
+      "participant": "e4"
+     },
+     {
+      "id": "e23",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "jumeaux",
+      "sorte": "entite",
+      "type": "lex:jumeau"
+     },
+     {
+      "id": "e24",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "leurs jumeaux",
+      "evenement": "e20",
+      "role": "patient",
+      "participant": "e23"
+     },
+     {
+      "id": "e25",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "leurs",
+      "de": "e23",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e26",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "leurs",
+      "de": "e23",
+      "relation": "lex:de",
+      "vers": "e10"
+     },
+     {
+      "id": "e27",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "leurs",
+      "entre": [
+       "e23",
+       "e1"
+      ]
+     },
+     {
+      "id": "e28",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "leurs",
+      "entre": [
+       "e23",
+       "e10"
+      ]
+     },
+     {
+      "id": "e29",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "lui",
+      "entre": [
+       "e10",
+       "e4"
+      ]
+     },
+     {
+      "id": "e30",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "en lui montrant",
+      "description": "moyen : l'acte de montrer est le moyen d'essayer d'exciter la pitié (gérondif)",
+      "porte_sur": [
+       "e14",
+       "e20"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« l'empereur » désigne un autre personnage que Vespasien",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "article défini : « l'empereur » reprend un référent déjà nommé, et Vespasien est le seul empereur du libellé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Vespasien (empereur) », « empereur »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Clé « SABINUS, J. » écrite « SABINUS J. » (virgule refusée). « ; » : D1 `autre` (doute, comme 11H(BENEDICT)531). « la pitié de l'empereur » : traité comme nom d'état, sans D4 ; « devant » en relation. Le gérondif « en … montrant » donne un élément `autre` (L5)."
+}

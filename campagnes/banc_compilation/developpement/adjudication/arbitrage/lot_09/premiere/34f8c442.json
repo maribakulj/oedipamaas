@@ -1,0 +1,131 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "34f8c442",
+  "notation": "47B1823",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres métiers",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« brasseur », « distillateur d'eau de vie » : les métiers que la notation ne couvre pas",
+     "notation": "47B1821"
+    },
+    {
+     "source": "parent",
+     "citation": "« métiers ~ boissons »",
+     "notation": "47B182"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "autres métiers ~ boissons",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« métiers ~ boissons » : le même « ~ »",
+     "notation": "47B182"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métiers autres que ceux des sœurs (brasseur, distillateur), sous l'aspect des boissons",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:métier",
+      "marque": "non_distinctif",
+      "mots": "métiers"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les métiers des sœurs : 47B1821 (brasseur), 47B1822 (distillateur d'eau de vie)",
+      "marque": "difference",
+      "mots": "autres"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:boisson",
+      "marque": "non_distinctif",
+      "mots": "boissons"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« autres » : ce que ne couvrent pas les sœurs"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : les métiers sous l'aspect des boissons"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D11 « autres métiers » (autres) et D9 (aspect). « métiers ~ boissons » vient du parent : non distinctif ; seul le résidu distingue. Lecture non représentable par la règle fixe (theme L1, residu L4)."
+}

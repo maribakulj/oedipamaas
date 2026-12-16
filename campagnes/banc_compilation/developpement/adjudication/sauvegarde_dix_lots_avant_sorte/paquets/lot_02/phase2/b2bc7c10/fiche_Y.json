@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b2bc7c10",
+  "notation": "11HH(CECILIA)0",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Cécile de Rome, vierge et martyre, attributs possibles : faucon, instruments de musique, orgue, couronne de roses et de lis - groupe de saintes",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(CECILIA)0 : un nom entre parenthèses suivi du suffixe 0"
+    },
+    {
+     "source": "parent",
+     "citation": "11HH(CECILIA)",
+     "notation": "« Cécile de Rome, vierge et martyre, attributs possibles : … » : le libellé reprend le parent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "vierge et martyre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités de Cécile, en apposition"
+    },
+    {
+     "source": "parent",
+     "citation": "11HH(CECILIA)",
+     "notation": "le même « vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(CECILIA)",
+   "mots": "Cécile de Rome, vierge et martyre, attributs possibles : …",
+   "description": "le parent est le libellé de la sainte ; le libellé le reprend entièrement"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "sainte Cécile de Rome, vierge et martyre, représentée dans un groupe de saintes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "CECILIA",
+       "CECILE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Cécile"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ROME",
+      "marque": "non_distinctif",
+      "mots": "Rome"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:vierge",
+        "lex:martyre"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "vierge et martyre"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:sainte",
+      "marque": "non_distinctif",
+      "mots": "saintes"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:groupe",
+      "marque": "difference",
+      "mots": "groupe"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "groupe de saintes"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "faucon, instruments de musique, orgue, couronne de roses et de lis",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "« groupe de saintes » lu comme mot de rubrique : lien « au sujet de » entre la sainte et le groupe"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D8 et D1 (épithètes). « groupe de saintes » : le guide ne dit pas si « groupe » est un mot de rubrique ; je l'écris en theme (L1), « saintes » étant le générique de X (4.9). Le « ... : » de « attributs possibles » n'est pas un déclencheur. « de Rome » : origine, relation vers un lieu (3.7)."
+}

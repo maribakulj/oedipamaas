@@ -1,0 +1,83 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "079594c9",
+  "notation": "48CC73512",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "clarinet, bassoon, oboe, shawm",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« clarinette, basson, hautbois, chalumeau » : quatre termes aussi ; pas de mot-clé ; ni « or » ni « i.e. » (3.2)"
+    },
+    {
+     "source": "libelle",
+     "citation": "des noms nus, espèces d'instruments à vent"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une clarinette, un basson, un hautbois ou un chalumeau, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:clarinet",
+        "lex:bassoon",
+        "lex:oboe",
+        "lex:shawm"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "clarinet, bassoon, oboe, shawm"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:door",
+      "marque": "non_distinctif",
+      "mots": "doors"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:out_of",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "out of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x), clarinet), type(v(x), bassoon), type(v(x), oboe), type(v(x), shawm)]), type(v(d), door), relation(v(x), out_of, v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées : les instruments viennent de 48C73512, « out of doors » de 48CC7351, qui rattache le plein air aux instruments ; tout est non distinctif (§ 6). « out of doors » : cadre de lieu sans verbe, relation lex:out_of vers un référent de lieu (5.6). Énumération par la règle du 3.2 ; aucune source n'exclut la lecture conjonctive, mais aucune ne la suggère."
+}

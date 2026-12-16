@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "44B23",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/c2a9c884.json",
+    "empreinte": "87d10596bd5d6fbeeec144f69b9c2cf0deaa784f6fbf2e60a16d79ca597e696a"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/c2a9c884/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/c2a9c884/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte entite",
+      "valeur_Y": "e1 sorte individu",
+      "valeur_premiere": "entite",
+      "decision": "entite (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« corps municipal » : un corps est un nom collectif (un groupe de personnes)"
+        }
+      ],
+      "motif": "Point de sorte (O-8). 5.13 : « entite pour un pluriel, un nom collectif (« army », « armée ») ou un groupe nommé ». Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c2a9c884.json",
+  "regles_creees": []
+}

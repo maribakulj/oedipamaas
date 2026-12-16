@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G3(PINE)",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/b88489c2.json",
+    "empreinte": "e88b493eb337694280c92ef63469d2e043dab7bb185f1ba78583cede6f5a4014"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/b88489c2/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/b88489c2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte individu",
+      "valeur_Y": "e1 sorte entite",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« arbres : pin » : la catégorie au pluriel de gabarit, l'espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : le référent prend la sorte du mot de l'espèce, ici singulier : individu.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/b88489c2.json",
+  "regles_creees": []
+}

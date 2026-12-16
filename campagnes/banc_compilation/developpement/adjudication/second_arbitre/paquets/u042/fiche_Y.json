@@ -1,0 +1,179 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "28dfa2c2",
+  "notation": "33C9",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "l'Amour : 'Frau Minne' et autres allégories",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« : » suivi d'espèces de ce qui précède"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Frau Minne' et autres allégories",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« 'Frau Minne' and other allegories » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres allégories",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » : les allégories autres que Frau Minne"
+    },
+    {
+     "source": "enfants",
+     "citation": "33C91 « l'Amour personnifié » : d'autres figures de l'Amour",
+     "notation": "33C91"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » est relatif à « Frau Minne », non aux sœurs : lecture du guide (4.5) forcée"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "33C",
+   "mots": "relations entre les sexes",
+   "description": "le domaine des relations entre les sexes, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Amour figuré comme Frau Minne ou comme une autre allégorie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:amour",
+      "mots": "l'Amour"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "FRAU MINNE"
+      ],
+      "mots": "Frau Minne"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:allégorie",
+      "mots": "allégories"
+     },
+     {
+      "id": "e4",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e3"
+      ],
+      "sauf": "Frau Minne",
+      "mots": "autres allégories"
+     },
+     {
+      "id": "e5",
+      "nature": "meme",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": ":"
+     },
+     {
+      "id": "e6",
+      "nature": "meme",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "mots": ":"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e5"
+       ],
+       [
+        "e3",
+        "e4",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Trois déclencheurs : D9 `categorie`, D1 (énumération : Frau Minne ou autres), D11 « autres ». Le « autres » est relatif à Frau Minne, non aux sœurs : le guide ne le prévoit pas ; je l'écris en `residu` (classe : allégories ; sauf Frau Minne). Un nom (guillemets) et un type en alternative : deux référents rejoints au référent « l'Amour » par `meme`, en disjonction (5.13, faute d'autre écriture)."
+}

@@ -1,0 +1,721 @@
+[
+ {
+  "id": "e43b2368",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "ring = téléphoner est un sens du mot ; ici on sonne une clochette à main"
+ },
+ {
+  "id": "01eafd1d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bague (bijou) est un sens de ring ; ici cercle de flammes"
+ },
+ {
+  "id": "019419bb",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "side = camp/parti est un sens ; ici côte à côte"
+ },
+ {
+  "id": "be6e1437",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "in song = en chantant, acte de chanter"
+ },
+ {
+  "id": "ccf6c049",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "rain figuré (pluie de balles) est un sens ; ici pluie réelle"
+ },
+ {
+  "id": "045d928c",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "push = déplacer avec force, correspond à pousser les barres"
+ },
+ {
+  "id": "e6000e25",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "hand = extrémité du membre supérieur"
+ },
+ {
+  "id": "9c73a767",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "side = face extérieure d'un objet ; ici side by side (côte à côte)"
+ },
+ {
+  "id": "7c574d14",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "shape = forme ; take shape = prendre forme"
+ },
+ {
+  "id": "4f967615",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "family = unité sociale vivant ensemble"
+ },
+ {
+  "id": "819ddfbe",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "desk = bureau (meuble)"
+ },
+ {
+  "id": "816d1520",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "gloss générique 'body covering of a living animal' convient à la peau humaine, mais les lemmes hide/pelt visent l'animal"
+ },
+ {
+  "id": "08c3e081",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = contenir ; ici tenir à la main un attribut"
+ },
+ {
+  "id": "e02f58ed",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cut = coup de tennis ; ici verbe cuts off (cadrage)"
+ },
+ {
+  "id": "bd2abab5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "lie = mentir ; ici être couché"
+ },
+ {
+  "id": "497055c2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "house = direction d'une maison de jeu ; ici maison d'habitation"
+ },
+ {
+  "id": "e0b50cb8",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "land = domaine/propriété ; ici terrain mesuré par un arpenteur"
+ },
+ {
+  "id": "310b05bb",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = contenir ; ici tenir dans la paume (sens de maintien)"
+ },
+ {
+  "id": "5ec94288",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "patient = rôle sémantique ; ici malade"
+ },
+ {
+  "id": "d3801e87",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "yard = gare de triage ; ici cour"
+ },
+ {
+  "id": "812e0902",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bolt = culasse mobile ; ici verbe, le cheval s'emballe"
+ },
+ {
+  "id": "8fbd6082",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "briar = Smilax américain précis ; ici ronces en général"
+ },
+ {
+  "id": "42f5f760",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bear = être enceinte ; ici porter une inscription"
+ },
+ {
+  "id": "ac3a9092",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cross = hybride ; ici croix"
+ },
+ {
+  "id": "8f9cea17",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "rest = être au repos, mains posées"
+ },
+ {
+  "id": "b7499346",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "beard = barbe de plante ; ici barbe d'homme"
+ },
+ {
+  "id": "33b43dcc",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "way = voie menant à un lieu ; 'on the way' = en chemin, emploi idiomatique proche mais pas identique"
+ },
+ {
+  "id": "1bed30ea",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "frame = manche de baseball ; ici cadre"
+ },
+ {
+  "id": "d985f5b7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "snow = neige couvrant le sol"
+ },
+ {
+  "id": "1ac2a2ed",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "side = parti dans un débat ; ici côte à côte"
+ },
+ {
+  "id": "074e0141",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "judge = expert estimant la valeur ; ici magistrat"
+ },
+ {
+  "id": "3a2a96f7",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "stall = box d'écurie ; ici étal de marché"
+ },
+ {
+  "id": "d977ab26",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "bone = tissu osseux ; ici os comme organe (thigh-bone), voisin mais distinct"
+ },
+ {
+  "id": "ed960292",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "band = bague d'oiseau ; ici troupe"
+ },
+ {
+  "id": "ebbb36f1",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "church = confession ; ici édifice"
+ },
+ {
+  "id": "ae95e39d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "figure = personnage célèbre ; ici figure représentée"
+ },
+ {
+  "id": "e485e6f3",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "room = pièce d'un bâtiment"
+ },
+ {
+  "id": "66cea5c3",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "foot = pied métrique ; ici pied du chasseur"
+ },
+ {
+  "id": "99219174",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "watch = regarder attentivement"
+ },
+ {
+  "id": "39af0cdb",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "head = peau de tambour ; ici tête"
+ },
+ {
+  "id": "d048857c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "briar = pipe en bruyère ; ici ronces"
+ },
+ {
+  "id": "031b1f2c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "gap = col de montagne ; ici fente de la lèvre"
+ },
+ {
+  "id": "c907f10c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hand = joueur de bridge ; ici main"
+ },
+ {
+  "id": "2a6367ff",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = contenir ; ici tenir un livre"
+ },
+ {
+  "id": "4ea1e62a",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "yard = gare de triage ; ici cour de tannerie"
+ },
+ {
+  "id": "7bcb9f12",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "serpent = pièce d'artifice ; ici grand serpent"
+ },
+ {
+  "id": "50eb6d5d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = organiser (une réception) ; ici tenir un rouleau"
+ },
+ {
+  "id": "e51e796d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "sheet = écoute (cordage) ; ici feuille de papier"
+ },
+ {
+  "id": "7b7bc2cf",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "wall = couche enveloppant un espace (paroi de cylindre) ; ici mur de bâtiment"
+ },
+ {
+  "id": "3c170631",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "place = rang dans une liste ; ici lieu (high places)"
+ },
+ {
+  "id": "16bf5c99",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "spread = répandre largement ; 'spread their protection over' est proche (étendre) mais le sens vise la distribution"
+ },
+ {
+  "id": "3df64547",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "hand = extrémité du membre, mains au sol"
+ },
+ {
+  "id": "1c0adc54",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "shepherd = pasteur ecclésiastique ; ici berger"
+ },
+ {
+  "id": "3b2a88da",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = contenir ; ici tenir une épée"
+ },
+ {
+  "id": "0265e706",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bowl = boule de bowling ; ici récipient"
+ },
+ {
+  "id": "b2b66c90",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "year = période de 365 jours"
+ },
+ {
+  "id": "a9ebbda8",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = supporter l'alcool ; ici tenir un rouleau"
+ },
+ {
+  "id": "ff999df1",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bed = gisement/couche ; ici lit"
+ },
+ {
+  "id": "5351c447",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "wire = fil métallique"
+ },
+ {
+  "id": "04cb23ab",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = contenir ; ici tenir une longe"
+ },
+ {
+  "id": "364f8d00",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "help = améliorer l'état ; ici aider à s'habiller"
+ },
+ {
+  "id": "e250759b",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "house = public d'un théâtre ; ici maison"
+ },
+ {
+  "id": "6a53e5ad",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "yard = terrain clos associé à des bâtiments (cour d'atelier)"
+ },
+ {
+  "id": "6b20afdf",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "city = ville"
+ },
+ {
+  "id": "5917d290",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "king = pièce d'échecs ; ici roi"
+ },
+ {
+  "id": "c889bd52",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "boar = porc mâle non castré (domestique) ; ici sanglier, le sens englobe peut-être mal le sauvage"
+ },
+ {
+  "id": "367f3dc9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = retenir son souffle ; ici tenir une palme"
+ },
+ {
+  "id": "63d5eb11",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "litany = prière en invocations (litanies de la Vierge)"
+ },
+ {
+  "id": "b111b054",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "eye = attention ; ici bird's-eye, œil de l'oiseau (vue)"
+ },
+ {
+  "id": "83c0413e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "cable = gros câble"
+ },
+ {
+  "id": "a8f21d70",
+  "e1": "non",
+  "justification": "Villa = Pancho Villa, nom propre"
+ },
+ {
+  "id": "1ed3c73a",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "screen = écran de projection ; ici paravent"
+ },
+ {
+  "id": "339b66ac",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "throat = ouverture de chaussure ; ici gorge"
+ },
+ {
+  "id": "a5a490d0",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "year = période de 365 jours"
+ },
+ {
+  "id": "2c40901d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "habit = coutume ; ici habit religieux"
+ },
+ {
+  "id": "e0466ae6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "camp = colonie de vacances ; ici campement"
+ },
+ {
+  "id": "2cb8790d",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "sword = épée"
+ },
+ {
+  "id": "59ca9240",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "rise nom (émanation) ; ici verbe se lever"
+ },
+ {
+  "id": "c23c3a64",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "trap = bunker de golf ; ici nasse"
+ },
+ {
+  "id": "245f0a29",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "wagon = break ; ici chariot"
+ },
+ {
+  "id": "375988a2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "side = pente ; ici côte à côte"
+ },
+ {
+  "id": "800654f0",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "sheet = vaste étendue ; ici feuille de papier"
+ },
+ {
+  "id": "c93b9d2c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "give = consacrer (give thought to) ; ici donner sa main"
+ },
+ {
+  "id": "80aff046",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "edge = arête vive entre deux surfaces ; ici bord de l'étang"
+ },
+ {
+  "id": "9762399c",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "temple = édifice cultuel"
+ },
+ {
+  "id": "465dd9fc",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "vision = image mentale vive, vision d'un moine endormi"
+ },
+ {
+  "id": "5c2ab899",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "count = prendre en considération ; ici dénombrer"
+ },
+ {
+  "id": "6f9a13a6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "rim = jante ; ici bord du bouclier"
+ },
+ {
+  "id": "ab9ea39c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "sideboard = panneau latéral de lit ; ici buffet"
+ },
+ {
+  "id": "c8d7c6fd",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hand = jeu de cartes ; ici mains"
+ },
+ {
+  "id": "985ad578",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "strike = heurter, la foudre frappe"
+ },
+ {
+  "id": "6427109c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "wall = paroi anatomique ; ici muret"
+ },
+ {
+  "id": "53b27916",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "drive = avenue pittoresque plantée ; ici allée gravillonnée devant la maison"
+ },
+ {
+  "id": "3158aa24",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "wall = cloison/mur enclos une zone"
+ },
+ {
+  "id": "bf904914",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "shield = protection générique ; bouclier est un sens plus précis qui est probablement visé, mais la glose générique couvre le cas"
+ },
+ {
+  "id": "79fe3750",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "carry = être enceinte ; ici porter sur soi"
+ },
+ {
+  "id": "86d37c7b",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "question = motion d'assemblée ; ici question posée"
+ },
+ {
+  "id": "bbc34dd1",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hand = applaudissements ; ici main"
+ },
+ {
+  "id": "0832e27f",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "cell = cellule de moine ou nonne"
+ },
+ {
+  "id": "aed9fd50",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "spread = disperser largement ; ici étendre à plat"
+ },
+ {
+  "id": "1c454d94",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "man = compagnon d'une femme ; ici homme"
+ },
+ {
+  "id": "daf34d3b",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "rock = musique rock ; ici rocher"
+ },
+ {
+  "id": "61397c1a",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "family = association de personnes ; ici famille au sens propre"
+ },
+ {
+  "id": "053233fe",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "stable = bâtiment de ferme pour animaux"
+ },
+ {
+  "id": "8e5dd64b",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "wall = mur"
+ },
+ {
+  "id": "34263863",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "part = partie d'un ensemble"
+ },
+ {
+  "id": "faeacb36",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bowl = boule de jeu ; ici récipient"
+ },
+ {
+  "id": "3746b736",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "hand = main"
+ },
+ {
+  "id": "54a1ab41",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "carry = être enceinte ; ici porter l'arche"
+ },
+ {
+  "id": "b9c87cc9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "crab = coup d'aviron raté ; ici crabe"
+ },
+ {
+  "id": "0af32649",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "head = individu ; ici tête"
+ },
+ {
+  "id": "9ffc25e4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hold = supporter l'alcool ; ici tenir une épée"
+ },
+ {
+  "id": "c7f076b3",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "bulb = partie arrondie d'un instrument, ampoule du sablier"
+ },
+ {
+  "id": "2bc7b614",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "foot = pied métrique ; ici pied"
+ },
+ {
+  "id": "cbd0a996",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "take = interpréter ; ici take leave (prendre congé)"
+ },
+ {
+  "id": "d9ad1fb4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "machine = organisation (war machine) ; ici appareil"
+ },
+ {
+  "id": "56f3a717",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cell = téléphone portable ; ici cellule de religieuse"
+ },
+ {
+  "id": "64464883",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "side = côté d'une figure plane ; ici côte à côte"
+ },
+ {
+  "id": "572e4787",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "hand = joueur de bridge ; ici main offerte en mariage"
+ },
+ {
+  "id": "72f91adf",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "ring = sonner (cloche)"
+ }
+]

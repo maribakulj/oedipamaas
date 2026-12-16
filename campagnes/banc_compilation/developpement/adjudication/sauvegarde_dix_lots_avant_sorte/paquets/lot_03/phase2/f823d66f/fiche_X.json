@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f823d66f",
+  "notation": "71F215",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "les hommes de Gédéon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure après un nom qui n'est pas un nom d'action (D4)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Gideon's men » : génitif"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Juges 7:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "livre + numéros entre parenthèses après un intitulé : renvoi, hors de Φ"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Juges 07 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F21",
+   "mots": "~ le livre des Juges",
+   "description": "la période de Gédéon dans le livre des Juges, que le libellé ne reprend que par le nom de Gédéon"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les hommes de Gédéon sont sélectionnés avant l'attaque contre les Madianites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:homme",
+      "mots": "hommes"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GEDEON",
+      "mots": "Gédéon"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de Gédéon"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "hommes de Gédéon"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:sélectionner",
+      "mots": "sélectionnés"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "les hommes de Gédéon sont sélectionnés"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:attaque",
+      "mots": "attaque"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "MADIANITES",
+      "mots": "Madianites"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "attaque contre les Madianites"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:avant",
+      "vers": "e7",
+      "mots": "avant"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), homme), nom(v(e2), ['GEDEON']), relation(v(e1), de, v(e2)), distincts(v(e1), v(e2)), evenement(v(e5), 'sélectionner'), role(v(e5), patient, v(e1)), evenement(v(e7), attaque), nom(v(e8), ['MADIANITES']), role(v(e7), patient, v(e8)), relation(v(e5), avant, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : « sélectionnés » n'a qu'une figure (le passif sans agent) et « l'attaque contre les Madianites » n'a qu'un participant nommé. « avant » : préposition de temps, pas de construction (2.1) ; j'écris une relation lex:avant entre les deux événements : à vérifier que le langage de requêtes accepte une relation entre variables d'événement."
+}

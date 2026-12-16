@@ -1,0 +1,120 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "afa32f70",
+    "notation": "45C17",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "projectiles, explosifs, etc.",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« explosif », « projectile » : deux mots-clés séparés"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« projectiles, explosives, etc. »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "projectiles, explosifs et autres du même genre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » à la fin de la liste (R-23)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "45C1",
+      "mots": "armes",
+      "description": "la classe des armes"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un projectile, un explosif, ou un autre objet du même genre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "projectiles, explosifs",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:projectile",
+                "lex:explosif"
+              ]
+            }
+          },
+          {
+            "id": "e2",
+            "nature": "autre",
+            "marque": "difference",
+            "mots": "etc.",
+            "description": "un autre objet du même genre que les projectiles et les explosifs (« etc. »)",
+            "porte_sur": []
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1"
+              ],
+              [
+                "e2"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "ou([type(v(e1), projectile), type(v(e1), explosif)])",
+        "ajout": "l'un des termes nommés (projectile ou explosif), et non un autre objet du même genre",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "autre",
+            "description": "« etc. » : un autre objet du même genre, que le langage ne peut pas nommer"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "R-23 : « etc. » fait un D13 (précision autre) ; Φ est une disjonction entre les termes nommés et un élément autre ; la lecture est représentable seulement plus forte (Q : l'un des termes nommés). Énumération par le départage (deux mots-clés). Les armes du parent ne sont pas redites."
+}

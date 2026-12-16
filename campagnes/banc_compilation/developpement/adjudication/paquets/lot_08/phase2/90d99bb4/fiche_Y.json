@@ -1,0 +1,243 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "90d99bb4",
+  "notation": "11HH(PERPETUA & FELICITAS)61",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St. Perpetua and St. Felicitas are thrown before a wild bull in the arena",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(PERPETUA & FELICITAS)61 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« martyrdom, suffering, misfortune, death of female saint » : la rubrique parente",
+     "notation": "11HH(PERPETUA & FELICITAS)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "St. Perpetua and St. Felicitas",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres de saintes distinctes"
+    },
+    {
+     "source": "parent",
+     "citation": "« the martyrs Perpetua and Felicitas (Felicity) of Carthage » : le couple est dans le parent",
+     "notation": "11HH(PERPETUA & FELICITAS)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "St. Perpetua and St. Felicitas are thrown before a wild bull",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe passif dont les participants sont deux saintes et un taureau (animal)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(PERPETUA & FELICITAS)6",
+   "mots": "martyrdom, suffering, misfortune, death of female saint",
+   "description": "la rubrique du martyre et de la mort de la sainte ; la scène en est un cas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "sainte Perpétue et sainte Félicité sont jetées devant un taureau sauvage dans l'arène",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(p),['PERPETUA']), type(v(p),saint), nom(v(f),['FELICITAS']), type(v(f),saint), distincts(v(p),v(f)), evenement(v(e),throw), role(v(e),patient,v(p)), role(v(e),patient,v(f)), type(v(b),bull), propriete(v(b),wild), relation(v(p),before,v(b)), relation(v(f),before,v(b)), distincts(v(p),v(b)), distincts(v(f),v(b)), type(v(a),arena), role(v(e),lieu,v(a))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Perpetua",
+      "sorte": "individu",
+      "nom": [
+       "PERPETUA"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Felicitas",
+      "sorte": "individu",
+      "nom": [
+       "FELICITAS"
+      ]
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St. Felicitas",
+      "porte_sur": "e3",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "and",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "thrown",
+      "predicat": "lex:throw"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "thrown",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "thrown",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "bull",
+      "sorte": "individu",
+      "type": "lex:bull"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "wild",
+      "porte_sur": "e9",
+      "propriete": "lex:wild"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "before",
+      "de": "e1",
+      "relation": "lex:before",
+      "vers": "e9"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "before",
+      "de": "e3",
+      "relation": "lex:before",
+      "vers": "e9"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "before",
+      "entre": [
+       "e1",
+       "e9"
+      ]
+     },
+     {
+      "id": "e14",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "before",
+      "entre": [
+       "e3",
+       "e9"
+      ]
+     },
+     {
+      "id": "e15",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "arena",
+      "sorte": "individu",
+      "type": "lex:arena"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "in the arena",
+      "evenement": "e6",
+      "role": "lieu",
+      "participant": "e15"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Clé « PERPETUA & FELICITAS » non écrite (« & » refusé, deux figures). Le taureau est une figure (animal) : D2 relevé ; son rôle n'a pas d'équivalent dans la liste fermée, d'où `lex:before` (relation des saintes vers le taureau). L'arène : rôle lieu."
+}

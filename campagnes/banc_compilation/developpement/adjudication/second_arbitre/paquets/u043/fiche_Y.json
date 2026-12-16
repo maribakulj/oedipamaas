@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c1b4962d",
+  "notation": "73C7476",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Matthew 10:34-36; Luke 12:51-53)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des livres suivis de numéros entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Matthew 10 », « Luke 12 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C747",
+   "mots": "sayings of Christ ~ himself or his purpose in coming on earth (part I)",
+   "description": "les paroles du Christ sur lui-même ou le but de sa venue"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le Christ apporte la division sur la terre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "mots": "Christ"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:bring",
+      "mots": "brings"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Christ brings"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:division",
+      "mots": "division"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "brings division"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:earth",
+      "mots": "earth"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "lieu",
+      "participant": "e6",
+      "mots": "on earth"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['CHRIST']), evenement(v(e2), bring), role(v(e2), agent, v(e1)), type(v(e4), division), role(v(e2), patient, v(e4)), type(v(e6), earth), role(v(e2), lieu, v(e6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un seul D6 (deux renvois, le point-virgule est dans la partie exclue). Pas de D2 : la division n'est pas une figure. « on earth » : le lieu de l'événement (rôle lieu), repris du parent : non distinctif. La nature de « paroles du Christ » est dans le parent."
+}

@@ -1,0 +1,160 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f823d66f",
+  "notation": "71F215",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "les hommes de Gédéon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure, tête « hommes » (pas un nom d'action)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Juges 7:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Juges 07 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F21",
+   "mots": "la période de Gédéon (Jeroubbaal) ~ le livre des Juges",
+   "description": "le parent situe l'épisode dans la période de Gédéon et le livre des Juges ; non repris"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les hommes de Gédéon sont sélectionnés avant l'attaque contre les Madianites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:homme",
+      "mots": "hommes",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GEDEON",
+      "mots": "Gédéon",
+      "id": "e2"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de",
+      "id": "e3"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "de Gédéon",
+      "id": "e4"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:sélectionner",
+      "mots": "sélectionnés",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "sont sélectionnés",
+      "id": "e6"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:attaque",
+      "mots": "attaque",
+      "id": "e7"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "MADIANITES",
+      "mots": "Madianites",
+      "id": "e8"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:contre",
+      "vers": "e8",
+      "mots": "contre",
+      "id": "e9"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:avant",
+      "vers": "e7",
+      "mots": "avant",
+      "id": "e10"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), homme), nom(v(e2), ['GEDEON']), relation(v(e1), de, v(e2)), distincts(v(e1), v(e2)), evenement(v(e5), 'sélectionner'), role(v(e5), patient, v(e1)), evenement(v(e7), attaque), nom(v(e8), ['MADIANITES']), relation(v(e7), contre, v(e8)), relation(v(e5), avant, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Le renvoi est un D6 hors de Φ. Pas de D2 : « sélectionnés » n'a que les hommes ; « attaque contre les Madianites » n'a qu'un participant nommé. « avant » (préposition de temps) : relation d'événement à événement, sans construction. Gédéon est dans le parent : non distinctif."
+}

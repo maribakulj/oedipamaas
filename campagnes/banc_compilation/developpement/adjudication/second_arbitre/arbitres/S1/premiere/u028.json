@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3860801",
+  "notation": "11H(IGNATIUS)",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints",
+   "description": "la classe des saints, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ignace (de Loyola), fondateur de l'ordre des Jésuites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "IGNATIUS",
+      "marque": "difference",
+      "mots": "Ignatius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "marque": "difference",
+      "mots": "founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "JESUIT ORDER",
+      "marque": "difference",
+      "mots": "Jesuit Order"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of the"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LOYOLA",
+      "marque": "difference",
+      "mots": "Loyola"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "of Loyola"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book (with 'ad majorem Dei gloriam'), demon, dragon under feet, flames, flaming heart, globe, IHS monogram, skull (with crown), tears in eyes, torch",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(i), ['IGNATIUS']), type(v(i), founder), nom(v(o), ['JESUIT ORDER']), relation(v(i), of, v(o)), nom(v(l), ['LOYOLA']), relation(v(i), of, v(l))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « the founder of the Jesuit Order » est une apposition (un type sur la figure) ; « of » suivi d'une institution, non d'une figure, ne fait pas de D4 (3.7) ; « of Loyola » est une origine, relation vers un lieu, non une clé (5.3). L'ordre est un groupe nommé (majuscule, sans article indéfini, dans les deux langues). La liste des attributs possibles est facultative, sans construction. Le parent (saints) n'est pas repris : contexte. Rien n'est commun à toutes les sœurs : différence."
+}

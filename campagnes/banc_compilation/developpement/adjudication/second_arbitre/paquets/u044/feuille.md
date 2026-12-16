@@ -1,0 +1,32 @@
+### 95978174 — 98B(JUBELLIUS TAUREA, T.)68 (fr)
+
+- **Libellé (fr)** : mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat
+- **Libellé (en)** : death of T. Jubellius Taurea: he courageously kills his wife and children, and finally himself, before the tribunal of Fulvius Flaccus, to show that he prefers to die rather than benefit from the clemency of the Senate
+- **Parent(s)** :
+  - 98B(JUBELLIUS TAUREA, T.)6 — en : suffering, misfortune of T. Jubellius Taurea ; fr : souffrance, mésaventures de Jubellius Taurea
+- **Sœurs** :
+  - 98B(JUBELLIUS TAUREA, T.)69 — en : suffering, misfortune of T. Jubellius Taurea - apotheosis, deification of person from classical history ; fr : souffrance, mésaventures de Jubellius Taurea - apothéose, déification d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Flaccus (Fulvius)
+  - before
+  - child
+  - family
+  - father
+  - father and child
+  - killing
+  - senate
+  - suicide
+  - tribunal
+- **Mots-clés (fr)** :
+  - Flaccus (Fulvius)
+  - devant
+  - enfant
+  - famille
+  - père
+  - père et enfant
+  - suicide
+  - sénat
+  - tribunal
+  - tuer
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,12 @@
+ERROR: [Thread main] /home/user/oedipamaas-pref-wt/oedipamaas/socle/commande.pl:7: user:main Stack limit (3.0Gb) exceeded
+ERROR: [Thread main]   Stack sizes: local: 4Kb, global: 0.5Gb, trail: 5.6Mb
+ERROR: [Thread main]   Stack depth: 499, last-call: 95%, Choice points: 7
+ERROR: [Thread main]   In:
+ERROR: [Thread main]     [499] json:set_width_of_json_write_state(0, '<garbage_collected>', _142853348)
+ERROR: [Thread main]     [498] json:json_write_term([], current_output, '<garbage_collected>', <compound json_options/9>)
+ERROR: [Thread main]     [497] json:write_pairs_hor('<garbage_collected>', current_output, <compound json_write_state/5>, <compound json_options/9>)
+ERROR: [Thread main]     [492] json:json_write_object('<garbage_collected>', current_output, '<garbage_collected>', '<garbage_collected>')
+ERROR: [Thread main]     [490] json:write_pairs_hor('<garbage_collected>', current_output, <compound json_write_state/5>, <compound json_options/9>)
+ERROR: [Thread main] 
+ERROR: [Thread main] Use the --stack_limit=size[KMG] command line option or
+ERROR: [Thread main] ?- set_prolog_flag(stack_limit, 6_442_450_944). to double the limit.

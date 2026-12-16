@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3f2e9ca1",
+  "notation": "12F2123(TAUROBOLIA)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Taurobolia', offering a bull ~ Roman religion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« sacrificial feast (with NAME) ~ Roman religion » : même « ~ »",
+     "notation": "12F2123(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ... ~ Roman religion » : même « ~ »",
+     "notation": "12F2123(SUOVETAURILIA)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12F2123(...)",
+   "mots": "sacrificial feast (with NAME)",
+   "description": "la figure est une fête sacrificielle ; le libellé ne le dit pas, le parent le fixe"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Taurobolia, offrande d'un taureau, du point de vue de la religion romaine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "'Taurobolia'",
+      "sorte": "individu",
+      "nom": "TAUROBOLIA"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "offering",
+      "predicat": "lex:offer"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "bull",
+      "sorte": "individu",
+      "type": "lex:bull"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "a bull",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "meme",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Roman religion",
+      "sorte": "concept",
+      "type": "lex:religion"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Roman",
+      "porte_sur": "e6",
+      "propriete": "lex:roman"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 seul. La virgule glose le nom (apposition : « offering a bull » explique « 'Taurobolia' ») : pas de D1 ; une seule figure (le taureau) : pas de D2. Le nom (guillemets) et l'offrande sont le même objet : meme entre le référent nommé et l'événement (écriture à choix, doute). « ~ Roman religion » est dans le parent et la sœur : non distinctif ; la sœur offre aussi un taureau."
+}

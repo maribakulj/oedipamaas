@@ -1,0 +1,27 @@
+{
+  "id": "b10ed778",
+  "notation": "73B8",
+  "langue": "fr",
+  "annotateur": "R",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "la Sainte Famille et les représentations qui en dérivent",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/R/fiches.json"
+}

@@ -1,0 +1,175 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "634a20f8",
+    "notation": "11H(SIMON STOCK)81",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the Carmelite friar Simon Stock; possible attributes: scapular - finding, transportation of relics of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(SIMON STOCK)81 : un nom entre parenthèses suivi du suffixe 81 ; le libellé nomme Simon Stock"
+        },
+        {
+          "source": "parent",
+          "notation": "11H(SIMON STOCK)8",
+          "citation": "« … - post-mortem occurrences ~ male saint » : le gabarit où « male saint » reprend Simon Stock"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11H(SIMON STOCK)82",
+          "citation": "« … - miracles occurring during handling of relics of male saint » : de même"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "finding, transportation",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« finding » : un seul des termes coordonnés, tel quel ; « transporting » est un dérivé de l'autre terme et ne compte pas (départage du 3.2, source 2)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« découverte, translation » : deux termes aussi, ce qui ne contredit pas (3.2)"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(SIMON STOCK)8",
+      "mots": "post-mortem occurrences",
+      "description": "les événements après la mort du saint, rubrique que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la découverte ou la translation des reliques de Simon Stock, frère carme et saint (le scapulaire est un attribut possible)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SIMON STOCK",
+            "marque": "non_distinctif",
+            "mots": "Simon Stock"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:friar",
+            "marque": "non_distinctif",
+            "mots": "friar"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:carmelite",
+            "marque": "non_distinctif",
+            "mots": "Carmelite"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "saint"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:male",
+            "marque": "non_distinctif",
+            "mots": "male"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:finding",
+                "lex:transportation"
+              ]
+            },
+            "marque": "difference",
+            "mots": "finding, transportation"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:relic",
+            "marque": "difference",
+            "mots": "relics"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "of relics"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "of male saint"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "scapular",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(s), ['SIMON STOCK']), type(v(s), friar), propriete(v(s), carmelite), type(v(s), saint), propriete(v(s), male), ou([evenement(v(e), finding), evenement(v(e), transportation)]), type(v(r), relic), role(v(e), patient, v(r)), relation(v(r), of, v(s))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D8 (nom répété). « male saint » est le générique qui reprend Simon Stock (4.9) : pas de D4, un type de plus, et les reliques sont reliées à lui par lex:of. Synonymes par le mot-clé seul « finding » (3.2, le sens des mots n'entre pas) ; Φ est l'union, comme pour une énumération. Le scapulaire est facultatif. Les reliques ne sont que dans une sœur : différence."
+}

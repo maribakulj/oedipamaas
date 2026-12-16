@@ -1,0 +1,142 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b029506f",
+  "notation": "73F25211",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Andrew heals the blind Matthew (or Matthias)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« heals » : agent Andrew, patient Matthew : deux figures"
+    },
+    {
+     "source": "parent",
+     "citation": "« healings of Andrew »",
+     "notation": "73F2521"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Matthew (or Matthias)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms propres, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Matthew (St.) » et « Matthias (St.) » : deux mots-clés"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Matthieu (ou Matthias) » : la même alternative"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "André guérit l'aveugle Matthieu (ou Matthias)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:heal",
+      "marque": "non_distinctif",
+      "mots": "heals"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Andrew heals"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "MATTHEW",
+       "MATTHIAS"
+      ],
+      "marque": "difference",
+      "mots": "Matthew"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "heals the blind Matthew"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:blind",
+      "marque": "difference",
+      "mots": "blind"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "Andrew heals the blind Matthew"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ANDREW']), evenement(v(ev2), heal), role(v(ev2), agent, v(x1)), nom(v(x4), ['MATTHEW', 'MATTHIAS']), role(v(ev2), patient, v(x4)), propriete(v(x4), blind), distincts(v(x1), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Alternative de noms : un référent à deux clés (alias) dit la disjonction, comme pour les variantes (5.3) ; le guide ne dit pas ce cas. Aucune source ne tranche entre deux personnes et une seule ; l'ambiguïté est de désignation, non de structure. André et la guérison sont dans le parent : non distinctifs."
+}

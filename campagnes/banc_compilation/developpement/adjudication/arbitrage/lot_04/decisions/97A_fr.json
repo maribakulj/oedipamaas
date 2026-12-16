@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97A",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d625e9e0.json",
+    "empreinte": "0da39162f368639d5e8fb360d8da04fd96c874988fe52f58aa1b797e3db12064"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d625e9e0/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d625e9e0/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "autre e5 : « résultat de la transformation »",
+      "valeur_Y": "autre e5 : « résultat de la transformation : la métamorphose aboutit aux arbres »",
+      "valeur_premiere": "autre e5 : « résultat de la transformation : les hommes deviennent des arbres »",
+      "decision": "élément autre de description « résultat de la transformation »",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« métamorphoses d'hommes en arbres » : « en » de résultat après un nom de transformation"
+        }
+      ],
+      "motif": "Seule la description de l'élément autre diffère : même lecture. Le 5.6 fixe la description (« un élément autre de description « résultat de la transformation » ») : l'écriture de X la reprend telle quelle.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d625e9e0.json",
+  "regles_creees": []
+}

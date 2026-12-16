@@ -1,0 +1,95 @@
+{
+ "langue_du_texte": "fr",
+ "elements": [
+  {
+   "id": "5f201a4c",
+   "texte": "Une main gravée en noir et blanc, dont rien ne permet de juger la couleur de peau.",
+   "notation": "31A25",
+   "libelle_langue_du_texte": "positions et gestes des bras et des mains",
+   "libelle_en": "postures and gestures of arms and hands",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "indecidable",
+     "justification": "Une main est montrée mais aucune position ni geste n'est décrit."
+    },
+    {
+     "reponse": "juste",
+     "specificite": "trop_generale",
+     "justification": "Une main est montrée, donc dans une posture ; code plus précis (31A255) attendu"
+    }
+   ]
+  },
+  {
+   "id": "ebd13eba",
+   "texte": "Un mendiant boiteux, une jambe de bois sous le genou, s'appuie sur un bâton au coin de la rue.",
+   "notation": "31A2252",
+   "libelle_langue_du_texte": "genou",
+   "libelle_en": "knee",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "L'Etre Humain, l'Homme en général",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "l'homme, dans le sens biologique du terme",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "figure d'homme (nu); 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomie (non médicale)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parties du corps humain (sauf le squelette)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A225",
+     "libelle_langue_du_texte": "membres inférieurs",
+     "libelle_en": "legs"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "fausse",
+     "justification": "Jambe de bois sous le genou, genou non représenté en tant que tel"
+    },
+    {
+     "reponse": "juste",
+     "specificite": "adequate",
+     "justification": "La jambe de bois est sous le genou, genou nécessairement visible."
+    }
+   ]
+  }
+ ]
+}

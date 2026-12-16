@@ -1,0 +1,21 @@
+### 8735e83f — 12U(THEOSOPHY)10 (en)
+
+- **Libellé (en)** : miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized
+- **Libellé (fr)** : autres religions, cultes et doctrines : théosophie - autres religions, cultes et doctrines, personnifiés ou symbolisés
+- **Parent(s)** :
+  - 12U(THEOSOPHY)1 — en : miscellaneous religions, cults and doctrines: theosophy - conceptions and ideas visualized ; fr : autres religions, cultes et doctrines : théosophie - concepts et idées visualisés
+- **Sœurs** :
+  - 12U(THEOSOPHY)11 — en : miscellaneous religions, cults and doctrines: theosophy - general ideas ~ miscellaneous religions, cults and doctrines ; fr : autres religions, cultes et doctrines : théosophie - concepts généraux ~ autres religions, cultes et doctrines
+  - 12U(THEOSOPHY)14 — en : miscellaneous religions, cults and doctrines: theosophy - representations ~ natural phenomena ; fr : autres religions, cultes et doctrines : théosophie - représentations ~ phénomène naturel
+  - 12U(THEOSOPHY)15 — en : miscellaneous religions, cults and doctrines: theosophy - representations ~ man and his nature ; fr : autres religions, cultes et doctrines : théosophie - représentations ~ l'homme et sa nature
+  - 12U(THEOSOPHY)17 — en : miscellaneous religions, cults and doctrines: theosophy - symbolic representations ; fr : autres religions, cultes et doctrines : théosophie - représentations symboliques
+  - 12U(THEOSOPHY)18 — en : miscellaneous religions, cults and doctrines: theosophy - the underworld ; fr : autres religions, cultes et doctrines : théosophie - les enfers
+  - 12U(THEOSOPHY)19 — en : miscellaneous religions, cults and doctrines: theosophy - demons ; fr : autres religions, cultes et doctrines : théosophie - démons
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - personification
+  - symbol
+- **Mots-clés (fr)** :
+  - personnification
+  - symbole
+- **Notes** : non disponibles dans la base

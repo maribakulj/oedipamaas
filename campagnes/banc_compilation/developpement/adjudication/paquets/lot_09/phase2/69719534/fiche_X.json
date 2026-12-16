@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69719534",
+  "notation": "31E23331",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31E2333",
+   "mots": "causée par poison",
+   "description": "le libellé reprend la cause (poison) en la précisant ; aucun autre contexte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mort violente causée par l'absorption d'une nourriture empoisonnée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "mort",
+      "predicat": "lex:mort"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "violente",
+      "porte_sur": "e1",
+      "propriete": "lex:violent"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "absorption",
+      "predicat": "lex:absorption"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "nourriture",
+      "sorte": "entite",
+      "type": "lex:nourriture"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "absorption de nourriture",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "empoisonnée",
+      "porte_sur": "e4",
+      "propriete": "lex:empoisonné"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "causée par",
+      "de": "e1",
+      "relation": "lex:causé_par",
+      "vers": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), mort), propriete(v(e1), violent), evenement(v(e2), absorption), type(v(x1), nourriture), role(v(e2), theme, v(x1)), propriete(v(x1), 'empoisonné'), relation(v(e1), 'causé_par', v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : aucune figure nommée. La cause s'écrit par une relation lex:causé_par entre deux événements (5.2) ; je suppose que le langage accepte des variables d'événement dans une relation. « empoisonnée » est non distinctif : le parent dit « par poison ». Le mort n'est pas dit."
+}

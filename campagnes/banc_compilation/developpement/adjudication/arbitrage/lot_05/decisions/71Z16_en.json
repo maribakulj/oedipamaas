@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Z16",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/fcf1dbaf.json",
+    "empreinte": "eb45a990f7f9efa5dd5789bbdc9727a43d46d1227adbdcf05345ab7408c6a343"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/fcf1dbaf/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/fcf1dbaf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement lex:have (agent Judas) dont les deux événements purify et re_dedicate sont le thème",
+      "valeur_Y": "événement lex:have (agent Judas, thème le temple) ; purify et re_dedicate de patient le temple",
+      "valeur_premiere": "Judas agent de purify et de re_dedicate, sans événement have",
+      "decision": "écriture de Y",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« has the temple purified and re-dedicated » : un causatif que le guide ne traite pas"
+        }
+      ],
+      "motif": "Les deux fiches lisent la même scène (Judas fait purifier et consacrer le temple) ; X fait d'un événement le participant d'un autre, variable à la fois événement et référent (O-7), hors du fragment des requêtes. Le 4.2 retient alors l'écriture la plus simple et dans le fragment : celle de Y.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première faisait de Judas l'agent des deux événements ; X et Y lisent tous deux un causatif lex:have, et je retiens leur lecture (le libellé dit « has »), dans l'écriture de Y."
+  },
+  "fiche_adjugee": "adjugees/fcf1dbaf.json",
+  "regles_creees": []
+}

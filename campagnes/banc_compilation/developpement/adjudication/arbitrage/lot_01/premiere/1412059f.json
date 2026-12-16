@@ -1,0 +1,64 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "1412059f",
+    "notation": "57AA61",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "Dishonesty, Falsety",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« Malhonnêteté, Fausseté » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« dishonesty » et « falsety » : les deux termes, non un seul (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure de la Malhonnêteté ou de la Fausseté",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:dishonesty",
+                "lex:falsety"
+              ]
+            },
+            "marque": "difference",
+            "mots": "Dishonesty, Falsety"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), dishonesty), type(v(x), falsety)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Départage du 3.2 : ni l'autre langue ni les mots-clés ne réduisent les termes : énumération (Φ identique à celui des synonymes). Noms communs à majuscule : des types (5.3). Le libellé ne dit pas la personnification : pas d'élément symbole. Les mots-clés sur la vertu (Ripa) ne concernent pas ce libellé ; je ne m'en sers pas."
+}

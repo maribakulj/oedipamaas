@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(LUCY)34",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/bfe56341.json",
+  "empreinte": "bb2628de35f7aa94c9c78ff35d3fdac2827d514b8da09a2fb10aa9387adca54b"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/bfe56341/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/bfe56341/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« virgin » : un type lex:virgin de plus sur Lucy",
+   "valeur_Y": "« virgin » : une propriété lex:virgin de Lucy",
+   "valeur_premiere": "comme X",
+   "decision": "un élément type lex:virgin",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Lucie de Syracuse, vierge et martyre » : « vierge » est un nom, coordonné à « martyre »"
+    },
+    {
+     "source": "libelle",
+     "citation": "« the virgin martyr Lucy » : deux épithètes sans coordination"
+    }
+   ],
+   "motif": "Deux épithètes sans coordination sont des types sur le même référent (2.1, contre-indice du 3.12) ; l'autre langue fait de « vierge » un nom de qualité, non un adjectif : le 5.2 (adjectif en propriété) ne s'applique pas.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait à Lucy le rôle agent de la vision ou du mariage mystique ; les deux fiches lui donnent le rôle patient, point sur lequel elles s'accordent (le guide n'a pas de rôle d'expérient)."
+ },
+ "fiche_adjugee": "adjugees/bfe56341.json",
+ "regles_creees": []
+}

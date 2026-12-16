@@ -1,0 +1,63 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92L71",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/a2699f69.json",
+  "empreinte": "1b0c65d92f0ecee166de5e7f737642f4da36e4061f72eea2de5d5ae433e33d77"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/a2699f69/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/a2699f69/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« centaurs (in general) »",
+   "valeur_Y": "« (in general) »",
+   "valeur_premiere": "« (in general) »",
+   "decision": "« (in general) »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« centaurs (in general) » : la marque est entre parenthèses"
+    }
+   ],
+   "motif": "2.2 : pour D10 et D11, une marque entre parenthèses s'étend seule.",
+   "regles": []
+  },
+  {
+   "point": "l2.phi",
+   "valeur_X": "residu, sauf « 92L72 (centaures nommés) »",
+   "valeur_Y": "residu, sauf « 92L72 (single named centaurs) »",
+   "valeur_premiere": "residu, sauf les centaures nommés de 92L72",
+   "decision": "sauf 92L72, libellé cité tel quel",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« single named centaurs »",
+     "notation": "92L72"
+    }
+   ],
+   "motif": "Même lecture résiduelle (4.5 : sauf les cas de la sœur, nommés par sa notation) ; Y cite le libellé de la sœur tel quel.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/a2699f69.json",
+ "regles_creees": []
+}

@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2b8695e9",
+  "notation": "31A262321",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "bent and drawn up",
+   "description": "coordination de deux participes d'état d'un même référent (la jambe) : les deux propriétés sont exigées ; ni une énumération (R-9), ni des épithètes d'une figure (3.12)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux participes qui portent sur « the other leg »"
+    },
+    {
+     "source": "parent",
+     "citation": "« standing on one leg, the other leg forward, bent » : « bent » porte sur l'autre jambe",
+     "notation": "31A26232"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "debout sur une jambe, l'autre jambe en avant, pliée et relevée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:stand",
+      "marque": "non_distinctif",
+      "mots": "standing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:leg",
+      "marque": "non_distinctif",
+      "mots": "one leg"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "on"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:leg",
+      "marque": "non_distinctif",
+      "mots": "the other leg"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "the other"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:forward",
+      "marque": "non_distinctif",
+      "mots": "forward"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:bent",
+      "marque": "non_distinctif",
+      "mots": "bent"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:drawn_up",
+      "marque": "difference",
+      "mots": "drawn up"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), stand), type(v(a), leg), relation(v(e), on, v(a)), type(v(b), leg), distincts(v(a), v(b)), propriete(v(b), forward), propriete(v(b), bent), propriete(v(b), drawn_up)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La figure n'est pas dite : « on one leg » part de l'événement (R-3). « the other leg » : un second référent et distincts, sans possession non dite (5.8). Seul D1 : « bent and drawn up », fonction autre (deux participes d'état). « one » ne fait pas de D12 (corrélatif de « the other »). Tout vient du parent sauf « drawn up » : la différence."
+}

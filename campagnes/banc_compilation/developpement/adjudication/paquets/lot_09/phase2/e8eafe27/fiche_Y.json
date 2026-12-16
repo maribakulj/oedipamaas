@@ -1,0 +1,141 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8eafe27",
+  "notation": "73F2721",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "preaching (and baptizing)",
+   "description": "deux actions (prêcher, baptiser) d'une même figure, coordonnées par « and », la seconde entre parenthèses",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« baptizing » et « preaching » : deux mots-clés"
+    },
+    {
+     "source": "libelle",
+     "citation": "« (and baptizing) » entre parenthèses : peut-être facultatif"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F272",
+   "mots": "acts of Bartholomew",
+   "description": "les actes de Bartholomée : le parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Barthélemy prêche et baptise",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bartholomew",
+      "sorte": "individu",
+      "nom": "BARTHOLOMEW"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "preaching",
+      "predicat": "lex:preach"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Bartholomew preaching",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "baptizing",
+      "predicat": "lex:baptize"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "and baptizing",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BARTHOLOMEW']), evenement(v(e1), preach), role(v(e1), agent, v(x)), evenement(v(e2), baptize), role(v(e2), agent, v(x))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "Barthélemy prêche, et baptise peut-être aussi (partie entre parenthèses facultative)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bartholomew",
+      "sorte": "individu",
+      "nom": "BARTHOLOMEW"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "preaching",
+      "predicat": "lex:preach"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Bartholomew preaching",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "(and baptizing)",
+     "marqueur": "parenthèse"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BARTHOLOMEW']), evenement(v(e1), preach), role(v(e1), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Deux actions d'une même figure : la parenthèse « (and baptizing) » peut marquer le facultatif (non listé au 5.9) ou une conjonction ; aucune source ne tranche (parent et sœur ne disent rien ; les deux mots-clés ne prouvent pas l'obligation). Fonction `autre` : le guide n'a pas de fonction pour deux verbes coordonnés."
+}

@@ -1,0 +1,82 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ddcdde56",
+    "notation": "73A2354",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Anna's pregnancy",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : déclencheur D4 à la lettre du 2.1 ; la tête « pregnancy » est un nom d'état, dont Anne subit l'état (5.6)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "la tête est un nom d'action ou d'état : pas de possession dans Φ"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73A235",
+      "mots": "meeting of Anna and Joachim at the Golden Gate",
+      "description": "la rencontre à la Porte dorée et la conception de Marie, cadre que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Anne enceinte (la grossesse d'Anne)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ANNA",
+            "marque": "non_distinctif",
+            "mots": "Anna"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:pregnancy",
+            "marque": "difference",
+            "mots": "pregnancy"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Anna's"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ANNA']), evenement(v(e), pregnancy), role(v(e), patient, v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le « 's » devant un nom d'état est relevé en D4 à la lettre du 2.1 (comme R-19 pour « of ») ; Φ écrit l'état comme un événement dont Anne est patient (5.6, comme « death of X »), sans possession. Anne est dans le parent : non distinctive ; la grossesse n'est que dans une sœur : différence."
+}

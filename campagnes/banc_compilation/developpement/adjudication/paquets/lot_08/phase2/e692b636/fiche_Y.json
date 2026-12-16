@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e692b636",
+  "notation": "92M136",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Cérès apprend de la nymphe Aréthuse où se trouve Proserpine",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "le verbe « apprend » avec deux figures : Cérès et la nymphe Aréthuse"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Aréthuse (Néréide) », « informer »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92M13",
+   "mots": "exploits majeurs : Cérès en quête de sa fille Proserpine, enlevée par Pluton",
+   "description": "la quête de Cérès ; le libellé reprend Cérès et Proserpine"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Cérès apprend, de la nymphe Aréthuse, où se trouve Proserpine",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c),['CERES']), nom(v(a),['ARETHUSE']), type(v(a),nymphe), evenement(v(e),apprendre), role(v(e),agent,v(c)), relation(v(c),de,v(a)), type(v(k),'où_se_trouver_proserpine'), role(v(e),theme,v(k)), distincts(v(c),v(a))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Cérès",
+      "sorte": "individu",
+      "nom": [
+       "CERES"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "apprend",
+      "predicat": "lex:apprendre"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Cérès apprend",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Aréthuse",
+      "sorte": "individu",
+      "nom": [
+       "ARETHUSE"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "nymphe",
+      "porte_sur": "e4",
+      "type": "lex:nymphe"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de la nymphe",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "de la nymphe Aréthuse",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "où se trouve Proserpine",
+      "sorte": "concept",
+      "type": "lex:où_se_trouver_proserpine"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "où se trouve Proserpine",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la nymphe Aréthuse apprend de Cérès où se trouve Proserpine",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Cérès apprend de la nymphe » : Cérès est le sujet de « apprend »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Ceres is told the whereabouts of Proserpina by the nymph Arethusa » : Aréthuse informe Cérès"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute sur l'écriture : la source d'information (« de la nymphe ») n'a pas de rôle dans la liste fermée, d'où une relation `lex:de` ; le contenu « où se trouve Proserpine » est écrit comme un concept (5.6, discours rapporté) par analogie. Les enfants (Hécate, Apollon) ne changent pas Φ : le libellé nomme Aréthuse."
+}

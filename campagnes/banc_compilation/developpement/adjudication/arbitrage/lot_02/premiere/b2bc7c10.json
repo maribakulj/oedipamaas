@@ -1,0 +1,58 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "b2bc7c10", "notation": "11HH(CECILIA)0", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["subdivision"],
+      "etendue": "Cécile de Rome, vierge et martyre, attributs possibles : faucon, instruments de musique, orgue, couronne de roses et de lis - groupe de saintes",
+      "precisions": {"subdivision": ["nom_repete"]},
+      "indices": [
+        {"source": "libelle", "citation": "la notation 11HH(CECILIA)0 : un nom entre parenthèses suivi du suffixe 0"},
+        {"source": "parent", "notation": "11HH(CECILIA)", "citation": "« Cécile de Rome, vierge et martyre, attributs possibles : … »"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["epithetes_coordonnees"],
+      "etendue": "vierge et martyre",
+      "indices": [
+        {"source": "libelle", "citation": "deux qualités coordonnées en apposition à « Cécile de Rome » (3.12, l'exemple « Pétronille, vierge et martyre »)"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Cécile de Rome, vierge et martyre ; un groupe de saintes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": ["CECILIA", "CECILE"], "marque": "non_distinctif", "mots": "Cécile"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "ROME", "marque": "non_distinctif", "mots": "Rome"},
+          {"id": "e3", "nature": "relation", "de": "e1", "relation": "lex:de", "vers": "e2", "marque": "non_distinctif", "mots": "de"},
+          {"id": "e4", "nature": "type", "porte_sur": "e1", "type": {"conjonction": ["lex:vierge", "lex:martyre"]}, "marque": "non_distinctif", "mots": "vierge et martyre"},
+          {"id": "e5", "nature": "referent", "sorte": "entite", "type": "lex:groupe", "marque": "difference", "mots": "groupe"},
+          {"id": "e6", "nature": "referent", "sorte": "entite", "type": "lex:sainte", "marque": "difference", "mots": "saintes"},
+          {"id": "e7", "nature": "relation", "de": "e5", "relation": "lex:de", "vers": "e6", "marque": "difference", "mots": "de"}
+        ]
+      },
+      "elements_facultatifs": [
+        {"mots": "faucon, instruments de musique, orgue, couronne de roses et de lis", "marqueur": "attributs possibles"}
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CECILIA', 'CECILE']), nom(v(r), ['ROME']), relation(v(c), de, v(r)), type(v(c), vierge), type(v(c), martyre), type(v(g), groupe), type(v(s), sainte), relation(v(g), de, v(s))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D8 et D1 d'épithètes (3.12), lemmes au genre du libellé (R-1). « de Rome » : origine, relation (5.3). « groupe de saintes » : « de » de contenu, sans D4 (3.7). Le libellé français ne dit pas que Cécile est dans le groupe (l'anglais « female saint represented in a group » le dit) : je n'écris pas l'appartenance (5.8), ni distincts ; le guide ne dit pas comment lire avec la figure un aspect de tiret qui n'est ni un nom d'action ni un mot de rubrique. Un seul parent sur la feuille (E-6)."
+}

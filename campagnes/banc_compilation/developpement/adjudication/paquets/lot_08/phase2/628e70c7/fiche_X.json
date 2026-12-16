@@ -1,0 +1,215 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "628e70c7",
+  "notation": "31AA25433",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "bras ou mains",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux noms de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« both arms or hands » : même alternative"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "deux bras ou mains",
+   "precisions": {
+    "numeral": [
+     "cardinalite_figuree"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« deux » porte sur « bras ou mains »"
+    },
+    {
+     "source": "parent",
+     "citation": "« saisir quelqu'un par la main ou le poignet; mains serrées - AA - deux bras ou mains »",
+     "notation": "31AA2543"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "les mains d'une autre personne",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure après un nom de partie"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA2543",
+   "mots": "saisir quelqu'un par la main ou le poignet; mains serrées",
+   "description": "le second parent donne la notation de base des mains ; non redit"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le geste d'« immixtio manuum » : des mains jointes placées entre les mains d'une autre personne ; deux bras ou mains",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),'oc:immixtio_manuum'), type(v(m),main), propriete(v(m),joint), role(v(e),patient,v(m)), type(v(n),main), type(v(p),personne), relation(v(n),de,v(p)), relation(v(m),entre,v(n)), distincts(v(m),v(n)), ou([et([type(v(q),bras), nombre(v(q),2)]), et([type(v(q),main), nombre(v(q),2)])])])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "'immixtio manuum'",
+      "predicat": "oc:immixtio_manuum"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "mains",
+      "sorte": "entite",
+      "type": "lex:main"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "jointes",
+      "porte_sur": "e2",
+      "propriete": "lex:joint"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "placer des mains jointes",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "les mains d'une autre personne",
+      "sorte": "entite",
+      "type": "lex:main"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "personne",
+      "sorte": "individu",
+      "type": "lex:personne"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "d'une",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "entre",
+      "de": "e2",
+      "relation": "lex:entre",
+      "vers": "e5"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "entre les mains d'une autre",
+      "entre": [
+       "e2",
+       "e5"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "bras ou mains",
+      "sorte": "collection",
+      "type": {
+       "union": [
+        "lex:bras",
+        "lex:main"
+       ]
+      }
+     },
+     {
+      "id": "e11",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "mots": "deux",
+      "porte_sur": "e10",
+      "valeur": 2
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "concepts": [
+  {
+   "id": "oc:immixtio_manuum",
+   "glose": "geste d'hommage : placer des mains jointes entre les mains d'une autre personne ('immixtio manuum')",
+   "mots": "'immixtio manuum'",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« 'immixtio manuum' » : un terme technique latin entre guillemets, glosé après la virgule"
+    },
+    {
+     "source": "parent",
+     "citation": "« 'immixtio manuum', placer des mains jointes entre les mains d'une autre personne »",
+     "notation": "31A25433"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Deux parents (4.10) : tous les éléments sont non distinctifs. Doutes : « 'immixtio manuum' » est un concept déclaré, prédicat de l'événement (le verbe « placer » est dans la glose) ; l'agent n'est pas dit ; « autre personne » sans « distincts » possible ; « deux bras ou mains » n'est pas rattaché aux mains du geste (rien ne le dit)."
+}

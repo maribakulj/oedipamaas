@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3e88a7b6",
+  "notation": "25FF26(WOMBAT)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "rongeur : wombat (phascolome) - FF - animaux fabuleux",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« rongeur : wombat (phascolome) » : la même catégorie et le même nom",
+     "notation": "25F26(WOMBAT)"
+    },
+    {
+     "source": "parent",
+     "citation": "« rongeurs (avec NOM) - FF - animaux fabuleux » : la qualification",
+     "notation": "25FF26(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des rongeurs, qui sont des wombats (phascolomes), animaux fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:rongeur",
+      "mots": "rongeur"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:wombat",
+        "lex:phascolome"
+       ]
+      },
+      "mots": "wombat (phascolome)"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:animal",
+      "mots": "animaux"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:fabuleux",
+      "mots": "fabuleux"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), rongeur), ou([type(v(x), wombat), type(v(x), phascolome)]), type(v(x), animal), propriete(v(x), fabuleux)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux parents (4.10) : le premier donne le rongeur et le wombat, le second les animaux fabuleux : tout est non distinctif (cas permis). « (phascolome) » : synonyme entre parenthèses, pas de construction ; Φ donne l'union. Pas de D8 (aucun suffixe)."
+}

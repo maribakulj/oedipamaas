@@ -1,0 +1,147 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98C(LIVIA)3",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/336ae9d2.json",
+    "empreinte": "d5fc7c25746604d4873e35ceb55e9bf3d8db3ea3ad55404c8129a2dee22dd960"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/336ae9d2/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/336ae9d2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "e2 type lex:person : non_distinctif",
+      "valeur_Y": "e2 type lex:person : difference",
+      "valeur_premiere": "type lex:person : difference",
+      "decision": "e2 (type lex:person) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "non-aggressive activities of Livia",
+          "notation": "98C(LIVIA)5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "portrait of Livia",
+          "notation": "98C(LIVIA)9"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Livia",
+          "notation": "98C(LIVIA)"
+        }
+      ],
+      "motif": "Le parent « (story of) Livia » ne dit pas « person from classical history », et deux sœurs (98C(LIVIA)5, 98C(LIVIA)9) ne le contiennent ni ne l'impliquent : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "e3 référent lex:history : non_distinctif",
+      "valeur_Y": "e3 référent lex:history : difference",
+      "valeur_premiere": "référent lex:history : difference",
+      "decision": "e3 (référent lex:history) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "non-aggressive activities of Livia",
+          "notation": "98C(LIVIA)5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "portrait of Livia",
+          "notation": "98C(LIVIA)9"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Livia",
+          "notation": "98C(LIVIA)"
+        }
+      ],
+      "motif": "Le parent « (story of) Livia » ne dit pas « person from classical history », et deux sœurs (98C(LIVIA)5, 98C(LIVIA)9) ne le contiennent ni ne l'impliquent : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 propriété lex:classical : non_distinctif",
+      "valeur_Y": "e4 propriété lex:classical : difference",
+      "valeur_premiere": "propriété lex:classical : difference",
+      "decision": "e4 (propriété lex:classical) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "non-aggressive activities of Livia",
+          "notation": "98C(LIVIA)5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "portrait of Livia",
+          "notation": "98C(LIVIA)9"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Livia",
+          "notation": "98C(LIVIA)"
+        }
+      ],
+      "motif": "Le parent « (story of) Livia » ne dit pas « person from classical history », et deux sœurs (98C(LIVIA)5, 98C(LIVIA)9) ne le contiennent ni ne l'impliquent : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e5 relation lex:from : non_distinctif",
+      "valeur_Y": "e5 relation lex:from : difference",
+      "valeur_premiere": "relation lex:from : difference",
+      "decision": "e5 (relation lex:from) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "non-aggressive activities of Livia",
+          "notation": "98C(LIVIA)5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "portrait of Livia",
+          "notation": "98C(LIVIA)9"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Livia",
+          "notation": "98C(LIVIA)"
+        }
+      ],
+      "motif": "Le parent « (story of) Livia » ne dit pas « person from classical history », et deux sœurs (98C(LIVIA)5, 98C(LIVIA)9) ne le contiennent ni ne l'impliquent : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/336ae9d2.json"
+}

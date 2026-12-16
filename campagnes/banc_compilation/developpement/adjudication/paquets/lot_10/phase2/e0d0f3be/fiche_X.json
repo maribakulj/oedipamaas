@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e0d0f3be",
+  "notation": "11H(FRANCIS)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Mineurs, ou Franciscains",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux noms du même ordre"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Order of Friars Minor (Franciscans) » : deux noms du même ordre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "la figure est un saint ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "François d'Assise, fondateur de l'ordre des Mineurs ou Franciscains",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FRANCIS",
+       "FRANCOIS"
+      ],
+      "marque": "difference",
+      "mots": "François"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ASSISE"
+      ],
+      "marque": "difference",
+      "mots": "Assise"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:fondateur",
+      "marque": "difference",
+      "mots": "fondateur"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ordre",
+      "marque": "difference",
+      "mots": "ordre"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "de l'"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:mineur",
+        "lex:franciscain"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Mineurs, ou Franciscains"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre, crucifix, lis, tête de mort, stigmates",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['FRANCIS', 'FRANCOIS']), nom(v(x2), ['ASSISE']), relation(v(x1), de, v(x2)), type(v(x1), fondateur), type(v(x3), ordre), relation(v(x1), de, v(x3)), ou([type(v(x4), mineur), type(v(x4), franciscain)]), relation(v(x3), de, v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 « ou » : alternative explicite entre deux noms de l'ordre ; Φ : union de types sur un référent. « d'Assise » : origine (relation vers un lieu), « de l'ordre » : « de » + chose, pas de D4. Attributs facultatifs. L'ordre comme type plus union : choix d'écriture."
+}

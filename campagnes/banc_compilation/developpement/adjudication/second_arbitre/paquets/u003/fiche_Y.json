@@ -1,0 +1,345 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "31b99c28",
+  "notation": "12F2123(SUOVETAURILIA)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration",
+    "coordination_entites"
+   ],
+   "etendue": "a boar, a ram and a bull",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« boar », « bull », « ram » séparés : indice d'énumération, qui n'exclut pas la coprésence"
+    },
+    {
+     "source": "soeurs",
+     "notation": "12F2123(TAUROBOLIA)",
+     "citation": "« offering a bull » : un rite d'un seul taureau a sa propre notation ; indice de coprésence, qui n'exclut pas l'énumération"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« d'un sanglier, d'un bélier et d'un taureau » : même coordination, aucune réduction à un seul terme"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "offering of a boar, a ram and a bull",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « offering » dont les participants sont des animaux (figures), au moins deux"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Suovetaurilia', offering of a boar, a ram and a bull ~ Roman religion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ »"
+    },
+    {
+     "source": "parent",
+     "notation": "12F2123(...)",
+     "citation": "« sacrificial feast (with NAME) ~ Roman religion » : même « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "notation": "12F2123(TAUROBOLIA)",
+     "citation": "« 'Taurobolia', offering a bull ~ Roman religion »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12F2123(...)",
+   "mots": "sacrificial feast (with NAME)",
+   "description": "le parent est le gabarit de la fête sacrificielle ; le libellé ne la redit pas sous cette forme"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le rite Suovetaurilia : l'offrande d'un sanglier, d'un bélier ou d'un taureau, traitée sous l'aspect de la religion romaine",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Suovetaurilia",
+      "sorte": "processus",
+      "nom": "SUOVETAURILIA"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "offering",
+      "porte_sur": "e1",
+      "type": "lex:offering"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "a boar, a ram and a bull",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:boar",
+        "lex:ram",
+        "lex:bull"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "offering of",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "religion",
+      "sorte": "concept",
+      "type": "lex:religion"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Roman",
+      "porte_sur": "e5",
+      "propriete": "lex:roman"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le rite Suovetaurilia : l'offrande d'un sanglier, d'un bélier et d'un taureau, traitée sous l'aspect de la religion romaine",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites",
+     "precision": "copresence"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Suovetaurilia",
+      "sorte": "processus",
+      "nom": "SUOVETAURILIA"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "offering",
+      "porte_sur": "e1",
+      "type": "lex:offering"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "boar",
+      "sorte": "individu",
+      "type": "lex:boar"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ram",
+      "sorte": "individu",
+      "type": "lex:ram"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "bull",
+      "sorte": "individu",
+      "type": "lex:bull"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "offering of",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "offering of",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "offering of",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e3",
+       "e4"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e3",
+       "e5"
+      ]
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e4",
+       "e5"
+      ]
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "religion",
+      "sorte": "concept",
+      "type": "lex:religion"
+     },
+     {
+      "id": "e13",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Roman",
+      "porte_sur": "e12",
+      "propriete": "lex:roman"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e12"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Même structure que 11Q73213 : énumération (un des trois animaux) ou coprésence (les trois). Aucune source ne tranche : le rite unique « Taurobolia » (un taureau) est un indice de coprésence seulement, le reste du rite étant du savoir hors feuille. Rite nommé et « offering » : un seul référent de sorte processus (5.13). « ~ Roman religion » est dans le parent."
+}

@@ -1,0 +1,4 @@
+synsets {'noun': 82115, 'verb': 13767, 'adj': 18156, 'adv': 3621} total 117659 avec glose 117659
+pointeurs total 377592
+par symbole {'~': 89089, '@': 89089, '+': 74717, '&': 21386, '#m': 12293, '%m': 12293, '%p': 9097, '#p': 9097, '~i': 8577, '@i': 8577, '\\': 8023, '!': 7979, '-c': 6654, ';c': 6654}
+synsets portant un pointeur de domaine (;c thème, ;u usage, ;r région) : {('noun', ';c'): 4098, ('noun', ';u'): 936, ('noun', ';r'): 1214, ('verb', ';c'): 1225, ('verb', ';u'): 17, ('verb', ';r'): 2, ('adj', ';c'): 1079, ('adj', ';u'): 220, ('adj', ';r'): 74, ('adv', ';u'): 72, ('adv', ';c'): 35, ('adv', ';r'): 1}

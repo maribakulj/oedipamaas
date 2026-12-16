@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0f687859",
+  "notation": "29",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "surréalités, représentations surréalistes, fantastiques",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« surrealia, surrealistic representations » : moins de termes (3.2 règle 1)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« surréalité » seul parmi les termes (3.2 règle 2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "fantastiques",
+   "precisions": {
+    "ellipse": [
+     "tete_elidee"
+    ]
+   },
+   "restitution": "surréalités, représentations surréalistes, représentations fantastiques",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« fantastiques » : un adjectif seul, sans tête, après « représentations surréalistes »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le segment pourrait être un second adjectif de « représentations » (« surréalistes, fantastiques ») : portée non tranchée"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des surréalités, ou des représentations surréalistes, ou des représentations fantastiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:surréalité",
+        "lex:représentation_surréaliste",
+        "lex:représentation_fantastique"
+       ]
+      },
+      "mots": "surréalités, représentations surréalistes, fantastiques",
+      "id": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), 'surréalité'), type(v(e1), 'représentation_surréaliste'), type(v(e1), 'représentation_fantastique')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Pas de D7 : les enfants (29A-29D : animaux ou objets agissant comme des humains, formes naturelles interprétées) montrent que « représentations surréalistes » désigne des choses figurées, non le genre de l'œuvre (4.1). Doute : « fantastiques » en terme elliptique (retenu) ou second adjectif de « représentations » ; aucune source ne tranche."
+}

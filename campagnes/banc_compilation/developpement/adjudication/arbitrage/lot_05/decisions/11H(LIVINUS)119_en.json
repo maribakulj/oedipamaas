@@ -1,0 +1,147 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(LIVINUS)119",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/3c97972c.json",
+    "empreinte": "4d566a7b8ab40392fc39949bdd9b35e6619c0c9945649363ad4315c49b4fbd95"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/3c97972c/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/3c97972c/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "male saint protecting devotees",
+      "valeur_Y": "male saint protecting devotees with cloak",
+      "valeur_premiere": "male saint protecting devotees",
+      "decision": "male saint protecting devotees",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« protecting devotees with cloak » : le manteau n'est pas une figure"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue du D2 du premier participant nommé au dernier, verbe compris : elle s'arrête à « devotees ». Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "D3 « devotees with cloak »",
+      "valeur_Y": "pas de D3",
+      "valeur_premiere": "pas de D3",
+      "decision": "pas de D3",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« saint protégeant des fidèles sous son manteau » : le manteau est le moyen de la protection, régi par le verbe"
+        }
+      ],
+      "motif": "Le D3 demande un « with » non régi par un verbe ; l'autre langue rattache le manteau à « protéger » (« sous son manteau »).",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D1 (« 'Schutzmantel' » lu comme sens marqué)",
+      "valeur_Y": "D1 « cloak, 'Schutzmantel' »",
+      "valeur_premiere": "D1 « cloak, 'Schutzmantel' »",
+      "decision": "D1 relevé",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« cloak, 'Schutzmantel' » : une virgule entre deux noms"
+        }
+      ],
+      "motif": "Le 2.1 fait un D1 d'une virgule entre deux noms ; ses exclusions (glose ou synonyme entre parenthèses) ne visent pas ce cas. Énumération par le départage (deux mots-clés séparés, 3.2).",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "intrinseque (instrument ; le saint avec le manteau ; les fidèles avec le manteau)",
+      "valeur_Y": "aucune",
+      "valeur_premiere": "aucune",
+      "decision": "aucune : le manteau est l'instrument de la protection",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« protégeant des fidèles sous son manteau » : le manteau du saint, qui protège"
+        }
+      ],
+      "motif": "L'autre langue exclut les deux autres rattachements : le manteau est celui du saint (« son ») et il sert à protéger. Une seule lecture reste (8.3).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« 'Schutzmantel' » : concept déclaré oc:schutzmantel",
+      "valeur_Y": "lex:schutzmantel",
+      "valeur_premiere": "lex:schutzmantel",
+      "decision": "oc:schutzmantel (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« 'Schutzmantel' » entre guillemets"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« 'Schützmantel' » entre guillemets aussi"
+        }
+      ],
+      "motif": "Le 5.4 : quand le libellé marque un sens par des guillemets, un concept se déclare (4.3 du guide d'adjudication). Le terme reste un terme de l'union du D1.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : type lex:saint et propriété lex:male",
+      "valeur_Y": "un seul type lex:male_saint",
+      "valeur_premiere": "un seul type lex:male_saint",
+      "decision": "lex:male_saint (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« saint protégeant… » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « Schutzmantel » en lex: ; les guillemets marquent le sens (5.4) : je retiens le concept de X."
+  },
+  "fiche_adjugee": "adjugees/3c97972c.json",
+  "regles_creees": []
+}

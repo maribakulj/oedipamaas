@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b5c4c3f2",
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une vestale enterrée vivante pour relations charnelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:vestale",
+      "mots": "Vestale",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:enterrer_vivant",
+      "mots": "enterrée vivante",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Vestale enterrée",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:relation_charnelle",
+      "mots": "relations charnelles",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:pour",
+      "vers": "e4",
+      "mots": "pour",
+      "id": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), vestale), evenement(v(e2), enterrer_vivant), role(v(e2), patient, v(e1)), type(v(e4), relation_charnelle), relation(v(e2), pour, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche Y, « enterrée vivante » en un seul prédicat (mot-clé « enterrer vivant », 5.2). « relations charnelles » : un type composé (« fornication », 5.2), cause non figurée (« pour ») : concept (A3-4)."
+}

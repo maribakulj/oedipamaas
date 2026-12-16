@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E13852",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u101.json",
+    "empreinte": "9d35a5fb7fdd42f71eee3fc7615a75ca780cf584d05e591f7d89bb0d304e20c6"
+  },
+  "fiches": {
+    "X": "paquets/u101/fiche_X.json",
+    "Y": "paquets/u101/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Israélites : type lex:israélite",
+      "valeur_Y": "Israélites : type lex:israélite",
+      "valeur_premiere": "Israélites : référent entite, nom ISRAELITES",
+      "decision": "Israélites : un nom de groupe, référent de sorte entite, clé ISRAELITES ; pas de type lex:israélite",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les Israélites lèvent le camp » : majuscule, article défini"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the Israelites break camp » : majuscule, sans article indéfini"
+        }
+      ],
+      "motif": "Le 5.3 : un groupe de figures est un nom (des clés, sorte entite) si le libellé et l'autre langue l'écrivent tous deux avec une majuscule et sans article indéfini ; sinon un type. Les deux langues remplissent la condition : l'accord sur un type contredit ce texte (O-9). Doute noté au bilan : le critère ne sépare pas un ethnonyme, majuscule par convention dans les deux langues.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u101.json",
+  "regles_creees": []
+}

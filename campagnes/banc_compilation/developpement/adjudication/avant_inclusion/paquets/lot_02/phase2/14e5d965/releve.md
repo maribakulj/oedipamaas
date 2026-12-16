@@ -1,0 +1,32 @@
+# Relevé des désaccords : unité 14e5d965 (71E222, fr)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 0 construction(s) ; Y : 0 ; appariées : 0.
+
+Aucun désaccord.
+
+## 2. Ambiguïté
+
+Désaccord : X : aucune ; Y : intrinseque.
+
+## 3. Lectures (le comparateur d'inclusion n'est pas branché : l'identité de Φ normalisé, sans marque, tient lieu d'équivalence)
+
+X : 1 lecture(s) ; Y : 2.
+
+- **À juger** : X l1 (« Dieu envoie un feu ; ce feu consume les offrandes qui sont sur l'autel » ; représentabilité : representable_equivalente) / Y l1 (« Dieu envoie un feu qui consume les offrandes posées sur l'autel » ; représentabilité : representable_equivalente).
+- **À juger** : X l1 (« Dieu envoie un feu ; ce feu consume les offrandes qui sont sur l'autel » ; représentabilité : representable_equivalente) / Y l2 (« Dieu envoie un feu qui, sur l'autel, consume les offrandes (l'autel est le lieu de la consomption) » ; représentabilité : representable_equivalente).
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+Aucun désaccord.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : sans_objet ; Y : sans_objet.

@@ -1,0 +1,106 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6759a39b",
+  "notation": "48AA98312",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "vrilles ~ ornement - AA - stylisé",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « vrilles » et « ornement »"
+    },
+    {
+     "source": "parent",
+     "citation": "« vrilles ~ ornement »",
+     "notation": "48A98312"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« feuillage ~ ornement - AA - stylisé »",
+     "notation": "48AA98311"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des vrilles, traitées sous l'aspect de l'ornement, stylisé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:vrille",
+      "marque": "non_distinctif",
+      "mots": "vrilles"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:ornement",
+      "marque": "non_distinctif",
+      "mots": "ornement"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:stylisé",
+      "marque": "non_distinctif",
+      "mots": "stylisé"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« - AA - » : pas de construction. « stylisé » (masculin singulier) rattaché à « ornement » plutôt qu'à « vrilles » (accord ; le parent qualifié 48AA9831 qualifie une liste feuillage / vrilles / branches par un seul « stylisé ») : fort indice, que je ne tiens pas pour une exclusion. Deux parents : tout non distinctif."
+}

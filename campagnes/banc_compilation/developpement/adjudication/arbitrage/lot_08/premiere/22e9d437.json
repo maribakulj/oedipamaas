@@ -1,0 +1,191 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "22e9d437",
+    "notation": "11HH(MYRRHOPHORES)83",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the three (sometimes four) Maries together; possible attributes: jar of ointment - posthumous deeds, appearances of female saints",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(MYRRHOPHORES)83 : un nom entre parenthèses suivi du suffixe 83"
+        },
+        {
+          "source": "parent",
+          "citation": "« the three (sometimes four) Maries together; … - post-mortem occurrences of female saint »",
+          "notation": "11HH(MYRRHOPHORES)8"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "three (sometimes four) Maries",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« together » et « (sometimes four) » : le nombre est celui des figures représentées"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« représentées ensemble »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "posthumous deeds, appearances",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« deed » et « appearance » : les deux termes (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« événements posthumes, apparitions » : deux termes"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(MYRRHOPHORES)8",
+      "mots": "post-mortem occurrences",
+      "description": "la rubrique des événements posthumes, dont relèvent les actions et les apparitions"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les trois saintes Maries, figurées ensemble, dans leurs actions posthumes ou leurs apparitions",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "collection",
+            "nom": [
+              "MYRRHOPHORES",
+              "MARIES"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Maries"
+          },
+          {
+            "id": "e2",
+            "nature": "nombre",
+            "porte_sur": "e1",
+            "valeur": 3,
+            "marque": "non_distinctif",
+            "mots": "three"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:together",
+            "marque": "non_distinctif",
+            "mots": "together"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:female_saint",
+            "marque": "non_distinctif",
+            "mots": "female saints"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:posthumous_deed",
+                "lex:appearance"
+              ]
+            },
+            "marque": "difference",
+            "mots": "posthumous deeds, appearances"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "(sometimes four)",
+          "marqueur": "sometimes"
+        },
+        {
+          "mots": "jar of ointment",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['MYRRHOPHORES', 'MARIES']), propriete(v(e1), together), type(v(e1), female_saint), ou([evenement(v(e5), posthumous_deed), evenement(v(e5), appearance)]), role(v(e5), agent, v(e1)), nombre(v(e1), 3)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "« the three Maries » comme nom d'un ensemble connu, sans exiger que les trois soient figurées",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« les trois (parfois quatre) saintes Maries, représentées ensemble » : le groupe est figuré ensemble"
+        },
+        {
+          "source": "libelle",
+          "citation": "« together » : les Maries sont représentées ensemble"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Groupe nommé par la notation : un référent, clés MYRRHOPHORES puis MARIES (5.3), sorte collection avec le nombre (4.6). « (sometimes four) » : facultatif (5.9), hors de Φ. « female saints » : générique, type de plus. Énumération des aspects : union de types composés (5.2) ; les Maries en sont l'agent. Tout le gabarit est dans le parent : seuls les aspects distinguent."
+}

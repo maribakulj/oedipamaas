@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9577164e",
+  "notation": "73C882",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "le Pharisien priant dans le temple avec le collecteur d'impôts",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« the praying Pharisee and the repentant publican in the temple » : le publicain ne prie pas avec le Pharisien ; « avec » n'est pas régi par « priant », il introduit un compagnon (3.6)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luc 18:10-14)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Luc 18:10-14) » : un renvoi entre parenthèses après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Luc 18 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C88",
+   "mots": "paraboles et proverbes de Jésus-Christ",
+   "description": "les paraboles du Christ"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le Pharisien, qui prie dans le temple, et avec lui le collecteur d'impôts repentant",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pharisien",
+      "marque": "difference",
+      "mots": "Pharisien"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:prier",
+      "marque": "difference",
+      "mots": "priant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Pharisien priant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "marque": "difference",
+      "mots": "temple"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:collecteur_d_impôts",
+      "marque": "difference",
+      "mots": "collecteur d'impôts"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:repentant",
+      "marque": "difference",
+      "mots": "repentant"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(p), pharisien), evenement(v(e), prier), role(v(e), agent, v(p)), type(v(t), temple), relation(v(p), dans, v(t)), type(v(c), 'collecteur_d_impôts'), propriete(v(c), repentant), relation(v(p), avec, v(c)), distincts(v(p), v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le collecteur d'impôts prie avec le Pharisien (« avec » régi par « priant », co-agent de la prière)",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« the praying Pharisee and the repentant publican » : chacun a son propre prédicat ; le publicain n'est pas dit prier"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« avec » n'est pas régi par « priant » (l'autre langue coordonne deux figures, chacune avec son prédicat) : D3, compagnon sans rôle (3.6). « collecteur d'impôts » : un seul type, les mots-clés le donnent entier (5.2). « repentant » : un état, une propriété. Le lieu est une relation de la figure (R-3). Rien n'est dans le parent ni dans les sœurs : tout est différence."
+}

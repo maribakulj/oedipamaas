@@ -1,0 +1,21 @@
+### 6202f0ee — 31AA2363 (fr)
+
+- **Libellé (fr)** : couché sur un flanc, étendu - AA - figure féminine
+- **Libellé (en)** : lying on one side, stretched out - AA - female human figure
+- **Parent(s)** :
+  - 31A2363 — en : lying on one side, stretched out ; fr : couché sur un flanc, étendu
+  - 31AA236 — en : lying figure - AA - female human figure ; fr : figure couchée - AA - figure féminine
+- **Sœurs** :
+  - 31AA2361 — en : lying on the back with uplifted upper part of the body - AA - female human figure ; fr : couché sur le dos avec la partie supérieure du corps surélevée - AA - figure féminine
+  - 31AA2362 — en : lying face downwards - AA - female human figure ; fr : couché la face contre terre - AA - figure féminine
+  - 31AA2364 — en : lying on one side, with uplifted upper part of the body and leaning on the arm - AA - female human figure ; fr : couché sur le flanc en s'appuyant sur un bras, la partie supérieure du corps étant surélevée - AA - figure féminine
+  - 31AA2365 — en : lying on the back with hands under the head - AA - female human figure ; fr : couché sur le dos avec les mains derrière la tête - AA - figure féminine
+  - 31AA2366 — en : lying face downwards with hands under the head - AA - female human figure ; fr : couché la face contre terre avec les mains sous la tête - AA - figure féminine
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - side
+  - stretching
+- **Mots-clés (fr)** :
+  - flanc
+  - s'étirer
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,176 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "170f1d7f",
+  "notation": "98B(AQUILIUS, M'.)1",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Manius Aquilius - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(AQUILIUS, M'.)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (story of) Manius Aquilius - love-affairs of person from classical history » : le même gabarit, où « person from classical history » tient la place du nom",
+     "notation": "98B(AQUILIUS, M'.)2"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Manius Aquilius »",
+     "notation": "98B(AQUILIUS, M'.)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » : plus d'un des termes, donc pas de synonymes par les mots-clés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Manius Aquilius, personnage de l'histoire classique, traité sous l'aspect de sa première période de vie, de sa petite enfance ou de son éducation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AQUILIUS M'.",
+       "MANIUS AQUILIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Manius Aquilius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:history",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classical",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      },
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "l'aspect de gabarit formé sur « life » : un lien « au sujet de » entre l'image et Manius Aquilius"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Manius Aquilius et un autre personnage de l'histoire classique, distinct de lui, dont on montre l'enfance",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … - aggressive relationships of person from classical history » : le gabarit de la notation à nom, où le générique désigne Manius Aquilius",
+     "notation": "98B(AQUILIUS, M'.)4"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - portrait of person from classical history » : de même",
+     "notation": "98B(AQUILIUS, M'.)9"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). R-40 : la clé de notation sans la virgule (« AQUILIUS M'. »), puis la forme du libellé. R-34 : l'aspect formé sur « life » est un mot de rubrique, un theme de sujet X et d'aspect un concept (L1), sans événement subi ; ses trois termes sont une énumération (union de types composés, 5.2). Le générique est un type sur X, sans D4 (2.1) ; il manque à la sœur 98B(AQUILIUS, M'.)6 : différence. « classical history » décomposé, sorte individu (R-25)."
+}

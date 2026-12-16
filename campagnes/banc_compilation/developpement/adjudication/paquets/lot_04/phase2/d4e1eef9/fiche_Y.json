@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d4e1eef9",
+  "notation": "97D",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le parent : un « ~ » vers la mythologie classique ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses d'hommes dont le résultat est des oiseaux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses",
+      "predicat": "lex:métamorphose"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "hommes",
+      "sorte": "entite",
+      "type": "lex:homme"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "d'hommes",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "oiseaux",
+      "sorte": "entite",
+      "type": "lex:oiseau"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "en",
+      "description": "résultat de la transformation",
+      "porte_sur": [
+       "e1",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « en oiseaux » est le résultat d'une transformation (5.6, pas un D5) ; « d'hommes » suit un nom d'action : événement et rôle patient, pas de D4. « métamorphoses » est dans le parent et toutes les sœurs : non distinctif. Sœurs : « hommes » ne vaut pas pour toutes (97AA : femmes)."
+}

@@ -1,0 +1,75 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4bec324f",
+  "notation": "83(OVID, Metamorphoses II:90-110)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Phaéton insiste pour conduire le char",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(p),['PHAETHON']), evenement(v(e),insist_on_driving), role(v(e),agent,v(p)), type(v(c),chariot), role(v(e),patient,v(c))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Phaethon",
+      "sorte": "individu",
+      "nom": [
+       "PHAETHON"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "insists on driving",
+      "predicat": "lex:insist_on_driving"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Phaethon insists",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "chariot",
+      "sorte": "individu",
+      "type": "lex:chariot"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the chariot",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Une seule figure : pas de D2. « insists on driving » : locution verbale gardée en un prédicat (5.2). Le parent donne la chute de Phaéton en général : tout est différence."
+}

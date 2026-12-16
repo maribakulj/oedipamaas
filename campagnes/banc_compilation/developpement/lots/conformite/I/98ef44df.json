@@ -1,0 +1,28 @@
+{
+  "id": "98ef44df",
+  "notation": "11H(ZENO)32",
+  "langue": "en",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "baptism, consecration, taking vows",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (variante_alternative, lecture l1) : disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

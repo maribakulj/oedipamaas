@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "12b8e4bf",
+  "notation": "11H(CHRISTOPHER)2",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "early life of St. Christopher",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(CHRISTOPHER)2 : nom entre parenthèses puis suffixe 2"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« martyrdom, suffering, misfortune, death of St. Christopher » : le même gabarit",
+     "notation": "11H(CHRISTOPHER)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(CHRISTOPHER)",
+   "mots": "the giant and martyr Christophorus; possible attributes: palm-tree (with bunches of dates, or withered), infant Christ",
+   "description": "la désignation du saint et ses attributs, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la jeunesse de saint Christophe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "CHRISTOPHER"
+      ],
+      "mots": "Christopher"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:early_life",
+      "mots": "early life"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "of St. Christopher"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['CHRISTOPHER']), type(v(x1), saint), evenement(v(ev3), early_life), role(v(ev3), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 seul ; « early life of St. Christopher » : nom d'état et un seul participant (patient, 5.6), pas de D4. « St. » : un type, non distinctif (« male saint » ou « St. » chez les sœurs). Le parent (désignation du saint) n'est pas redit."
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48CC73513",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/7dc76976.json",
+    "empreinte": "f51c0a562d6e1d63c0ffd8e5487178390acc1ac2241013ba3f9bf346bdd2facb"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/7dc76976/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/7dc76976/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "lieu : type composé plein_air",
+      "valeur_Y": "lieu : type air, propriété plein",
+      "valeur_premiere": "lieu : type air, propriété plein",
+      "decision": "« plein air » décomposé : type air, propriété plein",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« out of doors » : pas un seul mot"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "aucun mot-clé"
+        }
+      ],
+      "motif": "Deux écritures d'une même lecture (4.2), départagées par le 5.2 : hors d'une union, un groupe de mots ne s'écrit en un seul type que si une source le montre (autre langue d'un seul mot, mots-clés, mot de genre) ; aucune ne le fait ici.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7dc76976.json",
+  "regles_creees": []
+}

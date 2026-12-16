@@ -1,0 +1,70 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e66c901f",
+  "notation": "44BB195",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un sceau, insigne de souveraineté, d'une souveraine",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(s),'oc:sceau_insigne_de_souverainete'), type(v(r),souveraine)])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "sceau (insigne de souveraineté)",
+      "sorte": "individu",
+      "type": "oc:sceau_insigne_de_souverainete"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "souveraine",
+      "sorte": "individu",
+      "type": "lex:souveraine"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "concepts": [
+  {
+   "id": "oc:sceau_insigne_de_souverainete",
+   "glose": "sceau pris comme insigne de souveraineté (et non un autre sens du mot « sceau »)",
+   "mots": "sceau (insigne de souveraineté)",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« (insigne de souveraineté) » : une glose entre parenthèses qui marque le sens"
+    },
+    {
+     "source": "parent",
+     "citation": "« sceau (insigne de souveraineté) » : la même glose",
+     "notation": "44B195"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« seal (symbol of sovereignty) »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : le sceau vient de 44B195, la souveraine de 44BB19 : aucune différence. Aucune appartenance sceau–souveraine n'est écrite (le libellé ne la dit pas). « - BB - » : pas de construction. La glose entre parenthèses est déclarée comme concept (5.4)."
+}

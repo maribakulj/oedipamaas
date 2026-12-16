@@ -1,0 +1,108 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5affb18b",
+  "notation": "26C114",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "four main directions",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the four main directions » : l'image ne doit pas montrer quatre directions, « one of » le dit"
+    },
+    {
+     "source": "parent",
+     "citation": "« the four main directions of the wind » : l'ensemble nommé par le parent",
+     "notation": "26C11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le vent d'ouest, l'une des quatre directions principales du vent",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:west_wind",
+      "mots": "west wind"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:direction",
+      "mots": "directions"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e2",
+      "propriete": "lex:main",
+      "mots": "main"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:one_of",
+      "vers": "e2",
+      "mots": "one of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), west_wind), type(v(e2), direction), propriete(v(e2), main), relation(v(e1), one_of, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'image doit figurer quatre directions du vent",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of » : une seule des quatre est celle de l'image"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D12 relevé pour « four » (la glose entre parenthèses n'écarte pas le numéral) ; `epithete_d_un_ensemble`, donc pas d'élément nombre. « one of » : relation lex:one_of vers l'ensemble des directions. La glose est reprise par le parent et toutes les sœurs : non distinctive ; seul « west wind » distingue (mot-clé entier : un seul type)."
+}

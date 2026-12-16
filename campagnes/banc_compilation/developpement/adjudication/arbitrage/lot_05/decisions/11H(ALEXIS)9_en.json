@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ALEXIS)9",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/fc3a310d.json",
+    "empreinte": "8e02361d8e10fdd210a38ef6c845b7de5c4008d9fc68ed40a8a6dc14d451d4ed"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/fc3a310d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/fc3a310d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un seul type lex:male_saint",
+      "valeur_Y": "type lex:saint et propriété lex:male",
+      "valeur_premiere": "un seul type lex:male_saint",
+      "decision": "lex:male_saint (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« portrait du saint » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot. X omet l'attribut facultatif « staircase », que le 4.9 met dans elements_facultatifs : il est repris de Y.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/fc3a310d.json",
+  "regles_creees": []
+}

@@ -1,0 +1,403 @@
+{
+ "journal": {
+  "autre": "Type « nom vernaculaire et taxon » : un nom vernaculaire dont l'extension coïncide avec un genre désigne ce genre en emploi générique (« le faucon compte une quarantaine d'espèces ») : oui ; s'il n'en couvre qu'une partie ou le déborde : non, sens_voisin (partie et tout).",
+  "categorie": "autre_categorie seulement si le mot n'existe pas en français dans la catégorie indiquée (emplois régionaux attestés compris) ; s'il y existe avec d'autres sens, on applique le test de la relation (autre_sens ou sens_voisin).",
+  "double_casse": "Chaque forme affichée (« a / b » ou formes juxtaposées) est jugée telle qu'écrite, hors majuscule de début de phrase ; une forme à majuscule ne compte que par ses emplois propres (nom propre, ethnonyme, sigle). Sens valable pour toutes les formes : oui ; pour une seule : non, autre_casse ; pour aucune : motif ordinaire.",
+  "forme_ecrite_avant_casse": "La consigne ne tranche pas. Règle retenue : la forme telle qu'écrite a le sens seulement si une convention d'écriture correcte, même rare, le lui donne dans cette casse (chiffre romain en minuscules : oui) ; une casse fautive ou accidentelle (genre latin sans majuscule) ne compte pas et le test de casse s'applique : autre_casse si l'autre casse a le sens. Motif : on juge le mot tel qu'écrit, et une forme à majuscule est un autre mot.",
+  "forme_non_lemmatisee": "Précision 4 à la lettre : forme d'entrée = infinitif (verbe), masculin singulier (adjectif), singulier (nom, y compris le féminin singulier d'un nom animé donné en vedette). Forme qui n'est l'entrée d'aucun mot : non, mot_absent ; entrée d'un mot d'une autre catégorie : non, autre_categorie ; on ne lemmatise jamais.",
+  "hesitation_ou_ignorance": "Partie commune : si une réponse paraît plus probable, on la donne avec « doute » ; indecidable seulement si c'est pile ou face ou si le mot ou le domaine est inconnu ; une nuance d'intensité, de registre ou de connotation n'empêche pas oui si les deux désignent la même chose dans la même phrase.",
+  "locution_ou_mot_seul": "Précision 1 : si seul un complément nominal ou une locution désigne le sens (« à main droite », « arête du nez »), non ; motif sens_voisin si une relation de la liste relie un sens réel du mot à ce sens, sinon autre_sens. La préposition régie par un verbe (« tendre à ») n'est pas une locution : on juge le verbe dans sa construction.",
+  "plus_precis_plus_general": "Précision 2 : si la glose est un cas particulier d'un sens du mot (le mot ne la désigne que comme membre de sa classe) ou un cas plus général, non, sens_voisin, en nommant le sens réel et la relation. Si le mot est le nom de la chose elle-même (pas un hyperonyme qui s'y applique), oui. Un trait définitoire ajouté (mépris, abandon, danse) n'est pas une nuance d'intensité.",
+  "propre_ou_figure": "Précision 3 : le sens figuré (ou propre) compte s'il est donné par un dictionnaire courant ou employé sans explication par tout francophone : oui. Sinon, s'il prolonge la même image qu'un sens réel du mot : non, sens_voisin (propre et figuré) ; sans image commune : non, autre_sens.",
+  "sens_pluriel_ou_pronominal": "On juge l'entrée (précision 4) : un sens attesté que l'entrée porte avec la mention « au pluriel » ou « pronominal » est un sens de l'entrée : oui. Le nombre et le pronom réfléchi ne sont pas des compléments qui feraient le travail (précision 1).",
+  "technique_ou_etranger": "Précision 5 : oui si je peux citer ou construire un emploi réel ; non si je peux dire ce que le mot signifie à la place ou le terme français du domaine (autre_sens, ou sens_voisin si une relation de la liste existe) ; sinon indecidable. Réalité désignée seulement par un nom propre ou un mot étranger : non, autre_sens ; mot étranger non attesté en français : non, mot_absent.",
+  "test_de_la_casse": "Précision 6 combinée à la précision 5 : autre_casse seulement si la forme dans l'autre casse est un mot français portant ce sens ; un nom propre étranger sans équivalent français ne porte pas de sens du mot : autre_sens.",
+  "usage_elargi": "La consigne ne tranche pas. Règle retenue : l'usage élargi d'un mot de sens précis est un sens du mot s'il est lui-même lexicalisé (donné par un dictionnaire courant, ou employé seul, sans guillemets ni explication, pour toute la classe) : oui ; sinon non, sens_voisin (cas plus général). Motif : test de la phrase neutre (précision 1) et charge de la preuve (précision 5)."
+ },
+ "decomptes_par_type": {
+  "aucune": 16,
+  "plus_precis_plus_general": 35,
+  "technique_ou_etranger": 10,
+  "forme_non_lemmatisee": 3,
+  "double_casse": 4,
+  "propre_ou_figure": 8,
+  "sens_pluriel_ou_pronominal": 6,
+  "test_de_la_casse": 2,
+  "locution_ou_mot_seul": 3,
+  "forme_ecrite_avant_casse": 1,
+  "categorie": 1,
+  "hesitation_ou_ignorance": 1,
+  "usage_elargi": 1,
+  "autre": 1
+ },
+ "regles_par_element": {
+  "172e9a00": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "b17787d2": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "5090a75a": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "a85f3124": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "f1d7653a": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "5216a6fe": {
+   "type": "forme_non_lemmatisee",
+   "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+  },
+  "ba2babca": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "7537092d": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "39822e76": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "8a77f185": {
+   "type": "forme_non_lemmatisee",
+   "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+  },
+  "33e95428": {
+   "type": "double_casse",
+   "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+  },
+  "ebaedc41": {
+   "type": "aucune",
+   "regle": "La glose décide, pas un exemple isolé (partie commune, « Que regarder ») ; un avis manque le sens « maintenir »."
+  },
+  "21badda3": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "df066691": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "3d80ec0c": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "239d7d9c": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "1d9dbefd": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "9e8f7918": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "1fcdf494": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "5cca2d64": {
+   "type": "test_de_la_casse",
+   "regle": "Précision 6 : autre_casse seulement si l'autre casse est un mot français portant le sens (journal)."
+  },
+  "1e7bb1ee": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "da3c3044": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "9471ba38": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "0faded8b": {
+   "type": "aucune",
+   "regle": "Registres (partie commune) : un sens vieilli attesté compte ; un avis manque ce sens."
+  },
+  "50fc801b": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "d7098480": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "14524a1b": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "eef5afb7": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "79aec567": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "cd1cca44": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "a4fd65c7": {
+   "type": "double_casse",
+   "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+  },
+  "ba674445": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "8406dec6": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "ad84c19d": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "801dec78": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "90b6cdf0": {
+   "type": "locution_ou_mot_seul",
+   "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+  },
+  "c5b3c44f": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "1496c9e2": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "0aeef61c": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "5f1df0b4": {
+   "type": "aucune",
+   "regle": "Ordre des motifs (jugement 1) : mot_absent passe avant autre_sens."
+  },
+  "361d0819": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "a9bf74c7": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "5ea3eba6": {
+   "type": "forme_ecrite_avant_casse",
+   "regle": "La consigne ne tranche pas ; règle retenue : seule une casse correcte, même rare, porte le sens ; casse fautive : test de casse (journal)."
+  },
+  "1b6ba2b1": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "ba46a378": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "4886c6f5": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "1b108316": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "418d29b4": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "684b3353": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "bda3aadf": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "2ce62b0c": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "b419e3aa": {
+   "type": "test_de_la_casse",
+   "regle": "Précision 6 : autre_casse seulement si l'autre casse est un mot français portant le sens (journal)."
+  },
+  "86a5c605": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "c0b0b985": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "7b7415d1": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "f6ed59f9": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "b22af17a": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "c5cfb3ba": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "184afecc": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "39824971": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "0f792741": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "4663b585": {
+   "type": "locution_ou_mot_seul",
+   "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+  },
+  "bec56cde": {
+   "type": "categorie",
+   "regle": "autre_categorie seulement si le mot n'existe pas dans la catégorie (journal)."
+  },
+  "136fa5e4": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "db38cd5f": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "6cb1996b": {
+   "type": "forme_non_lemmatisee",
+   "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+  },
+  "d026bea0": {
+   "type": "double_casse",
+   "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+  },
+  "94be06a3": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "ec16a255": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "93bf8a55": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "0ba315d4": {
+   "type": "hesitation_ou_ignorance",
+   "regle": "Partie commune : réponse la plus probable avec « doute » ; indecidable réservé à l'ignorance (journal)."
+  },
+  "7f8c2bf8": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "c4963a02": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "c3b21852": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "e32f65e9": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "eb046859": {
+   "type": "aucune",
+   "regle": "Précision 2, test de la relation : relation de la liste nommable : sens_voisin, sinon autre_sens."
+  },
+  "5cd44494": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "8d576f5e": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "bce20379": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "b25acfd0": {
+   "type": "propre_ou_figure",
+   "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+  },
+  "3bada0f9": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "5bd5534d": {
+   "type": "aucune",
+   "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+  },
+  "5aaf0b42": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "21fd74e4": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "d3556fb9": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  },
+  "ecb5538a": {
+   "type": "usage_elargi",
+   "regle": "La consigne ne tranche pas ; règle retenue : usage élargi lexicalisé : oui, sinon sens_voisin (journal)."
+  },
+  "57a3452a": {
+   "type": "sens_pluriel_ou_pronominal",
+   "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+  },
+  "97e8592c": {
+   "type": "double_casse",
+   "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+  },
+  "0b7aa191": {
+   "type": "plus_precis_plus_general",
+   "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+  },
+  "650217a2": {
+   "type": "locution_ou_mot_seul",
+   "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+  },
+  "75a7cdba": {
+   "type": "autre",
+   "regle": "Nom vernaculaire et taxon : extension identique au genre : oui (journal, type autre)."
+  },
+  "20218004": {
+   "type": "technique_ou_etranger",
+   "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+  }
+ }
+}

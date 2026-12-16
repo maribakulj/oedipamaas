@@ -1,0 +1,23 @@
+### ff1dcede — 11H(JOHN)1 (en)
+
+- **Libellé (en)** : specific aspects ~ St. John the Evangelist
+- **Libellé (fr)** : aspects spécifiques ~ St Jean l 'Évangéliste
+- **Parent(s)** :
+  - 11H(JOHN) — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau
+- **Sœurs** :
+  - 11H(JOHN)0 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - male saint represented in a group ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - groupe de saints
+  - 11H(JOHN)2 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - early life of male saint ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - jeunesse du saint
+  - 11H(JOHN)3 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - personal devotion of male saint ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - dévotion personnelle du saint
+  - 11H(JOHN)4 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - non-miraculous activities and events ~ male saint ; fr : autres métamorphoses de femmes (avec NOM) en eau, air ou un autre élément (+ variante)
+  - 11H(JOHN)5 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - miraculous activities and events ~ male saint ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - activités et événement miraculeux ~ saint
+  - 11H(JOHN)6 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - martyrdom, suffering, misfortune, death of male saint ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - martyre, souffrance, malheurs, mort du saint
+  - 11H(JOHN)7 — en : St. John the Evangelist is received and crowned in heaven by Christ and the apostles ; fr : St Jean l'Évangéliste est reçu et couronné au ciel par le Christ et les apôtres
+  - 11H(JOHN)8 — en : post-mortem occurrences ~ St. John ; fr : événements ayant lieu après la mort ~ St Jean l 'Évangéliste
+  - 11H(JOHN)9 — en : the apostle John the Evangelist; possible attributes: book, cauldron, chalice with snake, eagle, palm, scroll - portrait of male saint ; fr : l'apôtre Jean l'Évangéliste; attributs possibles : livre, chaudière, calice d'où s'échappe un serpent, aigle, palme de martyr, rouleau - portrait du saint
+- **Enfants** :
+  - 11H(JOHN)11 — en : specific aspects ~ St. John the Evangelist - male saint as patron, protector, intercessor ; fr : aspects spécifiques ~ St Jean l 'Évangéliste - saint en tant que patron, protecteur, intercesseur
+  - 11H(JOHN)12 — en : St. John the Evangelist writing the Gospel, usually the eagle present ; fr : St Jean l 'Évangéliste écrivant son Évangile, généralement en présence de l'aigle
+  - 11H(JOHN)13 — en : specific aspects ~ St. John the Evangelist - male saint as founder of Order ; fr : aspects spécifiques ~ St Jean l 'Évangéliste - saint comme fondateur d'un Ordre
+- **Mots-clés (en)** : aucun
+- **Mots-clés (fr)** : aucun
+- **Notes** : non disponibles dans la base

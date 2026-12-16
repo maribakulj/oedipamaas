@@ -1,0 +1,23 @@
+### 587b567f — 94B155 (en)
+
+- **Libellé (en)** : Adrastus escapes on Arion, the winged horse
+- **Libellé (fr)** : Adraste s'échappe sur Aréion, le coursier ailé
+- **Parent(s)** :
+  - 94B15 — en : the siege of Thebes ; fr : le siège de Thèbes
+- **Sœurs** :
+  - 94B151 — en : death of Capaneus: while climbing the wall of Thebes he is struck down by Jupiter's thunderbolt ; fr : mort de Capanée : alors qu'il escalade la muraille de Thèbes il est foudroyé par Jupiter
+  - 94B152 — en : Tydeus is mortally wounded by Melanippus, who is subsequently slain ; fr : Tydée est blessé mortellement par Mélanippus, qui est ensuite tué
+  - 94B153 — en : single combat between Eteocles and Polynices; they both die ; fr : combat singulier entre Étéocle et Polynice; ils s'entre-tuent
+  - 94B154 — en : flight of Amphiaraus; he is swallowed up by the earth ; fr : la fuite d'Amphiaraus; il est englouti par la terre
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Adrastus (King)
+  - Arion (winged horse)
+  - escaping
+  - flying
+- **Mots-clés (fr)** :
+  - Adraste (roi)
+  - Arion (cheval ailé)
+  - voler (dans l'air)
+  - échapper
+- **Notes** : non disponibles dans la base

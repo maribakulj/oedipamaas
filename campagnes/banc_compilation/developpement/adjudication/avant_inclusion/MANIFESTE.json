@@ -1,0 +1,287 @@
+{
+ "commandes": [
+  "python3 -I outil/preparer_adjudication.py preparer --lots-dir /home/user/donnees/banc_compilation/developpement/lots [--sortie DOSSIER]",
+  "python3 -I /home/user/donnees/banc_compilation/outils_controle/controle_conformite.py --fiches <annotations_initiales/LETTRE/fiches.json> --sortie <dossier temporaire>   (une fois par annotateur des lots traités)"
+ ],
+ "environnement": "LANG=C.UTF-8 LC_ALL=C.UTF-8 ; python3 -I",
+ "graine": {
+  "tirage_xy": "sha256(\"xy-\" + id), premier octet pair : la fiche 1 du lot est X, sinon elle est Y",
+  "ordre_phase1": "sha256(\"adj-phase1-\" + id), ordre croissant de l'empreinte hexadécimale",
+  "prefixe_xy": "xy-",
+  "prefixe_ordre_phase1": "adj-phase1-"
+ },
+ "entrees_sha256": {
+  "cle_lots.tsv": "9a9e2bce5650c45a297707ff7f8ed1edcf8e1a65733d54986a5888063e3a0234",
+  "annotations_initiales/SHA256SUMS.txt": "69fce78f338703f0cdd22c7f2e7c1c9a4cf71b3d35fece1a4fb4c23b0effbf24",
+  "annotations_initiales/E/fiches.json": "301b9097f6f3c3e3529462026768c3eb2c26917fcd533f270e9270fb148f3b40",
+  "annotations_initiales/F/fiches.json": "8ed36435ec7c25cac7acd8dcb7358df54c2a9131b30ab59b6870360f661ff327",
+  "lot_01/feuille_1.md": "d7bde05cbab9fa248290ef76cc12ae99c8d8861a4ac0e51374d2dfc458404403",
+  "annotations_initiales/G/fiches.json": "bf0bb9b33ee01d243ddae2bcc2b50b1eec325900ecfb65d7e61dd559e4d8d5bd",
+  "annotations_initiales/H/fiches.json": "c8955bc46a94a4a2ad1550614d6f50d6d757fcb56c2681c84f4340226e2da896",
+  "lot_02/feuille_1.md": "b836d76f6c232676ab5f9fa605a1072a099828b1fc817300e69a58af87c5590f",
+  "annotations_initiales/I/fiches.json": "7e6fefa390aa5302b7d30ed9bb8821ce13850b06e683ea66257a0f4c63d04ff1",
+  "annotations_initiales/J/fiches.json": "1e8ce10871b489da64eee805551023605f04d936990f2721414019cc46642e70",
+  "lot_03/feuille_1.md": "82407c0c716616546fca3d9008b7a765ae8051c6203731a37189911327c30891",
+  "annotations_initiales/K/fiches.json": "5acf5ccb3e5a318fe10ce5e377f7322b385a6c22876595ca407cfef3ed9ae34f",
+  "annotations_initiales/M/fiches.json": "91b32e11f99014e87dee1c509cc177ac48d3700e8837e3e8941c157092d8f20e",
+  "lot_04/feuille_1.md": "467a71778f364e949fe5ca4257846a40ccb6777e5075966f8be0c8388e178ca6",
+  "annotations_initiales/N/fiches.json": "5ad6f742c162dd4ea43d6f2d476474cb926b2adaf1656c9478a2957069bf6ee1",
+  "annotations_initiales/O/fiches.json": "b2507f4860751ddb7c051872ca55101c684fe1cec44aafc3751f46668b067fd7",
+  "lot_05/feuille_1.md": "525fde3f523e44bec1c1cae1fb6b2dde4ddb54c79c4a60896f0056716f929ead",
+  "annotations_initiales/P/fiches.json": "f657aabe46451ca08ca3b31df06cf160237994d9096b63957c28f96b578eca0e",
+  "annotations_initiales/Q/fiches.json": "e3251edf24751185961af39609a15861f6a443c45a68abeebb8fc4018f4ecacf",
+  "lot_06/feuille_1.md": "25948086996ad37c2ae0d56d146d4cab3682c0779735efc3a5a6928d27e93b92"
+ },
+ "scripts_sha256": {
+  "preparer_adjudication.py": "1a223284a02d2902a4b4f9b3c3e0f51431f41e7b91bf8701ecec8076f18fe1aa",
+  "accord_lots_v21.py": "decf26fae57edde0cacf2ffcf71878669130c9255bd12d0a1282dfbf23874657",
+  "accord_pilote_v2.py": "6e21c5817d4f6a69bcf9b2c8e01f0050f1944ef38711899f7c63583cff89c608",
+  "accord_pilote.py": "2c9dd6a30496c624573191f3120428d152f4109d1d81fde5bc1b16a0c06871c3",
+  "controle_conformite.py": "59ceee4edb7c3b9771c7a708f38147b7705153e175a0af3b157a284f41be3e37"
+ },
+ "reglement_sha256": {
+  "GUIDE_ADJUDICATION.md": "f5b86a88fb80cf4d62c8627bf7ad6825a3fb338a5b76c5c185c16ac3d1477b24",
+  "ERRATA_GUIDE_V2_1.md": "04144bfeaae1b0cd188d90596404f8dcaa71e6d2f44ecd575a5857b791669561"
+ },
+ "lots_traites": [
+  {
+   "lot": "01",
+   "fiche_1": "E",
+   "fiche_2": "F"
+  },
+  {
+   "lot": "02",
+   "fiche_1": "G",
+   "fiche_2": "H"
+  },
+  {
+   "lot": "03",
+   "fiche_1": "I",
+   "fiche_2": "J"
+  },
+  {
+   "lot": "04",
+   "fiche_1": "K",
+   "fiche_2": "M"
+  },
+  {
+   "lot": "05",
+   "fiche_1": "N",
+   "fiche_2": "O"
+  },
+  {
+   "lot": "06",
+   "fiche_1": "P",
+   "fiche_2": "Q"
+  }
+ ],
+ "lots_ignores": [
+  {
+   "lot": "07",
+   "annotateurs": [
+    "R",
+    "T"
+   ],
+   "raison": "absent : R, T (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "08",
+   "annotateurs": [
+    "U",
+    "V"
+   ],
+   "raison": "absent : U, V (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "09",
+   "annotateurs": [
+    "W",
+    "X"
+   ],
+   "raison": "absent : W, X (lot non annoté ou en cours d'annotation)"
+  },
+  {
+   "lot": "10",
+   "annotateurs": [
+    "Y",
+    "Z"
+   ],
+   "raison": "absent : Y, Z (lot non annoté ou en cours d'annotation)"
+  }
+ ],
+ "effectifs_par_lot": {
+  "01": {
+   "unites": 100,
+   "a_adjuger": 49,
+   "avec_desaccord": 49,
+   "desaccord_majeur": 46,
+   "desaccord_mineur_seul": 3,
+   "constructions": 12,
+   "constructions_non_appariees": 7,
+   "constructions_fonctions_differentes": 6,
+   "ambiguite": 3,
+   "lectures": 44,
+   "lectures_paires_a_juger": 50,
+   "lectures_sans_candidate": 1,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 4,
+   "marquage_mineur": 3,
+   "marquage_vu_seulement_par_le_type": 0,
+   "conformite_toutes": 2,
+   "conformite_seule": 0,
+   "conformite_avec_desaccord": 2,
+   "ecart_cle_E3": 1,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 1
+  },
+  "02": {
+   "unites": 100,
+   "a_adjuger": 48,
+   "avec_desaccord": 45,
+   "desaccord_majeur": 38,
+   "desaccord_mineur_seul": 7,
+   "constructions": 9,
+   "constructions_non_appariees": 7,
+   "constructions_fonctions_differentes": 2,
+   "ambiguite": 2,
+   "lectures": 35,
+   "lectures_paires_a_juger": 43,
+   "lectures_sans_candidate": 0,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 1,
+   "marquage_mineur": 8,
+   "marquage_vu_seulement_par_le_type": 0,
+   "conformite_toutes": 4,
+   "conformite_seule": 3,
+   "conformite_avec_desaccord": 1,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 1
+  },
+  "03": {
+   "unites": 100,
+   "a_adjuger": 49,
+   "avec_desaccord": 47,
+   "desaccord_majeur": 43,
+   "desaccord_mineur_seul": 4,
+   "constructions": 7,
+   "constructions_non_appariees": 6,
+   "constructions_fonctions_differentes": 1,
+   "ambiguite": 2,
+   "lectures": 43,
+   "lectures_paires_a_juger": 41,
+   "lectures_sans_candidate": 2,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 1,
+   "marquage_mineur": 4,
+   "marquage_vu_seulement_par_le_type": 0,
+   "conformite_toutes": 3,
+   "conformite_seule": 2,
+   "conformite_avec_desaccord": 1,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 1
+  },
+  "04": {
+   "unites": 100,
+   "a_adjuger": 42,
+   "avec_desaccord": 41,
+   "desaccord_majeur": 38,
+   "desaccord_mineur_seul": 3,
+   "constructions": 3,
+   "constructions_non_appariees": 2,
+   "constructions_fonctions_differentes": 3,
+   "ambiguite": 3,
+   "lectures": 38,
+   "lectures_paires_a_juger": 47,
+   "lectures_sans_candidate": 0,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 2,
+   "marquage_mineur": 3,
+   "marquage_vu_seulement_par_le_type": 0,
+   "conformite_toutes": 3,
+   "conformite_seule": 1,
+   "conformite_avec_desaccord": 2,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 3
+  },
+  "05": {
+   "unites": 100,
+   "a_adjuger": 42,
+   "avec_desaccord": 41,
+   "desaccord_majeur": 39,
+   "desaccord_mineur_seul": 2,
+   "constructions": 13,
+   "constructions_non_appariees": 8,
+   "constructions_fonctions_differentes": 5,
+   "ambiguite": 3,
+   "lectures": 38,
+   "lectures_paires_a_juger": 40,
+   "lectures_sans_candidate": 1,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 2,
+   "marquage_mineur": 2,
+   "marquage_vu_seulement_par_le_type": 1,
+   "conformite_toutes": 1,
+   "conformite_seule": 1,
+   "conformite_avec_desaccord": 0,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 3
+  },
+  "06": {
+   "unites": 100,
+   "a_adjuger": 52,
+   "avec_desaccord": 50,
+   "desaccord_majeur": 47,
+   "desaccord_mineur_seul": 3,
+   "constructions": 7,
+   "constructions_non_appariees": 6,
+   "constructions_fonctions_differentes": 2,
+   "ambiguite": 1,
+   "lectures": 46,
+   "lectures_paires_a_juger": 45,
+   "lectures_sans_candidate": 1,
+   "representabilite": 0,
+   "representabilite_dans_paires_a_juger": 1,
+   "marquage_mineur": 3,
+   "marquage_vu_seulement_par_le_type": 1,
+   "conformite_toutes": 5,
+   "conformite_seule": 2,
+   "conformite_avec_desaccord": 3,
+   "ecart_cle_E3": 0,
+   "ecart_cle_E3_seul_desaccord": 0,
+   "precisions_differentes_information": 4
+  }
+ },
+ "effectifs_total": {
+  "unites": 600,
+  "a_adjuger": 282,
+  "avec_desaccord": 273,
+  "desaccord_majeur": 251,
+  "desaccord_mineur_seul": 22,
+  "constructions": 51,
+  "constructions_non_appariees": 36,
+  "constructions_fonctions_differentes": 19,
+  "ambiguite": 14,
+  "lectures": 244,
+  "lectures_paires_a_juger": 266,
+  "lectures_sans_candidate": 5,
+  "representabilite": 0,
+  "representabilite_dans_paires_a_juger": 11,
+  "marquage_mineur": 23,
+  "marquage_vu_seulement_par_le_type": 2,
+  "conformite_toutes": 18,
+  "conformite_seule": 9,
+  "conformite_avec_desaccord": 9,
+  "ecart_cle_E3": 1,
+  "ecart_cle_E3_seul_desaccord": 0,
+  "precisions_differentes_information": 13
+ },
+ "regles": [
+  "GUIDE_ADJUDICATION.md § 1, § 2, § 3.1, § 4.4, § 6",
+  "ERRATA_GUIDE_V2_1.md E-3 (écart de clé : marqué, non retiré)",
+  "ERRATA_GUIDE_V2_1.md E-5 (motif conformité, décision de l'orchestrateur)"
+ ]
+}

@@ -1,0 +1,40 @@
+### fb851a43 — 25FF24(WINGED HORSE) (en)
+
+- **Libellé (en)** : fabulous animals ~ hoofed animals: winged horse
+- **Libellé (fr)** : animaux fabuleux ~ animaux à sabots : cheval ailé
+- **Parent(s)** :
+  - 25FF24(...) — en : fabulous animals ~ hoofed animals (with NAME) ; fr : animaux fabuleux ~ animaux à sabots (avec NOM)
+- **Sœurs** :
+  - 25FF24(ANTELOPE) — en : hoofed animals: antelope - FF - fabulous animals ; fr : animaux à sabots : antilope - FF - animaux fabuleux
+  - 25FF24(BISON) — en : hoofed animals: bison - FF - fabulous animals ; fr : animaux à sabots : bison (bonasus, aurochs) - FF - animaux fabuleux
+  - 25FF24(BOAR) — en : hoofed animals: boar - FF - fabulous animals ; fr : animaux à sabots : sanglier - FF - animaux fabuleux
+  - 25FF24(BONNACON) — en : fabulous animals ~ hoofed animals: bonnacon ; fr : animaux fabuleux ~ animaux à sabots : bonnacon (bonasa)
+  - 25FF24(CAMEL) — en : hoofed animals: camel - FF - fabulous animals ; fr : animaux à sabots : chameau - FF - animaux fabuleux
+  - 25FF24(CATOBLEPAS) — en : fabulous animals ~ hoofed animals: catoblepas ; fr : animaux fabuleux ~ animaux à sabots : catoblepas
+  - 25FF24(DEER) — en : hoofed animals: deer - FF - fabulous animals ; fr : animaux à sabots : biche - FF - animaux fabuleux
+  - 25FF24(DROMEDARY) — en : hoofed animals: dromedary - FF - fabulous animals ; fr : animaux à sabots : dromadaire - FF - animaux fabuleux
+  - 25FF24(ELK) — en : hoofed animals: elk - FF - fabulous animals ; fr : animaux à sabots : élan - FF - animaux fabuleux
+  - 25FF24(GAZELLE) — en : hoofed animals: gazelle - FF - fabulous animals ; fr : animaux à sabots : gazelle - FF - animaux fabuleux
+  - 25FF24(GIRAFFE) — en : hoofed animals: giraffe - FF - fabulous animals ; fr : animaux à sabots : girafe - FF - animaux fabuleux
+  - 25FF24(GNU) — en : hoofed animals: gnu - FF - fabulous animals ; fr : animaux à sabots : gnou - FF - animaux fabuleux
+  - 25FF24(HIPPOPOTAMUS) — en : hoofed animals: hippopotamus - FF - fabulous animals ; fr : animaux à sabots : hippopotame - FF - animaux fabuleux
+  - 25FF24(IBEX) — en : hoofed animals: ibex - FF - fabulous animals ; fr : animaux à sabots : bouquetin - FF - animaux fabuleux
+  - 25FF24(MUSK-DEER) — en : hoofed animals: musk-deer - FF - fabulous animals ; fr : animaux à sabots : chevrotin - FF - animaux fabuleux
+  - 25FF24(ONAGER) — en : hoofed animals: onager - FF - fabulous animals ; fr : animaux à sabots : onagre (âne sauvage) - FF - animaux fabuleux
+  - 25FF24(ORYX) — en : hoofed animals: oryx - FF - fabulous animals ; fr : animaux à sabots : oryx - FF - animaux fabuleux
+  - 25FF24(OX WITH ONE HORN) — en : fabulous animals ~ hoofed animals: ox with one horn ; fr : animaux fabuleux ~ animaux à sabots : boeuf a corne unique
+  - 25FF24(OX WITH THREE HORNS) — en : fabulous animals ~ hoofed animals: ox with three horns ; fr : animaux fabuleux ~ animaux à sabots : boeuf a trois cornes
+  - 25FF24(PEGASUS) — en : fabulous animals ~ hoofed animals : Use 93D1 Pegasus, the winged horse, or 25FF(WINGED HORSE) for winged horse (not in classical context) ; fr : animaux fabuleux ~ animaux à sabots : Utilisez 93 D 1 Pégase, le cheval ailé ou 25FF(WINGED HORSE) pour cheval ailé en dehors du contexte de l'antiquité classique
+  - 25FF24(QUAGGA) — en : hoofed animals: quagga - FF - fabulous animals ; fr : animaux à sabots : couagga - FF - animaux fabuleux
+  - 25FF24(RHINOCEROS) — en : hoofed animals: rhinoceros - FF - fabulous animals ; fr : animaux à sabots : rhinocéros - FF - animaux fabuleux
+  - 25FF24(STAG) — en : hoofed animals: stag - FF - fabulous animals ; fr : animaux à sabots : cerf - FF - animaux fabuleux
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Pegasus
+  - horse
+  - wing
+- **Mots-clés (fr)** :
+  - Pégase
+  - aile
+  - cheval
+- **Notes** : non disponibles dans la base

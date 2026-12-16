@@ -1,0 +1,205 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df168233",
+  "notation": "11H(MARTIAL)59",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "activités et événements miraculeux ~ St Martial - stigmatisation du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(MARTIAL)59 : un nom entre parenthèses suivi du suffixe 59"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Martial » : le libellé reprend le parent et ajoute « - stigmatisation du saint »",
+     "notation": "11H(MARTIAL)5"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "activités et événements miraculeux ~ St Martial - stigmatisation du saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » : « R ~ St Martial » (R-28)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et événements",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« miraculous activities and events » : les deux termes gardés"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« miracle » : aucun des deux termes seul (3.2) ; pas de synonymes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la stigmatisation de St Martial (le saint), l'image traitant de lui sous l'aspect des activités et événements miraculeux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARTIAL",
+      "marque": "non_distinctif",
+      "mots": "Martial"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:activité",
+        "lex:événement"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "activités et événements"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:miraculeux",
+      "marque": "non_distinctif",
+      "mots": "miraculeux"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:stigmatisation",
+      "marque": "difference",
+      "mots": "stigmatisation"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "stigmatisation du saint"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : St Martial traité sous l'aspect des activités et événements miraculeux"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le « ~ » lu à la lettre (4.3) : la rubrique pour sujet du theme, St Martial dans l'aspect seulement",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Martial » : gabarit « R ~ X » d'une notation à nom, où R est une rubrique de la vie du saint (R-28)",
+     "notation": "11H(MARTIAL)5"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« guérisons miraculeuses de St Martial » : la sœur figure le saint lui-même",
+     "notation": "11H(MARTIAL)51"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "paraphrase": "« miraculeux » ne porte que sur « événements » (des activités quelconques, ou des événements miraculeux)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« miraculous activities and events » : l'adjectif précède le premier terme ; le français le place après le dernier ; seule la portée sur les deux termes est commune aux deux libellés"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "R-28 : « R ~ X » d'une notation à nom donne un seul theme, de sujet St Martial et d'aspect la rubrique (concept, R-25). Après le tiret, le nom d'action « stigmatisation » est un événement figuré dont le saint est le patient ; « du saint » est le générique qui reprend X (4.9) : un type de plus, pas de D4. Tout vient du parent sauf la stigmatisation. L'adjectif « miraculeux » est un complément commun aux deux termes (portée, R-26 : pas de D13)."
+}

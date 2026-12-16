@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(PETER NOLASCO)",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/08129883.json",
+    "empreinte": "a7014fcaf7a0a18fae80a4de16df09e07b17c0d0a5a402d3bb4489cf28d72c45"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/08129883/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/08129883/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Mercedarians » : nom MERCEDARIANS (entite)",
+      "valeur_Y": "« Mercedarians » : type lex:mercedarian (entite)",
+      "valeur_premiere": "nom MERCEDARIANS ; un D4 et distincts",
+      "decision": "nom MERCEDARIANS",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Mercedarians » : majuscule, article défini"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« l'ordre des Mercédaires » : majuscule, sans article indéfini"
+        }
+      ],
+      "motif": "Le 5.3 fait d'un groupe de figures un nom si le libellé et l'autre langue l'écrivent tous deux avec une majuscule et sans article indéfini ; c'est le cas. « l'ordre des » ne traduit pas le groupe par un nom commun.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première relevait un D4 sur « co-founder of the Mercedarians » et écrivait distincts ; les deux fiches s'accordent sur l'absence de construction (« of » suivi d'un ordre) : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/08129883.json",
+  "regles_creees": []
+}

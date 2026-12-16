@@ -1,0 +1,165 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "caea1c9c",
+  "notation": "23R32",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 hours",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "23R31 « the first 12 hours of the day » : le même gabarit numérique",
+     "notation": "23R31"
+    },
+    {
+     "source": "enfants",
+     "citation": "23R320 « 'Hore della notte' ('Hora prima', … 'Hora duodecima') » : les douze heures nommées une à une",
+     "notation": "23R320"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« the 24 hours of day and night » : ensemble connu, mais le parent ne dit pas si toutes doivent être figurées",
+     "notation": "23R3"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "douze heures (la seconde moitié du jour) toutes figurées",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:hour",
+      "marque": "non_distinctif",
+      "mots": "hours"
+     },
+     {
+      "id": "e2",
+      "nature": "nombre",
+      "porte_sur": "e1",
+      "valeur": 12,
+      "marque": "non_distinctif",
+      "mots": "12"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:last",
+      "marque": "difference",
+      "mots": "last"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:day",
+      "marque": "non_distinctif",
+      "mots": "day"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), hour), nombre(v(x1), 12), propriete(v(x1), last), type(v(x2), day), relation(v(x1), of, v(x2))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les douze dernières heures du jour, prises comme un ensemble connu, sans exiger que douze soient figurées",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:hour",
+      "marque": "non_distinctif",
+      "mots": "hours"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:last",
+      "marque": "difference",
+      "mots": "last"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:day",
+      "marque": "non_distinctif",
+      "mots": "day"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), hour), propriete(v(x1), last), type(v(x2), day), relation(v(x1), of, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Aucune source ne tranche entre douze heures figurées (4.6) et un ensemble nommé : l'enfant énumère les douze « Hora », ce qui peut aller dans les deux sens. « 12 hours », « of the day » dans toutes les sœurs : non distinctifs ; « last » distingue. « of the day » : chose, pas de D4."
+}

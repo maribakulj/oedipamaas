@@ -1,0 +1,121 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f07cbd55",
+    "notation": "12A43492",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "les ruines du Temple ~ religion juive",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« destruction du Temple ~ religion juive » : le même aspect",
+          "notation": "12A4349"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« profanation du Temple ~ religion juive »",
+          "notation": "12A43491"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les ruines du Temple, sous l'aspect de la religion juive",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:ruine",
+            "marque": "difference",
+            "mots": "ruines"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:temple",
+            "marque": "non_distinctif",
+            "mots": "Temple"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "du"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:religion",
+            "marque": "non_distinctif",
+            "mots": "religion"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:juif",
+            "marque": "non_distinctif",
+            "mots": "juive"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4",
+              "e5"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : le lien avec la religion juive"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« du Temple » : « de » suivi d'une chose, partie et tout : pas de construction, une relation lex:de (3.7). « Temple » : un nom commun à majuscule, un type (5.3). Le « ~ religion juive » est dans le parent et la sœur : non distinctif, la lecture reste non représentable (4.3, § 7.2). Les ruines distinguent."
+}

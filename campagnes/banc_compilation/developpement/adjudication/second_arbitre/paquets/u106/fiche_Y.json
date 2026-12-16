@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b118c166",
+  "notation": "11P110",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "l'Église (ou de la Religion)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux compléments de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Church (or Religion) » : la même alternative"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11P11",
+   "mots": "l'Église personnifiée, 'Ecclesia', généralement avec calice et bannière",
+   "description": "l'Église personnifiée, d'ordinaire avec calice et bannière"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le triomphe de l'Église ou de la Religion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:triomphe",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "triomphe"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:église",
+        "lex:religion"
+       ]
+      },
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "l'Église (ou de la Religion)"
+     },
+     {
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "triomphe de l'Église"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),triomphe), role(v(e),agent,v(x)), ou([type(v(x),'église'), type(v(x),religion)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 « ou » : alternative, union de types sur le même rôle. « triomphe de l'Église » : nom d'action, un seul participant : pas de D2 ni de D4 ; « Église » est l'agent (5.6, choix). L'Église personnifiée vient du parent (type impliqué)."
+}

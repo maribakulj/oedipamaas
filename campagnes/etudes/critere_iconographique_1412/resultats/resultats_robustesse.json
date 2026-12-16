@@ -1,0 +1,374 @@
+{
+ "adjugee": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    61,
+    167,
+    [
+     0.296,
+     0.441
+    ]
+   ],
+   "specificite": 0.635
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    37,
+    38,
+    [
+     0.865,
+     0.995
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    36,
+    121,
+    [
+     0.223,
+     0.384
+    ]
+   ],
+   "specificite": 0.702
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    53,
+    54,
+    [
+     0.902,
+     0.997
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    97,
+    288,
+    [
+     0.285,
+     0.393
+    ]
+   ],
+   "specificite": 0.663
+  }
+ },
+ "A_seul": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    43,
+    167,
+    [
+     0.197,
+     0.329
+    ]
+   ],
+   "specificite": 0.743
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    36,
+    38,
+    [
+     0.827,
+     0.985
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    29,
+    121,
+    [
+     0.172,
+     0.323
+    ]
+   ],
+   "specificite": 0.76
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    52,
+    54,
+    [
+     0.875,
+     0.99
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    72,
+    288,
+    [
+     0.204,
+     0.303
+    ]
+   ],
+   "specificite": 0.75
+  }
+ },
+ "B_seul": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    48,
+    167,
+    [
+     0.224,
+     0.36
+    ]
+   ],
+   "specificite": 0.713
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    37,
+    38,
+    [
+     0.865,
+     0.995
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    24,
+    121,
+    [
+     0.137,
+     0.278
+    ]
+   ],
+   "specificite": 0.802
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    53,
+    54,
+    [
+     0.902,
+     0.997
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    72,
+    288,
+    [
+     0.204,
+     0.303
+    ]
+   ],
+   "specificite": 0.75
+  }
+ },
+ "accord_strict_(oui si A=B=oui, sinon non)": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    35,
+    167,
+    [
+     0.155,
+     0.277
+    ]
+   ],
+   "specificite": 0.79
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    36,
+    38,
+    [
+     0.827,
+     0.985
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    22,
+    121,
+    [
+     0.123,
+     0.26
+    ]
+   ],
+   "specificite": 0.818
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    52,
+    54,
+    [
+     0.875,
+     0.99
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    57,
+    288,
+    [
+     0.156,
+     0.248
+    ]
+   ],
+   "specificite": 0.802
+  }
+ },
+ "indulgent_(oui si A ou B oui)": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    56,
+    167,
+    [
+     0.268,
+     0.41
+    ]
+   ],
+   "specificite": 0.665
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    37,
+    38,
+    [
+     0.865,
+     0.995
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    31,
+    121,
+    [
+     0.187,
+     0.341
+    ]
+   ],
+   "specificite": 0.744
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    53,
+    54,
+    [
+     0.902,
+     0.997
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    87,
+    288,
+    [
+     0.252,
+     0.357
+    ]
+   ],
+   "specificite": 0.698
+  }
+ },
+ "adjugee_incertain=oui": {
+  "fr": {
+   "E3_oui_parmi_ok": [
+    16,
+    16,
+    [
+     0.806,
+     1.0
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    63,
+    167,
+    [
+     0.307,
+     0.453
+    ]
+   ],
+   "specificite": 0.623
+  },
+  "en": {
+   "E3_oui_parmi_ok": [
+    37,
+    38,
+    [
+     0.865,
+     0.995
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    42,
+    121,
+    [
+     0.268,
+     0.435
+    ]
+   ],
+   "specificite": 0.653
+  },
+  "tous": {
+   "E3_oui_parmi_ok": [
+    53,
+    54,
+    [
+     0.902,
+     0.997
+    ]
+   ],
+   "E3_oui_parmi_erreurs": [
+    105,
+    288,
+    [
+     0.311,
+     0.422
+    ]
+   ],
+   "specificite": 0.635
+  }
+ },
+ "ok_appuis_E3_provenance": {
+  "appuis_ok": 54,
+  "elements_ok_distincts": 46,
+  "E3_accord_A_B": 53,
+  "E3_adjuge": 1,
+  "paires_A_B_sur_ok": {
+   "oui|oui": 52,
+   "non|non": 1,
+   "incertain|oui": 1
+  },
+  "senses_distincts_ok": 40,
+  "fiches_distinctes_ok": 34,
+  "type_de_texte_ok": {
+   "negatif": 18,
+   "indetermine": 12,
+   "positif": 24
+  }
+ }
+}

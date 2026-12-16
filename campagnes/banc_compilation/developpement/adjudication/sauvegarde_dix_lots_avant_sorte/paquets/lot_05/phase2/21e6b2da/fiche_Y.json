@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21e6b2da",
+  "notation": "73D351",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Matthieu 27:26; Marc 15:15; Jean 19:1)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des livres suivis de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Matthieu 27 », « Marc 15 », « Jean 19 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D35",
+   "mots": "le supplice de Jésus-Christ",
+   "description": "le supplice du Christ ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la flagellation, par des soldats",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "flagellation",
+      "predicat": "lex:flagellation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "soldats",
+      "sorte": "entite",
+      "type": "lex:soldat"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "par des soldats",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "Jésus-Christ est généralement attaché à une colonne",
+     "marqueur": "généralement"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(ev1), flagellation), type(v(x2), soldat), role(v(ev1), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« généralement » : la proposition sur le Christ attaché est facultative (5.9), hors de Φ et sans construction. Pas de D2 : seul « des soldats » est nommé comme participant de la flagellation ; le patient n'est pas dit. Doute : les enfants (plaies, vêtements) montrent une notation plus large que ce Φ."
+}

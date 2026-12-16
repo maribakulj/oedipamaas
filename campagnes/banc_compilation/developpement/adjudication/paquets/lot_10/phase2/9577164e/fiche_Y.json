@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9577164e",
+  "notation": "73C882",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "le Pharisien priant dans le temple avec le collecteur d'impôts repentant",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« the praying Pharisee and the repentant publican » : seul le Pharisien prie ; le publicain est un second personnage, présent avec lui"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« praying » et « repenting » : deux états distincts"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luc 18:10-14)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Luc 18 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un Pharisien qui prie dans le temple, accompagné d'un collecteur d'impôts repentant",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pharisien",
+      "marque": "difference",
+      "mots": "Pharisien"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:prier",
+      "marque": "difference",
+      "mots": "priant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Pharisien priant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "marque": "difference",
+      "mots": "temple"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:collecteur_d_impôts",
+      "marque": "difference",
+      "mots": "collecteur d'impôts"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:repentant",
+      "marque": "difference",
+      "mots": "repentant"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), pharisien), evenement(v(e2), prier), role(v(e2), agent, v(x1)), type(v(x3), temple), relation(v(x1), dans, v(x3)), type(v(x4), 'collecteur_d_impôts'), propriete(v(x4), repentant), relation(v(x1), avec, v(x4)), distincts(v(x1), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« avec » régi par « priant » : le collecteur prie avec lui (co_agent)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "relation_personnages"
+    }
+   },
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« the praying Pharisee and the repentant publican » : « praying » ne porte que sur le Pharisien ; le publicain est « repentant »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 (compagnon d'une figure) et non D2 avec co_agent : l'anglais coordonne les deux personnages et ne fait prier que le Pharisien. Le D3 vise « une figure et une autre entité » : ici une autre figure. Renvoi hors de Φ."
+}

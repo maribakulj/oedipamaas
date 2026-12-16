@@ -1,0 +1,220 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cb144dae",
+    "notation": "71L232",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "avec la Syrie et avec Israël",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'entités distinctes, chacun avec sa préposition"
+        },
+        {
+          "source": "enfants",
+          "citation": "« le roi Raçon de Syrie et le roi Péqah d'Israël battent Achaz » : les deux ensemble",
+          "notation": "71L2321"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "histoire d'Achaz",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un mot de rubrique suivi de « de » et d'une figure (R-19)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "guerre avec la Syrie et avec Israël ~ histoire d'Achaz",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Achaz demande l'aide des Assyriens ~ guerre contre la Syrie et Israël »",
+          "notation": "71L233"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une guerre menée avec la Syrie et avec Israël, traitée sous l'aspect de l'histoire d'Achaz",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:guerre",
+            "marque": "difference",
+            "mots": "guerre"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SYRIE",
+            "marque": "difference",
+            "mots": "Syrie"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "co_agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "avec la Syrie"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ISRAEL",
+            "marque": "difference",
+            "mots": "Israël"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "co_agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "avec Israël"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "et"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:histoire",
+            "marque": "non_distinctif",
+            "mots": "histoire"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ACHAZ",
+            "marque": "non_distinctif",
+            "mots": "Achaz"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:de",
+            "vers": "e8",
+            "marque": "non_distinctif",
+            "mots": "d'"
+          },
+          {
+            "id": "e10",
+            "nature": "theme",
+            "sujets": [
+              "e2",
+              "e4"
+            ],
+            "aspect": [
+              "e7",
+              "e8",
+              "e9"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e10"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          },
+          {
+            "elements": [
+              "e3",
+              "e5"
+            ],
+            "limite": "L5",
+            "description": "co_agent : participants introduits par « avec », régi par le nom d'action"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une guerre avec la Syrie, ou bien une guerre avec Israël (l'un des deux suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les termes portent chacun une préposition et un article : ce ne sont pas des groupes nominaux nus (R-9)"
+        },
+        {
+          "source": "enfants",
+          "citation": "« … ~ la guerre d'Achaz contre la Syrie et Israël » : une seule guerre, contre les deux",
+          "notation": "71L2323"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "La Syrie et Israël ne sont pas des figures : pas de D2. « avec » régi par le nom d'action : co_agent (3.5, « fight with ») ; la sœur dit « contre », ce qui ferait un patient (R-14) : choix. « histoire d'Achaz » : D4 et Φ de R-19, ici aplatis dans l'aspect du « ~ ». Achaz et l'histoire viennent du parent : non distinctifs."
+}

@@ -1,0 +1,90 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48A9823",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/c3cb405b.json",
+    "empreinte": "c69b8265c7cfc7a2e5414a1df13d86f4c80440bc9802dc489c9278ede91f51f0"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/c3cb405b/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/c3cb405b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « ornament » de sorte concept",
+      "valeur_Y": "« ornament » de sorte individu",
+      "valeur_premiere": "« ornament » de sorte individu",
+      "decision": "individu (écriture de Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ornament ~ … » : l'ornement est le sujet, avant le « ~ », au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque de non-figuré, un référent nommé au singulier est individu ; l'ornement est le sujet du theme, non son aspect.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : les termes de l'aspect de sorte concept",
+      "valeur_Y": "les termes de l'aspect de sorte entite",
+      "valeur_premiere": "un référent concept dans l'aspect",
+      "decision": "concept (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ hybrid beings; human and animal forms mixed » : l'aspect du theme"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 donne la sorte concept à l'aspect d'un theme (« ~ »).",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "disjonction : « hybrid beings » | « forms » + propriétés (human & animal, mixed)",
+      "valeur_Y": "même disjonction, terme décomposé",
+      "valeur_premiere": "un référent, type union (hybrid_being | human_and_animal_form_mixed)",
+      "decision": "un référent, type union de deux types composés",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« hybrid beings; human and animal forms mixed » : deux termes d'une énumération"
+        }
+      ],
+      "motif": "Accord rouvert contre un texte explicite (O-9) : le 3.1 écrit l'énumération par un seul référent dont le type est l'union des termes, et le 5.2 veut que chaque terme d'une union soit un seul type, « sans autre condition » ; « Ne décomposez pas un terme d'union ». Le D1 interne garde sa construction, sans effet sur Φ.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait pour « human and animal » une coprésence et un D13 : X et Y s'accordent sur les épithètes coordonnées, non rouvert (sans effet sur Φ une fois le terme écrit d'un seul type)."
+  },
+  "fiche_adjugee": "adjugees/c3cb405b.json",
+  "regles_creees": []
+}

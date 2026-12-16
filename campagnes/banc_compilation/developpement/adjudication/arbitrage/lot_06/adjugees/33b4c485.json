@@ -1,0 +1,103 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "33b4c485",
+    "notation": "73C7477",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Jean 8:14-18)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros entre parenthèses, après un intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Jean 08 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73C747",
+      "mots": "paroles de Jésus-Christ ~ lui-même ou le but de sa venue sur terre (1ière part.)",
+      "description": "les paroles du Christ ayant pour sujet lui-même ou le but de sa venue ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jésus-Christ déclare qu'il est le juge véridique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Jésus-Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:déclarer",
+            "marque": "difference",
+            "mots": "déclare"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Jésus-Christ se déclare"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:être_le_juge_véridique",
+            "marque": "difference",
+            "mots": "être le juge véridique"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "être le juge véridique"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x1), ['JESUS-CHRIST']), evenement(v(ev2), 'déclarer'), role(v(ev2), agent, v(x1)), type(v(x4), 'être_le_juge_véridique'), role(v(ev2), theme, v(x4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Seul déclencheur : le renvoi (D6, hors de Φ). « se déclare être le juge véridique » : discours rapporté (5.6) : l'événement de parole, son agent, et le contenu comme un référent concept, rôle theme, de type le contenu (un seul type, lex:être_le_juge_véridique) ; le contenu n'est pas figuré. Une seule figure : pas de D2. Jésus-Christ est dans le parent : non distinctif."
+}

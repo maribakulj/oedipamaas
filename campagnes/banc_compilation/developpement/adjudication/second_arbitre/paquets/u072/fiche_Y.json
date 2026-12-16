@@ -1,0 +1,147 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0251b6af",
+  "notation": "12A751",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "going to the synagogue ~ personal duties in Jewish life",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : X ~ Y"
+    },
+    {
+     "source": "parent",
+     "notation": "12A75",
+     "citation": "« personal duties ~ Jewish life » : même « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'aspect « devoirs personnels de la vie juive » de l'action d'aller à la synagogue",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "going",
+      "predicat": "lex:go"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "synagogue",
+      "sorte": "individu",
+      "type": "lex:synagogue"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "to",
+      "de": "e1",
+      "relation": "lex:to",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "duties",
+      "sorte": "concept",
+      "type": "lex:duty"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "personal",
+      "porte_sur": "e4",
+      "propriete": "lex:personal"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "life",
+      "sorte": "concept",
+      "type": "lex:life"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Jewish",
+      "porte_sur": "e6",
+      "propriete": "lex:jewish"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "in",
+      "de": "e4",
+      "relation": "lex:in",
+      "vers": "e6"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un seul D9 (« ~ »). Le « ~ Y » est celui du parent et de toutes les sœurs (non distinctif) ; la lecture reste non représentable (L1, règle fixe 7.2). Le sujet de « going » n'est pas dit."
+}

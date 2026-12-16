@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(TRAJAN)3",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/2fb3dd2d.json",
+    "empreinte": "1a1b29e2bdc7faa68c749243d13380f08b8dbd796283dbbedbdafbcac9603955"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/2fb3dd2d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/2fb3dd2d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e3",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« (story of) the emperor Trajan » : un empereur est une personne",
+          "notation": "98B(TRAJAN)"
+        }
+      ],
+      "motif": "Le § 6 fait non distinctif un élément que le libellé d'un parent implique : « the emperor Trajan » implique « person ». Qu'une sœur (98B(TRAJAN)5) n'ait pas le générique ne compte pas : la condition du parent suffit.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première marquait « person » comme différence, d'après la sœur 98B(TRAJAN)5 ; le parent l'implique, ce qui suffit (§ 6)."
+  },
+  "fiche_adjugee": "adjugees/2fb3dd2d.json",
+  "regles_creees": []
+}

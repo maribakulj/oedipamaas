@@ -1,0 +1,34 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "e0a519f4", "notation": "11Q73112", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {"notation": "11Q7311", "mots": "(service divin, principalement celui de l'Église catholique)", "description": "la glose du parent sur la messe, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la deuxième partie de la messe",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:partie", "marque": "non_distinctif", "mots": "partie"},
+          {"id": "e2", "nature": "propriete", "porte_sur": "e1", "propriete": "lex:deuxième", "marque": "difference", "mots": "deuxième"},
+          {"id": "e3", "nature": "referent", "sorte": "individu", "type": "lex:messe", "marque": "non_distinctif", "mots": "Messe"},
+          {"id": "e4", "nature": "relation", "de": "e1", "relation": "lex:de", "vers": "e3", "marque": "non_distinctif", "mots": "de"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(p), partie), propriete(v(p), 'deuxième'), type(v(m), messe), relation(v(p), de, v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : « deuxième » est un ordinal de rang, un modificateur, non un numéral (4.6) ; « de la Messe » relie une partie à un tout, sans construction (3.7). « Messe », nom commun à majuscule : un type (5.3). La partie et la messe sont dans les deux sœurs et le parent : non distinctives ; seul « deuxième » distingue. Les enfants (offertoire, consécration…) sont des parties de cette partie et ne contredisent pas la lecture."
+}

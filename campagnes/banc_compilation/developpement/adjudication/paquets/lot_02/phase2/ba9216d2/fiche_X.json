@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ba9216d2",
+  "notation": "31A22232",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des seins qui donnent du lait",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:breast",
+      "marque": "non_distinctif",
+      "mots": "breasts"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:give",
+      "marque": "difference",
+      "mots": "giving"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "breasts giving"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:milk",
+      "marque": "difference",
+      "mots": "milk"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "giving milk"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), breast), evenement(v(e2), give), role(v(e2), agent, v(e1)), type(v(e4), milk), role(v(e2), patient, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « giving » n'a pas de figure (seins, lait). Les seins sont de simples choses ici (pas de D2). Les seins viennent du parent (non distinctif) ; l'événement et le lait distinguent. Rôles agent/patient : choix."
+}

@@ -1,0 +1,178 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0ff294c1",
+  "notation": "11Q7326",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mariage à l'église ~ le sixième des sept sacrements",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« l'Eucharistie ~ le quatrième des sept sacrements » : le même gabarit",
+     "notation": "11Q7324"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept sacrements",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« les sept Sacrements de l'Église catholique » : l'ensemble connu des sept sacrements",
+     "notation": "11Q732"
+    },
+    {
+     "source": "libelle",
+     "citation": "le numéral est dans l'aspect du « ~ », qui n'est pas figuré (4.3)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q732",
+   "mots": "de l'Église catholique",
+   "description": "les sacrements de l'Église catholique"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un mariage à l'église, traité comme le sixième des sept sacrements",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mariage",
+      "marque": "difference",
+      "mots": "mariage"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:église",
+      "marque": "difference",
+      "mots": "église"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "à"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:sixième",
+      "marque": "difference",
+      "mots": "sixième"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:sacrement",
+      "marque": "non_distinctif",
+      "mots": "sacrements"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "non_distinctif",
+      "mots": "des"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "« ~ le sixième des sept sacrements » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "sept sacrements figurés (cardinalité exigée)",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« sept sacrements » est dans l'aspect du « ~ » : rien n'y est exigé comme figuré (4.3)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« échange d'alliances ~ mariage » : une image qui ne montre que le mariage relève de la notation",
+     "notation": "11Q73263"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« ~ » : theme (4.3), L1. « sept » nomme l'ensemble connu des sacrements (épithète d'un ensemble, pas d'élément nombre) ; « le sixième » est un ordinal, sans construction (4.6). « à l'église » : la figure n'est pas dite, la relation part de l'événement (R-3). Le theme est marqué différence, avec son sujet (le mariage) ; les sacrements, dans toutes les sœurs, sont non distinctifs. L'« Église catholique » du parent n'implique pas un bâtiment d'église."
+}

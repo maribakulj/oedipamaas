@@ -1,0 +1,45 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "afc1c248", "notation": "83(OVID, Metamorphoses III:253-272)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {"notation": "83(OVID, Metamorphoses III)", "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus", "description": "le livre III des Métamorphoses et ses figures ; le libellé ne redit que Sémélé"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Junon qui entreprend de punir Sémélé (l'intention, non la punition accomplie)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "JUNO", "marque": "difference", "mots": "Juno"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:set_out", "marque": "difference", "mots": "sets out"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Juno sets out"},
+          {"id": "e4", "nature": "referent", "sorte": "concept", "type": "lex:punish_semele", "marque": "difference", "mots": "punish Semele"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "theme", "participant": "e4", "marque": "difference", "mots": "to punish Semele"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(j), ['JUNO']), evenement(v(e), set_out), role(v(e), agent, v(j)), type(v(c), punish_semele), role(v(e), theme, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Junon punissant Sémélé : la punition figurée, Sémélé patiente",
+      "point_structurel": "portee",
+      "sources": [
+        {"source": "soeurs", "notation": "83(OVID, Metamorphoses III:273-315)", "citation": "« Semele is consumed by Jupiter's fire. » : la punition accomplie relève de la sœur"},
+        {"source": "autre_langue", "citation": "« Junon veut punir Sémélé » : une intention"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "J'étends R-13 (verbe d'incitation ou d'ordre) à un verbe d'intention, « sets out to » (fr « veut ») : l'infinitif est un contenu non figuré, référent concept, rôle theme, et ses participants ne font pas de D2 ; la sœur III:273-315 couvre la punition, motif même de R-13. D'où aucune construction. Pas de D8 ni de D6 : le libellé ne porte pas la référence de la notation. Sémélé, dans le parent, n'est pas un référent ici."
+}

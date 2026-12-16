@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6fa71380",
+  "notation": "11H(SIMON)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Simon Zelotes (or Simon the Canaanite)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux désignations de même niveau, entre parenthèses"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Simon le Zélote (dit le Cananéen) » : deux désignations de la même personne"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Simon Zelotes (St.) » : un seul saint"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le saint masculin du gabarit : le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'apôtre Simon Zelotes, aussi appelé Simon le Cananéen",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "SIMON",
+       "SIMON ZELOTES",
+       "SIMON THE CANAANITE"
+      ],
+      "mots": "Simon Zelotes (or Simon the Canaanite)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:apostle",
+      "mots": "apostle"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book, saw, scroll",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['SIMON', 'SIMON ZELOTES', 'SIMON THE CANAANITE']), type(v(e1), apostle)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (or Simon the Canaanite) » : alternative entre deux noms d'une même personne ; je l'écris comme variante de clé (nom à alias, 5.3), non comme disjonction de deux référents : même Φ. Doute : l'« or » est un D1 par la lettre, mais l'autre langue (« dit ») montre un surnom. Attributs facultatifs."
+}

@@ -1,0 +1,91 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BERNARDINO)33",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/57969c0e.json",
+    "empreinte": "eee9ec087c1d1b157297c90c646e950735ec5ddf133b54e13edf816d9c1579df"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/57969c0e/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/57969c0e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés BERNARDINO, BERNARDIN ; relation lex:de vers Sienne",
+      "valeur_Y": "clés BERNARDINO, BERNARDIN DE SIENNE ; pas de Sienne",
+      "valeur_premiere": "clés BERNARDINO, BERNARDIN ; relation lex:de vers Sienne",
+      "decision": "clés BERNARDINO, BERNARDIN ; relation d'origine vers Sienne",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Bernardin de Sienne » : un nom et une origine"
+        }
+      ],
+      "motif": "Le 5.3 : une origine (« d'Égypte », « of Rheims ») n'est pas une clé, c'est une relation vers un lieu ; la clé de la notation (BERNARDINO) n'a pas l'origine.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "propriété lex:franciscain portée par l'élément type e2",
+      "valeur_Y": "propriété lex:franciscain sur Bernardin",
+      "valeur_premiere": "propriété lex:franciscain sur Bernardin",
+      "decision": "propriété sur le référent",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« frère franciscain » : l'adjectif qualifie la figure qui est frère"
+        }
+      ],
+      "motif": "Une propriété porte sur un référent (5.12) ; portée par l'élément type e2, elle laisse dans la q_ref de X une variable v(e2) qu'aucun atome ne pose.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "union d'événements composés lex:renoncer_aux_biens_terrestres, lex:vie_ascétique",
+      "valeur_Y": "événement renoncer ; theme de « vie » dont l'aspect ne comprend pas « ascétique » ; disjonction",
+      "valeur_premiere": "événement renoncer (biens patient) ; theme de « vie ascétique » ; disjonction (et lecture conjointe)",
+      "decision": "événement renoncer (biens en theme, comme Y) ; theme d'aspect [vie, ascétique] ; disjonction",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« vie ascétique du saint » : « vie » est un mot de rubrique du gabarit"
+        },
+        {
+          "source": "parent",
+          "citation": "« … - dévotion personnelle du saint » : le même gabarit de rubriques",
+          "notation": "11H(BERNARDINO)3"
+        }
+      ],
+      "motif": "X écrit « vie ascétique » en événement, alors que le 4.9 fait d'un mot de rubrique (« vie ») un theme. Y laisse « ascétique » hors de l'aspect, alors que l'aspect comprend les éléments de Y (4.3, 5.12). Le rôle theme de Y pour « aux biens » est gardé : R-7 ne vise que l'objet direct.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première relevait un D1 autre (R-9 : un participe et un nom) et une ambiguïté intrinsèque (lecture conjointe), et donnait aux biens le rôle patient. L'accord des fiches sur l'énumération, contraire à R-9 née après lui, n'est pas rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/57969c0e.json",
+  "regles_creees": []
+}

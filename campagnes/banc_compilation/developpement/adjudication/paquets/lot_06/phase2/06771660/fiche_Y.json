@@ -1,0 +1,175 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "06771660",
+  "notation": "11S711",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "beauty, 'Pulchritudo'",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« beauty » et « Pulchritudo » : deux mots-clés, les deux termes (3.2 : pas de synonymes)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« beauté, 'Pulchritudo' » : les deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "beauty, 'Pulchritudo' ~ one of the seven gifts of the body",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « beauty, 'Pulchritudo' » et « one of the seven gifts of the body »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« agility, 'Velocitas' ~ one of the seven gifts of the body » : même gabarit",
+     "notation": "11S712"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven gifts",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body ('les dons du corps') » : un ensemble connu",
+     "notation": "11S71"
+    },
+    {
+     "source": "soeurs",
+     "citation": "toutes les sœurs : « one of the seven gifts of the body »",
+     "notation": "11S712"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la beauté (Pulchritudo), traitée comme l'un des sept dons du corps",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:beauty",
+      "marque": "difference",
+      "mots": "beauty"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "nom": "PULCHRITUDO",
+      "marque": "difference",
+      "mots": "'Pulchritudo'"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:gift",
+      "marque": "non_distinctif",
+      "mots": "gifts"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:body",
+      "marque": "non_distinctif",
+      "mots": "body"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "of the body"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1"
+       ],
+       [
+        "e2"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« seven » : l'ensemble connu des dons du corps (parent, sœurs), sans nombre figuré (4.6). Le D1 : nom entre guillemets et nom commun : une disjonction, non une union de types. « one of » : la relation d'appartenance n'est pas écrite (non réglé) ; le « ~ » : theme, L1. L'aspect est non distinctif (parent et toutes les sœurs)."
+}

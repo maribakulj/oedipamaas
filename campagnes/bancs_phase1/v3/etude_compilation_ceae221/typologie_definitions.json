@@ -1,0 +1,2010 @@
+{
+ "co-005": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "imaginary creature with a bird's head and a fish's body",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "co-010": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "prophet preaching to soldiers",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "co-012": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "shepherd with a lamb in a mountain landscape",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "co-014": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "angel watching over a tomb",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 2,
+  "en": 0
+ },
+ "co-015": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "mother giving an apple to her daughter",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "co-016": {
+  "types": [
+   "B5_obl_by_non_passif (moyen, partie)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "angel leading a child by the hand",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "co-017": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "founder of a convent kneeling at the feet of the Virgin and Child",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "co-018": {
+  "types": [
+   "D2_conj_alternative_ou"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "hermit, monk or nun reading a book",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "co-020": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "angels falling from heaven",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "co-022": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "Salome dancing before Herod",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 2,
+  "en": 0
+ },
+ "co-023": {
+  "types": [
+   "B6_obl_autre_prep (beside)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "the Virgin, crowned, seated beside Christ",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "dc-001": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "mermaid holding a comb and a mirror",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "dc-002": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "priest with a tonsure standing before an altar",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "dc-007": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "hermit reading in the wilderness",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "dc-008": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "centaur shooting with a bow",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "dc-010": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)",
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F4 coordination nominale"
+  ],
+  "net": "still life with a skull and an hourglass alluding to the transience of life",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "dc-012": {
+  "types": [
+   "M_parenthese_non_lue"
+  ],
+  "familles": [
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Mary with the Child seated on a donkey led by Joseph",
+  "raisons": [
+   "parenthese_non_lue"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "dc-019": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "Diana with a crescent moon in her hair, holding a bow",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "dc-020": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a monk preaching to geese",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 2,
+  "en": 0
+ },
+ "dc-022": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "young man giving an apple to a girl",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ep-001": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "H_sujet_d_un_autre_evenement",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Jonah is thrown into the sea by the sailors; the vessel is shown",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "ep-005": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a dove hovering above the head of Christ",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "ep-006": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "two angels holding a crown above the head of the Virgin",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ep-007": {
+  "types": [
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "St Jerome kneeling before a crucifix, with a lion lying behind him",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ep-009": {
+  "types": [
+   "B6_obl_autre_prep (at)",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Christ as Judge, with the elect at his right hand and the damned at his left",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ep-011": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "Christ with a thorn crown on his head",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ep-012": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F4 coordination nominale"
+  ],
+  "net": "Adam and Eve wearing garments of fig leaves",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ep-014": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "God the Father blessing a martyr from the clouds",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ep-017": {
+  "types": [
+   "E1_proposition_temporelle_ou_absolue (while/before/with)",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Tobias seizing the fish before gutting it",
+  "raisons": [
+   "evenement_sans_participant",
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "ep-018": {
+  "types": [
+   "D1_conj_nominale",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F4 coordination nominale",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Cain and Abel offering their sacrifices before Cain slays Abel",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ep-019": {
+  "types": [
+   "E2_proposition_but (in order to)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Zacchaeus climbing a sycamore in order to see Christ",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "ep-020": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Moses striking the rock with his staff, water gushing out",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ep-021": {
+  "types": [
+   "E2_proposition_but (in order to)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a watchman lighting a beacon in order to warn a city of an approaching fleet",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ep-022": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Christ rising from the tomb while the soldiers sleep",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "ep-023": {
+  "types": [
+   "E1_proposition_temporelle_ou_absolue (while/before/with)",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Peter denying Christ while the cock crows",
+  "raisons": [
+   "non_lie",
+   "non_couvert",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ep-024": {
+  "types": [
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a woman washing Christ's feet with her tears before drying them with her hair",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-001": {
+  "types": [
+   "B6_obl_autre_prep (in)",
+   "B6_obl_autre_prep (with)",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a man asleep with his head in a woman's lap, while she cuts his hair",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "ee-002": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a horseman giving his cloak to a naked beggar",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ee-003": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "a dead king lying on his bed, his courtiers around him",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-004": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a blinded giant walking towards the rising sun, guided by a boy on his shoulders",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-005": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a frightened boy on a riverbank, a huge fish leaping out of the water towards him",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ee-006": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "an angry warrior drawing his sword, a goddess standing behind him seizing his hair",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "ee-010": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a person tied to a column being flogged by two torturers",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ee-013": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "two travellers walking to a town, accompanied by a stranger",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-015": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a warrior turned to stone before Perseus, who holds out Medusa's head",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-019": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a young woman holding a newborn child while an angel speaks to her",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ee-020": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "a wedding feast, the bride seated at the banquet table",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "ee-021": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a woman praying in a cave, kneeling before a skull",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "ee-022": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Truth personified as a naked woman holding a mirror",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "ee-023": {
+  "types": [
+   "B7_nmod_of_non_relie"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a shepherd giving an apple to one of three goddesses",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "mn-001": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "aged hermit kneeling before a crucifix",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "mn-002": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "young woman seated with a letter in her lap, weeping",
+  "raisons": [
+   "evenement_sans_participant",
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-003": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Victory personified as a winged woman holding a laurel wreath",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "mn-004": {
+  "types": [
+   "D1_conj_nominale",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F4 coordination nominale",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Madonna and Child enthroned, attended by angels",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-005": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Christ crowning the Virgin, both seated on one throne",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "mn-007": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "bearded apostle standing, holding a closed book",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "mn-008": {
+  "types": [
+   "B6_obl_autre_prep (in)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "knight slain in battle",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-010": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "the Nativity: the new-born Christ Child lying in a manger",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-011": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)",
+   "B7_nmod_of_non_relie",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)",
+   "E3_conj_verbale",
+   "K_mot_plein_sans_atome",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Jacob lying asleep and dreaming of a ladder reaching to heaven, with angels ascending and descending it",
+  "raisons": [
+   "evenement_sans_participant",
+   "evenement_sans_participant",
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "mn-012": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a lady handing a ring to a knight",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 2,
+  "en": 0
+ },
+ "mn-013": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "man kneeling in prayer before the Virgin and Child",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "mn-014": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "the Virgin seated, nursing the Christ Child",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "mn-015": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "the dead body of Christ being lowered from the cross, a man standing on a ladder supporting it",
+  "raisons": [
+   "evenement_sans_participant",
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "mn-016": {
+  "types": [
+   "N_negation_without"
+  ],
+  "familles": [
+   "F7 négation (without)"
+  ],
+  "net": "the haloed Virgin presenting the naked Christ Child, the Child without a halo",
+  "raisons": [
+   "construction_negative",
+   "non_lie"
+  ],
+  "statut": "non_prise_en_charge",
+  "fr": 3,
+  "en": 1
+ },
+ "mn-017": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Christ enthroned, blessing",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-018": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "a dragon dying",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "mn-019": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "Perseus standing with a sword and a severed head",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "mn-021": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E2_proposition_but (in order to)",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a ruler ordering a saint to be cast into a furnace",
+  "raisons": [
+   "evenement_sans_participant",
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 2
+ },
+ "mn-023": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "St Margaret emerging from the belly of a dragon",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "mn-024": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "the Holy Family fleeing into Egypt: Mary with the Child riding a donkey, led by Joseph",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "nr-001": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Lamentation: the dead Christ lying across the lap of the Virgin, Mary Magdalene weeping",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "nr-003": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)",
+   "D1_conj_nominale",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F4 coordination nominale",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Nativity: the Virgin and Joseph kneeling before the Child in the manger, angels hovering above the stable",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "nr-004": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "St Martin on horseback giving half of his cloak to a beggar",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "nr-006": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Abraham about to sacrifice Isaac, raising the knife in his right hand",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "nr-009": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "battle scene: a cavalry charge",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "nr-010": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Judith beheading Holofernes, an old maidservant holding a sack ready",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "nr-012": {
+  "types": [
+   "B6_obl_autre_prep (on)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "the Virgin enthroned with the Christ-child seated on her lap",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "nr-013": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "St Sebastian tied to a tree, his body pierced by arrows",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "nr-014": {
+  "types": [
+   "D1_conj_nominale",
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F4 coordination nominale",
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "St James the Greater as a pilgrim, with staff and gourd",
+  "raisons": [
+   "non_lie",
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "nr-016": {
+  "types": [
+   "B4_obl_as (personnification, identité)",
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F4 coordination nominale"
+  ],
+  "net": "Prudence personified as a woman with a mirror and a snake",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "nr-017": {
+  "types": [
+   "B4_obl_as (personnification, identité)",
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F4 coordination nominale"
+  ],
+  "net": "Justice personified as a blindfolded woman holding scales and a sword",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "nr-018": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Time personified as an old winged man holding an hourglass",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "nr-019": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Fortitude personified as a woman in armour breaking a column with a club",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "nr-020": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Prudence personified as a woman holding a mirror",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "nr-021": {
+  "types": [
+   "B4_obl_as (personnification, identité)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Charity personified as a woman with two children",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "nr-022": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "the colour white as a symbol of purity",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "nr-023": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "the colour blue as a symbol of heaven",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "nr-024": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "the colour green as a symbol of hope",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "pi-001": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Tobias, accompanied by the angel, drawing a great fish out of the river and, in a later scene within the same picture, the same Tobias anointing the eyes of his blind father with the gall of the fish",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "pi-002": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)",
+   "B6_obl_autre_prep (in)",
+   "H_sujet_d_un_autre_evenement"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "continuous narrative of the prodigal son: the son leaving his father's house and, in a later scene of the same picture, the same son reduced to herding swine",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "pi-003": {
+  "types": [
+   "E3_conj_verbale"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "St Martin dividing his cloak with a beggar and, in a later scene of the same picture, the same Martin, asleep, seeing in a dream Christ wearing the half of the cloak",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "pi-004": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)",
+   "B5_obl_by_non_passif (moyen, partie)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "the story of Joseph told in successive episodes: Joseph sold by his brothers to the merchants, followed by Joseph interpreting the dreams of Pharaoh",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "pi-005": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "Hagar and Ishmael in the wilderness, with an angel and a spring of water",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "pi-006": {
+  "types": [
+   "B6_obl_autre_prep (at)",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a woman seated at a table reading a letter, with a painting of the Crucifixion hanging on the wall behind her",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "pi-007": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Christ crucified between the two thieves",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 6,
+  "en": 1
+ },
+ "pi-008": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "E4_relative"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "a feast in a hall whose wall, behind the diners, is hung with a tapestry of a stag hunt",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "pi-009": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "a palace hall hung with a tapestry of the Judgement of Paris",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "pi-010": {
+  "types": [
+   "E4_relative",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "St John the Evangelist seated on Patmos, beholding in a vision the woman clothed with the sun, the moon under her feet",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "pi-011": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)",
+   "L_evenement_sans_participant"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "St Bernard at his writing desk, seeing the Virgin appear to him",
+  "raisons": [
+   "evenement_sans_participant",
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "pi-012": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "a sleeping knight dreaming of an imaginary winged creature",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "pi-014": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom",
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "St John the Evangelist standing, holding a book",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "pi-018": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "St Jerome reading by candlelight",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "pi-019": {
+  "types": [
+   "D1_conj_nominale",
+   "E4_relative"
+  ],
+  "familles": [
+   "F4 coordination nominale",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "still life whose objects, among them a skull and an hourglass, signify the transience of human life",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "pi-021": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "a woman holding a sword in one hand and a severed head in the other",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "pi-024": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "St Mark preaching, the city of Alexandria rising behind him",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "rq-004": {
+  "types": [
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "St Jerome as penitent, beating his breast with a stone",
+  "raisons": [
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "rq-006": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)",
+   "G_syntaxe_sans_preposition (obl:unmarked/advmod)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "married couple seated side by side, the wife at her husband's left",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "rq-015": {
+  "types": [
+   "B7_nmod_of_non_relie",
+   "G_syntaxe_sans_preposition (obl:unmarked/advmod)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Lot given wine by one of his two daughters",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "rq-016": {
+  "types": [
+   "E6_proposition_participiale_ou_juxtaposee (sans marque)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Heracles fighting the Lernaean Hydra, striking it with his club",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 4,
+  "en": 1
+ },
+ "rq-017": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom",
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)",
+   "F4 coordination nominale"
+  ],
+  "net": "Athena standing with spear and shield",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "rq-018": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "John the Baptist preaching",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "rq-021": {
+  "types": [
+   "D1_conj_nominale"
+  ],
+  "familles": [
+   "F4 coordination nominale"
+  ],
+  "net": "Judith and Holofernes alone in his tent",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "rq-024": {
+  "types": [
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "Peter asleep while Christ prays in the Garden of Gethsemane",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "sa-001": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a saint giving a book to a deacon",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "sa-002": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a nobleman giving his purse to a beggar",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "sa-003": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Elijah ascending to heaven in a chariot of fire",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 3
+ },
+ "sa-004": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "the Holy Family fleeing into Egypt",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "sa-005": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "an angel descending from heaven above a sleeping old man",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "sa-006": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Venus emerging from the sea",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "sa-010": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé"
+  ],
+  "net": "Simeon blessing the Christ child",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "sa-011": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a maidservant pouring water from a jug into a basin",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "sa-012": {
+  "types": [
+   "A2_compose_nominal_non_lexicalise",
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F2 composé nominal non lexicalisé",
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "a shepherd offering a lamb to the Christ child",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 1
+ },
+ "sa-013": {
+  "types": [
+   "B3_obl_position_hors_lieu_case (above/over/between)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Judith raising a sword above the sleeping Holofernes",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ },
+ "sa-015": {
+  "types": [
+   "B2_obl_trajectoire (from/out of/into/towards/across)",
+   "E1_proposition_temporelle_ou_absolue (while/before/with)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié",
+   "F5 lien entre événements (proposition)"
+  ],
+  "net": "the body of Christ being lowered from the cross while a nail is drawn from his feet",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 4
+ },
+ "sa-016": {
+  "types": [
+   "K_mot_plein_sans_atome"
+  ],
+  "familles": [
+   "F6 mot plein sans atome ou parenthèse non lue"
+  ],
+  "net": "Christ raising the son of the widow of Nain from the dead",
+  "raisons": [
+   "non_couvert"
+  ],
+  "statut": "partielle",
+  "fr": 0,
+  "en": 0
+ },
+ "sa-020": {
+  "types": [
+   "A1_analyse_gerondif_etiquete_nom"
+  ],
+  "familles": [
+   "F1 analyse du gérondif (étiqueté nom)"
+  ],
+  "net": "Saint John the Baptist standing, pointing at the Lamb",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 1,
+  "en": 0
+ },
+ "sa-023": {
+  "types": [
+   "B1_obl_to (destinataire ou terme)"
+  ],
+  "familles": [
+   "F3 complément prépositionnel non relié"
+  ],
+  "net": "Justice presenting a sword to a kneeling king",
+  "raisons": [
+   "non_lie"
+  ],
+  "statut": "partielle",
+  "fr": 3,
+  "en": 1
+ }
+}

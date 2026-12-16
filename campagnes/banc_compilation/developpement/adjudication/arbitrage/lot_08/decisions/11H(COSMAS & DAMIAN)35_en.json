@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(COSMAS & DAMIAN)35",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/05bd3907.json",
+    "empreinte": "602702714b4eb6ac1f4c39a68f12ba575cc82336e9f6b08af38650eaab042998"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/05bd3907/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/05bd3907/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "générique « male saint » : type lex:saint et propriété lex:male sur chaque frère",
+      "valeur_Y": "générique « male saint » : un type lex:male_saint sur chaque frère",
+      "valeur_premiere": "un type lex:male_saint sur chaque frère",
+      "decision": "un seul type composé lex:male_saint",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« tentations du saint » : l'autre langue dit le générique d'un seul mot"
+        }
+      ],
+      "motif": "5.2 : un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot. X décompose « male saint ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait un événement de tentation par frère (R-5) ; X et Y s'accordent sur un seul événement : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/05bd3907.json",
+  "regles_creees": []
+}

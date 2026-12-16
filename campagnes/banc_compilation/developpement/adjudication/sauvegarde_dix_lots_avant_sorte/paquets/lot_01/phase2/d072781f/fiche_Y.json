@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d072781f",
+  "notation": "92L16",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Bacchus (Dionysus), Liber",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux désignations séparées par une virgule ; « (Dionysus) » est une variante de nom"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "« love-affairs of Bacchus », « attributes of Bacchus » : le gabarit ne nomme que Bacchus",
+     "notation": "92L18"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "suffering, misfortune",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« souffrance, mésaventures » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune » et « suffering » : les deux termes séparés"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bacchus (Dionysus), aussi nommé Liber : souffrance ou mésaventure de ce personnage",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "BACCHUS",
+       "DIONYSUS",
+       "LIBER"
+      ],
+      "mots": "Bacchus (Dionysus), Liber"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:suffering",
+        "lex:misfortune"
+       ]
+      },
+      "mots": "suffering, misfortune"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "suffering, misfortune"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BACCHUS', 'DIONYSUS', 'LIBER']), ou([evenement(v(ev2), suffering), evenement(v(ev2), misfortune)]), role(v(ev2), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Bacchus et Liber sont deux figures distinctes présentes ensemble (coprésence)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites",
+     "precision": "copresence"
+    }
+   },
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« early life, prime youth of Bacchus », « attributes of Bacchus » : toutes les sœurs prennent Bacchus seul pour sujet de l'histoire",
+     "notation": "92L11"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Bacchus (Dionysus), Liber » : aucune des trois sources du 3.2 ne fait des synonymes, donc `enumeration` (même Φ : les désignations sont les clés d'un seul nom). L'exclusion de la coprésence repose sur les sœurs (« of Bacchus ») : source un peu faible. Pas de D8 (la notation n'a pas de nom entre parenthèses)."
+}

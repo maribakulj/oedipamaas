@@ -1,0 +1,107 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21e6b2da",
+  "notation": "73D351",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Matthieu 27:26; Marc 15:15; Jean 19:1)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des livres suivis de numéros, entre parenthèses, après la description de la scène"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la flagellation de Jésus-Christ par des soldats (il est généralement attaché à une colonne)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:flagellation",
+      "marque": "difference",
+      "mots": "flagellation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:soldat",
+      "marque": "difference",
+      "mots": "soldats"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "par des soldats"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "non_distinctif",
+      "mots": "flagellation"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attaché à une colonne",
+     "marqueur": "généralement"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), flagellation), type(v(s), soldat), role(v(e), agent, v(s)), nom(v(c), ['JESUS-CHRIST']), role(v(e), patient, v(c)), distincts(v(s), v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« généralement » (« usually ») introduit une partie facultative (5.9) : être attaché à une colonne. Jésus-Christ, nommé, est le flagellé ; le parent (le supplice de Jésus-Christ) le donne : non distinctif. Le renvoi est un D6 hors de Φ ; ses « ; » et « : » ne comptent pas. Pas de D2 : le nom d'action n'a qu'un participant dit (« par des soldats ») ; le Christ y est rattaché par le parent. Doute sur ce D2."
+}

@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "53acb21d",
+  "notation": "45B621",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "45B62",
+   "mots": "leave ~ the soldier off duty",
+   "description": "la permission du soldat hors service, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des soldats en joyeuse compagnie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:soldier",
+      "mots": "soldiers"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:company",
+      "mots": "company"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:gay",
+      "mots": "gay"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), soldier), type(v(x2), company), propriete(v(x2), gay), relation(v(x1), in, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication. Aucun déclencheur (« in » n'est pas un D3). « gay company » décomposé : le mot-clé est « merry company », et le français a deux mots (5.2). « company », nom collectif : entite (5.13). Le soldat est dans le parent : non distinctif ; la permission n'est pas redite : contexte."
+}

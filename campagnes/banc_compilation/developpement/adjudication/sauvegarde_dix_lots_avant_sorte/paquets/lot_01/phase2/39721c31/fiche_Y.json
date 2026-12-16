@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "39721c31",
+  "notation": "83(OVID, Metamorphoses III:165-205)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "sees Diana naked and is turned into a stag",
+   "description": "coordination de deux événements successifs d'une même figure : tous deux sont exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux verbes, même sujet « Actaeon »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Actaeon sees Diana",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sees » : deux figures, Actéon et Diane"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le chant III des Métamorphoses d'Ovide et la liste de ses personnages"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Actéon voit Diane nue et est transformé en cerf",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "ACTAEON"
+      ],
+      "mots": "Actaeon"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:see",
+      "mots": "sees"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Actaeon sees"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "DIANA"
+      ],
+      "mots": "Diana"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "Diana"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": "lex:naked",
+      "mots": "naked"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "sees"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:turn",
+      "mots": "turned"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "is turned"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:stag",
+      "mots": "a stag"
+     },
+     {
+      "id": "e11",
+      "nature": "autre",
+      "marque": "difference",
+      "description": "résultat de la transformation : Actaeon devient un cerf",
+      "porte_sur": [
+       "e8",
+       "e10"
+      ],
+      "mots": "into"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L5"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 `autre` (deux événements) et D2. « turned into a stag » : le « into » de résultat n'est pas un D5 ; élément `autre` (L5, 5.6). « naked » lu comme propriété de Diane. La référence (Ovide) n'est que dans la notation : pas de D6. Actéon est dans le parent."
+}

@@ -1,0 +1,104 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "afc1c248",
+    "notation": "83(OVID, Metamorphoses III:253-272)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Juno sets out to punish Semele",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "verbe « punish » avec deux figures : Juno (agent) et Semele (patient)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "83(OVID, Metamorphoses III)",
+      "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+      "description": "le livre III des Métamorphoses d'Ovide ; le libellé ne le dit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Juno se met en route pour punir Sémélé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JUNO",
+            "marque": "difference",
+            "mots": "Juno"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:set_out_to_punish",
+            "marque": "difference",
+            "mots": "sets out to punish"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SEMELE",
+            "marque": "non_distinctif",
+            "mots": "Semele"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Juno sets out"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e3",
+            "marque": "difference",
+            "mots": "punish Semele"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "punish"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['JUNO']), evenement(v(e2), set_out_to_punish), nom(v(e3), ['SEMELE']), role(v(e2), agent, v(e1)), role(v(e2), patient, v(e3)), distincts(v(e1), v(e3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : D2 « Juno sets out to punish Semele » (deux figures). « sets out to punish » : un seul événement d'intention (5.2), Junon agent, Sémélé patient ; la punition accomplie n'est pas dite (l'autre langue : « veut punir » ; la sœur III:273-315 la couvre). Sémélé est dans le parent : non distinctive. Le renvoi à Ovide est dans la notation, non dans le libellé."
+}

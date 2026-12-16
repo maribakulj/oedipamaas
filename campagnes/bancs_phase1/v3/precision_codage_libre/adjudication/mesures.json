@@ -1,0 +1,266 @@
+{
+ "origine_de_la_reference": {
+  "adjuge": 6,
+  "accord": 194
+ },
+ "groupes": {
+  "en": {
+   "juste": 21,
+   "fausse": 79,
+   "indecidable": 0,
+   "trop_generale": 2,
+   "precision": 0.21,
+   "wilson95": [
+    0.1417,
+    0.2998
+   ]
+  },
+  "en|S1": {
+   "juste": 17,
+   "fausse": 23,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.425,
+   "wilson95": [
+    0.2851,
+    0.5781
+   ]
+  },
+  "en|S1|indetermine": {
+   "juste": 6,
+   "fausse": 4,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.6,
+   "wilson95": [
+    0.3127,
+    0.8318
+   ]
+  },
+  "en|S1|negatif": {
+   "juste": 4,
+   "fausse": 10,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.2857,
+   "wilson95": [
+    0.1172,
+    0.5465
+   ]
+  },
+  "en|S1|positif": {
+   "juste": 7,
+   "fausse": 9,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.4375,
+   "wilson95": [
+    0.231,
+    0.6682
+   ]
+  },
+  "en|S1|statut=conditionnel": {
+   "juste": 17,
+   "fausse": 23,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.425,
+   "wilson95": [
+    0.2851,
+    0.5781
+   ]
+  },
+  "en|S2": {
+   "juste": 4,
+   "fausse": 56,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0667,
+   "wilson95": [
+    0.0262,
+    0.1593
+   ]
+  },
+  "en|S2|indetermine": {
+   "juste": 1,
+   "fausse": 16,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0588,
+   "wilson95": [
+    0.0105,
+    0.2698
+   ]
+  },
+  "en|S2|negatif": {
+   "juste": 2,
+   "fausse": 19,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.0952,
+   "wilson95": [
+    0.0265,
+    0.2891
+   ]
+  },
+  "en|S2|positif": {
+   "juste": 1,
+   "fausse": 21,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.0455,
+   "wilson95": [
+    0.0081,
+    0.218
+   ]
+  },
+  "en|S2|statut=conditionnel": {
+   "juste": 4,
+   "fausse": 56,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0667,
+   "wilson95": [
+    0.0262,
+    0.1593
+   ]
+  },
+  "fr": {
+   "juste": 19,
+   "fausse": 81,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.19,
+   "wilson95": [
+    0.1251,
+    0.2778
+   ]
+  },
+  "fr|S1": {
+   "juste": 17,
+   "fausse": 23,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.425,
+   "wilson95": [
+    0.2851,
+    0.5781
+   ]
+  },
+  "fr|S1|indetermine": {
+   "juste": 4,
+   "fausse": 7,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.3636,
+   "wilson95": [
+    0.1517,
+    0.6462
+   ]
+  },
+  "fr|S1|negatif": {
+   "juste": 6,
+   "fausse": 8,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.4286,
+   "wilson95": [
+    0.2138,
+    0.6741
+   ]
+  },
+  "fr|S1|positif": {
+   "juste": 7,
+   "fausse": 8,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.4667,
+   "wilson95": [
+    0.2481,
+    0.6988
+   ]
+  },
+  "fr|S1|statut=conditionnel": {
+   "juste": 17,
+   "fausse": 23,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.425,
+   "wilson95": [
+    0.2851,
+    0.5781
+   ]
+  },
+  "fr|S2": {
+   "juste": 2,
+   "fausse": 58,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0333,
+   "wilson95": [
+    0.0092,
+    0.1136
+   ]
+  },
+  "fr|S2|indetermine": {
+   "juste": 0,
+   "fausse": 17,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.0,
+   "wilson95": [
+    0.0,
+    0.1843
+   ]
+  },
+  "fr|S2|negatif": {
+   "juste": 0,
+   "fausse": 21,
+   "indecidable": 0,
+   "trop_generale": 0,
+   "precision": 0.0,
+   "wilson95": [
+    0.0,
+    0.1546
+   ]
+  },
+  "fr|S2|positif": {
+   "juste": 2,
+   "fausse": 20,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0909,
+   "wilson95": [
+    0.0253,
+    0.2782
+   ]
+  },
+  "fr|S2|statut=conditionnel": {
+   "juste": 2,
+   "fausse": 58,
+   "indecidable": 0,
+   "trop_generale": 1,
+   "precision": 0.0333,
+   "wilson95": [
+    0.0092,
+    0.1136
+   ]
+  }
+ },
+ "estimation_ponderee_fr": {
+  "precision": 0.0451,
+  "ic95_normal": [
+   0.0009,
+   0.0894
+  ],
+  "poids_S1": 0.0301
+ },
+ "estimation_ponderee_en": {
+  "precision": 0.1031,
+  "ic95_normal": [
+   0.0444,
+   0.1618
+  ],
+  "poids_S1": 0.1015
+ }
+}

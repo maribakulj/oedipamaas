@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ALL SAINTS)69",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u013.json",
+    "empreinte": "f679d5fe72b652c9a91b0bc1b213d7a78f2bfd5e7109c824d84afedc152d3d37"
+  },
+  "fiches": {
+    "X": "paquets/u013/fiche_X.json",
+    "Y": "paquets/u013/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« etc. » absent de Φ (union des trois termes seule)",
+      "valeur_Y": "« etc. » absent de Φ",
+      "valeur_premiere": "« etc. » dans Φ : disjonction entre les termes nommés et un élément autre (R-23)",
+      "decision": "accord maintenu : « etc. » absent de Φ, l'union des trois termes seule",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« tous les saints martyrs, confesseurs, ermites etc. »"
+        }
+      ],
+      "motif": "Accord maintenu : l'unité n'est pas venue par O-4, et aucun texte explicite du guide ne traite « etc. » (le 3.1 nomme « and variants », « and similar », « and others »). R-23, qui l'écrit dans Φ, est née après l'annotation : pas de réouverture (O-10), à lister pour la v2.2. Classé desaccord_de_forme faute d'un classement « accord » au schéma (critère manquant, BILAN).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première appliquait R-23 ; l'accord des fiches, antérieur à R-23, n'est pas rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/u013.json",
+  "regles_creees": []
+}

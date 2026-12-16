@@ -1,0 +1,161 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6a6d8cc9",
+    "notation": "98B(SOCRATES)7",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(histoire de) Socrate - événements posthumes ~ personnage de l'antiquité classique",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98B(SOCRATES)7 : un nom entre parenthèses suivi du suffixe 7"
+        },
+        {
+          "source": "parent",
+          "citation": "« (histoire de) Socrate »",
+          "notation": "98B(SOCRATES)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "(histoire de) Socrate - événements posthumes ~ personnage de l'antiquité classique",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » entre « événements posthumes » et le générique « personnage de l'antiquité classique »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« post-mortem occurrences ~ person from classical history »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Socrate, personnage de l'antiquité classique, traité sous l'aspect des événements posthumes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": [
+              "SOCRATES",
+              "SOCRATE"
+            ],
+            "mots": "Socrate"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:personnage",
+            "mots": "personnage"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:antiquité",
+            "mots": "antiquité"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e3",
+            "propriete": "lex:classique",
+            "mots": "classique"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "mots": "de"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:événement",
+            "mots": "événements"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e6",
+            "propriete": "lex:posthume",
+            "mots": "posthumes"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "marque": "difference",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e6",
+              "e7"
+            ],
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "« ~ » : lien thématique entre le personnage et les événements posthumes"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche X : un theme de sujet Socrate (règle A5-1), aspect complet (4.3). « antiquité » en concept : le cas exact de la fiche exemplaire 98B(HYPERIDES)68 (O-16)."
+}

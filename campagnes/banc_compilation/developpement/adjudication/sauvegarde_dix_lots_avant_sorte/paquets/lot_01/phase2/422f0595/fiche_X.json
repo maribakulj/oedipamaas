@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "422f0595",
+  "notation": "11H(VINCENT DE PAUL)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "the Vincentian (Lazarist) Congregation (of Mission Priests) and of the Sisters of Charity",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux groupes nominaux qui désignent deux ensembles distincts, tous deux fondés par la même figure"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Congregation (of Mission Priests)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (priests) après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Mission Priests »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le parent est le gabarit des saints ; « male saint » n'est pas dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Vincent de Paul, fondateur de la Congrégation vincentienne (lazariste) des prêtres de la Mission et des Sisters of Charity",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Vincent de Paul",
+      "sorte": "individu",
+      "nom": "VINCENT DE PAUL"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "founder",
+      "porte_sur": "e1",
+      "type": "lex:founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Vincentian (Lazarist) Congregation",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:vincentian_congregation",
+        "lex:lazarist_congregation"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Mission Priests",
+      "sorte": "entite",
+      "type": "lex:mission_priest"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "of",
+      "entre": [
+       "e3",
+       "e4"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Sisters of Charity",
+      "sorte": "entite",
+      "type": "lex:sister_of_charity"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e7"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e3",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: infant",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['VINCENT DE PAUL']), type(v(x1), founder), ou([type(v(x3), vincentian_congregation), type(v(x3), lazarist_congregation)]), type(v(x4), mission_priest), relation(v(x3), of, v(x4)), distincts(v(x3), v(x4)), type(v(x7), sister_of_charity), relation(v(x1), of, v(x3)), relation(v(x1), of, v(x7)), distincts(v(x3), v(x7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Libellé chargé : la coordination des deux fondations est lue en coprésence (deux ensembles distincts) ; « Vincentian (Lazarist) » : variante en parenthèses, union de deux types composés (mots-clés « Lazarist Congregation », « Mission Priests », « Sisters of Charity » entiers). Congregation et Sisters pourraient être des noms de groupes (5.3) : je les ai pris pour des types. « founder of » : relations lex:of de la figure vers les fondations."
+}

@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "30a13c77",
+  "notation": "97O",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "d'objets, de plantes et de fleurs",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« objets se changeant en or » : des objets seuls",
+     "notation": "97O7"
+    },
+    {
+     "source": "enfants",
+     "citation": "« la lance de Romulus … se change en saule ou cornouiller » : un objet seul",
+     "notation": "97O2"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fleur » et « plante » : deux mots-clés, plus d'un terme (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses d'objets, de plantes ou de fleurs (un seul terme suffit)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:métamorphose",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:objet",
+        "lex:plante",
+        "lex:fleur"
+       ]
+      },
+      "marque": "difference",
+      "mots": "objets, de plantes et de fleurs"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "d'objets"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), 'métamorphose'), ou([type(v(x), objet), type(v(x), plante), type(v(x), fleur)]), role(v(e), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "une métamorphose où figurent ensemble des objets, des plantes et des fleurs",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« objets se changeant en or » : une image d'objets seuls relève de la notation",
+     "notation": "97O7"
+    },
+    {
+     "source": "enfants",
+     "citation": "« les mûres blanches deviennent rouges » : des fruits d'une plante seuls",
+     "notation": "97O3"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 : énumération, les enfants traitant chacun d'un seul terme. « métamorphoses de » + ce qui se transforme : patient (5.6), sans D4 (choses). Les métamorphoses sont dans le parent et toutes les sœurs : non distinctives ; les objets, plantes et fleurs distinguent."
+}

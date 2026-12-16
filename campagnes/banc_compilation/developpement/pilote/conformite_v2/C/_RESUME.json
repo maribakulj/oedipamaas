@@ -1,0 +1,18 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/C/fiches.json"
+  ],
+  "unites": 46,
+  "comptes_unites": {
+    "conforme": 13,
+    "non_conforme": 0,
+    "indetermine": 0,
+    "sans_objet": 33
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 14
+  },
+  "non_conformes": [],
+  "indetermines": []
+}

@@ -1,0 +1,161 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "43e02903",
+  "notation": "11HH(PETRONILLA)82",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - miracles occurring during handling of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11HH(PETRONILLA)82 : nom entre parenthèses puis suffixe (les lettres doublées portent un nom ici)"
+    },
+    {
+     "source": "parent",
+     "citation": "« the virgin and martyr Petronilla - post-mortem occurrences of female saint » : le libellé nomme Petronilla",
+     "notation": "11HH(PETRONILLA)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités coordonnées, en apposition à un nom propre : un seul individu"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Pétronille, vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des miracles survenant pendant le maniement des reliques de Pétronille, vierge et martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETRONILLA",
+      "mots": "Petronilla",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      },
+      "mots": "virgin and martyr",
+      "id": "e2"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "mots": "female",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "mots": "relics",
+      "id": "e5"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:of",
+      "vers": "e1",
+      "mots": "of",
+      "id": "e6"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:handling",
+      "mots": "handling",
+      "id": "e7"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "handling of relics",
+      "id": "e8"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:miracle",
+      "mots": "miracles",
+      "id": "e9"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:occurring_during",
+      "vers": "e7",
+      "mots": "occurring during",
+      "id": "e10"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PETRONILLA']), et([type(v(e1), virgin), type(v(e1), martyr)]), type(v(e1), saint), propriete(v(e1), female), type(v(e5), relic), relation(v(e5), of, v(e1)), evenement(v(e7), handling), role(v(e7), patient, v(e5)), evenement(v(e9), miracle), relation(v(e9), occurring_during, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "11HH avec un nom entre parenthèses et un suffixe : D8 (et non lettres doublées sans nom). « female saint » reprend X (4.9). Pas de D2 : miracles et reliques ne sont pas des figures. « occurring during » : relation événement-événement (choix non réglé). « relics of female saint » : « of » + générique = relation, pas de D4."
+}

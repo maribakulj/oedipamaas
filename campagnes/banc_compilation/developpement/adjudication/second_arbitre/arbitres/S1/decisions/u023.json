@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(MYRRHOPHORES)83",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u023.json",
+    "empreinte": "01a0d3f92715bff1c2c5b4d5feddef8470cf2859ee590f72957dea80ccd703d4"
+  },
+  "fiches": {
+    "X": "paquets/u023/fiche_X.json",
+    "Y": "paquets/u023/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) type lex:mary, sans nom",
+      "valeur_Y": "(l1 et l2) type lex:mary, sans nom",
+      "valeur_premiere": "le référent du groupe porte le nom ['MYRRHOPHORES', 'MARIES'], sans type lex:mary",
+      "decision": "dans l1 et l2, le référent du groupe porte le nom ['MYRRHOPHORES', 'MARIES'] (clé de la notation, puis la forme du libellé) et aucun type lex:mary",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three (sometimes four) Maries together », sous la notation 11HH(MYRRHOPHORES)83"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11HH(MYRRHOPHORES)8",
+          "citation": "« the three (sometimes four) Maries together; … » : le gabarit de la notation à nom"
+        }
+      ],
+      "motif": "5.3, texte explicite : un groupe de figures est un nom si la notation le porte entre parenthèses ; la clé de la notation d'abord, puis la forme du libellé ; un référent qui porte un nom ne porte pas de type (5.13). L'accord contredit ce texte : rouvert (O-9). La sorte (collection avec le nombre en l1, 4.6) n'est pas ce point.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u023.json",
+  "regles_creees": []
+}

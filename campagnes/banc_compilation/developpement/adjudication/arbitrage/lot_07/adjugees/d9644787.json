@@ -1,0 +1,117 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d9644787",
+    "notation": "49L6453",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "ardoise ~ support d'écriture",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » : « X ~ Y »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« slate (writing material) » : le français précise l'usage de l'ardoise"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "49L645",
+      "mots": "tablettes à écrire",
+      "description": "la rubrique des tablettes à écrire"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une ardoise, traitée sous l'aspect du support d'écriture",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:ardoise",
+            "marque": "difference",
+            "mots": "ardoise"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:support",
+            "marque": "non_distinctif",
+            "mots": "support"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:écriture",
+            "marque": "non_distinctif",
+            "mots": "écriture"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "d'"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "« ~ » : lien « au sujet de » entre l'ardoise et le support d'écriture"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ~ » écrit par un theme (4.3). « support d'écriture » décomposé : l'autre langue (« writing material ») a deux mots et aucun mot-clé ne le donne entier ; « d' » + chose : relation, pas de D4. L'autre langue ne porte pas de « ~ » (parenthèse) : je juge le français."
+}

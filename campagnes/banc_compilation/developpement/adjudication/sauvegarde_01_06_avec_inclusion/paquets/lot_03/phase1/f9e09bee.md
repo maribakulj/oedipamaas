@@ -1,0 +1,23 @@
+### f9e09bee — 11H(GEORGE)66 (fr)
+
+- **Libellé (fr)** : St Georges est déchiré avec des onglets de fer
+- **Libellé (en)** : St. George is ripped up by iron nails
+- **Parent(s)** :
+  - 11H(GEORGE)6 — en : martyrdom, suffering, misfortune, death of St. George ; fr : martyre, souffrance, malheurs, mort de St Georges
+- **Sœurs** :
+  - 11H(GEORGE)61 — en : St. George is stretched on a wheel with knives: the wheel is destroyed by angels ; fr : des anges détruisent la roue garnie de couteaux sur laquelle St Georges est étendu
+  - 11H(GEORGE)62 — en : St. George is put in a cauldron of boiling oil ; fr : St Georges est mis dans un chaudron d'huile bouillante
+  - 11H(GEORGE)63 — en : St. George is hung upside down above a fire ; fr : St Georges est suspendu sur un feu la tête en bas
+  - 11H(GEORGE)64 — en : St. George is sawn in two ; fr : St Georges est scié en deux
+  - 11H(GEORGE)65 — en : St. George is torn apart by horses ; fr : St Georges est écartelé par des chevaux
+  - 11H(GEORGE)67 — en : St. George drinks from a poisoned cup ; fr : St Georges boit une coupe empoisonnée
+  - 11H(GEORGE)68 — en : St. George is beheaded ; fr : St Georges est décapité
+  - 11H(GEORGE)69 — en : martyrdom, suffering, misfortune, death of St. George - maltreatment of corpse of male saint ; fr : martyre, souffrance, malheurs, mort de St Georges - corps du saint malmené
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - nail (spike)
+  - tearing
+- **Mots-clés (fr)** :
+  - clou
+  - déchirer
+- **Notes** : non disponibles dans la base

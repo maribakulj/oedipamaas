@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(SIMON)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/6fa71380.json",
+  "empreinte": "737e0fd81f3f782957916c1195bb3afc5961b768889ce81e0b489d739f176da0"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/6fa71380/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/6fa71380/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 D1 variante_alternative (alternative_explicite) sur « Simon Zelotes (or Simon the Canaanite) »",
+   "valeur_Y": "c1 D1 variante_alternative (alternative_explicite), même étendue",
+   "valeur_premiere": "aucune construction ; la variante est une clé",
+   "decision": "aucune construction",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« l'apôtre Simon le Zélote (dit le Cananéen) » : un surnom, sans « ou »"
+    },
+    {
+     "source": "libelle",
+     "citation": "« Simon Zelotes (or Simon the Canaanite) » : deux noms d'une même figure"
+    }
+   ],
+   "motif": "Unité venue par O-4 (R-F1 non conforme dans X et Y). Le 2.1 exclut des déclencheurs les variantes d'un nom entre parenthèses ; le 3.2 : un « or » qui n'ouvre pas d'alternative n'est pas variante_alternative. Une alternative de noms n'aurait ni union ni disjonction possible ; la liste de clés la dit. [règles : A3-1]",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/6fa71380.json",
+ "regles_creees": []
+}

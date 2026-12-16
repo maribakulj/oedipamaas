@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses III:50-94)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/2305fc33.json",
+  "empreinte": "7d9628aa3a5570faf0ca768b11feea845385b6e3539e1ff10d453268bfe9aeb4"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/2305fc33/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/2305fc33/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "Cadmus : non_distinctif (nommé dans le parent)",
+   "valeur_Y": "Cadmus : difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus » : liste des personnages du livre",
+     "notation": "83(OVID, Metamorphoses III)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Actaeon returns from the hunt » : une sœur sans Cadmus",
+     "notation": "83(OVID, Metamorphoses III:138-164)"
+    }
+   ],
+   "motif": "R-32 : un parent fait de la liste des personnages d'un livre, que les sœurs reprennent séparément, n'implique aucun de ces noms (§ 6) ; Cadmus n'est pas dans toutes les sœurs : il est la différence.",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/2305fc33.json",
+ "regles_creees": []
+}

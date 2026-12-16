@@ -1,0 +1,63 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(BERNARD)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/c47b6874.json",
+  "empreinte": "39eb6f19220febea0fdfe030138891be0a6312e307cc5ace4267686256a49063"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/c47b6874/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/c47b6874/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriété lex:cistercian",
+   "valeur_Y": "propriété lex:'Cistercian'",
+   "valeur_premiere": "propriété lex:cistercian",
+   "decision": "lex:cistercian",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Cistercian monk »"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : les lemmes en minuscules.",
+   "regles": []
+  },
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« Cistercian monk and abbot »",
+   "valeur_Y": "« monk and abbot »",
+   "valeur_premiere": "« Cistercian monk and abbot »",
+   "decision": "« Cistercian monk and abbot »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« moine cistercien et abbé » : l'adjectif est celui du premier terme"
+    }
+   ],
+   "motif": "2.2 : pour un D1, chaque terme avec ses déterminants et ses adjectifs ; « Cistercian » est l'adjectif du premier terme, non un complément commun aux deux.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "« of Clairvaux » : relation vers un lieu dans la lecture première ; X et Y en font une clé, que les mots-clés (« Bernard of Clairvaux (St.) ») appuient : accord non rouvert, le 5.3 n'étant pas contredit à coup sûr."
+ },
+ "fiche_adjugee": "adjugees/c47b6874.json",
+ "regles_creees": []
+}

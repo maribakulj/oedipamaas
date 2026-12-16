@@ -1,0 +1,68 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "nc02",
+    "notation": "41B11",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "hearth and stove",
+      "indices": [],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "hearth",
+            "type": "lex:hearth"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "stove",
+            "type": "lex:stove"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Énumération écrite comme une coprésence."
+}

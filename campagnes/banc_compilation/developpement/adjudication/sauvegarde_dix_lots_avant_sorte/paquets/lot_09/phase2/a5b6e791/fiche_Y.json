@@ -1,0 +1,229 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a5b6e791",
+  "notation": "11I62(JOSEPH)5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Joseph (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(JOSEPH)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "« Joseph (not in biblical context) »",
+     "notation": "11I62(JOSEPH)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Joseph (not in biblical context) » : l'exclusion est reprise du parent",
+     "notation": "11I62(JOSEPH)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "legendary/historical",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs : alternative (et/ou)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Joseph, hors contexte biblique, personnage masculin de l'Ancien Testament, sous l'aspect d'une adjonction légendaire ou historique à sa vie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Joseph",
+      "sorte": "individu",
+      "nom": "JOSEPH"
+     },
+     {
+      "id": "e2",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(not in biblical context)",
+      "portee": [
+       "e1"
+      ],
+      "description": "hors du contexte biblique : Joseph n'est pas figuré dans son contexte biblique"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "persons",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "male",
+      "porte_sur": "e1",
+      "propriete": "lex:male"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Old Testament",
+      "sorte": "concept",
+      "type": "lex:old_testament"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "from the Old Testament",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "addition",
+      "sorte": "concept",
+      "type": "lex:addition"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "legendary",
+      "porte_sur": "e7",
+      "propriete": "lex:legendary"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "historical",
+      "porte_sur": "e7",
+      "propriete": "lex:historical"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "life-story",
+      "sorte": "concept",
+      "type": "lex:life_story"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "to life-story",
+      "de": "e7",
+      "relation": "lex:to",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "addition to life-story",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e10",
+       "e11"
+      ]
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e8"
+       ],
+       [
+        "e9"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "élément sans expression dans le langage des requêtes"
+     },
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« addition », « life-story » : mots de rubrique (4.9), donc un theme (L1). « legendary/historical » : « / » lu comme et/ou, une disjonction. Exclusion reprise du parent : non distinctif. « male persons » : décomposé (aucune source n'en fait un mot) ; difference car les sœurs 1 et 2 ne le disent pas."
+}

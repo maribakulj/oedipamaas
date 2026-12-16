@@ -1,0 +1,301 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6057d0d6",
+  "notation": "12A943",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "confiscation, burning and desecration",
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« outbreaks of violence ~ anti-semitism » : chaque terme est une espèce de violence (3.1)",
+     "notation": "12A94"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« confiscation, destruction par le feu et profanation » : trois termes ; les mots-clés gardent deux termes (« burning », « desecration ») : pas de synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration",
+    "coordination_entites"
+   ],
+   "etendue": "'Torah' and other books",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« other books » : la Torah est l'un des livres ; indice d'énumération, qui n'exclut pas les deux objets ensemble"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "confiscation, burning and desecration of 'Torah' and other books ~ anti-semitism",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« outbreaks of violence ~ anti-semitism » : le même « ~ »",
+     "notation": "12A94"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12A94",
+   "mots": "outbreaks of violence",
+   "description": "la classe des violences antisémites"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la confiscation, le brûlement ou la profanation de la Torah ou d'un autre livre, sous l'aspect de l'antisémitisme",
+   "choix": {
+    "c2": {
+     "fonction": "enumeration"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:confiscation",
+        "lex:burn",
+        "lex:desecration"
+       ]
+      },
+      "marque": "difference",
+      "mots": "confiscation, burning and desecration"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "TORAH",
+      "marque": "difference",
+      "mots": "'Torah'"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "desecration of 'Torah'"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:book",
+      "marque": "difference",
+      "mots": "other books"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "of 'Torah' and other books"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:anti_semitism",
+      "marque": "non_distinctif",
+      "mots": "anti-semitism"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2",
+       "e4"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "« ~ anti-semitism » : un lien « au sujet de »"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "la confiscation, le brûlement ou la profanation de la Torah et d'autres livres, ensemble, sous l'aspect de l'antisémitisme",
+   "choix": {
+    "c2": {
+     "fonction": "coordination_entites",
+     "precision": "copresence"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:confiscation",
+        "lex:burn",
+        "lex:desecration"
+       ]
+      },
+      "marque": "difference",
+      "mots": "confiscation, burning and desecration"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "TORAH",
+      "marque": "difference",
+      "mots": "'Torah'"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "desecration of 'Torah'"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:book",
+      "marque": "difference",
+      "mots": "other books"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "of 'Torah' and other books"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "other"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:anti_semitism",
+      "marque": "non_distinctif",
+      "mots": "anti-semitism"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2",
+       "e4"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "« ~ anti-semitism » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Trois noms d'action en énumération (espèces de violence du parent) : un événement à prédicat union ; « burning » au lemme de l'infinitif (R-16). « 'Torah' and other books » : la Torah est un nom (guillemets, 5.3), qui n'entre pas dans une union : la lecture énumérative s'écrit par une disjonction (3.2) ; aucune source n'exclut la lecture où la Torah et d'autres livres sont ensemble : deux lectures (8.3). « other » donne distincts (5.8) dans la seconde. L'aspect, dans le parent : non distinctif."
+}

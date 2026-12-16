@@ -1,0 +1,130 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2b8695e9",
+    "notation": "31A262321",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "bent and drawn up",
+      "description": "deux participes d'état coordonnés, prédiqués d'un même objet (une jambe, qui n'est pas une figure) : conjonction de propriétés ; 3.12 ne vaut que pour une figure",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux participes d'état coordonnés, dits tous deux de « the other leg »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« l'autre jambe pliée et relevée » : les deux états de la même jambe"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une station debout sur une jambe, l'autre jambe en avant, pliée et relevée",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:stand",
+            "marque": "non_distinctif",
+            "mots": "standing"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:leg",
+            "marque": "non_distinctif",
+            "mots": "leg"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "on"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:leg",
+            "marque": "non_distinctif",
+            "mots": "other leg"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "other"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:forward",
+            "marque": "non_distinctif",
+            "mots": "forward"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:bent",
+            "marque": "non_distinctif",
+            "mots": "bent"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:drawn_up",
+            "marque": "difference",
+            "mots": "drawn up"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), stand), type(v(a), leg), relation(v(e), on, v(a)), type(v(b), leg), distincts(v(a), v(b)), propriete(v(b), forward), propriete(v(b), bent), propriete(v(b), drawn_up)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la jambe d'appui pliée et relevée",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« l'autre jambe pliée et relevée, à l'avant » : les deux participes portent sur l'autre jambe"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le parent dit déjà tout sauf « drawn up », seule différence. Le sujet de « standing » n'est pas nommé, ni dans le libellé ni dans le parent : pas de référent possible (un référent exige un type ou un nom) ; la station est un événement, et « on one leg » une relation de la scène (5.6). « l'autre » : un second référent et distincts (5.8). « one » n'est pas un numéral (4.6). Fonction autre : la jambe n'est pas une figure (3.12) ; deux propriétés pour garder le marquage."
+}

@@ -1,0 +1,27 @@
+### fe657b4e — 25F37(TROCHILUS) (fr)
+
+- **Libellé (fr)** : échassiers et oiseaux riverains : trochile
+- **Libellé (en)** : shore-birds and wading-birds: trochilus
+- **Parent(s)** :
+  - 25F37(...) — en : shore-birds and wading-birds (with NAME) ; fr : échassiers et oiseaux riverains (avec NOM)
+- **Sœurs** :
+  - 25F37(BITTERN) — en : shore-birds and wading-birds: bittern ; fr : échassiers et oiseaux riverains : butor
+  - 25F37(CRANE) — en : shore-birds and wading-birds: crane ; fr : échassiers et oiseaux riverains : grue
+  - 25F37(GULL) — en : shore-birds and wading-birds: gull ; fr : échassiers et oiseaux riverains : mouette
+  - 25F37(HERON) — en : shore-birds and wading-birds: heron ; fr : échassiers et oiseaux riverains : héron
+  - 25F37(IBIS) — en : shore-birds and wading-birds: ibis ; fr : échassiers et oiseaux riverains : ibis
+  - 25F37(LAPWING) — en : shore-birds and wading-birds: lapwing ; fr : échassiers et oiseaux riverains : vanneau
+  - 25F37(MARABOU) — en : shore-birds and wading-birds: marabou ; fr : échassiers et oiseaux riverains : marabout
+  - 25F37(PLOVER) — en : shore-birds and wading-birds: plover ; fr : échassiers et oiseaux riverains : pluvier
+  - 25F37(PURPLE WATER-HEN) — en : shore-birds and wading-birds: purple water-hen ; fr : échassiers et oiseaux riverains : poule d'eau pourprée
+  - 25F37(SNIPE) — en : shore-birds and wading-birds: snipe ; fr : échassiers et oiseaux riverains : bécassine
+  - 25F37(STORK) — en : shore-birds and wading-birds: stork ; fr : échassiers et oiseaux riverains : cigogne
+  - 25F37(WOODCOCK) — en : shore-birds and wading-birds: woodcock ; fr : échassiers et oiseaux riverains : bécasse
+  - 25FF37(...) — en : shore-birds and wading-birds (with NAME) - FF - fabulous animals ; fr : échassiers et oiseaux riverains (avec NOM) - FF - animaux fabuleux
+- **Enfants** :
+  - 25FF37(TROCHILUS) — en : shore-birds and wading-birds: trochilus - FF - fabulous animals ; fr : échassiers et oiseaux riverains : trochile - FF - animaux fabuleux
+- **Mots-clés (en)** :
+  - trochilus
+- **Mots-clés (fr)** :
+  - trochile
+- **Notes** : non disponibles dans la base

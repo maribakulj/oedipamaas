@@ -1,0 +1,16 @@
+{
+ "commande": [
+  "swipl",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/scripts/complement.pl",
+  "/home/user/donnees/base",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/python-engineer_requalif/brouillon_complement/entree_c5_iconclass.json",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/complement_c5_iconclass.json",
+  "--k",
+  "/home/user/donnees/k/iconclass_04"
+ ],
+ "code": 0,
+ "duree_s": 170.7,
+ "cpu_utilisateur_s": 183.3,
+ "cpu_systeme_s": 8.3,
+ "pic_memoire_residente_Go": 2.93
+}

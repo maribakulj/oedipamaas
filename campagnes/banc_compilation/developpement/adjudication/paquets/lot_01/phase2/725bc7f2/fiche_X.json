@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "725bc7f2",
+  "notation": "98B(JASON)1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Jason, tyrant of Pherae - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(JASON)1 : nom entre parenthèses puis suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - love-affairs of person from classical history » : le même gabarit, où le générique tient la place du nom",
+     "notation": "98B(JASON)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » : deux termes présents, donc pas un seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(JASON)",
+   "mots": "(story of) Jason, tyrant of Pherae",
+   "description": "l'histoire de Jason : le libellé la reprend, donc non distinctive"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jason, tyran de Phères, personnage de l'histoire classique : sa jeunesse, son enfance ou son éducation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "JASON"
+      ],
+      "mots": "Jason"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:tyrant",
+      "mots": "tyrant"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "PHERAE"
+      ],
+      "mots": "Pherae"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of Pherae"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      },
+      "mots": "early life, infancy, upbringing"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "of person"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "person"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:history",
+      "mots": "history"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e8",
+      "propriete": "lex:classical",
+      "mots": "classical"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e8",
+      "mots": "from"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['JASON']), type(v(x1), tyrant), nom(v(x3), ['PHERAE']), relation(v(x1), of, v(x3)), ou([evenement(v(ev5), early_life), evenement(v(ev5), infancy), evenement(v(ev5), upbringing)]), role(v(ev5), patient, v(x1)), type(v(x1), person), type(v(x8), history), propriete(v(x8), classical), relation(v(x1), from, v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D1. « (story of) » n'est rien (4.9) ; le générique « person from classical history » reprend Jason : un référent. Il est marqué différence car la sœur 98B(JASON)6 (« of Jason ») ne le contient pas ; c'est l'application stricte du § 6, qui me paraît contre-intuitive. Rôle patient pour les trois noms d'état (5.6)."
+}

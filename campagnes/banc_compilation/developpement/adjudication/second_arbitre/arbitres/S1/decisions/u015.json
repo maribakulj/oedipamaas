@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92B29121",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u015.json",
+    "empreinte": "b29a0c615162446b25f0c08a808df1239051d9e7c5c3000109b055a3f962a551"
+  },
+  "fiches": {
+    "X": "paquets/u015/fiche_X.json",
+    "Y": "paquets/u015/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "foudre : rôle patient",
+      "valeur_Y": "foudre : rôle theme",
+      "valeur_premiere": "foudre : rôle patient",
+      "decision": "foudre : rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les Cyclopes remettant la foudre à Jupiter » : « la foudre » est l'objet direct de « remettant »"
+        }
+      ],
+      "motif": "R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; R-27 ne vise que le contenu d'une parole, R-20 qu'un complément prépositionnel. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u015.json",
+  "regles_creees": []
+}

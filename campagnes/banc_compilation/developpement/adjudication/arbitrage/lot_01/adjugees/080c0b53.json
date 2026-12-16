@@ -1,0 +1,280 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "080c0b53",
+  "notation": "73G325",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the fifth of the seven angels sounds the trumpet: the falling star opens up the bottomless pit: smoke comes out",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif",
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux « : » qui enchaînent trois énoncés ; ce qui précède est exigé et la suite n'est pas contenue dans ce qui précède"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les parties avant « : » ne sont pas des noms de scène : pas une `categorie`"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven angels",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the seven angels with trumpets » : le numéral nomme l'ensemble",
+     "notation": "73G32"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "« the first of the seven angels sounds the trumpet » : l'image d'une sœur ne montre qu'un ange : sept anges figurés est trop étroit",
+     "notation": "73G321"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the fifth of the seven angels",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'un groupe de figures, après un ordinal : appartenance (3.7)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73G32",
+   "mots": "the seven angels with trumpets ~ Revelation of John",
+   "description": "les sept anges et l'Apocalypse, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le cinquième des sept anges sonne de la trompette : l'étoile qui tombe ouvre le puits sans fond : de la fumée sort",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:angel",
+      "mots": "angels"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:fifth",
+      "mots": "fifth"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:angel",
+      "mots": "seven angels"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:sound",
+      "mots": "sounds"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "angels sounds"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:trumpet",
+      "mots": "trumpet"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "the trumpet"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:star",
+      "mots": "star"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e10",
+      "propriete": "lex:falling",
+      "mots": "falling"
+     },
+     {
+      "id": "e12",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:open_up",
+      "mots": "opens up"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e12",
+      "role": "agent",
+      "participant": "e10",
+      "mots": "star opens up"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:pit",
+      "mots": "pit"
+     },
+     {
+      "id": "e15",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e14",
+      "propriete": "lex:bottomless",
+      "mots": "bottomless"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e12",
+      "role": "patient",
+      "participant": "e14",
+      "mots": "the bottomless pit"
+     },
+     {
+      "id": "e17",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:smoke",
+      "mots": "smoke"
+     },
+     {
+      "id": "e18",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:come_out",
+      "mots": "comes out"
+     },
+     {
+      "id": "e19",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e18",
+      "role": "theme",
+      "participant": "e17",
+      "mots": "smoke comes out"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), angel), propriete(v(x1), fifth), type(v(x3), angel), relation(v(x1), of, v(x3)), distincts(v(x1), v(x3)), evenement(v(ev6), sound), role(v(ev6), agent, v(x1)), type(v(x8), trumpet), role(v(ev6), patient, v(x8)), type(v(x10), star), propriete(v(x10), falling), evenement(v(ev12), open_up), role(v(ev12), agent, v(x10)), type(v(x14), pit), propriete(v(x14), bottomless), role(v(ev12), patient, v(x14)), type(v(x17), smoke), evenement(v(ev18), come_out), role(v(ev18), theme, v(x17))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "sept anges doivent être figurés (cardinalité figurée)",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« the first of the seven angels sounds the trumpet… » : les sœurs ne montrent qu'un ange",
+     "notation": "73G321"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D9 (deux « : », contextes exigés), D12 « seven angels » (ensemble connu, sans nombre), D4 « the fifth of the seven angels » (relation lex:of et distincts, 3.7). « the fifth » : ordinal, une propriété. Le gabarit « the Nth of the seven angels sounds the trumpet » est dans toutes les sœurs : non distinctif."
+}

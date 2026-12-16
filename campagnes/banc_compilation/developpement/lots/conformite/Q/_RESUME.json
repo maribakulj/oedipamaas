@@ -1,0 +1,36 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 14,
+    "non_conforme": 2,
+    "indetermine": 0,
+    "sans_objet": 84
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 17,
+    "non_conforme": 2
+  },
+  "non_conformes": [
+    {
+      "id": "3c6b1f7d",
+      "notation": "92K11",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    },
+    {
+      "id": "b029506f",
+      "notation": "73F25211",
+      "langue": "en",
+      "constructions": [
+        "c2@l1"
+      ]
+    }
+  ],
+  "indetermines": []
+}

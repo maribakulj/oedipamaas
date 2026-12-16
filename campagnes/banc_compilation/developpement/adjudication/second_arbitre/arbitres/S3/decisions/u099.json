@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Z21",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u099.json",
+    "empreinte": "b3ace3038d6215ea10bb76bed09c0ee72d7a4d5a606595a2436555df8adec378"
+  },
+  "fiches": {
+    "X": "paquets/u099/fiche_X.json",
+    "Y": "paquets/u099/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Bacchides agent (et un élément autre de réciprocité)",
+      "valeur_Y": "Bacchides co_agent",
+      "valeur_premiere": "Bacchides : rôle patient",
+      "decision": "Bacchides : rôle patient de « battle »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« battle of the Maccabees against Bacchides » : l'adversaire introduit par « against »"
+        }
+      ],
+      "motif": "R-14 : l'adversaire d'une action (« against X ») est un participant de l'événement, rôle patient ; ni agent avec réciprocité (réservée à « X and Y embracing », « dispute between », 3.5), ni co_agent (réservé au « with » régi). Point de rôle : compté à part (O-15).",
+      "regles": [
+        "R-14"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u099.json",
+  "regles_creees": []
+}

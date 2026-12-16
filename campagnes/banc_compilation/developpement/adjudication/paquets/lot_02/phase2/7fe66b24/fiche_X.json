@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7fe66b24",
+  "notation": "94I32",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Telemachus in strife with the suitors",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« strife with » : nom d'action et « with » régi, deux figures (Telemachus, les prétendants)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« en conflit avec les prétendants » : même relation"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Télémaque est en conflit avec les prétendants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "TELEMACHUS",
+      "marque": "non_distinctif",
+      "mots": "Telemachus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:strife",
+      "marque": "difference",
+      "mots": "strife"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:suitor",
+      "marque": "non_distinctif",
+      "mots": "suitors"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Telemachus in strife"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "co_agent",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "with the suitors"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['TELEMACHUS']), evenement(v(e2), strife), type(v(e3), suitor), role(v(e2), agent, v(e1)), distincts(v(e1), v(e3)), role(v(e2), agent, v(e3))])",
+    "ajout": "les prétendants sont agents de l'événement, et non seulement co-agents",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le rôle co_agent (participant introduit par « with » régi)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : « strife with » a deux figures ; « with » est régi par le nom d'action, donc co_agent (3.5), lecture plus forte. Réciprocité du conflit non écrite (le guide la note pour « dispute between »). Telemachus et les prétendants sont dans le parent."
+}

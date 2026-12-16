@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F2148",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/d75019c5.json",
+  "empreinte": "d6a88d4096970cbad374154b50a3980275214eec9fabf11d0ed9b2135581f899"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/d75019c5/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/d75019c5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D2 sur les trois verbes et un D1 autre sur « speaks to the people; he is smitten by an angel and dies »",
+   "valeur_Y": "deux D2 (« King Herod Agrippa speaks to the people », « he is smitten by an angel ») et deux D1 autre (le « ; » sur tout le libellé, le « and » sur « is smitten by an angel and dies »)",
+   "valeur_premiere": "comme Y",
+   "decision": "les quatre constructions de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« speaks to the people » et « is smitten by an angel » : deux verbes à deux figures ; « ; » et « and » : deux coordinations"
+    }
+   ],
+   "motif": "Un déclencheur donne une construction (2.1) : deux verbes à deux figures font deux D2, et le point-virgule et « and » deux D1, chacun avec l'étendue du 2.2. X réunit les deux D2 en un et les deux D1 en un, sur des étendues qui ne sont celles d'aucun déclencheur. Φ est le même. Le parent, non redit, va en contexte (5.1) : X l'omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d75019c5.json",
+ "regles_creees": []
+}

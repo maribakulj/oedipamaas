@@ -1,0 +1,23 @@
+### 6a6d8cc9 — 98B(SOCRATES)7 (fr)
+
+- **Libellé (fr)** : (histoire de) Socrate - événements posthumes ~ personnage de l'antiquité classique
+- **Libellé (en)** : (story of) Socrates - post-mortem occurrences ~ person from classical history
+- **Parent(s)** :
+  - 98B(SOCRATES) — en : (story of) Socrates ; fr : (histoire de) Socrate
+- **Sœurs** :
+  - 98B(SOCRATES)1 — en : (story of) Socrates - early life, infancy, upbringing of person from classical history ; fr : (histoire de) Socrate - petite enfance, enfance, éducation d'un personnage de l'antiquité classique
+  - 98B(SOCRATES)2 — en : (story of) Socrates - love-affairs of person from classical history ; fr : (histoire de) Socrate - les amours d'un personnage de l'antiquité classique
+  - 98B(SOCRATES)3 — en : (story of) Socrates - representations to which the NAME of a person from classical history may be attached ; fr : (histoire de) Socrate - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique
+  - 98B(SOCRATES)4 — en : (story of) Socrates - aggressive relationships of person from classical history ; fr : (histoire de) Socrate - relations agressives d'un personnage de l'antiquité classique
+  - 98B(SOCRATES)5 — en : non-aggressive activities of Socrates ; fr : activités non agressives de Socrate
+  - 98B(SOCRATES)6 — en : suffering, misfortune of Socrates ; fr : souffrance, mésaventures de Socrate
+  - 98B(SOCRATES)8 — en : (story of) Socrates - fabulous, clearly legendary extensions ~ person from classical history ; fr : (histoire de) Socrate - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+  - 98B(SOCRATES)9 — en : (story of) Socrates - portrait of person from classical history ; fr : (histoire de) Socrate - portrait d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - appearance
+  - post-mortem
+- **Mots-clés (fr)** :
+  - apparition
+  - après la mort
+- **Notes** : non disponibles dans la base

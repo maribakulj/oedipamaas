@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73C7476",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u043.json",
+  "empreinte": "18c8daac264b14f9a4cb8844808d72d5434963dfc056fb80d611bf1735bf528d"
+ },
+ "fiches": {
+  "X": "paquets/u043/fiche_X.json",
+  "Y": "paquets/u043/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« division » en rôle theme",
+   "valeur_Y": "« division » en rôle patient",
+   "valeur_premiere": "« division » en rôle patient (objet direct, R-7)",
+   "decision": "« division » : rôle patient de l'événement lex:bring",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Christ brings division » : « division » est l'objet direct de « brings »"
+    }
+   ],
+   "motif": "R-7 : l'objet direct est patient. « division » n'est ni le contenu d'une parole ni celui d'un ordre (5.6, R-13), seuls cas du rôle theme pour un complément d'objet. Point de rôle patient/theme : compté à part (O-15).",
+   "regles": [
+    "R-7"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u043.json",
+ "regles_creees": []
+}

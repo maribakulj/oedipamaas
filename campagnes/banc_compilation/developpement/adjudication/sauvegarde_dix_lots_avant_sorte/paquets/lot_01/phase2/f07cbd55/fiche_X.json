@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f07cbd55",
+  "notation": "12A43492",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "les ruines du Temple ~ religion juive",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« destruction du Temple ~ religion juive »",
+     "notation": "12A4349"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« profanation du Temple ~ religion juive »",
+     "notation": "12A43491"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les ruines du Temple, traitées sous l'aspect de la religion juive",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:ruine",
+      "mots": "ruines"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "mots": "Temple"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "du"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:religion",
+      "mots": "religion"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:juif",
+      "mots": "juive"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un « ~ » : D9 aspect, theme (L1) ; « ~ religion juive » commun au parent et à la sœur : non distinctif. « Temple » : type (l'autre langue : « the temple », minuscule : 5.3). « du Temple » : de + chose, relation sans construction."
+}

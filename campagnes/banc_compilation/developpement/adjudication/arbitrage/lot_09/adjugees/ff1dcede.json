@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ff1dcede",
+  "notation": "11H(JOHN)1",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN)1 : nom entre parenthèses puis suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« specific aspects ~ St. John the Evangelist - male saint as founder of Order » : même figure",
+     "notation": "11H(JOHN)13"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« specific aspects ~ St. John the Evangelist - … » : le même « ~ »",
+     "notation": "11H(JOHN)11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(JOHN)",
+   "mots": "the apostle",
+   "description": "le parent : l'apôtre Jean l'Évangéliste ; le libellé ne redit pas « apostle »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des aspects spécifiques, du point de vue de saint Jean l'Évangéliste",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "specific aspects",
+      "sorte": "concept",
+      "type": "lex:aspect"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "specific",
+      "porte_sur": "e1",
+      "propriete": "lex:specific"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "John",
+      "sorte": "individu",
+      "nom": "JOHN"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e3",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "Evangelist",
+      "porte_sur": "e3",
+      "type": "lex:evangelist"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche Y, plus le type lex:evangelist sur Jean (5.3 : nom commun à majuscule ; R-15 : seule une épithète adjectivale est un surnom). « specific aspects » décomposé (5.2, aucune source d'un mot unique). Le « ~ » lu à la lettre du 4.3 : accord de X et Y, contraire à R-33 née après lui, non rouvert (O-10)."
+}

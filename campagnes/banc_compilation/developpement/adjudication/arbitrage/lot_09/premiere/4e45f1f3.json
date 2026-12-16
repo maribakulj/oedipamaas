@@ -1,0 +1,288 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4e45f1f3",
+  "notation": "71L3234",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "le grand prêtre et toutes les personnes haut placées qui étaient encore en ville",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux groupes nominaux qui désignent des figures distinctes, sujets d'un verbe commun (3.4 : D1 coprésence, plus D2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« la chute de Jérusalem ~ histoire de Sédécias » : le parent est une histoire (3.3, designation_d_episode)",
+     "notation": "71L323"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "amenés devant Nabuchodonosor, torturés et mis à mort",
+   "description": "coordination de trois prédicats (participes passifs) d'un même sujet : trois actions toutes dites, en conjonction",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des participes, non des groupes nominaux : ni énumération (R-9) ni coordination d'entités"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "le grand prêtre et toutes les personnes haut placées qui étaient encore en ville sont amenés devant Nabuchodonosor, torturés et mis à mort",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sont amenés devant Nabuchodonosor, torturés et mis à mort » : des verbes dont le grand prêtre et les personnes haut placées sont les participants, avec Nabuchodonosor"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« exécution », « torturer », « devant »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71L323",
+   "mots": "la chute de Jérusalem ~ histoire de Sédécias",
+   "description": "la chute de Jérusalem et l'histoire de Sédécias, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le grand prêtre et toutes les personnes haut placées restées en ville sont amenés devant Nabuchodonosor, torturés et mis à mort",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:grand_prêtre",
+      "marque": "difference",
+      "mots": "grand prêtre"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:personne_haut_placée",
+      "marque": "difference",
+      "mots": "personnes haut placées"
+     },
+     {
+      "id": "e3",
+      "nature": "quantification",
+      "quant": "tous",
+      "porte_sur": "e2",
+      "marque": "difference",
+      "mots": "toutes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ville",
+      "marque": "difference",
+      "mots": "ville"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:en",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "en"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NABUCHODONOSOR",
+      "marque": "difference",
+      "mots": "Nabuchodonosor"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:amener",
+      "marque": "difference",
+      "mots": "amenés"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "amenés"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "amenés"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:devant",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "devant"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:devant",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "devant"
+     },
+     {
+      "id": "e12",
+      "nature": "evenement",
+      "predicat": "lex:torturer",
+      "marque": "difference",
+      "mots": "torturés"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "evenement": "e12",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "torturés"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "evenement": "e12",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "torturés"
+     },
+     {
+      "id": "e15",
+      "nature": "evenement",
+      "predicat": "lex:mettre_à_mort",
+      "marque": "difference",
+      "mots": "mis à mort"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "evenement": "e15",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "mis à mort"
+     },
+     {
+      "id": "e17",
+      "nature": "role",
+      "evenement": "e15",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "mis à mort"
+     },
+     {
+      "id": "e18",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "et"
+     },
+     {
+      "id": "e19",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "devant"
+     },
+     {
+      "id": "e20",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "devant"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L8",
+      "description": "« toutes les personnes haut placées » : une quantification universelle"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'une des trois actions suffit (amenés, ou torturés, ou mis à mort)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "des participes d'état ou d'action d'un même sujet, non des groupes nominaux : l'énumération est exclue (R-9)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un seul D2 pour les trois participes coordonnés, qui ont les mêmes participants (étendue : du premier participant au dernier verbe). Passif sans complément d'agent : les deux groupes sont patients ; « devant Nabuchodonosor » est une relation de chaque figure vers lui (R-3). « toutes » : quantification (L8). « encore » (adverbe de temps) n'a pas d'élément. Types composés : mots-clés « grand-prêtre », autre langue « officials » (5.2). Rien ne vient du parent ni des sœurs."
+}

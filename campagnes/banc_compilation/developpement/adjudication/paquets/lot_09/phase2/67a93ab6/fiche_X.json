@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "67a93ab6",
+  "notation": "23R31",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 hours",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« 'Hore del giorno' ('Hora prima', 'Hora seconda', … 'Hora duodecima') (Ripa) » : douze heures nommées une à une",
+     "notation": "23R310"
+    },
+    {
+     "source": "parent",
+     "citation": "« the 24 hours of day and night » : un ensemble connu d'heures",
+     "notation": "23R3"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the last 12 hours of the day » : même gabarit",
+     "notation": "23R32"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23R3",
+   "mots": "the 24 hours of day and night",
+   "description": "le parent : le jour de 24 heures ; le libellé en prend la moitié"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "douze heures figurées (les douze premières) du jour",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "hours",
+      "sorte": "collection",
+      "type": "lex:hour"
+     },
+     {
+      "id": "e2",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "mots": "12",
+      "porte_sur": "e1",
+      "valeur": 12
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "first",
+      "porte_sur": "e1",
+      "propriete": "lex:first"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "day",
+      "sorte": "concept",
+      "type": "lex:day"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of the day",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), hour), nombre(v(x1), 12), propriete(v(x1), first), type(v(x2), day), relation(v(x1), of, v(x2))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les douze premières heures du jour, comme ensemble connu (sans exiger douze figures)",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "hours",
+      "sorte": "entite",
+      "type": "lex:hour"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "first",
+      "porte_sur": "e1",
+      "propriete": "lex:first"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "day",
+      "sorte": "concept",
+      "type": "lex:day"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of the day",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), hour), propriete(v(x1), first), type(v(x2), day), relation(v(x1), of, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Aucune source n'exclut l'une des deux précisions du numéral : l'enfant 23R310 (douze heures nommées) soutient la cardinalité figurée, le parent (« the 24 hours ») l'ensemble connu (4.6). Je donne les deux lectures. « first » : un ordinal, un modificateur."
+}

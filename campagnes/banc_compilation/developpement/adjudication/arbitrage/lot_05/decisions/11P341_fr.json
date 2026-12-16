@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11P341",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/31bac024.json",
+    "empreinte": "ffe0782d0167311aa85eabb16edb17d31d168a9d47ff436660a2a88c59bfffc5"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/31bac024/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/31bac024/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : « Églises » et « protestantes »",
+      "valeur_Y": "aspect : « Églises » seul",
+      "valeur_premiere": "aspect : « Églises » et « protestantes »",
+      "decision": "les deux éléments dans l'aspect (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ Églises protestantes » : l'aspect entier"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect les éléments de ce qui suit le « ~ » ; hors de l'aspect, « protestantes » serait exigé comme figuré.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première ne relevait pas de D11 (« et autres » au sens de « les autres ») ; X et Y s'accordent sur un D11 et un résidu, sans texte explicite contraire : non rouvert."
+  },
+  "fiche_adjugee": "adjugees/31bac024.json",
+  "regles_creees": []
+}

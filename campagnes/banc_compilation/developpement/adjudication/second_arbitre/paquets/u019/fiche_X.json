@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d072781f",
+  "notation": "92L16",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Bacchus (Dionysus), Liber",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "92L1",
+     "citation": "« (story of) Bacchus (Dionysus), Liber » : une seule histoire, d'une seule figure"
+    },
+    {
+     "source": "soeurs",
+     "notation": "92L11",
+     "citation": "« early life, prime youth of Bacchus » : les sœurs ne parlent que de Bacchus : « Liber » est un autre nom du même dieu"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune », « suffering » : aucun nom propre ; la règle de départage 3.2 ne couvre pas les noms"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "suffering, misfortune",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« souffrance, mésaventures » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune » et « suffering » : deux mots-clés, pas un seul"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la souffrance ou les mésaventures de Bacchus (Dionysus, Liber)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bacchus (Dionysus), Liber",
+      "sorte": "individu",
+      "nom": [
+       "BACCHUS",
+       "DIONYSUS",
+       "LIBER"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "suffering, misfortune",
+      "predicat": {
+       "union": [
+        "lex:suffering",
+        "lex:misfortune"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "suffering, misfortune",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BACCHUS', 'DIONYSUS', 'LIBER']), ou([evenement(v(ev2), suffering), evenement(v(ev2), misfortune)]), role(v(ev2), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Bacchus et Liber sont deux figures distinctes (coprésence)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "parent",
+     "notation": "92L1",
+     "citation": "« (story of) Bacchus (Dionysus), Liber » : « (story of) » est au singulier"
+    },
+    {
+     "source": "soeurs",
+     "notation": "92L17",
+     "citation": "« … of Bacchus; Bacchus as patron » : une seule figure, Bacchus"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Les trois noms sont ceux d'un dieu : `synonymes` d'après le sens de 3.2 et les sœurs ; la règle de départage (autre langue, mots-clés, « or ») ne couvre pas les noms propres, et appliquée telle quelle elle donnerait `enumeration` : lacune. Clés : BACCHUS, DIONYSUS (variante), LIBER. « (story of) » : gabarit."
+}

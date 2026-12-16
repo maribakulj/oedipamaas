@@ -1,0 +1,109 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "21af68af",
+    "notation": "71M53",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "an angel wakes Elijah",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« wakes » : un verbe dont l'ange et Élie sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71M5",
+      "mots": "Elijah on Mount Horeb (1 Kings 19:1-18)",
+      "description": "Élie au mont Horeb, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un ange réveille Élie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:angel",
+            "marque": "non_distinctif",
+            "mots": "angel"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:wake",
+            "marque": "difference",
+            "mots": "wakes"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "an angel wakes"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ELIJAH",
+            "marque": "non_distinctif",
+            "mots": "Elijah"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "wakes Elijah"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "wakes"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "a loaf of bread and a jar of water are usually at Elijah's head",
+          "marqueur": "usually"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(a), angel), evenement(v(w), wake), role(v(w), agent, v(a)), nom(v(e), ['ELIJAH']), role(v(w), patient, v(e)), distincts(v(a), v(e))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2. La seconde proposition est introduite par « usually » : facultative (5.9), hors de Φ, sans construction (ni son « and », ni « Elijah's ») ; le « ; » qui la précède n'est donc pas un D1. Élie et l'ange, distincts, sont dans le parent (« Elijah and the angel ») : non distinctifs ; le réveil distingue. Le mont Horeb et le renvoi du parent ne sont pas repris : contexte."
+}

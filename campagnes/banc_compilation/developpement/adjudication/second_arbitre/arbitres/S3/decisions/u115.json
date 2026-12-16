@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71H751",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u115.json",
+    "empreinte": "9b62040ea4b7586fbafcb4f953310583b754b14733d17f928da453f6fc9afb95"
+  },
+  "fiches": {
+    "X": "paquets/u115/fiche_X.json",
+    "Y": "paquets/u115/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre David et le fils",
+      "valeur_Y": "pas de distincts entre David et le fils",
+      "valeur_premiere": "distincts entre David et le fils",
+      "decision": "distincts entre David et le fils",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Bathsheba bears David a son » : trois figures participantes du verbe"
+        }
+      ],
+      "motif": "Le 3.5 (D2), Dans Φ : un rôle par participant et distincts entre les participants. David (destinataire) et le fils (patient) sont deux participants de « bear » : distincts entre eux, comme entre chacun et Bethsabée.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u115.json",
+  "regles_creees": []
+}

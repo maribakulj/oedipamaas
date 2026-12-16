@@ -1,0 +1,28 @@
+{
+  "id": "5072a5b0",
+  "notation": "73D682",
+  "langue": "fr",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

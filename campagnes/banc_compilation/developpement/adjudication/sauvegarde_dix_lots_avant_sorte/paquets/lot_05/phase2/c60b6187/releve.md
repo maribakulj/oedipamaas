@@ -1,0 +1,31 @@
+# Relevé des désaccords : unité c60b6187 (23G5, fr)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 4 construction(s) ; Y : 4 ; appariées : 4.
+
+Aucun désaccord.
+
+## 2. Ambiguïté
+
+Aucun désaccord (X : aucune ; Y : aucune).
+
+## 3. Lectures (identité de Φ normalisé, puis comparateur d'inclusion de l'interpréteur de référence)
+
+X : 1 lecture(s) ; Y : 1.
+
+- **À juger** : X l1 (« l'année divisée en cinq saisons, sous l'aspect des natures mortes de fleurs et/ou de fruits » ; représentabilité : non_representable) / Y l1 (« une année divisée en cinq saisons, traitée sous l'aspect de natures mortes de fleurs et/ou de fruits » ; représentabilité : non_representable). Comparateur d'inclusion : sans verdict, les deux lectures ne sont pas toutes deux « representable_equivalente » : l'inclusion des requêtes ne dit rien de Φ.
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+Aucun désaccord.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : conforme ; Y : conforme.

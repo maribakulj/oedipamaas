@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73B821",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/294cd9e9.json",
+    "empreinte": "e9e4efc946b0e3364e926119eda9b6faa5810b0e05257ca7283caf2db0601c2a"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/294cd9e9/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/294cd9e9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e4",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« la Sainte famille en compagnie d'autres, p.ex. : Anne » : un compagnon quelconque, non Jean Baptiste",
+          "notation": "73B82"
+        }
+      ],
+      "motif": "Le § 6 prend les relations et les contraintes avec leurs termes : le parent implique un compagnon quelconque, non Jean Baptiste, qui est une différence ; la relation et la distinction vers lui le sont aussi.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« la Sainte famille en compagnie d'autres, p.ex. : Anne » : un compagnon quelconque, non Jean Baptiste",
+          "notation": "73B82"
+        }
+      ],
+      "motif": "Le § 6 prend les relations et les contraintes avec leurs termes : le parent implique un compagnon quelconque, non Jean Baptiste, qui est une différence ; la relation et la distinction vers lui le sont aussi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/294cd9e9.json",
+  "regles_creees": []
+}

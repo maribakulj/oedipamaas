@@ -1,0 +1,1007 @@
+{
+ "c2_pas1": {
+  "fiches": 200,
+  "par_langue": {
+   "fr": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 11050,
+     "par_texte": {
+      "moyenne": 110.5,
+      "mediane": 112.0,
+      "p90": 150,
+      "max": 224,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 11,
+     "statut_de_la_notation_visee": {
+      "absent": 73,
+      "sans_suffisante": 15,
+      "conditionnel": 11,
+      "etablissable": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 29216,
+      "conditionnel": 11050,
+      "non_certifie": 56,
+      "etablissable": 47,
+      "candidat": 22
+     },
+     "plus_gros": [
+      [
+       224,
+       "fiche 122 43A4123"
+      ],
+      [
+       202,
+       "fiche 6 44G1231"
+      ],
+      [
+       186,
+       "fiche 176 42D330"
+      ],
+      [
+       180,
+       "fiche 40 49C2131"
+      ],
+      [
+       175,
+       "fiche 118 31A281"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.76,
+      "max": 42.0
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 10534,
+     "par_texte": {
+      "moyenne": 105.34,
+      "mediane": 106.5,
+      "p90": 150,
+      "max": 223,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 4,
+     "statut_de_la_notation_visee": {
+      "absent": 85,
+      "sans_suffisante": 11,
+      "conditionnel": 4
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 27892,
+      "conditionnel": 10534,
+      "etablissable": 50,
+      "non_certifie": 49,
+      "candidat": 17
+     },
+     "plus_gros": [
+      [
+       223,
+       "fiche 122 43A4123"
+      ],
+      [
+       174,
+       "fiche 176 42D330"
+      ],
+      [
+       172,
+       "fiche 190 46C215(FIGURE-HEAD)"
+      ],
+      [
+       165,
+       "fiche 164 71E12"
+      ],
+      [
+       164,
+       "fiche 74 11HH(GUDULA)2"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.62,
+      "max": 29.7
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 9008,
+     "par_texte": {
+      "moyenne": 90.08,
+      "mediane": 88.5,
+      "p90": 141,
+      "max": 187,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 2,
+     "statut_de_la_notation_visee": {
+      "absent": 88,
+      "sans_suffisante": 10,
+      "conditionnel": 2
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 23530,
+      "conditionnel": 9008,
+      "non_certifie": 112,
+      "etablissable": 27,
+      "candidat": 11
+     },
+     "plus_gros": [
+      [
+       187,
+       "fiche 56 31A22361"
+      ],
+      [
+       179,
+       "fiche 30 49E2515"
+      ],
+      [
+       171,
+       "fiche 132 33A15"
+      ],
+      [
+       167,
+       "fiche 118 31A281"
+      ],
+      [
+       164,
+       "fiche 62 31A4561"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.39,
+      "max": 73.1
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 30592,
+     "notations_visees_concluses_des_textes_positifs": 11,
+     "part": 0.0004,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 6
+    }
+   },
+   "en": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 7587,
+     "par_texte": {
+      "moyenne": 75.87,
+      "mediane": 75.5,
+      "p90": 110,
+      "max": 143,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 13,
+     "statut_de_la_notation_visee": {
+      "absent": 72,
+      "sans_suffisante": 15,
+      "conditionnel": 13
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 18266,
+      "conditionnel": 7587,
+      "etablissable": 55,
+      "candidat": 40,
+      "non_certifie": 35
+     },
+     "plus_gros": [
+      [
+       143,
+       "fiche 99 11H(FIDELIS)11"
+      ],
+      [
+       136,
+       "fiche 19 43C7815"
+      ],
+      [
+       133,
+       "fiche 43 31AA4526"
+      ],
+      [
+       124,
+       "fiche 69 31A2554"
+      ],
+      [
+       124,
+       "fiche 181 56F251"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.1,
+      "max": 3.6
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 7014,
+     "par_texte": {
+      "moyenne": 70.14,
+      "mediane": 70.5,
+      "p90": 101,
+      "max": 144,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_notation_visee": {
+      "absent": 90,
+      "sans_suffisante": 9,
+      "conditionnel": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 17030,
+      "conditionnel": 7014,
+      "etablissable": 52,
+      "candidat": 49,
+      "non_certifie": 40
+     },
+     "plus_gros": [
+      [
+       144,
+       "fiche 43 31AA4526"
+      ],
+      [
+       127,
+       "fiche 95 11I62(ADAM)11"
+      ],
+      [
+       126,
+       "fiche 13 48A252"
+      ],
+      [
+       122,
+       "fiche 119 43C71123"
+      ],
+      [
+       115,
+       "fiche 143 71K27213"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.91,
+      "max": 7.8
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 5749,
+     "par_texte": {
+      "moyenne": 57.49,
+      "mediane": 53.5,
+      "p90": 90,
+      "max": 129,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 2,
+     "statut_de_la_notation_visee": {
+      "absent": 89,
+      "sans_suffisante": 9,
+      "conditionnel": 2
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 13820,
+      "conditionnel": 5749,
+      "etablissable": 40,
+      "candidat": 33,
+      "non_certifie": 32
+     },
+     "plus_gros": [
+      [
+       129,
+       "fiche 99 11H(FIDELIS)11"
+      ],
+      [
+       123,
+       "fiche 43 31AA4526"
+      ],
+      [
+       99,
+       "fiche 95 11I62(ADAM)11"
+      ],
+      [
+       99,
+       "fiche 15 46AA126"
+      ],
+      [
+       98,
+       "fiche 23 25H142"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.72,
+      "max": 2.0
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 20350,
+     "notations_visees_concluses_des_textes_positifs": 13,
+     "part": 0.0006,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 3
+    }
+   }
+  }
+ },
+ "c4_pas1": {
+  "fiches": 200,
+  "par_langue": {
+   "fr": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 1177,
+     "par_texte": {
+      "moyenne": 11.77,
+      "mediane": 10.0,
+      "p90": 24,
+      "max": 37,
+      "textes_sans_aucun_code_conclu": 2
+     },
+     "notation_visee_conclue": 7,
+     "statut_de_la_notation_visee": {
+      "absent": 79,
+      "sans_suffisante": 14,
+      "conditionnel": 7
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 4333,
+      "conditionnel": 1177,
+      "etablissable": 45,
+      "candidat": 18,
+      "non_certifie": 4
+     },
+     "plus_gros": [
+      [
+       37,
+       "fiche 162 71E117313"
+      ],
+      [
+       36,
+       "fiche 142 73F221"
+      ],
+      [
+       35,
+       "fiche 20 46C231"
+      ],
+      [
+       34,
+       "fiche 6 44G1231"
+      ],
+      [
+       30,
+       "fiche 30 49E2515"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.16,
+      "max": 0.8
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 1161,
+     "par_texte": {
+      "moyenne": 11.61,
+      "mediane": 9.0,
+      "p90": 24,
+      "max": 42,
+      "textes_sans_aucun_code_conclu": 2
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_notation_visee": {
+      "absent": 92,
+      "sans_suffisante": 7,
+      "conditionnel": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 3978,
+      "conditionnel": 1161,
+      "etablissable": 49,
+      "candidat": 15
+     },
+     "plus_gros": [
+      [
+       42,
+       "fiche 82 11H(THOMAS AQUINAS)6"
+      ],
+      [
+       39,
+       "fiche 92 11HH(GERTRUDE)84"
+      ],
+      [
+       33,
+       "fiche 176 42D330"
+      ],
+      [
+       33,
+       "fiche 138 33A132"
+      ],
+      [
+       27,
+       "fiche 6 44G1231"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.15,
+      "max": 0.8
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 1014,
+     "par_texte": {
+      "moyenne": 10.14,
+      "mediane": 8.0,
+      "p90": 21,
+      "max": 31,
+      "textes_sans_aucun_code_conclu": 2
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_notation_visee": {
+      "absent": 94,
+      "sans_suffisante": 5,
+      "conditionnel": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 3691,
+      "conditionnel": 1014,
+      "etablissable": 27,
+      "candidat": 9,
+      "non_certifie": 1
+     },
+     "plus_gros": [
+      [
+       31,
+       "fiche 142 73F221"
+      ],
+      [
+       30,
+       "fiche 132 33A15"
+      ],
+      [
+       27,
+       "fiche 22 43C11127"
+      ],
+      [
+       27,
+       "fiche 18 42E211"
+      ],
+      [
+       25,
+       "fiche 62 31A4561"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.11,
+      "max": 1.1
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 3352,
+     "notations_visees_concluses_des_textes_positifs": 7,
+     "part": 0.0021,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 2
+    }
+   },
+   "en": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 1024,
+     "par_texte": {
+      "moyenne": 10.24,
+      "mediane": 8.0,
+      "p90": 23,
+      "max": 57,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 8,
+     "statut_de_la_notation_visee": {
+      "absent": 78,
+      "sans_suffisante": 14,
+      "conditionnel": 8
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 2767,
+      "conditionnel": 1024,
+      "etablissable": 54,
+      "candidat": 40,
+      "non_certifie": 1
+     },
+     "plus_gros": [
+      [
+       57,
+       "fiche 165 98C(OLYMPIAS)211"
+      ],
+      [
+       40,
+       "fiche 143 71K27213"
+      ],
+      [
+       38,
+       "fiche 83 11HH(FAITH)5"
+      ],
+      [
+       37,
+       "fiche 73 11HH(SCHOLASTICA)3"
+      ],
+      [
+       35,
+       "fiche 69 31A2554"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.13,
+      "max": 0.7
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 902,
+     "par_texte": {
+      "moyenne": 9.02,
+      "mediane": 7.0,
+      "p90": 20,
+      "max": 39,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 0,
+     "statut_de_la_notation_visee": {
+      "absent": 93,
+      "sans_suffisante": 7
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 2432,
+      "conditionnel": 902,
+      "etablissable": 52,
+      "candidat": 49
+     },
+     "plus_gros": [
+      [
+       39,
+       "fiche 143 71K27213"
+      ],
+      [
+       29,
+       "fiche 119 43C71123"
+      ],
+      [
+       28,
+       "fiche 21 46C14963"
+      ],
+      [
+       25,
+       "fiche 43 31AA4526"
+      ],
+      [
+       24,
+       "fiche 69 31A2554"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.12,
+      "max": 0.8
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 738,
+     "par_texte": {
+      "moyenne": 7.38,
+      "mediane": 4.0,
+      "p90": 20,
+      "max": 27,
+      "textes_sans_aucun_code_conclu": 1
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_notation_visee": {
+      "absent": 90,
+      "sans_suffisante": 9,
+      "conditionnel": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 2093,
+      "conditionnel": 738,
+      "etablissable": 40,
+      "candidat": 32
+     },
+     "plus_gros": [
+      [
+       27,
+       "fiche 69 31A2554"
+      ],
+      [
+       24,
+       "fiche 1 48CC75511"
+      ],
+      [
+       23,
+       "fiche 171 46B910"
+      ],
+      [
+       23,
+       "fiche 127 45F2"
+      ],
+      [
+       23,
+       "fiche 107 45H11"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.09,
+      "max": 0.4
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 2664,
+     "notations_visees_concluses_des_textes_positifs": 8,
+     "part": 0.003,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 1
+    }
+   }
+  }
+ },
+ "c5_pas1": {
+  "fiches": 200,
+  "par_langue": {
+   "fr": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 99,
+     "interrompus_ou_erreurs": {
+      "interrompu": 1
+     },
+     "codes_conclus_total": 25456,
+     "par_texte": {
+      "moyenne": 257.13,
+      "mediane": 263,
+      "p90": 358,
+      "max": 524,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_notation_visee": {
+      "absent": 70,
+      "sans_suffisante": 17,
+      "conditionnel": 12,
+      "interrompu": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 63242,
+      "conditionnel": 25456,
+      "non_certifie": 209,
+      "etablissable": 43,
+      "candidat": 18
+     },
+     "plus_gros": [
+      [
+       524,
+       "fiche 6 44G1231"
+      ],
+      [
+       465,
+       "fiche 40 49C2131"
+      ],
+      [
+       464,
+       "fiche 122 43A4123"
+      ],
+      [
+       440,
+       "fiche 10 48B111"
+      ],
+      [
+       437,
+       "fiche 128 48B1241"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 9.07,
+      "max": 300.0
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 98,
+     "interrompus_ou_erreurs": {
+      "interrompu": 2
+     },
+     "codes_conclus_total": 23837,
+     "par_texte": {
+      "moyenne": 243.23,
+      "mediane": 245.0,
+      "p90": 344,
+      "max": 494,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 4,
+     "statut_de_la_notation_visee": {
+      "absent": 79,
+      "sans_suffisante": 15,
+      "conditionnel": 4,
+      "interrompu": 2
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 59318,
+      "conditionnel": 23837,
+      "non_certifie": 175,
+      "etablissable": 46,
+      "candidat": 13
+     },
+     "plus_gros": [
+      [
+       494,
+       "fiche 124 43C4133"
+      ],
+      [
+       466,
+       "fiche 122 43A4123"
+      ],
+      [
+       427,
+       "fiche 40 49C2131"
+      ],
+      [
+       413,
+       "fiche 192 45C131(POMMEL)"
+      ],
+      [
+       379,
+       "fiche 44 31AA22152"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 7.39,
+      "max": 300.0
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 95,
+     "interrompus_ou_erreurs": {
+      "interrompu": 5
+     },
+     "codes_conclus_total": 20248,
+     "par_texte": {
+      "moyenne": 213.14,
+      "mediane": 193,
+      "p90": 336,
+      "max": 506,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 3,
+     "statut_de_la_notation_visee": {
+      "absent": 80,
+      "sans_suffisante": 12,
+      "interrompu": 5,
+      "conditionnel": 3
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 50535,
+      "conditionnel": 20248,
+      "non_certifie": 210,
+      "etablissable": 26,
+      "candidat": 9
+     },
+     "plus_gros": [
+      [
+       506,
+       "fiche 8 48CC753"
+      ],
+      [
+       434,
+       "fiche 56 31A22361"
+      ],
+      [
+       414,
+       "fiche 6 44G1231"
+      ],
+      [
+       408,
+       "fiche 30 49E2515"
+      ],
+      [
+       397,
+       "fiche 90 11HH(MARY MAGDALENE)11"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 6.2,
+      "max": 300.0
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 69541,
+     "notations_visees_concluses_des_textes_positifs": 12,
+     "part": 0.0002,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 7
+    }
+   },
+   "en": {
+    "positif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 6961,
+     "par_texte": {
+      "moyenne": 69.61,
+      "mediane": 69.0,
+      "p90": 105,
+      "max": 137,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_notation_visee": {
+      "absent": 73,
+      "sans_suffisante": 15,
+      "conditionnel": 12
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 18218,
+      "conditionnel": 6961,
+      "etablissable": 54,
+      "candidat": 40,
+      "non_certifie": 23
+     },
+     "plus_gros": [
+      [
+       137,
+       "fiche 99 11H(FIDELIS)11"
+      ],
+      [
+       132,
+       "fiche 19 43C7815"
+      ],
+      [
+       127,
+       "fiche 43 31AA4526"
+      ],
+      [
+       124,
+       "fiche 181 56F251"
+      ],
+      [
+       124,
+       "fiche 165 98C(OLYMPIAS)211"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.46,
+      "max": 3.5
+     }
+    },
+    "negatif": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 6417,
+     "par_texte": {
+      "moyenne": 64.17,
+      "mediane": 64.0,
+      "p90": 97,
+      "max": 136,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_notation_visee": {
+      "absent": 90,
+      "sans_suffisante": 9,
+      "conditionnel": 1
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 17019,
+      "conditionnel": 6417,
+      "etablissable": 52,
+      "candidat": 49,
+      "non_certifie": 21
+     },
+     "plus_gros": [
+      [
+       136,
+       "fiche 43 31AA4526"
+      ],
+      [
+       120,
+       "fiche 95 11I62(ADAM)11"
+      ],
+      [
+       115,
+       "fiche 13 48A252"
+      ],
+      [
+       112,
+       "fiche 143 71K27213"
+      ],
+      [
+       111,
+       "fiche 119 43C71123"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 1.2,
+      "max": 8.0
+     }
+    },
+    "indetermine": {
+     "textes": 100,
+     "mesures_completes": 100,
+     "interrompus_ou_erreurs": {},
+     "codes_conclus_total": 5341,
+     "par_texte": {
+      "moyenne": 53.41,
+      "mediane": 50.5,
+      "p90": 82,
+      "max": 121,
+      "textes_sans_aucun_code_conclu": 0
+     },
+     "notation_visee_conclue": 2,
+     "statut_de_la_notation_visee": {
+      "absent": 89,
+      "sans_suffisante": 9,
+      "conditionnel": 2
+     },
+     "tous_les_statuts_de_codes_(somme)": {
+      "sans_suffisante": 13837,
+      "conditionnel": 5341,
+      "etablissable": 40,
+      "candidat": 32,
+      "non_certifie": 13
+     },
+     "plus_gros": [
+      [
+       121,
+       "fiche 99 11H(FIDELIS)11"
+      ],
+      [
+       117,
+       "fiche 43 31AA4526"
+      ],
+      [
+       92,
+       "fiche 85 98B(VIRGIL)69"
+      ],
+      [
+       91,
+       "fiche 95 11I62(ADAM)11"
+      ],
+      [
+       91,
+       "fiche 23 25H142"
+      ]
+     ],
+     "temps_mur_par_texte_s": {
+      "mediane": 0.9,
+      "max": 2.8
+     }
+    },
+    "part_jugee_correcte": {
+     "codes_conclus_tous_textes": 18719,
+     "notations_visees_concluses_des_textes_positifs": 12,
+     "part": 0.0006,
+     "notations_visees_concluses_des_textes_negatifs_ou_indetermines": 3
+    }
+   }
+  }
+ }
+}

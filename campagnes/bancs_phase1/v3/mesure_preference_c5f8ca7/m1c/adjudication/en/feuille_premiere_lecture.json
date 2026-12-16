@@ -1,0 +1,336 @@
+[
+  {
+    "id": "816d1520",
+    "mot": {
+      "forme": "skin",
+      "lemme": "skin",
+      "position_dans_le_texte": [
+        94,
+        98
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        136
+      ],
+      "position_du_mot_dans_la_phrase": [
+        94,
+        98
+      ],
+      "texte": "An anatomical plate shows a standing female nude whose broken thigh-bone is drawn beneath the skin, the two fragments visibly displaced."
+    },
+    "sens_propose": {
+      "glose_en": "body covering of a living animal",
+      "hyperonymes": [
+        {
+          "glose_en": "any covering for the body or a body part",
+          "identifiant": "wn30:05237755-n",
+          "lemmes_en": [
+            "body covering"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:01895735-n",
+      "lemmes_en": [
+        "hide",
+        "pelt",
+        "skin"
+      ],
+      "lemmes_fr": [
+        "cuir",
+        "cuisse",
+        "cul",
+        "dépouille",
+        "fesse",
+        "fourrure",
+        "manse",
+        "peau",
+        "écorce",
+        "épiderme"
+      ]
+    },
+    "texte": "An anatomical plate shows a standing female nude whose broken thigh-bone is drawn beneath the skin, the two fragments visibly displaced."
+  },
+  {
+    "id": "33b43dcc",
+    "mot": {
+      "forme": "way",
+      "lemme": "way",
+      "position_dans_le_texte": [
+        115,
+        118
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        119
+      ],
+      "position_du_mot_dans_la_phrase": [
+        115,
+        118
+      ],
+      "texte": "The Israelites, having crossed the Red Sea, journey through the desert towards Mount Sinai, gathering manna on the way."
+    },
+    "sens_propose": {
+      "glose_en": "a line leading to a place or point; \"he looked the other direction\"; \"didn't know the way home\"",
+      "hyperonymes": [
+        {
+          "glose_en": "an established line of travel or access",
+          "identifiant": "wn30:08616311-n",
+          "lemmes_en": [
+            "path",
+            "route",
+            "itinerary"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:08679972-n",
+      "lemmes_en": [
+        "direction",
+        "way"
+      ],
+      "lemmes_fr": [
+        "chemin",
+        "coutume",
+        "direction",
+        "distance",
+        "façon",
+        "genre",
+        "habitude",
+        "manière",
+        "mode",
+        "méthode",
+        "route",
+        "sens",
+        "trajet",
+        "voie"
+      ]
+    },
+    "texte": "The Israelites, having crossed the Red Sea, journey through the desert towards Mount Sinai, gathering manna on the way."
+  },
+  {
+    "id": "c889bd52",
+    "mot": {
+      "forme": "boar",
+      "lemme": "boar",
+      "position_dans_le_texte": [
+        86,
+        90
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        91
+      ],
+      "position_du_mot_dans_la_phrase": [
+        86,
+        90
+      ],
+      "texte": "Venus, hurrying barefoot to Adonis, finds him lying dead in the forest, killed by the boar."
+    },
+    "sens_propose": {
+      "glose_en": "an uncastrated male hog",
+      "hyperonymes": [
+        {
+          "glose_en": "stout-bodied short-legged omnivorous animals",
+          "identifiant": "wn30:02395003-n",
+          "lemmes_en": [
+            "swine"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:02396014-n",
+      "lemmes_en": [
+        "boar"
+      ],
+      "lemmes_fr": [
+        "cochon",
+        "sanglier",
+        "verrat"
+      ]
+    },
+    "texte": "Venus, hurrying barefoot to Adonis, finds him lying dead in the forest, killed by the boar."
+  },
+  {
+    "id": "72f91adf",
+    "mot": {
+      "forme": "ringing",
+      "lemme": "ring",
+      "position_dans_le_texte": [
+        58,
+        65
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        128
+      ],
+      "position_du_mot_dans_la_phrase": [
+        58,
+        65
+      ],
+      "texte": "A baker in his white apron stands at the door of his shop ringing a hand-bell to announce that the bread is fresh from the oven."
+    },
+    "sens_propose": {
+      "glose_en": "sound loudly and sonorously; \"the bells rang\"",
+      "hyperonymes": [
+        {
+          "glose_en": "make a certain noise or sound; \"She went `Mmmmm'\"; \"The gun went `bang'\"",
+          "identifiant": "wn30:02176268-v",
+          "lemmes_en": [
+            "sound",
+            "go"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:02180898-v",
+      "lemmes_en": [
+        "ring",
+        "peal"
+      ],
+      "lemmes_fr": [
+        "anneau",
+        "sonner",
+        "tinter"
+      ]
+    },
+    "texte": "A baker in his white apron stands at the door of his shop ringing a hand-bell to announce that the bread is fresh from the oven."
+  },
+  {
+    "id": "bf904914",
+    "mot": {
+      "forme": "shield",
+      "lemme": "shield",
+      "position_dans_le_texte": [
+        93,
+        99
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        100
+      ],
+      "position_du_mot_dans_la_phrase": [
+        93,
+        99
+      ],
+      "texte": "Minerva, helmeted and holding her spear, is accompanied by her owl perched on the rim of her shield."
+    },
+    "sens_propose": {
+      "glose_en": "a protective covering or structure",
+      "hyperonymes": [
+        {
+          "glose_en": "a covering that is intend to protect from damage or injury; \"they had no protection from the fallout\"; \"wax provided protection for the floors\"",
+          "identifiant": "wn30:04014297-n",
+          "lemmes_en": [
+            "protective covering",
+            "protective cover",
+            "protection"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:04192858-n",
+      "lemmes_en": [
+        "shield"
+      ],
+      "lemmes_fr": [
+        "blindage",
+        "bouclier",
+        "enseigne",
+        "écu"
+      ]
+    },
+    "texte": "Minerva, helmeted and holding her spear, is accompanied by her owl perched on the rim of her shield."
+  },
+  {
+    "id": "d977ab26",
+    "mot": {
+      "forme": "bone",
+      "lemme": "bone",
+      "position_dans_le_texte": [
+        68,
+        72
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        136
+      ],
+      "position_du_mot_dans_la_phrase": [
+        68,
+        72
+      ],
+      "texte": "An anatomical plate shows a standing female nude whose broken thigh-bone is drawn beneath the skin, the two fragments visibly displaced."
+    },
+    "sens_propose": {
+      "glose_en": "the porous calcified substance from which bones are made",
+      "hyperonymes": [
+        {
+          "glose_en": "material derived from animals",
+          "identifiant": "wn30:14755804-n",
+          "lemmes_en": [
+            "animal material"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:14757848-n",
+      "lemmes_en": [
+        "bone",
+        "osseous tissue"
+      ],
+      "lemmes_fr": [
+        "désosser",
+        "os"
+      ]
+    },
+    "texte": "An anatomical plate shows a standing female nude whose broken thigh-bone is drawn beneath the skin, the two fragments visibly displaced."
+  },
+  {
+    "id": "16bf5c99",
+    "mot": {
+      "forme": "spread",
+      "lemme": "spread",
+      "position_dans_le_texte": [
+        101,
+        107
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        169
+      ],
+      "position_du_mot_dans_la_phrase": [
+        101,
+        107
+      ],
+      "texte": "The Seven Sleepers of Ephesus, with shepherd's crook and pouch, hover in the clouds above a town and spread their protection over the kneeling townsfolk who invoke them."
+    },
+    "sens_propose": {
+      "glose_en": "distribute or disperse widely; \"The invaders spread their language all over the country\"",
+      "hyperonymes": [],
+      "identifiant": "wn30:01378556-v",
+      "lemmes_en": [
+        "spread",
+        "distribute"
+      ],
+      "lemmes_fr": [
+        "propager",
+        "répandre"
+      ]
+    },
+    "texte": "The Seven Sleepers of Ephesus, with shepherd's crook and pouch, hover in the clouds above a town and spread their protection over the kneeling townsfolk who invoke them."
+  }
+]

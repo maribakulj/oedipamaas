@@ -1,0 +1,130 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73G3261",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/7f077dd1.json",
+  "empreinte": "d5dfc3b629bba3301349f842bfacc1168e66d93ba7ea04cd52e59fdd0306adc4"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/7f077dd1/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/7f077dd1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "numeral (epithete_d_un_ensemble)",
+   "valeur_Y": "numeral, précisions en alternative (cardinalite_figuree, epithete_d_un_ensemble)",
+   "valeur_premiere": "numeral (epithete_d_un_ensemble)",
+   "decision": "numeral (epithete_d_un_ensemble)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« the sixth of the seven angels sounds the trumpet » (fr : « le sixième ange sonne sa trompette ») : « the seven angels » nomme l'ensemble connu, dans une scène où un seul ange agit",
+     "notation": "73G326"
+    }
+   ],
+   "motif": "« les sept anges » est le nom d'un ensemble connu : le parent l'emploie pour une scène où le sixième seul sonne. La lecture où l'image doit montrer sept anges est exclue (4.6) ; Y la garde faute d'avoir lu le parent ainsi.",
+   "regles": []
+  },
+  {
+   "point": "c4.fonctions",
+   "valeur_X": "numeral (epithete_d_un_ensemble)",
+   "valeur_Y": "numeral, précisions en alternative (cardinalite_figuree, epithete_d_un_ensemble)",
+   "valeur_premiere": "numeral (epithete_d_un_ensemble)",
+   "decision": "numeral (epithete_d_un_ensemble)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« the seven angels with trumpets » : l'anglais ne donne pas de nombre aux trompettes"
+    },
+    {
+     "source": "parent",
+     "citation": "« the sixth of the seven angels sounds the trumpet » (fr : « le sixième ange sonne sa trompette ») : « the seven angels » nomme l'ensemble connu, dans une scène où un seul ange agit",
+     "notation": "73G326"
+    }
+   ],
+   "motif": "Les trompettes sont celles des sept anges (une par ange, « sa trompette » au parent) ; l'autre langue ne leur donne aucun nombre : « sept » n'exige pas sept trompettes figurées.",
+   "regles": []
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque (quatre lectures)",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« the sixth of the seven angels sounds the trumpet » (fr : « le sixième ange sonne sa trompette ») : « the seven angels » nomme l'ensemble connu, dans une scène où un seul ange agit",
+     "notation": "73G326"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the seven angels with trumpets » : l'anglais ne donne pas de nombre aux trompettes"
+    }
+   ],
+   "motif": "Conséquence des points c3 et c4 : les lectures Y l1, l2 et l3 sont exclues, seule reste celle où les deux numéraux nomment des ensembles connus (X l1, Y l4).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "X l1 : relation lex:aux des anges vers les trompettes ; pas de contexte",
+   "valeur_Y": "Y l4 : relation lex:à ; contexte 73G326",
+   "valeur_premiere": "relation lex:à ; pas de contexte",
+   "decision": "relation lex:à (lemme de « aux ») ; le contexte du parent, non redit, en contexte_ancetres",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "« aux » est la contraction de « à les » : le lemme est lex:à (5.2), comme « du » donne lex:de. Le reste de Φ est le même. Le parent, que le libellé ne redit pas, va dans contexte_ancetres (5.1) : X l'omet.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e7",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« le sixième ange sonne sa trompette » : un ange et sa trompette",
+     "notation": "73G326"
+    }
+   ],
+   "motif": "Le parent lie déjà un ange à sa trompette ; la relation des anges aux trompettes est impliquée par lui : non distinctive (§ 6). Seuls la troupe, les cavaliers et le theme distinguent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait pas le D4 « troupe de cavaliers » (« de » suivi d'une figure, 2.1), que les deux fiches relèvent, ni le contexte du parent ; elle écrivait les anges et les trompettes en concepts, les deux fiches en entités."
+ },
+ "fiche_adjugee": "adjugees/7f077dd1.json",
+ "regles_creees": []
+}

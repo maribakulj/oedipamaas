@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "42AA511",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u029.json",
+    "empreinte": "ca145d39a62e91bec701f18a0e2ca6c7988b439329f61af3efb306128cf887ec"
+  },
+  "fiches": {
+    "X": "paquets/u029/fiche_X.json",
+    "Y": "paquets/u029/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e2 : union (lex:learning_to_walk, lex:first_step)",
+      "valeur_Y": "e1 : union (lex:learn_to_walk, lex:first_step)",
+      "valeur_premiere": "union (lex:learn_to_walk, lex:first_step)",
+      "decision": "union (lex:learn_to_walk, lex:first_step)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« learning to walk, the first steps »"
+        }
+      ],
+      "motif": "R-16, née sur cette unité : un gérondif anglais en -ing est une forme du verbe, de lemme l'infinitif (lex:learn_to_walk). Les numéros d'éléments (e1, e2) ne font pas de désaccord.",
+      "regles": [
+        "R-16"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u029.json",
+  "regles_creees": []
+}

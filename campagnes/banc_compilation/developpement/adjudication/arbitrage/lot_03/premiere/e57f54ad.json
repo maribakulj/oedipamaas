@@ -1,0 +1,109 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e57f54ad",
+  "notation": "73D431",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "14 stations",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« les 14 stations franciscaines du chemin de la croix (avec NOMBRE de la station) » : une station seule relève de la notation",
+     "notation": "73D431(...)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« quatorze »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des stations franciscaines du chemin de la croix (l'ensemble des quatorze, sans que toutes soient figurées)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:station",
+      "marque": "non_distinctif",
+      "mots": "stations"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:franciscain",
+      "marque": "difference",
+      "mots": "franciscaines"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:chemin_de_la_croix",
+      "marque": "non_distinctif",
+      "mots": "chemin de la croix"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(s), station), propriete(v(s), franciscain), type(v(c), chemin_de_la_croix), relation(v(s), de, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les quatorze stations, toutes figurées",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« ... (avec NOMBRE de la station) » : l'image d'une station, désignée par son numéro, relève de la notation sans montrer les quatorze",
+     "notation": "73D431(...)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le numéral nomme l'ensemble connu des stations (4.6, epithete_d_un_ensemble) : pas d'élément nombre ; l'enfant à numéro de station exclut la cardinalité figurée. « chemin de la croix » en un type : le mot-clé le donne entier. Stations et chemin de la croix sont dans le parent (« stations de la croix ») : non distinctifs ; « franciscaines » distingue."
+}

@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0940f365",
+  "notation": "47H521",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "47H52",
+   "mots": "printing of cloth",
+   "description": "l'impression des tissus"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la peinture sur tissu",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:peinture",
+      "mots": "peinture"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:tissu",
+      "mots": "tissu"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e2",
+      "mots": "sur"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),peinture), type(v(t),tissu), relation(v(e),sur,v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « peinture » n'est pas un mot de genre ici, car le parent (« imprimer les tissus ») montre un procédé, non une œuvre (4.1, source : parent). Nom d'action écrit en événement, « sur tissu » en relation de l'événement vers le tissu (le guide ne dit rien d'une relation d'événement). Le tissu est dans le parent : non distinctif; sa relation distingue."
+}

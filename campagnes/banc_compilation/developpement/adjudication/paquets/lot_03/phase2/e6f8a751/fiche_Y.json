@@ -1,0 +1,214 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e6f8a751",
+  "notation": "11H(PETER)131",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "consécration d'un Ordre, approbation d'une Règle",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« confirmation of Order, approval of Rule(s) » : deux termes aussi ; aucun mot-clé ne donne un terme entier (3.2)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« confirmation », « approbation » séparés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect",
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux « ~ » ; le tiret n'est pas une construction"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Pierre - saint comme fondateur d'un Ordre » : le premier « ~ »",
+     "notation": "11H(PETER)13"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pierre, saint, traité sous l'aspect de la consécration d'un Ordre ou de l'approbation d'une Règle ; aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "PETER",
+       "PIERRE"
+      ],
+      "mots": "Pierre"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects spécifiques"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e3",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "mots": "aspects spécifiques ~"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:consécration",
+      "mots": "consécration"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:ordre",
+      "mots": "Ordre"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e7",
+      "mots": "consécration d'un Ordre"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:approbation",
+      "mots": "approbation"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:règle",
+      "mots": "Règle"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e10",
+      "mots": "approbation d'une Règle"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "mots": "saint ~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e6",
+        "e7",
+        "e8"
+       ],
+       [
+        "e9",
+        "e10",
+        "e11"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5",
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux « ~ » = deux theme. Les termes de l'énumération sont des noms d'action à complément : j'écris une disjonction de deux groupes (événement + patient), non une union de deux types composés (5.2 ne vise que des termes nus) : lacune du guide. « saint » (générique) = le saint de la notation, un seul référent."
+}

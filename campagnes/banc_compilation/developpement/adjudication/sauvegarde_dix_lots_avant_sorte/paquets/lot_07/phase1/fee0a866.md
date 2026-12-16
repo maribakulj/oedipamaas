@@ -1,0 +1,24 @@
+### fee0a866 — 73F3564 (fr)
+
+- **Libellé (fr)** : des anges portent l'âme d'Étienne au ciel
+- **Libellé (en)** : angels carry the soul of Stephen to heaven
+- **Parent(s)** :
+  - 73F356 — en : martyrdom and death of Stephen ; fr : martyre et mort d'Étienne
+- **Sœurs** :
+  - 73F3561 — en : Stephen before the Sanhedrin ; fr : Étienne devant le Sanhédrin
+  - 73F3562 — en : Stephen is expelled from the city ; fr : Étienne est traîné hors de la ville
+  - 73F3563 — en : the stoning of Stephen; the witnesses lay down their clothes at Saul's feet ; fr : la lapidation d'Étienne; les témoins mettent leurs vêtements aux pieds de Saul (Paul)
+  - 73F3565 — en : wild beasts watching over the dead body of Stephen ; fr : des bêtes sauvages gardent le corps d'Étienne
+  - 73F3566 — en : burial of Stephen ; fr : enterrement d'Étienne
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - angel
+  - carrying
+  - heaven
+  - soul
+- **Mots-clés (fr)** :
+  - ange
+  - ciel
+  - porter
+  - âme
+- **Notes** : non disponibles dans la base

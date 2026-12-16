@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5a9c8e15",
+  "notation": "11H(LAMBERT)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "martyr bishop of Maastricht and patron of Liège",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux fonctions (évêque, patron) coordonnées, en apposition au nom de la figure"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« bishop », « martyr » : qualités d'un seul saint"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "gabarit des saints nommés : un saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Lambert(us), évêque martyr de Maastricht et patron de Liège",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "LAMBERT",
+       "LAMBERTUS"
+      ],
+      "mots": "Lambert(us)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:bishop",
+        "lex:patron"
+       ]
+      },
+      "mots": "bishop of Maastricht and patron"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "MAASTRICHT",
+      "mots": "Maastricht"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "LIEGE",
+      "mots": "Liège"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e6",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: arrow, bear, cloth with flames, lance, nobleman under crozier, rationale, sword, two armed men under feet",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['LAMBERT', 'LAMBERTUS']), type(v(x), martyr), type(v(x), bishop), type(v(x), patron), nom(v(x2), ['MAASTRICHT']), relation(v(x), of, v(x2)), nom(v(x3), ['LIEGE']), relation(v(x), of, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« martyr bishop » décomposé en types martyr et bishop (mots-clés séparés). Les relations « of Maastricht » et « of Liège » partent toutes deux de la figure (siège et patronage non distingués). « Lambert(us) » : clés LAMBERT (notation), LAMBERTUS (lettres entre parenthèses)."
+}

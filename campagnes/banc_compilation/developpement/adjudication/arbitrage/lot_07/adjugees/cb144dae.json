@@ -1,0 +1,222 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cb144dae",
+    "notation": "71L232",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "guerre avec la Syrie et avec Israël ~ histoire d'Achaz",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » : « X ~ Y »"
+        },
+        {
+          "source": "parent",
+          "citation": "« story of Ahaz » : le « ~ histoire d'Achaz » est porté par le parent",
+          "notation": "71L23"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« ~ guerre contre la Syrie et Israël » : le même type de libellé",
+          "notation": "71L233"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "avec la Syrie et avec Israël",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« story of Ahaz … » : le parent est une histoire; le couple Syrie/Israël désigne un épisode de guerre",
+          "notation": "71L23"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« ~ guerre contre la Syrie et Israël »",
+          "notation": "71L233"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "histoire d'Achaz",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure (Achaz), la tête « histoire » n'étant pas un nom d'action"
+        },
+        {
+          "source": "parent",
+          "citation": "« story of Ahaz, son of Jotham… »",
+          "notation": "71L23"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71L23",
+      "mots": "story of Ahaz, son of Jotham, king of Judah (2 Kings 16; 2 Chronicles 28)",
+      "description": "l'histoire d'Achaz, roi de Juda"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la guerre avec la Syrie et avec Israël, traitée sous l'aspect de l'histoire d'Achaz",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:guerre",
+            "mots": "guerre"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "SYRIE",
+            "mots": "Syrie"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "ISRAEL",
+            "mots": "Israël"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:avec",
+            "vers": "e2",
+            "mots": "avec la Syrie"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:avec",
+            "vers": "e3",
+            "mots": "avec Israël"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e2",
+              "e3"
+            ],
+            "mots": "et"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "ACHAZ",
+            "mots": "Achaz"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:histoire",
+            "mots": "histoire"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e8",
+            "relation": "lex:de",
+            "vers": "e7",
+            "mots": "d'"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e8"
+            ],
+            "mots": "histoire d'Achaz"
+          },
+          {
+            "id": "e11",
+            "nature": "theme",
+            "marque": "non_distinctif",
+            "sujets": [
+              "e2",
+              "e3"
+            ],
+            "aspect": [
+              "e7",
+              "e8",
+              "e9",
+              "e10"
+            ],
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e11"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre la guerre et l'histoire d'Achaz"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Syrie et Israël sont lus comme des lieux/entités politiques, non des figures : pas de D2 pour « guerre avec … » (le guide ne le règle pas), relation `lex:avec` de la guerre vers chacun. « histoire d'Achaz » : D4 au sens littéral du déclencheur (« histoire » n'étant pas dans la liste des mots de rubrique pour ce cas), doute. Le « ~ » : theme, L1; non distinctif parce que le parent porte déjà « story of Ahaz »."
+}

@@ -1,0 +1,129 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I62(ISH-BOSHETH)5",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/068fbe36.json",
+  "empreinte": "cdd96f086147c464c8ac7836e2f016e14c141d0fc942c1bacc336945489b8e2e"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/068fbe36/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/068fbe36/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "deux D10 : « Ishbaal (hors du contexte biblique) » et « adjonctions légendaires/historiques (hors du contexte biblique) »",
+   "valeur_Y": "deux D10 : « (hors du contexte biblique) » et « adjonctions légendaires/historiques (hors du contexte biblique) »",
+   "valeur_premiere": "un seul D10, « (hors du contexte biblique) »",
+   "decision": "un seul D10, d'étendue « (hors du contexte biblique) »",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "la marque « (hors du contexte biblique) » est écrite deux fois, entre parenthèses, à l'identique"
+    }
+   ],
+   "motif": "Une marque entre parenthèses a pour étendue la marque seule (2.2) ; les deux occurrences ont donc la même étendue, et deux constructions du même déclencheur n'ont jamais la même étendue (2.1, 2.2) : un seul D10 (R-12). Les étendues avec le groupe nominal (X, Y) sont contraires au 2.2.",
+   "regles": [
+    "R-12"
+   ]
+  },
+  {
+   "point": "c2.etendue",
+   "valeur_X": "« Ishbaal (hors du contexte biblique) »",
+   "valeur_Y": "« (hors du contexte biblique) »",
+   "valeur_premiere": "« (hors du contexte biblique) »",
+   "decision": "« (hors du contexte biblique) »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (hors du contexte biblique) » : une marque entre parenthèses"
+    }
+   ],
+   "motif": "Le 2.2 donne pour étendue d'une marque entre parenthèses la marque seule ; le nom qui la précède n'en fait pas partie.",
+   "regles": []
+  },
+  {
+   "point": "c4.fonctions",
+   "valeur_X": "variante_alternative (alternative_explicite)",
+   "valeur_Y": "enumeration",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Le 3.2 fixe la fonction : synonymes si une source le montre (autre langue plus courte, un seul terme en mot-clé, « i.e. », « or », « ou »), énumération sinon ; « / » n'est pas « ou », l'autre langue garde les deux termes, les mots-clés sont des dérivés. Φ est le même (une union) : désaccord de forme (R-11).",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "deux exclusions du contexte biblique (l'une conjointe, l'autre dans l'aspect du theme) ; « Ancien Testament » nom",
+   "valeur_Y": "exclusions portant sur Ishbaal et sur les adjonctions ; « Ancien Testament » type lex:ancien_testament",
+   "valeur_premiere": "une seule exclusion du contexte biblique ; « Ancien Testament » nom",
+   "decision": "l'écriture de X : une exclusion par occurrence de la marque, la seconde dans l'aspect du theme",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Ishbaal (hors du contexte biblique) - adjonctions … (hors du contexte biblique) » : c'est le contexte biblique qui est nié, non Ishbaal ni les adjonctions"
+    }
+   ],
+   "motif": "Y nie la figure et les adjonctions elles-mêmes, ce que le libellé ne dit pas. X garde les deux occurrences dans Φ (5.1 : tout ce que dit le libellé), la seconde dans l'aspect, où elle porte sur les adjonctions (R-12). « Ancien Testament » est un nom propre (5.3).",
+   "regles": [
+    "R-12"
+   ]
+  },
+  {
+   "point": "marquage:e13",
+   "valeur_X": "difference",
+   "valeur_Y": "difference (son e11)",
+   "valeur_premiere": "absente (une seule exclusion)",
+   "decision": "non_distinctif",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Ishbaal (hors du contexte biblique) »",
+     "notation": "11I62(ISH-BOSHETH)"
+    }
+   ],
+   "motif": "La seconde exclusion nie le même contexte biblique que la première ; le parent, qui nie ce contexte pour toute l'image, l'implique : non distinctive (§ 6), même si une sœur ne la redit pas.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'écrivait qu'une exclusion ; la fiche adjugée garde aussi la seconde occurrence de la marque, dans l'aspect du theme (5.1), non distinctive."
+ },
+ "fiche_adjugee": "adjugees/068fbe36.json",
+ "regles_creees": [
+  "R-12"
+ ]
+}

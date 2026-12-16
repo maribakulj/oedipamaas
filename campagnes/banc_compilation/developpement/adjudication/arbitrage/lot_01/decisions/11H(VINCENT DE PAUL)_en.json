@@ -1,0 +1,48 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(VINCENT DE PAUL)",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/422f0595.json",
+  "empreinte": "3b15b621ab7bb100b6a87e1a178825c89efcd24a693ed9c731cde086a39dfbd4"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/422f0595/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/422f0595/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e3 : un référent de type union (lex:vincentian_congregation, lex:lazarist_congregation)",
+   "valeur_Y": "e3, e4 : un référent lex:congregation et une propriété union (lex:vincentian, lex:lazarist)",
+   "valeur_premiere": "comme X",
+   "decision": "l'union de deux types composés (X)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Vincentian (Lazarist) Congregation » : une variante entre parenthèses, union sur le même référent"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Lazarist Congregation » : le terme entier"
+    }
+   ],
+   "motif": "Le 5.2 fait de chaque terme d'une union un seul type, composé s'il a plusieurs mots, et interdit de décomposer un terme d'union en type et propriétés ; le mot-clé donne « Lazarist Congregation » entier. Y décompose.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/422f0595.json",
+ "regles_creees": []
+}

@@ -1,0 +1,157 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2a3babdf",
+    "notation": "96B71",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "le siège du camp troyen ~ la guerre du Latium (Virgile, Énéide IX)",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« le retour d'Énée et le renfort ~ la guerre du Latium (Virgile, Énéide X) » : même gabarit",
+          "notation": "96B72"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Virgile, Énéide IX)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un auteur et un livre entre parenthèses, après un intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "96B7",
+      "mots": "le retour d'Énée",
+      "description": "le parent couvre aussi le retour d'Énée ; le libellé ne le reprend pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le siège du camp troyen, traité sous l'aspect de la guerre du Latium",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:siège",
+            "marque": "non_distinctif",
+            "mots": "siège"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:camp",
+            "marque": "non_distinctif",
+            "mots": "camp"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:troyen",
+            "marque": "non_distinctif",
+            "mots": "troyen"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "du camp"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:guerre",
+            "marque": "non_distinctif",
+            "mots": "guerre"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "LATIUM",
+            "marque": "non_distinctif",
+            "mots": "Latium"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:de",
+            "vers": "e6",
+            "marque": "non_distinctif",
+            "mots": "du Latium"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "« au sujet de » : lien entre l'image et ce dont elle traite"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après X. D9 (aspect, theme L1) et D6 (renvoi, hors de Φ). « siège du camp » : nom d'action, le camp patient (5.6) ; « du Latium » : relation. Sujets du theme : le siège et le camp (4.3). « le camp troyen » : individu ; le Latium, dans l'aspect, concept (5.13). Le siège est dans le parent, la guerre du Latium dans le parent et la sœur : tout est non distinctif (accord)."
+}

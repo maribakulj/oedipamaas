@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04ef077b",
+  "notation": "95B(POLYXENA)7",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Polyxena - specific aspects, allegorical aspects, as patron of",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95B(POLYXENA)7 : nom entre parenthèses puis suffixe 7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Polyxena - suffering, misfortune » : même gabarit",
+     "notation": "95B(POLYXENA)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« allegory » : dérivé de « allegorical aspects », ne compte pas (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » + nom au singulier sans déterminant : le rôle d'une seule figure ; complément tronqué (« of » sans objet)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« patron », « patroness »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "95B(POLYXENA)",
+   "mots": "Polyxena",
+   "description": "le parent ne dit que le nom"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Polyxène, du point de vue des aspects spécifiques ou allégoriques ; en tant que patronne (de)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Polyxena",
+      "sorte": "individu",
+      "nom": "POLYXENA"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "patron",
+      "porte_sur": "e1",
+      "type": "lex:patron"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D1 (énumération), D5 « as patron of » (même figure, complément tronqué : seul le type patron est écrit, 3.9). « aspects » : mot de rubrique : theme (sujets : Polyxena, 4.9). Le parent n'a que le nom. Le libellé fr du parent dans la feuille est incohérent (« Scylla ») : non utilisé."
+}

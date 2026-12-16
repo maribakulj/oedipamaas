@@ -1,0 +1,83 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71H26662",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/f2408b7c.json",
+    "empreinte": "69c9ae25c01be5c35e13e7e193decdb08332c319cbe65a19250f266c93a2bf09"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/f2408b7c/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/f2408b7c/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« les hommes reçoivent » : rôle agent",
+      "valeur_Y": "rôle destinataire",
+      "valeur_premiere": "rôle destinataire",
+      "decision": "rôle destinataire",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« tous les hommes reçoivent la même part » : ceux qui reçoivent"
+        }
+      ],
+      "motif": "Point de rôle (O-15). Les deux fiches lisent la même scène ; le guide ne fixe pas le rôle du sujet de « recevoir ». Je retiens destinataire, le rôle du 5.6 pour qui reçoit : l'agent dirait que les hommes font l'action de donner ou de prendre.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« reçoivent la même part » : la part en rôle patient",
+      "valeur_Y": "la part en rôle theme",
+      "valeur_premiere": "rôle patient",
+      "decision": "rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« reçoivent la même part » : objet direct d'un verbe transitif"
+        }
+      ],
+      "motif": "Point de rôle (O-15). R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; le theme est réservé au contenu d'une parole (R-20).",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« la même part » : propriété lex:même de la part",
+      "valeur_Y": "élément autre « égalité des parts »",
+      "valeur_premiere": "propriété lex:même",
+      "decision": "propriété lex:même (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la même part » : un adjectif"
+        }
+      ],
+      "motif": "Même lecture (chacun reçoit une part égale). Le 4.2 retient l'écriture que fixe le 5.2 : un adjectif est une propriete, du lemme du libellé, au sens ouvert ; elle est dans le fragment, l'élément autre ne l'est pas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première marquait l'unité intrinsèquement ambiguë (l2 : la teneur non figurée de la décision de David). Je ne l'ajoute pas : sans verbe de parole ni d'ordre, le 5.6 fait de « reçoivent » un événement figuré, et R-13 ne couvre pas « rejeter »."
+  },
+  "fiche_adjugee": "adjugees/f2408b7c.json",
+  "regles_creees": []
+}

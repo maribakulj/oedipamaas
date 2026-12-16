@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(LEO THE GREAT)1",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u024.json",
+    "empreinte": "2beb2a439942385cac8ec816c01c787155352250a8a11ddd7e35ce8e88e2a0f4"
+  },
+  "fiches": {
+    "X": "paquets/u024/fiche_X.json",
+    "Y": "paquets/u024/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés LEO THE GREAT, LEON IER",
+      "valeur_Y": "clés LEO THE GREAT, LEON IER LE GRAND",
+      "valeur_premiere": "clés LEO THE GREAT, LEON IER LE GRAND",
+      "decision": "clés LEO THE GREAT, LEON IER LE GRAND",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Léon Ier le Grand, pape »"
+        }
+      ],
+      "motif": "5.3 : après la clé de la notation, le nom tel que le libellé l'écrit ; un surnom (« le Grand ») ne fait pas de clé à part et appartient à la désignation, que la clé de la notation porte déjà (« THE GREAT »). Retirer « le Grand » de la forme du libellé (X) ne suit pas le point 2.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u024.json",
+  "regles_creees": []
+}

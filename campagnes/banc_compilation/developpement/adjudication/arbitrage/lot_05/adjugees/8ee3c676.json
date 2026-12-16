@@ -1,0 +1,90 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8ee3c676",
+    "notation": "73D733",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "73D73",
+      "mots": "Jésus-Christ, montrant ses plaies, … debout sur, ou bien assis dans sa tombe",
+      "description": "la description de l'Homme de Douleurs : Christ montrant ses plaies, couronne d'épines, instruments de la Passion, au tombeau"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'Homme de Douleurs en compagnie d'autres figures",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:homme",
+            "mots": "Homme"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:autre",
+            "mots": "d'autres"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:en_compagnie_de",
+            "vers": "e2",
+            "mots": "en compagnie d'"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "mots": "autres"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "entite",
+            "type": "lex:douleur",
+            "mots": "Douleurs"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e5",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), homme), type(v(e2), autre), relation(v(e1), en_compagnie_de, v(e2)), distincts(v(e1), v(e2)), type(v(e5), douleur), relation(v(e1), de, v(e5))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche X : « Homme de Douleurs » se décompose (5.2), sans concept (5.4) ni nom (5.3)."
+}

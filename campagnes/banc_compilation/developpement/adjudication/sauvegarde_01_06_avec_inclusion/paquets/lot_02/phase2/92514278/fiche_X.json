@@ -1,0 +1,124 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "92514278",
+  "notation": "11Q611",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'ex voto', votive image or object",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« 'ex-voto', image votive ou objet votif » : même structure"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "11Q61",
+     "notation": "« giving an 'ex voto' » : le parent ne dit pas que les termes sont synonymes"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "votive image or object",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre « image » et « object », de même niveau"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "object",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "'ex voto', votive image or votive object",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« image votive ou objet votif » : l'adjectif est répété devant « objet »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q61",
+   "mots": "giving an 'ex voto'",
+   "description": "le parent : le don d'un ex-voto ; le libellé nomme la chose donnée"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ex-voto, une image votive ou un objet votif",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:ex_voto",
+        "lex:votive_image",
+        "lex:votive_object"
+       ]
+      },
+      "marque": "difference",
+      "mots": "'ex voto', votive image or object"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), ex_voto), type(v(x), votive_image), type(v(x), votive_object)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« votive » ne qualifie que « image » : une image votive, ou un objet quelconque",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« image votive ou objet votif » : « votif » est répété devant « objet »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux D1 : la virgule (énumération par le départage de 3.2 : aucune source ne montre des synonymes) et « or » (alternative explicite). Ellipse de « votive » devant « object » (tete_seule), appuyée par l'autre langue. Même Φ : une union de trois types. « 'ex voto' » écrit comme type, non comme nom."
+}

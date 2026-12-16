@@ -1,0 +1,196 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e6f8a751",
+  "notation": "11H(PETER)131",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(PETER)131 : un nom entre parenthèses, puis le suffixe 131"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Pierre - saint comme fondateur d'un Ordre » : « saint » tient la place du nom",
+     "notation": "11H(PETER)13"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect",
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux « ~ », dans l'ordre du libellé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "consécration d'un Ordre, approbation d'une Règle",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« confirmation of Order, approval of Rule(s) » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« approbation », « confirmation » : des mots d'un terme ou d'une autre langue, qui ne comptent pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(PETER)13",
+   "mots": "comme fondateur d'un Ordre",
+   "description": "le saint comme fondateur d'un Ordre, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Pierre, sous l'aspect de ses aspects spécifiques, et, sous l'aspect de la consécration d'un Ordre ou de l'approbation d'une Règle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PETER",
+       "PIERRE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Pierre"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "non_distinctif",
+      "mots": "aspects"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:spécifique",
+      "marque": "non_distinctif",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:consécration_d_un_ordre",
+        "lex:approbation_d_une_règle"
+       ]
+      },
+      "marque": "difference",
+      "mots": "consécration d'un Ordre, approbation d'une Règle"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "la rubrique « aspects spécifiques »"
+     },
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : la consécration ou l'approbation comme aspect"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« aspects spécifiques ~ St Pierre » : un theme de sujet la figure (R-33). « saint » est le générique qui reprend X (4.9) : un type sur Pierre ; « saint ~ … » : theme, sujet Pierre (4.3). Énumération, union de termes composés (5.2). Clés : PETER puis PIERRE (5.3). Le parent porte la rubrique, la figure et le générique : non distinctifs."
+}

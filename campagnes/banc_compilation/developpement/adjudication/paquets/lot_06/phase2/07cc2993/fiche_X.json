@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "07cc2993",
+  "notation": "11H(GREGORY)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "gabarit des saints nommés : un saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Grégoire le Grand, pape",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "GREGORY",
+       "GREGOIRE"
+      ],
+      "mots": "Grégoire"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:pape",
+      "mots": "pape"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : colombe, l'empereur Trajan",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['GREGORY', 'GREGOIRE']), type(v(x), pape)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « le Grand » est un surnom (aucune clé à part, 5.3), « pape » une apposition. Liste d'attributs facultative."
+}

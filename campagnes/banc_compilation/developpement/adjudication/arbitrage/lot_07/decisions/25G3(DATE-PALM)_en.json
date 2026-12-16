@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G3(DATE-PALM)",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/49845613.json",
+    "empreinte": "876623552fd49ce2c348b57937d6acb9d2fddaae20838d2c23f5f4b4116b455b"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/49845613/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/49845613/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte entite",
+      "valeur_Y": "e1 sorte individu",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« date-palm » : le mot de l'espèce est au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : le référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte du mot de l'espèce, ici singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/49845613.json",
+  "regles_creees": []
+}

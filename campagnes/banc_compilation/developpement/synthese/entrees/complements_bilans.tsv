@@ -1,0 +1,21 @@
+champ	id	notation	langue	point_regex	texte_regex	exige_sorte	valeur	source
+accord_rouvert		47F	en	^l1\.representabilite$			oui	BILAN_ARBITRE lot 03 § 4 : 47F, points c1.fonctions et l1.representabilite (O-4, O-14)
+accord_rouvert		31A262321	en	^c1\.fonctions$			oui	BILAN_ARBITRE lot 01 § 1 : 4 points de 4 unités, tous erreur_des_deux
+accord_rouvert		33C9	fr	^c1\.fonctions$			oui	BILAN_ARBITRE lot 01 § 1
+accord_rouvert		92L16	en	^c1\.fonctions$			oui	BILAN_ARBITRE lot 01 § 1 (seul point erreur_des_deux de l'unité)
+accord_rouvert		92L211	fr	^c1\.etendue$			incertain	BILAN_ARBITRE lot 01 § 1 : un seul des trois points erreur_des_deux de l'unité est rouvert ; le bilan ne dit pas lequel
+accord_rouvert		92L211	fr	^constructions$			incertain	BILAN_ARBITRE lot 01 § 1 : un seul des trois points erreur_des_deux de l'unité est rouvert ; le bilan ne dit pas lequel
+accord_rouvert		92L211	fr	^l1\.phi$			incertain	BILAN_ARBITRE lot 01 § 1 : un seul des trois points erreur_des_deux de l'unité est rouvert ; le bilan ne dit pas lequel
+dependance	20045593		*	^l\d+\.phi$		oui	sorte_nom_action	BILAN_ARBITRE lot 09 § 6 (dépendance : sorte d'un nom d'action écrit comme référent)
+dependance	ef9bb669		*	^l\d+\.phi$		oui	sorte_nom_action	BILAN_ARBITRE lot 09 § 6 (dépendance : sorte d'un nom d'action écrit comme référent)
+dependance	999aa721		*	^l\d+\.phi$		oui	sorte_nom_action	BILAN_ARBITRE lot 09 § 6 (dépendance : sorte d'un nom d'action écrit comme référent)
+dependance		31A4629(ERGOTISM)	*	^l\d+\.phi$		oui	sorte_nom_action	BILAN_ARBITRE lot 07 § 6, doute 1 ; DECISIONS_ORCHESTRATEUR (fin du lot 07)
+dependance	55b13fa2		fr	^l\d+\.phi$			sorte_nom_action	BILAN_ARBITRE lot 08 (dépendances possibles) : 41B123 fr, l1.phi, erreur_des_deux ; DECISIONS_ORCHESTRATEUR (lot 08)
+dependance	687390bf		*	^marquage:e[123]$			implique_6	BILAN_ARBITRE lot 09 § 6 : 687390bf (94F1 en), marquage:e1 à e3
+dependance		71C1291	en	^marquage:e12$			implique_6	BILAN_ARBITRE lot 08 (dépendances possibles)
+dependance		71H751	en	^marquage:e8$			implique_6	BILAN_ARBITRE lot 08 (dépendances possibles)
+dependance		11HH(SOPHIA)7	fr	^marquage:e4$			implique_6	BILAN_ARBITRE lot 08 (dépendances possibles)
+dependance		42A312	en	^marquage:	implique		implique_6	BILAN_ARBITRE lot 07 § 6, doute 6 : « implique » admis par le sens des mots (4 unités)
+dependance		91E12	en	^marquage:	implique		implique_6	BILAN_ARBITRE lot 07 § 6, doute 6 : « implique » admis par le sens des mots (4 unités)
+dependance		49L6453	fr	^marquage:	implique		implique_6	BILAN_ARBITRE lot 07 § 6, doute 6 : « implique » admis par le sens des mots (4 unités)
+dependance		11F42122	en	^marquage:	implique		implique_6	BILAN_ARBITRE lot 07 § 6, doute 6 : « implique » admis par le sens des mots (4 unités)

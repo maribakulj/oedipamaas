@@ -1,0 +1,143 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5086b675",
+    "notation": "46C5134",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "voyageur(s) attaqué(s) par un/des bandit(s), voleur(s)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un participe passif à complément d'agent, avec deux figures : les voyageurs et les bandits"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "un/des",
+      "description": "alternative de nombre entre deux déterminants (un ou plusieurs) ; sans effet sur Φ, le pluriel nu ne comptant pas (5.5)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« / » entre deux mots de même nature, deux déterminants"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "bandit(s), voleur(s)",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« robber(s) » : un seul mot pour les deux termes (3.2, règle 1)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "46C513",
+      "mots": "en route",
+      "description": "le voyageur en cours de route, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un ou des voyageurs attaqués par un ou des bandits ou voleurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:voyageur",
+            "marque": "non_distinctif",
+            "mots": "voyageur(s)"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:attaquer",
+            "marque": "difference",
+            "mots": "attaqué(s)"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "voyageur(s) attaqué(s)"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:bandit",
+                "lex:voleur"
+              ]
+            },
+            "marque": "difference",
+            "mots": "bandit(s), voleur(s)"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "par"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "par"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(v), voyageur), evenement(v(e), attaquer), role(v(e), patient, v(v)), ou([type(v(b), bandit), type(v(b), voleur)]), role(v(e), agent, v(b)), distincts(v(v), v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« un/des » est un D1 (« / » entre deux mots) qu'aucune fonction de la liste ne décrit : « autre », sans effet sur Φ. Ce n'est pas un numéral (la liste du 4.6 commence à deux). Synonymes par l'autre langue. Sortes du singulier (R-8). Le voyageur vient du parent : non distinctif."
+}

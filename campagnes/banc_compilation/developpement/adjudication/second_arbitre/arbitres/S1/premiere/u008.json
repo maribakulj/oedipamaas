@@ -1,0 +1,96 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bde52d5d",
+  "notation": "12H13(RAMA)61",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Rama in exile in the forest",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 12H13(RAMA)61 : un nom entre parenthèses suivi du suffixe 61"
+    },
+    {
+     "source": "parent",
+     "citation": "« suffering, misfortune of Rama »",
+     "notation": "12H13(RAMA)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12H13(RAMA)6",
+   "mots": "suffering, misfortune",
+   "description": "la rubrique des souffrances et mésaventures de Rama, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Rama, en exil, dans la forêt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "RAMA",
+      "marque": "non_distinctif",
+      "mots": "Rama"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:in_exile",
+      "marque": "difference",
+      "mots": "in exile"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:forest",
+      "marque": "difference",
+      "mots": "forest"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(r), ['RAMA']), propriete(v(r), in_exile), type(v(f), forest), relation(v(r), in, v(f))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, nom répété. « in exile » dit un état de la figure, sans autre participant : une propriété (5.6), gardée avec sa préposition (comme « en perspective », R-46). « in the forest » : relation de la figure vers le lieu (R-3). Autre écriture possible, non réglée par le guide : un événement lex:exile dont Rama est patient. Le parent (souffrance, mésaventures) n'est pas repris : contexte."
+}

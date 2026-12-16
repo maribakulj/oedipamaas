@@ -1,0 +1,171 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "91E12",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/b93d67c1.json",
+    "empreinte": "acf5fb6f73b214ca200af918c29accfc60a453579ac5949e83f9f71b972c5fb6"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/b93d67c1/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/b93d67c1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D3",
+      "valeur_Y": "c2 relation_personnage_objet (D3) « Cura making man with a clod of earth »",
+      "valeur_premiere": "pas de D3",
+      "decision": "pas de D3",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cura making man with a clod of earth » : « with » suit le verbe « making » et en dépend"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Cura façonne l'homme d'une motte de terre » : la motte est la matière du façonnage, non un objet qui accompagne Cura"
+        }
+      ],
+      "motif": "2.1 et 3.6 : « with » n'est un D3 que « non régi par un verbe » ; ici il dépend de « making ». Adjudication § 4.2 bis : construction sans déclencheur.",
+      "regles": []
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« Cura making man with a clod of earth »",
+      "valeur_Y": "« Cura making man »",
+      "valeur_premiere": "« Cura making man »",
+      "decision": "« Cura making man with a clod of earth »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cura making man with a clod of earth » : « with » suit le verbe « making » et en dépend"
+        }
+      ],
+      "motif": "Point hors relevé : le relevé apparie les deux D2, d'étendues différentes. 2.2 : l'étendue d'un D2 va « du premier participant nommé au dernier, verbe compris » ; le participant n'est pas seulement une figure (exemple du 2.2 : « the legislation »). La motte, instrument du façonnage (point suivant), est le dernier participant. Adjudication § 4.2 bis : l'étendue du 2.2 est retenue.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle instrument de la motte",
+      "valeur_Y": "relation lex:with de Cura vers la motte",
+      "valeur_premiere": "rôle instrument",
+      "decision": "rôle instrument (X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cura making man with a clod of earth » : « with » suit le verbe « making » et en dépend"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Cura façonne l'homme d'une motte de terre » : la motte est la matière du façonnage, non un objet qui accompagne Cura"
+        }
+      ],
+      "motif": "Règle A7-3 : un « with », « avec » régi par un verbe introduit un participant de l'événement (le moyen, la matière) : rôle instrument (5.6), et non la relation de la figure vers l'objet, qui est l'écriture du D3 (3.6). L'autre langue dit la matière (« d'une motte »).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e2",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« creation of man by some creative force » : un homme créé (fait) par une force créatrice distincte de lui",
+          "notation": "91E1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Vulcan creating man » : la création de l'homme par une autre figure",
+          "notation": "91E11"
+        }
+      ],
+      "motif": "§ 6 : le parent implique un événement où l'homme est fait (créé) par une force créatrice distincte de lui ; Cura façonnant l'homme est une telle création. L'événement, le rôle patient de l'homme et la distinction sont non distinctifs ; Cura et la motte distinguent.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« creation of man by some creative force » : un homme créé (fait) par une force créatrice distincte de lui",
+          "notation": "91E1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Vulcan creating man » : la création de l'homme par une autre figure",
+          "notation": "91E11"
+        }
+      ],
+      "motif": "§ 6 : le parent implique un événement où l'homme est fait (créé) par une force créatrice distincte de lui ; Cura façonnant l'homme est une telle création. L'événement, le rôle patient de l'homme et la distinction sont non distinctifs ; Cura et la motte distinguent.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« creation of man by some creative force » : un homme créé (fait) par une force créatrice distincte de lui",
+          "notation": "91E1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Vulcan creating man » : la création de l'homme par une autre figure",
+          "notation": "91E11"
+        }
+      ],
+      "motif": "§ 6 : le parent implique un événement où l'homme est fait (créé) par une force créatrice distincte de lui ; Cura façonnant l'homme est une telle création. L'événement, le rôle patient de l'homme et la distinction sont non distinctifs ; Cura et la motte distinguent.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait au D2 l'étendue « Cura making man » et marquait différence l'événement make, son rôle patient et la distinction, faute d'identité de lemme avec « creation » ; je juge maintenant que le parent les implique (§ 6), et que l'instrument est un participant (2.2)."
+  },
+  "fiche_adjugee": "adjugees/b93d67c1.json",
+  "regles_creees": []
+}

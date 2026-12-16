@@ -1,0 +1,137 @@
+id_anonyme	ordre	strate	lot	id_unite	notation	langue	fichier_decision	sha256_decision	indice_point	point	source_reperage
+u001	1	P1	10	068a3c26	11Q7112	fr	lot_10/decisions/11Q7112_fr.json	04c6b40a7d58a36e061149f41d43a2860313004590e184772b3e3ffe4b6d1315	0	constructions	bilan
+u001	1	P1	10	068a3c26	11Q7112	fr	lot_10/decisions/11Q7112_fr.json	04c6b40a7d58a36e061149f41d43a2860313004590e184772b3e3ffe4b6d1315	1	l1.phi	regle_b+bilan
+u002	2	P3	09	23c93ab6	12S72	en	lot_09/decisions/12S72_en.json	a64379f900dfcaba880e2288f68fbb3b8e0388e3ba3f0ea6dd140a48ec3f9e68	2	marquage:e5	
+u003	3	P2	01	31b99c28	12F2123(SUOVETAURILIA)	en	lot_01/decisions/12F2123(SUOVETAURILIA)_en.json	b6c7a3e963e649efab109ca9ebd78dedaa827c291c5098e2133a2862fd011ab2	0	c1.fonctions	
+u003	3	P2	01	31b99c28	12F2123(SUOVETAURILIA)	en	lot_01/decisions/12F2123(SUOVETAURILIA)_en.json	b6c7a3e963e649efab109ca9ebd78dedaa827c291c5098e2133a2862fd011ab2	1	ambiguite	
+u004	4	P2	01	a7057432	92L211	fr	lot_01/decisions/92L211_fr.json	49c1c121159c919b47748d48e2d58270de44cba5769484a837f88e4f059143c1	0	c1.etendue	
+u004	4	P1	01	a7057432	92L211	fr	lot_01/decisions/92L211_fr.json	49c1c121159c919b47748d48e2d58270de44cba5769484a837f88e4f059143c1	1	constructions	bilan
+u004	4	P2	01	a7057432	92L211	fr	lot_01/decisions/92L211_fr.json	49c1c121159c919b47748d48e2d58270de44cba5769484a837f88e4f059143c1	2	l1.phi	
+u005	5	P1	02	f28e52a5	11I62(JESUS SIRACH)5	fr	lot_02/decisions/11I62(JESUS SIRACH)5_fr.json	72e2f4e30a40995a4509817a17908a5b4b34e1d9563dba68c826d1b1afe75cda	1	constructions	bilan
+u006	6	P1	02	abe589af	71F21882	en	lot_02/decisions/71F21882_en.json	72038601889527ab26d60d10eed5a17271494ea62094b72e5526283a2a2e12de	1	l1.phi	regle_a+bilan
+u007	7	P1	05	52d70331	24D1(POLARIS)	en	lot_05/decisions/24D1(POLARIS)_en.json	622514ae19bdebf34ab43448e50f71f9f4001f8fbbb0f7b31ca225b26a2f97fe	0	constructions	regle_a+bilan
+u007	7	P1	05	52d70331	24D1(POLARIS)	en	lot_05/decisions/24D1(POLARIS)_en.json	622514ae19bdebf34ab43448e50f71f9f4001f8fbbb0f7b31ca225b26a2f97fe	1	l1.phi	regle_a+bilan
+u008	8	P2	09	bde52d5d	12H13(RAMA)61	en	lot_09/decisions/12H13(RAMA)61_en.json	fd8467289a809110dfbab0e2c647450315b83fb3e6488f994128ae426d80adb4	2	l1.phi	
+u009	9	P1	02	170f1d7f	98B(AQUILIUS, M'.)1	en	lot_02/decisions/98B(AQUILIUS, M'.)1_en.json	d768f2dfc05e6f0a6f534966b303a3638e3266c7689beb872a60786b185d7342	4	l1.representabilite	regle_b+bilan
+u010	10	P1	02	fb851a43	25FF24(WINGED HORSE)	en	lot_02/decisions/25FF24(WINGED HORSE)_en.json	50dc2e70bf8ed382555bf993eadc12312d369b6796c2169205dc75e646f9a4a9	1	l1.phi	regle_a+bilan
+u011	11	P1	10	e0d0f3be	11H(FRANCIS)	fr	lot_10/decisions/11H(FRANCIS)_fr.json	7cea802828721c86ac30ce5766e2b4f21353a04c023fe1797d755337e549f155	0	constructions	bilan
+u012	12	P2	02	ccf00a04	25G21(ORANGE)	en	lot_02/decisions/25G21(ORANGE)_en.json	e49aca7ab66271656633ab8882935cddeada047e61ffd6666afb33ace817f6e0	0	l1.phi	
+u013	13	P2	09	3fef24e5	11H(ALL SAINTS)69	fr	lot_09/decisions/11H(ALL SAINTS)69_fr.json	9d6553d5d5010f22759694cd20fbd1bc438fa7e77ebed92ac91475a0583b034c	1	l1.phi	
+u014	14	P1	08	b7b082f8	11H(ANTONY OF PADUA)81	fr	lot_08/decisions/11H(ANTONY OF PADUA)81_fr.json	16b8a265d6a8eaa991716ea110b3eabfda28e8bd50195f80bb0759ab2ed0b58f	1	l1.phi	regle_a+bilan
+u015	15	P2	08	c91178c0	92B29121	fr	lot_08/decisions/92B29121_fr.json	e90ac30d4702081dda78d02a857f1c551a3708f094969dae16b68b15f14980b2	0	l1.phi	
+u016	16	P1	05	21e6b2da	73D351	fr	lot_05/decisions/73D351_fr.json	1edcec526b4832dc486e4086c89edbf95efccadd4ecbc784b2170caf4200f4bd	1	constructions	regle_a+bilan
+u017	17	P1	03	a69192d5	11H(PETER CANISIUS)13	en	lot_03/decisions/11H(PETER CANISIUS)13_en.json	dc586f268e049567736254dfb5aeb53326b5e96120b4f606b335aa5d1ad5961d	3	l1.phi	bilan
+u018	18	P1	02	92514278	11Q611	en	lot_02/decisions/11Q611_en.json	74ff7f3a60f69560a315b0dbdb87aac6fb4e8c49fc70b2c99f6d9654102281c5	1	marquage:e1	bilan
+u019	19	P1	01	d072781f	92L16	en	lot_01/decisions/92L16_en.json	10253942ba6dd6ecf034f442f789018a7307191a50277e9ed043fb3e85f520f2	0	c1.fonctions	bilan
+u020	20	P1	03	6fa71380	11H(SIMON)	en	lot_03/decisions/11H(SIMON)_en.json	db7c7a2bdcd73c82c45063ad75ace48fd3dff9baa590990062e5fc801c12f0a6	0	constructions	bilan
+u021	21	P1	03	43e02903	11HH(PETRONILLA)82	en	lot_03/decisions/11HH(PETRONILLA)82_en.json	bba81f7623d67cdbee794ad9e0ff288cc8575bbce36c02e3ae2ed30e24292a9b	1	l1.phi	regle_a+bilan
+u022	22	P3	07	631fcd61	94A11	fr	lot_07/decisions/94A11_fr.json	8e234aac845425c8267a6821e509b453e0d0e3b7dde3263c558fbdc148d435d2	0	l1.phi	
+u023	23	P1	08	22e9d437	11HH(MYRRHOPHORES)83	en	lot_08/decisions/11HH(MYRRHOPHORES)83_en.json	0fb1c507f1edac9c4f73748e311b73e8962c4671322dd8c386d981c5a73ca9d2	3	l1.phi	regle_a+bilan
+u024	24	P3	03	e8930924	11H(LEO THE GREAT)1	fr	lot_03/decisions/11H(LEO THE GREAT)1_fr.json	3d5ec9307def5f7d101f374e6c905358b454c11202ea96d3220085e9d5535eea	0	l1.phi	
+u025	25	P2	06	06771660	11S711	en	lot_06/decisions/11S711_en.json	5b2dd819290416d2a37ad9a501f2b1659b31929c66abaded75f12a43ca37119d	1	l1.phi	
+u026	26	P1	02	90315b94	92E51	fr	lot_02/decisions/92E51_fr.json	fce719936690c6ec710bc003a24794aeda44454ca7a05ee72416c11ed329a0ac	0	constructions	regle_b+bilan
+u027	27	P3	05	6a6d8cc9	98B(SOCRATES)7	fr	lot_05/decisions/98B(SOCRATES)7_fr.json	1fb20edcf8088a82bbcec9cb01c302c4566a79c9449c7d5a8614d6d9f3154a65	1	l1.phi	
+u028	28	P1	03	e3860801	11H(IGNATIUS)	en	lot_03/decisions/11H(IGNATIUS)_en.json	cd9f9ad89abab71116f5ca61522cbf26ce7779ef2cb645b1107d2cb8003f76f8	1	l1.phi	regle_a+bilan
+u029	29	P3	01	16cf738b	42AA511	en	lot_01/decisions/42AA511_en.json	012a901dee5d341c9ccc0f52d53d78272716a9cedffb6770273debb9781f9528	0	l1.phi	
+u030	30	P2	09	dd2652bc	23F	fr	lot_09/decisions/23F_fr.json	c2ae94a0d42179546f441ba2cbb797540c9fcce433a990c1fb95736fdbca04d6	1	l1.phi	
+u030	30	P3	09	dd2652bc	23F	fr	lot_09/decisions/23F_fr.json	c2ae94a0d42179546f441ba2cbb797540c9fcce433a990c1fb95736fdbca04d6	2	l1.phi	
+u031	31	P1	06	613fc969	73F2147	en	lot_06/decisions/73F2147_en.json	e39bbb63a931648d2b538804dcc2eb95d446c9908511ab31526d8e46f122a302	2	l1.representabilite	regle_a+bilan
+u032	32	P3	08	8d339fd6	98B(AQUILIUS, M'.)8	fr	lot_08/decisions/98B(AQUILIUS, M'.)8_fr.json	e64bc09b00c02fd6fe33cd20cc6477072db664ee8590e85ed8fa3bd01d1e56fc	0	l1.phi	
+u032	32	P2	08	8d339fd6	98B(AQUILIUS, M'.)8	fr	lot_08/decisions/98B(AQUILIUS, M'.)8_fr.json	e64bc09b00c02fd6fe33cd20cc6477072db664ee8590e85ed8fa3bd01d1e56fc	1	l1.phi	
+u033	33	P1	03	44c59746	47F	en	lot_03/decisions/47F_en.json	0c4183cb6bc8eaa497b9230466bc5797a8c3bb666e9d8ba67b167c9920083933	0	c1.fonctions	bilan
+u033	33	P1	03	44c59746	47F	en	lot_03/decisions/47F_en.json	0c4183cb6bc8eaa497b9230466bc5797a8c3bb666e9d8ba67b167c9920083933	1	l1.representabilite	regle_a+bilan
+u034	34	P2	03	6202f0ee	31AA2363	fr	lot_03/decisions/31AA2363_fr.json	6e81beeb484d55a71a3accdc2e1ea197b43a3aa4f5368b0aaea3c1f271367799	1	ambiguite	
+u035	35	P1	04	fd3cc35a	71W64(Job 41)	en	lot_04/decisions/71W64(Job 41)_en.json	d745876e2c4e627e8d975a0f929fc11042a40c13ce26042f2ee8d3350232c099	1	l1.phi	regle_a+bilan
+u036	36	P2	07	6df6ea08	11S714	en	lot_07/decisions/11S714_en.json	6762f99c73dcb61b2000d1cde607f129556b56a63060492ac0b201d0549ab48f	1	l1.phi	
+u037	37	P1	10	3ef17b5c	57A7	en	lot_10/decisions/57A7_en.json	8b33e97c6eb86be1615c3671c894f61bb2248eb8ccef3f3432761068468c201f	0	constructions	regle_b+bilan
+u038	38	P1	05	ebd167c2	44BB16511	en	lot_05/decisions/44BB16511_en.json	16b5c76a16d4cc5887d2c863138d238f6a044e0cd0f0f40aef8b6b9d78058864	1	l1.phi	bilan
+u039	39	P3	06	422a42cb	33CC333	fr	lot_06/decisions/33CC333_fr.json	91ec5a11320fa8fb476e67f403c6fb6a197101a9c293425b881d5649185601a2	3	l1.phi	
+u040	40	P2	07	ffb91b25	71C11443	en	lot_07/decisions/71C11443_en.json	9f0bdc53b95ff1008b90fbce93cef57c90d11378826f298a0fadc3ba803697a5	1	l1.phi	
+u041	41	P2	08	5f96e092	43C21	fr	lot_08/decisions/43C21_fr.json	733f127b82c565fc3425b0ab0faf9a9a03efc42d8c19c03b0093f14682848bbe	0	constructions	
+u042	42	P1	01	28dfa2c2	33C9	fr	lot_01/decisions/33C9_fr.json	c4d44397fb53ec27ad115f19bfea38efbde9cfbb9568969b7bc6d0680eb18a37	1	c1.fonctions	regle_a+bilan
+u043	43	P2	05	c1b4962d	73C7476	en	lot_05/decisions/73C7476_en.json	cb8a82c2f4e73221fad7116eeba8369e45d99eaaf1190791321246218450ec1b	1	l1.phi	
+u044	44	P3	06	95978174	98B(JUBELLIUS TAUREA, T.)68	fr	lot_06/decisions/98B(JUBELLIUS TAUREA, T.)68_fr.json	34caf6716c5fb44bebc7741cfd6e984a6d969d719f2f198f3494ade9ec656c1f	2	l1.phi	
+u045	45	P2	02	e0f25228	25G21(GOURD)	en	lot_02/decisions/25G21(GOURD)_en.json	7e162b989ff856d24702bf8bc4181a8c797e042d97b85d74836639ceefefd805	0	l1.phi	
+u046	46	P3	03	78a54e5b	25FF39(WRYNECK)	en	lot_03/decisions/25FF39(WRYNECK)_en.json	fc5d1f5802a35ef55c7c00ecb4a65c5c6aa627b7185e39adf1d4f4015c746547	1	l1.phi	
+u047	47	P2	07	fee0a866	73F3564	fr	lot_07/decisions/73F3564_fr.json	f234602d3dbfcc1c725aa42edba0eecfed2284c227c2257ada093cb8adf73852	0	l1.phi	
+u047	47	P1	07	fee0a866	73F3564	fr	lot_07/decisions/73F3564_fr.json	f234602d3dbfcc1c725aa42edba0eecfed2284c227c2257ada093cb8adf73852	1	l1.phi	regle_a+bilan
+u048	48	P3	02	7b160a44	48C3535	en	lot_02/decisions/48C3535_en.json	760826bcb1cce9ff6b5e8a82e571549960ac64457ae382abca46e8e51d0c174f	1	l1.phi	
+u049	49	P3	09	48877fa4	94L4114	fr	lot_09/decisions/94L4114_fr.json	b4b4f2ea593b95e251674b9ceac6797335fbe03850c7250ae363f3c6cb729ee9	0	l1.phi	
+u050	50	P1	04	d1b6a619	48C5155	en	lot_04/decisions/48C5155_en.json	ef80b27b90c60645b0129b8f9feb4b4dfe1951df19c34d4dfd05ec866b741494	1	l1.phi	regle_a+bilan
+u051	51	P2	08	21d3c13e	98B(SABINUS, J.)61	fr	lot_08/decisions/98B(SABINUS, J.)61_fr.json	94519c7bc29cb2d82bbe95b0c690ca3bfcf96890da612f70c026df01a905c355	6	l1.representabilite	
+u052	52	P1	08	0302ac2d	43C751	en	lot_08/decisions/43C751_en.json	b088a408e250afed7b3e3b7b80484090f85e37ddb8203cd2ba0241907db8440b	2	l1.phi	regle_a+bilan
+u053	53	P2	04	099410ac	71C2151	en	lot_04/decisions/71C2151_en.json	00a234c9e61d8900d165711e6f9812b944d0027e862d33f44ebd0d2dd61d2449	0	l1.phi	
+u054	54	P2	08	2da2e0e8	12A913	fr	lot_08/decisions/12A913_fr.json	16c977fab92d9f59cc619fa3bc14c763231535e4887286745b6e88b6bdc3189a	1	l1.phi	
+u055	55	P2	03	ef94062e	94B161	en	lot_03/decisions/94B161_en.json	1978251a61e039cf8dd5043c6ff9ccab58044709745e22c4324471dfa6cf35b4	0	l1.phi	
+u056	56	P2	08	69b08b97	71O952	en	lot_08/decisions/71O952_en.json	615819c1fbc444143282ed8392064777fe2c1273fe48e05c75b5b6439d5bd027	0	l1.phi	
+u057	57	P2	08	90d99bb4	11HH(PERPETUA & FELICITAS)61	en	lot_08/decisions/11HH(PERPETUA & FELICITAS)61_en.json	71eba8d47b8e0690abbc1e4bf5f8bba870569506986797a060643dc697ebd5be	0	l1.phi	
+u058	58	P3	05	c15a11e9	71L2113	fr	lot_05/decisions/71L2113_fr.json	ad5a2163f4f8e5b051105bfe893e260fa1c60c878851a7d8579ab749ba00d553	1	l1.phi	
+u059	59	P2	10	da56f995	11HH(GENEVIEVE)81	en	lot_10/decisions/11HH(GENEVIEVE)81_en.json	57dfac54c3bdf6619faa034a7ab36b4441a220b0ee0b17f36f0cbc022b2aa594	2	l1.phi	
+u060	60	P1	10	8735e83f	12U(THEOSOPHY)10	en	lot_10/decisions/12U(THEOSOPHY)10_en.json	313de3cb1a9742c78fddfcd3b04fb26448e6990f21edfa2b1e6e32674395553a	1	l1.phi	bilan
+u061	61	P3	07	294cd9e9	73B821	fr	lot_07/decisions/73B821_fr.json	28d450ee3dc3a85211252ecb5ce77310efd1e87b1708a4b0462c14ee1c522bba	1	marquage:e5	
+u062	62	P3	01	2f3282c9	23G2	en	lot_01/decisions/23G2_en.json	4123ce4cda79a06e2c42113d211a99259878ab78d3a4afac39a4b36f3e1de259	0	marquage:e3	
+u063	63	P2	10	f065f1a9	98C(SULPICIA)8	en	lot_10/decisions/98C(SULPICIA)8_en.json	e60b0323e5d9b9f47194d93a3b9f0595184fca0ebd83fd7ca21af36100b3f99f	1	l1.phi	
+u064	64	P1	05	c3cb405b	48A9823	en	lot_05/decisions/48A9823_en.json	b1324fae9c7475638a5bc88f3fd12b1497160fdd80140711413587abc658b353	2	l1.phi	regle_b+bilan
+u065	65	P2	10	0ff294c1	11Q7326	fr	lot_10/decisions/11Q7326_fr.json	f14dabb3c2dd8cb9996db6327b7ac9a7d69cef35b3fded9f6ef7cf2757b7f31b	3	l1.phi	
+u066	66	P2	06	6da1b61d	25F38(BUSTARD)	fr	lot_06/decisions/25F38(BUSTARD)_fr.json	2907adbed6aa657f02a25882c28ac72cde310e5b85eb5a6bb6cf961daf7f9b79	0	l1.phi	
+u067	67	P3	04	7327abb5	12L13(THOR)	fr	lot_04/decisions/12L13(THOR)_fr.json	7ad02c07258a702315b269b5c22a385d443cb9e889e1c0bd333a974c26f6a3cb	4	l1.phi	
+u068	68	P2	05	587b567f	94B155	en	lot_05/decisions/94B155_en.json	309c12e72906239c439fb0fa7aa163ffa247ef4cb63ea6333c64c23b5af16ae9	0	l1.phi	
+u068	68	P1	05	587b567f	94B155	en	lot_05/decisions/94B155_en.json	309c12e72906239c439fb0fa7aa163ffa247ef4cb63ea6333c64c23b5af16ae9	1	l1.phi	bilan
+u069	69	P3	03	9c3a7fe7	73E78	fr	lot_03/decisions/73E78_fr.json	b6843866f099f51e031baf976aebbbddae3479aa82a20d84ac1fb8630ee5020f	2	marquage:e4	
+u070	70	P3	01	685d0db9	71E127	en	lot_01/decisions/71E127_en.json	b94bf24eb2fcf72a9fd44b60fdef4c961bbb5ddff8bbbce0bb18dff42d786f75	0	l1.phi	
+u071	71	P3	08	fdea0909	71B23	en	lot_08/decisions/71B23_en.json	c717751be9b8b672ebff19ce55460cf6bead3019e8b5c21c2e07777c6af0d4e1	1	l1.phi	
+u072	72	P2	01	0251b6af	12A751	en	lot_01/decisions/12A751_en.json	8893a606cfed7cccb3c2789119fbe64200ea1f9749292061b2d0ebf238954420	0	l1.phi	
+u073	73	P2	08	d7c09ebd	25G3(POPLAR)	en	lot_08/decisions/25G3(POPLAR)_en.json	edf35df6feb030e34e3b3dfc4ff6beda8084f76604a9c48033f29425c527ef56	0	l1.phi	
+u074	74	P3	02	cfc5ee14	42B122	fr	lot_02/decisions/42B122_fr.json	7ecc7fb040587057f85502f4a0cfe55efd74afdd76fa7f6ed0620faeed398248	0	marquage:e3	
+u075	75	P3	10	5c7f3c7a	46C131614	en	lot_10/decisions/46C131614_en.json	3e8d9136e5478d7c253846817baeed1f0cf207cf72e341ee43139e23795efd59	0	marquage:e1	
+u076	76	P1	03	dde95b5a	11P32	fr	lot_03/decisions/11P32_fr.json	afa5bf338f839a1c06ceca7407f45e6cdeec5f1fd25a1919e26027f3e612711d	0	constructions	regle_a+bilan
+u077	77	P1	10	2360d434	53A22	fr	lot_10/decisions/53A22_fr.json	6015733b83bb10b28066c2218c5d83f7b87805b17f0af07c472c327c2450e2c7	0	constructions	regle_b+bilan
+u078	78	P3	07	de31f540	23R	en	lot_07/decisions/23R_en.json	63bce944d256b6de68ee10cfb3e3d6e2c1891bfcca821f37e6dcc324f2b3daae	0	l1.phi	
+u079	79	P1	03	a0e4fe16	47C5	en	lot_03/decisions/47C5_en.json	7464e80609655a7851f5464f8afb04e1399faa3930fbb3d8de4de7dfa84bce40	3	l1.representabilite	regle_a
+u080	80	P3	09	4eb46a7e	48C8548	fr	lot_09/decisions/48C8548_fr.json	64c07bac9a28a6906dc067aa917366236cfeb25192648e88f69e52d3fb9f3bc1	0	c1.etendue	
+u081	81	P3	09	20045593	33C3211	fr	lot_09/decisions/33C3211_fr.json	15d218f51981ef878408278388a21511e20f14ebb292f539cefd9c857dc9e741	1	l1.phi	
+u082	82	P1	03	e6f8a751	11H(PETER)131	fr	lot_03/decisions/11H(PETER)131_fr.json	cd1da2b98efc923939723f70a2a988642bf502cdded5c617bb6b46839c31311e	2	l1.phi	regle_a+bilan
+u083	83	P3	10	89a8334d	71K422	fr	lot_10/decisions/71K422_fr.json	5b435b80188dff5d0eb9c05a34cbfb6ff2c3bc4a614580bd7e450ef45beb3358	1	l2.phi	
+u083	83	P2	10	89a8334d	71K422	fr	lot_10/decisions/71K422_fr.json	5b435b80188dff5d0eb9c05a34cbfb6ff2c3bc4a614580bd7e450ef45beb3358	2	l1.phi	
+u084	84	P3	02	ab5bb713	25F29(KANGAROO)	en	lot_02/decisions/25F29(KANGAROO)_en.json	7667ccffd4345292734fc0a43a70e7f25ea86637b10c6d3c7b427e3c32897c11	0	l1.phi	
+u085	85	P1	06	3c6b1f7d	92K11	fr	lot_06/decisions/92K11_fr.json	652d6336b348a329784ce7ad09231f2297683ea424d5eb7ba2a891f3dc783178	0	constructions	bilan
+u086	86	P2	10	8393cca2	54EE1	en	lot_10/decisions/54EE1_en.json	106542f97a2522c2af81f5cac1a5a26a219b7524c15af390bbeac3a2b8624c04	0	l1.phi	
+u087	87	P3	10	fa319a15	11H(ANSELM)2	en	lot_10/decisions/11H(ANSELM)2_en.json	dcb4c5bd1ff0fbb297a56d53c78c99fec89b62f63a427c24a099931818c8a35e	1	l1.representabilite	
+u088	88	P3	10	741b354b	71N1342	fr	lot_10/decisions/71N1342_fr.json	9445568883216d28cf6dc59d81edd02cbacacb1300a1081c7c6d2948ef8cf8c6	4	l1.phi	
+u089	89	P3	06	2cd3ddd5	94L3322	fr	lot_06/decisions/94L3322_fr.json	ca492a784ad5edc87be6d5d8adb31cf104d1ec908bb9624181fb148aee548aad	1	marquage:e13	
+u090	90	P1	04	6d1b78a5	92N1	en	lot_04/decisions/92N1_en.json	fef88de0e81c08bfb3ebdfdf2c5795979916e29fbe5fece3f4457992e6dd4078	0	constructions	regle_a+bilan
+u091	91	P3	06	4e1db6a1	25FF24(BISON)	en	lot_06/decisions/25FF24(BISON)_en.json	a152bb462f99fe1bdc4215feac00352c3fc0a8e8b37686e1611b525f918414bf	0	l1.phi	
+u092	92	P1	06	995aa293	92LL7141	en	lot_06/decisions/92LL7141_en.json	6b882670f60bfd80a459f58d062b645623d5ea625fe204682c20d492125160ec	1	constructions	regle_a+bilan
+u093	93	P3	08	7db38721	71U432	fr	lot_08/decisions/71U432_fr.json	ab6cca7c092eab50181a9eab689013a69e65b9d3683cdc2e15fe115420a1d8d8	1	l1.phi	
+u094	94	P1	01	2b8695e9	31A262321	en	lot_01/decisions/31A262321_en.json	1d9ec40f131a0e7a81831c18d674923cc001515ec7952dbe9066219bcbc543d2	0	c1.fonctions	regle_a+bilan
+u095	95	P2	08	ce2bdc0b	98B(CROESUS)51	en	lot_08/decisions/98B(CROESUS)51_en.json	119852eb0784cb00a07f48bd389c32ba5833a677a0addf001e2fa880f9f28bf0	0	l1.phi	
+u096	96	P1	10	280c787b	71Z41	en	lot_10/decisions/71Z41_en.json	2c4ec9076884971b75a9fac3ab67de541a73b7945eb37f481b151b6776feb7ed	0	l1.phi	bilan
+u097	97	P3	01	e16abbfb	25G41(ORCHID)	fr	lot_01/decisions/25G41(ORCHID)_fr.json	9a48639ca56166d6da3d4c418f5fce1069e35f723a06467d7aa2d83c1902699b	0	l1.phi	
+u098	98	P1	10	aa52f74b	73C463	en	lot_10/decisions/73C463_en.json	de40088ae6f8f6d7c03d614f8b0ba97adeaf330950f61a24d5b6d1b483b0a2e1	0	constructions	regle_a+bilan
+u098	98	P1	10	aa52f74b	73C463	en	lot_10/decisions/73C463_en.json	de40088ae6f8f6d7c03d614f8b0ba97adeaf330950f61a24d5b6d1b483b0a2e1	1	l1.phi	bilan
+u099	99	P3	05	4ecb98d8	71Z21	en	lot_05/decisions/71Z21_en.json	7330d80b87e9620049369024bb3f72ad7cab1a6681013cef5e206615540fb0a1	0	l1.phi	
+u100	100	P3	02	14e5d965	71E222	fr	lot_02/decisions/71E222_fr.json	e05fc0a3be40933998be44615e64526b00aace7d1990e2ff59b7a8fe85f31bd1	1	l1.phi	
+u101	101	P1	08	22847b7f	71E13852	fr	lot_08/decisions/71E13852_fr.json	9df56624926164543ec270414da855a7e70568a8ab107f666c6ce458dedefe5f	4	l1.phi	regle_a+bilan
+u102	102	P1	02	f7c30164	92N1	fr	lot_02/decisions/92N1_fr.json	d2ef16462b0acae021370b05318923bc3aef9a82de02e70fcd156a12612627ed	0	constructions	regle_b+bilan
+u103	103	P2	09	9610e15d	98B(VESPASIAN)7	fr	lot_09/decisions/98B(VESPASIAN)7_fr.json	012fcae0f79867261e1d923024f59bde56546558b69803feab5f132f9f8f5daa	0	l1.phi	
+u103	103	P2	09	9610e15d	98B(VESPASIAN)7	fr	lot_09/decisions/98B(VESPASIAN)7_fr.json	012fcae0f79867261e1d923024f59bde56546558b69803feab5f132f9f8f5daa	1	l1.phi	
+u104	104	P3	03	e57f54ad	73D431	fr	lot_03/decisions/73D431_fr.json	d4d761c0485de8f2fb157b668b2422e47d97fe2430ad328ca40f3d24aae13701	0	l1.phi	
+u105	105	P3	07	4df475d9	26C6	en	lot_07/decisions/26C6_en.json	67eb58a21923f9245af0fad83667f132b5860d04c91af2887f9546c569a20f0e	0	constructions	
+u106	106	P1	10	b118c166	11P110	fr	lot_10/decisions/11P110_fr.json	95d134f4b384b955ba395216db13f9a8b7c84962682828f0065b69af49189772	0	l1.phi	bilan
+u107	107	P1	07	c662b587	41B123	en	lot_07/decisions/41B123_en.json	c3756f843b60c294a9c1d071cda1876e1ba3500e2c6877ac5bfcaf96455061fc	0	l1.phi	bilan
+u108	108	P2	06	fe657b4e	25F37(TROCHILUS)	fr	lot_06/decisions/25F37(TROCHILUS)_fr.json	33ca4fa37163534d26f8d48684826b5a215f020db91acdcdd285ed24c9dbaf56	0	l1.phi	
+u109	109	P2	09	d31ad6b9	92L7213	fr	lot_09/decisions/92L7213_fr.json	acc78cd33bc0234ddbf69be32d858a8d7986d1de58d93028642e87723c4e4e27	0	constructions	
+u110	110	P1	04	2a3babdf	96B71	fr	lot_04/decisions/96B71_fr.json	19f95414ec0ad2d7fe9fb98941a78cac64ee07a1ae3faf1d2f2dbf1c56e62f53	2	l1.phi	regle_a+bilan
+u111	111	P1	09	30a13c77	97O	fr	lot_09/decisions/97O_fr.json	3ddee0297a403f43e3816b676a2b6421df6179285d0538071502a3c74b85d381	0	l1.phi	bilan
+u112	112	P3	04	f42599a7	12A755	en	lot_04/decisions/12A755_en.json	5d4d67fe15a5b6834d84e165d2fdf5ce55045ec9fbcc33a81dcfca93c9e48d7e	0	l1.phi	
+u112	112	P1	04	f42599a7	12A755	en	lot_04/decisions/12A755_en.json	5d4d67fe15a5b6834d84e165d2fdf5ce55045ec9fbcc33a81dcfca93c9e48d7e	2	l1.phi	regle_a+bilan
+u113	113	P2	04	5dc8df68	73F2632	en	lot_04/decisions/73F2632_en.json	a0d7b80c9e81f70579d84a675d3bf965c85862bb9d26ae4538d0d9afaa621b90	0	l1.phi	
+u114	114	P3	04	7d72bd0b	48CC75611	fr	lot_04/decisions/48CC75611_fr.json	33889896753438c07b97af936b4e76c2119bc7dc4c8f0dd6f14b5b108e3eb8a2	0	l1.phi	
+u115	115	P3	08	b0c1d229	71H751	en	lot_08/decisions/71H751_en.json	e140a549320933fc8af0df5348be7136f4e2a8c6890b129e4d2bfff5a8864fe3	0	l1.phi	
+u116	116	P2	07	b7219553	25G3(INDIAN BANYAN)	en	lot_07/decisions/25G3(INDIAN BANYAN)_en.json	d497ff3947b406f68136d18b0e222ba1de80ec908ac0769a512d564e49464cfd	0	l1.phi	
+u117	117	P1	08	48552508	71E31211	fr	lot_08/decisions/71E31211_fr.json	036556558ff3020a847023fe61539fc4cd847ee39c2adf1ca30db1fc87cd7f3e	2	l1.phi	bilan
+u118	118	P1	08	0e0d2552	11P110	en	lot_08/decisions/11P110_en.json	dcab4ba959e9ff525c4e2b43526076b805e8301798dbc7379f8c3043da0c1898	1	l1.phi	bilan
+u119	119	P1	06	b029506f	73F25211	en	lot_06/decisions/73F25211_en.json	b2fed58449ee8e9aa620b3020694fb4a7a3e8ed481a29d2d38a1803f5846ef3f	0	constructions	regle_a+bilan
+u120	120	P1	03	b5c4c3f2	92C5911	fr	lot_03/decisions/92C5911_fr.json	fba1490aded9d8cded67b55b7662060ef1365cc8f3fe44dd186c96f75d786547	1	l1.phi	regle_a+bilan
+u121	121	P3	05	c2611d43	71I3321	en	lot_05/decisions/71I3321_en.json	c6d9726c43bc4e8ae40697b8a31080c7af5054b40b2b06e800edeeae3fee9352	0	marquage:e7	
+u122	122	P1	03	98ef44df	11H(ZENO)32	en	lot_03/decisions/11H(ZENO)32_en.json	b758b830a465cdb987d0249721098953115aa3433a54b70099d9eda45d64348d	2	l1.phi	regle_a+bilan

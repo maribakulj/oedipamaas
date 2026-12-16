@@ -1,0 +1,73 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A26212",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/f3ec2395.json",
+    "empreinte": "40b0845288702abfd2c758596611200b6aa82d862ba31e7454b6f7d978001766"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/f3ec2395/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/f3ec2395/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "une figure héritée (type figure, sans mots), agent de l'action, distincte de la botte",
+      "valeur_Y": "pas de figure ; l'action sans agent",
+      "valeur_premiere": "pas de figure ; l'action sans agent",
+      "decision": "pas de référent figure",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« une jambe devant l'autre » : le parent ne nomme aucune figure",
+          "notation": "31A2621"
+        },
+        {
+          "source": "libelle",
+          "citation": "« qui allonge une botte » : aucun antécédent dans le libellé"
+        }
+      ],
+      "motif": "Le 5.1 et le 5.11 n'admettent un référent hérité que s'il vient du parent ou de la notation ; le parent ne nomme pas de figure. Le 5.8 (31AA2623) veut que Φ dise seulement ce que dit le libellé d'une posture, sans figure ajoutée.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement allonger, référent botte en patient",
+      "valeur_Y": "événement allonger_une_botte",
+      "valeur_premiere": "événement allonger_une_botte",
+      "decision": "un seul prédicat lex:allonger_une_botte, sans référent botte",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« lunging » : un seul mot"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« allonger »"
+        }
+      ],
+      "motif": "Le 5.2 garde ensemble les mots d'une locution verbale (« faire l'aumône ») ; l'anglais la dit d'un seul mot. L'écriture de X ajoute un référent botte figuré que la locution ne désigne pas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/f3ec2395.json",
+  "regles_creees": []
+}

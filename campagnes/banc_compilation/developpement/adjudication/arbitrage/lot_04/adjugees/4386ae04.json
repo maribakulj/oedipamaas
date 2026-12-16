@@ -1,0 +1,56 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4386ae04",
+    "notation": "46C5131",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "demander le chemin",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:demander",
+            "marque": "difference",
+            "mots": "demander"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:chemin",
+            "marque": "difference",
+            "mots": "chemin"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "theme",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "le chemin"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), demander), type(v(e2), chemin), role(v(e1), theme, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjugée d'après Y. Aucun déclencheur : aucune figure n'est nommée. « demander » est un verbe de parole : son objet est le contenu de la demande, rôle theme (5.6, règle A4-2), non un patient. La sorte individu du chemin est un accord des fiches, gardé (O-10 : A4-2 le voudrait concept). Le voyageur du parent n'est pas dit : il n'est pas écrit. Rien du parent ni de toutes les sœurs : différence."
+}

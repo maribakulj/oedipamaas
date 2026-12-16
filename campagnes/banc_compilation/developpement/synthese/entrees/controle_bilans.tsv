@@ -1,0 +1,11 @@
+lot	accords_rouverts_bilan	ancrage_k_bilan	ancrage_n_bilan	points_bilan	source
+01	4	70	86	86	BILAN lot 01 § 1 et § 3
+02	7	82	100	100	BILAN lot 02 § 3 et § 5
+03	10	72	88	88	BILAN lot 03 § 4 et § 6
+04	5	54	72	72	BILAN lot 04 § 4 et § 6
+05	6	66	85	85	BILAN lot 05 § 4 et § 7
+06	4	75	94	94	BILAN lot 06 § 3 et § 5
+07	2	66	88	88	BILAN lot 07 § 2 et § 4
+08	6	80	96	96	BILAN lot 08 (Accords rouverts, Ancrage)
+09	1	72	96	96	BILAN lot 09 § 3 et § 5 (un point de forme sans valeur de première, compté à part)
+10	10	77	87	87	BILAN lot 10 § 4 et § 6

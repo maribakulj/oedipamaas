@@ -1,0 +1,128 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d53531ba",
+    "notation": "92C35",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "activités et relations",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« activities and relationships » : les deux termes"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "aucun mot-clé : la règle de départage du 3.2 ne donne pas de synonymes"
+        },
+        {
+          "source": "enfants",
+          "notation": "92C351",
+          "citation": "« Diane chassant » : une activité seule suffit"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "non-agressives, amicales ou neutres",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ou » entre trois adjectifs de même niveau"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« non-aggressive, friendly or neutral »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92C3",
+      "mots": "(histoire de) Diane (Artémis)",
+      "description": "la variante Artémis, donnée par le parent seul"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une activité ou une relation de Diane, non agressive, amicale ou neutre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:activité",
+                "lex:relation"
+              ]
+            },
+            "marque": "difference",
+            "mots": "activités et relations"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": {
+              "union": [
+                "lex:non_agressif",
+                "lex:amical",
+                "lex:neutre"
+              ]
+            },
+            "marque": "difference",
+            "mots": "non-agressives, amicales ou neutres"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "DIANE",
+            "marque": "non_distinctif",
+            "mots": "Diane"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e3",
+            "marque": "non_distinctif",
+            "mots": "de Diane"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([evenement(v(e), 'activité'), evenement(v(e), relation)]), ou([propriete(v(e), non_agressif), propriete(v(e), amical), propriete(v(e), neutre)]), nom(v(d), ['DIANE']), role(v(e), agent, v(d))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« activités et relations » se lit comme un nom d'action : « de Diane » donne un rôle, non un D4 (3.7, 5.6) ; ce n'est pas un mot de rubrique du 4.9. Les enfants (Diane chassant, le bain de Diane) sont des activités de Diane : la lecture les couvre. Doute : « relations » n'est pas un nom d'action clair ; lu comme un nom ordinaire, « de Diane » ferait un D4 et une relation lex:de. Le parent donne Diane : non distinctive, et son rôle aussi."
+}

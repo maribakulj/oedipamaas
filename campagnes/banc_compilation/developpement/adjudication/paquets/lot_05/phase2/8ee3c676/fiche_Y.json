@@ -1,0 +1,67 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ee3c676",
+  "notation": "73D733",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Homme de Douleurs, en compagnie d'autres figures",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Homme de Douleurs",
+      "sorte": "individu",
+      "nom": "HOMME DE DOULEURS"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "autres",
+      "sorte": "entite",
+      "type": "lex:autre"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "en compagnie d'",
+      "de": "e1",
+      "relation": "lex:en_compagnie_de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "en compagnie d'autres",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HOMME DE DOULEURS']), type(v(x2), autre), relation(v(x1), en_compagnie_de, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Pas de déclencheur : « en compagnie de » n'est pas dans la liste du D3 ; « d'autres » est un pronom (« les autres » relatifs à l'Homme), non une classe résiduelle (D11) ; type lex:autre faute de nom. « Homme de Douleurs » : un nom de type iconographique (5.3), doute."
+}

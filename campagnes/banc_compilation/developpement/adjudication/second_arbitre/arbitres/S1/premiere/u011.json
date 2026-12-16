@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e0d0f3be",
+  "notation": "11H(FRANCIS)",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints",
+   "description": "la classe des saints, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "François (d'Assise), fondateur de l'ordre des Mineurs, ou Franciscains",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FRANCIS",
+       "FRANCOIS"
+      ],
+      "marque": "difference",
+      "mots": "François"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ASSISE",
+      "marque": "difference",
+      "mots": "Assise"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:fondateur",
+      "marque": "difference",
+      "mots": "fondateur"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": [
+       "ORDRE DES MINEURS",
+       "FRANCISCAINS"
+      ],
+      "marque": "difference",
+      "mots": "ordre des Mineurs"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "de l'"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "livre, crucifix, lis, tête de mort, stigmates",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(f), ['FRANCIS', 'FRANCOIS']), nom(v(a), ['ASSISE']), relation(v(f), de, v(a)), type(v(f), fondateur), nom(v(o), ['ORDRE DES MINEURS', 'FRANCISCAINS']), relation(v(f), de, v(o))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'ordre des Mineurs, ou bien les Franciscains : deux groupes en alternative (un D1 « ou »)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« the Order of Friars Minor (Franciscans) » : le second nom est une variante entre parenthèses, sans « or » (R-49)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Franciscains » : un seul groupe nommé"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur. R-49 : « , ou Franciscains » est un « ou » d'explication, une variante du nom du groupe (clé), non un D1 ; l'ordre est un groupe nommé (5.3 : majuscule dans les deux langues). « d'Assise » : une origine, relation vers un lieu, non une clé (5.3). « fondateur de l'ordre » : « de » suivi d'une institution, non d'une figure : pas de D4, une relation lex:de (3.7). Attributs possibles : facultatifs. Le parent (saints) n'est pas repris : contexte. Rien n'est commun à toutes les sœurs : différence."
+}

@@ -1,0 +1,1276 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "1147da7d",
+    "notation": "11H(FOURTEEN HOLY HELPERS)13",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "group of fourteen auxiliary saints together ('Vierzehnheiligen'): Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus - male saint as founder of Order",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(FOURTEEN HOLY HELPERS)13 : un nom entre parenthèses suivi du suffixe 13"
+        },
+        {
+          "source": "parent",
+          "citation": "« … - specific aspects ~ male saint » : « male saint » tient la place du nom",
+          "notation": "11H(FOURTEEN HOLY HELPERS)1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "fourteen auxiliary saints",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« group of fourteen auxiliary saints together », puis les quatorze noms : le groupe figuré ensemble"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "group of fourteen auxiliary saints together ('Vierzehnheiligen'): Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus - male saint as founder of Order",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "après le « : », les membres du groupe, nommés un à un"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "des noms propres d'individus distincts, sans prédicat qui les lie"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "male saint as founder of Order",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« … - male saint as patron, protector, intercessor » : le même gabarit",
+          "notation": "11H(FOURTEEN HOLY HELPERS)11"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(FOURTEEN HOLY HELPERS)1",
+      "mots": "specific aspects",
+      "description": "la rubrique des aspects particuliers, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le groupe des quatorze saints auxiliaires (Achatius, Barbara, … Vitus), ensemble, le saint comme fondateur d'un Ordre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "'Vierzehnheiligen'",
+            "sorte": "collection",
+            "nom": [
+              "FOURTEEN HOLY HELPERS",
+              "VIERZEHNHEILIGEN"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "group",
+            "porte_sur": "e1",
+            "type": "lex:group"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "saints",
+            "porte_sur": "e1",
+            "type": "lex:saint"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "auxiliary",
+            "porte_sur": "e1",
+            "propriete": "lex:auxiliary"
+          },
+          {
+            "id": "e5",
+            "nature": "nombre",
+            "marque": "non_distinctif",
+            "mots": "fourteen",
+            "porte_sur": "e1",
+            "valeur": 14
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "together",
+            "porte_sur": "e1",
+            "propriete": "lex:together"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Achatius",
+            "sorte": "individu",
+            "nom": "ACHATIUS"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Barbara",
+            "sorte": "individu",
+            "nom": "BARBARA"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Blaise",
+            "sorte": "individu",
+            "nom": "BLAISE"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Catherine",
+            "sorte": "individu",
+            "nom": "CATHERINE"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Christopher",
+            "sorte": "individu",
+            "nom": "CHRISTOPHER"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Cyriacus",
+            "sorte": "individu",
+            "nom": "CYRIACUS"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Denis",
+            "sorte": "individu",
+            "nom": "DENIS"
+          },
+          {
+            "id": "e14",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Erasmus",
+            "sorte": "individu",
+            "nom": "ERASMUS"
+          },
+          {
+            "id": "e15",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Eustace",
+            "sorte": "individu",
+            "nom": "EUSTACE"
+          },
+          {
+            "id": "e16",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "George",
+            "sorte": "individu",
+            "nom": "GEORGE"
+          },
+          {
+            "id": "e17",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Giles",
+            "sorte": "individu",
+            "nom": "GILES"
+          },
+          {
+            "id": "e18",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Margaret",
+            "sorte": "individu",
+            "nom": "MARGARET"
+          },
+          {
+            "id": "e19",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Pantaleon",
+            "sorte": "individu",
+            "nom": "PANTALEON"
+          },
+          {
+            "id": "e20",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Vitus",
+            "sorte": "individu",
+            "nom": "VITUS"
+          },
+          {
+            "id": "e21",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e8"
+            ]
+          },
+          {
+            "id": "e22",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e9"
+            ]
+          },
+          {
+            "id": "e23",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e10"
+            ]
+          },
+          {
+            "id": "e24",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e11"
+            ]
+          },
+          {
+            "id": "e25",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e12"
+            ]
+          },
+          {
+            "id": "e26",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e13"
+            ]
+          },
+          {
+            "id": "e27",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e14"
+            ]
+          },
+          {
+            "id": "e28",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e15"
+            ]
+          },
+          {
+            "id": "e29",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e16"
+            ]
+          },
+          {
+            "id": "e30",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e17"
+            ]
+          },
+          {
+            "id": "e31",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e18"
+            ]
+          },
+          {
+            "id": "e32",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e19"
+            ]
+          },
+          {
+            "id": "e33",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e7",
+              "e20"
+            ]
+          },
+          {
+            "id": "e34",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e9"
+            ]
+          },
+          {
+            "id": "e35",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e10"
+            ]
+          },
+          {
+            "id": "e36",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e11"
+            ]
+          },
+          {
+            "id": "e37",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e12"
+            ]
+          },
+          {
+            "id": "e38",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e13"
+            ]
+          },
+          {
+            "id": "e39",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e14"
+            ]
+          },
+          {
+            "id": "e40",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e15"
+            ]
+          },
+          {
+            "id": "e41",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e16"
+            ]
+          },
+          {
+            "id": "e42",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e17"
+            ]
+          },
+          {
+            "id": "e43",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e18"
+            ]
+          },
+          {
+            "id": "e44",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e19"
+            ]
+          },
+          {
+            "id": "e45",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e8",
+              "e20"
+            ]
+          },
+          {
+            "id": "e46",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e10"
+            ]
+          },
+          {
+            "id": "e47",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e11"
+            ]
+          },
+          {
+            "id": "e48",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e12"
+            ]
+          },
+          {
+            "id": "e49",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e13"
+            ]
+          },
+          {
+            "id": "e50",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e14"
+            ]
+          },
+          {
+            "id": "e51",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e15"
+            ]
+          },
+          {
+            "id": "e52",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e16"
+            ]
+          },
+          {
+            "id": "e53",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e17"
+            ]
+          },
+          {
+            "id": "e54",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e18"
+            ]
+          },
+          {
+            "id": "e55",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e19"
+            ]
+          },
+          {
+            "id": "e56",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e9",
+              "e20"
+            ]
+          },
+          {
+            "id": "e57",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e11"
+            ]
+          },
+          {
+            "id": "e58",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e12"
+            ]
+          },
+          {
+            "id": "e59",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e13"
+            ]
+          },
+          {
+            "id": "e60",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e14"
+            ]
+          },
+          {
+            "id": "e61",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e15"
+            ]
+          },
+          {
+            "id": "e62",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e16"
+            ]
+          },
+          {
+            "id": "e63",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e17"
+            ]
+          },
+          {
+            "id": "e64",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e18"
+            ]
+          },
+          {
+            "id": "e65",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e19"
+            ]
+          },
+          {
+            "id": "e66",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e10",
+              "e20"
+            ]
+          },
+          {
+            "id": "e67",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e12"
+            ]
+          },
+          {
+            "id": "e68",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e13"
+            ]
+          },
+          {
+            "id": "e69",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e14"
+            ]
+          },
+          {
+            "id": "e70",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e15"
+            ]
+          },
+          {
+            "id": "e71",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e16"
+            ]
+          },
+          {
+            "id": "e72",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e17"
+            ]
+          },
+          {
+            "id": "e73",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e18"
+            ]
+          },
+          {
+            "id": "e74",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e19"
+            ]
+          },
+          {
+            "id": "e75",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e11",
+              "e20"
+            ]
+          },
+          {
+            "id": "e76",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e13"
+            ]
+          },
+          {
+            "id": "e77",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e14"
+            ]
+          },
+          {
+            "id": "e78",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e15"
+            ]
+          },
+          {
+            "id": "e79",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e16"
+            ]
+          },
+          {
+            "id": "e80",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e17"
+            ]
+          },
+          {
+            "id": "e81",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e18"
+            ]
+          },
+          {
+            "id": "e82",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e19"
+            ]
+          },
+          {
+            "id": "e83",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e12",
+              "e20"
+            ]
+          },
+          {
+            "id": "e84",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e14"
+            ]
+          },
+          {
+            "id": "e85",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e15"
+            ]
+          },
+          {
+            "id": "e86",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e16"
+            ]
+          },
+          {
+            "id": "e87",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e17"
+            ]
+          },
+          {
+            "id": "e88",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e18"
+            ]
+          },
+          {
+            "id": "e89",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e19"
+            ]
+          },
+          {
+            "id": "e90",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e13",
+              "e20"
+            ]
+          },
+          {
+            "id": "e91",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e15"
+            ]
+          },
+          {
+            "id": "e92",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e16"
+            ]
+          },
+          {
+            "id": "e93",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e17"
+            ]
+          },
+          {
+            "id": "e94",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e18"
+            ]
+          },
+          {
+            "id": "e95",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e19"
+            ]
+          },
+          {
+            "id": "e96",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e14",
+              "e20"
+            ]
+          },
+          {
+            "id": "e97",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e15",
+              "e16"
+            ]
+          },
+          {
+            "id": "e98",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e15",
+              "e17"
+            ]
+          },
+          {
+            "id": "e99",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e15",
+              "e18"
+            ]
+          },
+          {
+            "id": "e100",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e15",
+              "e19"
+            ]
+          },
+          {
+            "id": "e101",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e15",
+              "e20"
+            ]
+          },
+          {
+            "id": "e102",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e16",
+              "e17"
+            ]
+          },
+          {
+            "id": "e103",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e16",
+              "e18"
+            ]
+          },
+          {
+            "id": "e104",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e16",
+              "e19"
+            ]
+          },
+          {
+            "id": "e105",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e16",
+              "e20"
+            ]
+          },
+          {
+            "id": "e106",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e17",
+              "e18"
+            ]
+          },
+          {
+            "id": "e107",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e17",
+              "e19"
+            ]
+          },
+          {
+            "id": "e108",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e17",
+              "e20"
+            ]
+          },
+          {
+            "id": "e109",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e18",
+              "e19"
+            ]
+          },
+          {
+            "id": "e110",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e18",
+              "e20"
+            ]
+          },
+          {
+            "id": "e111",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+            "entre": [
+              "e19",
+              "e20"
+            ]
+          },
+          {
+            "id": "e112",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "male saint",
+            "porte_sur": "e1",
+            "type": "lex:male_saint"
+          },
+          {
+            "id": "e113",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "founder",
+            "porte_sur": "e1",
+            "type": "lex:founder"
+          },
+          {
+            "id": "e114",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Order",
+            "sorte": "individu",
+            "type": "lex:order"
+          },
+          {
+            "id": "e115",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e114"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['FOURTEEN HOLY HELPERS', 'VIERZEHNHEILIGEN']), type(v(e1), group), type(v(e1), saint), propriete(v(e1), auxiliary), nombre(v(e1), 14), propriete(v(e1), together), nom(v(e7), ['ACHATIUS']), nom(v(e8), ['BARBARA']), nom(v(e9), ['BLAISE']), nom(v(e10), ['CATHERINE']), nom(v(e11), ['CHRISTOPHER']), nom(v(e12), ['CYRIACUS']), nom(v(e13), ['DENIS']), nom(v(e14), ['ERASMUS']), nom(v(e15), ['EUSTACE']), nom(v(e16), ['GEORGE']), nom(v(e17), ['GILES']), nom(v(e18), ['MARGARET']), nom(v(e19), ['PANTALEON']), nom(v(e20), ['VITUS']), distincts(v(e7), v(e8)), distincts(v(e7), v(e9)), distincts(v(e7), v(e10)), distincts(v(e7), v(e11)), distincts(v(e7), v(e12)), distincts(v(e7), v(e13)), distincts(v(e7), v(e14)), distincts(v(e7), v(e15)), distincts(v(e7), v(e16)), distincts(v(e7), v(e17)), distincts(v(e7), v(e18)), distincts(v(e7), v(e19)), distincts(v(e7), v(e20)), distincts(v(e8), v(e9)), distincts(v(e8), v(e10)), distincts(v(e8), v(e11)), distincts(v(e8), v(e12)), distincts(v(e8), v(e13)), distincts(v(e8), v(e14)), distincts(v(e8), v(e15)), distincts(v(e8), v(e16)), distincts(v(e8), v(e17)), distincts(v(e8), v(e18)), distincts(v(e8), v(e19)), distincts(v(e8), v(e20)), distincts(v(e9), v(e10)), distincts(v(e9), v(e11)), distincts(v(e9), v(e12)), distincts(v(e9), v(e13)), distincts(v(e9), v(e14)), distincts(v(e9), v(e15)), distincts(v(e9), v(e16)), distincts(v(e9), v(e17)), distincts(v(e9), v(e18)), distincts(v(e9), v(e19)), distincts(v(e9), v(e20)), distincts(v(e10), v(e11)), distincts(v(e10), v(e12)), distincts(v(e10), v(e13)), distincts(v(e10), v(e14)), distincts(v(e10), v(e15)), distincts(v(e10), v(e16)), distincts(v(e10), v(e17)), distincts(v(e10), v(e18)), distincts(v(e10), v(e19)), distincts(v(e10), v(e20)), distincts(v(e11), v(e12)), distincts(v(e11), v(e13)), distincts(v(e11), v(e14)), distincts(v(e11), v(e15)), distincts(v(e11), v(e16)), distincts(v(e11), v(e17)), distincts(v(e11), v(e18)), distincts(v(e11), v(e19)), distincts(v(e11), v(e20)), distincts(v(e12), v(e13)), distincts(v(e12), v(e14)), distincts(v(e12), v(e15)), distincts(v(e12), v(e16)), distincts(v(e12), v(e17)), distincts(v(e12), v(e18)), distincts(v(e12), v(e19)), distincts(v(e12), v(e20)), distincts(v(e13), v(e14)), distincts(v(e13), v(e15)), distincts(v(e13), v(e16)), distincts(v(e13), v(e17)), distincts(v(e13), v(e18)), distincts(v(e13), v(e19)), distincts(v(e13), v(e20)), distincts(v(e14), v(e15)), distincts(v(e14), v(e16)), distincts(v(e14), v(e17)), distincts(v(e14), v(e18)), distincts(v(e14), v(e19)), distincts(v(e14), v(e20)), distincts(v(e15), v(e16)), distincts(v(e15), v(e17)), distincts(v(e15), v(e18)), distincts(v(e15), v(e19)), distincts(v(e15), v(e20)), distincts(v(e16), v(e17)), distincts(v(e16), v(e18)), distincts(v(e16), v(e19)), distincts(v(e16), v(e20)), distincts(v(e17), v(e18)), distincts(v(e17), v(e19)), distincts(v(e17), v(e20)), distincts(v(e18), v(e19)), distincts(v(e18), v(e20)), distincts(v(e19), v(e20)), type(v(e1), male_saint), type(v(e1), founder), type(v(e114), order), relation(v(e1), of, v(e114))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les quatorze comme nom d'un ensemble connu, sans exiger quatorze figures",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« together » et la liste des quatorze noms : le groupe est figuré"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "paraphrase": "un saint fondateur d'Ordre, distinct du groupe",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - male saint writing, studying, teaching, dictating » : le gabarit, où le générique désigne la figure de la notation",
+          "notation": "11H(FOURTEEN HOLY HELPERS)12"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Groupe nommé par la notation : un référent (collection, nombre 14) avec les clés de la notation et 'Vierzehnheiligen' (5.3). Les quatorze noms : coprésence, distincts deux à deux ; le « : » les donne comme membres, sans relation écrivable (aucun mot). « male saint » (gabarit) et « founder » portent sur le groupe, faute de règle pour une notation qui nomme plusieurs figures (E-3). Seul le fondateur distingue."
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31AA2363",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u034.json",
+    "empreinte": "2cc694c4ed4f9c96d511c9a26f2571ffaa0cdf3aa8307d9f20628f68ca397385"
+  },
+  "fiches": {
+    "X": "paquets/u034/fiche_X.json",
+    "Y": "paquets/u034/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "intrinseque",
+      "valeur_Y": "aucune",
+      "valeur_premiere": "aucune",
+      "decision": "aucune",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« couché sur un flanc, étendu » : deux participes d'état d'une même figure"
+        }
+      ],
+      "motif": "R-9, appliquée telle qu'écrite (O-17) : des termes qui ne sont pas des groupes nominaux, participes d'état d'une même figure, excluent l'énumération ; le libellé est la source qui l'écarte. Une seule lecture reste (8.3).",
+      "regles": [
+        "R-9"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u034.json",
+  "regles_creees": []
+}

@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G21(ORANGE)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u012.json",
+    "empreinte": "6c5aa30d5dfd821de8d7b5535aed734590b83af4922a1b0ac30769aed224fbce"
+  },
+  "fiches": {
+    "X": "paquets/u012/fiche_X.json",
+    "Y": "paquets/u012/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « fruits » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « fruits » de sorte individu",
+      "valeur_premiere": "point de sorte : e1 de sorte individu",
+      "decision": "point de sorte : e1 (« fruits: orange ») de sorte individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fruits: orange » : l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "notation": "25G21(ACORN)",
+          "citation": "« fruits: acorn » : le pluriel « fruits » est celui du gabarit"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : un référent qui porte un type de catégorie au pluriel de gabarit et un type d'espèce prend la sorte du mot de l'espèce, individu au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u012.json",
+  "regles_creees": []
+}

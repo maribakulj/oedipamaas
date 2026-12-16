@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d1762503",
+  "notation": "96B431",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "96B43",
+   "mots": "Iris, in the guise of Beroe, an old woman, incites the Trojan women to rebellion; they set the ships on fire",
+   "description": "l'épisode d'Iris et des Troyennes ; le libellé en reprend les femmes et le feu"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une averse éteint le feu allumé par les Troyennes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "storm",
+      "sorte": "individu",
+      "type": "lex:storm"
+     },
+     {
+      "nature": "propriete",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "rain",
+      "porte_sur": "e1",
+      "propriete": "lex:rain"
+     },
+     {
+      "nature": "evenement",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "extinguishes",
+      "predicat": "lex:extinguish"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "fire",
+      "sorte": "individu",
+      "type": "lex:fire"
+     },
+     {
+      "nature": "role",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "storm extinguishes",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "role",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "extinguishes the fire",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "nature": "evenement",
+      "id": "e7",
+      "marque": "non_distinctif",
+      "mots": "lighted",
+      "predicat": "lex:light"
+     },
+     {
+      "nature": "role",
+      "id": "e8",
+      "marque": "non_distinctif",
+      "mots": "fire lighted",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e9",
+      "marque": "non_distinctif",
+      "mots": "women",
+      "sorte": "entite",
+      "type": "lex:woman"
+     },
+     {
+      "nature": "propriete",
+      "id": "e10",
+      "marque": "non_distinctif",
+      "mots": "Trojan",
+      "porte_sur": "e9",
+      "propriete": "lex:trojan"
+     },
+     {
+      "nature": "role",
+      "id": "e11",
+      "marque": "non_distinctif",
+      "mots": "lighted by the Trojan women",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), storm), propriete(v(x1), rain), evenement(v(e1), extinguish), type(v(x2), fire), role(v(e1), agent, v(x1)), role(v(e1), patient, v(x2)), evenement(v(e2), light), role(v(e2), patient, v(x2)), type(v(x3), woman), propriete(v(x3), trojan), role(v(e2), agent, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun D2 : l'averse n'est pas une figure, et « lighted by the women » n'a qu'une figure. « rain-storm » décomposé (mots-clés « rain », « storm » séparés). Le parent implique les Troyennes et le feu allumé (« set the ships on fire ») : non distinctifs ; l'averse et l'extinction distinguent."
+}

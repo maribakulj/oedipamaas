@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d28a2037",
+  "notation": "93A111",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "banquets, feasts",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« banquets, festins » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé ne reprend un seul des termes (air, cloud)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "virgule entre deux noms nus : pas de source de synonymie (3.2)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "93A11",
+   "mots": "(outdoors)",
+   "description": "le parent : en plein air ; le libellé précise « in the air »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des banquets ou des festins des dieux, dans les airs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "banquets, feasts",
+      "predicat": {
+       "union": [
+        "lex:banquet",
+        "lex:feast"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "gods",
+      "sorte": "entite",
+      "type": "lex:god"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "of the gods",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "air",
+      "sorte": "individu",
+      "type": "lex:air"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in",
+      "de": "e2",
+      "relation": "lex:in",
+      "vers": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possibly on the clouds",
+     "marqueur": "possibly"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e1), banquet), evenement(v(e1), feast)]), type(v(e2), god), role(v(e1), agent, v(e2)), type(v(e4), air), relation(v(e2), in, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 (énumération par défaut du 3.2). Doutes : « banquets, feasts of the gods » lu comme noms d'événement (agent : les dieux), donc pas de D4 ; « possibly on the clouds » facultatif (5.9, sur le modèle de « possibly » ≈ « may ») : aucune construction. Le « : » n'existe pas ; la parenthèse est une précision de lieu."
+}

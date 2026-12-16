@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "96B431",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/df117a4f.json",
+  "empreinte": "7d347ce60b4f6305bd0ffb8f0f3f0377c942f66133454a17ca094a2907ae3155"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/df117a4f/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/df117a4f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "pas de distincts entre l'incendie et les femmes ; contexte 96B43",
+   "valeur_Y": "distincts entre l'incendie et les femmes ; pas de contexte",
+   "valeur_premiere": "comme X, sans contexte",
+   "decision": "pas de distincts (X) ; le contexte du parent, non redit, en contexte_ancetres",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« l'incendie allumé par les femmes troyennes » : l'incendie est une chose, non une figure"
+    }
+   ],
+   "motif": "Le 5.8 écrit distincts entre deux référents que le libellé présente comme deux figures ; l'incendie n'en est pas une, et le 3.6 exclut distincts avec un objet. Y l'ajoute pour « allumé » (non pour « éteint »). Iris et la rébellion du parent ne sont pas redites : contexte (5.1), que Y omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/df117a4f.json",
+ "regles_creees": []
+}

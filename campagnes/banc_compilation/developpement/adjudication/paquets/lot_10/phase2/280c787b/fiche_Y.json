@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "280c787b",
+  "notation": "71Z41",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Judas Maccabeus praying for the dead",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« praying for » : deux figures, Judas, les morts"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« dead (the) », « praying »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« the dead » pourrait être pris comme un concept, non comme des figures : doute sur le D2"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(2 Maccabees 12:43-45)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Maccabees-2 12 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z4",
+   "mots": "second book of the Maccabees (part II)",
+   "description": "le livre des Maccabées, 2e partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Maccabée qui prie pour les morts",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:pray",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "praying"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "Judas Maccabeus praying"
+     },
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:dead",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "the dead"
+     },
+     {
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:for",
+      "vers": "e4",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "for"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "id": "e6",
+      "marque": "difference",
+      "mots": "for"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(j),['JUDAS MACCABEUS']), evenement(v(e),pray), role(v(e),agent,v(j)), type(v(d),dead), relation(v(e),for,v(d)), distincts(v(j),v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : « for the dead » est un bénéficiaire, rôle que le langage n'a pas (L5) : j'écris une relation lex:for de l'événement vers les morts, ce qui reste exact. Le renvoi est hors Φ. Le D2 suppose que « the dead » sont des figures ; doute."
+}

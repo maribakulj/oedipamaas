@@ -1,0 +1,221 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6a4bf4fd",
+  "notation": "73D682",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« earthquake », « open tomb », « resurrection » : un mot-clé par terme"
+    },
+    {
+     "source": "enfants",
+     "citation": "73D6821 « the resurrected appear to their relatives ~ Christ's death » : une image de la résurrection seule relève de la notation",
+     "notation": "73D6821"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Christ's death",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "génitif « 's » (D4) : la mort du Christ"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead ~ Christ's death",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the rending of the veil of the temple ~ Christ's death » : « ~ Christ's death » partout",
+     "notation": "73D681"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un tremblement de terre, des tombes ouvertes ou la résurrection des morts, en rapport avec la mort du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:earthquake",
+      "mots": "earthquake"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:tomb",
+      "mots": "tombs"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:opened",
+      "mots": "opened"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:resurrection",
+      "mots": "resurrection"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:dead",
+      "mots": "dead"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "resurrection of the dead"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "mots": "Christ"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:death",
+      "mots": "death"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e7",
+      "mots": "Christ's death"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e2",
+       "e4"
+      ],
+      "aspect": [
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1"
+       ],
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le tremblement de terre, les tombes ouvertes et la résurrection ensemble",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "composition_scene"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "73D6821 : une image de la résurrection seule (les ressuscités) relève de la notation, qui ne peut donc pas exiger les trois",
+     "notation": "73D6821"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération (enfant 73D6821, mots-clés) de trois termes qui sont un événement, une chose et un événement à participant : disjonction de trois groupes, non une union de types. « Christ's death » : D4 (« 's »), écrit par événement et rôle patient comme les noms d'action (5.6), non par une relation ; le « ~ » en theme (sujets : les termes énumérés ; aspect : la mort du Christ), non distinctif (parent et sœur)."
+}

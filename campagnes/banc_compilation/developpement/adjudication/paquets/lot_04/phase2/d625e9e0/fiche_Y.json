@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d625e9e0",
+  "notation": "97A",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses d'hommes qui deviennent des arbres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:métamorphose",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:homme",
+      "marque": "difference",
+      "mots": "hommes"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "d'hommes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:arbre",
+      "marque": "difference",
+      "mots": "arbres"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "résultat de la transformation : la métamorphose aboutit aux arbres",
+      "porte_sur": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « en » de résultat après « métamorphoses » (2.1) ; « d'hommes » après un nom d'action, un seul participant : patient, pas de D4. Résultat en `autre` (L5). Seule la métamorphose est dans le parent."
+}

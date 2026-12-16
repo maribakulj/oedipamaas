@@ -1,0 +1,243 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e6f8a751",
+  "notation": "11H(PETER)131",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(PETER)131 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Pierre - saint comme fondateur d'un Ordre » : le libellé nomme Pierre",
+     "notation": "11H(PETER)13"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect",
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux « ~ » : « aspects spécifiques ~ St Pierre » puis « saint ~ consécration… »"
+    },
+    {
+     "source": "parent",
+     "citation": "le parent porte le premier « ~ »",
+     "notation": "11H(PETER)13"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "consécration d'un Ordre, approbation d'une Règle",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'action coordonnés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« confirmation of Order, approval of Rule(s) » : deux termes"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« approbation », « confirmation » : mots isolés d'un terme ou dérivés : pas de synonymes (3.2)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les aspects spécifiques, sous l'aspect de saint Pierre ; saint Pierre, sous l'aspect de la consécration d'un Ordre ou de l'approbation d'une Règle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects spécifiques",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "PETER",
+       "PIERRE"
+      ],
+      "mots": "Pierre",
+      "id": "e3"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e3",
+      "type": "lex:saint",
+      "mots": "St",
+      "id": "e4"
+     },
+     {
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "mots": "~",
+      "id": "e5"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:consécration",
+      "mots": "consécration",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:ordre",
+      "mots": "Ordre",
+      "id": "e7"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e7",
+      "mots": "consécration d'un Ordre",
+      "id": "e8"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:approbation",
+      "mots": "approbation",
+      "id": "e9"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:règle",
+      "mots": "Règle",
+      "id": "e10"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e10",
+      "mots": "approbation d'une Règle",
+      "id": "e11"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e3"
+      ],
+      "aspect": [
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ],
+      "mots": "~",
+      "id": "e12"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e6",
+        "e7",
+        "e8"
+       ],
+       [
+        "e9",
+        "e10",
+        "e11"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5",
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "les deux « ~ » : liens « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux « ~ » : un D9 à deux précisions (4.3). Écriture littérale : le premier lie les aspects à la personne (comme le parent) ; le second lie la personne aux événements, dont l'énumération est une disjonction. « saint » reprend X (4.9) : un seul référent. Doute sur la portée du second « ~ » (Pierre ou l'ensemble)."
+}

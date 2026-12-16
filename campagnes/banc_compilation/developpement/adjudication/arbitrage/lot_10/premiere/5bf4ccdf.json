@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5bf4ccdf",
+  "notation": "11I425",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbols of the evangelists",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (« the evangelists »), après un nom qui n'est pas un nom d'action : D4 à la lettre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11I42",
+   "mots": "the four",
+   "description": "les quatre symboles"
+  },
+  {
+   "notation": "11I42",
+   "mots": "'the apocalyptic beasts'",
+   "description": "les Bêtes de l'Apocalypse"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des symboles anthropomorphes des évangélistes (les évangélistes ne sont pas figurés : ils sont symbolisés)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:symbol",
+      "marque": "non_distinctif",
+      "mots": "symbols"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:anthropomorphic",
+      "marque": "difference",
+      "mots": "anthropomorphic"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:evangelist",
+      "marque": "non_distinctif",
+      "mots": "evangelists"
+     },
+     {
+      "id": "e4",
+      "nature": "symbole",
+      "symbole": "e1",
+      "symbolise": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L9",
+      "description": "le lien de symbolisation entre les symboles et les évangélistes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des symboles, et les évangélistes figurés avec eux, liés par une possession (« of »)",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« human figure with eagle's head ~ symbol of St. John » : l'image relève de la notation sans montrer l'évangéliste",
+     "notation": "11I4251"
+    },
+    {
+     "source": "enfants",
+     "citation": "« human figure ~ symbol of St. Matthew » : de même",
+     "notation": "11I4254"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le D4 est relevé à la lettre (« of » + figure). Mais « symbols of » dit la symbolisation (L9, comme « X as symbol of Y », 3.9) : les enfants montrent des figures symboliques sans l'évangéliste, ce qui écarte la possession entre deux figures présentes. Les évangélistes sont de sorte concept (non figurés). Le parent dit les symboles des évangélistes : non distinctifs ; « anthropomorphic » distingue."
+}

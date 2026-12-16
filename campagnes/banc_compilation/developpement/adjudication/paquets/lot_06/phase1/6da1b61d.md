@@ -1,0 +1,21 @@
+### 6da1b61d — 25F38(BUSTARD) (fr)
+
+- **Libellé (fr)** : oiseaux coureurs et gallinacés : outarde
+- **Libellé (en)** : walker and runner birds: bustard
+- **Parent(s)** :
+  - 25F38(...) — en : walker and runner birds (with NAME) ; fr : oiseaux coureurs et gallinacés (avec NOM)
+- **Sœurs** :
+  - 25F38(OSTRICH) — en : walker and runner birds: ostrich ; fr : oiseaux coureurs et gallinacés : autruche
+  - 25F38(PARTRIDGE) — en : walker and runner birds: partridge ; fr : oiseaux coureurs et gallinacés : perdrix
+  - 25F38(PHEASANT) — en : walker and runner birds: pheasant ; fr : oiseaux coureurs et gallinacés : faisan
+  - 25F38(QUAIL) — en : walker and runner birds: quail ; fr : oiseaux coureurs et gallinacés : caille
+  - 25F38(TURKEY) — en : walker and runner birds: turkey ; fr : oiseaux coureurs et gallinacés : dindon
+  - 25FF38(...) — en : walker and runner birds (with NAME) - FF - fabulous animals ; fr : oiseaux coureurs et gallinacés (avec NOM) - FF - animaux fabuleux
+- **Enfants** :
+  - 25FF38(BUSTARD) — en : walker and runner birds: bustard - FF - fabulous animals ; fr : oiseaux coureurs et gallinacés : outarde - FF - animaux fabuleux
+- **Mots-clés (en)** :
+  - bustard
+  - otis
+- **Mots-clés (fr)** :
+  - outarde
+- **Notes** : non disponibles dans la base

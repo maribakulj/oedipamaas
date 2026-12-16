@@ -1,0 +1,86 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ANTONY OF PADUA)81",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/b7b082f8.json",
+    "empreinte": "24e7b6daa948f64e91abe7ccc22acf51ce3761989af08e09dbe9e54464a936b6"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/b7b082f8/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/b7b082f8/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:de d'Antoine vers Padoue",
+      "valeur_Y": "pas de relation vers Padoue",
+      "valeur_premiere": "relation lex:de d'Antoine vers Padoue",
+      "decision": "« de Padoue » s'écrit par une relation vers le lieu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St Antoine de Padoue »"
+        }
+      ],
+      "motif": "5.3 : une origine est une relation vers un lieu (3.7) ; Y l'omet (5.1).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés ANTONY OF PADUA, ANTOINE DE PADOUE",
+      "valeur_Y": "clés ANTONY OF PADUA, ANTOINE DE PADOUE",
+      "valeur_premiere": "clés ANTONY OF PADUA, ANTOINE",
+      "decision": "clés ANTONY OF PADUA (clé de notation, telle quelle) puis ANTOINE",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St Antoine de Padoue » : un nom suivi d'une origine"
+        }
+      ],
+      "motif": "Accord rouvert (O-9) contre la lettre du 5.3 : une origine (« d'Égypte », « of Rheims ») n'est pas une clé. La clé de notation reste telle quelle (5.3, point 1).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre les reliques et le saint",
+      "valeur_Y": "pas de distincts entre les reliques et le saint",
+      "valeur_premiere": "pas de distincts",
+      "decision": "distincts entre les reliques et le saint",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« des reliques du saint » : un possédé et son possesseur"
+        }
+      ],
+      "motif": "5.8 : distincts entre un possesseur et un possédé ; la règle vaut même sans D4 (le générique exclut la construction, non la possession).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première omettait le distincts entre les reliques et le saint, que le 5.8 demande entre possesseur et possédé ; elle doublait aussi le type lex:saint (générique), que X et Y n'écrivent qu'une fois (accord non rouvert)."
+  },
+  "fiche_adjugee": "adjugees/b7b082f8.json",
+  "regles_creees": []
+}

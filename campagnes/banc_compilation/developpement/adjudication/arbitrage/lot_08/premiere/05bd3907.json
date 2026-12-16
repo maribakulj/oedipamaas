@@ -1,0 +1,218 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "05bd3907",
+    "notation": "11H(COSMAS & DAMIAN)35",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the twin-brothers Cosmas and Damian(us), martyrs and physicians; possible attributes: box of ointment, cap, gown, lancet, pestle and mortar, urinal - temptation of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(COSMAS & DAMIAN)35 : un nom entre parenthèses suivi du suffixe 35"
+        },
+        {
+          "source": "parent",
+          "citation": "« … - personal devotion of male saint » : le même gabarit",
+          "notation": "11H(COSMAS & DAMIAN)3"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Cosmas and Damian(us)",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus distincts"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "martyrs and physicians",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de qualité coordonnés, en apposition aux figures nommées (3.12)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(COSMAS & DAMIAN)3",
+      "mots": "personal devotion",
+      "description": "la rubrique de la dévotion personnelle, dont relève la tentation"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les jumeaux Côme et Damien, martyrs et médecins, saints, chacun tenté",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "COSMAS",
+            "marque": "non_distinctif",
+            "mots": "Cosmas"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "DAMIAN",
+              "DAMIANUS"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Damian(us)"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "and"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:twin_brother",
+            "marque": "non_distinctif",
+            "mots": "twin-brothers"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:twin_brother",
+            "marque": "non_distinctif",
+            "mots": "twin-brothers"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:martyr",
+                "lex:physician"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "martyrs and physicians"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": {
+              "conjonction": [
+                "lex:martyr",
+                "lex:physician"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "martyrs and physicians"
+          },
+          {
+            "id": "e8",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:male_saint",
+            "marque": "non_distinctif",
+            "mots": "male saint"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:male_saint",
+            "marque": "non_distinctif",
+            "mots": "male saint"
+          },
+          {
+            "id": "e10",
+            "nature": "evenement",
+            "predicat": "lex:temptation",
+            "marque": "difference",
+            "mots": "temptation"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e10",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e12",
+            "nature": "evenement",
+            "predicat": "lex:temptation",
+            "marque": "difference",
+            "mots": "temptation"
+          },
+          {
+            "id": "e13",
+            "nature": "role",
+            "evenement": "e12",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "box of ointment, cap, gown, lancet, pestle and mortar, urinal",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['COSMAS']), nom(v(e2), ['DAMIAN', 'DAMIANUS']), type(v(e1), twin_brother), type(v(e2), twin_brother), type(v(e1), martyr), type(v(e1), physician), type(v(e2), martyr), type(v(e2), physician), type(v(e1), male_saint), type(v(e2), male_saint), evenement(v(e10), temptation), role(v(e10), patient, v(e1)), evenement(v(e12), temptation), role(v(e12), patient, v(e2)), distincts(v(e1), v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Clés par R-2 : COSMAS ; DAMIAN, puis la variante du libellé DAMIANUS (5.3). Les épithètes coordonnées valent pour chacun des deux : une conjonction de types sur chaque référent (3.12). « male saint » reprend le couple ; par R-5, un événement de tentation par figure. La liste des attributs possibles est facultative (son « and » ne compte pas). Seule la tentation distingue du parent."
+}

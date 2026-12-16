@@ -1,0 +1,27 @@
+{
+ "fr": {
+  "n": 100,
+  "accord_brut": 98,
+  "kappa_reponse": 0.9367,
+  "accord_avec_specificite": 98,
+  "desaccords_reponse": [
+   "5f201a4c",
+   "ebd13eba"
+  ],
+  "desaccords_specificite_seule": []
+ },
+ "en": {
+  "n": 100,
+  "accord_brut": 98,
+  "kappa_reponse": 0.9421,
+  "accord_avec_specificite": 96,
+  "desaccords_reponse": [
+   "51bff53e",
+   "5be8faa1"
+  ],
+  "desaccords_specificite_seule": [
+   "63e04c10",
+   "4a03a6fa"
+  ]
+ }
+}

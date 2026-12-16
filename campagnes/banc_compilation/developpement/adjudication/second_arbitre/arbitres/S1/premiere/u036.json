@@ -1,0 +1,178 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6df6ea08",
+  "notation": "11S714",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "freedom, 'Libertas'",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une virgule entre deux noms : un D1 (2.1)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Libertas » et « freedom » : les deux termes ; l'autre langue garde les deux : aucune source de synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven gifts",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body ('les dons du corps') » : un ensemble connu",
+     "notation": "11S71"
+    },
+    {
+     "source": "libelle",
+     "citation": "« one of the seven » : un seul des dons est en cause"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "freedom, 'Libertas' ~ one of the seven gifts of the body",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body » : le même « ~ »",
+     "notation": "11S711"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la liberté (« Libertas »), traitée sous l'aspect de l'un des sept dons du corps",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:freedom",
+        "lex:libertas"
+       ]
+      },
+      "marque": "difference",
+      "mots": "freedom, 'Libertas'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:gift",
+      "marque": "non_distinctif",
+      "mots": "gifts"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:body",
+      "marque": "non_distinctif",
+      "mots": "body"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre la liberté et les dons du corps"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les sept dons du corps figurés ensemble (une cardinalité exigée)",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of the seven gifts » : la notation porte sur un seul don"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body » : chaque don a sa notation",
+     "notation": "11S711"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 « freedom, 'Libertas' » : énumération par la règle de départage (les deux termes en mots-clés), union. Le « ~ » est un theme (4.3), commun à toutes les sœurs : non distinctif. « seven » nomme un ensemble connu (épithète, pas de nombre) ; « one » n'est pas un numéral (pronom partitif). Doute : « 'Libertas' » pourrait se lire comme le nom latin d'une personnification (une clé, R-15/R-29), non comme un terme coordonné."
+}

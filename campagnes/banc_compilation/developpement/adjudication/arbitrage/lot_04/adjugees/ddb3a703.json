@@ -1,0 +1,245 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ddb3a703",
+    "notation": "73B3",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "circumcision of the Christ-child by the priest",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "nom d'action « circumcision » avec deux figures : l'enfant (patient) et le prêtre (agent, « by »)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« la circoncision de l'enfant Jésus par le prêtre »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Luke 2:21)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de livre suivi de numéros, entre parenthèses, après un intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Luke 02 »"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … (Luke 2:1-20) » : le même gabarit",
+          "notation": "73B1"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la circoncision de l'enfant Jésus par le prêtre, le prêtre étant dans le temple",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "circumcision",
+            "predicat": "lex:circumcision"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:child",
+            "marque": "non_distinctif",
+            "mots": "child"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "circumcision of the Christ-child",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "priest",
+            "sorte": "individu",
+            "type": "lex:priest"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "by the priest",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "by",
+            "entre": [
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "temple",
+            "sorte": "individu",
+            "type": "lex:temple"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "in",
+            "de": "e4",
+            "relation": "lex:in",
+            "vers": "e7"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), circumcision), nom(v(e2), ['CHRIST']), type(v(e2), child), role(v(e1), patient, v(e2)), type(v(e4), priest), role(v(e1), agent, v(e4)), distincts(v(e2), v(e4)), type(v(e7), temple), relation(v(e4), in, v(e7))])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "la circoncision de l'enfant Jésus par le prêtre, la scène ayant lieu dans le temple",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "circumcision",
+            "predicat": "lex:circumcision"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:child",
+            "marque": "non_distinctif",
+            "mots": "child"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "circumcision of the Christ-child",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "priest",
+            "sorte": "individu",
+            "type": "lex:priest"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "by the priest",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "by",
+            "entre": [
+              "e2",
+              "e4"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "temple",
+            "sorte": "individu",
+            "type": "lex:temple"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "in",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e7"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), circumcision), nom(v(e2), ['CHRIST']), type(v(e2), child), role(v(e1), patient, v(e2)), type(v(e4), priest), role(v(e1), agent, v(e4)), distincts(v(e2), v(e4)), type(v(e7), temple), relation(v(e1), in, v(e7))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après Y. D2 sur « circumcision » (l'enfant patient, le prêtre agent) ; renvoi hors de Φ. « Christ-child » : le nom CHRIST et le type child (5.3, 5.13 ; « l'enfant Jésus »). « in the temple » se rattache au prêtre ou à la circoncision : aucune source n'exclut l'une ; deux lectures. Conflit de la feuille : l'enfant 73B31 (« by Mary ») n'a pas de prêtre ; défaut signalé, sans effet sur Φ. Le Christ vient du parent."
+}

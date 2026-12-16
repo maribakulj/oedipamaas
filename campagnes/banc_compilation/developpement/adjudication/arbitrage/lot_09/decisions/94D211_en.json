@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94D211",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/c3b950f5.json",
+  "empreinte": "809f38d4ced1508ccf417a70afc4c83f15d9865224021dc2c03ba877e2792326"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/c3b950f5/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/c3b950f5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "le rocher : rôle patient de hurl",
+   "valeur_Y": "le rocher : rôle theme de hurl",
+   "valeur_premiere": "patient",
+   "decision": "rôle patient",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« who hurls a rock » : objet direct d'un verbe transitif"
+    }
+   ],
+   "motif": "R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; le theme reste au contenu d'une parole (5.6, R-27). Point de rôle (O-15).",
+   "regles": [
+    "R-7"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« on the ships » : relation lex:on de l'événement hurl vers les navires",
+   "valeur_Y": "relation lex:on du rocher vers les navires",
+   "valeur_premiere": "relation lex:on du rocher vers les navires",
+   "decision": "relation lex:on du rocher vers les navires",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« hurls a rock on the ships » : le rocher est ce qui va sur les navires"
+    }
+   ],
+   "motif": "3.6 écrit le but d'un déplacement par une relation de la figure qui se déplace, « non de l'événement » ; R-3 ne fait partir la relation de l'événement que si le libellé ne dit pas cette figure. Ici le libellé dit le rocher.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/c3b950f5.json",
+ "regles_creees": []
+}

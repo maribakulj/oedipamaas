@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47I15(HOE)",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/83751167.json",
+    "empreinte": "8f8142ef0357d81e600952340153c9a43bd46139b0292c69c409117b248e7650"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/83751167/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/83751167/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« implements » : sorte individu",
+      "valeur_Y": "« implements » : sorte entite",
+      "valeur_premiere": "sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« agricultural implements: hoe » : la catégorie au pluriel de gabarit, l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« agricultural implements: coulter » : le même gabarit au pluriel",
+          "notation": "47I15(COULTER)"
+        }
+      ],
+      "motif": "Point de sorte. R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte de l'espèce, ici au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/83751167.json",
+  "regles_creees": []
+}

@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(HIPPOLYTUS)84",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/2d21dadf.json",
+    "empreinte": "53e28fdee959e6e7965e183042ee5e533c3a82883fe7631ae5f422db03d3d0dc"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/2d21dadf/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/2d21dadf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "type saint et propriété male",
+      "valeur_Y": "un seul type lex:male_saint",
+      "valeur_premiere": "un seul type, comme Y",
+      "decision": "Φ de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« béatification, canonisation du saint » : « male saint » se dit d'un seul mot, « saint »"
+        }
+      ],
+      "motif": "5.2 : hors d'une union, un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot. Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/2d21dadf.json",
+  "regles_creees": []
+}

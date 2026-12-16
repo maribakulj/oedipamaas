@@ -1,0 +1,29 @@
+# Difficultés (annotateur T)
+
+- 52c090bd (95B(HERO & LEANDER)1) : la clé de notation « HERO & LEANDER » est refusée par le motif `cle_nom` (« & »). J'ai écrit HERO et LEANDER, un nom par référent, sans la clé de la notation.
+- 2fc5c7fa (95B(DANAIDS)6) : le parent français a un libellé sans rapport (« (histoire d') Hécube ») ; ignoré, l'unité étant en anglais.
+- ec91069e (11I72(MALEFACTORS)7) : « etc. » : le guide cite « and others » (D1 + D13) mais pas « etc. » ; j'ai fait un D1 seul, sans D13. Rôle de X pour « activités, relations » (agent) non réglé.
+- 91E12 / 73D351 : « with » d'instrument et « with » d'une matière : le guide dit « instrument » parmi les rôles mais pas la matière ; j'ai pris instrument.
+- 5baa8222 (31A4629(ERGOTISM)) : une catégorie dont la tête est un nom d'action (« empoisonnement : ergotisme ») ; j'ai pris un référent de sorte etat pour pouvoir porter le type de catégorie.
+- 71Y2(Eccles. 12:11) 3899a4f3 : une citation entre guillemets suivie d'un « ~ » : le guide ne dit pas comment écrire une citation sans verbe de parole ; je l'ai écrite comme un référent concept dont le type est la phrase entière, sujet du theme. Confiance basse.
+- 94A11 631fcd61 : « en route vers » (en + nom, locution de déplacement) : le déclencheur D5 est lexical mais la fonction role_apparence ne convient pas ; je ne relève pas de D5.
+- 11F42122 cc7c5894 : « the throne of Solomon » donne un D4 (Salomon figuré) alors que le mot-clé « Solomon's throne » suggère un type de trône ; rien ne le marque, donc lex: seul.
+- 26C6 4df475d9 : « wind as a human face » (meme_figure) : « human » ne peut porter que sur le référent unique (le vent) ; approximation.
+- 11H(LUKE)52 5a6fb55f : le libellé en et le libellé fr divergent (« portrait of the Madonna » / « portrait à la Madone ») ; j'ai jugé le français.
+- 98B(NAVIUS)4 52a0f05a : « person from classical history » absent de la sœur 98B(NAVIUS)5 : donc différence selon le § 6, alors que le gabarit est commun.
+- 23R32 e040a6b9 : « 12 dernières heures » : cardinalité figurée ou ensemble nommé ? deux lectures, aucune source ne tranche.
+- 73F3564 fee0a866 : le patient de « portent » est « l'âme d'Étienne » : âme = chose possédée ou figure ? Je n'ai pas relevé de D2 (âme non figure), seulement D4.
+- ffb91b25 (71C11443) : « is ordered to leave Egypt with Sarah » : discours rapporté ou événement ? J'ai suivi 5.6 (contenu en concept) ; le D3 « with Sarah » est relevé mais son contenu n'est pas figuré. Confiance basse.
+- 573b5ce4 (11HH(MARY MAGDALENE)41) : « other companions » (D11 ? non retenu), « without … or » sous exclusion, glose « (expulsion from Judea) » : trois choix que le guide ne règle pas. Confiance basse.
+- 31A251611 520efcaf : « hand holding the breast » : « holding » est un déclencheur D3 lexical, mais la main n'est pas une figure : pas de D3.
+- 11H(PHILIP BENIZZI) 8133c8a1 : « the Order of the Servites » : D4 (les Servites sont des personnes) ou nom d'institution ? Doute.
+- 11HH(MYRRHOPHORES)82 96975e2e : « les trois (parfois quatre) saintes Maries » : deux lectures du numéral, aucune source ne tranche.
+- 12H13(VISHNU)9 4c8ff123 : « descendants, compagnons, suite, etc. » : mot de rubrique (theme) ou noms de parenté (D4) ? Le guide ne liste pas ces mots.
+- 83(OVID,...)(XIII:...) e5a71b60, 46fb8b61 : notation à parenthèse sans suffixe (référence dans la notation, pas dans le libellé) : pas de D6, pas de D8.
+- 46AA63 408f4ff7, 11HH(PETRONILLA)13 deecd60c, 11HH(MARY MAGDALENE)41 573b5ce4, 11HH(MYRRHOPHORES)82 96975e2e : lettres doublées, mais la feuille ne donne qu'un seul parent ; le parent qualifié (§ 4.10) manque. J'ai marqué d'après le seul parent donné et d'après les sœurs.
+- 08ab176f (47D8(GRINDSTONE) fr) : le libellé français dit « des métiers et industries » (relation) là où l'anglais dit « ~ » (theme) ; j'ai jugé le français, d'où un seul D9 (catégorie) et un Φ sans theme, representable.
+- 94P34 26d3ed19 : « Gorgon's head » est un mot-clé entier (type composé ?) mais « 's » est un déclencheur lexical : D4 retenu.
+- 11H(...) (saints) : « saint » n'est jamais dans le libellé ; je l'ai mis dans contexte_ancetres (parent « saints (avec NOM) »), pas dans Φ.
+- « attributs possibles : … » : j'ai mis la liste dans elements_facultatifs (mots = la liste, marqueur « attributs possibles ») ; le guide ne dit pas si le marqueur doit contenir « : ».
+- Lettre « Ste » / « St » : type lex:sainte / lex:saint ; le guide ne dit pas la forme féminine.
+- Sorte d'un référent pour un temps ou un état abstrait (« day and night », « early life ») : concept choisi par défaut ; non réglé.

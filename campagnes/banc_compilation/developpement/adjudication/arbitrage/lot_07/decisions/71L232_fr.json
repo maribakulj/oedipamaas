@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71L232",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/cb144dae.json",
+    "empreinte": "1b4b165d4d9775c9c8aba427fed317f0be4a12c3bd0e2de47764c9546ab8941c"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/cb144dae/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/cb144dae/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [Syrie, Israël]",
+      "valeur_Y": "theme : sujets [la guerre, Syrie, Israël, les deux relations, distincts]",
+      "valeur_premiere": "sujets [Syrie, Israël], comme X",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« guerre avec la Syrie et avec Israël ~ histoire d'Achaz » : les référents de X sont la Syrie et Israël ; la guerre est un nom d'action"
+        }
+      ],
+      "motif": "4.3 (aspect) : le theme d'un « ~ » a pour sujets « les référents de X ». L'événement, les relations et la contrainte distincts n'en sont pas. Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « avec » par des rôles co_agent (L5) ; X et Y s'accordent sur des relations lex:avec, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/cb144dae.json",
+  "regles_creees": []
+}

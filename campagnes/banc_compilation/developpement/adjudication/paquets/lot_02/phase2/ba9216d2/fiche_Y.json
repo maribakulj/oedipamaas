@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ba9216d2",
+  "notation": "31A22232",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31A2223",
+   "mots": "breasts",
+   "description": "le parent est la notation des seins ; le libellé la reprend"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des seins d'où sort du lait",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:breast",
+      "marque": "non_distinctif",
+      "mots": "breasts"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:milk",
+      "marque": "difference",
+      "mots": "milk"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:give",
+      "marque": "difference",
+      "mots": "giving"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "breasts giving"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "giving milk"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), breast), type(v(y), milk), evenement(v(z), give), role(v(z), agent, v(x)), role(v(z), patient, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un participe avec un complément objet (le lait n'est pas une figure) : pas de D2 ; pas de « with » : pas de D3. L'événement s'écrit dans Φ. L'autre langue dit « d'où jaillit du lait » ; je lis l'anglais (give, agent les seins)."
+}

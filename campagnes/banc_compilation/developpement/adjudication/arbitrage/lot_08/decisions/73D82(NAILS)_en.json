@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D82(NAILS)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/19df9797.json",
+    "empreinte": "ab602fdd56911d45703e15dc2dbcd07444773eec3bf12febe41853b40640ebc7"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/19df9797/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/19df9797/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « instruments » de sorte concept",
+      "valeur_Y": "point de sorte : « instruments » de sorte entite",
+      "valeur_premiere": "« instruments » de sorte concept",
+      "decision": "point de sorte : l'aspect, de sorte concept",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ instruments of the Passion » : les instruments sont dans l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/19df9797.json",
+  "regles_creees": []
+}

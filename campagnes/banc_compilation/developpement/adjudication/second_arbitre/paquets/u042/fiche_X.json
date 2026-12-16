@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "28dfa2c2",
+  "notation": "33C9",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "l'Amour : 'Frau Minne' et autres allégories",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » : « 'Frau Minne' et autres allégories » est une espèce de « l'Amour »"
+    },
+    {
+     "source": "enfants",
+     "notation": "33C91",
+     "citation": "« l'Amour personnifié » : une espèce d'Amour"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Frau Minne' et autres allégories",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« 'Frau Minne' and other allegories » : même structure"
+    },
+    {
+     "source": "libelle",
+     "citation": "« et autres » : énumération ouverte (3.1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "autres allégories",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "l'Amour : 'Frau Minne' et autres allégories de l'Amour",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et autres » : 3.1 demande une ellipse (D13) pour cette tournure"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres allégories » est complet par lui-même : l'ellipse est discutable (3.11, contre-indice)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "33C",
+   "mots": "relations entre les sexes",
+   "description": "le parent est la rubrique des relations entre les sexes, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Amour, représenté par « Frau Minne » ou par d'autres allégories",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Amour",
+      "sorte": "individu",
+      "type": "lex:amour"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "'Frau Minne'",
+      "sorte": "individu",
+      "nom": "FRAU MINNE"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "allégories",
+      "sorte": "entite",
+      "type": "lex:allégorie"
+     },
+     {
+      "id": "e4",
+      "nature": "meme",
+      "marque": "difference",
+      "mots": "et",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "meme",
+      "marque": "difference",
+      "mots": "et",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e4"
+       ],
+       [
+        "e3",
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), amour), ou([et([nom(v(x2), ['FRAU MINNE']), meme(v(x1), v(x2))]), et([type(v(x3), 'allégorie'), meme(v(x1), v(x3))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Plusieurs lacunes. « 'Frau Minne' et autres allégories » : 3.1 demande énumération et ellipse ; « autres » n'est pas lu comme D11 (il ne s'oppose pas aux sœurs). La catégorie (l'Amour) doit être un type de plus sur le même référent, mais un nom propre ne peut s'ajouter à un référent : j'ai dû employer `meme` dans une disjonction, que 5.13 déconseille. 'Frau Minne' : nom, par 5.3."
+}

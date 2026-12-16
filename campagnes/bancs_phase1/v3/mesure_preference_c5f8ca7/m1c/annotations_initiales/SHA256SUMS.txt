@@ -1,0 +1,6 @@
+494e49942d9f057ab76018d0f5eda20befb291955d866036d3180ea1418f9b93  ./en/A/reponses_en_A.json
+6d090d2cefee5d19c8fa9e3d8ebd6ea8cc01a21611c9f605750e055c8eb4b054  ./en/B/reponses_en_B.json
+db581d99462c12bb4ae8ce470fa603b00922cacac36a932a40b4f4f69af6c74e  ./fr/A/reponses_fr_A.json
+32be381abb2d2bb7859c52148c8f755a2b42fd20c07a412fa33ffc629d624068  ./fr/B/reponses_fr_B.json
+43c880b5afba6919f3ca233ec97054471b98c523c66904341ae3bfc440dcdcc4  ./scripts_annotateurs/gen_B.py
+bce4e14d62f42efdc60901ed956f54e07a0cdacc521361185768bbfd998d248b  ./scripts_annotateurs/mk.py

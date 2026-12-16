@@ -1,0 +1,5 @@
+tests/test_plunit.py:19: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_chaine_ci.py::test_la_commande_sur_le_lot_rend_le_code_0_et_une_ligne_par_document
+FAILED tests/test_plunit.py::test_plunit[test_k_verticale] - AssertionError: ...
+2 failed, 619 passed, 2 skipped in 3088.09s (0:51:28)

@@ -1,0 +1,559 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7f077dd1",
+  "notation": "73G3261",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "la troupe de cavaliers ~ les sept anges aux sept trompettes",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« le sixième ange sonne sa trompette : les quatre anges destructeurs sont libérés »",
+     "notation": "73G326"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "troupe de cavaliers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'un groupe de figures, après « troupe » (non nom d'action) : appartenance (3.7)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept anges",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« le sixième ange … » : les anges sont les sept connus ; aucune source ne tranche"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept trompettes",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« sa trompette » : une trompette par ange ; aucune source ne tranche"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73G326",
+   "mots": "le sixième ange sonne sa trompette : les quatre anges destructeurs sont libérés",
+   "description": "l'épisode de la sixième trompette, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la troupe de cavaliers, sous l'aspect des sept anges aux sept trompettes (anges : cardinalite_figuree ; trompettes : cardinalite_figuree)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    },
+    "c4": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:troupe",
+      "mots": "troupe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:cavalier",
+      "mots": "cavaliers"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "troupe de cavaliers"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "collection",
+      "type": "lex:ange",
+      "mots": "anges"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "collection",
+      "type": "lex:trompette",
+      "mots": "trompettes"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e6",
+      "mots": "aux"
+     },
+     {
+      "id": "e8",
+      "nature": "nombre",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "valeur": 7,
+      "mots": "sept anges"
+     },
+     {
+      "id": "e9",
+      "nature": "nombre",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "valeur": 7,
+      "mots": "sept trompettes"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "la troupe de cavaliers, sous l'aspect des sept anges aux sept trompettes (anges : cardinalite_figuree ; trompettes : epithete_d_un_ensemble)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    },
+    "c4": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:troupe",
+      "mots": "troupe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:cavalier",
+      "mots": "cavaliers"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "troupe de cavaliers"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "collection",
+      "type": "lex:ange",
+      "mots": "anges"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:trompette",
+      "mots": "trompettes"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e6",
+      "mots": "aux"
+     },
+     {
+      "id": "e8",
+      "nature": "nombre",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "valeur": 7,
+      "mots": "sept anges"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l3",
+   "paraphrase": "la troupe de cavaliers, sous l'aspect des sept anges aux sept trompettes (anges : epithete_d_un_ensemble ; trompettes : cardinalite_figuree)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    },
+    "c4": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:troupe",
+      "mots": "troupe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:cavalier",
+      "mots": "cavaliers"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "troupe de cavaliers"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "mots": "anges"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "collection",
+      "type": "lex:trompette",
+      "mots": "trompettes"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e6",
+      "mots": "aux"
+     },
+     {
+      "id": "e8",
+      "nature": "nombre",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "valeur": 7,
+      "mots": "sept trompettes"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l4",
+   "paraphrase": "la troupe de cavaliers, sous l'aspect des sept anges aux sept trompettes (anges : epithete_d_un_ensemble ; trompettes : epithete_d_un_ensemble)",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    },
+    "c4": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:troupe",
+      "mots": "troupe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:cavalier",
+      "mots": "cavaliers"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "troupe de cavaliers"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "mots": "anges"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:trompette",
+      "mots": "trompettes"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e6",
+      "mots": "aux"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Aucune source ne tranche le sens des deux numéraux (l'aspect « ~ » n'exige pas Y comme figuré, mais le guide n'en tire pas de règle) : quatre lectures, produit des deux points. « aux » n'est pas dans la liste du D3 : pas de construction. D4 sur « troupe de cavaliers » par le déclencheur lexical (doute)."
+}

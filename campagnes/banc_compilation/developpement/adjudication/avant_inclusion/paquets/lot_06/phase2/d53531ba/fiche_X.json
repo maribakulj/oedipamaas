@@ -1,0 +1,197 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d53531ba",
+  "notation": "92C35",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activities and relationships » : la même coordination"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : le même gabarit",
+     "notation": "92C34"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre adjectifs de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "activités ou relations de Diane, qui sont non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "DIANE",
+      "mots": "Diane"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      },
+      "mots": "activités et relations"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "de Diane"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "mots": "non-agressives, amicales ou neutres"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['DIANE']), ou([evenement(v(e1), 'activité'), evenement(v(e1), relation)]), role(v(e1), agent, v(x)), ou([propriete(v(e1), non_agressif), propriete(v(e1), amical), propriete(v(e1), neutre)])])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des activités de Diane (sans qualification), ou des relations non agressives, amicales ou neutres de Diane",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "DIANE",
+      "mots": "Diane"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:activité",
+      "mots": "activités"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "de Diane"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:relation",
+      "mots": "relations"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "de Diane"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "mots": "non-agressives, amicales ou neutres"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['DIANE']), ou([et([evenement(v(e1), 'activité'), role(v(e1), agent, v(x))]), et([evenement(v(e2), relation), role(v(e2), agent, v(x)), ou([propriete(v(e2), non_agressif), propriete(v(e2), amical), propriete(v(e2), neutre)])])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Portée des adjectifs (postposés en français) : sur « activités et relations » ensemble, ou sur « relations » seulement. L'anglais les place avant la coordination (« non-aggressive … activities and relationships ») : plus naturel pour la portée large, mais n'exclut pas l'autre. Deux lectures. « activités » et « relations » traités comme événements dont Diane est l'agent (un seul participant : pas de D4 ni D2)."
+}

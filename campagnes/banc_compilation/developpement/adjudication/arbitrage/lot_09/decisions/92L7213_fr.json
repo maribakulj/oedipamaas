@@ -1,0 +1,59 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92L7213",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/d31ad6b9.json",
+  "empreinte": "b66f16bb48fe2f5016a0d38d72a4fe8be3be42231c39bbe3dc2ea6f7ff05ae72"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/d31ad6b9/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/d31ad6b9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D13",
+   "valeur_Y": "D13 ellipse tete_seule sur « activités »",
+   "valeur_premiere": "pas de D13",
+   "decision": "pas de D13 ; la portée des adjectifs est un point de portée",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« activités et relations non-agressives, amicales ou neutres » : « activités » est un terme complet par lui-même"
+    }
+   ],
+   "motif": "3.11 (contre-indice) et R-26 : un terme complet par lui-même ne donne pas de D13 ; la reprise du modificateur n'y est qu'une lecture possible, un point de portée (§ 8), que les deux fiches lisent d'ailleurs de même.",
+   "regles": [
+    "R-26"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "une propriété dont le type est l'union des trois adjectifs",
+   "valeur_Y": "trois propriétés en disjonction",
+   "valeur_premiere": "une propriété en union",
+   "decision": "même Φ : l'union sur un seul élément",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux écritures disent la même chose (l'une des trois qualités sur l'événement), avec la même requête. GUIDE_ADJUDICATION 4.2 : à défaut de règle, l'écriture la plus simple, l'union sur un même élément (5.2).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d31ad6b9.json",
+ "regles_creees": []
+}

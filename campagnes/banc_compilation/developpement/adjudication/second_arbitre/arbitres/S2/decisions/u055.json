@@ -1,0 +1,51 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94B161",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u055.json",
+  "empreinte": "0fc8224c73abb120264f6d41e5b7d6ecc2b20cacc4fee6dbace0e05c4cd513e6"
+ },
+ "fiches": {
+  "X": "paquets/u055/fiche_X.json",
+  "Y": "paquets/u055/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "lex:burial concept, cadavres et ennemis en référents (concepts), relations lex:of et lex:'s",
+   "valeur_Y": "lex:burial événement, cadavres patients (entite), ennemis (entite)",
+   "valeur_premiere": "un seul référent concept lex:burial_of_the_enemies_corpses, rôle theme de forbid, sans événement ni participants (R-13)",
+   "decision": "ce qui est interdit : un seul référent concept, de type le contenu, rôle theme de l'interdiction ; ni l'enterrement ni les cadavres ni les ennemis ne sont écrits",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Créon, roi de Thèbes, interdit d'enterrer les ennemis tombés » : un complément infinitif d'un verbe d'interdiction"
+    },
+    {
+     "source": "libelle",
+     "citation": "« forbids the burial » : l'enterrement interdit n'a pas lieu dans l'image"
+    }
+   ],
+   "motif": "Le contenu d'un verbe d'ordre est un contenu non figuré : un concept, rôle theme, sans son événement ni ses participants (R-13, et 5.6 pour le discours rapporté). X garde des référents et des relations du contenu ; Y figure l'enterrement et ses participants. Extension de R-13 à « interdire » notée au bilan.",
+   "regles": [
+    "R-13"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u055.json",
+ "regles_creees": []
+}

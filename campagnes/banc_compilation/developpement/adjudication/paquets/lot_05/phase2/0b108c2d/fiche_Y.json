@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0b108c2d",
+  "notation": "11H(JOHN THE BAPTIST)1",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN THE BAPTIST)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "parent",
+     "citation": "Jean Baptiste; attributs possibles : … : le libellé répète le nom",
+     "notation": "11H(JOHN THE BAPTIST)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "… - activités et événements non-miraculeux ~ saint : le même « ~ saint »",
+     "notation": "11H(JOHN THE BAPTIST)4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jean Baptiste, rubrique des aspects spécifiques, sous l'aspect du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jean Baptiste",
+      "sorte": "individu",
+      "nom": [
+       "JOHN THE BAPTIST",
+       "JEAN BAPTISTE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "aspects spécifiques",
+      "sorte": "concept",
+      "type": "lex:aspect"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "spécifiques",
+      "porte_sur": "e2",
+      "propriete": "lex:spécifique"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "aspects spécifiques",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saint",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "la rubrique « aspects spécifiques » : un lien « au sujet de »"
+     },
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le « ~ saint » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même construction que 98B(SOCRATES)7 : le tiret + mot de rubrique (« aspects spécifiques », liste du 4.9) donne un theme ; le « ~ saint » en donne un second, avec le générique cité dans l'aspect. Les attributs sont facultatifs."
+}

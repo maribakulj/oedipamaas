@@ -1,0 +1,106 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "08129883",
+    "notation": "11H(PETER NOLASCO)",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "co-founder of the Mercedarians",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'un groupe de personnes (« the Mercedarians »), après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« co-fondateur de l'ordre des Mercédaires » : le complément est l'ordre, une institution"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "male saints",
+      "description": "un saint, que le libellé ne dit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Pierre Nolasque, cofondateur des Mercédaires",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PETER NOLASCO",
+            "marque": "difference",
+            "mots": "Peter Nolasco"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:co_founder",
+            "marque": "difference",
+            "mots": "co-founder"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "MERCEDARIANS",
+            "marque": "difference",
+            "mots": "Mercedarians"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "badge (or banner) with the arms of Aragon, captives, broken chains, double cross, olive-branch",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['PETER NOLASCO']), type(v(x), co_founder), nom(v(m), ['MERCEDARIANS']), relation(v(x), of, v(m)), distincts(v(x), v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« the co-founder …, Peter Nolasco » : apposition, un seul référent (5.13). « of the Mercedarians » : « of » suivi d'un groupe de personnes, D4 ; groupe nommé, majuscule et article défini dans les deux langues : nom (5.3). Le français dit « de l'ordre » (une chose) : un doute sur le D4 et sur distincts. La liste des attributs possibles est facultative (4.9, 5.9) ; le « ; » qui la précède n'est pas une coordination. Le saint du parent n'est pas repris : contexte."
+}

@@ -1,0 +1,168 @@
+[
+ {
+  "id": "dfe987e2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « son homme » (fam.) = l'amant, le compagnon, est attesté. R7 : ici « un homme » est l'homme adulte générique ; le couple est suggéré par « leur âne », mais le sens employé n'est pas « amant »."
+ },
+ {
+  "id": "5cfd1f4b",
+  "e1": "non",
+  "justification": "R2 : la structure algébrique « field » se dit « corps » en français ; « champ » (de vecteurs, etc.) est une autre notion. Sens rattaché par l'alignement anglais."
+ },
+ {
+  "id": "48546b4c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « visiteur » = personne qui vient voir quelqu'un (recevoir un visiteur). R8 : ici, ce sont des visiteurs d'un lieu (une galerie), pas des visiteurs reçus par une personne ; c'est le sens général de l'hyperonyme (visitor), pas celui-ci."
+ },
+ {
+  "id": "e3b181c5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « main » = aide, assistance, attesté dans « prêter la main, donner la main à qqn » (TLF, sens symbolique). R7 : ici, partie du corps."
+ },
+ {
+  "id": "6c1ccee3",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « faire une tête, une drôle de tête » (fam.) = mine, grimace. R9 : « en tête » = à l'avant de la colonne, locution sans rapport avec l'expression du visage."
+ },
+ {
+  "id": "3f33ad76",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R4 : doute réel ; « passer » = aller d'un lieu à un autre est attesté, mais le noyau de la glose (s'en aller, partir) ne se rend par « passer » que dans « passer son chemin ». R8 : « passer de main en main » = être transmis d'un détenteur à l'autre (transfert), pas s'éloigner d'un lieu."
+ },
+ {
+  "id": "d82c2ad3",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « figure » = dessin, motif décoratif (tapis à figures, figures géométriques d'un décor). R8 : une « figure allégorique » est une personnification, un personnage représenté, pas un ornement ou un motif."
+ },
+ {
+  "id": "60b4c8ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « flotter » = être porté et entraîné par l'eau ou l'air (aller au gré des flots, drapeau qui flotte). R8 : « flotte paisiblement sur une eau calme » désigne le fait d'être à flot, pas un déplacement par un courant ; « calme » et « paisiblement » vont contre la dérive."
+ },
+ {
+  "id": "76655ad4",
+  "e1": "non",
+  "justification": "R2 : « corps » n'a pas en français le sens de fond essentiel d'une idée (gist, cœur du sujet) ; « corps du texte » (partie principale) et « ce vin a du corps » sont d'autres sens. Rattachement par body/substance."
+ },
+ {
+  "id": "700194e5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « feu » = arme à poing, pistolet (argot : « sortir son feu ») est attesté. R7 : ici, « feux de joie », c'est-à-dire des brasiers."
+ },
+ {
+  "id": "b4e5c0ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tenir » = soutenir, porter le poids (ce clou tient le miroir). R8 : « tient une feuille » = l'a dans la main (avoir en main, en prise), un synset voisin mais distinct ; le poids porté n'est pas ce qu'on dit."
+ },
+ {
+  "id": "cb90fcf6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « main » = écriture d'un scripteur (paléographie, codicologie : « manuscrit copié par deux mains »), un sens technique attesté. R7 : « à la main » = dans la main (partie du corps)."
+ },
+ {
+  "id": "d8bd89bf",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R3 : « le sol de la pièce » = plancher. R10 : la glose est plus étroite que l'emploi ; « vers le sol » vise la surface au-dessous sans préciser intérieur ni extérieur, et le texte ne dit pas si la scène est en intérieur."
+ },
+ {
+  "id": "a5b1896c",
+  "e1": "non",
+  "justification": "R2 : la transformation géométrique se dit « réflexion » ou « symétrie » ; en mathématiques, « image » désigne l'image d'un point par une application, une autre notion. Le reflet dans un miroir relève d'un autre synset."
+ },
+ {
+  "id": "872c25a3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R4 : doute réel ; « vue de l'esprit », « vues » = représentation mentale, conception, mais pas l'« image mentale vive » (apparition) qui se dit « vision ». R7 : « occupent toute la vue » = le champ visuel."
+ },
+ {
+  "id": "c61e8b14",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tenir » = maintenir dans un état ou une position (tenir la porte ouverte). R8 : « se tient la joue à deux mains » = la serre, l'enserre de ses mains (avoir en main), sans la maintenir dans un état."
+ },
+ {
+  "id": "410b9e0e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « visage » = air, physionomie (faire bon visage, un visage sévère). R8 : « le visage sec » = sans larmes ; le prédicat porte sur le visage physique, et « sans voile ni cendre » le confirme (des marques matérielles du deuil)."
+ },
+ {
+  "id": "6efa1dda",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tomber sur qqn » = échoir, arriver à (le sort, le malheur tombe sur lui). R7 : ici, chute physique au sol."
+ },
+ {
+  "id": "6a1d439f",
+  "e1": "non",
+  "justification": "R2 : la glose est causative (faire passer dans un état ou une position, « get someone into trouble ») ; « tenir » exprime le maintien, pas le changement causé. « se tient derrière » = se trouve debout."
+ },
+ {
+  "id": "c7dcbbf1",
+  "e1": "non",
+  "justification": "R2 : « joue » ne désigne pas la fesse en français ; c'est l'anglais « cheek » qui a ce sens. Rattachement par l'alignement."
+ },
+ {
+  "id": "0aa24220",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « jeune » se dit des légumes récoltés avant maturité (jeunes carottes, jeunes pousses). R7 : ici, l'âge d'une personne."
+ },
+ {
+  "id": "dc756606",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « (se) tendre » = devenir tendu (la corde se tend, les muscles se tendent). R7 : ici, « tendre qqch à qqn » = présenter, avancer vers lui."
+ },
+ {
+  "id": "110e369a",
+  "e1": "non",
+  "justification": "R2 : « planche » n'a pas le sens politique de « plank » (point d'un programme) ; on dit « point, volet du programme ». Rattachement par l'alignement anglais."
+ },
+ {
+  "id": "55773721",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 + R5 : « tour » (masc.) = mouvement circulaire, tournure, changement de direction (prendre un autre tour) est attesté. R7 : ici, « sa tour » (fém.), l'édifice, homonyme."
+ },
+ {
+  "id": "e22b7de6",
+  "e1": "non",
+  "justification": "R2 : la notion d'enclos pour les animaux se dit « basse-cour », « enclos », « parc » ; « cour » seul est l'espace entouré de bâtiments, où des animaux peuvent se trouver, mais ce n'est pas un enclos à bêtes."
+ },
+ {
+  "id": "c1cb0368",
+  "e1": "non",
+  "justification": "R2 : « taille » désigne l'action ou la saison de tailler (la taille des rosiers), ou le taillis ; les rameaux coupés sont des « bois de taille », des « sarments », pas « une taille »."
+ },
+ {
+  "id": "e112def9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « livre » s'emploie pour la livre-force en technique (pression en « livres par pouce carré »). R7 : ici, un livre (ouvrage)."
+ },
+ {
+  "id": "1f46b1e6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : le « champ » des chevaux au départ d'une course (turf : « jouer le champ ») est attesté. R7 : ici, les terres cultivées."
+ },
+ {
+  "id": "3f03d10e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « route » = trajectoire, cap suivi (la route d'un navire, des oiseaux migrateurs). R8 : « une route poussiéreuse » = voie aménagée, un objet concret (road), pas la ligne abstraite d'un déplacement."
+ }
+]

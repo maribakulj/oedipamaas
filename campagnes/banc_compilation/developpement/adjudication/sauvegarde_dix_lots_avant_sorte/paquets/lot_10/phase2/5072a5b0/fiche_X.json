@@ -1,0 +1,232 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5072a5b0",
+  "notation": "73D682",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« earthquake, opened tombs and resurrection of the dead » : trois termes juxtaposés"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« earthquake », « open tomb », « resurrection » : mots-clés séparés"
+    },
+    {
+     "source": "enfants",
+     "citation": "73D6821 « the resurrected appear to their relatives » : une image qui ne montre que le troisième terme relève de la notation",
+     "notation": "73D6821"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent ~ mort de Jésus-Christ",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« events … at the moment of Christ's death » ; la sœur 73D681 porte le même « ~ mort de Jésus-Christ »",
+     "notation": "73D68"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'un au moins des trois événements (la terre tremble, les tombes s'ouvrent, les morts ressuscitent), traité sous l'aspect de la mort du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:terre",
+      "marque": "difference",
+      "mots": "terre"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:trembler",
+      "marque": "difference",
+      "mots": "tremble"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "la terre tremble"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:tombe",
+      "marque": "difference",
+      "mots": "tombes"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:ouvrir",
+      "marque": "difference",
+      "mots": "s'ouvrent"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "les tombes s'ouvrent"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:mort",
+      "marque": "difference",
+      "mots": "morts"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:ressusciter",
+      "marque": "difference",
+      "mots": "ressuscitent"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "les morts ressuscitent"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "JESUS-CHRIST"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "non_distinctif",
+      "mots": "mort de"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e10",
+      "marque": "non_distinctif",
+      "mots": "mort de Jésus-Christ"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "sujets": [
+       "e2",
+       "e5",
+       "e8"
+      ],
+      "aspect": [
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ],
+       [
+        "e7",
+        "e8",
+        "e9"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien thématique avec la mort de Jésus-Christ"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les trois événements ensemble (coprésence)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "73D6821 « les ressuscités apparaissent à leur parenté » : une image de cet enfant relève de la notation sans montrer nécessairement le séisme ni les tombes ouvertes",
+     "notation": "73D6821"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le D1 réunit trois propositions ; j'ai choisi l'énumération (une image d'un seul terme suffit) parce que l'enfant 73D6821 ne montre que les ressuscités. Fragile : le guide ne dit pas comment écrire des événements en alternative (disjonction de groupes). Le « ~ mort de Jésus-Christ » est commun au parent et à la sœur : non distinctif."
+}

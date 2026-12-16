@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "43e02903",
+  "notation": "11HH(PETRONILLA)82",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - miracles occurring during handling of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11HH(PETRONILLA)82 : nom entre parenthèses puis suffixe (les lettres doublées portent un nom ici)"
+    },
+    {
+     "source": "parent",
+     "citation": "« the virgin and martyr Petronilla - post-mortem occurrences of female saint » : le libellé nomme Petronilla",
+     "notation": "11HH(PETRONILLA)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités coordonnées, en apposition à un nom propre : un seul individu"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Pétronille, vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des miracles survenant pendant le maniement des reliques de Pétronille, vierge et martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETRONILLA",
+      "mots": "Petronilla",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      },
+      "mots": "virgin and martyr",
+      "id": "e2"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:female_saint",
+      "mots": "female saint",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "mots": "relics",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e1",
+      "mots": "of",
+      "id": "e5"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:handling",
+      "mots": "handling",
+      "id": "e6"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "handling of relics",
+      "id": "e7"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:miracle",
+      "mots": "miracles",
+      "id": "e8"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e8",
+      "relation": "lex:occurring_during",
+      "vers": "e6",
+      "mots": "occurring during",
+      "id": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PETRONILLA']), et([type(v(e1), virgin), type(v(e1), martyr)]), type(v(e1), female_saint), type(v(e4), relic), relation(v(e4), of, v(e1)), evenement(v(e6), handling), role(v(e6), patient, v(e4)), evenement(v(e8), miracle), relation(v(e8), occurring_during, v(e6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche Y, le générique « female saint » en un type composé (4.9, 5.2 : « la sainte »). Lemme lex:handling gardé : accord de X et Y, non rouvert (O-10, R-16)."
+}

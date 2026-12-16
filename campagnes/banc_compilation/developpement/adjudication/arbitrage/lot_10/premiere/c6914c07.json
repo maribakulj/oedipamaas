@@ -1,0 +1,340 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c6914c07",
+  "notation": "71E335",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "Joshua is chosen as successor",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier : le rôle de Josué lui-même"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Josué est désigné pour succéder à Moïse » : Josué tient le rôle"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his hands",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » : antécédent Moses"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Joshua's head",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : la tête de Josué"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Eleazar the high priest and the assembled congregation",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux figures (un individu et un groupe), sans prédicat entre elles"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« en présence d'Éléazar, le grand prêtre, et de toute la communauté assemblée »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Numbers 27:18-23)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un renvoi entre parenthèses après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Numbers 27 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E33",
+   "mots": "events in Moab",
+   "description": "les événements survenus à Moab (Nombres, 3e partie)"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Josué est choisi comme successeur de Moïse, qui pose ses mains sur la tête de Josué devant Éléazar, le grand prêtre, et l'assemblée réunie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOSHUA",
+      "marque": "difference",
+      "mots": "Joshua"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:choose",
+      "marque": "difference",
+      "mots": "chosen"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Joshua is chosen"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:successor",
+      "marque": "difference",
+      "mots": "successor"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOSES",
+      "marque": "difference",
+      "mots": "Moses"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:to",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:place",
+      "marque": "difference",
+      "mots": "places"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "who places"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:hand",
+      "marque": "difference",
+      "mots": "hands"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e10",
+      "marque": "difference",
+      "mots": "places his hands"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "de": "e10",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e10",
+       "e5"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:head",
+      "marque": "difference",
+      "mots": "head"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "de": "e14",
+      "relation": "lex:'s",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e16",
+      "nature": "distincts",
+      "entre": [
+       "e14",
+       "e1"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e17",
+      "nature": "relation",
+      "de": "e10",
+      "relation": "lex:on",
+      "vers": "e14",
+      "marque": "difference",
+      "mots": "on"
+     },
+     {
+      "id": "e18",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ELEAZAR",
+      "marque": "difference",
+      "mots": "Eleazar"
+     },
+     {
+      "id": "e19",
+      "nature": "type",
+      "porte_sur": "e18",
+      "type": "lex:high_priest",
+      "marque": "difference",
+      "mots": "high priest"
+     },
+     {
+      "id": "e20",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:congregation",
+      "marque": "difference",
+      "mots": "congregation"
+     },
+     {
+      "id": "e21",
+      "nature": "propriete",
+      "porte_sur": "e20",
+      "propriete": "lex:assembled",
+      "marque": "difference",
+      "mots": "assembled"
+     },
+     {
+      "id": "e22",
+      "nature": "distincts",
+      "entre": [
+       "e18",
+       "e20"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e23",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:in_front_of",
+      "vers": "e18",
+      "marque": "difference",
+      "mots": "in front of"
+     },
+     {
+      "id": "e24",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:in_front_of",
+      "vers": "e20",
+      "marque": "difference",
+      "mots": "in front of Eleazar the high priest and the assembled congregation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(j), ['JOSHUA']), evenement(v(c), choose), role(v(c), patient, v(j)), type(v(j), successor), nom(v(m), ['MOSES']), relation(v(j), to, v(m)), distincts(v(j), v(m)), evenement(v(p), place), role(v(p), agent, v(m)), type(v(h), hand), role(v(p), patient, v(h)), relation(v(h), of, v(m)), distincts(v(h), v(m)), type(v(t), head), relation(v(t), '\\'s', v(j)), distincts(v(t), v(j)), relation(v(h), on, v(t)), nom(v(l), ['ELEAZAR']), type(v(l), high_priest), type(v(g), congregation), propriete(v(g), assembled), distincts(v(l), v(g)), relation(v(m), in_front_of, v(l)), relation(v(m), in_front_of, v(g))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« as successor » : D5, même figure, un type sur Josué (3.9). « successor to Moses » : une relation lex:to, sans déclencheur. « places his hands on Joshua's head » : Josué n'est participant que par « 's » (D4), pas de D2 (3.5). Le lieu « in front of » est une relation de l'agent vers chaque terme (R-3, R-35). « high priest » : un type composé (mot-clé entier). Coprésence : le couple ne désigne pas l'épisode, que désigne le libellé entier. Rien n'est dans le parent ni les sœurs : différence."
+}

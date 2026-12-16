@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "23c93ab6",
+  "notation": "12S72",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "body-painting ~ Australian and Polynesian/Melanesian ritual means",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ~ » sépare l'objet et le domaine"
+    },
+    {
+     "source": "parent",
+     "citation": "« ritual objects and ritual means ~ Australian and Polynesian/Melanesian religions » : même gabarit",
+     "notation": "12S7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« mask, mask-costume ~ ... ritual objects » : même gabarit",
+     "notation": "12S71"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Australian and Polynesian/Melanesian",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« australiennes et malayo-polynésiennes » : deux termes, comme en anglais"
+    },
+    {
+     "source": "parent",
+     "citation": "« Australian and Polynesian/Melanesian religions » : deux domaines",
+     "notation": "12S7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Polynesian/Melanesian",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« malayo-polynésiennes » : un seul terme pour « Polynesian/Melanesian » (règle 3.2, source 1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12S7",
+   "mots": "religions",
+   "description": "le domaine des religions australiennes et malayo-polynésiennes : le libellé le reprend pour les moyens rituels"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le tatouage (peinture du corps), considéré sous l'aspect des moyens rituels australiens, polynésiens ou mélanésiens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "body-painting",
+      "sorte": "individu",
+      "type": "lex:body_painting"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ritual means",
+      "sorte": "concept",
+      "type": "lex:means"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "ritual",
+      "porte_sur": "e2",
+      "propriete": "lex:ritual"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Australian and Polynesian/Melanesian",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:australian",
+        "lex:polynesian",
+        "lex:melanesian"
+       ]
+      }
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (aspect), plus D1 « Australian and Polynesian/Melanesian » et D1 « Polynesian/Melanesian » (synonymes par l'autre langue, même Φ : union à plat). Le « ~ » s'écrit en theme (L1). Les adjectifs de domaine sont communs au parent et aux sœurs ; « ritual means » (sœur : objects) distingue. Marquage du theme : doute."
+}

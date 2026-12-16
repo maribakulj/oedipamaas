@@ -1,0 +1,1682 @@
+{
+ "passes": {
+  "H": {
+   "dossier": "brut/codage_H_complet",
+   "commit": "c5f8ca710864a7be589f8b805240d61e54652508",
+   "reglage": "complet",
+   "preference": "historique",
+   "k": "k_iconclass_0_4 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(7ac9188be56525eeb1a6009af490772c70396df024ca3529a87c5e5b5fef8512)",
+   "garde_mur_par_texte": "300"
+  },
+  "R": {
+   "dossier": "brut/codage_R_complet",
+   "commit": "c5f8ca710864a7be589f8b805240d61e54652508",
+   "reglage": "complet",
+   "preference": "rang_traduction_cumule",
+   "k": "k_iconclass_0_4 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(7ac9188be56525eeb1a6009af490772c70396df024ca3529a87c5e5b5fef8512)",
+   "garde_mur_par_texte": "300"
+  }
+ },
+ "textes": 600,
+ "M2": {
+  "fr": {
+   "textes": 300,
+   "mesures_completes_dans_les_deux_passes": 296,
+   "codes_hors_sans_suffisante_compares": 71161,
+   "interrompus_ou_en_erreur_H": [
+    {
+     "texte": [
+      "fr",
+      42,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      70,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      126,
+      "negatif"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      200,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    }
+   ],
+   "interrompus_ou_en_erreur_R": [
+    {
+     "texte": [
+      "fr",
+      42,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      70,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      126,
+      "negatif"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    },
+    {
+     "texte": [
+      "fr",
+      200,
+      "indetermine"
+     ],
+     "statut": "interrompu",
+     "cause": "mur"
+    }
+   ],
+   "interrompus_dans_H_seulement": [],
+   "interrompus_dans_R_seulement": [],
+   "changements_de_statut_de_code": [],
+   "nb_textes_avec_changement_de_statut_de_code": 0,
+   "nb_changements_de_statut_de_code": 0,
+   "textes_aux_comptes_differents": [],
+   "textes_a_visee_differente": [],
+   "textes_a_codes_incomplets_differents": [],
+   "nb_textes_a_codes_incomplets_differents": 0,
+   "textes_avec_codes_incomplets_H": 0,
+   "textes_avec_codes_incomplets_R": 0
+  },
+  "en": {
+   "textes": 300,
+   "mesures_completes_dans_les_deux_passes": 300,
+   "codes_hors_sans_suffisante_compares": 19031,
+   "interrompus_ou_en_erreur_H": [],
+   "interrompus_ou_en_erreur_R": [],
+   "interrompus_dans_H_seulement": [],
+   "interrompus_dans_R_seulement": [],
+   "changements_de_statut_de_code": [],
+   "nb_textes_avec_changement_de_statut_de_code": 0,
+   "nb_changements_de_statut_de_code": 0,
+   "textes_aux_comptes_differents": [],
+   "textes_a_visee_differente": [],
+   "textes_a_codes_incomplets_differents": [],
+   "nb_textes_a_codes_incomplets_differents": 0,
+   "textes_avec_codes_incomplets_H": 0,
+   "textes_avec_codes_incomplets_R": 0
+  }
+ },
+ "M4": {
+  "fr": {
+   "H": {
+    "positif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 256.93,
+      "p50": 263,
+      "p90": 358,
+      "max": 524,
+      "somme": 25693
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_visee": {
+      "absent": 71,
+      "conditionnel": 12,
+      "sans_suffisante": 17
+     },
+     "codes_conditionnels": 25693,
+     "codes_etablis": 0
+    },
+    "negatif": {
+     "mesures_completes": 99,
+     "codes_conclus": {
+      "n": 99,
+      "moyenne": 242.5556,
+      "p50": 243,
+      "p90": 344,
+      "max": 494,
+      "somme": 24013
+     },
+     "notation_visee_conclue": 4,
+     "statut_de_la_visee": {
+      "absent": 80,
+      "conditionnel": 4,
+      "sans_suffisante": 15
+     },
+     "codes_conditionnels": 24013,
+     "codes_etablis": 0
+    },
+    "indetermine": {
+     "mesures_completes": 97,
+     "codes_conclus": {
+      "n": 97,
+      "moyenne": 213.2784,
+      "p50": 193,
+      "p90": 334,
+      "max": 506,
+      "somme": 20688
+     },
+     "notation_visee_conclue": 3,
+     "statut_de_la_visee": {
+      "absent": 82,
+      "conditionnel": 3,
+      "sans_suffisante": 12
+     },
+     "codes_conditionnels": 20688,
+     "codes_etablis": 0
+    },
+    "codes_conclus_tous_textes": 70394,
+    "notations_visees_concluses_des_textes_positifs": 12
+   },
+   "R": {
+    "positif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 256.93,
+      "p50": 263,
+      "p90": 358,
+      "max": 524,
+      "somme": 25693
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_visee": {
+      "absent": 71,
+      "conditionnel": 12,
+      "sans_suffisante": 17
+     },
+     "codes_conditionnels": 25693,
+     "codes_etablis": 0
+    },
+    "negatif": {
+     "mesures_completes": 99,
+     "codes_conclus": {
+      "n": 99,
+      "moyenne": 242.5556,
+      "p50": 243,
+      "p90": 344,
+      "max": 494,
+      "somme": 24013
+     },
+     "notation_visee_conclue": 4,
+     "statut_de_la_visee": {
+      "absent": 80,
+      "conditionnel": 4,
+      "sans_suffisante": 15
+     },
+     "codes_conditionnels": 24013,
+     "codes_etablis": 0
+    },
+    "indetermine": {
+     "mesures_completes": 97,
+     "codes_conclus": {
+      "n": 97,
+      "moyenne": 213.2784,
+      "p50": 193,
+      "p90": 334,
+      "max": 506,
+      "somme": 20688
+     },
+     "notation_visee_conclue": 3,
+     "statut_de_la_visee": {
+      "absent": 82,
+      "conditionnel": 3,
+      "sans_suffisante": 12
+     },
+     "codes_conditionnels": 20688,
+     "codes_etablis": 0
+    },
+    "codes_conclus_tous_textes": 70394,
+    "notations_visees_concluses_des_textes_positifs": 12
+   }
+  },
+  "en": {
+   "H": {
+    "positif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 69.58,
+      "p50": 69,
+      "p90": 105,
+      "max": 137,
+      "somme": 6958
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_visee": {
+      "absent": 73,
+      "conditionnel": 12,
+      "sans_suffisante": 15
+     },
+     "codes_conditionnels": 6958,
+     "codes_etablis": 0
+    },
+    "negatif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 64.15,
+      "p50": 65,
+      "p90": 97,
+      "max": 136,
+      "somme": 6415
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_visee": {
+      "absent": 90,
+      "conditionnel": 1,
+      "sans_suffisante": 9
+     },
+     "codes_conditionnels": 6415,
+     "codes_etablis": 0
+    },
+    "indetermine": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 53.41,
+      "p50": 51,
+      "p90": 82,
+      "max": 121,
+      "somme": 5341
+     },
+     "notation_visee_conclue": 2,
+     "statut_de_la_visee": {
+      "absent": 89,
+      "sans_suffisante": 9,
+      "conditionnel": 2
+     },
+     "codes_conditionnels": 5341,
+     "codes_etablis": 0
+    },
+    "codes_conclus_tous_textes": 18714,
+    "notations_visees_concluses_des_textes_positifs": 12
+   },
+   "R": {
+    "positif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 69.58,
+      "p50": 69,
+      "p90": 105,
+      "max": 137,
+      "somme": 6958
+     },
+     "notation_visee_conclue": 12,
+     "statut_de_la_visee": {
+      "absent": 73,
+      "conditionnel": 12,
+      "sans_suffisante": 15
+     },
+     "codes_conditionnels": 6958,
+     "codes_etablis": 0
+    },
+    "negatif": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 64.15,
+      "p50": 65,
+      "p90": 97,
+      "max": 136,
+      "somme": 6415
+     },
+     "notation_visee_conclue": 1,
+     "statut_de_la_visee": {
+      "absent": 90,
+      "conditionnel": 1,
+      "sans_suffisante": 9
+     },
+     "codes_conditionnels": 6415,
+     "codes_etablis": 0
+    },
+    "indetermine": {
+     "mesures_completes": 100,
+     "codes_conclus": {
+      "n": 100,
+      "moyenne": 53.41,
+      "p50": 51,
+      "p90": 82,
+      "max": 121,
+      "somme": 5341
+     },
+     "notation_visee_conclue": 2,
+     "statut_de_la_visee": {
+      "absent": 89,
+      "sans_suffisante": 9,
+      "conditionnel": 2
+     },
+     "codes_conditionnels": 5341,
+     "codes_etablis": 0
+    },
+    "codes_conclus_tous_textes": 18714,
+    "notations_visees_concluses_des_textes_positifs": 12
+   }
+  }
+ },
+ "M4_visees_conservees": {
+  "fr": {
+   "textes_positifs_a_visee_conclue_H": 12,
+   "dont_conclue_aussi_dans_R": 12
+  },
+  "en": {
+   "textes_positifs_a_visee_conclue_H": 12,
+   "dont_conclue_aussi_dans_R": 12
+  }
+ },
+ "M4_note": "(i) la qualité des preuves sélectionnées (M1, M3) est ce que la politique vise ; (ii) la pertinence des codes est ce qu'elle ne change pas, par construction (proposition 3). Une amélioration de (i) n'est jamais présentée comme une amélioration de (ii) ; un écart de (ii) viendrait d'un effet opérationnel (M2, M5) et serait expliqué un par un.",
+ "M1_a_b": {
+  "fr": {
+   "H": {
+    "codes_conditionnels": 70394,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 9250,
+      "premiere/aucun_absurde": 17770,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 16090,
+      "premiere/avec_sens_chemin_tous_plausibles": 6250,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 7930,
+      "toutes/aucun_absurde": 28402,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 26167,
+      "toutes/avec_sens_chemin_tous_plausibles": 10579,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 12814,
+      "premiere/part_tous_plausibles": 0.1127,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.091,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2342,
+      "toutes/part_tous_plausibles": 0.1151,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.097,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2399
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 60646,
+      "premiere/aucun_absurde": 61936,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 60256,
+      "premiere/avec_sens_chemin_tous_plausibles": 58063,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 59743,
+      "toutes/aucun_absurde": 96749,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 94514,
+      "toutes/avec_sens_chemin_tous_plausibles": 91310,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 93545,
+      "premiere/part_tous_plausibles": 0.8487,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.845,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8769,
+      "toutes/part_tous_plausibles": 0.8404,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8372,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8665
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16482,
+      "premiere/aucun_absurde": 32530,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 30850,
+      "premiere/avec_sens_chemin_tous_plausibles": 12240,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 13920,
+      "toutes/aucun_absurde": 50316,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 48081,
+      "toutes/avec_sens_chemin_tous_plausibles": 19215,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 21450,
+      "premiere/part_tous_plausibles": 0.1977,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1781,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.449,
+      "toutes/part_tous_plausibles": 0.1927,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1762,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4408
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16317,
+      "premiere/aucun_absurde": 32530,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 30850,
+      "premiere/avec_sens_chemin_tous_plausibles": 12095,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 13775,
+      "toutes/aucun_absurde": 50316,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 48081,
+      "toutes/avec_sens_chemin_tous_plausibles": 19036,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 21271,
+      "premiere/part_tous_plausibles": 0.1957,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.176,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.449,
+      "toutes/part_tous_plausibles": 0.1911,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1745,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4408
+     }
+    }
+   },
+   "R": {
+    "codes_conditionnels": 70394,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 10572,
+      "premiere/aucun_absurde": 19035,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 17355,
+      "premiere/avec_sens_chemin_tous_plausibles": 7242,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 8922,
+      "toutes/aucun_absurde": 30166,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 27931,
+      "toutes/avec_sens_chemin_tous_plausibles": 12119,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 14354,
+      "premiere/part_tous_plausibles": 0.1267,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1054,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2526,
+      "toutes/part_tous_plausibles": 0.129,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1111,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2561
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 61120,
+      "premiere/aucun_absurde": 62703,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 61023,
+      "premiere/avec_sens_chemin_tous_plausibles": 58734,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 60414,
+      "toutes/aucun_absurde": 98261,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 96026,
+      "toutes/avec_sens_chemin_tous_plausibles": 92752,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 94987,
+      "premiere/part_tous_plausibles": 0.8582,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8548,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8881,
+      "toutes/part_tous_plausibles": 0.8534,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8504,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8804
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 20851,
+      "premiere/aucun_absurde": 35936,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 34256,
+      "premiere/avec_sens_chemin_tous_plausibles": 15893,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 17573,
+      "toutes/aucun_absurde": 55834,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 53599,
+      "toutes/avec_sens_chemin_tous_plausibles": 24767,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 27002,
+      "premiere/part_tous_plausibles": 0.2496,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2313,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4985,
+      "toutes/part_tous_plausibles": 0.2426,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2271,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4914
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 20595,
+      "premiere/aucun_absurde": 35936,
+      "premiere/avec_sens_chemin": 68714,
+      "premiere/avec_sens_chemin_aucun_absurde": 34256,
+      "premiere/avec_sens_chemin_tous_plausibles": 15659,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 17339,
+      "toutes/aucun_absurde": 55834,
+      "toutes/avec_sens_chemin": 109070,
+      "toutes/avec_sens_chemin_aucun_absurde": 53599,
+      "toutes/avec_sens_chemin_tous_plausibles": 24491,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 26726,
+      "premiere/part_tous_plausibles": 0.2463,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2279,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4985,
+      "toutes/part_tous_plausibles": 0.2401,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2245,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4914
+     }
+    }
+   }
+  },
+  "en": {
+   "H": {
+    "codes_conditionnels": 18714,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4071,
+      "premiere/aucun_absurde": 10729,
+      "premiere/avec_sens_chemin": 16398,
+      "premiere/avec_sens_chemin_aucun_absurde": 8413,
+      "premiere/avec_sens_chemin_tous_plausibles": 3098,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5414,
+      "toutes/aucun_absurde": 14823,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 11934,
+      "toutes/avec_sens_chemin_tous_plausibles": 4673,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7562,
+      "premiere/part_tous_plausibles": 0.2893,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1889,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5131,
+      "toutes/part_tous_plausibles": 0.2927,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5202
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16643,
+      "premiere/aucun_absurde": 18714,
+      "premiere/avec_sens_chemin": 16398,
+      "premiere/avec_sens_chemin_aucun_absurde": 16398,
+      "premiere/avec_sens_chemin_tous_plausibles": 16398,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 18714,
+      "toutes/aucun_absurde": 25832,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 22943,
+      "toutes/avec_sens_chemin_tous_plausibles": 22943,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 25832,
+      "premiere/part_tous_plausibles": 1.0,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_tous_plausibles": 1.0,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4071,
+      "premiere/aucun_absurde": 10729,
+      "premiere/avec_sens_chemin": 16398,
+      "premiere/avec_sens_chemin_aucun_absurde": 8413,
+      "premiere/avec_sens_chemin_tous_plausibles": 3098,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5414,
+      "toutes/aucun_absurde": 14823,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 11934,
+      "toutes/avec_sens_chemin_tous_plausibles": 4673,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7562,
+      "premiere/part_tous_plausibles": 0.2893,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1889,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5131,
+      "toutes/part_tous_plausibles": 0.2927,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5202
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4071,
+      "premiere/aucun_absurde": 10729,
+      "premiere/avec_sens_chemin": 16398,
+      "premiere/avec_sens_chemin_aucun_absurde": 8413,
+      "premiere/avec_sens_chemin_tous_plausibles": 3098,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5414,
+      "toutes/aucun_absurde": 14823,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 11934,
+      "toutes/avec_sens_chemin_tous_plausibles": 4673,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7562,
+      "premiere/part_tous_plausibles": 0.2893,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1889,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5131,
+      "toutes/part_tous_plausibles": 0.2927,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5202
+     }
+    }
+   },
+   "R": {
+    "codes_conditionnels": 18714,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4331,
+      "premiere/aucun_absurde": 10937,
+      "premiere/avec_sens_chemin": 16399,
+      "premiere/avec_sens_chemin_aucun_absurde": 8622,
+      "premiere/avec_sens_chemin_tous_plausibles": 3333,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5648,
+      "toutes/aucun_absurde": 15133,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 12244,
+      "toutes/avec_sens_chemin_tous_plausibles": 5031,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7920,
+      "premiere/part_tous_plausibles": 0.3018,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2032,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5258,
+      "toutes/part_tous_plausibles": 0.3066,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2193,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5337
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16643,
+      "premiere/aucun_absurde": 18714,
+      "premiere/avec_sens_chemin": 16399,
+      "premiere/avec_sens_chemin_aucun_absurde": 16399,
+      "premiere/avec_sens_chemin_tous_plausibles": 16399,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 18714,
+      "toutes/aucun_absurde": 25832,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 22943,
+      "toutes/avec_sens_chemin_tous_plausibles": 22943,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 25832,
+      "premiere/part_tous_plausibles": 1.0,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_tous_plausibles": 1.0,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4331,
+      "premiere/aucun_absurde": 10937,
+      "premiere/avec_sens_chemin": 16399,
+      "premiere/avec_sens_chemin_aucun_absurde": 8622,
+      "premiere/avec_sens_chemin_tous_plausibles": 3333,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5648,
+      "toutes/aucun_absurde": 15133,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 12244,
+      "toutes/avec_sens_chemin_tous_plausibles": 5031,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7920,
+      "premiere/part_tous_plausibles": 0.3018,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2032,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5258,
+      "toutes/part_tous_plausibles": 0.3066,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2193,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5337
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 4331,
+      "premiere/aucun_absurde": 10937,
+      "premiere/avec_sens_chemin": 16399,
+      "premiere/avec_sens_chemin_aucun_absurde": 8622,
+      "premiere/avec_sens_chemin_tous_plausibles": 3333,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5648,
+      "toutes/aucun_absurde": 15133,
+      "toutes/avec_sens_chemin": 22943,
+      "toutes/avec_sens_chemin_aucun_absurde": 12244,
+      "toutes/avec_sens_chemin_tous_plausibles": 5031,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7920,
+      "premiere/part_tous_plausibles": 0.3018,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2032,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5258,
+      "toutes/part_tous_plausibles": 0.3066,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2193,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5337
+     }
+    }
+   }
+  }
+ },
+ "M1_a_b_tous_liens_lexicaux": {
+  "fr": {
+   "H": {
+    "codes_conditionnels": 70394,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 9546,
+      "premiere/aucun_absurde": 16507,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 16507,
+      "premiere/avec_sens_chemin_tous_plausibles": 6473,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 6473,
+      "toutes/aucun_absurde": 26722,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 26722,
+      "toutes/avec_sens_chemin_tous_plausibles": 10933,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 10933,
+      "premiere/part_tous_plausibles": 0.092,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.092,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2345,
+      "toutes/part_tous_plausibles": 0.0982,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.0982,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2401
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 60968,
+      "premiere/aucun_absurde": 61609,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 61609,
+      "premiere/avec_sens_chemin_tous_plausibles": 58503,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 58503,
+      "toutes/aucun_absurde": 96229,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 96229,
+      "toutes/avec_sens_chemin_tous_plausibles": 91960,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 91960,
+      "premiere/part_tous_plausibles": 0.8311,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8311,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8752,
+      "toutes/part_tous_plausibles": 0.8262,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8262,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8646
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16608,
+      "premiere/aucun_absurde": 31294,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 31294,
+      "premiere/avec_sens_chemin_tous_plausibles": 12387,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 12387,
+      "toutes/aucun_absurde": 48573,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 48573,
+      "toutes/avec_sens_chemin_tous_plausibles": 19393,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 19393,
+      "premiere/part_tous_plausibles": 0.176,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.176,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4446,
+      "toutes/part_tous_plausibles": 0.1742,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1742,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4364
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 16419,
+      "premiere/aucun_absurde": 31294,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 31294,
+      "premiere/avec_sens_chemin_tous_plausibles": 12221,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 12221,
+      "toutes/aucun_absurde": 48573,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 48573,
+      "toutes/avec_sens_chemin_tous_plausibles": 19193,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 19193,
+      "premiere/part_tous_plausibles": 0.1736,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1736,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4446,
+      "toutes/part_tous_plausibles": 0.1724,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1724,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4364
+     }
+    }
+   },
+   "R": {
+    "codes_conditionnels": 70394,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 11406,
+      "premiere/aucun_absurde": 18404,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 18404,
+      "premiere/avec_sens_chemin_tous_plausibles": 7937,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 7937,
+      "toutes/aucun_absurde": 29254,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 29254,
+      "toutes/avec_sens_chemin_tous_plausibles": 13048,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 13048,
+      "premiere/part_tous_plausibles": 0.1128,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1128,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2614,
+      "toutes/part_tous_plausibles": 0.1172,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.1172,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.2628
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 61658,
+      "premiere/aucun_absurde": 62671,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 62671,
+      "premiere/avec_sens_chemin_tous_plausibles": 59433,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 59433,
+      "toutes/aucun_absurde": 98199,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 98199,
+      "toutes/avec_sens_chemin_tous_plausibles": 93804,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 93804,
+      "premiere/part_tous_plausibles": 0.8443,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8443,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8903,
+      "toutes/part_tous_plausibles": 0.8428,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.8428,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.8823
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 22463,
+      "premiere/aucun_absurde": 35636,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 35636,
+      "premiere/avec_sens_chemin_tous_plausibles": 17426,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 17426,
+      "toutes/aucun_absurde": 55466,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 55466,
+      "toutes/avec_sens_chemin_tous_plausibles": 26820,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 26820,
+      "premiere/part_tous_plausibles": 0.2475,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2475,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5062,
+      "toutes/part_tous_plausibles": 0.241,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.241,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4983
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 22011,
+      "premiere/aucun_absurde": 35636,
+      "premiere/avec_sens_chemin": 70394,
+      "premiere/avec_sens_chemin_aucun_absurde": 35636,
+      "premiere/avec_sens_chemin_tous_plausibles": 17011,
+      "premiere/preuves": 70394,
+      "premiere/tous_plausibles": 17011,
+      "toutes/aucun_absurde": 55466,
+      "toutes/avec_sens_chemin": 111305,
+      "toutes/avec_sens_chemin_aucun_absurde": 55466,
+      "toutes/avec_sens_chemin_tous_plausibles": 26328,
+      "toutes/preuves": 111305,
+      "toutes/tous_plausibles": 26328,
+      "premiere/part_tous_plausibles": 0.2417,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2417,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5062,
+      "toutes/part_tous_plausibles": 0.2365,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2365,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.4983
+     }
+    }
+   }
+  },
+  "en": {
+   "H": {
+    "codes_conditionnels": 18714,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 5028,
+      "premiere/aucun_absurde": 9804,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 9804,
+      "premiere/avec_sens_chemin_tous_plausibles": 4017,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 4017,
+      "toutes/aucun_absurde": 13803,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 13803,
+      "toutes/avec_sens_chemin_tous_plausibles": 5926,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 5926,
+      "premiere/part_tous_plausibles": 0.2147,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2147,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5239,
+      "toutes/part_tous_plausibles": 0.2294,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2294,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5343
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 18714,
+      "premiere/aucun_absurde": 18714,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 18714,
+      "premiere/avec_sens_chemin_tous_plausibles": 18714,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 18714,
+      "toutes/aucun_absurde": 25832,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 25832,
+      "toutes/avec_sens_chemin_tous_plausibles": 25832,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 25832,
+      "premiere/part_tous_plausibles": 1.0,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_tous_plausibles": 1.0,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 5028,
+      "premiere/aucun_absurde": 9804,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 9804,
+      "premiere/avec_sens_chemin_tous_plausibles": 4017,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 4017,
+      "toutes/aucun_absurde": 13803,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 13803,
+      "toutes/avec_sens_chemin_tous_plausibles": 5926,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 5926,
+      "premiere/part_tous_plausibles": 0.2147,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2147,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5239,
+      "toutes/part_tous_plausibles": 0.2294,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2294,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5343
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 5028,
+      "premiere/aucun_absurde": 9804,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 9804,
+      "premiere/avec_sens_chemin_tous_plausibles": 4017,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 4017,
+      "toutes/aucun_absurde": 13803,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 13803,
+      "toutes/avec_sens_chemin_tous_plausibles": 5926,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 5926,
+      "premiere/part_tous_plausibles": 0.2147,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2147,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5239,
+      "toutes/part_tous_plausibles": 0.2294,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2294,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5343
+     }
+    }
+   },
+   "R": {
+    "codes_conditionnels": 18714,
+    "par_regle": {
+     "RG1": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 6622,
+      "premiere/aucun_absurde": 10853,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 10853,
+      "premiere/avec_sens_chemin_tous_plausibles": 5572,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5572,
+      "toutes/aucun_absurde": 15048,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 15048,
+      "toutes/avec_sens_chemin_tous_plausibles": 7844,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7844,
+      "premiere/part_tous_plausibles": 0.2977,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2977,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5799,
+      "toutes/part_tous_plausibles": 0.3037,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.3037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5825
+     },
+     "RG2": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 18714,
+      "premiere/aucun_absurde": 18714,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 18714,
+      "premiere/avec_sens_chemin_tous_plausibles": 18714,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 18714,
+      "toutes/aucun_absurde": 25832,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 25832,
+      "toutes/avec_sens_chemin_tous_plausibles": 25832,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 25832,
+      "premiere/part_tous_plausibles": 1.0,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_tous_plausibles": 1.0,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 1.0,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 1.0
+     },
+     "RG3": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 6622,
+      "premiere/aucun_absurde": 10853,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 10853,
+      "premiere/avec_sens_chemin_tous_plausibles": 5572,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5572,
+      "toutes/aucun_absurde": 15048,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 15048,
+      "toutes/avec_sens_chemin_tous_plausibles": 7844,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7844,
+      "premiere/part_tous_plausibles": 0.2977,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2977,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5799,
+      "toutes/part_tous_plausibles": 0.3037,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.3037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5825
+     },
+     "RG4": {
+      "codes_dont_une_preuve_tous_plausibles_avec_sens_chemin": 6622,
+      "premiere/aucun_absurde": 10853,
+      "premiere/avec_sens_chemin": 18714,
+      "premiere/avec_sens_chemin_aucun_absurde": 10853,
+      "premiere/avec_sens_chemin_tous_plausibles": 5572,
+      "premiere/preuves": 18714,
+      "premiere/tous_plausibles": 5572,
+      "toutes/aucun_absurde": 15048,
+      "toutes/avec_sens_chemin": 25832,
+      "toutes/avec_sens_chemin_aucun_absurde": 15048,
+      "toutes/avec_sens_chemin_tous_plausibles": 7844,
+      "toutes/preuves": 25832,
+      "toutes/tous_plausibles": 7844,
+      "premiere/part_tous_plausibles": 0.2977,
+      "premiere/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.2977,
+      "premiere/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5799,
+      "toutes/part_tous_plausibles": 0.3037,
+      "toutes/part_tous_plausibles_parmi_les_preuves_a_sens_chemin": 0.3037,
+      "toutes/part_aucun_absurde_parmi_les_preuves_a_sens_chemin": 0.5825
+     }
+    }
+   }
+  }
+ },
+ "M1_note": "RG3 est CIRCULAIRE (le rang que la politique minimise) ; RG1, RG2 et RG4 sont les autres règles de l'étude. Population : les codes conditionnels (texte, notation) des textes mesurés complets ; première preuve = la première dans l'ordre du moteur. Ce n'est pas une mesure de la qualité des preuves (cela exige M1 (c), l'annotation à l'aveugle).",
+ "M3": {
+  "fr": {
+   "codes": {
+    "codes_conditionnels_communs": 70394,
+    "solutions_appariees": 110013,
+    "delta_nh_nul": 109954,
+    "solutions_avec_changement_de_temoin": 14465,
+    "liens_changes": 15038,
+    "solutions_a_faits_de_sens_differents": 12223,
+    "codes_avec_au_moins_une_solution_a_temoin_change": 12179
+   },
+   "delta_nh": {
+    "hausses": {
+     "3": 4,
+     "2": 6,
+     "1": 9
+    },
+    "baisses": {
+     "-2": 3,
+     "-1": 35,
+     "-5": 2
+    }
+   },
+   "changements_de_nature_(ensembles)": {},
+   "changements_de_temoin_par_sens_du_rang": {
+    "meilleur_rang": 15038
+   },
+   "changements_de_temoin_par_genre_de_lien": {
+    "chemin": 12464,
+    "couverture": 2574
+   },
+   "liens_H": {
+    "liens_lexicaux": 126383,
+    "liens_chemin": 122015,
+    "liens_avec_un_sens_de_meilleur_rang_a_cout_egal_non_retenu": 15543,
+    "temoins_sans_rang": 18480,
+    "temoins_sans_rang_chemin": 16769,
+    "choix_tranches_par_le_residu_des_egalites": 5177,
+    "liens_couverture": 4368,
+    "temoins_sans_rang_couverture": 1711
+   },
+   "liens_R": {
+    "liens_lexicaux": 126383,
+    "liens_chemin": 122015,
+    "temoins_sans_rang": 16091,
+    "temoins_sans_rang_chemin": 14957,
+    "choix_tranches_par_le_residu_des_egalites": 5678,
+    "liens_couverture": 4368,
+    "temoins_sans_rang_couverture": 1134,
+    "liens_avec_un_sens_de_meilleur_rang_a_cout_egal_non_retenu": 470
+   },
+   "exemples": [
+    {
+     "texte": [
+      "fr",
+      2,
+      "indetermine"
+     ],
+     "code": "25H21411",
+     "sigma": "[v(e_1_1)-e_1_3]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "fr",
+      2,
+      "indetermine"
+     ],
+     "code": "25H223",
+     "sigma": "[v(e_1_3)-e_1_3]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "fr",
+      2,
+      "indetermine"
+     ],
+     "code": "26B1",
+     "sigma": "[v(e_1_1)-e_1_14,v(e_1_3)-e_1_14]",
+     "d_nh": 0,
+     "liens_changes": 2
+    },
+    {
+     "texte": [
+      "fr",
+      2,
+      "indetermine"
+     ],
+     "code": "26F",
+     "sigma": "[v(e_1_4)-e_1_14]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "fr",
+      2,
+      "indetermine"
+     ],
+     "code": "31A2745",
+     "sigma": "[v(e_1_3)-e_1_3,v(v_1_1)-v_2_3]",
+     "d_nh": 0,
+     "liens_changes": 1
+    }
+   ]
+  },
+  "en": {
+   "codes": {
+    "codes_conditionnels_communs": 18714,
+    "solutions_appariees": 25811,
+    "delta_nh_nul": 25799,
+    "solutions_avec_changement_de_temoin": 3142,
+    "liens_changes": 3200,
+    "codes_avec_au_moins_une_solution_a_temoin_change": 2815,
+    "solutions_a_natures_differentes": 1
+   },
+   "delta_nh": {
+    "hausses": {
+     "5": 1,
+     "1": 5,
+     "4": 1
+    },
+    "baisses": {
+     "-1": 4,
+     "-2": 1
+    }
+   },
+   "changements_de_nature_(ensembles)": {
+    "-lecture_sens": 1
+   },
+   "changements_de_temoin_par_sens_du_rang": {
+    "meilleur_rang": 3200
+   },
+   "changements_de_temoin_par_genre_de_lien": {
+    "couverture": 1819,
+    "chemin": 1381
+   },
+   "liens_H": {
+    "liens_lexicaux": 27884,
+    "liens_chemin": 24252,
+    "liens_couverture": 3632,
+    "liens_avec_un_sens_de_meilleur_rang_a_cout_egal_non_retenu": 3283,
+    "temoins_sans_rang": 114,
+    "temoins_sans_rang_couverture": 112,
+    "temoins_sans_rang_chemin": 2
+   },
+   "liens_R": {
+    "liens_lexicaux": 27884,
+    "liens_chemin": 24252,
+    "liens_couverture": 3632,
+    "liens_avec_un_sens_de_meilleur_rang_a_cout_egal_non_retenu": 97,
+    "temoins_sans_rang": 114,
+    "temoins_sans_rang_couverture": 112,
+    "temoins_sans_rang_chemin": 2
+   },
+   "exemples": [
+    {
+     "texte": [
+      "en",
+      1,
+      "indetermine"
+     ],
+     "code": "11Q111",
+     "sigma": "[v(e_1_1)-e_1_2]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "en",
+      1,
+      "indetermine"
+     ],
+     "code": "31A222",
+     "sigma": "[v(e_1_1)-e_1_10]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "en",
+      1,
+      "indetermine"
+     ],
+     "code": "31A2245",
+     "sigma": "[v(e_1_1)-e_1_7]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "en",
+      1,
+      "indetermine"
+     ],
+     "code": "31A25",
+     "sigma": "[v(e_1_7)-e_1_7]",
+     "d_nh": 0,
+     "liens_changes": 1
+    },
+    {
+     "texte": [
+      "en",
+      1,
+      "indetermine"
+     ],
+     "code": "31A251",
+     "sigma": "[v(e_1_7)-e_1_7]",
+     "d_nh": 0,
+     "liens_changes": 1
+    }
+   ]
+  }
+ },
+ "M5": {
+  "fr": {
+   "H": {
+    "textes_mesures": 296,
+    "textes_interrompus_ou_en_erreur": 4,
+    "mur_total_par_texte_s": {
+     "n": 296,
+     "moyenne": 8.0646,
+     "p50": 3.993238925933838,
+     "p90": 10.60177755355835,
+     "max": 296.7798993587494,
+     "somme": 2387.121
+    },
+    "mur_lecture_s": {
+     "n": 296,
+     "moyenne": 0.0014,
+     "p50": 0.0012362003326416016,
+     "p90": 0.002016782760620117,
+     "max": 0.005357027053833008,
+     "somme": 0.4
+    },
+    "mur_codage_s": {
+     "n": 296,
+     "moyenne": 8.0632,
+     "p50": 3.992051362991333,
+     "p90": 10.600343227386475,
+     "max": 296.7773907184601,
+     "somme": 2386.722
+    },
+    "cpu_codage_s": {
+     "n": 296,
+     "moyenne": 7.8919,
+     "p50": 3.8882391610000013,
+     "p90": 10.445638038000197,
+     "max": 295.65083820400014,
+     "somme": 2335.995
+    },
+    "appels_compatibles": {
+     "n": 296,
+     "moyenne": 9781.3243,
+     "p50": 6712,
+     "p90": 20248,
+     "max": 116016,
+     "somme": 2895272
+    },
+    "textes_plus_lents_5": [
+     [
+      296.78,
+      156,
+      "positif"
+     ],
+     [
+      211.66,
+      84,
+      "indetermine"
+     ],
+     [
+      158.11,
+      28,
+      "indetermine"
+     ],
+     [
+      137.46,
+      142,
+      "negatif"
+     ],
+     [
+      58.69,
+      22,
+      "indetermine"
+     ]
+    ]
+   },
+   "R": {
+    "textes_mesures": 296,
+    "textes_interrompus_ou_en_erreur": 4,
+    "mur_total_par_texte_s": {
+     "n": 296,
+     "moyenne": 9.0313,
+     "p50": 4.505300283432007,
+     "p90": 13.001742839813232,
+     "max": 298.1450951099396,
+     "somme": 2673.251
+    },
+    "mur_lecture_s": {
+     "n": 296,
+     "moyenne": 0.0014,
+     "p50": 0.001245737075805664,
+     "p90": 0.0021131038665771484,
+     "max": 0.006548404693603516,
+     "somme": 0.425
+    },
+    "mur_codage_s": {
+     "n": 296,
+     "moyenne": 9.0298,
+     "p50": 4.504338264465332,
+     "p90": 13.000849962234497,
+     "max": 298.14254689216614,
+     "somme": 2672.826
+    },
+    "cpu_codage_s": {
+     "n": 296,
+     "moyenne": 8.4943,
+     "p50": 4.292315192999922,
+     "p90": 11.822395001000018,
+     "max": 297.07190964599977,
+     "somme": 2514.324
+    },
+    "appels_compatibles": {
+     "n": 296,
+     "moyenne": 9727.9865,
+     "p50": 6720,
+     "p90": 20297,
+     "max": 116866,
+     "somme": 2879484
+    },
+    "textes_plus_lents_5": [
+     [
+      298.15,
+      156,
+      "positif"
+     ],
+     [
+      209.72,
+      84,
+      "indetermine"
+     ],
+     [
+      194.42,
+      28,
+      "indetermine"
+     ],
+     [
+      138.86,
+      142,
+      "negatif"
+     ],
+     [
+      58.53,
+      22,
+      "indetermine"
+     ]
+    ]
+   }
+  },
+  "en": {
+   "H": {
+    "textes_mesures": 300,
+    "textes_interrompus_ou_en_erreur": 0,
+    "mur_total_par_texte_s": {
+     "n": 300,
+     "moyenne": 0.9243,
+     "p50": 0.8312468528747559,
+     "p90": 1.4661550521850586,
+     "max": 4.845259666442871,
+     "somme": 277.286
+    },
+    "mur_lecture_s": {
+     "n": 300,
+     "moyenne": 0.0034,
+     "p50": 0.0012462139129638672,
+     "p90": 0.004021167755126953,
+     "max": 0.485851526260376,
+     "somme": 1.018
+    },
+    "mur_codage_s": {
+     "n": 300,
+     "moyenne": 0.9209,
+     "p50": 0.8304414749145508,
+     "p90": 1.463900089263916,
+     "max": 4.84372878074646,
+     "somme": 276.268
+    },
+    "cpu_codage_s": {
+     "n": 300,
+     "moyenne": 0.7017,
+     "p50": 0.6424300740000035,
+     "p90": 1.0640523020000217,
+     "max": 3.780296539999995,
+     "somme": 210.516
+    },
+    "appels_compatibles": {
+     "n": 300,
+     "moyenne": 1157.58,
+     "p50": 949,
+     "p90": 2266,
+     "max": 7078,
+     "somme": 347274
+    },
+    "textes_plus_lents_5": [
+     [
+      4.85,
+      185,
+      "negatif"
+     ],
+     [
+      2.37,
+      43,
+      "negatif"
+     ],
+     [
+      2.26,
+      43,
+      "positif"
+     ],
+     [
+      2.26,
+      1,
+      "positif"
+     ],
+     [
+      2.21,
+      165,
+      "positif"
+     ]
+    ]
+   },
+   "R": {
+    "textes_mesures": 300,
+    "textes_interrompus_ou_en_erreur": 0,
+    "mur_total_par_texte_s": {
+     "n": 300,
+     "moyenne": 0.8764,
+     "p50": 0.7836589813232422,
+     "p90": 1.4173402786254883,
+     "max": 5.131330490112305,
+     "somme": 262.926
+    },
+    "mur_lecture_s": {
+     "n": 300,
+     "moyenne": 0.0026,
+     "p50": 0.0012307167053222656,
+     "p90": 0.002227783203125,
+     "max": 0.3367617130279541,
+     "somme": 0.786
+    },
+    "mur_codage_s": {
+     "n": 300,
+     "moyenne": 0.8738,
+     "p50": 0.7814979553222656,
+     "p90": 1.415945053100586,
+     "max": 5.127255439758301,
+     "somme": 262.14
+    },
+    "cpu_codage_s": {
+     "n": 300,
+     "moyenne": 0.7749,
+     "p50": 0.7160549259999982,
+     "p90": 1.1835601760000003,
+     "max": 3.7211241260000065,
+     "somme": 232.462
+    },
+    "appels_compatibles": {
+     "n": 300,
+     "moyenne": 1141.5,
+     "p50": 935,
+     "p90": 2213,
+     "max": 6802,
+     "somme": 342450
+    },
+    "textes_plus_lents_5": [
+     [
+      5.13,
+      185,
+      "negatif"
+     ],
+     [
+      2.66,
+      165,
+      "positif"
+     ],
+     [
+      2.36,
+      181,
+      "positif"
+     ],
+     [
+      2.28,
+      161,
+      "positif"
+     ],
+     [
+      2.2,
+      155,
+      "positif"
+     ]
+    ]
+   }
+  }
+ },
+ "M5_passes": {
+  "H": {
+   "mur_traitement": 3886.581519126892,
+   "cpu_total": 3821.052566194,
+   "pic_rss_ko": 4320020,
+   "chargement": {
+    "base_et_k_cpu": 84.580955814,
+    "base_et_k_mur": 103.93341493606567,
+    "index_cpu": 1.064693387999995,
+    "index_mur": 1.7606542110443115,
+    "rss_apres_index_ko": 2547792,
+    "rss_apres_k_ko": 2546048
+   },
+   "analyses": [
+    {
+     "cpu_prolog": 0.12090395799999953,
+     "langue": "en",
+     "mur": 4.677173614501953,
+     "textes": 300
+    },
+    {
+     "cpu_prolog": 0.13613929699999971,
+     "langue": "fr",
+     "mur": 4.383747577667236,
+     "textes": 300
+    }
+   ]
+  },
+  "R": {
+   "mur_traitement": 4160.016198158264,
+   "cpu_total": 4013.942532997,
+   "pic_rss_ko": 4353448,
+   "chargement": {
+    "base_et_k_cpu": 86.013357204,
+    "base_et_k_mur": 104.5613522529602,
+    "index_cpu": 1.3437583139999987,
+    "index_mur": 1.3684308528900146,
+    "rss_apres_index_ko": 2547716,
+    "rss_apres_k_ko": 2545968
+   },
+   "analyses": [
+    {
+     "cpu_prolog": 0.13358836800000518,
+     "langue": "en",
+     "mur": 3.7602953910827637,
+     "textes": 300
+    },
+    {
+     "cpu_prolog": 0.15143546299998434,
+     "langue": "fr",
+     "mur": 7.088721990585327,
+     "textes": 300
+    }
+   ]
+  }
+ }
+}

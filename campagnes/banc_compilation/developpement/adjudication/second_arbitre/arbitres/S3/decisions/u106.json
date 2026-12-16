@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11P110",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u106.json",
+    "empreinte": "34e3086f5433a404f960339e3c9816a59d93a894174a0d5b061c6781af684469"
+  },
+  "fiches": {
+    "X": "paquets/u106/fiche_X.json",
+    "Y": "paquets/u106/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "mots de l'union : « Église (ou de la Religion) »",
+      "valeur_Y": "mots : « l'Église (ou de la Religion) »",
+      "valeur_premiere": "mots de l'union : « l'Église (ou de la Religion) »",
+      "decision": "mots de l'union : « l'Église (ou de la Religion) », l'étendue du D1",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« triomphe de l'Église (ou de la Religion) »"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 indéterminé pour X). Φ est identique ; seuls les mots de l'union diffèrent, par l'article. Le 5.13 ne fixe pas les mots à la lettre ; les mots de Y couvrent toute l'étendue du D1, ce qui rend le contrôle R-F1 décidable. Désaccord de forme.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u106.json",
+  "regles_creees": []
+}

@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d532922d",
+  "notation": "71G",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "story of Saul",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (Saul) après un nom qui n'est pas un nom d'action : D4 (3.7)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "enfants",
+     "citation": "71G1",
+     "notation": "« Saul chosen as king (1 Samuel 9-12) » : « story » est un mot de rubrique (4.9), qui se lirait aussi en theme (L1)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71",
+   "mots": "Old Testament",
+   "description": "le parent : l'Ancien Testament ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire de Saül (le récit lié à Saül)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:story",
+      "marque": "difference",
+      "mots": "story"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SAUL",
+      "marque": "difference",
+      "mots": "Saul"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), story), nom(v(y), ['SAUL']), relation(v(x), of, v(y)), distincts(v(x), v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« of » + figure après « story » : D4 par la lettre du guide, Φ à la possession. Mais « story » est un mot de rubrique (4.9) et une lecture theme (sujet Saul, L1, non représentable) est aussi défendable : le guide ne règle pas « story of X » hors tiret. Aucune sœur ne partage « story of »."
+}

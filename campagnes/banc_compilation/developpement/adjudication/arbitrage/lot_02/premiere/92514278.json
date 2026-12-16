@@ -1,0 +1,63 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "92514278", "notation": "11Q611", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["enumeration"],
+      "etendue": "'ex voto', votive image or object",
+      "indices": [
+        {"source": "libelle", "citation": "une virgule entre deux groupes nominaux ; aucune des trois sources du 3.2 ne montre des synonymes (pas de mots-clés ; l'autre langue garde les termes ; ni « i.e. » ni « or » entre eux)"},
+        {"source": "autre_langue", "citation": "« 'ex-voto', image votive ou objet votif »"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["variante_alternative"],
+      "etendue": "image or object",
+      "precisions": {"variante_alternative": ["alternative_explicite"]},
+      "indices": [
+        {"source": "libelle", "citation": "« or » entre deux noms de même niveau (3.2)"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": ["ellipse"],
+      "etendue": "object",
+      "precisions": {"ellipse": ["tete_seule"]},
+      "restitution": "'ex voto', votive image or votive object",
+      "indices": [
+        {"source": "autre_langue", "citation": "« image votive ou objet votif » : l'adjectif porte sur les deux termes"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11Q61", "mots": "giving", "description": "l'acte de placer un ex-voto, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un ex-voto, une image votive ou un objet votif",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": {"union": ["lex:ex_voto", "lex:votive_image", "lex:votive_object"]}, "marque": "non_distinctif", "mots": "'ex voto', votive image or object"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), ex_voto), type(v(x), votive_image), type(v(x), votive_object)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D1 (la virgule : énumération faute de source de synonymes ; « or » : alternative explicite) et un D13 tete_seule (« votive » porte sur « object » : l'autre langue). Même Φ : un référent, union des trois termes, composés (5.2). Les guillemets de 'ex voto' signalent un terme, sans sens non littéral à déclarer : lex:ex_voto. Le parent « giving an 'ex voto' » implique l'objet : tout est non distinctif (aucune sœur) ; seul l'acte du parent n'est pas redit."
+}

@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fedfa01a",
+  "notation": "43C715",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "jeux de doigts et de poings",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« finger and fist games » : deux termes aussi"
+    },
+    {
+     "source": "enfants",
+     "citation": "43C7154 « jeux de doigts » : les espèces se déclinent séparément",
+     "notation": "43C7154"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« doigt », « poing » : mots-clés séparés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "de poings",
+   "precisions": {
+    "ellipse": [
+     "tete_elidee"
+    ]
+   },
+   "restitution": "jeux de doigts et jeux de poings",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de poings » n'a pas sa tête « jeux », reprise du premier terme"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C71",
+   "mots": "games without play material",
+   "description": "les jeux sont sans objets ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des jeux de doigts ou des jeux de poings",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:jeu_de_doigts",
+        "lex:jeu_de_poings"
+       ]
+      },
+      "marque": "difference",
+      "mots": "jeux de doigts et de poings"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), jeu_de_doigts), type(v(x1), jeu_de_poings)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication : D1 énumération sur « jeux de doigts et de poings » (étendue de la fiche 45C14), D13 sur « de poings », tête élidée ; Φ est l'union des termes restitués (5.2). Sorte entite : un pluriel (5.13). Le parent « jeux sans objets » n'implique pas les termes : différence."
+}

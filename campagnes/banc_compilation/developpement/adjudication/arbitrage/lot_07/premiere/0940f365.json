@@ -1,0 +1,79 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0940f365",
+    "notation": "47H521",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "47H52",
+      "mots": "imprimer les tissus",
+      "description": "le cadre de l'impression des tissus, que le libellé ne reprend pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'action de peindre un tissu",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:peinture",
+            "marque": "difference",
+            "mots": "peinture"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:tissu",
+            "marque": "non_distinctif",
+            "mots": "tissu"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "sur"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), peinture), type(v(t), tissu), role(v(e), patient, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un tableau (objet peint) posé sur un tissu",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« imprimer les tissus » : une action faite sur le tissu, non un objet",
+          "notation": "47H52"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« painting of cloth » : le tissu est l'objet de l'action de peindre"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : « peinture » n'est pas un mot de genre de la liste du 4.1. Nom d'action : un événement (5.6). Le complément « sur tissu » est rendu en anglais par l'objet du nom d'action (« of cloth ») : rôle patient (5.6, R-20 par analogie), non une relation de lieu. Le tissu est dans le parent : non distinctif."
+}

@@ -1,0 +1,681 @@
+[
+ {
+  "id": "2d792b59",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "mot outil à (aux = à + les), complément de caractère"
+ },
+ {
+  "id": "520c64ca",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "marge = marge de garantie en finance; ici marge d'une page"
+ },
+ {
+  "id": "e6cb0a49",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "petit = de faible dimension, fragment trop petit"
+ },
+ {
+  "id": "06289628",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "se tenir debout = se maintenir dans une posture"
+ },
+ {
+  "id": "a83ff9f9",
+  "e1": "non",
+  "justification": "recevoir ne signifie pas devenir/développer un trait physique"
+ },
+ {
+  "id": "a5b1896c",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "image comme transformation (réflexion) en mathématiques douteux pour image; ici portrait/représentation"
+ },
+ {
+  "id": "24a5d4f7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "lieu = endroit, place; le lieu du décor"
+ },
+ {
+  "id": "647b25ce",
+  "e1": "non",
+  "justification": "manche n'est pas un appareil radio/télé"
+ },
+ {
+  "id": "bbd67789",
+  "e1": "non",
+  "justification": "couleur n'a pas le sens de lancer de baseball"
+ },
+ {
+  "id": "8e8a76c0",
+  "e1": "non",
+  "justification": "étendre ne signifie pas durer/persister"
+ },
+ {
+  "id": "8aeaed5c",
+  "e1": "non",
+  "justification": "chaîne n'est pas une liaison chimique (liaison, pas chaîne)"
+ },
+ {
+  "id": "6d30ff78",
+  "e1": "non",
+  "justification": "tonneau n'est pas un roulement de tambour"
+ },
+ {
+  "id": "291eb5d4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "centre d'une formation militaire existe; ici centre d'un cimetière"
+ },
+ {
+  "id": "7d940fd6",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "bâton de bois sur lequel on s'appuie"
+ },
+ {
+  "id": "41081a7d",
+  "e1": "non",
+  "justification": "couleur n'est pas une bouffée de chaleur"
+ },
+ {
+  "id": "6c20c8fb",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "indiquer = être le signe de, signaler"
+ },
+ {
+  "id": "368e5e1e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "cavalier = soldat à cheval; convoi, armée ennemie"
+ },
+ {
+  "id": "c1c8ddb8",
+  "e1": "non",
+  "justification": "image n'est pas une icône d'interface informatique"
+ },
+ {
+  "id": "3b37f728",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "jouer un rôle existe; ici jouer d'un instrument"
+ },
+ {
+  "id": "115c52ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir une réunion existe; ici tenir un rouleau en main"
+ },
+ {
+  "id": "ee58505b",
+  "e1": "non",
+  "justification": "reposer ne signifie pas qualifier/restreindre"
+ },
+ {
+  "id": "c58bd2c6",
+  "e1": "non",
+  "justification": "porte n'a pas le sens de son/sonnerie caractéristique"
+ },
+ {
+  "id": "1c7689fe",
+  "e1": "non",
+  "justification": "tête n'a pas le sens de passe difficile (head en anglais)"
+ },
+ {
+  "id": "d239bfa0",
+  "e1": "non",
+  "justification": "salve = décharge simultanée, pas salutation par gestes/paroles"
+ },
+ {
+  "id": "ee31132b",
+  "e1": "non",
+  "justification": "bureau n'est pas une planche/plaque (board)"
+ },
+ {
+  "id": "e22b7de6",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "cour d'enclos pour animaux douteux (basse-cour); ici cour pavée où l'on joue"
+ },
+ {
+  "id": "d71c1418",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coque = enveloppe/boîtier existe; ici coque de navire (carène), sens distinct"
+ },
+ {
+  "id": "ed7b3db6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "vue = faculté de voir existe; ici en vue = visible"
+ },
+ {
+  "id": "b8db408e",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "vieux/vieille d'une personne âgée"
+ },
+ {
+  "id": "a7ce5bd4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "montrer = exposer au public existe; ici le rouleau représente un orage"
+ },
+ {
+  "id": "2ecaa9ad",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "terrain de jeu existe; ici terrain gazonné non précisé comme terrain de jeu"
+ },
+ {
+  "id": "d5b65c23",
+  "e1": "non",
+  "justification": "bureau n'est pas un meuble de rangement à portes (cabinet)"
+ },
+ {
+  "id": "cb90fcf6",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "main = écriture (de sa main) attestée mais vieillie; ici la main du corps"
+ },
+ {
+  "id": "704a896d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "faire sa coiffure existe; ici faire un portrait"
+ },
+ {
+  "id": "d82c2ad3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "figure = motif ornemental peu sûr; ici personnification allégorique"
+ },
+ {
+  "id": "d8bd89bf",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "sol = plancher existe; ici sol sans précision plancher ou terre"
+ },
+ {
+  "id": "2964db22",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "hors de vue = hors de portée du regard"
+ },
+ {
+  "id": "5826fa5d",
+  "e1": "non",
+  "justification": "arbre n'est pas un terme obscène pour pénis"
+ },
+ {
+  "id": "814c7532",
+  "e1": "non",
+  "justification": "bec n'est pas la propriété d'être pointu"
+ },
+ {
+  "id": "34e030c2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "bourse = somme d'argent existe; ici le sac contenant l'or"
+ },
+ {
+  "id": "bf75e85a",
+  "e1": "non",
+  "justification": "casquette n'est pas une couronne dentaire"
+ },
+ {
+  "id": "89a7674e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cellule de prison existe; ici cellule monastique"
+ },
+ {
+  "id": "6a1d439f",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "tenir causatif (tenir qqn éveillé) douteux; ici se tenir = être debout"
+ },
+ {
+  "id": "76655ad4",
+  "e1": "non",
+  "justification": "corps n'a pas le sens de substance essentielle d'une idée"
+ },
+ {
+  "id": "cd2f6295",
+  "e1": "non",
+  "justification": "milieu n'est pas un centre nerveux"
+ },
+ {
+  "id": "b4e5c0ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir = soutenir un poids existe; ici tenir une feuille en main"
+ },
+ {
+  "id": "5cfd1f4b",
+  "e1": "non",
+  "justification": "champ n'est pas le corps algébrique (field en anglais)"
+ },
+ {
+  "id": "e3b181c5",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "main = aide (donner la main) douteux seule; ici organe"
+ },
+ {
+  "id": "f79ccf06",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "faire = déféquer existe; ici faire une étude"
+ },
+ {
+  "id": "c40e1631",
+  "e1": "non",
+  "justification": "lame n'est pas une unité de volume (gill)"
+ },
+ {
+  "id": "1ff86df0",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "couple = deux êtres de même espèce, ici deux tourterelles"
+ },
+ {
+  "id": "a9d21ae7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "couper = séparer avec un instrument"
+ },
+ {
+  "id": "3af9a143",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "troupeau de fidèles existe; ici troupeaux d'animaux"
+ },
+ {
+  "id": "abb0c37f",
+  "e1": "non",
+  "justification": "lieu n'est pas un espace blanc"
+ },
+ {
+  "id": "156e42f9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe; ici tête du corps"
+ },
+ {
+  "id": "c1cb0368",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "taille = rameaux coupés douteux (taille est l'action); ici tour du corps"
+ },
+ {
+  "id": "322c5e85",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe; ici tête de la guêpe"
+ },
+ {
+  "id": "872c25a3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "vue = vision mentale (vue de l'esprit) douteux; ici champ visuel"
+ },
+ {
+  "id": "fb1093ff",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "image = incarnation typique existe; ici image gravée manquante"
+ },
+ {
+  "id": "c00c5b55",
+  "e1": "non",
+  "justification": "frise n'est pas le bord abstrait d'une surface"
+ },
+ {
+  "id": "60b4c8ce",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "flotter = être entraîné par un courant plausible pour une arche, mais eau calme sans mouvement dit"
+ },
+ {
+  "id": "410b9e0e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "visage = air exprimé par la figure existe; ici le visage organe"
+ },
+ {
+  "id": "d8cb3b4d",
+  "e1": "non",
+  "justification": "lame n'est pas un ruban de passementerie"
+ },
+ {
+  "id": "dc756606",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "se tendre (devenir tendu) douteux pour tendre; ici présenter un objet"
+ },
+ {
+  "id": "cb267172",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "passer = se dérouler existe; ici circuler de main en main"
+ },
+ {
+  "id": "697ebc21",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "canal = voie d'eau artificielle"
+ },
+ {
+  "id": "984f872b",
+  "e1": "non",
+  "justification": "tête n'est pas la face verticale d'un bâtiment"
+ },
+ {
+  "id": "e112def9",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "livre-force rare pour livre; ici objet livre"
+ },
+ {
+  "id": "f1b924d7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "peuple = ensemble de ceux qui forment une nation, ici le peuple d'Israël"
+ },
+ {
+  "id": "93f753ab",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "homme = être humain existe; ici homme mâle adulte (pourpoint d'homme)"
+ },
+ {
+  "id": "cc7b298c",
+  "e1": "non",
+  "justification": "lettre n'est pas un caractère génétique"
+ },
+ {
+  "id": "3aa1efc8",
+  "e1": "non",
+  "justification": "jambe n'est pas un mauvais coup de golf"
+ },
+ {
+  "id": "dfe987e2",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "mon homme = compagnon familier, douteux comme petit ami; ici un homme (adulte mâle)"
+ },
+ {
+  "id": "c61e8b14",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "tenir en position existe; se tenir la joue peut être saisir plutôt que maintenir une position"
+ },
+ {
+  "id": "bad58a84",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "naissance = apparition existe; ici tache de naissance (venue au monde)"
+ },
+ {
+  "id": "26f56722",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "Père de l'Église existe; ici père de Barbe"
+ },
+ {
+  "id": "95e46b7e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe; ici tenir une feuille"
+ },
+ {
+  "id": "c4772a42",
+  "e1": "non",
+  "justification": "jugement n'est pas un document d'expertise de valeur"
+ },
+ {
+  "id": "429712b6",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "corps = structure entière d'un être vivant"
+ },
+ {
+  "id": "e2ed23df",
+  "e1": "non",
+  "justification": "tête n'est pas un promontoire (cap)"
+ },
+ {
+  "id": "1e915f84",
+  "e1": "non",
+  "justification": "coup n'est pas du temps disponible"
+ },
+ {
+  "id": "4bb217fb",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "saint = personne d'exceptionnelle sainteté, titre de Jean Baptiste"
+ },
+ {
+  "id": "03ee1c7f",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "femme épouse existe; ici femme nue, sans mariage dit"
+ },
+ {
+  "id": "3f33ad76",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "passer = s'en aller (la douleur passe) possible; ici circuler"
+ },
+ {
+  "id": "700194e5",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "feu = arme à feu (argot) douteux; ici feux de joie"
+ },
+ {
+  "id": "23b4de40",
+  "e1": "non",
+  "justification": "oiseau n'est pas la volaille domestique spécifiée"
+ },
+ {
+  "id": "6c1ccee3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "faire une tête (grimace) possible; ici en tête = en avant"
+ },
+ {
+  "id": "90231df8",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "vue = portée du regard existe; ici vue topographique (représentation)"
+ },
+ {
+  "id": "e8885aff",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "maquereau = proxénète existe; ici poisson"
+ },
+ {
+  "id": "1f46b1e6",
+  "e1": "non",
+  "justification": "champ n'est pas l'ensemble des chevaux d'une course"
+ },
+ {
+  "id": "48546b4c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "visiteur = personne rendant visite existe; ici visiteurs d'une galerie, pas un invité"
+ },
+ {
+  "id": "55773721",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tour = changement de direction existe; ici tour d'un château"
+ },
+ {
+  "id": "e0ca2362",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "plan = projet/schéma existe; ici gros plan photographique"
+ },
+ {
+  "id": "00ad7b74",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coupe de cheveux existe; ici coupe anatomique"
+ },
+ {
+  "id": "7978ced7",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "jeune = qui est au début de la vie"
+ },
+ {
+  "id": "f82c2c8d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "langue = façon de parler existe; ici organe du goût"
+ },
+ {
+  "id": "110e369a",
+  "e1": "non",
+  "justification": "planche n'est pas un point de programme politique"
+ },
+ {
+  "id": "92940d75",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "coup = choc moral existe; ici coups de massue"
+ },
+ {
+  "id": "8021ba51",
+  "e1": "non",
+  "justification": "bras n'est pas un individu/type"
+ },
+ {
+  "id": "59820b6d",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe; ici se tenir derrière lui"
+ },
+ {
+  "id": "c7dcbbf1",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "joues = fesses (familier) douteux; ici joue du visage"
+ },
+ {
+  "id": "6efa1dda",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "tomber sur = advenir à (malheur) douteux avec become of; ici chute"
+ },
+ {
+  "id": "61eeff6e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "cavalier législatif existe; ici cavaliers à cheval"
+ },
+ {
+  "id": "1eb00b4a",
+  "e1": "non",
+  "justification": "reposer ne signifie pas qualifier/restreindre"
+ },
+ {
+  "id": "cc90d4ba",
+  "e1": "non",
+  "justification": "pays n'a pas le sens de plancher"
+ },
+ {
+  "id": "cafab942",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe; ici tenir une plaquette"
+ },
+ {
+  "id": "24226210",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tête d'un muscle existe; ici tête du corps"
+ },
+ {
+  "id": "de3ff2a4",
+  "e1": "non",
+  "justification": "coup n'est pas un pincement"
+ },
+ {
+  "id": "2b78ef0b",
+  "e1": "non",
+  "justification": "plan n'est pas un rabot mécanique"
+ },
+ {
+  "id": "8af48bb1",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "sceptre = bâton symbole d'autorité, ici attribut de la Tragédie"
+ },
+ {
+  "id": "ab0c2efa",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "se séparer (intransitif) existe; ici séparer la lame de la poignée"
+ },
+ {
+  "id": "ba527f0d",
+  "e1": "non",
+  "justification": "recevoir n'est pas engendrer"
+ },
+ {
+  "id": "4f0892f4",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tirer un trait existe; ici tirer une fusée"
+ },
+ {
+  "id": "9f9b55da",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "fond = arrière-plan d'un tableau"
+ },
+ {
+  "id": "ab401ee4",
+  "e1": "non",
+  "justification": "campagne n'est pas le champ de bataille"
+ },
+ {
+  "id": "3f03d10e",
+  "e1": "incertain",
+  "e2": "incertain",
+  "justification": "route comme parcours d'un déplacement; ici chemin routier, rapprochement possible mais pas sûr"
+ },
+ {
+  "id": "d40581c9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "tenir l'alcool existe; ici tenir des pinces"
+ },
+ {
+  "id": "11058068",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "table = meuble à plateau plat, ici table de repas"
+ },
+ {
+  "id": "0aa24220",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "jeunes légumes (crops) peu sûr; ici jeune homme"
+ },
+ {
+  "id": "9c84f763",
+  "e1": "non",
+  "justification": "habit n'a pas le sens usuel de coutume"
+ }
+]

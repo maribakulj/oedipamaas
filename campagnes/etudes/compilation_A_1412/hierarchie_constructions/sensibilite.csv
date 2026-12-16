@@ -1,0 +1,40 @@
+code;nom;E;R;rang_median;rang_min;rang_max;freq_top8;freq_top5
+A1;Aspect « - » d'une personne : événement, rôle, portrait, groupe;0;1;1.0;1;27;0.862;0.828
+L1b;Coordination dans une scène (participants, événements);0;1;3.0;1;10;0.973;0.868
+A3;Personne héritée non liée;0;1;4.0;1;16;0.841;0.619
+P3;Parenthèse : précision lexicale, domaine, glose;0;1;5.0;1;15;0.826;0.58
+W1h;Mot non couvert : composé à trait d'union (lexique);K;0;6.0;1;17;0.691;0.436
+R2;Lecture : complément prépositionnel non rattaché;0;1;7.0;3;17;0.628;0.32
+A2;Contexte ou thème : queue « ~ », « (~ …) », contexte avant « : »;1;2;8.0;1;23;0.505;0.31
+S8;Genre du gabarit sans lien dans K;K;0;9.0;1;24;0.48;0.29
+S1;Sections à lettres doublées (AA, FF, HH…);0;1;11.0;3;22;0.302;0.112
+L1;Coordination de termes de classe (énumération, paire, ellipse);0;2;11.0;1;28;0.29;0.115
+R3;Lecture : relative, participiale, gérondif, subordonnée;0;1;12.0;4;27;0.254;0.036
+A1d;Aspect « - » d'une personne : thème ou période;1;2;13.0;2;34;0.335;0.225
+S7;Nom de gabarit sans traduction française;K;1;14.0;2;27;0.216;0.094
+R1;Lecture : composé nominal, modification nominale;0;1;14.0;3;27;0.116;0.036
+W1a;Mot non couvert : adjectif non lu;0;1;15.0;8;23;0.002;0.0
+L11;Rôles : événement sans participant lu;0;1;16.0;4;28;0.225;0.023
+S2;Gabarit à remplir « (...) » et notations à nom hors index;0;1;17.0;3;29;0.127;0.032
+X1;Lecture en échec (composé à traits d'union, titre cité);0;0;17.5;5;30;0.048;0.001
+P2;Parenthèse : complément prépositionnel;0;1;19.0;11;27;0.0;0.0
+L2;Possession, parenté (possessif);0;1;21.0;15;28;0.0;0.0
+L3;Nombres, quantité, pluralité, groupe;0;1;22.0;8;31;0.001;0.0
+P1;Parenthèse : renvoi (livre, source, numéro);0;0;22.0;6;33;0.011;0.0
+L13;Sujet du genre (« portraits of X »);1;1;23.0;4;31;0.035;0.006
+S6;Subdivision d'une notation à nom (différence non lue);0;2;24.0;5;34;0.028;0.007
+W2;Mot non couvert : nom propre, étiquette douteuse;0;0;24.0;11;32;0.0;0.0
+L5;Exclusion, classe résiduelle, « specific aspects »;1;2;25.0;8;32;0.002;0.0
+R4;Lecture : apposition, prédicat-arguments, autre;0;1;27.0;17;32;0.0;0.0
+W1o;Mot non couvert : nom ou verbe (hors composé);0;1;29.0;10;34;0.0;0.0
+L9;Modalité facultative (« sometimes », « avec ou sans », parenthèses);1;1;30.0;18;34;0.0;0.0
+M;Convention documentaire (« may be attached », « specific aspects »);2;0;31.0;4;39;0.065;0.017
+W4;Mot non couvert : autre;0;1;31.0;25;35;0.0;0.0
+R6;Lecture : nom propre composé;0;0;33.0;27;37;0.0;0.0
+W3;Mot non couvert : adverbe;1;1;33.0;28;36;0.0;0.0
+R5;Lecture : récit à plusieurs événements;1;2;33.5;2;39;0.126;0.044
+S3;Notions abstraites (famille 5, personnifications);2;2;34.0;6;38;0.009;0.0
+S5;Attributs (« attributes of X: … »);1;1;35.0;33;38;0.0;0.0
+L4;Négation propositionnelle;1;2;36.0;32;38;0.0;0.0
+L7;Modalité : antériorité, non affirmé, traditionnel, ancien;1;1;37.0;34;38;0.0;0.0
+L14;Référence textuelle (livre + numéros);1;1;37.0;34;39;0.0;0.0

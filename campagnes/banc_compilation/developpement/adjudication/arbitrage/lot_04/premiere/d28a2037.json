@@ -1,0 +1,108 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d28a2037",
+    "notation": "93A111",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "banquets, feasts",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« banquets, festins » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« air (in the) », « cloud » : aucun des deux termes ; rien ne montre des synonymes (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "93A11",
+      "mots": "(outdoors)",
+      "description": "le banquet en plein air, que le libellé précise sans le redire"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un banquet ou un festin des dieux, dans les airs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:banquet",
+                "lex:feast"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "banquets, feasts"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:god",
+            "marque": "non_distinctif",
+            "mots": "gods"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "feasts of the gods"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:air",
+            "marque": "difference",
+            "mots": "air"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:in",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "on the clouds",
+          "marqueur": "possibly"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([evenement(v(e), banquet), evenement(v(e), feast)]), type(v(g), god), role(v(e), agent, v(g)), type(v(a), air), relation(v(g), in, v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D1 « banquets, feasts » : aucune source de synonymes (3.2), énumération ; une union d'événements. « of the gods » suit un nom d'action à un seul participant : pas de D4 ni de D2 ; les dieux sont agents (5.6). « in the air » : relation de la figure vers le lieu (R-3). « possibly on the clouds » est facultatif (5.9), sans construction. Le banquet des dieux vient du parent ; l'air distingue. Le plein air du parent n'est pas repris tel quel : contexte."
+}

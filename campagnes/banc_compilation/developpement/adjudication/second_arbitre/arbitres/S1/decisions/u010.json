@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF24(WINGED HORSE)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u010.json",
+    "empreinte": "4eb37c9fd3606e0dfb87f5920b7ddab0e044c1cab77298772b0c70168505680e"
+  },
+  "fiches": {
+    "X": "paquets/u010/fiche_X.json",
+    "Y": "paquets/u010/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme d'aspect e5 seul : la propriété hoofed (e6) hors de l'aspect",
+      "valeur_Y": "theme d'aspect e5 seul : la propriété hoofed (e6) hors de l'aspect",
+      "valeur_premiere": "aspect du theme : e5 et la propriété hoofed (e6)",
+      "decision": "aspect du theme : le référent « animals » de Y et la propriété hoofed",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fabulous animals ~ hoofed animals: winged horse » : « hoofed » est un mot de Y"
+        }
+      ],
+      "motif": "4.3, texte explicite : l'aspect d'un theme est fait des éléments de Y ; 5.12 : ces éléments ne valent que dans l'aspect. Hors de l'aspect, « hoofed » devient une condition conjointe sur un référent qui n'existe que dans l'aspect. L'accord contredit ce texte : rouvert (O-9).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u010.json",
+  "regles_creees": []
+}

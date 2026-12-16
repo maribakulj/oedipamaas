@@ -1,0 +1,129 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12A52111",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/0f078999.json",
+    "empreinte": "d70017678347dd88fad73421193226d16b4bf084a7780f435e4532676eae3010"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/0f078999/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/0f078999/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [couvre-chef, grand prêtre]",
+      "valeur_Y": "theme : sujets [couvre-chef]",
+      "valeur_premiere": "theme : sujets [couvre-chef, grand prêtre]",
+      "decision": "les sujets du theme sont les référents de X : le couvre-chef et le grand prêtre",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« couvre chef du grand prêtre ~ religion juive » : X est « couvre chef du grand prêtre »"
+        }
+      ],
+      "motif": "Le 4.3 est explicite : un « ~ » s'écrit par un theme de sujets « les référents de X ». X, à gauche du « ~ », a deux référents, le couvre-chef et le grand prêtre ; Y en omet un.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "type grand_prêtre",
+      "valeur_Y": "type prêtre, propriété grand",
+      "valeur_premiere": "type prêtre, propriété grand",
+      "decision": "« grand prêtre » décomposé : type prêtre, propriété grand",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« high priest » : deux mots"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« head-gear », « chapeau » seuls : aucun mot-clé « grand prêtre »"
+        }
+      ],
+      "motif": "Le 5.2 ne fait un type composé que si une source le montre : l'autre langue dit « high priest » en deux mots, et les mots-clés ne le donnent pas entier. Désaccord de normalisation, tranché par le 5.2 : l'écriture de Y.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "relation du couvre-chef vers le grand prêtre : non_distinctif",
+      "valeur_Y": "relation : difference",
+      "valeur_premiere": "relation : difference",
+      "decision": "relation (e4) : non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« pectoral du grand prêtre ~ religion juive » : la même relation vers le grand prêtre",
+          "notation": "12A52113"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'ephod', écharpe du grand prêtre ~ religion juive »",
+          "notation": "12A52112"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'Urim' et 'Thummim' ~ vêtement du grand prêtre »",
+          "notation": "12A52114"
+        }
+      ],
+      "motif": "Le 6 vaut pour les relations prises avec leurs termes, et son exemple 24C216 marque non distinctive la relation que toutes les sœurs disent avec un terme qui varie (« X and his children »). Ici toutes les sœurs disent « … du grand prêtre » : la relation est non distinctive ; seul le couvre-chef distingue.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "distincts couvre-chef / grand prêtre : non_distinctif",
+      "valeur_Y": "distincts : difference",
+      "valeur_premiere": "distincts : difference",
+      "decision": "distincts (e5) : non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« pectoral du grand prêtre ~ religion juive » : la même relation vers le grand prêtre",
+          "notation": "12A52113"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'ephod', écharpe du grand prêtre ~ religion juive »",
+          "notation": "12A52112"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'Urim' et 'Thummim' ~ vêtement du grand prêtre »",
+          "notation": "12A52114"
+        }
+      ],
+      "motif": "Même raison que pour la relation : le 6 traite les contraintes comme les relations, et l'exemple 24C216 marque la distinction non distinctive quand toutes les sœurs la portent. Toutes les sœurs séparent un objet du grand prêtre.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première marquait la relation et la distinction comme différences ; l'exemple 24C216 du § 6 (relation commune à toutes les sœurs, un terme variant) conduit à les marquer non distinctives, comme X."
+  },
+  "fiche_adjugee": "adjugees/0f078999.json",
+  "regles_creees": []
+}

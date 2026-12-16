@@ -1,0 +1,412 @@
+{
+ "titre": "Feuille d'annotation lexicale, jugement 2b : le sens visé et le mot traduit",
+ "question": "« Le synset visé correspond-il à un sens du mot français pour lequel le mot anglais est une traduction correcte ? »",
+ "regles": [
+  "oui : le sens décrit (lemmes anglais et glose) est le sens du mot français que traduit le mot anglais.",
+  "non : le synset décrit un autre sens du mot anglais, ou un sens voisin, ou une autre catégorie. Donne un motif.",
+  "indecidable : tu ne peux pas trancher après réflexion."
+ ],
+ "motifs_si_non": {
+  "autre_sens_du_mot_anglais": "le synset décrit un autre sens du mot anglais, pas celui qui traduit le mot français",
+  "sens_voisin": "le synset est un sens proche (plus général ou plus précis) de celui qui est traduit",
+  "autre_categorie": "le synset est d'une autre catégorie grammaticale que le mot traduit",
+  "autre_casse": "le synset est celui d'une forme anglaise à autre casse (nom propre, sigle)",
+  "autre": "autre (préciser)"
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, reponse, motif (seulement si reponse vaut non), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "oui | non | indecidable",
+   "motif": "un des codes de motifs_si_non ; absent si la réponse n'est pas non",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "oui",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "fa9e1533",
+   "mot": "jet",
+   "categorie": "nom",
+   "traduction": "throw",
+   "indication_jointe_a_la_traduction": "Action de jeter.",
+   "sens_vise": {
+    "lemmes_en": [
+     "throw",
+     "stroke",
+     "cam stroke"
+    ],
+    "glose_en": "the maximum movement available to a pivoted or reciprocating piece by a cam",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "movement",
+       "motion"
+      ],
+      "glose_en": "a natural event that involves a change in the position or location of something"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7de19a57",
+   "mot": "fermeture Éclair",
+   "categorie": "nom",
+   "traduction": "zip",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "ZIP code",
+     "ZIP",
+     "postcode",
+     "postal code"
+    ],
+    "glose_en": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "code"
+      ],
+      "glose_en": "a coding system used for transmitting messages requiring brevity or secrecy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "6b279bee",
+   "mot": "jour",
+   "categorie": "nom",
+   "traduction": "day",
+   "indication_jointe_a_la_traduction": "Date particulière du calendrier | Jour de la semaine | Période de vingt-quatre heures | Période durant laquelle le soleil apporte sa lumière | Unité de mesure du temps",
+   "sens_vise": {
+    "lemmes_en": [
+     "day"
+    ],
+    "glose_en": "a period of opportunity; \"he deserves his day in court\"; \"every dog has his day\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "opportunity",
+       "chance"
+      ],
+      "glose_en": "a possibility due to a favorable combination of circumstances; \"the holiday gave us the opportunity to visit Washington\"; \"now is your chance\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "2b194bb3",
+   "mot": "requête",
+   "categorie": "nom",
+   "traduction": "exertion",
+   "indication_jointe_a_la_traduction": "Demande écrite ou verbale (sens général)",
+   "sens_vise": {
+    "lemmes_en": [
+     "effort",
+     "elbow grease",
+     "exertion",
+     "travail",
+     "sweat"
+    ],
+    "glose_en": "use of physical or mental energy; hard work; \"he got an A for effort\"; \"they managed only with great exertion\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "labor",
+       "labour",
+       "toil"
+      ],
+      "glose_en": "productive work (especially physical work done for wages); \"his labor did not require a great deal of skill\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "9b90ada9",
+   "mot": "pignouf",
+   "categorie": "nom",
+   "traduction": "oaf",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "lout",
+     "clod",
+     "stumblebum",
+     "goon",
+     "oaf",
+     "lubber",
+     "lummox",
+     "lump",
+     "gawk"
+    ],
+    "glose_en": "an awkward stupid person",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "clumsy person"
+      ],
+      "glose_en": "a person with poor motor coordination"
+     }
+    ]
+   }
+  },
+  {
+   "id": "6be59166",
+   "mot": "antipathie",
+   "categorie": "nom",
+   "traduction": "repugnance",
+   "indication_jointe_a_la_traduction": "Aversion, répugnance naturelle et non raisonnée pour quelqu’un, pour quelque chose",
+   "sens_vise": {
+    "lemmes_en": [
+     "repugnance",
+     "repulsion",
+     "revulsion",
+     "horror"
+    ],
+    "glose_en": "intense aversion",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "disgust"
+      ],
+      "glose_en": "strong feelings of dislike"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c296d928",
+   "mot": "requête",
+   "categorie": "nom",
+   "traduction": "effort",
+   "indication_jointe_a_la_traduction": "Demande écrite ou verbale (sens général)",
+   "sens_vise": {
+    "lemmes_en": [
+     "effort",
+     "elbow grease",
+     "exertion",
+     "travail",
+     "sweat"
+    ],
+    "glose_en": "use of physical or mental energy; hard work; \"he got an A for effort\"; \"they managed only with great exertion\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "labor",
+       "labour",
+       "toil"
+      ],
+      "glose_en": "productive work (especially physical work done for wages); \"his labor did not require a great deal of skill\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "dad4dca1",
+   "mot": "rapidité",
+   "categorie": "nom",
+   "traduction": "quickness",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "mental quickness",
+     "quickness",
+     "quick-wittedness"
+    ],
+    "glose_en": "intelligence as revealed by an ability to give correct responses without delay",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "intelligence"
+      ],
+      "glose_en": "the ability to comprehend; to understand and profit from experience"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3b0ee30c",
+   "mot": "porte",
+   "categorie": "nom",
+   "traduction": "door",
+   "indication_jointe_a_la_traduction": "(Menuiserie) ouverture qui permet le passage dans un mur de maison | Élément qui ferme certains meubles ou certaines constructions servant à divers usages",
+   "sens_vise": {
+    "lemmes_en": [
+     "doorway",
+     "door",
+     "room access",
+     "threshold"
+    ],
+    "glose_en": "the entrance (the space in a wall) through which you enter or leave a room or building; the space that a door can close; \"he stuck his head in the doorway\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "entrance",
+       "entranceway",
+       "entryway",
+       "entry",
+       "entree"
+      ],
+      "glose_en": "something that provides access (to get in or get out); \"they waited at the entrance to the garden\"; \"beggars waited just outside the entryway to the cathedral\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "7d46cc1a",
+   "mot": "chardonneret",
+   "categorie": "nom",
+   "traduction": "goldfinch",
+   "indication_jointe_a_la_traduction": "oiseau passereau",
+   "sens_vise": {
+    "lemmes_en": [
+     "goldfinch",
+     "Carduelis carduelis"
+    ],
+    "glose_en": "small European finch having a crimson face and yellow-and-black wings",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "finch"
+      ],
+      "glose_en": "any of numerous small songbirds with short stout bills adapted for crushing seeds"
+     }
+    ]
+   }
+  },
+  {
+   "id": "3a2d6998",
+   "mot": "vaticinateur",
+   "categorie": "nom",
+   "traduction": "vaticinator",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "prophet",
+     "prophesier",
+     "oracle",
+     "seer",
+     "vaticinator"
+    ],
+    "glose_en": "an authoritative person who divines the future",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "diviner"
+      ],
+      "glose_en": "someone who claims to discover hidden knowledge with the aid of supernatural powers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "089e0043",
+   "mot": "calotte glaciaire",
+   "categorie": "nom",
+   "traduction": "ice cap",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "icecap",
+     "ice cap"
+    ],
+    "glose_en": "a mass of ice and snow that permanently covers a large area of land (e.g., the polar regions or a mountain peak)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "ice mass"
+      ],
+      "glose_en": "a large mass of ice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b6440c79",
+   "mot": "cravache",
+   "categorie": "nom",
+   "traduction": "whip",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "whip",
+     "lash",
+     "whiplash"
+    ],
+    "glose_en": "a quick blow delivered with a whip or whiplike object; \"the whip raised a red welt\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "blow"
+      ],
+      "glose_en": "a powerful stroke with the fist or a weapon; \"a blow on the head\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "39d559c5",
+   "mot": "génie",
+   "categorie": "nom",
+   "traduction": "angel",
+   "indication_jointe_a_la_traduction": "Entité magique bonne ou mauvaise ayant une influence sur la destinée | Personne qui par ses conseils influe sur la vie d’une autre",
+   "sens_vise": {
+    "lemmes_en": [
+     "Angel",
+     "Angel Falls"
+    ],
+    "glose_en": "the highest waterfall; has more than one leap; flow varies seasonally",
+    "hyperonymes": []
+   }
+  },
+  {
+   "id": "36c025d1",
+   "mot": "patrimoine",
+   "categorie": "nom",
+   "traduction": "patrimony",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "birthright",
+     "patrimony"
+    ],
+    "glose_en": "an inheritance coming by right of birth (especially by primogeniture)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "inheritance",
+       "heritage"
+      ],
+      "glose_en": "that which is inherited; a title or property or estate that passes by law to the heir on the death of the owner"
+     }
+    ]
+   }
+  }
+ ]
+}

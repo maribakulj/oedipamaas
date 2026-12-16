@@ -1,0 +1,238 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2f3282c9",
+  "notation": "23G2",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "two seasons",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« two seasons » : un numéral"
+    },
+    {
+     "source": "soeurs",
+     "notation": "23G3",
+     "citation": "« year divided into three seasons » : le numéral fixe le schéma de division de l'année"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "enfants",
+     "notation": "23G21",
+     "citation": "« winter half-year ~ … (year divided into two seasons) » : une image d'un seul semestre relève de la notation, donc les deux saisons ne sont pas toutes exigées"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "year divided into two seasons ~ still lifes of flowers and/or fruits",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ »"
+    },
+    {
+     "source": "parent",
+     "notation": "23G",
+     "citation": "« seasons of the year represented by still lifes … » : le « ~ » est celui du parent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "flowers and/or fruits",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and/or »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "still lifes of flowers and/or fruits",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« still lifes » : mot de genre (4.1)"
+    },
+    {
+     "source": "parent",
+     "notation": "23G",
+     "citation": "« represented by still lifes of flowers and/or fruits » : aucune source n'en fait autre chose qu'un genre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'année divisée en deux saisons (ensemble nommé), traitée sous l'aspect des natures mortes de fleurs et/ou de fruits",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "year",
+      "sorte": "individu",
+      "type": "lex:year"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "seasons",
+      "sorte": "entite",
+      "type": "lex:season"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "divided into",
+      "de": "e1",
+      "relation": "lex:divided_into",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "mots": "still lifes",
+      "genre": "lex:still_life"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "flowers and/or fruits",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:flower",
+        "lex:fruit"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "sujets": [
+       "e5"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L3",
+      "description": "un lien entre l'œuvre et ce qu'elle représente"
+     },
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« two seasons » exige que les deux saisons soient figurées (`cardinalite_figuree`)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "notation": "23G21",
+     "citation": "« winter half-year ~ … (year divided into two seasons) » : l'image d'un seul semestre relève de la notation"
+    },
+    {
+     "source": "soeurs",
+     "notation": "23G3",
+     "citation": "« year divided into three seasons »"
+    }
+   ],
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« two » : `epithete_d_un_ensemble` d'après les enfants (un semestre seul) : le numéral ne donne donc aucun élément nombre, et tout est non distinctif (parent et sœurs partagent le reste). Point discutable, noté. « and/or » : union de types sur un référent."
+}

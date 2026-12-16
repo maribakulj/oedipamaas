@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "44G3191",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/e289368b.json",
+  "empreinte": "c2cfe3759561ee7d7f5cf39eda4b0df10d02788812ffd6501c7fba3643a9ca1c"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/e289368b/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/e289368b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e2 « caution » individu",
+   "valeur_Y": "point de sorte : e2 « caution » concept",
+   "valeur_premiere": "e2 concept",
+   "decision": "e2 individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« mise en liberté sous caution » : un nom au singulier, ni aspect d'un thème, ni contenu d'une parole, ni cause"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier ; concept pour ce qui n'est pas figuré, que le libellé ne marque pas ici (« sous » n'introduit ni cause, ni but, ni parole). [règles : A3-4]",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sorte de « caution » : concept dans la lecture première ; la règle A3-4 donne individu."
+ },
+ "fiche_adjugee": "adjugees/e289368b.json",
+ "regles_creees": []
+}

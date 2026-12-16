@@ -1,0 +1,81 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "09228e2b",
+  "notation": "41C642",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "oeufs, plats d'oeufs",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« oeuf » : un seul des deux termes (« oeufs » au lemme près), aucun autre ; règle de départage 3.2 (2)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« eggs, egg-dishes » garde les deux termes (ne contredit pas, 3.2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« produits laitiers et oeufs » : « oeufs » est l'une des espèces du parent",
+     "notation": "41C64"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41C64",
+   "mots": "produits laitiers et oeufs",
+   "description": "le parent regroupe produits laitiers et œufs ; le libellé ne reprend que les œufs"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des œufs ou des plats d'œufs (même référent, deux noms)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:oeuf",
+        "lex:plat_d_oeuf"
+       ]
+      },
+      "mots": "oeufs, plats d'oeufs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), oeuf), type(v(e1), plat_d_oeuf)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Départage mécanique du 3.2 : le mot-clé « oeuf » seul donne synonymes ; mon sens des mots (œufs et plats d'œufs seraient des espèces distinctes) n'entre pas. Φ identique à l'énumération. Le parent « oeufs » n'implique pas « plats d'oeufs » : différence."
+}

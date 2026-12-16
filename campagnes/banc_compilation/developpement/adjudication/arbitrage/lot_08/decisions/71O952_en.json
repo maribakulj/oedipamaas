@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71O952",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/69b08b97.json",
+    "empreinte": "068b4c8e1bb3d5abafe7356fd154bc396bde99762fd2c4c3de726bf57298705f"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/69b08b97/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/69b08b97/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Tyr : rôle destinataire",
+      "valeur_Y": "Tyr : relation lex:against d'Ézéchiel vers Tyr",
+      "valeur_premiere": "Tyr : rôle patient",
+      "decision": "Tyr, l'adversaire de la prophétie, tient le rôle patient",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Ezekiel prophesies against Tyrus »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« prophéties d'Ézéchiel contre Tyr »"
+        }
+      ],
+      "motif": "R-14 : l'adversaire d'une action (« against X », « contre X ») est un participant, rôle patient, non une relation (Y) ; destinataire (X) n'est pas le rôle d'un adversaire.",
+      "regles": [
+        "R-14"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/69b08b97.json",
+  "regles_creees": []
+}

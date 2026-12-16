@@ -1,0 +1,196 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f065f1a9",
+  "notation": "98C(SULPICIA)8",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98C(SULPICIA)8 : un nom entre parenthèses suivi du suffixe 8"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Sulpicia » : Sulpicia est nommée",
+     "notation": "98C(SULPICIA)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux adjectifs séparés par une virgule, avant « extensions » : les deux qualités s'ajoutent"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« fabuleuses, manifestement légendaires » : de même"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« fable », « legend » dérivent des adjectifs : ils ne servent pas au départage 3.2"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « … extensions ~ person from classical history »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des adjonctions fabuleuses, manifestement légendaires, à l'histoire de Sulpicia, personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SULPICIA",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Sulpicia"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:extension",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "extensions"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:fabulous",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "fabulous"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:legendary",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "legendary"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:clearly",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "clearly"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:history",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e7",
+      "propriete": "lex:classical",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e7",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "id": "e10",
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre l'image et ce que dit « person from classical history »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : la virgule entre deux adjectifs n'est pas un cas du guide (3.12 vise des noms de qualité d'une figure) ; j'ai pris epithetes_coordonnees (les deux propriétés ensemble), une union reste possible. « person from classical history » est le générique de Sulpicia (4.9) : un seul référent. « extensions » n'est pas un mot de rubrique de la liste : référent concept. Orientation du « ~ » par le § 4.3, à confirmer."
+}

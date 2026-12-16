@@ -1,0 +1,196 @@
+[
+ {
+  "lot": "02",
+  "unite": "995a74ff",
+  "notation": "11H(LAMBERT)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([nom(v(e1), ['LAMBERT']), type(v(e1), martyr), et([type(v(e1), 'évêque'), type(v(e1), patron)]), nom(v(e4), ['MAASTRICHT']), relation(v(e1), de, v(e4)), nom(v(e6), ['LIEGE']), relation(v(e1), de, v(e6))])",
+    "q_ref_Y": "et([nom(v(x), ['LAMBERT']), et([type(v(x), martyr), type(v(x), 'évêque'), type(v(x), patron)]), nom(v(y), ['MAASTRICHT']), relation(v(x), de, v(y)), nom(v(z), ['LIEGE']), relation(v(x), de, v(z))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(nom(?e1)=LAMBERT, type(?e1):lex:martyr, et(type(?e1):lex:évêque, type(?e1):lex:patron), nom(?e4)=MAASTRICHT, relation(?e1,?e4):lex:de, nom(?e6)=LIEGE, relation(?e1,?e6):lex:de)",
+    "traduction_Y": "et(nom(?x)=LAMBERT, et(type(?x):lex:martyr, type(?x):lex:évêque, type(?x):lex:patron), nom(?y)=MAASTRICHT, relation(?x,?y):lex:de, nom(?z)=LIEGE, relation(?x,?z):lex:de)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?e1"
+       ],
+       "valeur": "LAMBERT"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:martyr"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:évêque"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:patron"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?e4"
+       ],
+       "valeur": "MAASTRICHT"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e4"
+       ],
+       "type": "lex:de"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?e6"
+       ],
+       "valeur": "LIEGE"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e6"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?x"
+       ],
+       "valeur": "LAMBERT"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:martyr"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:évêque"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:patron"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?y"
+       ],
+       "valeur": "MAASTRICHT"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x",
+        "?y"
+       ],
+       "type": "lex:de"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?z"
+       ],
+       "valeur": "LIEGE"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x",
+        "?z"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e4": "entite",
+     "e6": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite",
+     "y": "entite",
+     "z": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": false,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ }
+]

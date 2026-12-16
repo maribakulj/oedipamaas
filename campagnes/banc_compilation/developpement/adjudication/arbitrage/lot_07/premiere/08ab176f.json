@@ -1,0 +1,156 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "08ab176f",
+    "notation": "47D8(GRINDSTONE)",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "instruments et accessoires",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« tools, aids, implements » : plus de termes, non moins (3.2, règle 1 non remplie)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« meule à aiguiser » : aucun des termes coordonnés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "métiers et industries",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« crafts and industries » : la même coordination"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "instruments et accessoires des métiers et industries : meule à aiguiser",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« instruments, accessoires ~ métiers et industries (avec NOM) » : « meule à aiguiser » remplit la place du nom",
+          "notation": "47D8(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une meule à aiguiser, instrument ou accessoire, traitée sous l'aspect des métiers et industries",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:instrument",
+                "lex:accessoire"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "instruments et accessoires"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:meule_à_aiguiser",
+            "marque": "difference",
+            "mots": "meule à aiguiser"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:métier",
+                "lex:industrie"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "métiers et industries"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "des"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le lien des instruments aux métiers : un « au sujet de » (le « ~ » du parent et de l'anglais)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des instruments liés par « de » à des métiers et industries figurés dans l'image",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« tools, aids, implements ~ crafts and industries: grindstone » : les métiers sont l'aspect (« ~ »), non une chose figurée"
+        },
+        {
+          "source": "parent",
+          "citation": "« instruments, accessoires ~ métiers et industries (avec NOM) » : le même « ~ »",
+          "notation": "47D8(...)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le libellé français remplace le « ~ » du parent et de l'anglais par « des ». Lire « des » comme une relation exigerait des métiers figurés, ce que l'anglais et le parent démentent : j'écris le theme du parent (L1), mots « des », non distinctif comme lui. « meule à aiguiser » : un seul type (mots-clés). Sorte individu (R-4). Pas de D8."
+}

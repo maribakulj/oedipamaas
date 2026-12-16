@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7327abb5",
+    "notation": "12L13(THOR)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "dieu de la guerre et du tonnerre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux fonctions (dieu de la guerre, dieu du tonnerre) coordonnées, en apposition à un seul nom propre « Thor »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« god of war and thunder »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« war » et « thunder », deux mots-clés"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "un seul nom propre : pas deux figures"
+        },
+        {
+          "source": "enfants",
+          "citation": "les enfants sont des aspects de Thor, non des espèces de dieux : pas d'énumération",
+          "notation": "12L13(THOR)1"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "du tonnerre",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "dieu de la guerre et dieu du tonnerre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« du tonnerre » n'a gardé que son complément : la tête « dieu » est élidée"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« god of war and thunder »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "12L13(...)",
+      "mots": "~ dieux, demi-dieux, héros, etc. (religion germanique et scandinave)",
+      "description": "le parent : les représentations (un « ~ ») de dieux, demi-dieux et héros de la religion germanique et scandinave ; le libellé ne les redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Thor, qui est dieu de la guerre et dieu du tonnerre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Thor",
+            "sorte": "individu",
+            "nom": "THOR"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "dieu de la guerre et du tonnerre",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:dieu_de_la_guerre",
+                "lex:dieu_du_tonnerre"
+              ]
+            }
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['THOR']), et([type(v(e1), dieu_de_la_guerre), type(v(e1), dieu_du_tonnerre)])])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Thor, dieu de la guerre ou dieu du tonnerre (un seul des deux suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les deux termes sont en apposition au seul nom de Thor : deux qualités d'une même figure, toutes deux dites"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Thor, god of war and thunder »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après X. « dieu de la guerre et du tonnerre » a la forme de « armes à manche et d'hast » : D1 sur le groupe, D13 tete_elidee sur « du tonnerre », restitution « dieu de la guerre et dieu du tonnerre ». Les deux fonctions sont des qualités d'un seul individu : épithètes coordonnées, conjonction (3.12) ; la lecture disjonctive est écartée. Pas de D8. Tout distingue."
+}

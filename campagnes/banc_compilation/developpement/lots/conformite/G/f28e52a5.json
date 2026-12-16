@@ -1,0 +1,27 @@
+{
+  "id": "f28e52a5",
+  "notation": "11I62(JESUS SIRACH)5",
+  "langue": "fr",
+  "annotateur": "G",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "légendaires/historiques",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (variante_alternative, lecture l1) : disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/G/fiches.json"
+}

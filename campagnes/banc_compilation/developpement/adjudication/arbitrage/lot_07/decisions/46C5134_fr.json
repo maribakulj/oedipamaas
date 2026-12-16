@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "46C5134",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/5086b675.json",
+    "empreinte": "db5ab48b04b5eb4577b7664c7691472b3d4c10ff324c1a33452a2387cc189b5f"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/5086b675/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/5086b675/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de construction pour « un/des »",
+      "valeur_Y": "c3 autre (D1) « un/des »",
+      "valeur_premiere": "D1 autre « un/des »",
+      "decision": "D1 « un/des », fonction autre",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« par un/des bandit(s) » : une barre oblique entre deux mots"
+        }
+      ],
+      "motif": "2.1 : « « / » entre deux mots » est un déclencheur D1 ; aucune fonction de la liste ne décrit une alternative de déterminants : « autre », sans effet sur Φ. Adjudication § 4.2 bis : un déclencheur oublié est une erreur de la fiche qui l'oublie.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait aux voyageurs et aux bandits la sorte individu (R-8) ; X et Y s'accordent sur entite, accord non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/5086b675.json",
+  "regles_creees": []
+}

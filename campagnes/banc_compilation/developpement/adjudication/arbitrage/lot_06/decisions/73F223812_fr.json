@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F223812",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/5b398861.json",
+    "empreinte": "502c3f7baeff693a9acc7fdd52aa537089e186d82eef42319c8f47beac1e17af"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/5b398861/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/5b398861/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts : Paul et l'oreille, l'oreille et Jérôme",
+      "valeur_Y": "distincts : l'oreille et Jérôme seulement",
+      "valeur_premiere": "distincts : l'oreille et Jérôme, Paul et Jérôme",
+      "decision": "distincts : Paul et l'oreille, l'oreille et Jérôme, Paul et Jérôme",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Paul guérissant l'oreille de Jérôme » : deux figures nommées, un verbe non réfléchi, une possession"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre l'agent et le patient d'un verbe non réfléchi (Paul, l'oreille), entre un possesseur et un possédé (l'oreille, Jérôme), et entre deux référents que le libellé présente comme deux figures (Paul, Jérôme). X omet le dernier, Y les deux premiers termes de la liste sauf la possession.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première omettait distincts entre Paul et l'oreille, agent et patient de « guérir » (5.8)."
+  },
+  "fiche_adjugee": "adjugees/5b398861.json",
+  "regles_creees": []
+}

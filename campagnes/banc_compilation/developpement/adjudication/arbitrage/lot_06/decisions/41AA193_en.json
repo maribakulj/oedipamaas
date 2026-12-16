@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41AA193",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/e9595039.json",
+    "empreinte": "c67dc9af3047125cdccd5edc311c135db1e8b4e6c444c5d90f5f468a904b0c17"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/e9595039/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/e9595039/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« inside » : propriété du house-boat",
+      "valeur_Y": "« inside » : type de plus sur le house-boat",
+      "valeur_premiere": "« inside » : référent à part, relié au house-boat par lex:of (D9 contexte_restrictif)",
+      "decision": "« inside » en élément type sur le référent",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« architecture civique : intérieur » : un nom"
+        },
+        {
+          "source": "libelle",
+          "citation": "« civic architecture: inside » : un « : » de catégorie selon les deux fiches"
+        }
+      ],
+      "motif": "Avec la précision categorie, commune aux deux fiches, les deux écritures disent la même chose du même référent. Le 4.3 écrit ce qui entre par un « : » de catégorie comme un type de plus sur le même référent (élément type, 5.13) ; l'autre langue en fait un nom : l'écriture de Y est retenue.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première relevait un D9 contexte_restrictif et écrivait l'intérieur comme un référent à part, relié au house-boat. X et Y s'accordent sur la précision categorie et un seul référent ; l'accord n'est pas rouvert (O-9 : aucun texte explicite du guide ne l'exclut)."
+  },
+  "fiche_adjugee": "adjugees/e9595039.json",
+  "regles_creees": []
+}

@@ -1,0 +1,230 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2f3282c9",
+  "notation": "23G2",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "two seasons",
+   "precisions": {
+    "numeral": [
+     "cardinalite_figuree"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« year divided into three seasons » : le nombre distingue les sœurs",
+     "notation": "23G3"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« two »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "still lifes of flowers and/or fruits",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« still lifes » : un mot de genre (4.1), avec son sujet"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "flowers and/or fruits",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and/or » (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "year divided into two seasons ~ still lifes of flowers and/or fruits",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« year divided into three seasons ~ still lifes of flowers and/or fruits »",
+     "notation": "23G3"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'année divisée en deux saisons, traitée sous l'aspect de natures mortes de fleurs et/ou de fruits",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:year",
+      "marque": "non_distinctif",
+      "mots": "year"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:season",
+      "marque": "non_distinctif",
+      "mots": "seasons"
+     },
+     {
+      "id": "e3",
+      "nature": "nombre",
+      "porte_sur": "e2",
+      "valeur": 2,
+      "marque": "difference",
+      "mots": "two"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:divided_into",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "divided into"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "genre": "lex:still_life",
+      "marque": "non_distinctif",
+      "mots": "still lifes"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:flower",
+        "lex:fruit"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "flowers and/or fruits"
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e6"
+      ],
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     },
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3",
+      "description": "le sujet de la nature morte"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« two seasons » comme nom d'un ensemble connu, sans exiger le nombre (epithete_d_un_ensemble)",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« divided into two seasons » dit le nombre des parties de l'année ; « two seasons » n'est pas le nom d'un ensemble connu"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« year divided into three seasons », « … five seasons » : le nombre est ce qui distingue les sœurs ; sans lui, le libellé ne dirait rien de plus qu'elles",
+     "notation": "23G3"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« ~ » : un theme, sujets les référents de X (R-48). « still lifes » fait un D7 lexical (4.1) ; son sujet par sujet_oeuvre, dans l'aspect. « divided into » : un participe et sa préposition, une relation (5.2). Le parent dit les saisons de l'année et les natures mortes : seul le nombre distingue. Les enfants (un seul semestre) ne sont couverts par aucune lecture fidèle : ils n'excluent rien (pratique de R-19)."
+}

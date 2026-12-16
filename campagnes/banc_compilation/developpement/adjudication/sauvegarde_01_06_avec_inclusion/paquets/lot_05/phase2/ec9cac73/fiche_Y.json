@@ -1,0 +1,56 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ec9cac73",
+  "notation": "43C1144",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'action de souffler dans un cor de chasse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:blow",
+      "mots": "blowing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:hunting_horn",
+      "mots": "hunting horn"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "the hunting horn"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), blow), type(v(e2), hunting_horn), role(v(e1), patient, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : un verbe, un seul objet, aucune figure nommée. Celui qui souffle (le chasseur du parent) n'est pas dans le libellé : je ne l'ajoute pas. « hunting horn » : un seul type car le mot-clé « hunting-horn » le donne entier (5.2). Rôle du cor : patient (objet du verbe), choix que le guide ne règle pas."
+}

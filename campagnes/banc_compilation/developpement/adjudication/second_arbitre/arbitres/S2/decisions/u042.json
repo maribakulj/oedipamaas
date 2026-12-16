@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "33C9",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u042.json",
+  "empreinte": "2ab1dac664e29e90efe8f8681fd0e89d37326bf626990399a1b6030e583eb50d"
+ },
+ "fiches": {
+  "X": "paquets/u042/fiche_X.json",
+  "Y": "paquets/u042/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "deux_points_aspects (categorie)",
+   "valeur_Y": "deux_points_aspects (categorie)",
+   "valeur_premiere": "deux_points_aspects (contexte_restrictif)",
+   "decision": "deux_points_aspects, précision contexte_restrictif : « l'Amour » est le contexte que figurent Frau Minne et les autres allégories, non une catégorie dont elles seraient des espèces",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« l'Amour : 'Frau Minne' et autres allégories » : des allégories de l'Amour, non des espèces de l'Amour"
+    },
+    {
+     "source": "enfants",
+     "citation": "« l'Amour personnifié » : l'allégorie figure l'Amour",
+     "notation": "33C91"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 4.3. La précision categorie veut que ce qui suit soit une espèce de ce qui précède, écrite par un type sur le même référent, « jamais » par meme ; X et Y lisent une catégorie et écrivent deux meme. Une allégorie de l'Amour n'est pas une espèce de l'Amour : le « : » pose un contexte exigé (contexte_restrictif).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u042.json",
+ "regles_creees": []
+}

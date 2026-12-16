@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5dc8df68",
+  "notation": "73F2632",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Philip meets the Eunuch",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« meets » : un verbe dont les deux participants, Philip et the Eunuch, sont des figures"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Philippe rencontre l'eunuque » : le même verbe et les mêmes deux figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F263",
+   "mots": "Ethiopian",
+   "description": "l'eunuque est l'eunuque éthiopien du récit (Actes 8:26-40) ; le libellé dit seulement « the Eunuch »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philip rencontre l'eunuque ; l'eunuque voyage dans un char",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Philip",
+      "sorte": "individu",
+      "nom": "PHILIP"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Eunuch",
+      "sorte": "individu",
+      "type": "lex:eunuch"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "meets",
+      "predicat": "lex:meet"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Philip meets the Eunuch",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Philip meets the Eunuch",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Philip meets the Eunuch",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "travelling",
+      "predicat": "lex:travel"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "who is travelling",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "chariot",
+      "sorte": "individu",
+      "type": "lex:chariot"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in",
+      "de": "e2",
+      "relation": "lex:in",
+      "vers": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PHILIP']), type(v(e2), eunuch), evenement(v(e3), meet), role(v(e3), agent, v(e1)), role(v(e3), patient, v(e2)), distincts(v(e1), v(e2)), evenement(v(e7), travel), role(v(e7), agent, v(e2)), type(v(e9), chariot), relation(v(e2), in, v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "c’est Philip, et non l’eunuque, qui voyage dans le char",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the Eunuch, who is travelling » : le pronom relatif « who » reprend le groupe nominal qui le précède immédiatement"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« l'eunuque, voyageant dans son char » : le participe suit « l'eunuque »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 sur « meets » (deux figures). « who is travelling in a chariot » n'a qu'une figure : pas de D2 ; le char est un objet (pas de distincts). Philip est dans toutes les sœurs, l'eunuque dans le parent : non distinctifs ; la rencontre et le voyage distinguent."
+}

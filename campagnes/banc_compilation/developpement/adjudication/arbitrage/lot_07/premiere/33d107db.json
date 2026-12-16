@@ -1,0 +1,177 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "33d107db",
+    "notation": "12A52112",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "garment, 'ephod'",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« ephod » : un seul des termes coordonnés, et aucun autre (3.2, règle 2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "garment, 'ephod' of high priest",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (le grand prêtre), après un nom qui n'est pas un nom d'action"
+        },
+        {
+          "source": "parent",
+          "citation": "« vestments of high priest ~ Jewish religion »",
+          "notation": "12A5211"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "garment, 'ephod' of high priest ~ Jewish religion",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« vestments of high priest ~ Jewish religion » : le même « ~ »",
+          "notation": "12A5211"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un vêtement, l'éphod, du grand prêtre, traité sous l'aspect de la religion juive",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:garment",
+                "lex:ephod"
+              ]
+            },
+            "marque": "difference",
+            "mots": "garment, 'ephod'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:priest",
+            "marque": "non_distinctif",
+            "mots": "priest"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:high",
+            "marque": "non_distinctif",
+            "mots": "high"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:religion",
+            "marque": "non_distinctif",
+            "mots": "religion"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:jewish",
+            "marque": "non_distinctif",
+            "mots": "Jewish"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e6",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« garment, 'ephod' » : synonymes par les mots-clés (règle 2), donc l'union sur un référent ; les guillemets marquent un terme technique au sens littéral, pas un concept. « high priest » décomposé (aucune source n'en fait un mot). Le prêtre et l'aspect viennent du parent (non distinctifs) ; le vêtement, la relation et le theme, pris avec leurs termes, distinguent. L'écriture en conjonction (apposition) serait l'autre option."
+}

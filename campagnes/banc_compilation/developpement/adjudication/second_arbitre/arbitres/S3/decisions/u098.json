@@ -1,0 +1,70 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73C463",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u098.json",
+    "empreinte": "df35b4425003d0ef408b1fd1649346ac832050b4c4065fc3681a2aeda3ed2a6e"
+  },
+  "fiches": {
+    "X": "paquets/u098/fiche_X.json",
+    "Y": "paquets/u098/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "un D3 « a man with dropsy »",
+      "valeur_Y": "un D3 « a man with dropsy »",
+      "valeur_premiere": "pas de D3 ; « man with dropsy » en un seul type composé (lex:man_with_dropsy) ; seul le D6 « (Luke 14:2-4) »",
+      "decision": "pas de D3 : « a man with dropsy » nomme un seul être, un type composé (lex:man_with_dropsy), patient de « healing »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« guérison d'un hydropique » : un seul mot"
+        },
+        {
+          "source": "libelle",
+          "citation": "« healing of a man with dropsy » : la maladie n'est ni un objet tenu, ni un animal, ni un compagnon"
+        }
+      ],
+      "motif": "Le 5.2 écrit un groupe de mots en un seul type composé quand l'autre langue le dit d'un mot (« hydropique ») ; le D3 (3.6) lie une figure à un objet, un animal ou une figure qui l'accompagne, ce que n'est pas une maladie. L'accord contredit ces deux textes (O-9).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« dropsy » : référent de sorte individu, lié à l'homme par lex:with",
+      "valeur_Y": "« dropsy » : référent de sorte concept, lié à l'homme par lex:with",
+      "valeur_premiere": "pas de référent « dropsy » (type composé lex:man_with_dropsy)",
+      "decision": "pas de référent « dropsy » : point de sorte sans objet, la maladie entre dans le type composé de l'homme",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« hydropique » : un seul mot pour « man with dropsy »"
+        }
+      ],
+      "motif": "Point de sorte (O-8), conséquence du point constructions : par le 5.2, « man with dropsy » est un seul type ; il n'y a ni référent « dropsy » ni relation lex:with. Si ce référent était gardé, R-25 lui donnerait individu (singulier sans marque), non concept.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u098.json",
+  "regles_creees": []
+}

@@ -1,0 +1,5 @@
+valeur,unites,points,points_erreur,taux_erreur_points,ic_bas,ic_haut,n_interpretation,p_interpretation,ic_bas_interpretation,ic_haut_interpretation,n_limite_langage,p_limite_langage,ic_bas_limite_langage,ic_haut_limite_langage,n_erreur_ressource,p_erreur_ressource,ic_bas_erreur_ressource,ic_haut_erreur_ressource,n_erreur_annotateur,p_erreur_annotateur,ic_bas_erreur_annotateur,ic_haut_erreur_annotateur,n_cause_incertaine
+O-15,,21,19,0.904762,0.710859,0.973481,20,0.952381,0.773306,0.991544,1,0.047619,0.008456,0.226694,0,0.000000,0.000000,0.154639,0,0.000000,0.000000,0.154639,2
+O-17,,4,3,0.750000,0.300642,0.954413,4,1.000000,0.510109,1.000000,0,0.000000,0.000000,0.489891,0,0.000000,0.000000,0.489891,0,0.000000,0.000000,0.489891,1
+implique_6,,15,15,1.000000,0.796117,1.000000,15,1.000000,0.796117,1.000000,0,0.000000,0.000000,0.203883,0,0.000000,0.000000,0.203883,0,0.000000,0.000000,0.203883,0
+sorte_nom_action,,5,5,1.000000,0.565518,1.000000,5,1.000000,0.565518,1.000000,0,0.000000,0.000000,0.434482,0,0.000000,0.000000,0.434482,0,0.000000,0.000000,0.434482,0

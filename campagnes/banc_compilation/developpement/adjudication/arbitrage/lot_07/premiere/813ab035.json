@@ -1,0 +1,130 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "813ab035",
+    "notation": "97I4",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other metamorphoses of persons into islands",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Asteria changed into an island… » : les sœurs 97I1 à 97I3 couvrent des cas nommés",
+          "notation": "97I1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« other metamorphoses of persons (with NAME) into islands »",
+          "notation": "97I4(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une métamorphose de personnes en îles, autre que celles d'Astérie, des naïades et de Périmèle",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:metamorphosis",
+            "marque": "non_distinctif",
+            "mots": "metamorphoses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:person",
+            "marque": "difference",
+            "mots": "persons"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "metamorphoses of persons"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:island",
+            "marque": "non_distinctif",
+            "mots": "islands"
+          },
+          {
+            "id": "e5",
+            "nature": "autre",
+            "description": "résultat de la transformation : la métamorphose aboutit aux îles",
+            "porte_sur": [
+              "e1",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "into"
+          },
+          {
+            "id": "e6",
+            "nature": "residu",
+            "classe": [
+              "e1",
+              "e2",
+              "e3",
+              "e4",
+              "e5"
+            ],
+            "sauf": "les cas des sœurs 97I1, 97I2 et 97I3",
+            "marque": "difference",
+            "mots": "other"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L4",
+            "description": "« other » : ce que ne couvrent pas les sœurs"
+          },
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L5",
+            "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« into » de résultat après un nom de transformation : pas de D5 (2.1, 5.6) ; le résultat est un élément autre (L5), comme dans 97I. « of persons » suit un nom d'action avec un seul participant : pas de D4 ; les personnes sont le patient de la métamorphose. La métamorphose, les îles et le résultat viennent du parent : non distinctifs ; « persons » n'est pas dit par le parent ni par toutes les sœurs."
+}

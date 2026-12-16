@@ -1,0 +1,218 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cf26c4f9",
+  "notation": "11H(SERVATIUS)12",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Servatius, bishop of Tongeren and Maastricht; possible attributes: clog (wooden shoe), dragon, eagle, key - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(SERVATIUS)12 : un nom entre parenthèses suivi du suffixe 12"
+    },
+    {
+     "source": "parent",
+     "citation": "« Servatius, bishop of Tongeren and Maastricht; … - specific aspects ~ male saint »",
+     "notation": "11H(SERVATIUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Tongeren and Maastricht",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres coordonnés après « bishop of »"
+    },
+    {
+     "source": "parent",
+     "citation": "le même « bishop of Tongeren and Maastricht » dans le parent et toutes les sœurs",
+     "notation": "11H(SERVATIUS)1"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "ce sont des lieux, non des figures : la « coprésence » ne s'entend que comme deux relations vers deux référents"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "writing, studying, teaching, dictating",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« dictating », « studying », « teaching », « writing » : quatre mots-clés séparés, aucun terme unique (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« écrivant, étudiant, enseignant, dictant » : quatre termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(SERVATIUS)1",
+   "mots": "specific aspects ~ male saint",
+   "description": "la rubrique des aspects spécifiques du saint, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Servatius, évêque de Tongres et de Maastricht, saint qui écrit, étudie, enseigne ou dicte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "SERVATIUS",
+      "mots": "Servatius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "TONGEREN",
+      "mots": "Tongeren"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "MAASTRICHT",
+      "mots": "Maastricht"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e3",
+       "e4"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:write",
+        "lex:study",
+        "lex:teach",
+        "lex:dictate"
+       ]
+      },
+      "mots": "writing, studying, teaching, dictating"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e10",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "male saint writing, studying, teaching, dictating"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "clog (wooden shoe), dragon, eagle, key",
+     "marqueur": "possible attributes"
+    },
+    {
+     "mots": "as Doctor of the Church",
+     "marqueur": "e.g."
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['SERVATIUS']), type(v(e1), bishop), nom(v(e3), ['TONGEREN']), nom(v(e4), ['MAASTRICHT']), relation(v(e1), of, v(e3)), relation(v(e1), of, v(e4)), distincts(v(e3), v(e4)), type(v(e1), saint), propriete(v(e1), male), ou([evenement(v(e10), write), evenement(v(e10), study), evenement(v(e10), teach), evenement(v(e10), dictate)]), role(v(e10), agent, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Tongeren and Maastricht » : coordination de deux lieux ; coordination_entites faute de mieux (lacune du guide), Φ : deux relations lex:of vers deux référents distincts. Les quatre participes sont une énumération (événement union, un seul participant : pas de D2). Le « as » est dans « e.g. » : facultatif, sans D5."
+}

@@ -1,0 +1,248 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "9fe96d97",
+    "notation": "11I72(JUDAS ISCARIOT)5",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Judas Iscariot (not in biblical context) - legendary/historical addition to life-story of male persons from the New Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I72(JUDAS ISCARIOT)5 : un nom entre parenthèses suivi du suffixe 5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Judas Iscariot (not in biblical context) - other activities, relationships, etc. of male persons from the New Testament » : le générique « male persons from the New Testament » tient la place du nom (4.9)",
+          "notation": "11I72(JUDAS ISCARIOT)7"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(not in biblical context)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« Judas Iscariot (not in biblical context) » : la marque est répétée du parent",
+          "notation": "11I72(JUDAS ISCARIOT)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "legendary/historical",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« légendaires/historiques » : les deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« history », « legend » : des mots dérivés, qui ne comptent pas (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Judas Iscariot, personnage masculin du Nouveau Testament, hors de tout contexte biblique, sous l'aspect d'une addition légendaire ou historique à l'histoire de sa vie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JUDAS ISCARIOT",
+            "marque": "non_distinctif",
+            "mots": "Judas Iscariot"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:person",
+            "marque": "difference",
+            "mots": "persons"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:male",
+            "marque": "difference",
+            "mots": "male"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "NEW TESTAMENT",
+            "marque": "non_distinctif",
+            "mots": "New Testament"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:from",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "from"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:context",
+            "marque": "non_distinctif",
+            "mots": "context"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:biblical",
+            "marque": "non_distinctif",
+            "mots": "biblical"
+          },
+          {
+            "id": "e8",
+            "nature": "exclusion",
+            "portee": [
+              "e6",
+              "e7"
+            ],
+            "description": "pas dans un contexte biblique",
+            "marque": "non_distinctif",
+            "mots": "not"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:addition",
+            "marque": "difference",
+            "mots": "addition"
+          },
+          {
+            "id": "e10",
+            "nature": "propriete",
+            "porte_sur": "e9",
+            "propriete": {
+              "union": [
+                "lex:legendary",
+                "lex:historical"
+              ]
+            },
+            "marque": "difference",
+            "mots": "legendary/historical"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:life_story",
+            "marque": "difference",
+            "mots": "life-story"
+          },
+          {
+            "id": "e12",
+            "nature": "relation",
+            "de": "e9",
+            "relation": "lex:to",
+            "vers": "e11",
+            "marque": "difference",
+            "mots": "to"
+          },
+          {
+            "id": "e13",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e9",
+              "e10",
+              "e11",
+              "e12"
+            ],
+            "marque": "difference"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L4",
+            "description": "« (not in biblical context) » : une négation"
+          },
+          {
+            "elements": [
+              "e13"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « addition to life-story » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Judas, et d'autres personnages masculins du Nouveau Testament, distincts de lui",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - personal devotions of male persons from the New Testament » : le gabarit où le générique désigne X",
+          "notation": "11I72(JUDAS ISCARIOT)4"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - other activities, relationships, etc. of male persons from the New Testament » : de même",
+          "notation": "11I72(JUDAS ISCARIOT)7"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Gabarit du 4.9 : « addition to life-story » est un mot de rubrique (theme, L1), et « of male persons from the New Testament » est le générique qui reprend Judas : pas de D4, types sur le même référent. Toutes les sœurs nomment le Nouveau Testament (non distinctif) ; « male persons » et la relation « from » manquent aux sœurs 1 et 2 : différences, mécaniquement. « New Testament » : nom d'un livre, sorte concept (non figuré). L'exclusion vient du parent."
+}

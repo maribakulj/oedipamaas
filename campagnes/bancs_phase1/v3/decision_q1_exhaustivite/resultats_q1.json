@@ -1,0 +1,30 @@
+{
+ "certifiables_population": {
+  "en|S1|et|compilee": 7,
+  "en|S1|et|partielle": 3,
+  "en|S1|evenement|partielle": 126,
+  "en|S1|ou|compilee": 408,
+  "en|S1|ou|partielle": 564,
+  "en|S1|type|compilee": 534,
+  "en|S1|type|partielle": 258,
+  "en|S2|evenement|partielle": 1,
+  "en|S2|ou|compilee": 13,
+  "en|S2|ou|partielle": 8,
+  "en|S2|type|compilee": 10,
+  "en|S2|type|partielle": 3,
+  "fr|S1|ou|partielle": 7,
+  "fr|S1|type|partielle": 1,
+  "fr|S2|type|compilee": 1
+ },
+ "echantillon_adjuge": {
+  "en|S1|evenement|partielle|fausse": 3,
+  "en|S1|ou|compilee|fausse": 5,
+  "en|S1|ou|compilee|juste": 2,
+  "en|S1|ou|partielle|fausse": 7,
+  "en|S1|ou|partielle|juste": 1,
+  "en|S1|type|compilee|fausse": 4,
+  "en|S1|type|compilee|juste": 11,
+  "en|S1|type|partielle|fausse": 4,
+  "en|S1|type|partielle|juste": 3
+ }
+}

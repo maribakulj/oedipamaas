@@ -1,0 +1,21 @@
+{
+  "id": "30a13c77",
+  "notation": "97O",
+  "langue": "fr",
+  "annotateur": "W",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "d'objets, de plantes et de fleurs",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 3 termes sur e2 dont les mots « objets, de plantes et de fleurs » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 3 termes sur e2 dont les mots « objets, de plantes et de fleurs » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/W/fiches.json"
+}

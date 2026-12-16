@@ -1,0 +1,257 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "72deecc9",
+  "notation": "11H(LAZARUS)35",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the brother of St. Martha and St. Mary Magdalene, Lazarus of Bethany, bishop of Marseilles; possible attributes: bishop's garment, book - temptation of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LAZARUS)35 : un nom entre parenthèses suivi du suffixe 35 ; le libellé nomme Lazarus"
+    },
+    {
+     "source": "parent",
+     "citation": "même début de libellé",
+     "notation": "11H(LAZARUS)3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the brother of St. Martha and St. Mary Magdalene",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « brother » avec son complément « of » + deux figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "St. Martha and St. Mary Magdalene",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres de saintes, aucun prédicat"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Lazare de Béthanie, évêque de Marseille, frère de sainte Marthe et de sainte Marie Madeleine, saint ; sa tentation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Lazarus",
+      "sorte": "individu",
+      "nom": "LAZARUS"
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "brother",
+      "porte_sur": "e1",
+      "type": "lex:brother"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "Martha",
+      "sorte": "individu",
+      "nom": "MARTHA"
+     },
+     {
+      "nature": "type",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e3",
+      "type": "lex:saint"
+     },
+     {
+      "nature": "referent",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "Mary Magdalene",
+      "sorte": "individu",
+      "nom": "MARY MAGDALENE"
+     },
+     {
+      "nature": "type",
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e5",
+      "type": "lex:saint"
+     },
+     {
+      "nature": "relation",
+      "id": "e7",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "nature": "relation",
+      "id": "e8",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5"
+     },
+     {
+      "nature": "distincts",
+      "id": "e9",
+      "marque": "non_distinctif",
+      "mots": "St. Martha and St. Mary Magdalene",
+      "entre": [
+       "e3",
+       "e5"
+      ]
+     },
+     {
+      "nature": "distincts",
+      "id": "e10",
+      "marque": "non_distinctif",
+      "mots": "the brother of St. Martha",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "nature": "distincts",
+      "id": "e11",
+      "marque": "non_distinctif",
+      "mots": "the brother of St. Martha and St. Mary Magdalene",
+      "entre": [
+       "e1",
+       "e5"
+      ]
+     },
+     {
+      "nature": "referent",
+      "id": "e12",
+      "marque": "non_distinctif",
+      "mots": "Bethany",
+      "sorte": "individu",
+      "nom": "BETHANY"
+     },
+     {
+      "nature": "relation",
+      "id": "e13",
+      "marque": "non_distinctif",
+      "mots": "of Bethany",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e12"
+     },
+     {
+      "nature": "type",
+      "id": "e14",
+      "marque": "non_distinctif",
+      "mots": "bishop",
+      "porte_sur": "e1",
+      "type": "lex:bishop"
+     },
+     {
+      "nature": "referent",
+      "id": "e15",
+      "marque": "non_distinctif",
+      "mots": "Marseilles",
+      "sorte": "individu",
+      "nom": "MARSEILLES"
+     },
+     {
+      "nature": "relation",
+      "id": "e16",
+      "marque": "non_distinctif",
+      "mots": "of Marseilles",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e15"
+     },
+     {
+      "nature": "type",
+      "id": "e17",
+      "marque": "non_distinctif",
+      "mots": "male saint",
+      "porte_sur": "e1",
+      "type": "lex:male_saint"
+     },
+     {
+      "nature": "evenement",
+      "id": "e18",
+      "marque": "difference",
+      "mots": "temptation",
+      "predicat": "lex:temptation"
+     },
+     {
+      "nature": "role",
+      "id": "e19",
+      "marque": "difference",
+      "mots": "temptation of male saint",
+      "evenement": "e18",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: bishop's garment, book",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['LAZARUS']), type(v(x1), brother), nom(v(x2), ['MARTHA']), type(v(x2), saint), nom(v(x3), ['MARY MAGDALENE']), type(v(x3), saint), relation(v(x1), of, v(x2)), relation(v(x1), of, v(x3)), distincts(v(x2), v(x3)), distincts(v(x1), v(x2)), distincts(v(x1), v(x3)), nom(v(x4), ['BETHANY']), relation(v(x1), of, v(x4)), type(v(x1), bishop), nom(v(x5), ['MARSEILLES']), relation(v(x1), of, v(x5)), type(v(x1), male_saint), evenement(v(e1), temptation), role(v(e1), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D4 (nom de parenté), D1 (coprésence des deux saintes). « Lazarus of Bethany », « bishop of Marseilles » : apposition et « of » + lieu, pas de construction. « male saint » reprend Lazarus (4.9). Tout le début du libellé est celui du parent : non distinctif ; la tentation seule distingue."
+}

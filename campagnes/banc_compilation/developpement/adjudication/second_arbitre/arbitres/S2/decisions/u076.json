@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11P32",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u076.json",
+  "empreinte": "aef929e818aa020251971df59ef6a794dcd9eecf7aad6e3b70ff5e38dfaf09ef"
+ },
+ "fiches": {
+  "X": "paquets/u076/fiche_X.json",
+  "Y": "paquets/u076/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "D1 « d'Orient, de Grèce et de Russie », sans ellipse",
+   "valeur_Y": "D1 « d'Orient, de Grèce et de Russie », sans ellipse",
+   "valeur_premiere": "D1 « d'Orient, de Grèce et de Russie », sans ellipse (R-26)",
+   "decision": "accord maintenu : un D1 « d'Orient, de Grèce et de Russie », sans D13",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Églises orthodoxes d'Orient, de Grèce et de Russie » : trois compléments complets d'un même nom"
+    }
+   ],
+   "motif": "Accord de X et Y, conforme à la lecture première : chaque terme coordonné est complet par lui-même, et R-26 ne donne pas de D13 dans ce cas. Aucun texte explicite n'est contredit : accord maintenu (O-9) ; classé desaccord_de_forme faute d'une valeur pour un accord maintenu, sans erreur.",
+   "regles": [
+    "R-26"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u076.json",
+ "regles_creees": []
+}

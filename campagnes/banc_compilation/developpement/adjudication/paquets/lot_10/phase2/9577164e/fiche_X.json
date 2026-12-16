@@ -1,0 +1,281 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9577164e",
+  "notation": "73C882",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet",
+    "relation_personnages"
+   ],
+   "etendue": "le Pharisien priant dans le temple avec le collecteur d'impôts repentant",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » entre deux figures, après « priant dans le temple »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the praying Pharisee and the repentant publican in the temple » : une coordination, sans « with »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« repentant » est la propriété propre du collecteur : il n'est pas dit qu'il prie"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luc 18:10-14)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Luc 18 » : la référence"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C88",
+   "mots": "autres paraboles et proverbes de Jésus-Christ",
+   "description": "une parabole du Christ"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le Pharisien qui prie dans le temple, accompagné du collecteur d'impôts repentant (compagnon, sans rôle)",
+   "choix": {
+    "c1": {
+     "fonction": "relation_personnage_objet"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pharisien",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Pharisien"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:prier",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "priant"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "Pharisien priant"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "temple"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e4",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:collecteur_d_impôts",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "collecteur d'impôts"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:repentant",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "repentant"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e6",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "id": "e9",
+      "marque": "difference",
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(p),pharisien), evenement(v(e),prier), role(v(e),agent,v(p)), type(v(t),temple), relation(v(p),dans,v(t)), type(v(c),'collecteur_d_impôts'), propriete(v(c),repentant), relation(v(p),avec,v(c)), distincts(v(p),v(c))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le Pharisien et le collecteur d'impôts repentant prient ensemble dans le temple (« avec » régi par « priant »)",
+   "choix": {
+    "c1": {
+     "fonction": "relation_personnages"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pharisien",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Pharisien"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:prier",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "priant"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "Pharisien priant"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "temple"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e4",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:collecteur_d_impôts",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "collecteur d'impôts"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:repentant",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "repentant"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e6",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "id": "e9",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "co_agent",
+      "participant": "e6",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([type(v(p),pharisien), evenement(v(e),prier), role(v(e),agent,v(p)), type(v(t),temple), relation(v(p),dans,v(t)), type(v(c),'collecteur_d_impôts'), propriete(v(c),repentant), relation(v(p),avec,v(c)), distincts(v(p),v(c)), role(v(e),agent,v(c))])",
+    "ajout": "le collecteur d'impôts est agent du même événement de prière, et non seulement co-agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L5",
+      "description": "co_agent : un participant introduit par un « avec » régi par le verbe"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "« avec » après « priant dans le temple » : compagnon non régi (D3) ou participant de « prier avec » (D2, co_agent) ; aucune source ne tranche (l'anglais coordonne). Deux lectures. Le renvoi (D6) est hors Φ. « collecteur d'impôts » : un type, les mots-clés le donnent entier."
+}

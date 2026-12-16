@@ -1,0 +1,222 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cb144dae",
+  "notation": "71L232",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "guerre avec la Syrie et avec Israël ~ histoire d'Achaz",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« histoire d'Achaz, fils de Yotam, roi de Juda » : le « ~ » ramène à l'histoire d'Achaz",
+     "notation": "71L23"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Achaz demande l'aide des Assyriens ~ guerre contre la Syrie et Israël » : « ~ » avec la même guerre",
+     "notation": "71L233"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "avec la Syrie et avec Israël",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« histoire d'Achaz... » : le parent est une histoire",
+     "notation": "71L23"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« guerre contre la Syrie et Israël »",
+     "notation": "71L233"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "histoire d'Achaz",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« d' » suivi d'une figure (Achaz), après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« histoire d'Achaz, fils de Yotam »",
+     "notation": "71L23"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71L23",
+   "mots": "fils de Yotam, roi de Juda (2 Rois 16; 2 Chroniques 28)",
+   "description": "précisions sur Achaz et renvois du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'image traite de la guerre avec la Syrie et Israël sous l'aspect de l'histoire d'Achaz",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:guerre",
+      "marque": "difference",
+      "mots": "guerre"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SYRIE",
+      "marque": "difference",
+      "mots": "la Syrie"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ISRAEL",
+      "marque": "difference",
+      "mots": "Israël"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "la Syrie et avec Israël"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:histoire",
+      "marque": "non_distinctif",
+      "mots": "histoire"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ACHAZ",
+      "marque": "non_distinctif",
+      "mots": "Achaz"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "non_distinctif",
+      "mots": "d'"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e7",
+       "e8"
+      ],
+      "marque": "non_distinctif",
+      "mots": "histoire d'Achaz"
+     },
+     {
+      "id": "e11",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "aspect": [
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien « au sujet de » entre la guerre et l'histoire d'Achaz"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La Syrie et Israël sont des royaumes, non des figures (personnes, êtres divins, animaux, personnifications) : pas de D2 pour « guerre avec », j'écris une relation lex:avec de l'événement vers chacun : doute. D1 en désignation d'épisode (parent = histoire). « histoire d'Achaz » : D4 par la règle (« histoire » n'est pas un nom d'action) ; mot de rubrique et « ~ » : non résolu par le guide."
+}

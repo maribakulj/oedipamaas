@@ -1,0 +1,136 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12F2123(SUOVETAURILIA)",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/31b99c28.json",
+  "empreinte": "6a5149788fbe1dfcb62df6f49e67d8e74f3764239860bb08495a521b2788e5fe"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/31b99c28/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/31b99c28/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "coordination_entites (copresence)",
+   "valeur_Y": "enumeration ou coordination_entites (copresence), au choix",
+   "valeur_premiere": "coordination_entites (copresence) ; l'énumération écartée par le libellé",
+   "decision": "coordination_entites (copresence) seule",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« a boar, a ram and a bull » : trois groupes nominaux, chacun avec l'article « a », objets d'une même offrande"
+    }
+   ],
+   "motif": "Les termes portent chacun l'article indéfini : ce ne sont pas des groupes nominaux nus (3.1), mais des groupes qui désignent des individus (3.3). Par R-9, l'énumération est exclue ; la sœur et les mots-clés n'y changent rien (indices seulement).",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« a boar, a ram and a bull » : trois groupes nominaux, chacun avec l'article « a », objets d'une même offrande"
+    }
+   ],
+   "motif": "Conséquence du point c1.fonctions : la lecture en énumération (Y l1) est exclue, une seule lecture reste.",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "X l1 : rite nommé (référent processus, type lex:offering) ; theme de sujets le rite et les trois animaux, aspect religion et Roman ; pas de contexte",
+   "valeur_Y": "Y l2 : même rite ; theme de sujets le rite seul, aspect la religion seule ; contexte 12F2123(...)",
+   "valeur_premiere": "un événement lex:suovetaurilia et un événement lex:offering, sans lien ; theme de sujets les deux événements",
+   "decision": "l'écriture de X l1 (sujets : tous les référents avant « ~ » ; aspect : religion et sa propriété), plus le contexte du parent",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'Suovetaurilia', offering of a boar, a ram and a bull ~ Roman religion » : les trois animaux sont dans la partie avant « ~ »"
+    }
+   ],
+   "motif": "Le theme prend pour sujets les référents de X (4.3) : les animaux en sont, Y les omet ; Y laisse « Roman » hors de l'aspect, donc exigé. Le nom apposé et l'offrande font un référent processus qui sert d'événement (R-10). Le contexte « sacrificial feast » (parent non redit) manque à X (5.1).",
+   "regles": [
+    "R-10"
+   ]
+  },
+  {
+   "point": "marquage:e2",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« 'Taurobolia', offering a bull ~ Roman religion » : l'unique sœur contient l'offrande et le taureau",
+     "notation": "12F2123(TAUROBOLIA)"
+    }
+   ],
+   "motif": "Une seule sœur : elle compte pour toutes (§ 6) ; elle contient l'offrande, qui est donc non distinctive.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e5",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« 'Taurobolia', offering a bull ~ Roman religion » : l'unique sœur contient l'offrande et le taureau",
+     "notation": "12F2123(TAUROBOLIA)"
+    }
+   ],
+   "motif": "Le taureau est dans l'unique sœur : non distinctif (§ 6). Le sanglier et le bélier restent des différences.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait 'Suovetaurilia' en événement lex:, sans lien avec l'offrande ; le nom entre guillemets est un nom (5.3), apposé à l'offrande (un référent, 5.13) : l'écriture commune des deux fiches est retenue (R-10)."
+ },
+ "fiche_adjugee": "adjugees/31b99c28.json",
+ "regles_creees": [
+  "R-9",
+  "R-10"
+ ]
+}

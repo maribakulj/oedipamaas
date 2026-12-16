@@ -1,0 +1,141 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "741e2b5d",
+  "notation": "11C14",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(pillar of) fire ~ symbol of God the Father",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "parent",
+     "citation": "« symbols of God the Father » : le parent porte le même aspect",
+     "notation": "11C1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … ~ symbol of God the Father » : même gabarit",
+     "notation": "11C11"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbol of God the Father",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (God the Father), la tête « symbol » n'étant pas un nom d'action : déclencheur D4"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le sens est symbolique plutôt que possessif ; la relation s'écrit lex:of (3.7)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le feu (ou la colonne de feu), sous l'aspect du symbole de Dieu le Père",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:fire",
+        "lex:pillar_of_fire"
+       ]
+      },
+      "mots": "fire",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:symbol",
+      "mots": "symbol",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GOD THE FATHER",
+      "mots": "God the Father",
+      "id": "e3"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of",
+      "id": "e4"
+     },
+     {
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "mots": "~",
+      "id": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le feu et le symbole de Dieu le Père"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (pillar of) fire » : parenthèse de gabarit (comme « (story of) ») ; les mots-clés listent « fire » et « pillar of fire » : union de deux types. Le D4 est relevé sur « symbol of God the Father » (déclencheur lexical), mais la relation est symbolique ; le symbole reste dans l'aspect du « ~ » (5.12)."
+}

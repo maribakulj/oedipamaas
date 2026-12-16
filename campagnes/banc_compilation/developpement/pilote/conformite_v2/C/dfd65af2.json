@@ -1,0 +1,27 @@
+{
+  "id": "dfd65af2",
+  "notation": "96A347",
+  "langue": "en",
+  "annotateur": "C",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "specific aspects, allegorical aspects",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:specific, lex:allegorical) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:specific",
+          "lex:allegorical"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:specific, lex:allegorical) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/C/fiches.json"
+}

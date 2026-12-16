@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fc6fd799",
+  "notation": "92D19219",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres scènes du conte de l'Amour et de Psyché",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » : la classe couvre ce que les sœurs ne couvrent pas"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Psyché, pour être vénérée comme une déesse, encourt la colère de Vénus » : une scène du même conte",
+     "notation": "92D19211"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« other scenes from the story of Cupid and Psyche »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "conte de l'Amour et de Psyché",
+   "precisions": {
+    "reference_texte": [
+     "titre_d_oeuvre"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "le titre d'un conte, nom de la notation"
+    },
+    {
+     "source": "parent",
+     "citation": "« le conte de l'Amour (Cupidon) et de Psyché (Apulée, Métamorphoses…) »",
+     "notation": "92D1921"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« l'Amour et de Psyché » : une coordination interne à un titre, pas un D1 (2.1)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une scène du conte de l'Amour et de Psyché autre que celles des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "source_texte",
+      "marque": "non_distinctif",
+      "mots": "conte de l'Amour et de Psyché",
+      "reference": "conte de l'Amour et de Psyché"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres scènes",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les scènes des huit sœurs 92D19211 à 92D19218"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e1"
+      ],
+      "limite": "L2"
+     },
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D11 (`autres`) et D6 (titre d'œuvre ; la coordination interne ne compte pas). Le conte est dans le parent : non distinctif ; le résiduel distingue. « scènes » n'est pas écrit comme référent : elles sont ce que désigne le `source_texte` (choix non réglé)."
+}

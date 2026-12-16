@@ -1,0 +1,237 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8735e83f",
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 12U(THEOSOPHY)10 : un nom entre parenthèses, puis le suffixe 10"
+    },
+    {
+     "source": "parent",
+     "citation": "« miscellaneous religions, cults and doctrines: theosophy - conceptions and ideas visualized »",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« theosophy » après « : » : une espèce de religion, culte ou doctrine"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "religions, cults and doctrines",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« religions, cultes et doctrines » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun des termes (3.2, critère 2 non rempli)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« autres religions, cultes et doctrines » : « miscellaneous » rend « autres »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "personified or symbolized",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux participes de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12U(THEOSOPHY)1",
+   "mots": "conceptions and ideas visualized",
+   "description": "la rubrique des concepts et idées visualisés, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la théosophie, une religion, un culte ou une doctrine (parmi les autres), personnifiée ou symbolisée par une figure",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les religions, cultes et doctrines des notations voisines de 12U (hors de la feuille)",
+      "marque": "non_distinctif",
+      "mots": "miscellaneous"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:theosophy",
+      "marque": "non_distinctif",
+      "mots": "theosophy"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:personification",
+        "lex:symbol"
+       ]
+      },
+      "marque": "difference",
+      "mots": "personified or symbolized"
+     },
+     {
+      "id": "e6",
+      "nature": "symbole",
+      "symbole": "e5",
+      "symbolise": "e1",
+      "marque": "difference",
+      "mots": "personified or symbolized"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L9",
+      "description": "la personnification ou le symbole : un lien de symbolisation"
+     },
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« miscellaneous » : la classe résiduelle"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la théosophie a la propriété d'être personnifiée ou symbolisée, sans figure qui la symbolise",
+   "point_structurel": "forme_du_libelle",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« personification », « symbol » : la figure qui personnifie ou le symbole"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - symbolic representations » : des représentations, non une propriété de la doctrine",
+     "notation": "12U(THEOSOPHY)17"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Gabarit de notation à nom : après le tiret, « miscellaneous religions… » est le générique qui reprend X (4.9) : un seul référent ; les deux occurrences identiques du D1 et du D11 font une construction chacune (2.1). « miscellaneous » : résiduel par l'autre langue (« autres »). Personnifié ou symbolisé : un symbole (L9), la figure typée par les mots-clés. X, non figuré, est concept. Doutes : D11, typage de la figure."
+}

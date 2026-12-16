@@ -1,0 +1,23 @@
+langue;famille;libelle_famille;n_notations;compilee;partielle;non_prise_en_charge;invalide;compilee_avec_risque;compilee_avec_perdu_plein;compilee_classe_ou_scene;compilee_classe_ou_scene_avec_risque
+en;0;Art abstrait (0);1;0;0;1;0;0;0;0;0
+en;1;Religion et magie (1);12386;1179;8063;3094;50;803;452;693;333
+en;2;Nature (2);2411;834;648;919;10;338;145;431;123
+en;3;Etre humain (3);2385;746;670;931;38;248;112;669;177
+en;4;Societe, civilisation, culture (4);6565;2376;3098;993;98;704;166;2192;550
+en;5;Idees abstraites et concepts (5);908;0;0;908;0;0;0;0;0
+en;6;Histoire (6);62;6;14;42;0;2;1;5;2
+en;7;Bible (7);6014;1468;4228;292;26;776;238;1329;639
+en;8;Litterature (8);693;613;15;65;0;527;504;3;2
+en;9;Mythologie classique et histoire ancienne (9);9286;2022;6508;752;4;1390;1149;566;242
+en;TOUTES;toutes;40711;9244;23244;7997;226;4788;2767;5888;2068
+fr;0;Art abstrait (0);1;0;0;1;0;0;0;0;0
+fr;1;Religion et magie (1);12386;1442;7811;3093;40;859;513;923;350
+fr;2;Nature (2);2409;837;641;917;14;379;159;488;152
+fr;3;Etre humain (3);2382;786;649;925;22;226;86;733;175
+fr;4;Societe, civilisation, culture (4);6561;2856;2687;984;34;815;126;2701;702
+fr;5;Idees abstraites et concepts (5);908;0;0;908;0;0;0;0;0
+fr;6;Histoire (6);62;13;8;41;0;8;0;12;8
+fr;7;Bible (7);6013;1402;4218;371;22;462;108;1384;444
+fr;8;Litterature (8);693;224;404;65;0;150;145;7;6
+fr;9;Mythologie classique et histoire ancienne (9);9264;1447;7032;784;1;625;320;862;321
+fr;TOUTES;toutes;40679;9007;23450;8089;133;3524;1457;7110;2158

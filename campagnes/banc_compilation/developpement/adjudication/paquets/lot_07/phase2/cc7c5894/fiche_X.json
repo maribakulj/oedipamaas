@@ -1,0 +1,185 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cc7c5894",
+  "notation": "11F42122",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Madonna (or Mary alone)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre parenthèses : alternative entre deux structures (Madonna / Mary seule)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Madone (ou Marie seule) »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the throne of Solomon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (Solomon), après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Solomon's throne » : le trône de Salomon"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11F4212",
+   "mots": "the Christ-child in front of her, sitting in her lap",
+   "description": "le parent fait de l'enfant Jésus un compagnon de Marie ; « alone » le retire dans la seconde branche"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la Madone, ou Marie seule, sur le trône de Salomon",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:madonna",
+      "marque": "difference",
+      "mots": "Madonna"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARY",
+      "marque": "non_distinctif",
+      "mots": "Mary"
+     },
+     {
+      "id": "e3",
+      "nature": "quantification",
+      "quant": "seul",
+      "porte_sur": "e2",
+      "marque": "difference",
+      "mots": "alone"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:throne",
+      "marque": "difference",
+      "mots": "the throne"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "on"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:on",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "on"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SOLOMON",
+      "marque": "difference",
+      "mots": "Solomon"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "the throne of Solomon"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1",
+        "e5"
+       ],
+       [
+        "e2",
+        "e3",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "surrounded by virtues",
+     "marqueur": "sometimes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L8",
+      "description": "« alone » : quantification exclusive que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Alternative entre deux structures (3.2) : disjonction. « on the throne of Solomon » porte sur les deux branches : une relation par branche. « of Solomon » : D4 par la règle du guide ; Salomon devient un référent figuré : doute (le mot-clé « Solomon's throne » suggère un trône nommé, que rien ne marque : lex: seul). « alone » : L8."
+}

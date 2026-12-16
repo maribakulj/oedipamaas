@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "09228e2b",
+  "notation": "41C642",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "oeufs, plats d'oeufs",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« oeuf » : un seul des termes, au lemme près, et aucun autre (3.2, règle 2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41C64",
+   "mots": "produits laitiers",
+   "description": "la rubrique des produits laitiers et oeufs"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des oeufs ou des plats d'oeufs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:oeuf",
+        "lex:plat_d_oeufs"
+       ]
+      },
+      "marque": "difference",
+      "mots": "oeufs, plats d'oeufs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), oeuf), type(v(x), plat_d_oeufs)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "La règle de départage du 3.2 donne synonymes (mot-clé « oeuf » seul), quel que soit le sens ; le Φ est le même qu'une énumération. « plats d'oeufs » : un terme de plusieurs mots dans une union, un seul type (5.2) ; « d'oeufs » n'est pas un D4. Le parent dit « oeufs » mais l'union ne s'en déduit pas : différence."
+}

@@ -1,0 +1,116 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d7155901",
+    "notation": "31A26252",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure debout sur une jambe, l'autre jambe tenue courbée vers l'arrière",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:figure",
+            "marque": "non_distinctif",
+            "herite": true
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:debout",
+            "marque": "non_distinctif",
+            "mots": "debout"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "une jambe"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:sur",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "sur"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "l'autre jambe"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e3",
+              "e5"
+            ],
+            "marque": "non_distinctif",
+            "mots": "l'autre"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:tenu",
+            "marque": "difference",
+            "mots": "tenue"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:courbé",
+            "marque": "difference",
+            "mots": "courbée"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:arrière",
+            "marque": "non_distinctif",
+            "mots": "arrière"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:à",
+            "vers": "e9",
+            "marque": "non_distinctif",
+            "mots": "à l'arrière"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), figure), propriete(v(e1), debout), type(v(e3), jambe), relation(v(e1), sur, v(e3)), type(v(e5), jambe), distincts(v(e3), v(e5)), propriete(v(e5), tenu), propriete(v(e5), 'courbé'), type(v(e9), 'arrière'), relation(v(e5), 'à', v(e9))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après Y. Aucun déclencheur. La figure qui se tient debout n'est pas dite : les deux fiches posent un référent hérité (accord gardé, O-10 : contraire à R-3, née après). « l'autre jambe » : second référent, distincts. « l'arrière » : un lieu nommé au singulier, sorte individu (5.13). Parent et sœurs impliquent la pose ; « tenue courbée » distingue."
+}

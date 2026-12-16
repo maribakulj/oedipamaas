@@ -1,0 +1,14 @@
+{
+ "graine": "20261214:g0",
+ "sens_temoins_distincts_x71": 252,
+ "ecartes": 1,
+ "synsets_a_juger": 251,
+ "doublons_caches": 25,
+ "lignes_par_feuille": 276,
+ "ordre_A_sha256_ids": "ba8f4d558adf85a99f84f06ecbb3940bc73c983eb5f6f237e24fa554f4defa51",
+ "ordre_B_sha256_ids": "09e532fa5266699ad6ed05cfec6268d957d897d5ab2860477ed48de78ade9a6e",
+ "langues_x71": {
+  "fr": 139,
+  "en": 123
+ }
+}

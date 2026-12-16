@@ -1,0 +1,82 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7d72bd0b",
+    "notation": "48CC75611",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un joueur de vielle, en plein air",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "joueur",
+            "sorte": "individu",
+            "type": "lex:joueur"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "vielle",
+            "sorte": "individu",
+            "type": "lex:vielle"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "air",
+            "sorte": "individu",
+            "type": "lex:air"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "plein",
+            "porte_sur": "e4",
+            "propriete": "lex:plein"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "en",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), joueur), type(v(e2), vielle), relation(v(e1), de, v(e2)), type(v(e4), air), propriete(v(e4), plein), relation(v(e1), en, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après X. Lettres doublées (4.10) : le joueur de vielle vient de 48C75611, le plein air de 48CC7561 : tout est non distinctif. « de vielle » : « de » suivi d'une chose, relation. « en plein air » : cadre de lieu sans verbe, relation lex:en (5.6), « plein air » décomposé (aucune source d'un seul mot, 5.2)."
+}

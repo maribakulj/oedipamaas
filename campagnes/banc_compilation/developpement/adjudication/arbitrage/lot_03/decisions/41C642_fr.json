@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "41C642",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/09228e2b.json",
+  "empreinte": "2a5adddf7917e86fcdad457cde985ba2464bf4ed7eab0461c25b6d849a25b547"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/09228e2b/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/09228e2b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "union lex:oeuf | lex:plat_d_oeuf",
+   "valeur_Y": "union lex:oeuf | lex:plat_d_oeufs",
+   "valeur_premiere": "union lex:oeuf | lex:plat_d_oeufs",
+   "decision": "lex:plat_d_oeufs",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« plats d'oeufs »"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : un terme d'union de plusieurs mots est un seul type ; le nom de tête se met au singulier, le complément garde son nombre (exemple du guide : lex:conte_de_fées).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/09228e2b.json",
+ "regles_creees": []
+}

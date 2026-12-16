@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I72(MALEFACTORS)5",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/9b64a7fc.json",
+  "empreinte": "a9c78edba43d552a257927a23166b8063271fbfeea257bd7aac12c1a66c872fd"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/9b64a7fc/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/9b64a7fc/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "variante_alternative (alternative_explicite)",
+   "valeur_Y": "enumeration",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« legendary/historical »"
+    }
+   ],
+   "motif": "Φ est la même union de propriétés chez X et Y : désaccord de forme (R-11). « / » n'est pas « or » pour le départage (R-11), et aucune source du 3.2 ne montre des synonymes : énumération.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« the New Testament » un concept à nom ; une relation lex:of de « life-story » vers les Malfaiteurs, dans l'aspect",
+   "valeur_Y": "le générique en types et propriétés sur les Malfaiteurs ; « New Testament » décomposé ; pas de relation vers X",
+   "valeur_premiere": "l'écriture de Y",
+   "decision": "l'écriture de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … to life-story of male persons from the New Testament »"
+    }
+   ],
+   "motif": "« of male persons from the New Testament » est le générique qui reprend X : il donne des types sur X, non une relation (2.1, 3.7, 4.9) ; X est déjà le sujet du theme. Le générique du gabarit se décompose comme « classical antiquity » de la fiche exemplaire 98B(HYPERIDES)68, sans clé de nom (même décision en bf2b1640).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/9b64a7fc.json",
+ "regles_creees": []
+}

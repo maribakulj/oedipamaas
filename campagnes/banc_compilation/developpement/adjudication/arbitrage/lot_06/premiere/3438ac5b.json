@@ -1,0 +1,85 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3438ac5b",
+    "notation": "44G171",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "fire or heat",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« or » entre deux noms de même niveau"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« épreuve du feu » : un seul terme pour deux (départage du 3.2 : pas une énumération)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une ordalie par le feu ou par la chaleur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:ordeal",
+            "marque": "non_distinctif",
+            "mots": "ordeal"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:fire",
+                "lex:heat"
+              ]
+            },
+            "marque": "difference",
+            "mots": "fire or heat"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "instrument",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "by"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), ordeal), ou([type(v(f), fire), type(v(f), heat)]), role(v(e), instrument, v(f))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« or » et l'autre langue à un seul terme donnent variante_alternative (3.2), précision alternative_explicite pour le « or » ; Φ est une union sur un même référent. « by » donne le moyen de l'épreuve : rôle instrument, choix que le guide ne règle pas. L'ordalie est dans le parent : non distinctive ; le feu ou la chaleur distingue des sœurs (l'eau, les objets)."
+}

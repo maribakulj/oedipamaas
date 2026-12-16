@@ -1,0 +1,69 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(FRANCIS)",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/e0d0f3be.json",
+  "empreinte": "bb13b38aeba1e193615bc7c44a82dd2a57a356ca3715da9a089ca2c9c64db7c3"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/e0d0f3be/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/e0d0f3be/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D1 variante_alternative (alternative_explicite) « Mineurs, ou Franciscains »",
+   "valeur_Y": "un D1 variante_alternative (synonymes)",
+   "valeur_premiere": "pas de D1",
+   "decision": "pas de D1",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« (Franciscans) » : l'autre nom entre parenthèses"
+    }
+   ],
+   "motif": "Accord rouvert (O-9 : contraire à un texte explicite). Le 3.2 écarte de l'alternative le « or » qui introduit une explication. « l'ordre des Mineurs, ou Franciscains » : la virgule et le « ou » donnent l'autre nom du même ordre ; l'autre langue le met entre parenthèses. Le nom est une clé (règle A10-4). Le D1 de Y n'a ni union ni disjonction.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "une union de types (mineur, franciscain) sur un référent distinct de l'ordre, et une relation lex:de",
+   "valeur_Y": "l'ordre, groupe nommé : clés MINEURS et FRANCISCAINS, type ordre",
+   "valeur_premiere": "l'écriture de Y",
+   "decision": "l'écriture de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« de l'ordre des Mineurs, ou Franciscains »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« (Franciscans) »"
+    }
+   ],
+   "motif": "Un groupe que le libellé et l'autre langue écrivent avec une majuscule, sans article indéfini, est un nom (5.3) : des clés sur un référent entite, non des types. Le second nom, donné par un « ou » d'explication, est une variante, donc une clé (règle A10-4). L'ordre et ses noms sont un seul référent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/e0d0f3be.json",
+ "regles_creees": []
+}

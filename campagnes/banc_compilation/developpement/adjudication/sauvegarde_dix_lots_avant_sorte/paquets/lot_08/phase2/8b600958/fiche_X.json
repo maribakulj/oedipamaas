@@ -1,0 +1,204 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8b600958",
+  "notation": "71C1291",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Abimelech and his army commander (Phichol)",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux figures coordonnées, la seconde avec son possessif"
+    },
+    {
+     "source": "parent",
+     "citation": "« the treaty of Abraham and Abimelech » : un épisode, mais le libellé garde la coprésence",
+     "notation": "71C129"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his army commander (Phichol)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent Abimelech"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abimelech and his army commander (Phichol) come to Abraham",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « come » : Abimelech et son commandant (agents), Abraham (but) : trois figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C129",
+   "mots": "the treaty of Abraham and Abimelech (Genesis 21:22-34)",
+   "description": "l'épisode du traité ; la référence biblique est dans le parent, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek et son chef d'armée Phichol viennent auprès d'Abraham",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Abimelech",
+      "sorte": "individu",
+      "nom": "ABIMELECH"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "Phichol",
+      "sorte": "individu",
+      "nom": "PHICHOL"
+     },
+     {
+      "nature": "type",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "commander",
+      "porte_sur": "e2",
+      "type": "lex:commander"
+     },
+     {
+      "nature": "propriete",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "army",
+      "porte_sur": "e2",
+      "propriete": "lex:army"
+     },
+     {
+      "nature": "relation",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "his",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e1"
+     },
+     {
+      "nature": "distincts",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "Abimelech and his army commander",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "nature": "evenement",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "come",
+      "predicat": "lex:come"
+     },
+     {
+      "nature": "role",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "Abimelech and his army commander (Phichol) come",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "role",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "his army commander (Phichol) come",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "nature": "referent",
+      "id": "e10",
+      "marque": "non_distinctif",
+      "mots": "Abraham",
+      "sorte": "individu",
+      "nom": "ABRAHAM"
+     },
+     {
+      "nature": "role",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "to Abraham",
+      "evenement": "e7",
+      "role": "destinataire",
+      "participant": "e10"
+     },
+     {
+      "nature": "distincts",
+      "id": "e12",
+      "marque": "difference",
+      "mots": "come to Abraham",
+      "entre": [
+       "e1",
+       "e10"
+      ]
+     },
+     {
+      "nature": "distincts",
+      "id": "e13",
+      "marque": "difference",
+      "mots": "come to Abraham",
+      "entre": [
+       "e2",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ABIMELECH']), nom(v(x2), ['PHICHOL']), type(v(x2), commander), propriete(v(x2), army), relation(v(x2), of, v(x1)), distincts(v(x1), v(x2)), evenement(v(e1), come), role(v(e1), agent, v(x1)), role(v(e1), agent, v(x2)), nom(v(x3), ['ABRAHAM']), role(v(e1), destinataire, v(x3)), distincts(v(x1), v(x3)), distincts(v(x2), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 coprésence + D4 (« his ») + D2 (come). Le but « to Abraham » : rôle destinataire (choix). « army commander » : commander + propriete army (aucune source n'en fait un mot). « (Phichol) » : le nom du commandant, une clé. Abraham et Abimelech sont dans le parent ; Phichol n'est pas dans toutes les sœurs : difference."
+}

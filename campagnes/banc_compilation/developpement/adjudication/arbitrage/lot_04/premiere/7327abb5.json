@@ -1,0 +1,129 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7327abb5",
+    "notation": "12L13(THOR)",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "dieu de la guerre et du tonnerre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux fonctions divines coordonnées, en apposition à un seul nom, « Thor »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« god of war and thunder » : un seul dieu des deux"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Thor, dieu de la guerre et du tonnerre - … » : une seule figure",
+          "notation": "12L13(THOR)1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "du tonnerre",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "dieu de la guerre et dieu du tonnerre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« du tonnerre » n'a gardé que son complément : la tête « dieu » est élidée"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "12L13(...)",
+      "mots": "représentations ~ dieux, demi-dieux, héros, etc.",
+      "description": "les représentations de dieux, demi-dieux et héros"
+    },
+    {
+      "notation": "12L13(...)",
+      "mots": "(religion germanique et scandinave)",
+      "description": "le cadre des religions germanique et scandinave"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Thor, à la fois dieu de la guerre et dieu du tonnerre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "THOR",
+            "marque": "difference",
+            "mots": "Thor"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:dieu_de_la_guerre",
+                "lex:dieu_du_tonnerre"
+              ]
+            },
+            "marque": "difference",
+            "mots": "dieu de la guerre et du tonnerre"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['THOR']), type(v(x), dieu_de_la_guerre), type(v(x), dieu_du_tonnerre)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Thor, dieu de la guerre ou dieu du tonnerre (un seul des deux suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les deux termes sont en apposition au seul nom de Thor : deux qualités d'une même figure, toutes deux dites"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Thor, god of war and thunder »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (aucun suffixe). « dieu de la guerre et du tonnerre » a la forme de « armes à manche et d'hast » : D1 sur le groupe, D13 tete_elidee sur « du tonnerre ». Les deux fonctions sont des qualités de Thor : épithètes coordonnées, conjonction (3.12) ; dans la restitution d'une ellipse, chaque terme est un type composé (5.2). Le gabarit du parent (« représentations ~ dieux… (avec NOM) ») n'est pas repris : contexte."
+}

@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(PETER CANISIUS)36",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/d88dbe99.json",
+    "empreinte": "140ef360d1e6c59e9624b733ed96645855f888445572ef5e1f2794049efe4979"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/d88dbe99/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/d88dbe99/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : un seul type lex:male_saint",
+      "valeur_Y": "type lex:saint et propriété lex:male",
+      "valeur_premiere": "un seul type lex:male_saint",
+      "decision": "lex:male_saint (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« pénitence du saint » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture (le générique reprend Pierre Canisius, 4.9). Le 4.2 retient l'écriture que fixe le 5.2 : un groupe de mots s'écrit en un seul type composé quand l'autre langue le dit d'un seul mot. Le q_ref de X, écrit sur d'autres variables, est réécrit sur les identifiants de Φ.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d88dbe99.json",
+  "regles_creees": []
+}

@@ -1,0 +1,48 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73C7477",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/33b4c485.json",
+    "empreinte": "0f3c1a7148c037466ed806580f26061a273da2d223586f057617b9bf51060313"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/33b4c485/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/33b4c485/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "contenu : un référent concept de type être_le_juge_véridique",
+      "valeur_Y": "contenu : un référent concept de type juge, avec propriété véridique",
+      "valeur_premiere": "contenu : un référent concept de type être_le_juge_véridique",
+      "decision": "le contenu est un référent concept d'un seul type, le contenu entier",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« se déclare être le juge véridique » : le contenu d'une parole"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« declaring himself to be the true judge » : même contenu"
+        }
+      ],
+      "motif": "Le 5.6 écrit le contenu d'un discours rapporté comme un référent concept « de type le contenu » (exemple lex:prendre_garde) : un seul type. Y type le concept par « juge » seul et lui ajoute une propriété : ce n'est plus le contenu de la parole, et Φ diffère pour tout lexique.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/33b4c485.json",
+  "regles_creees": []
+}

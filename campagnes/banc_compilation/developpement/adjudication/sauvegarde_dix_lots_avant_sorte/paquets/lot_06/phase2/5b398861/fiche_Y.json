@@ -1,0 +1,124 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5b398861",
+  "notation": "73F223812",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "l'oreille de Jérôme",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Jérôme) après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Jérôme », « oreille »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "Jérôme n'est participant de « guérissant » que par « de » : pas de D2 (2.1)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Paul guérit l'oreille de Jérôme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PAUL",
+      "marque": "non_distinctif",
+      "mots": "Paul"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:guérir",
+      "marque": "non_distinctif",
+      "mots": "guérissant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Paul guérissant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:oreille",
+      "marque": "difference",
+      "mots": "oreille"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "guérissant l'oreille"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JEROME",
+      "marque": "difference",
+      "mots": "Jérôme"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "l'oreille de Jérôme"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['PAUL']), evenement(v(ev2), 'guérir'), role(v(ev2), agent, v(x1)), type(v(x4), oreille), role(v(ev2), patient, v(x4)), nom(v(x6), ['JEROME']), relation(v(x4), de, v(x6)), distincts(v(x4), v(x6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Le D2 exige deux figures participantes : Jérôme ne l'est que par « de » (D4), comme le lion de « St. Jerome pulling a thorn » (3.5). Paul, la guérison sont dans le parent : non distinctifs."
+}

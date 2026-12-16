@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "26C6",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/4df475d9.json",
+    "empreinte": "1797c3dec175a5d6c96caea9c5e30e4e4db0cf0d33cf41f9b4f66dd21e5cc0ca"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/4df475d9/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/4df475d9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 relation_personnage_objet (D3) « wind as a human face, blowing with rounded cheeks »",
+      "valeur_Y": "pas de D3",
+      "valeur_premiere": "pas de D3",
+      "decision": "pas de D3",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« blowing with rounded cheeks » : « with » suit le participe et dépend de lui (manière du souffle)"
+        }
+      ],
+      "motif": "2.1 et 3.6 : « with » n'est un D3 que « non régi par un verbe ». Ici il est régi par « blowing ». Adjudication § 4.2 bis : une construction sans déclencheur est une erreur de la fiche qui la relève ; Φ est le même dans les deux fiches.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/4df475d9.json",
+  "regles_creees": []
+}

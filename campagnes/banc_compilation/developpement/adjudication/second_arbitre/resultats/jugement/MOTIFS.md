@@ -1,0 +1,56 @@
+# Motifs des jugements d'équivalence (52 cas)
+
+Critère : A et B retiennent-elles la même valeur pour le point ? Les différences qui portent sur un autre point ne comptent pas.
+
+- u004#0 — accord — les deux : aucun D1 (chaîne d'appositions).
+- u004#1 — accord — les deux : un D4 d'étendue « Mère des Dieux ». B précise en plus la fonction (possession_parente), qui relève d'un autre point. A ne la contredit pas.
+- u004#2 — accord (cas limite) — mêmes clés (CYBELE, RHEA CYBELE, BERECYNTIA), mêmes types (déesse + grand, mère), même relation lex:de vers les dieux. A écrit `distincts` et B ne le mentionne pas ; je l'ai tenu pour une abréviation, puisque le guide (§ 3.7, « Dans Φ ») rend `distincts` obligatoire avec la relation de possession que B écrit.
+- u005#1 — accord — les deux : un seul D10, d'étendue « (hors du contexte biblique) ».
+- u006#1 — accord — les deux : la meule a le rôle agent de strike. Le patient Abimélek, que B ajoute, relève d'un autre élément.
+- u007#0 — accord — les deux : pas de D1 (apposition).
+- u007#1 — accord — les deux : nom POLARIS et type lex:pole_star sur le même référent.
+- u009#4 — accord (cas limite) — les deux : le q_ref est lisible, l'apostrophe de la clé étant échappée. B n'écrit pas la classe de représentabilité, mais la valeur disputée (q_ref illisible) est corrigée de la même façon.
+- u010#1 — accord — les deux : l'aspect du theme comprend e5 et la propriété hoofed (e6).
+- u011#0 — accord — les deux : pas de D1.
+- u014#1 — accord (cas limite) — les deux ont les mêmes clés : ANTONY OF PADUA, ANTOINE. A ne dit pas ce que devient « de Padoue » ; B écrit une relation lex:de vers PADOUE. Le guide (§ 5, clés : « Une origine […] n'est pas une clé : c'est une relation vers un lieu ») impose cette relation, et A ne l'exclut pas.
+- u017#3 — desaccord (cas limite) — A : un seul type, lex:male_saint, qui remplace « lex:saint fondu avec St. + propriété male ». B : deux types, lex:saint (pour « St. ») et lex:male_saint. B a un type de plus, ou A est trop vague sur le sort de « St. ».
+- u018#1 — accord — les deux : e1 non_distinctif.
+- u019#0 — accord — les deux : pas de D1 (noms d'une même figure en clés).
+- u020#0 — accord — les deux : aucune construction, la variante est une clé.
+- u021#1 — accord — les deux : un seul type, lex:female_saint, sans propriété female.
+- u023#3 — accord — les deux : un référent nommé, de clés MYRRHOPHORES puis MARIES, au lieu du type lex:mary.
+- u026#0 — accord — les deux : pas de D1, seulement le D6 « (Ripa) ».
+- u028#1 — accord — les deux : clé IGNATIUS, et une relation lex:of vers le lieu LOYOLA.
+- u031#2 — accord — les deux : non_representable (L2).
+- u037#0 — desaccord — A : pas de D1. B : un D1 (enumeration) sur « Benevolence, Beneficence ». B a une construction de plus.
+- u038#1 — accord — les deux : un seul type, lex:female_ruler, sans propriété female.
+- u044#2 — accord — les deux : une relation lex:devant de la figure vers le tribunal.
+- u047#0 — accord — les deux : une relation lex:à des anges vers le ciel.
+- u047#1 — accord — les deux : distincts(anges, âme).
+- u050#1 — accord — les deux : « implements » et « painter » sont de sorte concept.
+- u052#2 — desaccord — A : aucun distincts (« mischief » est un événement dont les enfants sont l'agent). B : un distincts entre « mischief » et « children », mis dans l'aspect. A n'a pas l'élément distincts et a un rôle agent que B n'a pas.
+- u055#0 — accord — les deux : un seul référent concept, lex:burial_of_the_enemies_corpses, de rôle theme.
+- u056#0 — accord — les deux : Tyr a le rôle patient.
+- u057#0 — accord — les deux : des relations lex:in de chaque sainte vers l'arène, et distincts entre chaque sainte et le taureau.
+- u060#1 — desaccord — A : deux éléments symbole en disjonction. B : un seul élément symbole, dont la figure a pour type l'union personification / symbol. La structure de Φ diffère, même si les deux concluent non_representable (L9).
+- u064#2 — accord — les deux : un seul référent, de type l'union hybrid_being / human_and_animal_form_mixed, sans disjonction.
+- u071#1 — accord — les deux : theme de sujet Mahalaleel, d'aspect « story », avec la relation lex:of.
+- u079#3 — accord — les deux : representable_seulement_plus_forte.
+- u082#2 — accord — les deux : un seul événement dont le prédicat est l'union de deux types composés (consécration d'un Ordre / approbation d'une Règle), sans disjonction. B ne nomme pas les types, mais le libellé les fixe.
+- u083#2 — accord — les deux : « exil » est de sorte individu.
+- u085#0 — accord — les deux : pas de D1, « Acheloo » est une clé. B mentionne aussi le D6, que A n'exclut pas.
+- u090#0 — accord — les deux : aucune construction (noms en clés, chaîne d'appositions).
+- u092#1 — accord — les deux : un seul D11, d'étendue « (in general) ».
+- u094#0 — accord — les deux : fonction autre.
+- u098#0 — accord — les deux : pas de D3.
+- u098#1 — accord — les deux : pas de référent « dropsy », mais un type composé lex:man_with_dropsy.
+- u099#0 — accord — les deux : Bacchides a le rôle patient.
+- u101#4 — accord — les deux : Israélites porte le nom ISRAELITES, au lieu du type. A dit aussi « sorte entite », qui est la sorte qu'impose le guide pour un groupe nommé.
+- u102#0 — accord — les deux : aucune construction (noms en clés).
+- u103#0 — accord — les deux : theme de sujet Vespasien (avec le générique en type) et d'aspect les événements posthumes.
+- u110#2 — accord — les deux : « Latium » est de sorte concept.
+- u112#0 — accord — les deux : sujets [services]. L'aspect complet de B équivaut à la liste de A (duties, personal, life, Jewish, in), qui couvre tout le libellé après le « ~ ».
+- u117#2 — desaccord (lecture vague) — A dit seulement que les sujets « comprennent l'argent », sans trancher sur les événements, qui sont précisément ce qui sépare X et Y. B donne trompettes, argent et peuple, sans les événements. On ne peut pas établir que A retient la même valeur.
+- u119#0 — desaccord — A : pas de D1 (« or Matthias » donne une clé). B : un D1 variante_alternative (alternative_explicite), écrit dans Φ par une disjonction.
+- u120#1 — accord — les deux : un seul prédicat composé, lex:enterrer_vivant.
+- u122#2 — accord — les deux : un seul type composé, lex:male_saint.

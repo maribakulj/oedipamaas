@@ -1,0 +1,107 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5f96e092",
+  "notation": "43C21",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "sports, etc.",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sports » et « etc. » : un terme et la clause d'ouverture « etc. » séparés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« sports, etc. on land » : la même formule"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "sports, et autres activités semblables aux sports, au sol",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » reprend « sports » sous la forme « autres activités du même genre » (cf. 3.1, « and others »)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C2",
+   "mots": "sports, jeux et performances physiques ~ vitesse",
+   "description": "le domaine du sport et de la vitesse ; le libellé ne redit pas « ~ vitesse »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des sports ou activités semblables, pratiqués au sol",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x),sport), type(v(x),'activité_semblable_aux_sports')]), type(v(s),sol), relation(v(x),au,v(s))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "sports, etc.",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:sport",
+        "lex:activité_semblable_aux_sports"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "sol",
+      "sorte": "individu",
+      "type": "lex:sol"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "au",
+      "de": "e1",
+      "relation": "lex:au",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le guide ne traite pas « etc. » : je le relève comme D1 + D13 (par analogie avec « and variants », 3.1), précision `autre` ; le type restitué est inventé (activité_semblable_aux_sports). « au sol » : cadre de lieu en relation. Doute fort sur D1/D13."
+}

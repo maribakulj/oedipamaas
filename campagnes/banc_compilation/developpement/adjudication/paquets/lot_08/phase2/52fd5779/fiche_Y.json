@@ -1,0 +1,64 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52fd5779",
+  "notation": "11H(BARNABAS)61",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Barnabé est lapidé (par des agents non nommés)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Barnabas",
+      "sorte": "individu",
+      "nom": "BARNABAS"
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "nature": "evenement",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "stoned",
+      "predicat": "lex:stone"
+     },
+     {
+      "nature": "role",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "St. Barnabas is stoned",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BARNABAS']), type(v(x1), saint), evenement(v(e1), stone), role(v(e1), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : une seule figure nommée (les lapidateurs ne le sont pas), donc pas de D2. Passif sans complément d'agent : seul le patient est dit. « St. » est un type (5.3). Barnabé et son titre viennent du parent et de toutes les sœurs : non distinctifs ; la lapidation distingue."
+}

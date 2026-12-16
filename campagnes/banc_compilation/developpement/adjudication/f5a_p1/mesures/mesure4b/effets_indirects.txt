@@ -1,0 +1,12 @@
+# Effets indirects de la compilation séparée (conclusions inchangées : INV-NEC)
+
+(a) en : lignes compilee ou partielle dont Q_n devient aucune (retirées pour toujours du diagnostic sans_suffisante) : 238 ; Q_n modifiée mais non vidée : 491
+(a) fr : lignes compilee ou partielle dont Q_n devient aucune (retirées pour toujours du diagnostic sans_suffisante) : 264 ; Q_n modifiée mais non vidée : 326
+(b) en : sur 729 lignes compilee/partielle à Q_n modifiée : clés d'index ajoutées 128 (sur 114 lignes), retirées 456 ; clauses DNF de Q_n : 985 avant, 738 après
+(b) fr : sur 590 lignes compilee/partielle à Q_n modifiée : clés d'index ajoutées 136 (sur 105 lignes), retirées 542 ; clauses DNF de Q_n : 710 avant, 390 après
+
+(c) codes rendus incomplets par Q_n (voie 4), avant et après : non mesuré par cet outil (il demande des documents et le calcul de Q_n ; voir le rapport).
+en : lignes invalide après 226 (nouvelles : 0) ; détecteurs en erreur après : 0
+fr : lignes invalide après 133 (nouvelles : 0) ; détecteurs en erreur après : 0
+inclusion.pl N0 ⊆ N (K historique) : 511 oui sur 851 ; autres : [autre-5,indetermine(cas_non_etabli)-335]
+inclusion.pl N0 ⊆ N (K structurel) : 279 oui sur 851 ; autres : [autre-1,indetermine(budget)-1,indetermine(cas_non_etabli)-570]

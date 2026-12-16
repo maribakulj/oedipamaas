@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "099410ac",
+    "notation": "71C2151",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Isaac, walking in the fields, meets Rebekah",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« meets » : un verbe dont Isaac et Rebekah sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71C215",
+      "mots": "the return journey and arrival in Canaan",
+      "description": "le retour vers Canaan, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Isaac, qui marche dans les champs, rencontre Rébecca",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ISAAC",
+            "marque": "difference",
+            "mots": "Isaac"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:walk",
+            "marque": "difference",
+            "mots": "walking"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "walking"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:field",
+            "marque": "difference",
+            "mots": "fields"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "in"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:meet",
+            "marque": "difference",
+            "mots": "meets"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Isaac"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "REBEKAH",
+            "marque": "non_distinctif",
+            "mots": "Rebekah"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e8",
+            "marque": "difference",
+            "mots": "meets Rebekah"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e8"
+            ],
+            "marque": "difference",
+            "mots": "meets"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(i), ['ISAAC']), evenement(v(p), walk), role(v(p), agent, v(i)), type(v(c), field), relation(v(i), in, v(c)), evenement(v(r), meet), role(v(r), agent, v(i)), nom(v(b), ['REBEKAH']), role(v(r), patient, v(b)), distincts(v(i), v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2 (« meets »), d'étendue le libellé entier. L'incise « walking in the fields » n'a qu'une figure : pas de construction ; « in the fields » est une relation de la figure (R-3). L'objet de « meets » est patient (R-7). Aucune sœur : seul le parent compte ; il nomme Rebekah (non distinctive), non Isaac. Le voyage du retour n'est pas repris : contexte."
+}

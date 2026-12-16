@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94G6",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/73443919.json",
+  "empreinte": "a40450837707c5bdbb1ba979400cf55cf81fec8843e158f4a9f8e164e440d517"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/73443919/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/73443919/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e9",
+   "valeur_X": "Achille : non_distinctif",
+   "valeur_Y": "Achille : difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« the tenth year of the Trojan war (part II): Achilles back to war; his last deeds and his death » : le parent nomme Achille",
+     "notation": "94G"
+    }
+   ],
+   "motif": "§ 6 : un élément est non distinctif si le libellé d'un parent l'implique ; le parent est consacré à Achille, qu'il nomme. Ce n'est pas une liste de noms repris séparément (R-32 ne s'applique pas).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait « for Achilles' arms » par un rôle patient (R-20 : l'autre langue dit « se disputent les armes ») et ajoutait distincts entre Achille et les combattants ; X et Y s'accordent sur la relation lex:for, antérieure à R-20 : accord non rouvert (O-10)."
+ },
+ "fiche_adjugee": "adjugees/73443919.json",
+ "regles_creees": []
+}

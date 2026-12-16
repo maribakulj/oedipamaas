@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "aa52f74b",
+  "notation": "73C463",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "a man with dropsy",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre une figure et ce qu'elle a (la maladie)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luke 14:2-4)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Luke 14 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C46",
+   "mots": "other healings by Christ",
+   "description": "le guérisseur est le Christ ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la guérison d'un homme atteint d'hydropisie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:healing",
+      "marque": "non_distinctif",
+      "mots": "healing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:man",
+      "marque": "difference",
+      "mots": "man"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "healing of a man"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:dropsy",
+      "marque": "difference",
+      "mots": "dropsy"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:with",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), healing), type(v(x2), man), role(v(e1), patient, v(x2)), type(v(x3), dropsy), relation(v(x2), with, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 : « with dropsy » relève de la liste (« with »), la maladie n'étant pas un objet ni une figure : doute sur la limite du D3. « healing » : parent et sœurs. Pas de D2 : une seule figure."
+}

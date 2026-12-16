@@ -1,0 +1,86 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F2721",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/e8eafe27.json",
+  "empreinte": "089f20bd2265e3f516182e3a2910233a6bc00a9bd0d45afa9d6e62d85264fa38"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/e8eafe27/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/e8eafe27/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "enumeration (Barthélemy prêche ou baptise)",
+   "valeur_Y": "autre (les deux actions conjointes)",
+   "valeur_premiere": "autre",
+   "decision": "autre ; les deux actions conjointes",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« preaching (and baptizing) » : deux participes d'une même figure, non des groupes nominaux"
+    }
+   ],
+   "motif": "R-9 (appliquée telle qu'écrite, O-17) : l'énumération demande des groupes nominaux nus ; des termes qui n'en sont pas l'excluent, le libellé étant la source. Aucune autre fonction du 3 ne décrit deux verbes coordonnés : autre (4.8).",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "lectures",
+   "valeur_X": "une lecture",
+   "valeur_Y": "une seconde lecture : « (and baptizing) » facultatif",
+   "valeur_premiere": "une lecture",
+   "decision": "pas de lecture où le baptême est facultatif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (and baptizing) » : une parenthèse sans aucun des marqueurs du 5.9 (sometimes, usually, e.g., possible attributes…)"
+    }
+   ],
+   "motif": "5.9 : n'est pas exigée la partie qu'introduit un marqueur de facultatif ; une parenthèse n'en est pas un, et le 2.1 ne lui donne que d'autres emplois (variante, glose, renvoi). Par le 5.1, Φ garde ce que dit la parenthèse.",
+   "regles": []
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (and baptizing) » : pas de marqueur de facultatif"
+    }
+   ],
+   "motif": "Conséquence du point « lectures » : la seconde lecture de Y est exclue, il n'en reste qu'une.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/e8eafe27.json",
+ "regles_creees": []
+}

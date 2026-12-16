@@ -1,0 +1,183 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4dd133b5",
+  "notation": "11H(SIMEON STYLITES)13",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(SIMEON STYLITES)13 : un nom entre parenthèses suivi du suffixe 13 ; le libellé nomme le saint"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites »",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : le « ~ » est du parent",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom : le saint (générique qui reprend X) sous le rôle de fondateur d'un ordre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint writing, studying… » : même gabarit",
+     "notation": "11H(SIMEON STYLITES)12"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des aspects spécifiques de saint Simeon Stylites, comme fondateur d'un ordre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "specific aspects",
+      "sorte": "concept",
+      "type": "lex:specific_aspect"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Simeon Stylites",
+      "sorte": "individu",
+      "nom": "SIMEON STYLITES"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e2",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "male saint",
+      "porte_sur": "e2",
+      "type": "lex:male_saint"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "founder",
+      "porte_sur": "e2",
+      "type": "lex:founder"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Order",
+      "sorte": "concept",
+      "type": "lex:order"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of Order",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) le « ~ » : sujets = « specific aspects », aspect = tout le reste, y compris « founder of Order » (sinon ces éléments seraient conjoints à un référent qui est dans l'aspect) ; le guide ne règle pas un « ~ » suivi d'un tiret. (2) « male saint » : générique qui reprend X, un seul référent. (3) « Order » : un type (majuscule, nom commun)."
+}

@@ -1,0 +1,220 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fc3a310d",
+  "notation": "11H(ALEXIS)9",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the confessor Alexi(u)s of Rome (or Edessa); possible attributes: staircase - portrait of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ALEXIS)9 : un nom entre parenthèses suivi du suffixe 9"
+    },
+    {
+     "source": "parent",
+     "citation": "« the confessor Alexi(u)s of Rome (or Edessa); possible attributes: staircase »",
+     "notation": "11H(ALEXIS)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Rome (or Edessa)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux lieux de même niveau"
+    },
+    {
+     "source": "parent",
+     "citation": "« of Rome (or Edessa) » : la même alternative",
+     "notation": "11H(ALEXIS)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "portrait of male saint",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« portrait » : un mot de genre (4.1), de sujet le saint"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« portrait du saint »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« portrait »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un portrait d'Alexis (Alexius), confesseur, de Rome ou d'Édesse, saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "ALEXIS",
+       "ALEXIUS"
+      ],
+      "mots": "Alexi(u)s"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:confessor",
+      "mots": "confessor"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ROME",
+      "mots": "Rome"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "EDESSA",
+      "mots": "Edessa"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "mots": "or"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e9",
+      "nature": "genre",
+      "marque": "difference",
+      "genre": "lex:portrait",
+      "mots": "portrait"
+     },
+     {
+      "id": "e10",
+      "nature": "sujet_oeuvre",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "mots": "portrait of male saint"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3",
+        "e4"
+       ],
+       [
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "staircase",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L3",
+      "description": "le lien entre le portrait (le genre) et le saint représenté"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D7 : « portrait » est un mot de genre et aucune source de la feuille ne montre un autre sens (4.1). « Rome (or Edessa) » : alternative explicite, deux lieux d'origine en disjonction (l'alternative est déjà dans le parent). Un seul référent pour le nom et « male saint » (4.9)."
+}

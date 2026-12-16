@@ -1,0 +1,159 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "15840695",
+  "notation": "71W64(Job 41)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Peux-tu tirer Léviathan' ~ Dieu parle à Job",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "71W64(...)",
+     "notation": "« Dieu au milieu d'une tornade parle à Job (avec LIVRE CHAPITRE:VERSET) » : « Dieu parle à Job » est le cadre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "71W64(Job 40:15-24)",
+     "notation": "« 'voici Béhémoth' ~ Dieu parle à Job » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Dieu parle à Job",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe, « parle », deux figures : Dieu et Job"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71W64(...)",
+   "mots": "Dieu au milieu d'une tornade parle à Job (avec LIVRE CHAPITRE:VERSET)",
+   "description": "le parent : la tornade et le renvoi biblique ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la parole « Peux-tu tirer Léviathan », sous l'aspect de Dieu qui parle à Job",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:peux_tu_tirer_léviathan",
+      "marque": "difference",
+      "mots": "Peux-tu tirer Léviathan"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIEU",
+      "marque": "non_distinctif",
+      "mots": "Dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOB",
+      "marque": "non_distinctif",
+      "mots": "Job"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:parler",
+      "marque": "non_distinctif",
+      "mots": "parle"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "non_distinctif",
+      "mots": "Dieu parle"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "destinataire",
+      "participant": "e3",
+      "marque": "non_distinctif",
+      "mots": "à Job"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "parle"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre la citation et la scène où Dieu parle à Job"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (aspect) et D2 dans la partie après le « ~ ». La citation entre guillemets est le sujet X du « ~ » : un référent concept non figuré, de type le contenu (5.6) ; « Léviathan » n'y est pas un participant. Les mots-clés (« Léviathan », « canne à pêche ») suggèrent une image figurée, que le guide ne me laisse pas écrire : doute."
+}

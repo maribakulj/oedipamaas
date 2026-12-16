@@ -1,0 +1,23 @@
+### 16cf738b — 42AA511 (en)
+
+- **Libellé (en)** : learning to walk, the first steps - AA - girl
+- **Libellé (fr)** : apprendre à marcher, les premiers pas - AA - fille
+- **Parent(s)** :
+  - 42A511 — en : learning to walk, the first steps ; fr : apprendre à marcher, les premiers pas
+  - 42AA51 — en : toddler - AA - girl ; fr : petit enfant - AA - fille
+- **Sœurs** :
+  - 42A5111 — en : crawling (toddler learning to walk) ; fr : marcher à quatre pattes, ramper (enfants apprenant à marcher)
+  - 42A5112 — en : implements for learning to walk, go-cart ; fr : instruments pour apprendre à marcher, trotteur
+  - 42AA512 — en : learning to talk - AA - girl ; fr : apprendre à parler - AA - fille
+  - 42A5113 — en : head-protector (~ learning to walk) ; fr : protège-tête (enfant apprenant à marcher)
+- **Enfants** :
+  - 42AA5111 — en : crawling (toddler learning to walk) - AA - girl ; fr : marcher à quatre pattes, ramper (enfants apprenant à marcher) - AA - fille
+  - 42AA5112 — en : implements for learning to walk, go-cart - AA - girl ; fr : instruments pour apprendre à marcher, trotteur - AA - fille
+  - 42AA5113 — en : head-protector (~ learning to walk) - AA - girl ; fr : protège-tête (enfant apprenant à marcher) - AA - fille
+- **Mots-clés (en)** :
+  - step
+  - walking
+- **Mots-clés (fr)** :
+  - marcher
+  - pas
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,127 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "685d0db9",
+    "notation": "71E127",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "the Amalekites come to war against the Israelites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « come to war against », et deux groupes de figures"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Exodus 17:8-16)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Exodus 17 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E12",
+      "mots": "journey of Israel to Mount Sinai",
+      "description": "la marche d'Israël vers le Sinaï, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les Amalécites viennent combattre les Israélites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "AMALEKITES",
+            "marque": "difference",
+            "mots": "Amalekites"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "ISRAELITES",
+            "marque": "non_distinctif",
+            "mots": "Israelites"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "against"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:come_to_war",
+            "marque": "difference",
+            "mots": "come to war"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Amalekites come"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:against",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "against"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['AMALEKITES']), nom(v(i), ['ISRAELITES']), distincts(v(a), v(i)), evenement(v(e), come_to_war), role(v(e), agent, v(a)), relation(v(e), against, v(i))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Groupes nommés : majuscule et article défini dans les deux langues, des noms (5.3). « come to war » : une locution verbale, un seul prédicat (5.2) ; l'adversaire « against » n'a pas de rôle dans le langage : une relation de l'événement (lex:against). Les Israélites : non distinctifs par le parent « journey of Israel » (Israël = les Israélites, doute). Le renvoi est hors de Φ."
+}

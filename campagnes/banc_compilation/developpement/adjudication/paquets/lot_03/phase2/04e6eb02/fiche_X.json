@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04e6eb02",
+  "notation": "92LL714112",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Theseus kills Eurytion",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « kills » avec deux figures : Thésée (agent) et Eurytion (patient)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la classe générale (4.5, version 1)"
+    },
+    {
+     "source": "parent",
+     "citation": "« … - LL - female centaurs (in general) » : même marque",
+     "notation": "92LL71411"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92LL71411",
+   "mots": "fight of Lapiths and centaurs at the wedding of Pirithous and Hippodamia",
+   "description": "le combat des Lapithes et des centaures, dont l'épisode fait partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thésée tue Eurytion ; des centaures femelles (cas général) sont présentes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "THESEUS",
+      "mots": "Theseus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:kill",
+      "mots": "kills"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Theseus kills"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "EURYTION",
+      "mots": "Eurytion"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "kills Eurytion"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "kills"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e7",
+      "propriete": "lex:female",
+      "mots": "female"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['THESEUS']), evenement(v(e2), kill), role(v(e2), agent, v(e1)), nom(v(e4), ['EURYTION']), role(v(e2), patient, v(e4)), distincts(v(e1), v(e4)), type(v(e7), centaur), propriete(v(e7), female)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées, deux parents : « Theseus kills Eurytion » vient de 92L714112, « female centaurs (in general) » de 92LL71411 : tout non distinctif. Le rattachement des centaures femelles est ouvert : le libellé ne dit pas qui elles sont par rapport à Eurytion ; j'écris un référent à part (le guide donne le parent qualifié, qui parle d'un combat). Aucun élément residu : « en général » = la classe elle-même."
+}

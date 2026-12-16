@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71W64(Job 41)",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/15840695.json",
+    "empreinte": "f13d2575695259b530ab2547fac7c76db437a948c421bcfb977482961c924f6c"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/15840695/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/15840695/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : Dieu, Job, parler ; les rôles et la distinction (e5, e6, e7) hors de l'aspect",
+      "valeur_Y": "aspect : Dieu, parler, Job, les deux rôles et la distinction",
+      "valeur_premiere": "aspect : la scène entière (référents, événement, rôles, distinction)",
+      "decision": "L'aspect du theme est la scène « Dieu parle à Job » entière, rôles et distinction compris.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "'Peux-tu tirer Léviathan' ~ Dieu parle à Job"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect les éléments de Y, que Y soit un domaine ou une scène (« Joab and his army marching … ~ Bathsheba bathing ») ; le 5.12 rend conjoint au reste un élément hors de l'aspect. X laisse hors de l'aspect les rôles et la distinction, qui seraient exigés de l'image.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D2 pour « Dieu parle à Job » ; X et Y s'accordent sur ce D2, que le 2.1 donne (un verbe à deux figures) : la lecture première avait tort, et l'accord n'est pas en cause."
+  },
+  "fiche_adjugee": "adjugees/15840695.json"
+}

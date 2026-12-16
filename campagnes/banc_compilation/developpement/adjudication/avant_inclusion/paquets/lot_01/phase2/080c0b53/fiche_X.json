@@ -1,0 +1,244 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "080c0b53",
+  "notation": "73G325",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the fifth of the seven angels sounds the trumpet: the falling star opens up the bottomless pit: smoke comes out",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif",
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux « : » qui séparent des événements d'une même scène : chaque partie avant « : » est un contexte exigé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven angels",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« the fifth of the seven angels » : le partitif : un seul ange figure, les sept sont l'ensemble"
+    },
+    {
+     "source": "parent",
+     "notation": "73G32",
+     "citation": "« the seven angels with trumpets ~ Revelation of John » : un ensemble connu"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the fifth of the seven angels",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (angels), tête « fifth » : lu à la lettre (partitif, non possession : le guide ne le règle pas)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73G32",
+   "mots": "the seven angels with trumpets ~ Revelation of John",
+   "description": "le parent donne le cadre (l'Apocalypse de Jean), que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le cinquième des sept anges sonne la trompette ; l'étoile qui tombe ouvre le puits de l'abîme ; de la fumée sort",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "angels",
+      "sorte": "individu",
+      "type": "lex:angel"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "fifth",
+      "porte_sur": "e1",
+      "propriete": "lex:fifth"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "seven angels",
+      "sorte": "entite",
+      "type": "lex:angel"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "trumpet",
+      "sorte": "individu",
+      "type": "lex:trumpet"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "sounds",
+      "predicat": "lex:sound"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "the fifth of the seven angels sounds",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "the trumpet",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "star",
+      "sorte": "individu",
+      "type": "lex:star"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "falling",
+      "porte_sur": "e9",
+      "propriete": "lex:falling"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "pit",
+      "sorte": "individu",
+      "type": "lex:pit"
+     },
+     {
+      "id": "e12",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "bottomless",
+      "porte_sur": "e11",
+      "propriete": "lex:bottomless"
+     },
+     {
+      "id": "e13",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "opens up",
+      "predicat": "lex:open_up"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the falling star opens up",
+      "evenement": "e13",
+      "role": "agent",
+      "participant": "e9"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the bottomless pit",
+      "evenement": "e13",
+      "role": "patient",
+      "participant": "e11"
+     },
+     {
+      "id": "e16",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "smoke",
+      "sorte": "individu",
+      "type": "lex:smoke"
+     },
+     {
+      "id": "e17",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "comes out",
+      "predicat": "lex:come_out"
+     },
+     {
+      "id": "e18",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "smoke comes out",
+      "evenement": "e17",
+      "role": "theme",
+      "participant": "e16"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), angel), propriete(v(x1), fifth), type(v(x3), angel), relation(v(x1), of, v(x3)), type(v(x5), trumpet), evenement(v(ev6), sound), role(v(ev6), agent, v(x1)), role(v(ev6), patient, v(x5)), type(v(x9), star), propriete(v(x9), falling), type(v(x11), pit), propriete(v(x11), bottomless), evenement(v(ev13), open_up), role(v(ev13), agent, v(x9)), role(v(ev13), patient, v(x11)), type(v(x16), smoke), evenement(v(ev17), come_out), role(v(ev17), theme, v(x16))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Plusieurs doutes. Les deux « : » : `contexte_restrictif` (les trois propositions sont exigées) plutôt que `categorie` : même Φ. « of » partitif lu comme D4 à la lettre, sans distincts (un ange du groupe n'en est pas distinct) : le guide ne le règle pas. « star » traité comme objet, donc pas de D2. Numéral : ensemble connu (partitif)."
+}

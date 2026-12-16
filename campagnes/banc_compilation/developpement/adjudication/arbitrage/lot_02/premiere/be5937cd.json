@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "be5937cd", "notation": "71Z18", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Alcimus makes accusations about Judas Maccabeus to King Demetrius",
+      "indices": [
+        {"source": "libelle", "citation": "« makes accusations » : une locution verbale dont trois figures (Alcime, Judas Maccabée, Démétrius) sont les participants (D2)"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["reference_texte"],
+      "etendue": "(1 Maccabees 7:5-7)",
+      "precisions": {"reference_texte": ["renvoi_entre_parentheses"]},
+      "indices": [
+        {"source": "libelle", "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé : un renvoi (3.10)"},
+        {"source": "mots_cles", "citation": "« Maccabees-1 07 »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "71Z1", "mots": "first book of the Maccabees (part I)", "description": "le premier livre des Maccabées, que le libellé ne redit que par le renvoi"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Alcime accuse Judas Maccabée devant le roi Démétrius",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "ALCIMUS", "marque": "difference", "mots": "Alcimus"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:make_accusation", "marque": "difference", "mots": "makes accusations"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Alcimus makes"},
+          {"id": "e4", "nature": "referent", "sorte": "individu", "nom": "JUDAS MACCABEUS", "marque": "difference", "mots": "Judas Maccabeus"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "patient", "participant": "e4", "marque": "difference", "mots": "about Judas Maccabeus"},
+          {"id": "e6", "nature": "referent", "sorte": "individu", "nom": "DEMETRIUS", "marque": "difference", "mots": "Demetrius"},
+          {"id": "e7", "nature": "type", "porte_sur": "e6", "type": "lex:king", "marque": "difference", "mots": "King"},
+          {"id": "e8", "nature": "role", "evenement": "e2", "role": "destinataire", "participant": "e6", "marque": "difference", "mots": "to King Demetrius"},
+          {"id": "e9", "nature": "distincts", "entre": ["e1", "e4"], "marque": "difference", "mots": "about"},
+          {"id": "e10", "nature": "distincts", "entre": ["e1", "e6"], "marque": "difference", "mots": "to"},
+          {"id": "e11", "nature": "distincts", "entre": ["e4", "e6"], "marque": "difference", "mots": "to"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ALCIMUS']), evenement(v(e), make_accusation), role(v(e), agent, v(a)), nom(v(j), ['JUDAS MACCABEUS']), role(v(e), patient, v(j)), nom(v(d), ['DEMETRIUS']), type(v(d), king), role(v(e), destinataire, v(d)), distincts(v(a), v(j)), distincts(v(a), v(d)), distincts(v(j), v(d))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D2 à trois figures : l'accusateur agent, l'accusé patient (comme l'adversaire, R-14), le roi destinataire ; distincts deux à deux. « makes accusations » est une locution verbale (5.2). « King » est un titre : type (5.3). Le renvoi (1 Maccabees 7:5-7) fait un D6 hors de Φ. Aucun élément n'est dans le parent ni dans toutes les sœurs : différence."
+}

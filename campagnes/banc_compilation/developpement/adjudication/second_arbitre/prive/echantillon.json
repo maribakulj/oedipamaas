@@ -1,0 +1,331 @@
+{
+ "graine": 20261215,
+ "methode_tirage": "classement par sha256('graine|strate|lot|fichier_decision|indice_point') croissant, k premiers par lot ; ordre des unités par sha256('graine|ordre|lot|id_unite') ; P3 tiré avant P2 ; P2 et P3 disjoints de P1 ; P2 disjoint de P3",
+ "allocation": "proportionnelle au pool du lot, plancher 2 par lot (plus grands restes), plafonnée au pool",
+ "regle_reperage": "Un point est un accord rouvert (repérage mécanique) si, après normalisation (NFC, espaces réduits), (a) valeur_X == valeur_Y et classement != desaccord_de_forme, ou (b) classement == erreur_des_deux et valeur_X ou valeur_Y commence par une formule d'identité (même, mêmes, le même, la même, identique, idem). Les points listés par les BILAN_ARBITRE.md (prive/entrees_bilans.json) sont ajoutés. P1 = repérage mécanique U bilans ; les écarts entre les deux ensembles sont inscrits au manifeste.",
+ "exclus_unites_non_tranchees": [
+  "207485a9",
+  "7195d83c"
+ ],
+ "effectifs_points": {
+  "P1": 56,
+  "P2": 40,
+  "P3": 40,
+  "total": 136
+ },
+ "effectifs_points_par_lot": {
+  "P1": {
+   "01": 4,
+   "02": 7,
+   "03": 11,
+   "04": 5,
+   "05": 6,
+   "06": 4,
+   "07": 2,
+   "08": 6,
+   "09": 1,
+   "10": 10
+  },
+  "P2": {
+   "01": 5,
+   "02": 2,
+   "03": 2,
+   "04": 2,
+   "05": 2,
+   "06": 3,
+   "07": 4,
+   "08": 9,
+   "09": 6,
+   "10": 5
+  },
+  "P3": {
+   "01": 4,
+   "02": 4,
+   "03": 4,
+   "04": 3,
+   "05": 4,
+   "06": 4,
+   "07": 4,
+   "08": 4,
+   "09": 5,
+   "10": 4
+  }
+ },
+ "pools_par_lot": {
+  "tous_points": {
+   "01": 86,
+   "02": 100,
+   "03": 88,
+   "04": 72,
+   "05": 85,
+   "06": 94,
+   "07": 88,
+   "08": 96,
+   "09": 97,
+   "10": 87
+  },
+  "hors_P1 (pool de P3)": {
+   "01": 82,
+   "02": 93,
+   "03": 77,
+   "04": 67,
+   "05": 79,
+   "06": 90,
+   "07": 86,
+   "08": 90,
+   "09": 96,
+   "10": 77
+  },
+  "erreurs_a_regle_hors_P1": {
+   "01": 21,
+   "02": 9,
+   "03": 9,
+   "04": 9,
+   "05": 11,
+   "06": 15,
+   "07": 17,
+   "08": 39,
+   "09": 24,
+   "10": 26
+  },
+  "erreurs_a_regle_hors_P1_et_P3 (pool de P2)": {
+   "01": 20,
+   "02": 7,
+   "03": 9,
+   "04": 9,
+   "05": 10,
+   "06": 13,
+   "07": 16,
+   "08": 37,
+   "09": 24,
+   "10": 23
+  }
+ },
+ "effectifs_unites": 122,
+ "effectifs_unites_par_lot": {
+  "01": 10,
+  "02": 13,
+  "03": 16,
+  "04": 9,
+  "05": 10,
+  "06": 11,
+  "07": 9,
+  "08": 18,
+  "09": 10,
+  "10": 16
+ },
+ "effectifs_unites_par_strate": {
+  "P1": 52,
+  "P2": 37,
+  "P3": 40
+ },
+ "points_par_unite": {
+  "1": 109,
+  "2": 12,
+  "3": 1
+ },
+ "p1_composition": {
+  "reperage_mecanique": 36,
+  "regle_a": 29,
+  "regle_b": 7,
+  "bilans": 55,
+  "intersection": 35,
+  "union": 56
+ },
+ "ecarts_reperage": {
+  "dans_les_bilans_pas_dans_la_regle": [
+   {
+    "lot": "01",
+    "id_unite": "a7057432",
+    "notation": "92L211",
+    "langue": "fr",
+    "point": "constructions",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "01",
+    "id_unite": "d072781f",
+    "notation": "92L16",
+    "langue": "en",
+    "point": "c1.fonctions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "02",
+    "id_unite": "92514278",
+    "notation": "11Q611",
+    "langue": "en",
+    "point": "marquage:e1",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "02",
+    "id_unite": "f28e52a5",
+    "notation": "11I62(JESUS SIRACH)5",
+    "langue": "fr",
+    "point": "constructions",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "03",
+    "id_unite": "44c59746",
+    "notation": "47F",
+    "langue": "en",
+    "point": "c1.fonctions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "03",
+    "id_unite": "6fa71380",
+    "notation": "11H(SIMON)",
+    "langue": "en",
+    "point": "constructions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "03",
+    "id_unite": "a69192d5",
+    "notation": "11H(PETER CANISIUS)13",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 3,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "05",
+    "id_unite": "587b567f",
+    "notation": "94B155",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "05",
+    "id_unite": "ebd167c2",
+    "notation": "44BB16511",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "06",
+    "id_unite": "3c6b1f7d",
+    "notation": "92K11",
+    "langue": "fr",
+    "point": "constructions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "07",
+    "id_unite": "c662b587",
+    "notation": "41B123",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "08",
+    "id_unite": "0e0d2552",
+    "notation": "11P110",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 1,
+    "classement": "desaccord_de_forme"
+   },
+   {
+    "lot": "08",
+    "id_unite": "48552508",
+    "notation": "71E31211",
+    "langue": "fr",
+    "point": "l1.phi",
+    "indice": 2,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "09",
+    "id_unite": "30a13c77",
+    "notation": "97O",
+    "langue": "fr",
+    "point": "l1.phi",
+    "indice": 0,
+    "classement": "desaccord_de_forme"
+   },
+   {
+    "lot": "10",
+    "id_unite": "068a3c26",
+    "notation": "11Q7112",
+    "langue": "fr",
+    "point": "constructions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "10",
+    "id_unite": "280c787b",
+    "notation": "71Z41",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "10",
+    "id_unite": "8735e83f",
+    "notation": "12U(THEOSOPHY)10",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "10",
+    "id_unite": "aa52f74b",
+    "notation": "73C463",
+    "langue": "en",
+    "point": "l1.phi",
+    "indice": 1,
+    "classement": "erreur_des_deux"
+   },
+   {
+    "lot": "10",
+    "id_unite": "b118c166",
+    "notation": "11P110",
+    "langue": "fr",
+    "point": "l1.phi",
+    "indice": 0,
+    "classement": "desaccord_de_forme"
+   },
+   {
+    "lot": "10",
+    "id_unite": "e0d0f3be",
+    "notation": "11H(FRANCIS)",
+    "langue": "fr",
+    "point": "constructions",
+    "indice": 0,
+    "classement": "erreur_des_deux"
+   }
+  ],
+  "dans_la_regle_pas_dans_les_bilans": [
+   {
+    "lot": "03",
+    "id_unite": "a0e4fe16",
+    "notation": "47C5",
+    "langue": "en",
+    "point": "l1.representabilite",
+    "indice": 3,
+    "classement": "erreur_des_deux"
+   }
+  ]
+ },
+ "points_totaux_adjudiques": 893
+}

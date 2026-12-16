@@ -1,0 +1,89 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I72(MALEFACTORS)7",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/ec91069e.json",
+    "empreinte": "390a8e0e66f36359049b6acb650b1420780bdbc2ae1f4eabbbcda85420315418"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/ec91069e/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/ec91069e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c4.etendue",
+      "valeur_X": "« activités, relations »",
+      "valeur_Y": "« activités, relations, etc. »",
+      "valeur_premiere": "« activités, relations, etc. »",
+      "decision": "« activités, relations »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« autres activités, relations, etc. » : « etc. » n'est pas un groupe nominal, donc pas un terme de l'énumération (3.1)"
+        }
+      ],
+      "motif": "Point hors relevé : le relevé apparie les deux c4, mais leurs étendues diffèrent. Adjudication § 4.2 bis : l'étendue du § 2.2 est retenue ; pour un D1, elle va du premier mot du premier terme au dernier mot du dernier terme, et « etc. » n'est pas un terme. Le contrôle R-F1 laisse Y indéterminé sur cette étendue, X conforme.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Φ (relation « du » non distinctive ; mots « autres »)",
+      "valeur_Y": "Φ (relation « du Nouveau Testament » différence ; mots « autres activités, relations, etc. »)",
+      "valeur_premiere": "Φ autre : « etc. » en D13 et disjonction avec un élément autre (R-23), Nouveau Testament en clé de nom",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les Malfaiteurs (hors du contexte biblique) - autres activités, relations, etc. de personnages masculins du Nouveau Testament »"
+        }
+      ],
+      "motif": "Les deux Φ ont les mêmes éléments, rôles, exclusion et résidu ; ils ne diffèrent que par les mots, les textes libres et un marquage (jugé à part). Même lecture (§ 4.2). Je retiens l'écriture de X, dont l'étendue du D1 est la bonne.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« fondateur, initiateur ~ le Nouveau Testament » : ni « de personnages masculins », ni relation « de » de la figure vers le Nouveau Testament",
+          "notation": "11I72(MALEFACTORS)1"
+        },
+        {
+          "source": "parent",
+          "citation": "« les Malfaiteurs (hors du contexte biblique) » : pas de Nouveau Testament",
+          "notation": "11I72(MALEFACTORS)"
+        }
+      ],
+      "motif": "§ 6 : la relation n'est pas dans le parent, et les sœurs 1 et 2 ne la contiennent pas (le « ~ » y fait un theme, non une relation « de ») : différence. X marque d'ailleurs différence le type et la propriété qui portent ce même générique.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Sur l1.phi : ma lecture première relevait « etc. » en D13 avec une disjonction (R-23) ; X et Y s'accordent à ne pas le faire, accord non rouvert (O-10), si bien que Φ adjugé n'a pas cet élément. Sur c4.etendue, ma lecture première prenait « etc. » dans l'étendue du D1."
+  },
+  "fiche_adjugee": "adjugees/ec91069e.json",
+  "regles_creees": []
+}

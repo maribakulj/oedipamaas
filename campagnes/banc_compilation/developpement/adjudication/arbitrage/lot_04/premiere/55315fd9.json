@@ -1,0 +1,178 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "55315fd9",
+    "notation": "73DD652",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "Christ on the cross; only scenes following the crucifixion added",
+      "description": "« ; » entre la scène principale et les scènes ajoutées à la même image : conjonction",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« le Christ en croix combiné avec seulement des événements suivant la crucifixion » : les deux parties dans une même image"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "three crosses",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« … - DD - the three crosses » : la qualification de ce que montre l'image",
+          "notation": "73DD65"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le Christ en croix, avec seulement des scènes postérieures à la crucifixion ajoutées, et trois croix figurées",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:cross",
+            "marque": "non_distinctif",
+            "mots": "cross"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "on"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:scene",
+            "marque": "non_distinctif",
+            "mots": "scenes"
+          },
+          {
+            "id": "e5",
+            "nature": "quantification",
+            "quant": "seul",
+            "porte_sur": "e4",
+            "marque": "non_distinctif",
+            "mots": "only"
+          },
+          {
+            "id": "e6",
+            "nature": "source_texte",
+            "reference": "following the crucifixion",
+            "marque": "non_distinctif",
+            "mots": "following the crucifixion"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:added",
+            "marque": "non_distinctif",
+            "mots": "added"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:cross",
+            "marque": "non_distinctif",
+            "mots": "crosses"
+          },
+          {
+            "id": "e9",
+            "nature": "nombre",
+            "porte_sur": "e8",
+            "valeur": 3,
+            "marque": "non_distinctif",
+            "mots": "three"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L8",
+            "description": "« only » : seulement des scènes postérieures, sans autres"
+          },
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L2",
+            "description": "une partie du récit désignée par le temps (« following the crucifixion »)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "« the three crosses » nomme l'ensemble connu des trois croix du Calvaire, sans exiger qu'elles soient toutes figurées",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three crosses » : un nom commun en minuscules, posé après « - DD - » comme qualification de ce que l'image montre, non le nom d'un groupe"
+        },
+        {
+          "source": "parent",
+          "citation": "« Christ on the cross combined with other scenes from the Passion - DD - the three crosses » : la qualification s'ajoute à ce qui est figuré",
+          "notation": "73DD65"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents (4.10) : 73D652 donne toute la partie de base, 73DD65 les trois croix ; tout est non distinctif (§ 6). « following the crucifixion » désigne une partie du récit par le temps : source_texte, la crucifixion n'est pas un référent (3.10). « only » : quantification seul (L8). « ; » relevé en D1 autre (deux groupes de même rang) ; un doute. L'exclusion de l'épithète d'un ensemble repose sur la lecture de la qualification : confiance moyenne."
+}

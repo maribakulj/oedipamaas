@@ -1,0 +1,20 @@
+[
+ {"id": "5f201a4c", "langue": "fr", "reponse": "fausse",
+  "justification": "Le texte montre une main et ne parle que de son rendu (gravure, couleur de peau indéterminable). Il ne dit ni n'implique aucune position ni aucun geste. Qu'une main représentée ait forcément une configuration ne suffit pas : sinon toute figure recevrait 31A23 ou 31A25. Le texte est précis et se tait sur le geste, ce qui est le cas « ne permet pas d'attribuer ». Il n'est pas trop vague. Le code de partie du corps (main) conviendrait, mais pas 31A25.",
+  "avis_suivi": "aucun"},
+ {"id": "ebd13eba", "langue": "fr", "reponse": "juste", "specificite": "adequate",
+  "justification": "« Une jambe de bois sous le genou » décrit une configuration visible : le genou est conservé et le pilon commence à sa jonction. Le genou est nommé comme le point visible de cette jonction, il n'est pas seulement évoqué. 31A2252 (genou) est la feuille pertinente.",
+  "avis_suivi": 1},
+ {"id": "51bff53e", "langue": "en", "reponse": "fausse",
+  "justification": "« Leaning on a staff » signifie s'appuyer sur un support. Le texte n'en donne pas la direction, et « creeps along » n'oblige pas à une inclinaison vers l'avant. L'élément justifie 31A232 (figure appuyée/inclinée), pas sa sous-classe 31A2321 « leaning forward », dont le trait distinctif n'est ni dit ni impliqué. La notation est trop spécifique pour le texte.",
+  "avis_suivi": 1},
+ {"id": "4a03a6fa", "langue": "en", "reponse": "fausse",
+  "justification": "L'image montre des industriels autour d'une table qui se partagent le marché (une entente commerciale satirique) et un petit commerçant évincé. Aucune industrie, activité ou production industrielle n'est montrée. La qualité d'« industriels » des personnages ne fait pas de l'industrie le contenu de l'image. De plus, 47B29 « other industries » est une classe résiduelle : elle affirme une industrie précise, hors des branches énumérées sous 47B2, que le texte ne nomme pas. Les deux avis prennent « industrie non précisée » pour « autres industries ».",
+  "avis_suivi": "aucun"},
+ {"id": "63e04c10", "langue": "en", "reponse": "juste", "specificite": "trop_generale",
+  "justification": "« Shaking hands round a table » : des personnages se serrent la main, c'est un geste des mains montré. 31A251 (« in general ») est la case générique de 31A25. Une poignée de main est un geste déterminé, et un code plus précis (geste ou mains jointes / poignée de main) est attendu.",
+  "avis_suivi": 1},
+ {"id": "5be8faa1", "langue": "en", "reponse": "juste", "specificite": "adequate",
+  "justification": "L'éventail est tenu devant la bouche et le texte précise qu'il cache la lèvre supérieure. Cette restriction implique que la bouche est représentée et partiellement visible (lèvre inférieure). La bouche est en outre le lieu explicite du motif. 31A2214 (bouche) est adéquat.",
+  "avis_suivi": 1}
+]

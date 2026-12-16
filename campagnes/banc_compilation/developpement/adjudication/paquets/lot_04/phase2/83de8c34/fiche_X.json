@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "83de8c34",
+  "notation": "45C8",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "la religion et au bien-être physique",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« soins relatifs à la religion ~ service militaire » : un enfant pour le premier terme",
+     "notation": "45C82"
+    },
+    {
+     "source": "enfants",
+     "citation": "« service social ~ service militaire » : un enfant pour le second terme (le bien-être)",
+     "notation": "45C81"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« religious and welfare care » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "soins relatifs à la religion et au bien-être physique ~ service militaire",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « soins relatifs à … » et « service militaire »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« abri ~ service militaire » : le même gabarit",
+     "notation": "45C4"
+    },
+    {
+     "source": "enfants",
+     "citation": "« service social ~ service militaire »",
+     "notation": "45C81"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des soins relatifs à la religion ou au bien-être physique, traités sous l'aspect du service militaire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "soins",
+      "sorte": "entite",
+      "type": "lex:soin"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "la religion et au bien-être physique",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:bien_être_physique"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "relatifs à",
+      "de": "e1",
+      "relation": "lex:relatif_à",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "service militaire",
+      "sorte": "concept",
+      "type": "lex:service"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "militaire",
+      "porte_sur": "e4",
+      "propriete": "lex:militaire"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 (énumération : les enfants reprennent les termes) et D9 (« ~ » : theme, L1). « soins relatifs à » : relation lex:relatif_à. Le « ~ service militaire » n'est pas dans toutes les sœurs et le parent dit seulement « (de l'armée) » : je le marque différence (doute)."
+}

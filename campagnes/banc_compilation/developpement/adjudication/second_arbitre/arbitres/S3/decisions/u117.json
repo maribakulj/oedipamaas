@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E31211",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u117.json",
+    "empreinte": "07bd56c0fb319d4369c6ff0ea9565cec83b8d1d870c2014a78fcac3a2eb46762"
+  },
+  "fiches": {
+    "X": "paquets/u117/fiche_X.json",
+    "Y": "paquets/u117/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujets du theme : trompettes, événements, peuple (sans l'argent)",
+      "valeur_Y": "sujets du theme : trompettes, peuple (sans l'argent)",
+      "valeur_premiere": "sujets du theme : [trompettes] seules (le peuple étant dans un concept de but)",
+      "decision": "sujets du theme : les référents de X, soit les trompettes, l'argent et le peuple ; ni les événements",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« deux trompettes d'argent sont faites et utilisées à rassembler le peuple ~ le livre des Nombres »"
+        }
+      ],
+      "motif": "Le 4.3 : les sujets d'un « X ~ Y » sont les référents de X. Dans le Φ des deux fiches, X a pour référents les trompettes, l'argent et le peuple. X ajoute les événements, qui ne sont pas des référents (R-48 ne les admet que pour une tête nom d'action sans participant nommé, cas absent ici) ; les deux fiches omettent l'argent.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne donnait au theme que les trompettes pour sujet, et omettait l'argent, qui est pourtant un référent de X ; la décision applique la lettre du 4.3 (tous les référents de X)."
+  },
+  "fiche_adjugee": "adjugees/u117.json",
+  "regles_creees": []
+}

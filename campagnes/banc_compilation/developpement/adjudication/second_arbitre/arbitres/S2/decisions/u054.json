@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12A913",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u054.json",
+  "empreinte": "93fb1e103b789aa2365614b499ff523c33a84de3b037941e6ef5d4a201deefb6"
+ },
+ "fiches": {
+  "X": "paquets/u054/fiche_X.json",
+  "Y": "paquets/u054/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : « insinuations » de sorte entite",
+   "valeur_Y": "point de sorte : « insinuations » de sorte concept",
+   "valeur_premiere": "point de sorte : « insinuations » de sorte concept (aspect du « ~ »)",
+   "decision": "point de sorte : « insinuations » de sorte concept",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« profanation de reliques ~ insinuations antisémites » : les insinuations sont l'aspect du « ~ »"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Le 5.13 donne la sorte concept à ce qui n'est pas figuré, l'aspect d'un thème ; le 4.3 ne l'exige pas comme figuré.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u054.json",
+ "regles_creees": []
+}

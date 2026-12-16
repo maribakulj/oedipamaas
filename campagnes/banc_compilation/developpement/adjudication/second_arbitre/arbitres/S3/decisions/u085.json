@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92K11",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u085.json",
+    "empreinte": "263e87bac3eb23ded1775974fd78396b6ababbd4b272fbe4db16e27ee171d96e"
+  },
+  "fiches": {
+    "X": "paquets/u085/fiche_X.json",
+    "Y": "paquets/u085/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 enumeration « (histoire d')Achéloüs; 'Acheloo' (Ripa) »",
+      "valeur_Y": "c1 enumeration « Achéloüs; 'Acheloo' »",
+      "valeur_premiere": "pas de D1 ; seul le D6 « (Ripa) » ; un référent nommé, clés ACHELOUS, ACHELOO",
+      "decision": "pas de D1 : « Achéloüs; 'Acheloo' » désigne une même figure ; les deux noms sont des clés (5.3) ; seul le D6 « (Ripa) » reste",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Acheloo », « Achelous » : les deux noms d'une même figure"
+        },
+        {
+          "source": "libelle",
+          "citation": "« (histoire d')Achéloüs; 'Acheloo' (Ripa) » : le nom, puis le nom que l'auteur cité lui donne"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme pour les deux fiches) : rouverte, règles en vigueur (O-14). R-21 : le point-virgule entre deux désignations d'une même figure sépare des appositions, pas de D1 ; chaque nom est une clé. Un D1 sans union possible est le défaut que R-F1 relève.",
+      "regles": [
+        "R-21"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u085.json",
+  "regles_creees": []
+}

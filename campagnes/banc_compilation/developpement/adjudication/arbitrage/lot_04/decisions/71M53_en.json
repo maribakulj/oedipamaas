@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71M53",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/21af68af.json",
+    "empreinte": "7f7b1baad19e7103ca04c2787de8509c07bc525cec1eceda5e21aaf225767b6a"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/21af68af/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/21af68af/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Elijah and the angel; Elijah on Mount Horeb (1 Kings 19:1-18) »",
+          "notation": "71M5"
+        }
+      ],
+      "motif": "Le parent nomme l'ange : le § 6 le rend non distinctif.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Elijah and the angel; Elijah on Mount Horeb (1 Kings 19:1-18) »",
+          "notation": "71M5"
+        }
+      ],
+      "motif": "« Elijah and the angel » présente deux figures : leur distinction est dans le parent ; la règle du § 6 vaut pour les contraintes.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/21af68af.json",
+  "regles_creees": []
+}

@@ -1,0 +1,133 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d31ad6b9",
+  "notation": "92L7213",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms coordonnés, sans possessif ni verbe"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : le même couple",
+     "notation": "92L7212"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux adjectifs de même niveau, après une virgule"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92L721",
+   "mots": "(histoire de) Chiron",
+   "description": "l'histoire de Chiron : le libellé nomme Chiron et ne redit pas « histoire »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les activités ou relations de Chiron, non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Chiron",
+      "sorte": "individu",
+      "nom": "CHIRON"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "activités et relations",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de Chiron",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "non-agressives, amicales ou neutres",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['CHIRON']), ou([evenement(v(e1), 'activité'), evenement(v(e1), relation)]), role(v(e1), agent, v(x)), ou([propriete(v(e1), non_agressif), propriete(v(e1), amical), propriete(v(e1), neutre)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« non-agressives… » ne qualifie que « relations » (les activités, quelles qu'elles soient)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : l'opposition agressif / non agressif porte sur le couple entier dans les deux libellés",
+     "notation": "92L7212"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 « activités et relations » (énumération) et D1 « non-agressives, amicales ou neutres » (alternative). Les mots « activités », « relations » ne sont pas des mots de rubrique listés : écrits en événement-union dont Chiron est l'agent (doute). L'autre langue de la feuille est décalée : non utilisée. Portée de l'adjectif : indice des sœurs, faible."
+}

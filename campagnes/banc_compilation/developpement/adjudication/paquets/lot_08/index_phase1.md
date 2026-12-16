@@ -1,0 +1,51 @@
+# Phase 1 : feuilles du lot 08, dans l'ordre de présentation
+
+Ordre tiré par sha256("adj-phase1-" + id), croissant. Un fichier par unité : `phase1/<id>.md`.
+
+1. 55b13fa2
+2. 0302ac2d
+3. f86b15b3
+4. 3399fee5
+5. d1762503
+6. 5f96e092
+7. 90d99bb4
+8. 72deecc9
+9. 17b797e4
+10. 628e70c7
+11. 81735781
+12. 52fd5779
+13. a5b3a994
+14. 8309b918
+15. 14545aa1
+16. 5c80da08
+17. 8b600958
+18. 0220e8ff
+19. 89f32b55
+20. d4870bda
+21. 48552508
+22. fdea0909
+23. 21d3c13e
+24. e692b636
+25. 22e9d437
+26. e66c901f
+27. c91178c0
+28. 2da2e0e8
+29. 19df9797
+30. fdb022ba
+31. 023f9ee0
+32. 22847b7f
+33. d7c09ebd
+34. 4bec324f
+35. 05bd3907
+36. 29092501
+37. 7db38721
+38. 8d339fd6
+39. 69b08b97
+40. 4e756de5
+41. 0e0d2552
+42. b7b082f8
+43. 940705a5
+44. 3a2fcbb7
+45. ce2bdc0b
+46. 1430110c
+47. b0c1d229

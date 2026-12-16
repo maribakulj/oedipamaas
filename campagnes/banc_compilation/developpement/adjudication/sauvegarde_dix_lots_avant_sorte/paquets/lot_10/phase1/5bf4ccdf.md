@@ -1,0 +1,22 @@
+### 5bf4ccdf — 11I425 (en)
+
+- **Libellé (en)** : anthropomorphic symbols of the evangelists
+- **Libellé (fr)** : symboles anthropomorphes des évangélistes
+- **Parent(s)** :
+  - 11I42 — en : the four symbols of the evangelists, 'the apocalyptic beasts' ; fr : les quatre symboles des évangélistes, 'les Bêtes de l'Apocalypse'
+- **Sœurs** :
+  - 11I421 — en : eagle (possibly with book) ~ symbol of St. John ; fr : aigle (éventuellement avec livre) ~ symbole de Jean
+  - 11I422 — en : ox (possibly with book) ~ symbol of St. Luke ; fr : boeuf (éventuellement avec livre) ~ symbole de Luc
+  - 11I423 — en : lion (possibly with book) ~ symbol of St. Mark ; fr : lion (éventuellement avec livre) ~ symbole de Marc
+  - 11I424 — en : angel (possibly with book) ~ symbol of St. Matthew ; fr : ange (éventuellement avec livre) ~ symbole de Matthieu
+  - 11I426 — en : the Tetramorph: human figure with four or six wings ; fr : le Tétramorphe : figure humaine à quatre ou six ailes
+- **Enfants** :
+  - 11I4251 — en : human figure with eagle's head ~ symbol of St. John ; fr : figure humaine à tête d'aigle ~ symbole de Jean
+  - 11I4252 — en : human figure with ox' head ~ symbol of St. Luke ; fr : figure humaine à tête de boeuf ~ symbole de Luc
+  - 11I4253 — en : human figure with lion's head ~ symbol of St. Mark ; fr : figure humaine à tête de lion ~ symbole de Marc
+  - 11I4254 — en : human figure ~ symbol of St. Matthew ; fr : figure humaine ~ symbole de Matthieu
+- **Mots-clés (en)** :
+  - human figure
+- **Mots-clés (fr)** :
+  - figure humaine
+- **Notes** : non disponibles dans la base

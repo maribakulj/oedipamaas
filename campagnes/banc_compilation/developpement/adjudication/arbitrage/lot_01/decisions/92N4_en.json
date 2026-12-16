@@ -1,0 +1,40 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92N4",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/bace1f9b.json",
+  "empreinte": "99148b61b38a9101dcd3849469d7b1f312c9a9a34f8b60ef563f74ddaa49641f"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/bace1f9b/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/bace1f9b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e1 (clés KER, KERES) : entite",
+   "valeur_Y": "sorte de e1 : individu",
+   "valeur_premiere": "sorte de e1 : entite",
+   "decision": "sorte de e1 : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent que par la sorte, qui ne passe pas dans q_ref. « Ker(es) » est un nom à pluriel facultatif : il prend la sorte de son singulier, individu (R-8, née en 48CC7523).",
+   "regles": [
+    "R-8"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait la sorte entite (un groupe nommé) ; R-8, adoptée avant cette unité, donne à un nom à pluriel facultatif la sorte de son singulier."
+ },
+ "fiche_adjugee": "adjugees/bace1f9b.json",
+ "regles_creees": []
+}

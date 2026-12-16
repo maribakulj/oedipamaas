@@ -1,0 +1,138 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c2611d43",
+    "notation": "71I3321",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "children's sex",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "génitif saxon « 's »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71I332",
+      "mots": "the queen of Sheba before Solomon, testing him with questions",
+      "description": "la reine de Saba qui éprouve Salomon par des questions"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Salomon résout l'énigme du sexe des enfants",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Solomon",
+            "sorte": "individu",
+            "nom": "SOLOMON"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "solving",
+            "predicat": "lex:solve"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "Solomon solving",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "riddle",
+            "sorte": "individu",
+            "type": "lex:riddle"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "solving the riddle",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "sex",
+            "sorte": "individu",
+            "type": "lex:sex"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "of",
+            "de": "e4",
+            "relation": "lex:of",
+            "vers": "e6"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "children",
+            "sorte": "entite",
+            "type": "lex:child"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "'s",
+            "de": "e6",
+            "relation": "lex:'s",
+            "vers": "e8"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "'s",
+            "entre": [
+              "e6",
+              "e8"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['SOLOMON']), evenement(v(e2), solve), role(v(e2), agent, v(e1)), type(v(e4), riddle), role(v(e2), patient, v(e4)), type(v(e6), sex), relation(v(e4), of, v(e6)), type(v(e8), child), relation(v(e6), '''s', v(e8)), distincts(v(e6), v(e8))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Un D4 (« 's ») ; « of » suivi d'une chose (le sexe) n'en est pas un (3.7) ; une seule figure agit : pas de D2. Énigme au singulier, sans marque de non-figuré : individu (R-25). Salomon et « solving the riddle » sont dans la sœur unique (non distinctifs) ; le sexe des enfants distingue. La reine de Saba du parent reste hors de Φ."
+}

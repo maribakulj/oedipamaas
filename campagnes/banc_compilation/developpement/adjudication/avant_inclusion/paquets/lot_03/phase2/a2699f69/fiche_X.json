@@ -1,0 +1,134 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2699f69",
+  "notation": "92L71",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "centaurs (in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "precisions_en_alternative": {
+    "residuel": [
+     "en_general",
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la classe générale (règle de la version 1)"
+    },
+    {
+     "source": "parent",
+     "citation": "« centaurs » : la classe",
+     "notation": "92L7"
+    },
+    {
+     "source": "enfants",
+     "citation": "« centaurs (in general) - early life… » : les enfants reprennent « centaurs (in general) » comme classe",
+     "notation": "92L711"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "« single named centaurs » : une sœur de centaures nommés : suggère la lecture résiduelle (les centaures non nommés)",
+     "notation": "92L72"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des centaures, la classe générale",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "en_general"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs",
+      "id": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(e1), centaur)"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des centaures autres que les centaures nommés individuellement (92L72)",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "autres"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs",
+      "id": "e1"
+     },
+     {
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L72 (centaures nommés)",
+      "mots": "(in general)",
+      "id": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« ce que ne couvre pas la sœur 92L72 » : un défaut, non exprimable"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Règle v1 : « (in general) » = classe générale. La lecture résiduelle (sauf 92L72, centaures nommés) est suggérée par la sœur, mais aucune source n'exclut la lecture générale : deux lectures. Dans la lecture générale tout est non distinctif (parent « centaurs »)."
+}

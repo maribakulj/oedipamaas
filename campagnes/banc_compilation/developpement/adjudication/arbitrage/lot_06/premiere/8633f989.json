@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8633f989",
+    "notation": "26F22",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "26F2",
+      "mots": "bad",
+      "description": "le mauvais temps : le libellé ne redit pas « bad »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "« Pruina », le temps d'hiver",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PRUINA",
+            "marque": "difference",
+            "mots": "'Pruina'"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:weather",
+            "marque": "non_distinctif",
+            "mots": "weather"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:winter",
+            "marque": "difference",
+            "mots": "winter"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['PRUINA']), type(v(x), weather), propriete(v(x), winter)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« 'Pruina' » est un nom entre guillemets, avec majuscule dans les deux langues et dans les mots-clés : un nom (5.3, comme « 'Vera Icon' ») ; « winter weather » lui est apposé : une chaîne d'appositions, non un D1 (R-15). Doute : les guillemets pourraient marquer un sens (5.4, concept) que la glose donne. « winter weather » se décompose (5.2). « weather » est impliqué par le parent « bad weather » : non distinctif."
+}

@@ -1,0 +1,75 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69b175c8",
+  "notation": "11P372",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11P37",
+   "mots": "institution for ecclesiastical education and training",
+   "description": "le cadre d'une institution d'éducation ecclésiastique"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'instruction religieuse dispensée aux laïcs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:instruction",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "instruction"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:religious",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "religious"
+     },
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:laity",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "laity"
+     },
+     {
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e3",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "instruction of laity"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "e.g. Sunday School",
+     "marqueur": "e.g."
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),instruction), propriete(v(e),religious), type(v(l),laity), role(v(e),patient,v(l))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« e.g. Sunday School » : exemple, facultatif, hors Φ. « of laity » : nom d'action et un seul participant : pas de D4. Le rôle patient de « laity » est un choix du § 5.6. « religious instruction » est dans la sœur : non distinctif ; la rubrique est dans le parent « institution for ecclesiastical education… »."
+}

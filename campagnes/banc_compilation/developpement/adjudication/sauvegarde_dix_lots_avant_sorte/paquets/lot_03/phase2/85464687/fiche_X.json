@@ -1,0 +1,40 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "85464687",
+  "notation": "48C8543",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la commedia dell'arte (genre théâtral)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "nom": "COMMEDIA DELL'ARTE",
+      "mots": "'commedia dell'arte'",
+      "id": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['COMMEDIA DELL'ARTE'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un nom propre de type iconographique entre guillemets : un nom (5.3), non un concept déclaré. Pas de D7 : « commedia dell'arte » est un sujet figuré (les enfants : les personnages types), non un genre de l'œuvre. Le parent « theatrical genres » ne donne pas le nom : différence."
+}

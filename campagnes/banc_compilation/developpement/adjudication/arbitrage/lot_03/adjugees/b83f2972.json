@@ -1,0 +1,159 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b83f2972",
+  "notation": "91B1119",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "progéniture, compagnon(s), suite",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« offspring, companion(s), train etc. » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« compagnon », « suite » : deux termes, non un seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "progéniture, compagnon(s), suite et autres figures du même genre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » vaut « and others », que le 3.1 traite par un D1 et un D13"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la progéniture, un ou des compagnons, la suite de Saturne (Cronos), ou d'autres figures du même genre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SATURNE",
+       "CRONOS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Saturne"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:progéniture",
+        "lex:compagnon",
+        "lex:suite"
+       ]
+      },
+      "marque": "difference",
+      "mots": "progéniture, compagnon(s), suite"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "d'autres figures de l'entourage de Saturne, du même genre (« etc. »)",
+      "porte_sur": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "etc."
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3",
+        "e4"
+       ],
+       [
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(s), ['SATURNE', 'CRONOS']), ou([type(v(x), 'progéniture'), type(v(x), compagnon), type(v(x), suite)]), relation(v(x), de, v(s)), distincts(v(s), v(x))])",
+    "ajout": "l'un des trois termes nommés, non une autre figure que couvre « etc. »",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "autre",
+      "description": "« etc. » : une liste ouverte, que le langage ne peut pas dire"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "seulement la progéniture, les compagnons ou la suite (liste close)",
+   "point_structurel": "ellipse",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » : la liste est ouverte"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la lecture première. « etc. » ouvre la liste (D13, A3-2) ; la progéniture, les compagnons, la suite sont ceux de Saturne (4.9, sœurs ; A3-3). Lecture plus forte en Q."
+}

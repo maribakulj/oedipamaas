@@ -1,0 +1,28 @@
+{
+  "id": "dde95b5a",
+  "notation": "11P32",
+  "langue": "fr",
+  "annotateur": "J",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "d'Orient, de Grèce et de Russie",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2,
+          3
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/J/fiches.json"
+}

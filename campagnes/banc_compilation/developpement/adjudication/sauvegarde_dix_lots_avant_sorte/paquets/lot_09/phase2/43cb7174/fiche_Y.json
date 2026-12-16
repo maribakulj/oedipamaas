@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "43cb7174",
+  "notation": "73D325",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Jésus-Christ est mené d'un juge à l'autre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« est mené d'un juge à l'autre » : passif dont les participants sont Jésus-Christ et deux juges (figures)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D32",
+   "mots": "le procès de Jésus-Christ",
+   "description": "le procès, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus-Christ est conduit d'un juge à un autre juge",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "est mené",
+      "predicat": "lex:mener"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Jésus-Christ est mené",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "un juge",
+      "sorte": "individu",
+      "type": "lex:juge"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "l'autre",
+      "sorte": "individu",
+      "type": "lex:juge"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'un juge",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "à l'autre",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e5"
+      ]
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JESUS-CHRIST']), evenement(v(e1), mener), role(v(e1), patient, v(x)), type(v(y), juge), type(v(z), juge), relation(v(x), de, v(y)), relation(v(x), 'à', v(z)), distincts(v(y), v(z)), distincts(v(x), v(y)), distincts(v(x), v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : les juges sont des figures participantes (origine, but). « l'autre » : second référent du même type, distincts (5.8), sans propriété « autre ». Origine et but écrits en relations de la figure (3.6 par analogie) ; l'agent de « mener » n'est pas dit. Les sœurs ne disent pas « juge » (noms propres) : doute léger sur le marquage."
+}

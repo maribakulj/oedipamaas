@@ -1,0 +1,166 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "78ac5c73",
+  "notation": "11H(STEPHEN)9",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the deacon and (proto)martyr Stephen; possible attributes: censer, stones - portrait of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(STEPHEN)9 : nom entre parenthèses puis suffixe 9 ; le libellé nomme Stephen"
+    },
+    {
+     "source": "parent",
+     "citation": "« the deacon and (proto)martyr Stephen ; possible attributes: censer, stones »",
+     "notation": "11H(STEPHEN)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "deacon and (proto)martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de fonction coordonnés d'une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« diacre et (proto)martyr » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "portrait of male saint",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« portrait » est un mot de genre (4.1), dont le sujet est la figure X du gabarit"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« portrait » : le genre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un portrait de saint Étienne, diacre et martyr",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "STEPHEN"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Stephen"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:deacon",
+        "lex:martyr"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "deacon and (proto)martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "marque": "non_distinctif",
+      "mots": "male"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "genre": "lex:portrait",
+      "marque": "difference",
+      "mots": "portrait"
+     },
+     {
+      "id": "e6",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "portrait of male saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: censer, stones",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L3",
+      "description": "« portrait of male saint » : l'œuvre est un portrait dont le sujet est le saint"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8, D1 épithètes coordonnées (« (proto) » : variante de martyr, un seul type), D7 genre avec sujet (portrait). « male saint » : générique qui reprend Stephen, type de plus ; « male », « saint » dans toutes les sœurs : non distinctifs. Le portrait distingue."
+}

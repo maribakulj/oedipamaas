@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c662b587",
+  "notation": "41B123",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "41B12",
+   "mots": "burning as process",
+   "description": "la combustion comme processus"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des gaz dégagés par la combustion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:gas",
+      "marque": "difference",
+      "mots": "gases"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:liberate",
+      "marque": "difference",
+      "mots": "liberated"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "gases liberated"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:combustion",
+      "marque": "non_distinctif",
+      "mots": "combustion"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "instrument",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "by combustion"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(g), gas), evenement(v(e), liberate), role(v(e), patient, v(g)), type(v(c), combustion), role(v(e), instrument, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« liberated by combustion » : ni gaz ni combustion ne sont des figures : pas de D2 ; Φ seul. Le rôle de « by combustion » (instrument) est un choix : le guide n'a pas de cause ; la combustion est dans le parent (« burning »), non distinctive."
+}

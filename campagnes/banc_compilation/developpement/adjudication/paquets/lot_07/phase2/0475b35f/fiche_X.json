@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0475b35f",
+  "notation": "92E55",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité entre guillemets : un renvoi (3.10)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Boreo overo Aquilone' (Ripa) » : même gabarit",
+     "notation": "92E51"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Ripa »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92E5",
+   "mots": "les dieux des vents",
+   "description": "la rubrique des dieux des vents ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Éole (Eolo), maître des vents",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "EOLE",
+       "EOLO"
+      ],
+      "marque": "difference",
+      "mots": "Éole"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:maître",
+      "marque": "difference",
+      "mots": "maître"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:vent",
+      "marque": "non_distinctif",
+      "mots": "vents"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['EOLE', 'EOLO']), type(v(x), 'maître'), type(v(v), vent), relation(v(x), de, v(v))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (histoire d') » : préfixe de gabarit, sans élément. « 'Eolo' » est un nom entre guillemets (5.3) : seconde clé. « (Ripa) » : D6, hors Φ. « des vents » : « de » + chose (les vents), pas de D4 ; doute si les vents sont des personnifications (figures). Toutes les sœurs parlent de vents : non distinctif."
+}

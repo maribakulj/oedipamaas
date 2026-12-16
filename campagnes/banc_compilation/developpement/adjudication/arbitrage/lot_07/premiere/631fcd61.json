@@ -1,0 +1,244 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "631fcd61",
+    "notation": "94A11",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Jason, en route vers Iolcos, perd une sandale en portant à travers la rivière Junon",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« en portant … Junon » : un verbe avec deux figures, Jason (agent) et Junon (patient)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Jason … carries Juno … across the river »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "Junon, déguisée en vieille femme",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« déguisée en » suivi d'un nom au singulier : l'apparence de Junon elle-même"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Juno, disguised as an old woman »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "94A1",
+      "mots": "fils d'Éson",
+      "description": "la filiation de Jason, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jason, en route vers Iolcos, porte Junon, déguisée en vieille femme, à travers la rivière et perd une sandale",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JASON",
+            "marque": "non_distinctif",
+            "mots": "Jason"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:en_route",
+            "marque": "difference",
+            "mots": "en route"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "IOLCOS",
+            "marque": "non_distinctif",
+            "mots": "Iolcos"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:vers",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "vers"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:perdre",
+            "marque": "difference",
+            "mots": "perd"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "perd"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:sandale",
+            "marque": "non_distinctif",
+            "mots": "sandale"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "perd une sandale"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": "lex:porter",
+            "marque": "difference",
+            "mots": "portant"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "en portant"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JUNON",
+            "marque": "difference",
+            "mots": "Junon"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e11",
+            "marque": "difference",
+            "mots": "portant à travers la rivière Junon"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e11"
+            ],
+            "marque": "difference",
+            "mots": "portant"
+          },
+          {
+            "id": "e14",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:rivière",
+            "marque": "difference",
+            "mots": "rivière"
+          },
+          {
+            "id": "e15",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:à_travers",
+            "vers": "e14",
+            "marque": "difference",
+            "mots": "à travers"
+          },
+          {
+            "id": "e16",
+            "nature": "type",
+            "porte_sur": "e11",
+            "type": "lex:vieille_femme",
+            "marque": "difference",
+            "mots": "vieille femme"
+          },
+          {
+            "id": "e17",
+            "nature": "propriete",
+            "porte_sur": "e11",
+            "propriete": "lex:déguisé",
+            "marque": "difference",
+            "mots": "déguisée"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(j), ['JASON']), propriete(v(j), en_route), nom(v(i), ['IOLCOS']), relation(v(j), vers, v(i)), evenement(v(p), perdre), role(v(p), agent, v(j)), type(v(s), sandale), role(v(p), patient, v(s)), evenement(v(c), porter), role(v(c), agent, v(j)), nom(v(u), ['JUNON']), role(v(c), patient, v(u)), distincts(v(j), v(u)), type(v(r), 'rivière'), relation(v(j), 'à_travers', v(r)), type(v(u), vieille_femme), propriete(v(u), 'déguisé')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Junon, et une vieille femme distincte d'elle",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c2": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« déguisée » s'accorde avec « Junon » : c'est Junon qui a l'apparence d'une vieille femme"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Juno, disguised as an old woman »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« en portant » est le verbe de la scène (D2), non un « portant » de D3. « en route » est une locution, non un « en » + nom de rôle : pas de D5 (choix). « vieille femme » en un type (mots-clés). La sœur unique dit « sandale » : non distinctif ; Iolcos et Jason sont dans le parent ; la relation « vers » diffère du « à » du parent. La sandale n'est rattachée à personne (5.8)."
+}

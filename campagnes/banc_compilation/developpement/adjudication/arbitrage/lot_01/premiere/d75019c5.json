@@ -1,0 +1,215 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d75019c5",
+    "notation": "73F2148",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "King Herod Agrippa speaks to the people",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « speaks », et deux participants figures, Hérode et le peuple"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "he is smitten by an angel",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un passif : l'ange est l'agent, « he » (Hérode) le patient (5.6)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "King Herod Agrippa speaks to the people; he is smitten by an angel and dies",
+      "description": "juxtaposition de deux propositions par un point-virgule : deux moments dits, en conjonction",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un point-virgule entre deux propositions"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "is smitten by an angel and dies",
+      "description": "coordination de deux groupes verbaux qui ont le même sujet : les deux événements sont dits, en conjonction",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« and » coordonne deux groupes verbaux du même sujet"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F214",
+      "mots": "Peter persecuted in Jerusalem",
+      "description": "la persécution de Pierre à Jérusalem, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le roi Hérode Agrippa parle au peuple ; un ange le frappe, et il meurt",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HEROD AGRIPPA",
+            "marque": "difference",
+            "mots": "Herod Agrippa"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:king",
+            "marque": "difference",
+            "mots": "King"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:people",
+            "marque": "difference",
+            "mots": "people"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:speak",
+            "marque": "difference",
+            "mots": "speaks"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "speaks"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "destinataire",
+            "participant": "e3",
+            "marque": "difference",
+            "mots": "to the people"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "speaks to"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "predicat": "lex:smite",
+            "marque": "difference",
+            "mots": "smitten"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e8",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "he"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:angel",
+            "marque": "difference",
+            "mots": "angel"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e8",
+            "role": "agent",
+            "participant": "e10",
+            "marque": "difference",
+            "mots": "by an angel"
+          },
+          {
+            "id": "e12",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e10"
+            ],
+            "marque": "difference",
+            "mots": "by"
+          },
+          {
+            "id": "e13",
+            "nature": "evenement",
+            "predicat": "lex:die",
+            "marque": "difference",
+            "mots": "dies"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "evenement": "e13",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "dies"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(h), ['HEROD AGRIPPA']), type(v(h), king), type(v(p), people), evenement(v(s), speak), role(v(s), agent, v(h)), role(v(s), destinataire, v(p)), distincts(v(h), v(p)), evenement(v(m), smite), role(v(m), patient, v(h)), type(v(a), angel), role(v(m), agent, v(a)), distincts(v(h), v(a)), evenement(v(d), die), role(v(d), patient, v(h))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D2 (deux figures chacun) ; « dies » n'a qu'une figure. Le point-virgule entre deux propositions et « and » entre deux groupes verbaux sont des D1 qu'aucune fonction ne décrit (autre) : conjonction des événements. « King » : un titre, un type. Hérode n'est pas dans toutes les sœurs (73F2142) : tout est différence. Le parent (Pierre persécuté) n'est pas redit : contexte."
+}

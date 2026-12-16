@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "20045593",
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "mots-clés « andouille » (un seul des trois termes, tel quel) et « pantalon » (aucun des termes) : règle 3.2, source 2"
+    },
+    {
+     "source": "parent",
+     "citation": "« rivalité entre hommes pour l'amour d'une femme; se disputer les faveurs d'une femme; 'Rivalità' (Ripa) » : trois dénominations de la même chose",
+     "notation": "33C321"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une rivalité de femmes pour l'amour d'un homme, dite aussi « lutte pour la culotte » ou « andouille »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:rivalité_entre_femmes_pour_l_amour_d_un_homme",
+        "lex:lutte_pour_la_culotte",
+        "lex:andouille"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), 'rivalité_entre_femmes_pour_l_amour_d_un_homme'), type(v(x), lutte_pour_la_culotte), type(v(x), andouille)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Trois termes séparés par « ; » : synonymes (mot-clé « andouille » seul). Chaque terme est un seul type composé (5.2) : « entre femmes … pour l'amour d'un homme » n'est donc pas décomposé (pas de D2, doute : « entre » sans « et »). Le parent a le même gabarit avec hommes et femmes inversés."
+}

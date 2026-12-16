@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3ef17b5c",
+  "notation": "57A7",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Benevolence, Beneficence",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« beneficence » et « benevolence » : les deux termes, séparés (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Bienfaisance, Bienveillance » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Beneficio', 'Benevolenza o Affettione'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "les mêmes deux titres cités"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Beneficio », « Benevolenza o Affettione » : mots-clés séparés"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« o » est de l'italien, dans un titre cité : pas un déclencheur « or »"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après des noms cités (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la personnification de la Bienveillance ou de la Bienfaisance, désignée par les titres de Ripa",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BENEFICIO",
+       "BENEVOLENZA O AFFETTIONE"
+      ],
+      "marque": "difference",
+      "mots": "'Beneficio', 'Benevolenza o Affettione'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:benevolence",
+        "lex:beneficence"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Benevolence, Beneficence"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BENEFICIO', 'BENEVOLENZA O AFFETTIONE']), ou([type(v(x1), benevolence), type(v(x1), beneficence)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même gabarit que 53A22 : titres cités = clés d'un seul nom ; types en union. « (Ripa) » : renvoi hors de Φ. Doute : un D1 de titres cités s'écrit ici en clés, non en union de types."
+}

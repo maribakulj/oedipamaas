@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(SIMON STOCK)81",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/634a20f8.json",
+    "empreinte": "472e55337d61ed3464b886e78d9b2fa2eff9de78b6e131c0b052fa2d22b6f725"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/634a20f8/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/634a20f8/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : type saint et propriété male",
+      "valeur_Y": "« male saint » : type composé lex:male_saint",
+      "valeur_premiere": "« male saint » : type saint et propriété male",
+      "decision": "type composé lex:male_saint",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« des reliques du saint » : un seul mot, « saint »"
+        }
+      ],
+      "motif": "Deux écritures d'une même lecture (4.2), départagées par le 5.2 : un groupe de mots s'écrit en un seul type composé quand l'autre langue le dit d'un seul mot, ce qui est le cas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première décomposait « male saint » (type saint, propriété male) ; l'autre langue le dit d'un seul mot, ce qui donne un type composé (5.2). Écart de forme."
+  },
+  "fiche_adjugee": "adjugees/634a20f8.json",
+  "regles_creees": []
+}

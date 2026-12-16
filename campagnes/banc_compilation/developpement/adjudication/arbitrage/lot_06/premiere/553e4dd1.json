@@ -1,0 +1,90 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "553e4dd1",
+    "notation": "45B433",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "décorations, médailles et autres marques d'honneur militaire",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« medals and other marks of military honour » : deux termes pour trois, ce qui fait des synonymes par la règle de départage du 3.2 (source 1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« décoration », « marque », « médaille » : trois mots-clés ; « autres » suggère des espèces distinctes ; la règle du 3.2 ne retient pas ce jugement, et Φ est le même (une union)"
+        }
+      ],
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres marques d'honneur militaire",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« autres » : les marques d'honneur militaire autres que les décorations et les médailles nommées avant"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une décoration, une médaille ou une autre marque d'honneur militaire",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:décoration",
+                "lex:médaille",
+                "lex:marque_d_honneur_militaire"
+              ]
+            },
+            "marque": "difference",
+            "mots": "décorations, médailles et autres marques d'honneur militaire"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), 'décoration'), type(v(x), 'médaille'), type(v(x), marque_d_honneur_militaire)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« autres » est un D11 à la lettre, mais il renvoie aux termes coordonnés, non aux sœurs (4.5). Le résidu (les marques sauf décorations et médailles), pris dans l'union, est absorbé : A ∪ B ∪ (C ∖ (A ∪ B)) = A ∪ B ∪ C pour tout sens des mots ; pas d'élément residu, lecture équivalente. Écrit à la lettre du 4.5, le residu rendrait la lecture non représentable (L4). Synonymes par le 3.2 (l'anglais a deux termes) ; même Φ qu'une énumération."
+}

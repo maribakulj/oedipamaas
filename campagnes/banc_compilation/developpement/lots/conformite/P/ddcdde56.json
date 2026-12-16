@@ -1,0 +1,11 @@
+{
+  "id": "ddcdde56",
+  "notation": "73A2354",
+  "langue": "en",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

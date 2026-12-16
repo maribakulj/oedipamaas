@@ -1,0 +1,92 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a7057432",
+  "notation": "92L211",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia)",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "92L21",
+     "citation": "« (histoire de) Cybèle, Rhéa Cybèle, … - première période de la vie » : une seule histoire, d'une seule figure"
+    },
+    {
+     "source": "soeurs",
+     "notation": "92L212",
+     "citation": "même désignation complète : les sœurs ne séparent pas les noms"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92L21",
+   "mots": "première période de la vie, petite enfance",
+   "description": "la rubrique des premières périodes de la vie, dont la naissance fait partie ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la naissance de Cybèle (Rhéa Cybèle, Grande Déesse, Mère des Dieux, Berecyntia)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia)",
+      "sorte": "individu",
+      "nom": [
+       "CYBELE",
+       "RHEA CYBELE",
+       "BERECYNTIA"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "naissance",
+      "predicat": "lex:naissance"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "naissance",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['CYBELE', 'RHEA CYBELE', 'BERECYNTIA']), evenement(v(ev2), naissance), role(v(ev2), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Liste de noms et de titres d'une seule figure (singulier de « (histoire de) ») : `synonymes` d'après le sens de 3.2, la règle de départage ne couvrant pas ce cas. « Grande Déesse », « Mère des Dieux » traités comme surnoms (5.3) : ni clé ni élément ; pas de D4 sur « Mère des Dieux », partie d'un surnom. Variante « (Berecyntia) » : clé."
+}

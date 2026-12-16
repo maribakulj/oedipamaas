@@ -1,0 +1,27 @@
+{
+  "id": "d20ab9c4",
+  "notation": "45C14(LANCE)",
+  "langue": "fr",
+  "annotateur": "C",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "armes à manche et d'hast",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/C/fiches.json"
+}

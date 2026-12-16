@@ -1,0 +1,43 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 22,
+    "non_conforme": 1,
+    "indetermine": 2,
+    "sans_objet": 75
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 25,
+    "sans_objet": 1,
+    "indetermine": 2,
+    "non_conforme": 1
+  },
+  "non_conformes": [
+    {
+      "id": "6fa71380",
+      "notation": "11H(SIMON)",
+      "langue": "en",
+      "constructions": [
+        "c1@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "44c59746",
+      "notation": "47F",
+      "langue": "en",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « before and after production » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    },
+    {
+      "id": "99671e82",
+      "notation": "73F29221",
+      "langue": "fr",
+      "raison": "c2 (enumeration, lecture l1) : union de 2 termes sur e5 dont les mots « l'or et de l'argent » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

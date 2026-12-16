@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "af2b15c8",
+  "notation": "31A44412",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "person with big beard",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre une figure et une partie du corps qu'elle porte"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne avec une grande barbe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:person",
+      "mots": "person",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:beard",
+      "mots": "beard",
+      "id": "e2"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:big",
+      "mots": "big",
+      "id": "e3"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "mots": "with",
+      "id": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), person), type(v(e2), beard), propriete(v(e2), big), relation(v(e1), with, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 sur « with ». « person » jugé non distinctif parce que les deux sœurs (« wild man », « excessive hairiness - AA - female ») impliquent une personne ; le parent ne le dit pas : un seul appui. « big beard » se décompose (mot-clé « beard » seul)."
+}

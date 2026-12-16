@@ -1,0 +1,187 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6df6ea08",
+    "notation": "11S714",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "freedom, 'Libertas' ~ one of the seven gifts of the body",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » : « X ~ Y »"
+        },
+        {
+          "source": "parent",
+          "citation": "« the seven gifts of the body »",
+          "notation": "11S71"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body » : même gabarit",
+          "notation": "11S711"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "freedom, 'Libertas'",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« Libertas » et « freedom » : les deux termes sont mots-clés (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« liberté, 'Libertas' » : deux termes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "seven gifts",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« one of the seven gifts » : le nombre nomme un ensemble connu, dont un seul est figuré"
+        },
+        {
+          "source": "parent",
+          "citation": "« the seven gifts of the body » : l'ensemble connu",
+          "notation": "11S71"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la liberté (« Libertas »), traitée sous l'aspect de l'un des sept dons du corps",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:freedom",
+                "lex:libertas"
+              ]
+            },
+            "mots": "freedom, 'Libertas'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:gift",
+            "mots": "gifts"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:body",
+            "mots": "body"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e3",
+            "mots": "of"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "marque": "non_distinctif",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre la liberté et les dons du corps"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "sept dons figurés (cardinalité figurée)",
+      "point_structurel": "portee",
+      "choix": {
+        "c3": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« one of the seven gifts » : un seul don est visé"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« beauty … ~ one of the seven gifts » : chaque sœur est un seul don",
+          "notation": "11S711"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« 'Libertas' » écrit comme type de l'union (le guide ne dit pas si un nom entre guillemets d'un concept est un nom ou un type). « seven » : épithète d'un ensemble, sans élément nombre (4.6), donné par le parent et « one of ». Le « ~ » est commun à toutes les sœurs : non distinctif; la lecture reste non représentable."
+}

@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92D19219",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/fc6fd799.json",
+    "empreinte": "77f3208596b8c8630067a7ac6c2bff6c5b8dcb1955115d524bcef7905bb895bf"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/fc6fd799/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/fc6fd799/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "residu : sauf « les scènes des huit sœurs 92D19211 à 92D19218 » ; mots « autres scènes »",
+      "valeur_Y": "residu : sauf « 92D19211, …, 92D19218 » ; mots « autres scènes du conte de l'Amour et de Psyché »",
+      "valeur_premiere": "référent lex:scène, classe du résidu ; sauf en description",
+      "decision": "residu dont le sauf nomme les huit sœurs par leurs notations",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Psyché, pour être vénérée comme une déesse, encourt la colère de Vénus » … « Psyché est enlevée par Mercure vers l'Olympe » : huit sœurs",
+          "notation": "92D19211"
+        }
+      ],
+      "motif": "Même lecture (la classe, sauf les huit sœurs). Le 4.5 veut le sauf nommé par les notations des sœurs : Y les donne une à une.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « scènes » en référent (classe du résidu) ; les deux fiches s'accordent sur la classe = le texte, que le 3.10 (la catégorie n'est pas un référent) appuie : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/fc6fd799.json",
+  "regles_creees": []
+}

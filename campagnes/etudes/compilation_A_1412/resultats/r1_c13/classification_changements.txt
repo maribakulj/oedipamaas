@@ -1,0 +1,25 @@
+Lignes non compilee avant (par classe de changement) :
+  devient_compilee	19
+  inchangee	67471
+  partielle_par_raison_de_correction_plus_raisons	299
+  raisons_non_prolongees	27
+Lignes compilee avant :
+  compilee_inchangee	13184
+  partielle_requete_inchangee_raisons_prolongees	394
+Raisons ajoutees a des lignes deja non compilee avant (par nom) :
+  contexte_coupe	6
+  coordination_non_resolue	12
+  groupe_lu_comme_union	2
+  non_couvert	8
+  possessif_non_lie	308
+Lignes compilee -> partielle dont UNE SEULE raison (par nom) a ete ajoutee (L-raison) :
+  en-contexte_coupe	3
+  en-coordination_non_resolue	39
+  en-groupe_lu_comme_union	14
+  en-non_couvert	34
+  en-possessif_non_lie	96
+  fr-contexte_coupe	4
+  fr-coordination_non_resolue	68
+  fr-groupe_lu_comme_union	14
+  fr-non_couvert	2
+  fr-possessif_non_lie	118

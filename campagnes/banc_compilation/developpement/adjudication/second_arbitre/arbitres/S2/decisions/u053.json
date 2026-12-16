@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71C2151",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u053.json",
+  "empreinte": "f901ff2ed3f8307f9ccce902c9df74be58dd26b767a65a58278a8b1c159e0bb9"
+ },
+ "fiches": {
+  "X": "paquets/u053/fiche_X.json",
+  "Y": "paquets/u053/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "rôle lieu de « walk » pour les champs",
+   "valeur_Y": "relation lex:in d'Isaac vers les champs",
+   "valeur_premiere": "relation lex:in d'Isaac vers les champs (R-3)",
+   "decision": "« in the fields » : relation lex:in d'Isaac vers les champs",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Isaac, walking in the fields » : la figure est dite"
+    }
+   ],
+   "motif": "R-3 : le lieu s'écrit par une relation lex:<préposition> de la figure vers le lieu, jamais par le rôle lieu.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u053.json",
+ "regles_creees": []
+}

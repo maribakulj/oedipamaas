@@ -1,0 +1,156 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "98ef44df",
+  "notation": "11H(ZENO)32",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - baptism, consecration, taking vows of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(ZENO)32 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« the bishop of Verona, Zeno; possible attributes… - personal devotion of male saint » : le libellé nomme Zeno",
+     "notation": "11H(ZENO)3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "baptism, consecration, taking vows",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« consecration » seul parmi les termes (« baptizing », « vowing » sont des mots dérivés, qui ne comptent pas : 3.2 règle 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« baptême, consécration, prononciation des voeux » : trois termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le baptême, la consécration ou la prise de voeux de Zénon, saint, évêque de Vérone",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ZENO",
+      "mots": "Zeno",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "VERONA",
+      "mots": "Verona",
+      "id": "e3"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of",
+      "id": "e4"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint",
+      "id": "e5"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male",
+      "id": "e6"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:baptism",
+        "lex:consecration",
+        "lex:taking_vows"
+       ]
+      },
+      "mots": "baptism, consecration, taking vows",
+      "id": "e7"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "of male saint",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "fish dangling from rod or crozier, or lying on book at his feet, fishing-rod",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ZENO']), type(v(e1), bishop), nom(v(e3), ['VERONA']), relation(v(e1), of, v(e3)), type(v(e1), saint), propriete(v(e1), male), ou([evenement(v(e7), baptism), evenement(v(e7), consecration), evenement(v(e7), taking_vows)]), role(v(e7), patient, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Synonymes par application littérale de la règle 2 (un seul mot-clé de forme identique : « consecration ») : résultat discutable, mais Φ est identique en énumération. « of male saint » reprend X : pas de D4. Le « or » de la liste d'attributs est facultatif : aucune construction. Le patient du baptême, de la consécration, de la prise de voeux : choix non réglé."
+}

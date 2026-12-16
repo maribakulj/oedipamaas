@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12A755",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u112.json",
+    "empreinte": "03292752f69e337847c0a7084991a8d1f38fe0e8e36a6069e3e10891213156ab"
+  },
+  "fiches": {
+    "X": "paquets/u112/fiche_X.json",
+    "Y": "paquets/u112/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [services], aspect sans les propriétés personal, Jewish",
+      "valeur_Y": "theme : sujets [services, propriété social], aspect complet",
+      "valeur_premiere": "theme : sujets [services] ; aspect [duties, personal, life, Jewish, in]",
+      "decision": "theme : sujets les référents de X, [services] ; aspect tous les éléments de Y, propriétés personal et Jewish comprises",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« social services ~ personal duties in Jewish life »"
+        }
+      ],
+      "motif": "Le 4.3 : sujets, les référents de X ; aspect, les éléments de Y. La propriété social n'est pas un référent : Y la met à tort en sujet. X omet de l'aspect les propriétés personal et Jewish, qui sont des éléments de Y.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« duties » : sorte entite",
+      "valeur_Y": "« duties » : sorte entite",
+      "valeur_premiere": "« duties » : sorte concept",
+      "decision": "point de sorte : concept",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ personal duties in Jewish life » : « duties » est dans la partie Y du « ~ »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). Le 5.13 donne concept à ce qui n'est pas figuré, et nomme l'aspect d'un thème ; le 4.3 dit que les éléments de Y ne valent que dans l'aspect. L'accord sur entite contredit ce texte (O-9) : accord rouvert, compté à part.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u112.json",
+  "regles_creees": []
+}

@@ -1,0 +1,83 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "16dad2a5",
+    "notation": "46C57",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« fictitious journey; journey to the other world, 'accès à un autre monde' » : la même liste"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« accès à un autre monde » est une partie du second terme, non un terme entier : il ne compte pas pour ce D1 (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "voyage vers un autre monde, accès à un autre monde",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« accès à un autre monde » : l'un des deux termes, entier, et seul (3.2, critère 2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un voyage imaginaire, ou un voyage vers un autre monde (un accès à un autre monde)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:voyage_imaginaire",
+                "lex:voyage_vers_un_autre_monde",
+                "lex:accès_à_un_autre_monde"
+              ]
+            },
+            "marque": "difference",
+            "mots": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([evenement(v(e), voyage_imaginaire), evenement(v(e), voyage_vers_un_autre_monde), evenement(v(e), 'accès_à_un_autre_monde')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D1 : le point-virgule (deux groupes) et la virgule (deux termes). Pour la virgule, les mots-clés gardent un seul terme entier : synonymes ; pour le point-virgule, aucune source : énumération. Φ est l'union des trois termes, composés (5.2). Noms d'action : un événement. « un autre monde » : « autre » au sens de « l'autre », pas de D11 (4.5)."
+}

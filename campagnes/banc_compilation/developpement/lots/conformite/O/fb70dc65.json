@@ -1,0 +1,11 @@
+{
+  "id": "fb70dc65",
+  "notation": "24C19",
+  "langue": "en",
+  "annotateur": "O",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/O/fiches.json"
+}

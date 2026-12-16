@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94I84",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/aaddae0a.json",
+  "empreinte": "46f43c690e72aa092b250554464dd47963821dbdcdbfcab2bace652eb6aea015"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/aaddae0a/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/aaddae0a/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "Φ : Minerve intervient ; réconciliation réciproque d'Ulysse et des rebelles (mots des rôles « réconciliation d'Ulysse », « et des rebelles »)",
+   "valeur_Y": "même Φ (mots des rôles « d'Ulysse », « et »)",
+   "valeur_premiere": "même Φ, plus distincts entre Minerve et les deux autres",
+   "decision": "même lecture : désaccord de forme, écriture de X",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ont les mêmes éléments, les mêmes rôles, la même réciprocité et la même requête plus forte ; seuls diffèrent des mots d'éléments et la paraphrase. Les mots de X donnent le nom d'action avec son complément.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/aaddae0a.json",
+ "regles_creees": []
+}

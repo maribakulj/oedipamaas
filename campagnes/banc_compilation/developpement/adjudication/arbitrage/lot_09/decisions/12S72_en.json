@@ -1,0 +1,91 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12S72",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/23c93ab6.json",
+  "empreinte": "82552001760ed16102a3931664d8595d8f5f6bfbd1f2cfebc21d1b52ac2a5a38"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/23c93ab6/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/23c93ab6/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "aspect du theme : le seul référent « means » ; ses propriétés hors de l'aspect",
+   "valeur_Y": "aspect : « means » et ses deux propriétés",
+   "valeur_premiere": "aspect : « means » et ses deux propriétés",
+   "decision": "l'aspect contient tous les éléments de ce qui suit le « ~ »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« ~ Australian and Polynesian/Melanesian ritual means » : les adjectifs font partie de ce qui suit le « ~ »"
+    }
+   ],
+   "motif": "4.3 : l'aspect d'un theme contient les éléments de Y, et ces éléments ne valent que là (5.12). X laisse « ritual » et l'union des aires conjoints, sur un référent qui n'existe que dans l'aspect.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e2",
+   "valeur_X": "« means » : difference",
+   "valeur_Y": "« means » : non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« ritual objects and ritual means ~ Australian and Polynesian/Melanesian religions »",
+     "notation": "12S7"
+    }
+   ],
+   "motif": "§ 6 : le libellé du parent dit les moyens rituels ; l'élément est non distinctif. Vaut aussi pour la propriété « ritual » (e3).",
+   "regles": []
+  },
+  {
+   "point": "marquage:e5",
+   "valeur_X": "theme : difference",
+   "valeur_Y": "theme : non_distinctif (« le ~ vient du parent »)",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« ritual objects and ritual means ~ Australian and Polynesian/Melanesian religions » : un autre theme, d'autres sujets",
+     "notation": "12S7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« mask, mask-costume ~ Australian and Polynesian/Melanesian ritual objects » : sujet le masque",
+     "notation": "12S71"
+    }
+   ],
+   "motif": "§ 6 et 4.3 : un « ~ Y » est non distinctif si le parent ou toutes les sœurs le portent. Ni le parent (~ religions) ni la sœur (~ ritual objects) ne portent ce theme, de sujet la peinture du corps et d'aspect les moyens rituels.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/23c93ab6.json",
+ "regles_creees": []
+}

@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D82(REED)",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/40c5439e.json",
+  "empreinte": "ad2b70a8d5abef560dc208aac7b6804534481c7a7f9000bcdde9bf0268bec6af"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/40c5439e/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/40c5439e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "aspect du theme : instrument, Passion et la relation lex:de",
+   "valeur_Y": "aspect : instrument et Passion, sans la relation",
+   "valeur_premiere": "aspect avec la relation",
+   "decision": "aspect : les trois éléments de Y, relation comprise",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« ~ instrument de la Passion »"
+    }
+   ],
+   "motif": "L'aspect d'un theme est fait des « éléments de Y » (4.3) : la relation lex:de, qui lie l'instrument à la Passion, en est un. Y l'écrit dans Φ mais la laisse hors de l'aspect.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/40c5439e.json",
+ "regles_creees": []
+}

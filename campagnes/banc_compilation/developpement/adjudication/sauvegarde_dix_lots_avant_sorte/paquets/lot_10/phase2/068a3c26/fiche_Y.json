@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "068a3c26",
+  "notation": "11Q7112",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "église (ou de chapelle)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux noms de bâtiment, de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« church (or chapel) » : la même alternative"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q711",
+   "mots": "construction d'une église",
+   "description": "la scène relève de la construction d'une église"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un protecteur qui remet un modèle d'église ou de chapelle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:protecteur",
+      "marque": "difference",
+      "mots": "protecteur"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:remettre",
+      "marque": "difference",
+      "mots": "remettant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "protecteur remettant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:modèle",
+      "marque": "difference",
+      "mots": "modèle"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "modèle"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:église",
+        "lex:chapelle"
+       ]
+      },
+      "marque": "difference",
+      "mots": "église (ou de chapelle)"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "d'"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), protecteur), evenement(v(e2), remettre), role(v(e2), agent, v(x1)), type(v(x3), 'modèle'), role(v(e2), patient, v(x3)), ou([type(v(x4), 'église'), type(v(x4), chapelle)]), relation(v(x3), de, v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 « ou » : alternative explicite, Φ en union de types. Pas de D2 : une seule figure (le protecteur) ; le destinataire n'est pas dit. « patron » = « protecteur » en français est ouvert (lex:protecteur)."
+}

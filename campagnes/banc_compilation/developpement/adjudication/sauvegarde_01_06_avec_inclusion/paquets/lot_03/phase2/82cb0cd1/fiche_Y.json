@@ -1,0 +1,48 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "82cb0cd1",
+  "notation": "23T22",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire ancienne, comme époque historique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:ancient_history",
+      "mots": "ancient history",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:historical_epoch",
+      "mots": "historical epoch",
+      "id": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), ancient_history), type(v(e1), historical_epoch)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (historical epoch) » : une glose en nom commun sans « or » : pas de construction (2.1) ; un type de plus. Elle est dans le parent et toutes les sœurs : non distinctif. « ancient history » en un seul type (mot-clé entier, 5.2)."
+}

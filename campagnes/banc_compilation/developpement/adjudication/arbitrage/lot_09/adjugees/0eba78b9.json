@@ -1,0 +1,108 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0eba78b9",
+  "notation": "83(OVID, Metamorphoses III:402-436)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "sees himself and falls in love",
+   "description": "deux actions successives d'une même figure (voir, tomber amoureux), coordonnées par « and »",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux verbes de même sujet, Narcissus"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« himself » est réfléchi : une seule figure, pas de D2"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le livre III des Métamorphoses d'Ovide, nommé par la notation"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Narcisse se voit, et tombe amoureux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Narcissus",
+      "sorte": "individu",
+      "nom": "NARCISSUS"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "sees",
+      "predicat": "lex:see"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Narcissus sees",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "himself",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "falls in love",
+      "predicat": "lex:fall_in_love"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "falls in love",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['NARCISSUS']), evenement(v(e1), see), role(v(e1), agent, v(x)), role(v(e1), patient, v(x)), evenement(v(e2), fall_in_love), role(v(e2), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X. D1 de fonction autre entre deux verbes d'une même figure (conjonction ; énumération exclue, R-9). « himself » : la même figure, sans D2 ni distincts. Le parent est la liste des personnages du livre, reprise séparément par les sœurs : il n'implique pas Narcisse (R-32) ; tout est différence."
+}

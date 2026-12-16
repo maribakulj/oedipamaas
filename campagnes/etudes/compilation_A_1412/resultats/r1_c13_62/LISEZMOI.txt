@@ -1,0 +1,3 @@
+Mesure du § 6.2 (C8 et C9 monotones), séparée de R1 à C13. Index « après 6.2 » = code du worktree, même procédure que r1_c13.
+vs_avant_C1_C9 : comparaison à l'index d'avant C1 à C9 (critères d'acceptation : aucune transition vers compilee ; compilee restée compilee inchangée).
+vs_apres_R1_C13 : comparaison à l'index de r1_c13 (effet du seul § 6.2).

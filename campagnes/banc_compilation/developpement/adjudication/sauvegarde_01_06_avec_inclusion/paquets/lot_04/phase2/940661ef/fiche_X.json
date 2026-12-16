@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "940661ef",
+  "notation": "92L314",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres types de nymphe(s)",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » : la classe couvre ce que les sœurs ne couvrent pas"
+    },
+    {
+     "source": "soeurs",
+     "citation": "(Hama)dryades, nymphes des forêts et des arbres",
+     "notation": "92L311"
+    },
+    {
+     "source": "soeurs",
+     "citation": "Naïades, nymphes des rivières et des sources",
+     "notation": "92L312"
+    },
+    {
+     "source": "soeurs",
+     "citation": "Oréades, nymphes des collines",
+     "notation": "92L313"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« other types of nymph(s) »"
+    },
+    {
+     "source": "enfants",
+     "citation": "« autres types de nymphe(s) (avec NOM) » : la notation à nom reprend le libellé",
+     "notation": "92L314(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une nymphe d'un type autre que ceux des sœurs (dryades, naïades, oréades)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "nymphe(s)",
+      "sorte": "entite",
+      "type": "lex:nymphe"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres types",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L311 (hamadryades), 92L312 (naïades), 92L313 (oréades)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« autres » est une marque de résiduel (D11, `autres`) : le parent « types de nymphes » et les trois sœurs fixent ce que la notation ne couvre pas. L'élément residu est une différence, la nymphe est dans le parent."
+}

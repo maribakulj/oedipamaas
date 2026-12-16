@@ -1,0 +1,44 @@
+### 30a13c77 — 97O (fr)
+
+- **Libellé (fr)** : métamorphoses d'objets, de plantes et de fleurs
+- **Libellé (en)** : metamorphoses of objects, plants and flowers
+- **Parent(s)** :
+  - 97 — en : metamorphoses ~ classical mythology ; fr : métamorphoses ~ mythologie de l'antiquité classique
+- **Sœurs** :
+  - 97A — en : metamorphoses of male persons into trees ; fr : métamorphoses d'hommes en arbres
+  - 97AA — en : metamorphoses of female persons into trees ; fr : métamorphoses de femmes en arbres
+  - 97B — en : metamorphoses of male persons into plants and flowers ; fr : métamorphoses d'hommes en plantes ou fleurs
+  - 97BB — en : metamorphoses of female persons into plants and flowers ; fr : métamorphoses de femmes en plantes ou fleurs
+  - 97C — en : metamorphoses of male persons into mammals ; fr : métamorphoses d'hommes en mammifères
+  - 97CC — en : metamorphoses of female persons into mammals ; fr : métamorphoses de femmes en mammifères
+  - 97D — en : metamorphoses of male persons into birds ; fr : métamorphoses d'hommes en oiseaux
+  - 97DD — en : metamorphoses of female persons into birds ; fr : métamorphoses de femmes en oiseaux
+  - 97E — en : metamorphoses of male persons into (fabulous) animals ; fr : métamorphoses d'hommes en animaux (fabuleux)
+  - 97EE — en : metamorphoses of female persons into (fabulous) animals ; fr : métamorphoses de femmes en animaux (fabuleux)
+  - 97F — en : metamorphoses of male persons into stone ; fr : métamorphoses d'hommes en pierre
+  - 97FF — en : metamorphoses of female persons into stone ; fr : métamorphoses de femmes en pierre
+  - 97G — en : metamorphoses of male persons into stars and constellations ; fr : métamorphoses d'hommes en astres et constellations
+  - 97GG — en : metamorphoses of female persons into stars and constellations ; fr : métamorphoses de femmes en astres et constellations
+  - 97H — en : metamorphoses of male persons into water, air, or other elements ; fr : métamorphoses d'hommes en eau, air ou un autre élément
+  - 97HH — en : metamorphoses of female persons into water, air, or other elements ; fr : métamorphoses de femmes en eau, air ou un autre élément
+  - 97I — en : metamorphoses into islands ; fr : métamorphoses en îles
+  - 97K — en : metamorphoses ~ sex ; fr : métamorphoses ~ sexe
+  - 97L — en : metamorphoses ~ age ; fr : métamorphoses ~ âge
+  - 97M — en : metamorphoses into various forms at will ; fr : métamorphoses en différentes formes à volonté
+  - 97N — en : metamorphoses of (fabulous) animals ; fr : métamorphoses d'animaux (fabuleux)
+- **Enfants** :
+  - 97O1 — en : a heron springs from the ashes of the city of Ardea (Ovid, Metamorphoses XIV 580) ; fr : un héron s'élève des cendres de la ville d'Ardée (Ovide, Métamorphoses XIV 580)
+  - 97O2 — en : a lance fixed by Romulus on the Palatine hill changes into a willow-tree (Ovid, Metamorphoses XV 561) ; fr : la lance de Romulus, fixée sur le mont Palatin, se change en saule ou cornouiller (Ovide, Métamorphoses XV 561)
+  - 97O3 — en : mulberries changing from white to red: when coloured by the blood of Pyramus and Thisbe, white mulberries become red (Ovid, Metamorphoses IV 158) ; fr : les mûres blanches deviennent rouges : teintées du sang de Pyrame et Thisbé les mûres blanches prennent une couleur rouge (Ovide, Métamorphoses IV 158)
+  - 97O4 — en : objects turning into grain, wine, oil: when touched by Anius' daughters, objects turn into grain, wine and oil; a gift from Bacchus (Ovid, Metamorphoses XIII 650) ; fr : objets se changeant en céréales, en vin et en huile : tout ce que les filles d'Anius touchent se transforme en céréales, en vin et en huile, un privilège reçu de Bacchus (Ovide, Métamorphoses XIII 650)
+  - 97O5 — en : statue coming to life: at Pygmalion's prayer, a statue (latterly called Galatea) comes to life; a favour of Venus (Ovid, Metamorphoses X 280) ; fr : statue qui s'anime : Pygmalion obtient de Vénus que la statue de jeune fille (plus tard appelée Galatée) soit douée de vie (Ovide, Métamorphoses X 280)
+  - 97O6 — en : stones turning into men: stones thrown by Deucalion and Pyrrha, as directed by the oracle of Themis, turn into men (Ovid, Metamorphoses X 400) ; fr : pierres se changeant en hommes : les pierres lancées par Deucalion et Pyrrha, comme indiqué par l'oracle de Thémis, se changent en hommes (Ovide, Métamorphoses X 400)
+  - 97O7 — en : objects turning to gold: because of Midas' kindness to Silenus, the things he touches turn into gold; a gift from Bacchus (Midas may be seen at table, trying to eat) (Ovid, Metamorphoses XI 92) ; fr : objets se changeant en or : en récompense de son amabilité envers Silène, Bacchus exauce le voeux de Midas : la faculté de changer en or tout ce qu'il touche (Midas peut être vu attablé essayant de manger) (Ovide, Métamorphoses XI 92)
+  - 97O8 — en : other metamorphoses of objects, plants or flowers ; fr : autres métamorphoses d'objets, de plantes et de fleurs
+- **Mots-clés (en)** :
+  - flower
+  - plant
+- **Mots-clés (fr)** :
+  - fleur
+  - plante
+- **Notes** : non disponibles dans la base

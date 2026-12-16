@@ -1,0 +1,110 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4eb46a7e",
+  "notation": "48C8548",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres genres de la littérature théâtrale",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "drame religieux, tragédie, comédie… : sept genres nommés",
+     "notation": "48C8541"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« genres » : un genre littéraire, non un mot de genre de l'œuvre (4.1) : pas de D7 ; le parent le dit « genres de littérature théâtrale »",
+     "notation": "48C854"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des genres de la littérature théâtrale autres que ceux des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "genres",
+      "sorte": "entite",
+      "type": "lex:genre"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "littérature",
+      "sorte": "concept",
+      "type": "lex:littérature"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "théâtrale",
+      "porte_sur": "e2",
+      "propriete": "lex:théâtral"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "de la littérature théâtrale",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "48C8541 (drame religieux) ; 48C8542 (drame de rhétoricien) ; 48C8543 (commedia dell'arte) ; 48C8544 (pantomime, masque) ; 48C8545 (tragédie) ; 48C8546 (comédie) ; 48C8547 (pièce satirique, farce)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L4",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X. D11 sur « autres genres de la littérature théâtrale » (2.2 : la marque et tout le groupe nominal qu'elle modifie). Pas de D7 : « genres » ne dit pas ce qu'est l'œuvre. Résidu : sauf les sept sœurs (L4). La sorte concept de « littérature » est un accord de X et Y antérieur à R-25, non rouvert (O-10)."
+}

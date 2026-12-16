@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1430110c",
+  "notation": "73B691",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "73B69",
+   "mots": "la Sainte Famille (parfois en compagnie d'autres) retourne en Israël",
+   "description": "le retour de la Sainte Famille ; « parfois en compagnie d'autres » est facultatif pour le parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le repos de la Sainte Famille sur le chemin du retour en Israël",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "herite": true,
+      "sorte": "entite",
+      "nom": "SAINTE FAMILLE"
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "repos",
+      "predicat": "lex:repos"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "repos",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "chemin",
+      "sorte": "individu",
+      "type": "lex:chemin"
+     },
+     {
+      "nature": "relation",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "sur",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "retour",
+      "sorte": "concept",
+      "type": "lex:retour"
+     },
+     {
+      "nature": "relation",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "du",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6"
+     },
+     {
+      "nature": "referent",
+      "id": "e8",
+      "marque": "non_distinctif",
+      "mots": "Israël",
+      "sorte": "individu",
+      "nom": "ISRAEL"
+     },
+     {
+      "nature": "relation",
+      "id": "e9",
+      "marque": "non_distinctif",
+      "mots": "en",
+      "de": "e6",
+      "relation": "lex:en",
+      "vers": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SAINTE FAMILLE']), evenement(v(e1), repos), role(v(e1), agent, v(x1)), type(v(x2), chemin), relation(v(x1), sur, v(x2)), type(v(x3), retour), relation(v(x2), de, v(x3)), nom(v(x4), ['ISRAEL']), relation(v(x3), en, v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Aucun déclencheur : « le repos » est un nom d'action sans participant nommé. La Sainte Famille est héritée du parent (5.11, clé SAINTE FAMILLE : groupe écrit en majuscule dans les deux langues). « du retour » écrit comme un référent concept, « en Israël » comme relation du retour (le guide n'a pas de règle pour un nom d'action en complément) : doute."
+}

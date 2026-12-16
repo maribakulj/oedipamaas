@@ -1,0 +1,69 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E5284",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/ab15a4a3.json",
+    "empreinte": "46d49bca7e900a3d4774f25a315cb2358b72aab811912c3d79077999e98ab992"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/ab15a4a3/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/ab15a4a3/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "type du contenu : lex:servants_of_the_israelites_cut_wood_and_carry_water",
+      "valeur_Y": "type du contenu : lex:thenceforth_they_must_be_the_servants_of_the_israelites_they_must_cut_wood_and_carry_water",
+      "valeur_premiere": "trois contenus concept (servant, cut_wood, carry_water) et une relation of vers les Israélites",
+      "decision": "un seul contenu concept, de type lex:servants_of_the_israelites_cut_wood_and_carry_water",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Joshua decrees that thenceforth they must be the servants of the Israelites, they must cut wood and carry water » : un contenu de décret"
+        }
+      ],
+      "motif": "Les deux fiches écrivent le même contenu non figuré, en un type ; seuls les mots retenus diffèrent. À défaut d'une règle du § 5, l'écriture la plus simple (sans « thenceforth », « they must ») est retenue (4.2).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference : Josué n'est ni dans le parent ni dans toutes les sœurs",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« the ruse of the Gibeonites (Joshua 9) » : Josué n'est nommé que dans le renvoi, hors de Φ",
+          "notation": "71E528"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« the outwitted Israelites solemnly make an alliance with the Gibeonites » : sans Josué",
+          "notation": "71E5283"
+        }
+      ],
+      "motif": "Le § 6 fait non distinctif ce que le parent implique ou que toutes les sœurs contiennent ; la sœur 71E5283 ne nomme pas Josué et le parent ne le dit que dans un renvoi : Josué distingue.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait le contenu du décret en trois contenus concept, avec un D4 et un D1 internes ; les deux fiches, d'accord, n'y relèvent aucune construction, et cet accord n'est contraire à aucun texte explicite du guide : il n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/ab15a4a3.json",
+  "regles_creees": []
+}

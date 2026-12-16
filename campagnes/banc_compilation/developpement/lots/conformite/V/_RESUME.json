@@ -1,0 +1,33 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 16,
+    "non_conforme": 0,
+    "indetermine": 2,
+    "sans_objet": 82
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 17,
+    "sans_objet": 1,
+    "indetermine": 3
+  },
+  "non_conformes": [],
+  "indetermines": [
+    {
+      "id": "22e9d437",
+      "notation": "11HH(MYRRHOPHORES)83",
+      "langue": "en",
+      "raison": "c3 (enumeration, lecture l1) : union de 2 termes sur e6 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes. | c3 (enumeration, lecture l2) : union de 2 termes sur e5 dont les mots « deeds, appearances » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "940705a5",
+      "notation": "71P34",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e2 dont les mots « châtiment et la libération » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

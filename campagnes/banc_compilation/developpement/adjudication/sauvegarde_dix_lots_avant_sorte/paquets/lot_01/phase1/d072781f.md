@@ -1,0 +1,26 @@
+### d072781f — 92L16 (en)
+
+- **Libellé (en)** : (story of) Bacchus (Dionysus), Liber - suffering, misfortune
+- **Libellé (fr)** : (histoire de) Bacchus (Dionysos), Liber - souffrance, mésaventures
+- **Parent(s)** :
+  - 92L1 — en : (story of) Bacchus (Dionysus), Liber ; fr : (histoire de) Bacchus (Dionysos), Liber
+- **Sœurs** :
+  - 92L11 — en : early life, prime youth of Bacchus ; fr : première période de la vie, petite enfance de Bacchus
+  - 92L12 — en : love-affairs of Bacchus ~ females ; fr : les amours de Bacchus ~ femmes
+  - 92L13 — en : (story of) Bacchus (Dionysus), Liber - most important deeds ; fr : (histoire de) Bacchus (Dionysos), Liber - exploits majeurs
+  - 92L14 — en : aggressive, unfriendly activities and relationships of Bacchus ; fr : activités et relations agressives, hostiles de Bacchus
+  - 92L15 — en : non-aggressive, friendly or neutral activities and relationships of Bacchus ; fr : activités et relations non-agressives, amicales ou neutres de Bacchus
+  - 92L17 — en : specific aspects, allegorical aspects of Bacchus; Bacchus as patron ; fr : aspects spécifiques, aspects allégoriques de Bacchus; Bacchus en tant que protecteur
+  - 92L18 — en : attributes of Bacchus ; fr : attributs de Bacchus
+  - 92L19 — en : offspring, companion(s), train etc. of Bacchus ; fr : progéniture, compagnon(s), suite etc. de Bacchus
+- **Enfants** :
+  - 92L168 — en : (story of) Bacchus (Dionysus), Liber - death ; fr : (histoire de) Bacchus (Dionysos), Liber - mort
+  - 92L169 — en : (story of) Bacchus (Dionysus), Liber - apotheosis, deification ; fr : (histoire de) Bacchus (Dionysos), Liber - apothéose, déification
+- **Mots-clés (en)** :
+  - misfortune
+  - suffering
+- **Mots-clés (fr)** :
+  - malchance
+  - malheur
+  - souffrance
+- **Notes** : non disponibles dans la base

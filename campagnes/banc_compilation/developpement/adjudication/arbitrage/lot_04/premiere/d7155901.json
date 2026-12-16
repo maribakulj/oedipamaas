@@ -1,0 +1,107 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d7155901",
+    "notation": "31A26252",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "debout sur une jambe, l'autre jambe, distincte, tenue courbée à l'arrière",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:debout",
+            "marque": "non_distinctif",
+            "mots": "debout"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "une jambe"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:sur",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "sur"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "l'autre jambe"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "autre"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:tenu",
+            "marque": "difference",
+            "mots": "tenue"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:courbé",
+            "marque": "difference",
+            "mots": "courbée"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:arrière",
+            "marque": "non_distinctif",
+            "mots": "arrière"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:à",
+            "vers": "e8",
+            "marque": "non_distinctif",
+            "mots": "à"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), debout), type(v(j), jambe), relation(v(e), sur, v(j)), type(v(k), jambe), distincts(v(j), v(k)), propriete(v(k), tenu), propriete(v(k), 'courbé'), type(v(a), 'arrière'), relation(v(k), 'à', v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur. La figure n'est pas dite : la relation « sur » part de l'état « debout » (R-3). « l'autre jambe » : second référent du même type, distincts, sans propriété lex:autre ; aucune appartenance non dite (5.8). Le parent (fr « debout sur un pied », en « on one leg ») et toutes les sœurs impliquent la station sur une jambe et l'autre jambe à l'arrière : non distinctif. « tenue » et « courbée » distinguent ; je les décompose en deux propriétés, faute de source d'un seul mot."
+}

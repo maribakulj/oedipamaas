@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16cf738b",
+  "notation": "42AA511",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "learning to walk, the first steps",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« apprendre à marcher, les premiers pas » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« step » et « walking » ne sont que des mots d'un terme ou dérivés : aucun terme entier ; pas de départage par synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une petite fille qui apprend à marcher, qui fait ses premiers pas",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "learning to walk, the first steps",
+      "predicat": {
+       "union": [
+        "lex:learn_to_walk",
+        "lex:first_step"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "girl",
+      "sorte": "individu",
+      "type": "lex:girl"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "learning to walk",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(ev1), learn_to_walk), evenement(v(ev1), first_step)]), type(v(x2), girl), role(v(ev1), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (lettres doublées) : 42A511 (l'événement), 42AA51 (« toddler - AA - girl » fait de la fille celle qui apprend : rôle agent non distinctif). Énumération selon la règle de départage, bien que les deux termes se glosent ; Φ identique. Aucune différence. Les termes de l'union sont écrits composés."
+}

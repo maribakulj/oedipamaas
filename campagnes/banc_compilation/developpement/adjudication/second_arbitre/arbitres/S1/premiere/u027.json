@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6a6d8cc9",
+  "notation": "98B(SOCRATES)7",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) Socrate - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(SOCRATES)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (histoire de) Socrate - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique » : le même gabarit, où le générique reprend X",
+     "notation": "98B(SOCRATES)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(histoire de) Socrate - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Socrate, personnage de l'antiquité classique, traité sous l'aspect des événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SOCRATES",
+       "SOCRATE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Socrate"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "difference",
+      "mots": "personnage"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "difference",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classique",
+      "marque": "difference",
+      "mots": "classique"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de l'"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:événement",
+      "marque": "difference",
+      "mots": "événements"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:posthume",
+      "marque": "difference",
+      "mots": "posthumes"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "« événements posthumes ~ » : un lien « au sujet de » entre l'image et Socrate"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la lettre du 4.3 : les événements posthumes pour sujet, et un personnage de l'antiquité (autre que Socrate) pour aspect",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« (histoire de) Socrate - portrait d'un personnage de l'antiquité classique » : le générique reprend X dans le gabarit",
+     "notation": "98B(SOCRATES)9"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). R-28 : « R ~ G » d'une notation à nom donne un seul theme, de sujet X (le générique comme type sur X) et d'aspect la rubrique (concept). « antiquité » : sorte concept, comme la fiche exemplaire 98B(HYPERIDES)68 pour la même expression (O-16). Le générique manque aux sœurs 5 et 6 : différence. Clés : celle de la notation, puis la forme du libellé."
+}

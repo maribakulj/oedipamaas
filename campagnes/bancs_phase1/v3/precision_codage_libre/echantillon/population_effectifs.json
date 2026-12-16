@@ -1,0 +1,90 @@
+{
+ "description": "effectifs de la population (couples texte x notation) par langue x strate x type de texte",
+ "effectifs": {
+  "en|S1|indetermine": 488,
+  "en|S1|negatif": 681,
+  "en|S1|positif": 731,
+  "en|S2|indetermine": 4853,
+  "en|S2|negatif": 5734,
+  "en|S2|positif": 6227,
+  "fr|S1|indetermine": 593,
+  "fr|S1|negatif": 743,
+  "fr|S1|positif": 760,
+  "fr|S2|indetermine": 19655,
+  "fr|S2|negatif": 23094,
+  "fr|S2|positif": 24696
+ },
+ "effectifs_par_langue_strate": {
+  "en|S1": 1900,
+  "en|S2": 16814,
+  "fr|S1": 2096,
+  "fr|S2": 67445
+ },
+ "effectifs_par_langue": {
+  "en": 18714,
+  "fr": 69541
+ },
+ "codes_sans_appui_lexical_classes_S1_par_la_regle_b2": {},
+ "textes_exclus": [
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 28,
+   "motif": "interrompu par le delai (garde-fou de mur de 300 s, dependant de la charge) dans la mesure 6f09031 seulement ; le rejeu l a mene a bout"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 42,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 70,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 84,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "negatif",
+   "fiche": 126,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "negatif",
+   "fiche": 142,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "positif",
+   "fiche": 156,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 200,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  }
+ ],
+ "textes_exclus_effectifs": {
+  "fr|interrompu par le delai (garde-fou de mur de 300 s, dependant de la charge) dans la mesure 6f09031 seulement ; le rejeu l a mene a bout": 1,
+  "fr|interrompu par le delai dans la mesure 6f09031 et dans le rejeu": 7
+ },
+ "textes_retenus_par_langue_texte": {
+  "en|indetermine": 100,
+  "en|negatif": 100,
+  "en|positif": 100,
+  "fr|indetermine": 95,
+  "fr|negatif": 98,
+  "fr|positif": 99
+ }
+}

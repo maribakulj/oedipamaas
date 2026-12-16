@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "be5937cd",
+  "notation": "71Z18",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Alcimus makes accusations about Judas Maccabeus to King Demetrius",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « makes accusations » avec trois figures : Alcimus, Judas Maccabeus, King Demetrius"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(1 Maccabees 7:5-7)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "soeurs",
+     "notation": "71Z11",
+     "citation": "« (1 Maccabees 1:21-23) » : même gabarit de renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z1",
+   "mots": "first book of the Maccabees (part I)",
+   "description": "le premier livre des Maccabées, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alcimus accuse Judas Maccabée auprès du roi Démétrius",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ALCIMUS",
+      "marque": "difference",
+      "mots": "Alcimus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:make_accusation",
+      "marque": "difference",
+      "mots": "makes accusations"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DEMETRIUS",
+      "marque": "difference",
+      "mots": "Demetrius"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e4",
+      "type": "lex:king",
+      "marque": "difference",
+      "mots": "King"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Alcimus makes"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "about Judas Maccabeus"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "to King Demetrius"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "about"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e3",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ALCIMUS']), evenement(v(e2), make_accusation), nom(v(e3), ['JUDAS MACCABEUS']), nom(v(e4), ['DEMETRIUS']), type(v(e4), king), role(v(e2), agent, v(e1)), role(v(e2), theme, v(e3)), role(v(e2), destinataire, v(e4)), distincts(v(e1), v(e3)), distincts(v(e1), v(e4)), distincts(v(e3), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un D2 (trois figures) et un D6 (renvoi, hors de Φ). Rôles : « about » → theme (l'autre langue dit « accuse Judas » : patient serait possible) ; « to » → destinataire. « King » : titre, type de plus (5.3)."
+}

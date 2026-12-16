@@ -1,0 +1,131 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9af1b315",
+  "notation": "92I7117",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects, as patron of",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« allegory » (dérivé) et « patron » : aucun des termes tel quel (3.2 : énumération, comme 96A347)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques, en tant que protecteur de » : trois termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » + nom au singulier sans déterminant, complément tronqué (3.9)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« en tant que protecteur de »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Méduse, une des Gorgones, traitée sous les aspects spécifiques, allégoriques, ou comme protectrice",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MEDUSA",
+      "marque": "non_distinctif",
+      "mots": "Medusa"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:gorgon",
+      "marque": "non_distinctif",
+      "mots": "Gorgons"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      },
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:patron",
+      "marque": "difference",
+      "mots": "patron"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects, as patron of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Gabarit 4.9 : « specific aspects, allegorical aspects, as patron of » est une rubrique : theme (sujets : Méduse), L1 ; « as patron of » tronqué : le type patron sur la figure, sans objet. « (one of the Gorgons) » : gloss, type gorgon (pas de D4 : le générique reprend X). Doute : où ranger « patron » dans l'aspect (écrit comme type de plus sur la figure, cité dans l'aspect)."
+}

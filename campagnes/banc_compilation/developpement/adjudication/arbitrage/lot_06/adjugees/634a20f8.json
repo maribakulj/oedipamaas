@@ -1,0 +1,151 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "634a20f8",
+    "notation": "11H(SIMON STOCK)81",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the Carmelite friar Simon Stock; possible attributes: scapular - finding, transportation of relics of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "notation 11H(SIMON STOCK)81 : nom entre parenthèses puis suffixe 81"
+        },
+        {
+          "source": "parent",
+          "citation": "« the Carmelite friar Simon Stock … » : le nom est répété",
+          "notation": "11H(SIMON STOCK)8"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "finding, transportation",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« finding » est mot-clé et seul des deux termes (« transporting » est un dérivé : il ne compte pas, 3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "découverte ou transport des reliques du saint Simon Stock, carme",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "SIMON STOCK",
+            "mots": "Simon Stock"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:friar",
+            "mots": "friar"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "propriete": "lex:carmelite",
+            "mots": "Carmelite"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:male_saint",
+            "mots": "male saint"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": {
+              "union": [
+                "lex:finding",
+                "lex:transportation"
+              ]
+            },
+            "mots": "finding, transportation"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:relic",
+            "mots": "relics"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e5",
+            "role": "patient",
+            "participant": "e6",
+            "mots": "relics"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e6",
+            "relation": "lex:of",
+            "vers": "e1",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "possible attributes: scapular",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['SIMON STOCK']), type(v(x), friar), propriete(v(x), carmelite), type(v(x), male_saint), ou([evenement(v(e1), finding), evenement(v(e1), transportation)]), type(v(x2), relic), role(v(e1), patient, v(x2)), relation(v(x2), of, v(x))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). D8 (nom répété). « male saint » est le générique qui reprend Simon Stock (4.9) : pas de D4, un type de plus ; l'autre langue le dit d'un seul mot (« saint ») : un type composé (5.2). Synonymes par le mot-clé seul « finding » (3.2) ; Φ une union d'événements. Le scapulaire est facultatif. Les reliques ne sont que dans une sœur : différence."
+}

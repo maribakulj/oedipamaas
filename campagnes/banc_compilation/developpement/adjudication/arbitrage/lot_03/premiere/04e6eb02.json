@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04e6eb02",
+  "notation": "92LL714112",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Theseus kills Eurytion",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« kills » : un verbe dont Thésée et Eurytion sont les deux participants"
+    },
+    {
+     "source": "parent",
+     "citation": "« Theseus kills Eurytion » : la partie de base",
+     "notation": "92L714112"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« ... - LL - female centaurs (in general) » : la marque est celle du parent qualifié",
+     "notation": "92LL71411"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92LL71411",
+   "mots": "fight of Lapiths and centaurs at the wedding of Pirithous and Hippodamia",
+   "description": "le combat des noces, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thésée tue Eurytion, qui est un centaure femelle (la qualification LL portée par le centaure de la scène)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THESEUS",
+      "marque": "non_distinctif",
+      "mots": "Theseus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "EURYTION",
+      "marque": "non_distinctif",
+      "mots": "Eurytion"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:kill",
+      "marque": "non_distinctif",
+      "mots": "kills"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Theseus kills"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "non_distinctif",
+      "mots": "kills Eurytion"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "non_distinctif",
+      "mots": "kills"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:centaur",
+      "marque": "non_distinctif",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:female",
+      "marque": "non_distinctif",
+      "mots": "female"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(t), ['THESEUS']), nom(v(u), ['EURYTION']), evenement(v(e), kill), role(v(e), agent, v(t)), role(v(e), patient, v(u)), distincts(v(t), v(u)), type(v(u), centaur), propriete(v(u), female)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Thésée tue Eurytion, et des centaures femelles présentes, sans lien dit avec la scène",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« fight of Lapiths and centaurs ... - LL - female centaurs (in general) » : la qualification porte sur les centaures de la scène",
+     "notation": "92LL71411"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the centaur Eurytion tries to carry off Hippodamia ... - LL - ... » : Eurytion est le centaure de l'épisode",
+     "notation": "92LL714111"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : la base vient de 92L714112, la qualification de 92LL71411, qui la rattache aux centaures de la scène ; Eurytion est le centaure (sœur 92LL714111). Tout est non distinctif (§ 6, deux parents). « (in general) » : D11 en_general, sans résidu ; aucune source ne suggère la lecture résiduelle. Doute : le parent qualifié fixe moins nettement le référent que dans 44GG522."
+}

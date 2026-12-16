@@ -1,0 +1,211 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "28dfa2c2",
+  "notation": "33C9",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Frau Minne' et autres allégories",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« l'Amour personnifié » : une allégorie de l'Amour qui n'est pas nécessairement Frau Minne",
+     "notation": "33C91"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'Frau Minne' and other allegories » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres allégories",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres allégories » : les allégories autres que 'Frau Minne'"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "l'Amour : 'Frau Minne' et autres allégories",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« l'Amour » avant le « : » donne ce que les allégories figurent ; la suite ne le redit pas"
+    },
+    {
+     "source": "enfants",
+     "citation": "« le château d'Amour », « jardin d'Amour » : des allégories de l'Amour",
+     "notation": "33C92"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une allégorie de l'Amour : Frau Minne, ou une autre allégorie (autre que Frau Minne) qui figure l'Amour",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:amour",
+      "marque": "difference",
+      "mots": "Amour"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "FRAU MINNE",
+      "marque": "difference",
+      "mots": "Frau Minne"
+     },
+     {
+      "id": "e3",
+      "nature": "symbole",
+      "symbole": "e2",
+      "symbolise": "e1",
+      "marque": "difference",
+      "mots": "Frau Minne"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:allégorie",
+      "marque": "difference",
+      "mots": "allégories"
+     },
+     {
+      "id": "e5",
+      "nature": "residu",
+      "classe": [
+       "e4"
+      ],
+      "sauf": "'Frau Minne', nommée dans le libellé",
+      "marque": "difference",
+      "mots": "autres"
+     },
+     {
+      "id": "e6",
+      "nature": "symbole",
+      "symbole": "e4",
+      "symbolise": "e1",
+      "marque": "difference",
+      "mots": "allégories"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3",
+       "e6"
+      ],
+      "limite": "L9",
+      "description": "l'allégorie : un lien de symbolisation entre la figure et l'Amour"
+     },
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L4",
+      "description": "« autres » : les allégories hors Frau Minne"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Frau Minne et une autre allégorie, présentes ensemble dans l'image",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« l'Amour personnifié » relève de la notation sans exiger Frau Minne et une seconde allégorie",
+     "notation": "33C91"
+    },
+    {
+     "source": "enfants",
+     "citation": "« le château d'Amour » : une seule allégorie",
+     "notation": "33C92"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "paraphrase": "une figure qui est l'Amour (catégorie) et qui est Frau Minne ou une autre allégorie (« : » de catégorie, l'Amour type de la figure)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« le château d'Amour », « jardin d'Amour » relèvent de la notation sans être une figure de l'Amour : la lecture serait trop étroite",
+     "notation": "33C92"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« l'Amour » est le contexte que figurent les allégories (contexte_restrictif) : un concept symbolisé (L9). Frau Minne est un nom entre guillemets (5.3). « autres » fait un résidu relatif à Frau Minne. L'énumération d'un nom et d'une classe s'écrit par des disjonctions (un nom ne s'unit pas). Sorte concept de l'Amour : il est ce que l'allégorie figure, non figuré lui-même ; R-25 ne cite pas ce cas."
+}

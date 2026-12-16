@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6fa71380",
+  "notation": "11H(SIMON)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Simon Zelotes (or Simon the Canaanite)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms de la même personne"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Simon le Zélote (dit le Cananéen) » : deux noms"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure nommée est un saint (gabarit du parent) ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'apôtre Simon Zelotes, aussi nommé Simon le Cananéen",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "SIMON",
+       "SIMON ZELOTES",
+       "SIMON THE CANAANITE"
+      ],
+      "mots": "Simon Zelotes",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:apostle",
+      "mots": "apostle",
+      "id": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book, saw, scroll",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['SIMON', 'SIMON ZELOTES', 'SIMON THE CANAANITE']), type(v(e1), apostle)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (or Simon the Canaanite) » : un « or » entre deux noms d'une même personne ; Φ : une seule figure, deux noms dans les clés (5.3). « Simon the Canaanite » traité comme variante de nom plutôt que comme surnom : doute léger. Attributs facultatifs hors de Φ."
+}

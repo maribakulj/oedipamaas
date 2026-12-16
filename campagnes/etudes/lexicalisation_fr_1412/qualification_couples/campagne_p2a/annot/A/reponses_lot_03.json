@@ -1,0 +1,596 @@
+[
+ {
+  "id": "4bf42ee0",
+  "reponse": "oui",
+  "justification": "Creux (concavité) = cavity, hollow."
+ },
+ {
+  "id": "dce7c862",
+  "reponse": "oui",
+  "justification": "Stand (d'exposition) = stand."
+ },
+ {
+  "id": "e898d0e1",
+  "reponse": "oui",
+  "justification": "Chien = dog."
+ },
+ {
+  "id": "97a5b898",
+  "reponse": "oui",
+  "justification": "Gare = station."
+ },
+ {
+  "id": "9a8ff512",
+  "reponse": "oui",
+  "justification": "Menora = menorah."
+ },
+ {
+  "id": "965e0dc3",
+  "reponse": "oui",
+  "justification": "Patron (d'un petit commerce) = owner, boss."
+ },
+ {
+  "id": "0b5fc072",
+  "reponse": "oui",
+  "justification": "Golfe = gulf."
+ },
+ {
+  "id": "a86ab9f4",
+  "reponse": "oui",
+  "justification": "Gazole = diesel (fuel)."
+ },
+ {
+  "id": "029b13af",
+  "reponse": "oui",
+  "justification": "Teneur d'un écrit = tenor, content ; teneur musicale = tenor."
+ },
+ {
+  "id": "1832f305",
+  "reponse": "oui",
+  "justification": "Bagarre = brawl, melee."
+ },
+ {
+  "id": "7a69a820",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "5f6c5d8b",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "795861d3",
+  "reponse": "oui",
+  "justification": "Recherche = quest (in quest of). Doute : search plus courant."
+ },
+ {
+  "id": "3a3eecea",
+  "reponse": "oui",
+  "justification": "Navet (mauvais film) = turkey (anglais américain, flop)."
+ },
+ {
+  "id": "2e88e6d4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Altération = alteration, deterioration ; conversion est un changement de forme, apparenté seulement."
+ },
+ {
+  "id": "eea8f422",
+  "reponse": "non",
+  "motif": "sans_rapport",
+  "justification": "Calicot = calico ; caulk (calfater) est un autre mot."
+ },
+ {
+  "id": "e6227026",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pie bavarde = chatterbox ; loudmouth (grande gueule) est apparenté seulement. Doute."
+ },
+ {
+  "id": "89851277",
+  "reponse": "oui",
+  "justification": "Bosse (de carrosserie) = dent. Doute : bump est l'équivalent premier."
+ },
+ {
+  "id": "a8151813",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "08489a18",
+  "reponse": "oui",
+  "justification": "Feuillage = foliage."
+ },
+ {
+  "id": "7d292c48",
+  "reponse": "oui",
+  "justification": "Expat, même mot abrégé."
+ },
+ {
+  "id": "98ae6ce5",
+  "reponse": "oui",
+  "justification": "Pride (marche des fiertés) ; majuscule normale pour le nom de l'événement en anglais. Doute."
+ },
+ {
+  "id": "cad4b2ab",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "a01ce222",
+  "reponse": "oui",
+  "justification": "Enculé (insulte) = bugger, bastard (argot britannique)."
+ },
+ {
+  "id": "1dfbec82",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "5ceefa41",
+  "reponse": "oui",
+  "justification": "Sénat = senate."
+ },
+ {
+  "id": "8a428e69",
+  "reponse": "oui",
+  "justification": "Clé de voûte = keystone."
+ },
+ {
+  "id": "8a526821",
+  "reponse": "oui",
+  "justification": "Agitateur de laboratoire = stirrer."
+ },
+ {
+  "id": "a58ebca7",
+  "reponse": "oui",
+  "justification": "Artifice (ruse) = wile, artifice."
+ },
+ {
+  "id": "4d740b2e",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "cf946f20",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Jeu mécanique = play, slack, clearance ; looseness désigne l'état lâche. Doute."
+ },
+ {
+  "id": "466c2d6c",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "77b7cf21",
+  "reponse": "oui",
+  "justification": "Poil pubien = pubic hair, pubes."
+ },
+ {
+  "id": "e20f7c06",
+  "reponse": "oui",
+  "justification": "Bécasseau maubèche = red knot, knot (oiseau)."
+ },
+ {
+  "id": "5f425f28",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Bourgeon (bouton) = pimple ; acne désigne la maladie, non un bouton."
+ },
+ {
+  "id": "7b7e1e12",
+  "reponse": "oui",
+  "justification": "Interdiction = prohibition."
+ },
+ {
+  "id": "7d76a8fc",
+  "reponse": "oui",
+  "justification": "Combinaison de travail = overall(s), coverall."
+ },
+ {
+  "id": "4a8b4b42",
+  "reponse": "oui",
+  "justification": "Suçon = love bite."
+ },
+ {
+  "id": "f0ac1386",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "ed9ab52d",
+  "reponse": "oui",
+  "justification": "Osselet = ossicle."
+ },
+ {
+  "id": "a7331dec",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Endroit = place, spot ; field (champ) apparenté seulement."
+ },
+ {
+  "id": "510fc8c6",
+  "reponse": "oui",
+  "justification": "Blanc sur une page = blank, blank space. Doute : blank plus exact."
+ },
+ {
+  "id": "d2b29637",
+  "reponse": "oui",
+  "justification": "Sous-vêtement = pants (anglais britannique, underpants). Doute : sens plus étroit."
+ },
+ {
+  "id": "08fb42eb",
+  "reponse": "oui",
+  "justification": "Fléau figuré = plague, scourge."
+ },
+ {
+  "id": "8a61bcd6",
+  "reponse": "oui",
+  "justification": "Militaire = military (the military, military man). Doute : emploi nominal surtout collectif."
+ },
+ {
+  "id": "e4a70c41",
+  "reponse": "oui",
+  "justification": "Méthode = method, technique (manière de faire). Doute : method plus courant."
+ },
+ {
+  "id": "d805f3be",
+  "reponse": "oui",
+  "justification": "Égout = sewer."
+ },
+ {
+  "id": "5b7bb75b",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Désir = desire ; want nom est plutôt besoin ou manque. Doute."
+ },
+ {
+  "id": "81ded10f",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Insouciance = carefreeness, nonchalance ; airiness est rare et voisin seulement. Doute."
+ },
+ {
+  "id": "e2a30f0f",
+  "reponse": "oui",
+  "justification": "Alambic = still."
+ },
+ {
+  "id": "20c6f3c6",
+  "reponse": "oui",
+  "justification": "Fils de pute (insulte) = bastard, son of a bitch."
+ },
+ {
+  "id": "09886ab1",
+  "reponse": "oui",
+  "justification": "Taux = rate."
+ },
+ {
+  "id": "eb24d7ca",
+  "reponse": "oui",
+  "justification": "Accouchement = childbirth, labour (in labour). Doute : labour est le travail."
+ },
+ {
+  "id": "ad995f00",
+  "reponse": "indecidable",
+  "justification": "Hipparque (chef de cavalerie grec) : je ne sais pas si hipparchus minuscule est attesté (hipparch)."
+ },
+ {
+  "id": "bec997c6",
+  "reponse": "oui",
+  "justification": "Cuisinière (femme) = (female) cook."
+ },
+ {
+  "id": "6b62ec67",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Conférence = lecture, talk ; speech (discours) apparenté seulement."
+ },
+ {
+  "id": "1e550a82",
+  "reponse": "oui",
+  "justification": "Angle (peuple germanique) = Angle."
+ },
+ {
+  "id": "a603a246",
+  "reponse": "oui",
+  "justification": "Impératoire = masterwort (plante)."
+ },
+ {
+  "id": "a5c44003",
+  "reponse": "oui",
+  "justification": "Nourriture = food ; nosh est familier, même sens. Doute : registre."
+ },
+ {
+  "id": "93104e70",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "284b5bac",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "ca6f10b8",
+  "reponse": "oui",
+  "justification": "Rock (musique) = rock."
+ },
+ {
+  "id": "76c77599",
+  "reponse": "oui",
+  "justification": "Alsacien = Alsatian."
+ },
+ {
+  "id": "c3a41077",
+  "reponse": "oui",
+  "justification": "Grincheux (personne) = grouch."
+ },
+ {
+  "id": "61bd56e6",
+  "reponse": "oui",
+  "justification": "Nom = name."
+ },
+ {
+  "id": "c13fb651",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "7ecbe411",
+  "reponse": "oui",
+  "justification": "Flibustier = freebooter, buccaneer."
+ },
+ {
+  "id": "044f99e5",
+  "reponse": "oui",
+  "justification": "Gemme = gem."
+ },
+ {
+  "id": "d208ae62",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Agrément = approval, pleasure ; acclaim (éloge public) apparenté seulement."
+ },
+ {
+  "id": "f1118c12",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Montagne = mountain ; highlands (hautes terres) trop particulier. Doute."
+ },
+ {
+  "id": "2a152dea",
+  "reponse": "oui",
+  "justification": "Éventail = fan."
+ },
+ {
+  "id": "5cbd25f9",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Cantique = canticle, hymn ; song est trop général."
+ },
+ {
+  "id": "7899a3fa",
+  "reponse": "oui",
+  "justification": "Canon musical = round."
+ },
+ {
+  "id": "dea5af22",
+  "reponse": "oui",
+  "justification": "Blessure = injury, wound."
+ },
+ {
+  "id": "db060e94",
+  "reponse": "oui",
+  "justification": "Le tout = the whole."
+ },
+ {
+  "id": "4eb795ad",
+  "reponse": "oui",
+  "justification": "Merde (chose sans valeur) = garbage, crap (américain familier)."
+ },
+ {
+  "id": "3912bbf3",
+  "reponse": "oui",
+  "justification": "Python = python."
+ },
+ {
+  "id": "5660e879",
+  "reponse": "oui",
+  "justification": "Éclat = splinter."
+ },
+ {
+  "id": "f64b0cba",
+  "reponse": "oui",
+  "justification": "Semi-voyelle = semivowel."
+ },
+ {
+  "id": "c72b75e8",
+  "reponse": "oui",
+  "justification": "Rouge (couleur, feu) = red."
+ },
+ {
+  "id": "364a313c",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "67fe39b6",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Abord = approach, access ; connection apparenté seulement."
+ },
+ {
+  "id": "6cc7cf16",
+  "reponse": "oui",
+  "justification": "Ordonnance (disposition) = order, arrangement ; ordonnance = ordinance. Doute : prescription se dit autrement."
+ },
+ {
+  "id": "a8ed8197",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Couvre-lit = bedspread ; quilt (courtepointe) est plus précis. Doute."
+ },
+ {
+  "id": "8ccb01f2",
+  "reponse": "oui",
+  "justification": "Frère = brother."
+ },
+ {
+  "id": "e11ea91f",
+  "reponse": "oui",
+  "justification": "Leurre = decoy, lure."
+ },
+ {
+  "id": "db34ff3f",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Caraïbe minuscule (Caribe, peuple ou langue) ; Caribbean (région, adjectif) apparenté seulement. Doute."
+ },
+ {
+  "id": "48572049",
+  "reponse": "oui",
+  "justification": "Cas = case."
+ },
+ {
+  "id": "3814d603",
+  "reponse": "oui",
+  "justification": "Malchance = bad luck, misfortune ; adversity proche. Doute : adversity plus fort."
+ },
+ {
+  "id": "12f54b23",
+  "reponse": "oui",
+  "justification": "Amorçage informatique = boot (booting)."
+ },
+ {
+  "id": "c53e6feb",
+  "reponse": "non",
+  "motif": "sans_rapport",
+  "justification": "Cap = cape, heading ; cap anglais (casquette, plafond) n'a pas ce sens. Doute : cap = promontoire rare en anglais."
+ },
+ {
+  "id": "1702b712",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "c69005c6",
+  "reponse": "oui",
+  "justification": "Cinéma = cinema."
+ },
+ {
+  "id": "de7f98c1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Renseignement = information, intelligence ; message apparenté seulement."
+ },
+ {
+  "id": "9af872be",
+  "reponse": "oui",
+  "justification": "Attitude = stance, attitude. Doute : attitude plus courant."
+ },
+ {
+  "id": "f578fa6f",
+  "reponse": "oui",
+  "justification": "Sinus (mathématiques) = sine."
+ },
+ {
+  "id": "a43f3bf1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Affolement = panic ; madness est la folie, apparenté seulement. Doute."
+ },
+ {
+  "id": "6188107b",
+  "reponse": "oui",
+  "justification": "Squall (grain, rafale), même mot."
+ },
+ {
+  "id": "ceb3b2e3",
+  "reponse": "oui",
+  "justification": "Colle (retenue scolaire) = detention."
+ },
+ {
+  "id": "b49d44e2",
+  "reponse": "oui",
+  "justification": "Twin = twin. Doute : emprunt peu courant en français."
+ },
+ {
+  "id": "dbe3e340",
+  "reponse": "oui",
+  "justification": "Glissade = slide, slip."
+ },
+ {
+  "id": "f12977ff",
+  "reponse": "oui",
+  "justification": "Émission (télévisée) = show, programme."
+ },
+ {
+  "id": "4e8e3299",
+  "reponse": "oui",
+  "justification": "Crosse d'affût = trail (artillerie). Doute : l'indication vise l'arme de poing."
+ },
+ {
+  "id": "9a1fd5be",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "f6158fc3",
+  "reponse": "oui",
+  "justification": "Flotteur (ouvrier) = raftsman."
+ },
+ {
+  "id": "940b184e",
+  "reponse": "oui",
+  "justification": "Trou = hole."
+ },
+ {
+  "id": "90233686",
+  "reponse": "oui",
+  "justification": "Main = hand."
+ },
+ {
+  "id": "5c7c3f0a",
+  "reponse": "oui",
+  "justification": "Belle-fille (de l'autre conjoint) = stepdaughter."
+ },
+ {
+  "id": "e0d9b59f",
+  "reponse": "oui",
+  "justification": "Chercheuse = (female) searcher, researcher. Doute : researcher plus courant."
+ },
+ {
+  "id": "c9abf32d",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "6bfa258f",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "f7858da9",
+  "reponse": "oui",
+  "justification": "Ascenseur = lift (anglais britannique)."
+ },
+ {
+  "id": "3d1abdb6",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Combinaison (lingerie) = slip ; petticoat est un jupon, apparenté seulement. Doute."
+ },
+ {
+  "id": "a81360b0",
+  "reponse": "oui",
+  "justification": "Bâton = stick."
+ },
+ {
+  "id": "9b3b4073",
+  "reponse": "indecidable",
+  "justification": "Je ne connais pas « ab » comme nom français (abdo ?) ; sens non identifiable, donc pile ou face."
+ }
+]

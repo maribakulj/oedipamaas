@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(SERVATIUS)12",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/cf26c4f9.json",
+    "empreinte": "326afff320a8ecf09c4cc1dda055225d226634827e4f1382e20b644f9365dd95"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/cf26c4f9/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/cf26c4f9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : type lex:saint et propriété lex:male",
+      "valeur_Y": "un seul type lex:male_saint",
+      "valeur_premiere": "un seul type lex:male_saint",
+      "decision": "lex:male_saint (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« saint écrivant, étudiant… » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot. L'énumération des quatre participes, accord de X et Y, n'est pas rouverte (R-9 est née après eux, O-10, O-17) ; je juge pourtant la lecture conjointe que R-9 imposerait trop étroite pour un saint docteur.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première appliquait R-9 (fonction autre, lecture conjointe des quatre activités). L'énumération est un accord de X et de Y, antérieur à R-9 : il n'est pas rouvert (O-10), et il est listé."
+  },
+  "fiche_adjugee": "adjugees/cf26c4f9.json",
+  "regles_creees": []
+}

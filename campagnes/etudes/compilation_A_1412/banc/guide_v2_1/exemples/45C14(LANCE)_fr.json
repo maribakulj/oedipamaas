@@ -1,0 +1,108 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d20ab9c4",
+    "notation": "45C14(LANCE)",
+    "langue": "fr"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "armes à manche et d'hast",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« helved weapons, polearms » : deux termes, comme en français ; aucun mot-clé ne garde un seul des termes (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "d'hast",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "armes à manche et armes d'hast",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« polearms » : le second terme a sa tête, « armes »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "armes à manche et d'hast : lance",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "45C14(...)",
+          "citation": "« armes à manche et d'hast (avec NOM) » : « lance » remplit la place du nom, une espèce de ces armes"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une lance, arme à manche ou arme d'hast",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:arme_à_manche",
+                "lex:arme_d_hast"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "armes à manche et d'hast"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:lance",
+            "marque": "difference",
+            "mots": "lance"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([type(v(x), 'arme_à_manche'), type(v(x), arme_d_hast)]), type(v(x), lance)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "La tête « armes » est élidée dans le second terme : D13, précision tete_elidee. Dans une union, chaque terme est un seul type, composé s'il a plusieurs mots (5.2). « lance » est un type de plus sur le même référent (4.3, 5.13). Pas de D8 : la notation n'a pas de suffixe."
+}

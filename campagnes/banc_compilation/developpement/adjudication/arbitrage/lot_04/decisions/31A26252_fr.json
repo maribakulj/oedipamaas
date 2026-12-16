@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A26252",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d7155901.json",
+    "empreinte": "72c2000dada593cd70f7f6a48cd4cec97e81abefddeee8713803011c74182c33"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d7155901/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d7155901/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e9 « arrière » : sorte concept",
+      "valeur_Y": "e9 « arrière » : sorte individu",
+      "valeur_premiere": "« arrière » : sorte individu",
+      "decision": "point de sorte : « arrière », sorte individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« l'autre jambe tenue courbée à l'arrière » : un lieu nommé au singulier, vers lequel va la jambe"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne individu à une chose nommée au singulier, concept à ce qui n'est pas figuré (l'aspect d'un thème, le contenu d'une parole) ; « l'arrière » n'est ni l'un ni l'autre.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première n'écrivait pas de figure héritée : la relation « sur » partait de l'état « debout » (R-3). Les deux fiches s'accordent sur une figure héritée ; l'accord est contraire à R-3, née après lui : il n'est pas rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/d7155901.json",
+  "regles_creees": []
+}

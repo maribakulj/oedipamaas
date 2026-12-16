@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "099410ac",
+  "notation": "71C2151",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Isaac, walking in the fields, meets Rebekah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« meets » : un verbe dont le sujet et l'objet sont des figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C215",
+   "mots": "the return journey and arrival in Canaan",
+   "description": "le voyage de retour et l'arrivée en Canaan, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Isaac, qui se promène dans les champs, rencontre Rébecca",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ISAAC",
+      "marque": "difference",
+      "mots": "Isaac"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:walk",
+      "marque": "difference",
+      "mots": "walking"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Isaac, walking"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:field",
+      "marque": "difference",
+      "mots": "fields"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "in"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:meet",
+      "marque": "difference",
+      "mots": "meets"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Isaac"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "REBEKAH",
+      "marque": "non_distinctif",
+      "mots": "Rebekah"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "marque": "difference",
+      "mots": "meets Rebekah"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e8"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(i), ['ISAAC']), evenement(v(w), walk), role(v(w), agent, v(i)), type(v(f), field), relation(v(i), in, v(f)), evenement(v(e), meet), role(v(e), agent, v(i)), nom(v(r), ['REBEKAH']), role(v(e), patient, v(r)), distincts(v(i), v(r))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un D2 (meets) ; « walking » n'a qu'une figure. « in the fields » : relation de la figure vers le lieu (R-3). L'objet direct est patient (R-7). Rébecca est dans le parent (« (Eliezer and Rebekah) ») : non distinctive ; pas de sœur."
+}

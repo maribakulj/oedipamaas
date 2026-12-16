@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9349db25",
+  "notation": "32A11",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "32A1",
+   "mots": "les quatre tempéraments; 'Complessione' (Ripa)",
+   "description": "l'ensemble des quatre tempéraments et le renvoi à Ripa"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le tempérament colérique (par exemple sa personnification)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tempérament_colérique",
+      "marque": "difference",
+      "mots": "tempérament colérique"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), 'tempérament_colérique')"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur. Un seul type composé : les mots-clés donnent « tempérament colérique » entier (5.2). Le tempérament est dans le parent, mais le type composé ne l'est pas : différence. La sorte (individu) d'une notion figurée par une allégorie est un choix que le guide ne règle pas."
+}

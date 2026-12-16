@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I425",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/5bf4ccdf.json",
+  "empreinte": "7315935321077eb27176e97c842b0f00294e8818f80547b3234317cca1949ca2"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/5bf4ccdf/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/5bf4ccdf/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "« symbols » : difference",
+   "valeur_Y": "« symbols » : non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« the four symbols of the evangelists »",
+     "notation": "11I42"
+    }
+   ],
+   "motif": "Le parent dit les quatre symboles des évangélistes : il implique le référent « symbols » (§ 6, un parent suffit). Seul « anthropomorphic » distingue la notation.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/5bf4ccdf.json",
+ "regles_creees": []
+}

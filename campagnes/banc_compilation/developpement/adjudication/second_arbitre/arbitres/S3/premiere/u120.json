@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b5c4c3f2",
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92C591",
+   "mots": "vierge(s) vouée(s) à la chasteté",
+   "description": "la Vestale comme vierge vouée à la chasteté, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une Vestale enterrée vivante pour des relations charnelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:vestale",
+      "marque": "non_distinctif",
+      "mots": "Vestale"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:enterrer_vivant",
+      "marque": "difference",
+      "mots": "enterrée vivante"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Vestale enterrée"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:relation_charnelle",
+      "marque": "difference",
+      "mots": "relations charnelles"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:pour",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(v), vestale), evenement(v(e), enterrer_vivant), role(v(e), patient, v(v)), type(v(r), relation_charnelle), relation(v(e), pour, v(r))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : le passif n'a qu'une figure, l'agent n'est pas nommé. « enterrée vivante » : un seul type, le mot-clé « enterrer vivant » le donnant entier (5.2) ; « relations charnelles » aussi, l'autre langue le disant d'un mot (« fornication »). Cause introduite par « pour » : concept (R-25), relation de l'événement (R-42). La Vestale vient du parent : non distinctive."
+}

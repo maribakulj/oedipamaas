@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6202f0ee",
+  "notation": "31AA2363",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "couché sur un flanc, étendu",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux participes d'état d'une même figure, coordonnés par la virgule"
+    },
+    {
+     "source": "parent",
+     "citation": "« figure couchée - AA - figure féminine » : une seule figure",
+     "notation": "31AA236"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure féminine couchée sur un flanc, étendue",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "marque": "non_distinctif",
+      "mots": "figure"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin",
+      "marque": "non_distinctif",
+      "mots": "féminine"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "marque": "non_distinctif",
+      "mots": "couché"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "marque": "non_distinctif",
+      "mots": "flanc"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "sur"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "marque": "non_distinctif",
+      "mots": "étendu"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(f), figure), propriete(v(f), 'féminin'), propriete(v(f), 'couché'), type(v(l), flanc), relation(v(f), sur, v(l)), propriete(v(f), 'étendu')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "une figure couchée sur un flanc ou une figure étendue (un seul état suffit)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "des participes d'état d'une même figure, non des groupes nominaux : l'énumération est exclue (R-9)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées : la base vient de 31A2363, la figure féminine de 31AA236, qui fait de la figure la couchée ; tout est non distinctif (§ 6). Les états s'écrivent en propriétés de la figure, non en une conjonction de types (3.12 vise des noms). Le flanc n'est relié à la figure que par « sur » : l'appartenance n'est pas dite (5.8)."
+}

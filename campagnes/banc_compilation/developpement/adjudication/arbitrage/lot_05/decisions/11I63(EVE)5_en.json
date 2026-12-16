@@ -1,0 +1,69 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I63(EVE)5",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/6e99cd0f.json",
+    "empreinte": "859e22e0d77b344f063dab0569db23480b05395ad46e49115bd61ba960a7c8b9"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/6e99cd0f/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/6e99cd0f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c3.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "variante_alternative (alternative_explicite)",
+      "valeur_premiere": "enumeration",
+      "decision": "enumeration",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« legendary/historical » : un « / », non un « or »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« history », « legend » : des mots dérivés, qui ne comptent pas (3.2)"
+        }
+      ],
+      "motif": "Même Φ (une union). Le départage du 3.2 donne la fonction : « / » n'y est pas « or », et aucune autre source ne montre des synonymes ; c'est une énumération (R-11).",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Old Testament » : type lex:testament et propriété lex:old ; contexte lex:context + biblical",
+      "valeur_Y": "« Old Testament » : nom OLD TESTAMENT ; contexte en un type lex:biblical_context",
+      "valeur_premiere": "type lex:old_testament ; exclusion portant sur Eve",
+      "decision": "écriture de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Ancien Testament », « contexte biblique » : plusieurs mots"
+        }
+      ],
+      "motif": "Le 5.3 le dit : un nom commun à majuscule est un type, non un nom ; Y écrit « Old Testament » comme un nom. Y écrit aussi « biblical context » en un seul type sans source (5.2 : sinon, il se décompose).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait un D13 (R-26) et écrivait « Old Testament » en un seul type : l'accord de X et de Y sans D13 n'est pas rouvert (O-10), et aucune source ne donne « Old Testament » d'un seul mot (5.2)."
+  },
+  "fiche_adjugee": "adjugees/6e99cd0f.json",
+  "regles_creees": []
+}

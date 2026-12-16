@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71G",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/d532922d.json",
+    "empreinte": "d3175f372aa314d38abde5d12094a54466df803ee802746a265a94edef042ea7"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/d532922d/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/d532922d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D4 possession_parente « story of Saul »",
+      "valeur_Y": "aucune construction (« story of » lu comme le préfixe de gabarit)",
+      "valeur_premiere": "D4 possession_parente « story of Saul »",
+      "decision": "Un D4 « story of Saul » : « of » suivi d'une figure après un nom qui n'est pas un nom d'action.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "story of Saul"
+        }
+      ],
+      "motif": "La liste fermée du 2.1 (D4) et le 3.7 donnent la construction ; le 2.1 n'en exempte que le préfixe entre parenthèses « (story of) » et le générique qui reprend X, et « story of » n'est ici ni entre parenthèses ni un générique. Y oublie un déclencheur (§ 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "possession littérale : référent concept lex:story, relation lex:of vers Saül, distincts (representable_equivalente)",
+      "valeur_Y": "le seul référent nommé SAUL (representable_equivalente)",
+      "valeur_premiere": "theme (sujet Saül ; aspect : l'histoire et la relation of), L1, non_representable",
+      "decision": "Φ de la lecture première : Saül, et un theme dont il est le sujet et dont l'histoire et la relation of sont l'aspect (L1, non_representable).",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "Saul chosen as king (1 Samuel 9-12)",
+          "notation": "71G1"
+        },
+        {
+          "source": "enfants",
+          "citation": "further achievements of Saul",
+          "notation": "71G4"
+        },
+        {
+          "source": "libelle",
+          "citation": "story of Saul"
+        }
+      ],
+      "motif": "Une image de l'enfant 71G1 ou 71G4 relève de la notation sans montrer un objet « histoire » distinct de Saül : la lecture littérale de X est trop étroite (8.2), et la lecture theme couvre ces enfants. Y retire le mot « story », que le libellé dit (5.1) et qu'aucun texte n'exempte hors parenthèses. « story » est un mot de rubrique du 4.9. (règle A2-1, proposée)",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d532922d.json"
+}

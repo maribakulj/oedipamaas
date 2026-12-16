@@ -1,0 +1,3 @@
+#!/bin/bash
+# enveloppe de swipl : ajoute --stack-limit=3g (nécessaire avec le K Iconclass, comme pour le codage) ; n'a aucun autre effet
+exec /usr/bin/swipl --stack-limit=3g "$@"

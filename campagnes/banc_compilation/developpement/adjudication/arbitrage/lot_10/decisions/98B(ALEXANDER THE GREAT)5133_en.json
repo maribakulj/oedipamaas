@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(ALEXANDER THE GREAT)5133",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/57f69b37.json",
+  "empreinte": "f12031cbdf6cdaadbb60f40825bda55807415bfcfd3b4e607fe9154a2387d76f"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/57f69b37/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/57f69b37/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D8 (subdivision, nom_repete) sur le libellé entier",
+   "valeur_Y": "pas de D8",
+   "valeur_premiere": "le D8, nom_repete",
+   "decision": "le D8, précision nom_repete",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ALEXANDER THE GREAT)5133 : un suffixe après la parenthèse"
+    }
+   ],
+   "motif": "Le D8 se déclenche sur la forme de la notation : Racine(NOM)Suffixe, avec un suffixe après la parenthèse (2.1). 98B(ALEXANDER THE GREAT)5133 a cette forme, et le libellé nomme la personne (« Alexander ») : nom_repete.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/57f69b37.json",
+ "regles_creees": []
+}

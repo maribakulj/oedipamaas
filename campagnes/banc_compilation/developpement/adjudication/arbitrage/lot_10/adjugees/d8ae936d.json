@@ -1,0 +1,92 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8ae936d",
+  "notation": "92E55",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité : « 'Eolo' (Ripa) » (3.10)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Ripa »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Éole, gardien des vents",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AEOLUS",
+       "EOLO"
+      ],
+      "marque": "difference",
+      "mots": "Aeolus"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:guardian",
+      "marque": "difference",
+      "mots": "guardian"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:wind",
+      "marque": "difference",
+      "mots": "winds"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['AEOLUS', 'EOLO']), type(v(x1), guardian), type(v(x2), wind), relation(v(x1), of, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (story of) » : préfixe, ni construction ni élément. « 'Eolo' » : variante de nom citée par Ripa, deuxième clé ; « (Ripa) » : renvoi, hors de Φ. « guardian of the winds » : « of » suivi d'une chose, pas de D4 ; les vents ne sont pas des figures dans le parent « gods of the winds »."
+}

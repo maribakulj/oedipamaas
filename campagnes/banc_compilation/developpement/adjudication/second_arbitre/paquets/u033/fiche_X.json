@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "44c59746",
+  "notation": "47F",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "before and after",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux prépositions de temps coordonnées, de complément commun « production »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« avant et après la production »"
+    },
+    {
+     "source": "enfants",
+     "citation": "« planning, designing ~ production » : un enfant pour l'avant",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« sorting, packing of products » : un enfant pour l'après",
+     "notation": "47F2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "ce qui précède ou suit la production",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:before_production",
+        "lex:after_production"
+       ]
+      },
+      "mots": "before and after production",
+      "id": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), before_production), type(v(e1), after_production)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« before and after » : deux prépositions de temps coordonnées autour d'un complément commun ; énumération (les enfants couvrent l'avant et l'après séparément). Le sujet de « before / after » n'est pas dit : j'écris l'union de deux termes composés (5.2), faute de mieux ; le guide ne traite pas ce cas."
+}

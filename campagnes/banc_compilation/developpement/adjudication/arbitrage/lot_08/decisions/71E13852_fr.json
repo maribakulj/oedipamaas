@@ -1,0 +1,130 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E13852",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/22847b7f.json",
+    "empreinte": "c40dc0742f574201dc3ea5487c3f0b30522c32f34f540b94ec988f662f706478"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/22847b7f/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/22847b7f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aucun lien entre les événements (ni « alors », ni « quand »)",
+      "valeur_Y": "un élément autre pour « quand » ; « alors » non écrit",
+      "valeur_premiere": "deux éléments autre : la succession (« alors ») et la condition temporelle (« quand »)",
+      "decision": "deux éléments autre, pour « alors » et pour « quand »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« qui se remplit alors de la gloire » ; « (quand la nuée s'élève les Israélites lèvent le camp) »"
+        }
+      ],
+      "motif": "R-31 : un lien entre deux événements figurés, ni rôle ni lieu (la succession « puis », « then »), s'écrit par un élément autre ; X omet les deux, Y omet « alors ».",
+      "regles": [
+        "R-31"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (autre)",
+      "valeur_premiere": "non_representable (autre)",
+      "decision": "non_representable",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« alors » ; « quand »"
+        }
+      ],
+      "motif": "Conséquence de l1.phi : les éléments autre rendent la lecture non représentable (7.2).",
+      "regles": [
+        "R-31"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « gloire » de sorte individu",
+      "valeur_Y": "point de sorte : « gloire » de sorte concept",
+      "valeur_premiere": "« gloire » de sorte individu",
+      "decision": "point de sorte : sorte individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« de la gloire du Seigneur » : nom au singulier, sans marque de non-figuration"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque du libellé, un référent nommé au singulier est individu.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "lemmes lex:remplir, lex:élever",
+      "valeur_Y": "lemmes lex:se_remplir, lex:s_élever",
+      "valeur_premiere": "lex:se_remplir, lex:s_élever",
+      "decision": "lemmes pronominaux : lex:se_remplir, lex:s_élever",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Même lecture. Règle A8-7 : un verbe pronominal garde son pronom au lemme (5.2 : une locution verbale garde ses mots).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Israélites : type lex:israélite",
+      "valeur_Y": "Israélites : type lex:israélite",
+      "valeur_premiere": "Israélites : nom ISRAELITES",
+      "decision": "un nom de groupe, clé ISRAELITES",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les Israélites » : majuscule, article défini"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the Israelites » : majuscule, article défini"
+        }
+      ],
+      "motif": "Accord rouvert (O-9) contre la lettre du 5.3 : un groupe que le libellé et l'autre langue écrivent avec une majuscule et sans article indéfini est un nom.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait à la gloire le rôle instrument (« se remplit de ») ; X et Y s'accordent sur theme : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/22847b7f.json",
+  "regles_creees": []
+}

@@ -1,0 +1,28 @@
+{
+  "id": "e26fa5fe",
+  "notation": "11Q7441",
+  "langue": "fr",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "offices nocturnes, vigiles ou matines",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:office_nocturne, lex:vigile, lex:matines) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:office_nocturne",
+          "lex:vigile",
+          "lex:matines"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes (lex:office_nocturne, lex:vigile, lex:matines) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

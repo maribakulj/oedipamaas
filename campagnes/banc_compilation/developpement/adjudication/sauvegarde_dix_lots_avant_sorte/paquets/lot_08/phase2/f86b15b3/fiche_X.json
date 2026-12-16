@@ -1,0 +1,92 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f86b15b3",
+  "notation": "98C(SPARTAN WOMEN)4",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "aggressive relationships of the women of Sparta",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98C(SPARTAN WOMEN)4 : un nom entre parenthèses suivi du suffixe 4 ; le libellé nomme les femmes de Sparte"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) the women of Sparta »",
+     "notation": "98C(SPARTAN WOMEN)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les relations agressives des femmes de Sparte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "the women of Sparta",
+      "sorte": "entite",
+      "nom": [
+       "SPARTAN WOMEN",
+       "WOMEN OF SPARTA"
+      ]
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "relationships",
+      "predicat": "lex:relationship"
+     },
+     {
+      "nature": "propriete",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "aggressive",
+      "porte_sur": "e2",
+      "propriete": "lex:aggressive"
+     },
+     {
+      "nature": "role",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "relationships of the women of Sparta",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SPARTAN WOMEN', 'WOMEN OF SPARTA']), evenement(v(e1), relationship), propriete(v(e1), aggressive), role(v(e1), agent, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Les femmes de Sparte sont un groupe nommé par la notation (5.3) : un référent entite, clés SPARTAN WOMEN puis WOMEN OF SPARTA ; « of Sparta » est donc dans le nom, pas de relation. « relationships » pris comme nom d'état (événement, 4.9), pas de D4 : doute ; rôle agent (choix). Le groupe est dans le parent."
+}

@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "57969c0e",
+  "notation": "11H(BERNARDINO)33",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Bernardin de Sienne, frère franciscain; attributs possibles : livre, tablette (disque) avec le monogramme I.H.S., trois mitres à ses pieds - renonçant aux biens terrestres, vie ascétique du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BERNARDINO)33 : un nom entre parenthèses suivi du suffixe 33"
+    },
+    {
+     "source": "parent",
+     "citation": "« Bernardin de Sienne, frère franciscain; … - dévotion personnelle du saint » : le même gabarit",
+     "notation": "11H(BERNARDINO)3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "renonçant aux biens terrestres, vie ascétique",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« renouncing worldly goods, ascetic life » : deux termes, comme en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« ascète », « ermite », « renoncer à » : aucun ne donne un seul terme entier (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bernardin de Sienne, frère franciscain, saint : il renonce aux biens terrestres, ou : sa vie ascétique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BERNARDINO",
+       "BERNARDIN"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Bernardin"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:frère",
+      "marque": "non_distinctif",
+      "mots": "frère"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:franciscain",
+      "marque": "non_distinctif",
+      "mots": "franciscain"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SIENNE",
+      "marque": "non_distinctif",
+      "mots": "Sienne"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "de Sienne"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:renoncer_aux_biens_terrestres",
+        "lex:vie_ascétique"
+       ]
+      },
+      "marque": "difference",
+      "mots": "renonçant aux biens terrestres, vie ascétique"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "du saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "livre, tablette (disque) avec le monogramme I.H.S., trois mitres à ses pieds",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BERNARDINO', 'BERNARDIN']), type(v(e1), 'frère'), propriete(v(e2), franciscain), nom(v(e4), ['SIENNE']), relation(v(e1), de, v(e4)), type(v(e1), saint), ou([evenement(v(e7), renoncer_aux_biens_terrestres), evenement(v(e7), 'vie_ascétique')]), role(v(e7), patient, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 + D1 (deux aspects, dont le premier est une forme verbale : terme de plusieurs mots, un seul type dans l'union, 5.2). Attributs facultatifs (5.9). « du saint » reprend la figure (4.9). Doute : « frère franciscain » décomposé (aucune source n'en fait un mot) ; « fr » : « frère » n'est qu'un type."
+}

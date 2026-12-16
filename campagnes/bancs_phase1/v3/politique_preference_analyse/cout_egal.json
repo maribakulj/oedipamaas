@@ -1,0 +1,2278 @@
+[
+ {
+  "id": "co-014",
+  "n": 0,
+  "langue": "en",
+  "reference": "par_contexte",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_18",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "grave",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "103455033",
+    "nh_noyau": 0,
+    "nh_rang_min": 0,
+    "delta_L": 0,
+    "hf_noyau": [],
+    "hf_rang_min": []
+   }
+  ]
+ },
+ {
+  "id": "co-016",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 6,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_10",
+    "atome": "type(v(e_1_4),child)",
+    "w": "girl",
+    "kind": "chemin",
+    "s0_noyau": "109992837",
+    "s0_rang_min": "109992837",
+    "nh_noyau": 2,
+    "nh_rang_min": 2,
+    "delta_L": 0,
+    "hf_noyau": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ],
+    "hf_rang_min": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-016",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 6,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_3",
+    "atome": "type(v(e_1_4),child)",
+    "w": "girl",
+    "kind": "chemin",
+    "s0_noyau": "109992837",
+    "s0_rang_min": "109992837",
+    "nh_noyau": 2,
+    "nh_rang_min": 2,
+    "delta_L": 0,
+    "hf_noyau": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ],
+    "hf_rang_min": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-016",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 6,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_3_10",
+    "atome": "type(v(e_1_4),child)",
+    "w": "girl",
+    "kind": "chemin",
+    "s0_noyau": "109992837",
+    "s0_rang_min": "109992837",
+    "nh_noyau": 2,
+    "nh_rang_min": 2,
+    "delta_L": 0,
+    "hf_noyau": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ],
+    "hf_rang_min": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-016",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 6,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_10",
+    "atome": "type(v(e_1_4),child)",
+    "w": "girl",
+    "kind": "chemin",
+    "s0_noyau": "109992837",
+    "s0_rang_min": "109992837",
+    "nh_noyau": 2,
+    "nh_rang_min": 2,
+    "delta_L": 0,
+    "hf_noyau": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ],
+    "hf_rang_min": [
+     "inclus(109992837,110084043)",
+     "inclus(110084043,109918248)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-020",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "co-022",
+  "n": 0,
+  "langue": "en",
+  "reference": "ecartee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 2,
+  "hyps_total_rang_min": 2,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "dc-017",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 0,
+  "hyps_total_rang_min": 0,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "dc-017",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 0,
+  "hyps_total_rang_min": 0,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "dc-017",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 0,
+  "hyps_total_rang_min": 0,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "dc-017",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 0,
+  "hyps_total_rang_min": 0,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "ep-003",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "ep-016",
+  "n": 6,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 5,
+  "hyps_total_rang_min": 5,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "ep-018",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 7,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "ee-023",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "v_3_14",
+    "atome": "evenement(v(v_1_3),give)",
+    "w": "hand",
+    "kind": "chemin",
+    "s0_noyau": "202230772",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 0,
+    "nh_rang_min": 0,
+    "delta_L": 0,
+    "hf_noyau": [],
+    "hf_rang_min": []
+   }
+  ]
+ },
+ {
+  "id": "ee-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "v_2_20",
+    "atome": "evenement(v(v_1_3),give)",
+    "w": "hand",
+    "kind": "chemin",
+    "s0_noyau": "202230772",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 0,
+    "nh_rang_min": 0,
+    "delta_L": 0,
+    "hf_noyau": [],
+    "hf_rang_min": []
+   }
+  ]
+ },
+ {
+  "id": "ee-023",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "v_2_18",
+    "atome": "evenement(v(v_1_3),give)",
+    "w": "hand",
+    "kind": "chemin",
+    "s0_noyau": "202230772",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 0,
+    "nh_rang_min": 0,
+    "delta_L": 0,
+    "hf_noyau": [],
+    "hf_rang_min": []
+   }
+  ]
+ },
+ {
+  "id": "mn-006",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 5,
+  "hyps_total_rang_min": 5,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "mn-020",
+  "n": 0,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "mn-023",
+  "n": 1,
+  "langue": "en",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 5,
+  "hyps_total_rang_min": 5,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "mn-023",
+  "n": 2,
+  "langue": "en",
+  "reference": "non_certifiee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 5,
+  "hyps_total_rang_min": 5,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-010",
+  "n": 1,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 2,
+  "hyps_total_rang_min": 2,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-014",
+  "n": "base",
+  "langue": "en",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-014",
+  "n": 2,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-014",
+  "n": 3,
+  "langue": "en",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-014",
+  "n": 5,
+  "langue": "en",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "rq-014",
+  "n": 6,
+  "langue": "en",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 3,
+  "hyps_total_rang_min": 3,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "sa-015",
+  "n": "base",
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 7,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "sa-015",
+  "n": 2,
+  "langue": "en",
+  "reference": "ecartee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 7,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "sa-015",
+  "n": 4,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 7,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "sa-015",
+  "n": 5,
+  "langue": "en",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": false,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 7,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": []
+ },
+ {
+  "id": "co-014",
+  "n": "base",
+  "langue": "fr",
+  "reference": "par_contexte",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_2",
+    "atome": "type(v(e_1_1),angel)",
+    "w": "ange",
+    "kind": "chemin",
+    "s0_noyau": "109197660",
+    "s0_rang_min": "109538915",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,ange,109197660)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,ange,109538915)"
+    ]
+   },
+   {
+    "o": "e_2_20",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "tombe",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "102921884",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,tombe,103455033)"
+    ],
+    "hf_rang_min": [
+     "inclus(102921884,103455033)",
+     "sens(fr,n,tombe,102921884)"
+    ]
+   },
+   {
+    "o": "v_3_10",
+    "atome": "evenement(v(v_1_2),watch)",
+    "w": "veiller",
+    "kind": "chemin",
+    "s0_noyau": "202128653",
+    "s0_rang_min": "202455407",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,veiller,202128653)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,veiller,202455407)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_6",
+    "atome": "type(v(e_1_1),angel)",
+    "w": "ange",
+    "kind": "chemin",
+    "s0_noyau": "109197660",
+    "s0_rang_min": "109538915",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,ange,109197660)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,ange,109538915)"
+    ]
+   },
+   {
+    "o": "e_2_20",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "tombe",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "102921884",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,tombe,103455033)"
+    ],
+    "hf_rang_min": [
+     "inclus(102921884,103455033)",
+     "sens(fr,n,tombe,102921884)"
+    ]
+   },
+   {
+    "o": "v_3_18",
+    "atome": "evenement(v(v_1_2),watch)",
+    "w": "veiller",
+    "kind": "chemin",
+    "s0_noyau": "202128653",
+    "s0_rang_min": "202455407",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,veiller,202128653)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,veiller,202455407)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 3,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_28",
+    "atome": "type(v(e_1_1),angel)",
+    "w": "ange",
+    "kind": "chemin",
+    "s0_noyau": "109197660",
+    "s0_rang_min": "109538915",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,ange,109197660)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,ange,109538915)"
+    ]
+   },
+   {
+    "o": "e_2_33",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "tombe",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "102921884",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,tombe,103455033)"
+    ],
+    "hf_rang_min": [
+     "inclus(102921884,103455033)",
+     "sens(fr,n,tombe,102921884)"
+    ]
+   },
+   {
+    "o": "v_2_30",
+    "atome": "evenement(v(v_1_2),watch)",
+    "w": "veiller",
+    "kind": "chemin",
+    "s0_noyau": "202128653",
+    "s0_rang_min": "202455407",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,veiller,202128653)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,veiller,202455407)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 4,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_2",
+    "atome": "type(v(e_1_1),angel)",
+    "w": "ange",
+    "kind": "chemin",
+    "s0_noyau": "109197660",
+    "s0_rang_min": "109538915",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,ange,109197660)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,ange,109538915)"
+    ]
+   },
+   {
+    "o": "e_2_20",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "tombe",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "102921884",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,tombe,103455033)"
+    ],
+    "hf_rang_min": [
+     "inclus(102921884,103455033)",
+     "sens(fr,n,tombe,102921884)"
+    ]
+   },
+   {
+    "o": "v_3_10",
+    "atome": "evenement(v(v_1_2),watch)",
+    "w": "veiller",
+    "kind": "chemin",
+    "s0_noyau": "202128653",
+    "s0_rang_min": "202455407",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,veiller,202128653)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,veiller,202455407)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 5,
+  "langue": "fr",
+  "reference": "par_contexte",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_2",
+    "atome": "type(v(e_1_1),angel)",
+    "w": "ange",
+    "kind": "chemin",
+    "s0_noyau": "109197660",
+    "s0_rang_min": "109538915",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,ange,109197660)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,ange,109538915)"
+    ]
+   },
+   {
+    "o": "e_2_26",
+    "atome": "type(v(e_1_5),tomb)",
+    "w": "tombe",
+    "kind": "chemin",
+    "s0_noyau": "103455033",
+    "s0_rang_min": "102921884",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,tombe,103455033)"
+    ],
+    "hf_rang_min": [
+     "inclus(102921884,103455033)",
+     "sens(fr,n,tombe,102921884)"
+    ]
+   },
+   {
+    "o": "v_3_10",
+    "atome": "evenement(v(v_1_2),watch)",
+    "w": "veiller",
+    "kind": "chemin",
+    "s0_noyau": "202128653",
+    "s0_rang_min": "202455407",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,veiller,202128653)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,veiller,202455407)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "dc-022",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_7",
+    "atome": "type(v(e_1_2),'young man')",
+    "w": "homme",
+    "kind": "chemin",
+    "s0_noyau": "109871364",
+    "s0_rang_min": "109871364",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,homme,109871364)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,homme,109871364)"
+    ]
+   },
+   {
+    "o": "e_2_11",
+    "atome": "type(v(e_1_5),apple)",
+    "w": "pomme",
+    "kind": "chemin",
+    "s0_noyau": "107739125",
+    "s0_rang_min": "107739125",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,pomme,107739125)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,pomme,107739125)"
+    ]
+   },
+   {
+    "o": "e_2_15",
+    "atome": "type(v(e_1_8),girl)",
+    "w": "fille",
+    "kind": "chemin",
+    "s0_noyau": "109992837",
+    "s0_rang_min": "109992837",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,fille,109992837)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,fille,109992837)"
+    ]
+   },
+   {
+    "o": "v_2_9",
+    "atome": "evenement(v(v_1_3),give)",
+    "w": "donner",
+    "kind": "chemin",
+    "s0_noyau": "200108604",
+    "s0_rang_min": "202296153",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,donner,200108604)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,donner,202296153)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ep-002",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_9",
+    "atome": "type(v(e_1_3),'sailing vessel')",
+    "w": "voilier",
+    "kind": "chemin",
+    "s0_noyau": "104128837",
+    "s0_rang_min": "104128499",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,voilier,104128837)"
+    ],
+    "hf_rang_min": [
+     "inclus(104128499,104128837)",
+     "sens(fr,n,voilier,104128499)"
+    ]
+   },
+   {
+    "o": "e_2_6",
+    "atome": "type(v(e_1_6),lightning)",
+    "w": "foudre",
+    "kind": "chemin",
+    "s0_noyau": "107412993",
+    "s0_rang_min": "111475279",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,foudre,107412993)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,foudre,111475279)"
+    ]
+   },
+   {
+    "o": "v_2_7",
+    "atome": "evenement(v(v_1_4),strike)",
+    "w": "frapper",
+    "kind": "chemin",
+    "s0_noyau": "201123887",
+    "s0_rang_min": "202286687",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,frapper,201123887)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,frapper,202286687)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ep-002",
+  "n": 5,
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": false,
+  "plus_cher_quelque_part": true,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 7,
+  "tous_plausibles_RG3": false,
+  "detail": [
+   {
+    "o": "e_2_14",
+    "atome": "type(v(e_1_3),'sailing vessel')",
+    "w": "voilier",
+    "kind": "chemin",
+    "s0_noyau": "104128837",
+    "s0_rang_min": "104128499",
+    "nh_noyau": 1,
+    "nh_rang_min": 2,
+    "delta_L": 1,
+    "hf_noyau": [
+     "sens(fr,n,voilier,104128837)"
+    ],
+    "hf_rang_min": [
+     "inclus(104128499,104128837)",
+     "sens(fr,n,voilier,104128499)"
+    ]
+   },
+   {
+    "o": "e_2_18",
+    "atome": "type(v(e_1_6),lightning)",
+    "w": "foudre",
+    "kind": "chemin",
+    "s0_noyau": "107412993",
+    "s0_rang_min": "111475279",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,foudre,107412993)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,foudre,111475279)"
+    ]
+   },
+   {
+    "o": "v_2_15",
+    "atome": "evenement(v(v_1_4),strike)",
+    "w": "frapper",
+    "kind": "chemin",
+    "s0_noyau": "201123887",
+    "s0_rang_min": "202286687",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,frapper,201123887)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,frapper,202286687)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ep-018",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie_sous_hypotheses",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   1
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 10,
+  "hyps_total_rang_min": 10,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_11",
+    "atome": "type(v(e_1_6),sacrifice)",
+    "w": "sacrifice",
+    "kind": "chemin",
+    "s0_noyau": "100130846",
+    "s0_rang_min": "100205891",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,sacrifice,100130846)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,sacrifice,100205891)"
+    ]
+   },
+   {
+    "o": "v_3_9",
+    "atome": "evenement(v(v_1_4),offer)",
+    "w": "offrir",
+    "kind": "chemin",
+    "s0_noyau": "200706557",
+    "s0_rang_min": "202296726",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,offrir,200706557)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,offrir,202296726)"
+    ]
+   },
+   {
+    "o": "v_2_7",
+    "atome": "evenement(v(v_1_9),slay)",
+    "w": "tuer",
+    "kind": "chemin",
+    "s0_noyau": "202482425",
+    "s0_rang_min": "202482425",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,tuer,202482425)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,tuer,202482425)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ee-014",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 6,
+  "hyps_total_rang_min": 6,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_9",
+    "atome": "type(v(e_1_1),mason)",
+    "w": "maçon",
+    "kind": "chemin",
+    "s0_noyau": "110111144",
+    "s0_rang_min": "110297531",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,maçon,110111144)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,maçon,110297531)"
+    ]
+   },
+   {
+    "o": "e_2_3",
+    "atome": "type(v(e_1_4),tower)",
+    "w": "tour",
+    "kind": "chemin",
+    "s0_noyau": "104460130",
+    "s0_rang_min": "104460130",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,tour,104460130)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,tour,104460130)"
+    ]
+   },
+   {
+    "o": "v_2_5",
+    "atome": "evenement(v(v_1_2),build)",
+    "w": "bâtir",
+    "kind": "chemin",
+    "s0_noyau": "200226882",
+    "s0_rang_min": "201654628",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,bâtir,200226882)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,bâtir,201654628)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": "base",
+  "langue": "fr",
+  "reference": "non_certifiee",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0,
+   2
+  ],
+  "nb_preuves_emises": 3,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_8",
+    "atome": "type(v(e_1_2),lady)",
+    "w": "dame",
+    "kind": "chemin",
+    "s0_noyau": "109989290",
+    "s0_rang_min": "110243137",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,dame,109989290)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,dame,110243137)"
+    ]
+   },
+   {
+    "o": "e_3_11",
+    "atome": "type(v(e_1_5),ring)",
+    "w": "bague",
+    "kind": "chemin",
+    "s0_noyau": "102785191",
+    "s0_rang_min": "104981658",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bague,102785191)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bague,104981658)"
+    ]
+   },
+   {
+    "o": "e_2_2",
+    "atome": "type(v(e_1_8),knight)",
+    "w": "chevalier",
+    "kind": "chemin",
+    "s0_noyau": "103624767",
+    "s0_rang_min": "110238375",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,chevalier,103624767)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,chevalier,110238375)"
+    ]
+   },
+   {
+    "o": "v_3_9",
+    "atome": "evenement(v(v_1_3),hand)",
+    "w": "remettre",
+    "kind": "chemin",
+    "s0_noyau": "202000133",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,remettre,202000133)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,remettre,202230772)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_17",
+    "atome": "type(v(e_1_2),lady)",
+    "w": "dame",
+    "kind": "chemin",
+    "s0_noyau": "109989290",
+    "s0_rang_min": "110243137",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,dame,109989290)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,dame,110243137)"
+    ]
+   },
+   {
+    "o": "e_2_21",
+    "atome": "type(v(e_1_5),ring)",
+    "w": "bague",
+    "kind": "chemin",
+    "s0_noyau": "102785191",
+    "s0_rang_min": "104981658",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bague,102785191)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bague,104981658)"
+    ]
+   },
+   {
+    "o": "e_2_2",
+    "atome": "type(v(e_1_8),knight)",
+    "w": "chevalier",
+    "kind": "chemin",
+    "s0_noyau": "103624767",
+    "s0_rang_min": "110238375",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,chevalier,103624767)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,chevalier,110238375)"
+    ]
+   },
+   {
+    "o": "v_2_19",
+    "atome": "evenement(v(v_1_3),hand)",
+    "w": "remettre",
+    "kind": "chemin",
+    "s0_noyau": "202000133",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,remettre,202000133)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,remettre,202230772)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 2,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_18",
+    "atome": "type(v(e_1_2),lady)",
+    "w": "dame",
+    "kind": "chemin",
+    "s0_noyau": "109989290",
+    "s0_rang_min": "110243137",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,dame,109989290)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,dame,110243137)"
+    ]
+   },
+   {
+    "o": "e_2_22",
+    "atome": "type(v(e_1_5),ring)",
+    "w": "bague",
+    "kind": "chemin",
+    "s0_noyau": "102785191",
+    "s0_rang_min": "104981658",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bague,102785191)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bague,104981658)"
+    ]
+   },
+   {
+    "o": "e_2_2",
+    "atome": "type(v(e_1_8),knight)",
+    "w": "chevalier",
+    "kind": "chemin",
+    "s0_noyau": "103624767",
+    "s0_rang_min": "110238375",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,chevalier,103624767)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,chevalier,110238375)"
+    ]
+   },
+   {
+    "o": "v_2_20",
+    "atome": "evenement(v(v_1_3),hand)",
+    "w": "remettre",
+    "kind": "chemin",
+    "s0_noyau": "202000133",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,remettre,202000133)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,remettre,202230772)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 3,
+  "langue": "fr",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 2,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_11",
+    "atome": "type(v(e_1_2),lady)",
+    "w": "dame",
+    "kind": "chemin",
+    "s0_noyau": "109989290",
+    "s0_rang_min": "110243137",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,dame,109989290)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,dame,110243137)"
+    ]
+   },
+   {
+    "o": "e_3_16",
+    "atome": "type(v(e_1_5),ring)",
+    "w": "bague",
+    "kind": "chemin",
+    "s0_noyau": "102785191",
+    "s0_rang_min": "104981658",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bague,102785191)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bague,104981658)"
+    ]
+   },
+   {
+    "o": "e_2_2",
+    "atome": "type(v(e_1_8),knight)",
+    "w": "chevalier",
+    "kind": "chemin",
+    "s0_noyau": "103624767",
+    "s0_rang_min": "110238375",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,chevalier,103624767)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,chevalier,110238375)"
+    ]
+   },
+   {
+    "o": "v_3_14",
+    "atome": "evenement(v(v_1_3),hand)",
+    "w": "remettre",
+    "kind": "chemin",
+    "s0_noyau": "202000133",
+    "s0_rang_min": "202230772",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,remettre,202000133)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,remettre,202230772)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mn-022",
+  "n": 0,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 14,
+  "hyps_total_rang_min": 14,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_3_14",
+    "atome": "type(v(e_1_11),riverbank)",
+    "w": "rive",
+    "kind": "chemin",
+    "s0_noyau": "109415584",
+    "s0_rang_min": "109415584",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,rive,109415584)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,rive,109415584)"
+    ]
+   },
+   {
+    "o": "e_3_20",
+    "atome": "type(v(e_1_3),cow)",
+    "w": "vache",
+    "kind": "chemin",
+    "s0_noyau": "101887787",
+    "s0_rang_min": "102403454",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,vache,101887787)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,vache,102403454)"
+    ]
+   },
+   {
+    "o": "e_3_24",
+    "atome": "type(v(e_1_7),cow)",
+    "w": "vache",
+    "kind": "chemin",
+    "s0_noyau": "101887787",
+    "s0_rang_min": "102403454",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,vache,101887787)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,vache,102403454)"
+    ]
+   },
+   {
+    "o": "q_3_21",
+    "atome": "propriete(v(e_1_3),lean)",
+    "w": "maigre",
+    "kind": "chemin",
+    "s0_noyau": "300988232",
+    "s0_rang_min": "300988232",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,a,maigre,300988232)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,a,maigre,300988232)"
+    ]
+   },
+   {
+    "o": "v_3_22",
+    "atome": "evenement(v(v_1_4),devour)",
+    "w": "dévorer",
+    "kind": "chemin",
+    "s0_noyau": "201197014",
+    "s0_rang_min": "201197014",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,dévorer,201197014)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,dévorer,201197014)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "nr-009",
+  "n": 0,
+  "langue": "fr",
+  "reference": "inconnue",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 8,
+  "hyps_total_rang_min": 8,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_13",
+    "atome": "type(v(e_1_1),battle)",
+    "w": "bataille",
+    "kind": "chemin",
+    "s0_noyau": "100788973",
+    "s0_rang_min": "100953559",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bataille,100788973)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bataille,100953559)"
+    ]
+   },
+   {
+    "o": "e_3_10",
+    "atome": "type(v(e_1_2),scene)",
+    "w": "tableau",
+    "kind": "chemin",
+    "s0_noyau": "104144782",
+    "s0_rang_min": "108645963",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,tableau,104144782)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,tableau,108645963)"
+    ]
+   },
+   {
+    "o": "e_3_16",
+    "atome": "type(v(e_1_5),cavalry)",
+    "w": "cavalerie",
+    "kind": "chemin",
+    "s0_noyau": "108389710",
+    "s0_rang_min": "108397856",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,cavalerie,108389710)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,cavalerie,108397856)"
+    ]
+   },
+   {
+    "o": "e_3_14",
+    "atome": "type(v(e_1_6),charge)",
+    "w": "charge",
+    "kind": "chemin",
+    "s0_noyau": "100731222",
+    "s0_rang_min": "100974762",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,charge,100731222)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,charge,100974762)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rq-008",
+  "n": "base",
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_3",
+    "atome": "type(v(e_1_3),grace)",
+    "w": "grâce",
+    "kind": "chemin",
+    "s0_noyau": "104640356",
+    "s0_rang_min": "114458181",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,grâce,104640356)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,grâce,114458181)"
+    ]
+   },
+   {
+    "o": "e_2_5",
+    "atome": "type(v(e_1_5),nude)",
+    "w": "nu",
+    "kind": "chemin",
+    "s0_noyau": "103835197",
+    "s0_rang_min": "103835197",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,nu,103835197)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,nu,103835197)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rq-008",
+  "n": 6,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 4,
+  "hyps_total_rang_min": 4,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_3",
+    "atome": "type(v(e_1_3),grace)",
+    "w": "grâce",
+    "kind": "chemin",
+    "s0_noyau": "104640356",
+    "s0_rang_min": "114458181",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,grâce,104640356)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,grâce,114458181)"
+    ]
+   },
+   {
+    "o": "e_2_5",
+    "atome": "type(v(e_1_5),nude)",
+    "w": "nu",
+    "kind": "chemin",
+    "s0_noyau": "103835197",
+    "s0_rang_min": "103835197",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,nu,103835197)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,nu,103835197)"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "sa-011",
+  "n": 1,
+  "langue": "fr",
+  "reference": "etablie",
+  "preuve_index": 0,
+  "preuves_candidates": [
+   0
+  ],
+  "nb_preuves_emises": 1,
+  "change_de_sens": true,
+  "egal_par_appui": true,
+  "plus_cher_quelque_part": false,
+  "moins_cher_quelque_part": false,
+  "controle_conn": true,
+  "hyps_total_noyau": 10,
+  "hyps_total_rang_min": 10,
+  "tous_plausibles_RG3": true,
+  "detail": [
+   {
+    "o": "e_2_23",
+    "atome": "type(v(e_1_10),basin)",
+    "w": "bassin",
+    "kind": "chemin",
+    "s0_noyau": "102801525",
+    "s0_rang_min": "102801525",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,bassin,102801525)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,bassin,102801525)"
+    ]
+   },
+   {
+    "o": "e_2_12",
+    "atome": "type(v(e_1_2),maidservant)",
+    "w": "servante",
+    "kind": "chemin",
+    "s0_noyau": "110282672",
+    "s0_rang_min": "110282672",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,servante,110282672)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,servante,110282672)"
+    ]
+   },
+   {
+    "o": "e_2_17",
+    "atome": "type(v(e_1_4),water)",
+    "w": "eau",
+    "kind": "chemin",
+    "s0_noyau": "104562658",
+    "s0_rang_min": "114845743",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,eau,104562658)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,eau,114845743)"
+    ]
+   },
+   {
+    "o": "e_2_20",
+    "atome": "type(v(e_1_7),jug)",
+    "w": "cruche",
+    "kind": "chemin",
+    "s0_noyau": "103603722",
+    "s0_rang_min": "103603722",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,n,cruche,103603722)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,n,cruche,103603722)"
+    ]
+   },
+   {
+    "o": "v_2_15",
+    "atome": "evenement(v(v_1_3),pour)",
+    "w": "verser",
+    "kind": "chemin",
+    "s0_noyau": "202069551",
+    "s0_rang_min": "202069551",
+    "nh_noyau": 1,
+    "nh_rang_min": 1,
+    "delta_L": 0,
+    "hf_noyau": [
+     "sens(fr,v,verser,202069551)"
+    ],
+    "hf_rang_min": [
+     "sens(fr,v,verser,202069551)"
+    ]
+   }
+  ]
+ }
+]

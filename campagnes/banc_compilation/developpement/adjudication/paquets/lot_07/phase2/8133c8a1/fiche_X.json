@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8133c8a1",
+  "notation": "11H(PHILIP BENIZZI)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "un saint de sexe masculin, nommé; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "PHILIP BENIZZI",
+      "mots": "Philip Benizzi"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:prior",
+      "mots": "prior"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:general",
+      "mots": "general"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:order",
+      "mots": "Order"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of the Order"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "SERVITES",
+      "mots": "Servites"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e6",
+      "mots": "of the Servites"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "FLORENCE",
+      "mots": "Florence"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e8",
+      "mots": "of Florence"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book, cross, lily, tiara at his feet",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['PHILIP BENIZZI']), type(v(x),prior), propriete(v(x),general), type(v(o),order), relation(v(x),of,v(o)), nom(v(s),['SERVITES']), relation(v(o),of,v(s)), nom(v(f),['FLORENCE']), relation(v(x),of,v(f))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : apposition d'un titre au nom; « of » + chose (l'ordre) ou lieu : relations `lex:of` sans construction (3.7). « the Servites » : groupe écrit avec majuscule dans les deux langues, donc un nom (5.3), mais le français dit « Servants » : doute. « prior general » décomposé. « his feet » est facultatif."
+}

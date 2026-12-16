@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D351",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/40f29e85.json",
+    "empreinte": "da31c14b9733e4502774b8b74d4ec4ecc28355caade8a8611079d40465c415b3"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/40f29e85/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/40f29e85/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D2",
+      "valeur_Y": "c1 relation_personnages (D2) « flagellation by soldiers, Christ »",
+      "valeur_premiere": "D2 comme Y",
+      "decision": "D2 « flagellation by soldiers, Christ »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« flagellation by soldiers, Christ usually tied to a column » : le Christ est nommé ; « usually » ne porte que sur « tied to a column »"
+        },
+        {
+          "source": "parent",
+          "citation": "« tortures of Christ » : le supplice est celui du Christ",
+          "notation": "73D35"
+        }
+      ],
+      "motif": "Un nom d'action a deux participants nommés, les soldats (agent) et le Christ (patient) : un D2 (2.1). Adjudication § 4.2 bis : un déclencheur oublié est une erreur de la fiche qui l'oublie.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "flagellation par des soldats, sans le Christ",
+      "valeur_Y": "flagellation du Christ (patient) par des soldats, distincts",
+      "valeur_premiere": "comme Y",
+      "decision": "Φ de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« flagellation by soldiers, Christ usually tied to a column » : le Christ est nommé ; « usually » ne porte que sur « tied to a column »"
+        },
+        {
+          "source": "parent",
+          "citation": "« tortures of Christ » : le supplice est celui du Christ",
+          "notation": "73D35"
+        }
+      ],
+      "motif": "5.9 : « usually » rend facultatif ce qu'il modifie, « tied to a column », non le Christ, que le libellé nomme ; 5.1 : Φ contient ce que dit le libellé. Le parent fait du Christ celui qui subit le supplice. La lecture de X couvre la flagellation de tout autre, que le parent exclut.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/40f29e85.json",
+  "regles_creees": []
+}

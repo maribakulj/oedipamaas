@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(SOCRATES)7",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u027.json",
+    "empreinte": "266bd0a4a812940d8be0d4c5167e0126a35ee53cbd0a1dd5284b1ba7e1ecc39d"
+  },
+  "fiches": {
+    "X": "paquets/u027/fiche_X.json",
+    "Y": "paquets/u027/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : l'événement seul (la propriété posthume hors de l'aspect)",
+      "valeur_Y": "aspect : l'événement et la propriété posthume",
+      "valeur_premiere": "aspect du theme : l'événement et la propriété posthume",
+      "decision": "aspect du theme : le référent « événements » et la propriété lex:posthume",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« événements posthumes » : « posthumes » qualifie « événements »"
+        }
+      ],
+      "motif": "4.3 : l'aspect d'un theme est fait de tous les éléments du segment qu'il traite ; 5.12 : ils ne valent que là. Hors de l'aspect, « posthumes » serait une condition conjointe sur un référent qui n'existe que dans l'aspect. Le choix du gabarit (R-28) n'est pas ce point.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u027.json",
+  "regles_creees": []
+}

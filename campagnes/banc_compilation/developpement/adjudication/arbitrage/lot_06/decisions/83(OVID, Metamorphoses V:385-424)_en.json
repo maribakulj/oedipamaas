@@ -1,0 +1,120 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses V:385-424)",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/50fcee28.json",
+    "empreinte": "ac0759fa5e5652aa976c29ff4095534ddea768610e88011806cd1d4cc5e6e05b"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/50fcee28/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/50fcee28/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "deux_points_aspects, précision categorie",
+      "valeur_Y": "deux_points_aspects, précision contexte_restrictif",
+      "valeur_premiere": "deux_points_aspects, précision contexte_restrictif",
+      "decision": "précision contexte_restrictif",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Calliope sings: Dis and the rape of Proserpine » : la suite n'est ni une espèce du chant ni la description d'un nom de scène"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Calliope sings: Ceres searches for Proserpine » : le même cadre devant des scènes diverses",
+          "notation": "83(OVID, Metamorphoses V:425-486)"
+        }
+      ],
+      "motif": "La précision ne change pas Φ dans les deux fiches (O-2). Le 4.3 donne categorie quand la suite est une espèce de ce qui précède ou la description d'un nom de scène ; « Calliope sings » est un contexte que la suite ne contient pas : contexte_restrictif.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre Dis et Proserpine",
+      "valeur_Y": "pas de distincts entre Dis et Proserpine",
+      "valeur_premiere": "(contenu non figuré : ni Dis ni Proserpine en référent)",
+      "decision": "distincts entre Dis et Proserpine",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Dis and the rape of Proserpine » : deux figures nommées différemment, coordonnées"
+        }
+      ],
+      "motif": "Le D1 est une coprésence (accord des deux fiches) : le 3.3 et le 5.8 demandent distincts entre les figures qu'il présente comme deux ; sans lui, un seul référent pourrait porter les deux noms.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e1",
+      "valeur_X": "Calliope : difference",
+      "valeur_Y": "Calliope : non_distinctif",
+      "valeur_premiere": "Calliope : difference",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Perseus, Calliope, Proserpine, Arethusa, The Pierides » : la liste des personnages du livre",
+          "notation": "83(OVID, Metamorphoses V)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Phineus seeks revenge for the loss of his bride » : Calliope n'est pas dans toutes les sœurs",
+          "notation": "83(OVID, Metamorphoses V:1-29)"
+        }
+      ],
+      "motif": "Un parent fait de la liste des personnages du livre n'implique aucun d'eux en particulier (règle A6-3) ; Calliope n'est pas dans toutes les sœurs : différence (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "Proserpine : difference",
+      "valeur_Y": "Proserpine : non_distinctif",
+      "valeur_premiere": "(Proserpine non écrite à part)",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Perseus, Calliope, Proserpine, Arethusa, The Pierides »",
+          "notation": "83(OVID, Metamorphoses V)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Phineus is turned to stone » : Proserpine n'est pas dans toutes les sœurs",
+          "notation": "83(OVID, Metamorphoses V:200-249)"
+        }
+      ],
+      "motif": "Même motif que pour Calliope : le parent-liste n'implique pas Proserpine (règle A6-3), et toutes les sœurs ne la contiennent pas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait le contenu du chant comme un discours rapporté (un concept non figuré, 5.6), avec doute. X et Y s'accordent à figurer Dis et l'enlèvement de Proserpine ; le 5.6 ne nomme que des verbes de dire (« A voice says: … ») et ne dit pas expressément qu'un chant l'est : l'accord n'est pas rouvert (O-9). La question « X sings: » est signalée pour la v2.2."
+  },
+  "fiche_adjugee": "adjugees/50fcee28.json",
+  "regles_creees": []
+}

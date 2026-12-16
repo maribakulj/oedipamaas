@@ -1,0 +1,75 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ok04",
+    "notation": "99Z4",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "Madonna (or Mary alone)",
+      "indices": [],
+      "contre_indices": [],
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      }
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "Madonna",
+            "nom": "MADONNA"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "Mary",
+            "nom": "MARY"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1"
+              ],
+              [
+                "e2"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "3.2 « Dans Φ » : alternative entre deux structures = disjonction de groupes d'éléments."
+}

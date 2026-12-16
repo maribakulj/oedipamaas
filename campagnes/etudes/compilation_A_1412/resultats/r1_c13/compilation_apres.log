@@ -1,0 +1,13 @@
+Warning: /home/user/oedipamaas-compil-wt/oedipamaas/socle/requetes_iconclass.pl:371:
+Warning:    Clauses of requetes_iconclass:raison/5 are not together in the source-file
+Warning:    Earlier definition at /home/user/oedipamaas-compil-wt/oedipamaas/socle/requetes_iconclass.pl:365
+Warning:    Current predicate: requetes_iconclass:assertion_de_portee/3
+Warning:    Use :- discontiguous requetes_iconclass:raison/5. to suppress this message
+81394 compilations
+313.2 s
+empreinte du code de requetes_index : 27 fichiers, 5 entrées de la base ; produit 9db66f5b261260184a83e5f1b92ad463b8b6eb64aac88e4f48413c9950eedc5d
+[compilee-13203,invalide-359,non_prise_en_charge-16101,partielle-51731]
+
+real	5m48.383s
+user	5m3.255s
+sys	0m3.845s

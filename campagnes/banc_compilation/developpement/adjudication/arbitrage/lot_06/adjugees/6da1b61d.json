@@ -1,0 +1,98 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6da1b61d",
+    "notation": "25F38(BUSTARD)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "oiseaux coureurs et gallinacés",
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« autruche », « perdrix », « faisan » : des oiseaux coureurs ou des gallinacés, les uns ou les autres",
+          "notation": "25F38(OSTRICH)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« walker and runner birds » : aucune réduction à un seul terme"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« outarde » seul : le nom de la notation, non un des termes coordonnés"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "oiseaux coureurs et gallinacés : outarde",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« oiseaux coureurs et gallinacés (avec NOM) » : « outarde » remplit la place du nom, une espèce de ces oiseaux",
+          "notation": "25F38(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une outarde, oiseau coureur ou gallinacé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:oiseau_coureur",
+                "lex:gallinacé"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "oiseaux coureurs et gallinacés"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:outarde",
+            "marque": "difference",
+            "mots": "outarde"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([type(v(x1), oiseau_coureur), type(v(x1), 'gallinacé')]), type(v(x1), outarde)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Pas de D8 (aucun suffixe). D1 énumération (aucune source de synonymes, 3.2), termes d'union en types composés (5.2) ; D9 categorie : l'outarde, type de plus sur le même référent (4.3, 5.13). Le référent prend la sorte du mot de l'espèce, au singulier : individu (R-4). La catégorie vient du parent : non distinctive."
+}

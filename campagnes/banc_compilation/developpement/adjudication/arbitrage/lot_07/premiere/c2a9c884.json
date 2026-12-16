@@ -1,0 +1,40 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c2a9c884",
+    "notation": "44B23",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un corps municipal",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:corps_municipal",
+            "marque": "difference",
+            "mots": "corps municipal"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "type(v(x), corps_municipal)"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur. « corps municipal » est un seul type : les mots-clés le donnent entier (5.2). Nom collectif : sorte entite. Ni le parent ni les sœurs (« gouvernement national »…) ne le contiennent : différence. L'enfant 44B233 « hôtel de ville, mairie » n'est couvert par aucune lecture fidèle au libellé : conflit interne à la feuille, qui n'exclut rien (pratique de l'errata E-8)."
+}

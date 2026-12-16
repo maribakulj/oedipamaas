@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94A11",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u022.json",
+    "empreinte": "51dc4bdd453298a784841a070fde9052925df6433f045602f7140378b92075dd"
+  },
+  "fiches": {
+    "X": "paquets/u022/fiche_X.json",
+    "Y": "paquets/u022/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:vers (mots « en route vers »)",
+      "valeur_Y": "relation lex:en_route_vers",
+      "valeur_premiere": "relation lex:en_route_vers, de Jason vers Iolcos",
+      "decision": "relation lex:en_route_vers, de Jason vers Iolcos",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Jason, en route vers Iolcos »"
+        }
+      ],
+      "motif": "R-35, née sur cette unité : une locution prépositionnelle est le mot d'une seule relation, qui garde tous ses mots (lex:en_route_vers) ; on ne réduit pas le lemme à la dernière préposition. R-3 : la relation va de la figure vers le lieu.",
+      "regles": [
+        "R-35"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u022.json",
+  "regles_creees": []
+}

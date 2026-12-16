@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2f8c4d84",
+  "notation": "95B(COMAETHO)7",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) Comaetho - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95B(COMAETHO)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Comaetho »",
+     "notation": "95B(COMAETHO)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« specific aspects, allegorical aspects, as patron of » : trois termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie » est un dérivé de « allégoriques » : il ne compte pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "en tant que protecteur de",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en tant que » suivi d'un nom, sans X dans le libellé : l'étendue est « as Y »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« patron », « patronne »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "complément tronqué : « de » sans objet (3.9) ; l'objet n'est pas restitué"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Comaetho, considérée sous les aspects spécifiques, allégoriques, ou comme protectrice",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "COMAETHO",
+      "mots": "Comaetho"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:aspect_spécifique",
+        "lex:aspect_allégorique",
+        "lex:protecteur_de"
+       ]
+      },
+      "mots": "aspects spécifiques, aspects allégoriques, en tant que protecteur de"
+     },
+     {
+      "id": "e3",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "mots": "aspects"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "« au sujet de » : le lien entre l'image et les aspects de Comaetho"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Rubrique du gabarit (4.9) : un theme de sujet Comaetho. Les trois termes sont l'aspect (union) ; le D5 « en tant que protecteur de » n'ajoute pas de type sur Comaetho : ces éléments ne valent que dans l'aspect (4.3). Complément tronqué : lex:protecteur_de, sans objet. Le sexe du « protecteur » n'est pas discuté."
+}

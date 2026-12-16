@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71U432",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/7db38721.json",
+    "empreinte": "5b8130d3284423b39116dcb46feb85662afef51263f5a55b9578895f14519146"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/7db38721/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/7db38721/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "tête : rôle patient",
+      "valeur_Y": "tête : rôle theme",
+      "valeur_premiere": "tête : rôle patient",
+      "decision": "la tête, objet direct de « montre », tient le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Judith montre au peuple la tête d'Holopherne » : objet direct"
+        }
+      ],
+      "motif": "R-7 : objet direct d'un verbe transitif, patient. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre Judith et Holopherne",
+      "valeur_Y": "pas de distincts entre Judith et Holopherne",
+      "valeur_premiere": "distincts entre Judith et Holopherne",
+      "decision": "distincts entre Judith et Holopherne",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Judith montre … la tête d'Holopherne » : deux personnages nommés"
+        }
+      ],
+      "motif": "5.8 : distincts entre deux référents que le libellé présente comme deux figures ; sans lui, un même référent pourrait porter les deux noms.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7db38721.json",
+  "regles_creees": []
+}

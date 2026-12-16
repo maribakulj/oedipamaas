@@ -1,0 +1,143 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c2611d43",
+    "notation": "71I3321",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the children's sex",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : un génitif saxon dont le possesseur est « children », une figure"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« riddle of … sex » : « of » suivi d'une chose, sans construction (3.7)"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71I332",
+      "mots": "the queen of Sheba before Solomon, testing him with questions",
+      "description": "la scène de la reine de Saba ; le libellé ne la redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Salomon résout une énigme, qui porte sur le sexe des enfants",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Solomon",
+            "sorte": "individu",
+            "nom": "SOLOMON"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "solving",
+            "predicat": "lex:solve"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "Solomon solving",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "riddle",
+            "sorte": "individu",
+            "type": "lex:riddle"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "solving the riddle",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "children",
+            "sorte": "entite",
+            "type": "lex:child"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "sex",
+            "sorte": "individu",
+            "type": "lex:sex"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "'s",
+            "de": "e7",
+            "relation": "lex:'s",
+            "vers": "e6"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "of",
+            "de": "e4",
+            "relation": "lex:of",
+            "vers": "e7"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "'s",
+            "entre": [
+              "e6",
+              "e7"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['SOLOMON']), evenement(v(e2), solve), role(v(e2), agent, v(e1)), type(v(e4), riddle), role(v(e2), patient, v(e4)), type(v(e6), child), type(v(e7), sex), relation(v(e7), '''s', v(e6)), relation(v(e4), of, v(e7)), distincts(v(e6), v(e7))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y (la relation de l'énigme vers le sexe des enfants est une différence, § 6), q_ref réécrit sur Φ."
+}

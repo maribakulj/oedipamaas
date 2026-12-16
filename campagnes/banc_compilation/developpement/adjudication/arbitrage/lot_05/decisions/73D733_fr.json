@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D733",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/8ee3c676.json",
+    "empreinte": "cbffc45e7d17ae4fb592a8badabb8cd2b4d56aef9d349d310488d67383aaf872"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/8ee3c676/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/8ee3c676/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« l'Homme de Douleurs » : type oc:homme_de_douleurs (concept déclaré)",
+      "valeur_Y": "« Homme de Douleurs » : un nom HOMME DE DOULEURS",
+      "valeur_premiere": "type lex:homme, relation lex:de vers un référent lex:douleur",
+      "decision": "décomposition : lex:homme, relation lex:de, lex:douleur",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« l'Homme de Douleurs en compagnie d'autres » : ni guillemets, ni glose, ni terme entre parenthèses ; des majuscules à un nom commun"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Man of Sorrows » : plusieurs mots, aucun mot unique"
+        }
+      ],
+      "motif": "Y contredit le 5.3 : un nom commun à majuscule est un type, non un nom. X contredit le 5.4 : un concept ne se déclare que si le libellé lui-même marque le sens (guillemets, glose, terme entre parenthèses) ; les guillemets sont dans le parent. Sans source qui le donne d'un seul mot (5.2), le groupe se décompose.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/8ee3c676.json",
+  "regles_creees": []
+}

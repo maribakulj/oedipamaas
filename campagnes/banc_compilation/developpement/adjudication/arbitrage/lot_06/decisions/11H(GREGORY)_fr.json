@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(GREGORY)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/07cc2993.json",
+    "empreinte": "2c36117d36ac0b644e2e47b6d9d7da8296f780f0a39801eadf01051025484c11"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/07cc2993/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/07cc2993/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés ['GREGORY', 'GREGOIRE'] (le surnom retiré)",
+      "valeur_Y": "clés ['GREGORY', 'GREGOIRE LE GRAND']",
+      "valeur_premiere": "clés ['GREGORY', 'GREGOIRE LE GRAND']",
+      "decision": "clés ['GREGORY', 'GREGOIRE LE GRAND']",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Grégoire le Grand, pape » : le nom tel que le libellé l'écrit"
+        }
+      ],
+      "motif": "Les deux fiches désignent la même figure ; seule l'écriture des clés diffère. Le 5.3 prend en deuxième clé le nom tel que le libellé l'écrit, et dit que le surnom appartient à la désignation sans faire de clé à part : GREGOIRE LE GRAND.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/07cc2993.json",
+  "regles_creees": []
+}

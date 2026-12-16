@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "30a13c77",
+  "notation": "97O",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "d'objets, de plantes et de fleurs",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« objects, plants and flowers » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fleur », « plante » : deux mots-clés sur trois termes (pas un seul : règle 3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses d'objets, de plantes ou de fleurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses",
+      "predicat": "lex:métamorphose"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "d'objets, de plantes et de fleurs",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:objet",
+        "lex:plante",
+        "lex:fleur"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), 'métamorphose'), ou([type(v(x), objet), type(v(x), plante), type(v(x), fleur)]), role(v(e1), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 énumération (union des trois termes). Les êtres transformés (« de ») sont patients de la métamorphose ; il n'y a pas de résultat dit (« en ») : pas d'élément de résultat, contrairement à 97I. Le parent donne « métamorphoses »."
+}

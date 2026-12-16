@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ba1b80f",
+  "notation": "48C5255",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48C525",
+   "mots": "outils, accessoires du dessinateur",
+   "description": "les instruments sont ceux d'un dessinateur ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des instruments destinés à un dessin en perspective",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:instrument",
+      "marque": "difference",
+      "mots": "instruments"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:dessin",
+      "marque": "difference",
+      "mots": "dessin"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:pour",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "pour"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:perspective",
+      "marque": "difference",
+      "mots": "perspective"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:en",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), instrument), type(v(x2), dessin), relation(v(x1), pour, v(x2)), type(v(x3), perspective), relation(v(x2), en, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de construction : j'ai jugé que « en perspective » n'est pas un D5 (« en » de manière, aucune figure « X en Y »), mais la liste fermée (D5 : « en » suivi d'un nom) pourrait le relever : doute. « dessin en perspective » décomposé (mots-clés : « perspective » seul)."
+}

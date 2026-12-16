@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71I3321",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u121.json",
+    "empreinte": "630a30fa7e75c7762108be77d722dfc0dd19d600d5fc18baff78831479a94583"
+  },
+  "fiches": {
+    "X": "paquets/u121/fiche_X.json",
+    "Y": "paquets/u121/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e7",
+      "valeur_X": "relation « of » de l'énigme vers le sexe : non_distinctif (X e7)",
+      "valeur_Y": "difference (Y e9)",
+      "valeur_premiere": "relation « of » de l'énigme vers le sexe : difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Solomon solving the riddle of the natural and the artificial flower » : l'énigme y porte sur autre chose",
+          "notation": "71I3322"
+        }
+      ],
+      "motif": "Le § 6 : la règle vaut pour les relations, prises avec leurs termes. La sœur unique a une relation « of » de l'énigme vers les fleurs, non vers le sexe ; le parent ne l'implique pas. La relation vers le sexe distingue.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u121.json",
+  "regles_creees": []
+}

@@ -1,0 +1,65 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94L4114",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/48877fa4.json",
+  "empreinte": "a77c5cf9095cc771cedaa06915a9ea13c2434d6b7f10f9503a1e36dc3fd566f0"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/48877fa4/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/48877fa4/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« le héros » : un élément type lex:héros sur Hercule",
+   "valeur_Y": "« le héros » : Hercule, sans type",
+   "valeur_premiere": "pas de type (le héros dans un contenu non figuré)",
+   "decision": "un élément type lex:héros sur le référent d'Hercule",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« immoler le héros » : un nom commun qui désigne Hercule"
+    }
+   ],
+   "motif": "5.1 : Φ contient chaque type que dit le libellé ; 5.13 : deux mentions d'une même figure (le nom, puis une désignation) font un référent avec plusieurs types. Omettre « héros » retire un mot du libellé.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "l'autel : lieu du seul meurtre",
+   "valeur_Y": "l'autel : lieu du meurtre et, par « où », de l'immolation voulue",
+   "valeur_premiere": "relation des victimes vers l'autel ; tentative non figurée",
+   "decision": "l'autel est aussi le lieu de l'événement vouloir_immoler",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« sur l'autel où ils avaient voulu immoler le héros » : la relative situe la tentative sur l'autel"
+    }
+   ],
+   "motif": "5.1 : tout ce que dit le libellé est dans Φ. Dès lors que la tentative est écrite comme un événement figuré (accord des deux fiches), le « où » de la relative en donne le lieu ; X l'omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première faisait du complément de « avaient voulu » un contenu non figuré (R-13 étendu), sans D2. X et Y s'accordent sur un événement figuré lex:vouloir_immoler et un D2 : accord non rouvert (O-9, aucun texte explicite du guide ne l'exclut). Le lieu « sur l'autel » est aussi écrit en rôle lieu (accord), non en relation (R-3)."
+ },
+ "fiche_adjugee": "adjugees/48877fa4.json",
+ "regles_creees": []
+}

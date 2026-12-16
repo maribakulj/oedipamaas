@@ -1,0 +1,51 @@
+{
+ "codes": 200,
+ "codes_par_langue": {
+  "fr": 100,
+  "en": 100
+ },
+ "codes_sans_appui_de_sens": [],
+ "codes_avec_appuis_non_lexicaux_exclus_de_j": {
+  "14562530": [
+   {
+    "indice_preuve": 0,
+    "nombre": 1
+   }
+  ],
+  "341bbcfa": [
+   {
+    "indice_preuve": 0,
+    "nombre": 1
+   }
+  ]
+ },
+ "preuves": 310,
+ "preuves_par_langue": {
+  "fr": 169,
+  "en": 141
+ },
+ "preuves_sans_appui_lexical_par_langue": {},
+ "codes_avec_plusieurs_preuves": 56,
+ "appuis": 342,
+ "elements": 288,
+ "elements_par_langue": {
+  "fr": 152,
+  "en": 136
+ },
+ "appuis_par_langue": {
+  "fr": 183,
+  "en": 159
+ },
+ "appuis_chemin_par_langue": {
+  "fr": 137,
+  "en": 112
+ },
+ "appuis_couverture_par_langue": {
+  "fr": 46,
+  "en": 47
+ },
+ "appuis_chemin_triviaux_par_langue": {
+  "fr": 45,
+  "en": 16
+ }
+}

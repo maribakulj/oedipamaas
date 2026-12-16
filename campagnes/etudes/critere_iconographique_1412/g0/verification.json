@@ -1,0 +1,134 @@
+{
+ "tout_ok": true,
+ "controles": {
+  "effectif_276_par_feuille": {
+   "ok": true,
+   "detail": [
+    276,
+    276
+   ]
+  },
+  "memes_identifiants_A_B": {
+   "ok": true,
+   "detail": null
+  },
+  "ordres_distincts": {
+   "ok": true,
+   "detail": null
+  },
+  "identifiants_hex8": {
+   "ok": true,
+   "detail": null
+  },
+  "ids_disjoints_x71": {
+   "ok": true,
+   "detail": []
+  },
+  "ids_disjoints_precision": {
+   "ok": true,
+   "detail": []
+  },
+  "ids_egaux_a_la_cle": {
+   "ok": true,
+   "detail": null
+  },
+  "ids_non_derives_par_hachage_md5_sha1_sha256_sha512_des_ids_de_sens_ou_d_elements": {
+   "ok": true,
+   "detail": []
+  },
+  "ordre_A_sans_lien_avec_synset_ni_identifiant_ni_langue_(|rho|<0,15)": {
+   "ok": true,
+   "detail": {
+    "rho_synset": -0.067,
+    "rho_id": -0.087,
+    "rho_langue": 0.024
+   }
+  },
+  "ordre_B_sans_lien_avec_synset_ni_identifiant_ni_langue_(|rho|<0,15)": {
+   "ok": true,
+   "detail": {
+    "rho_synset": -0.136,
+    "rho_id": -0.004,
+    "rho_langue": -0.017
+   }
+  },
+  "ordres_A_B_peu_correles_(|rho|<0,15)": {
+   "ok": true,
+   "detail": 0.03
+  },
+  "champs_des_elements_autorises": {
+   "ok": true,
+   "detail": [
+    [
+     "glose_en",
+     "hyperonymes",
+     "id",
+     "lemmes_en"
+    ]
+   ]
+  },
+  "champs_des_hyperonymes_autorises": {
+   "ok": true,
+   "detail": null
+  },
+  "cles_de_tete_attendues": {
+   "ok": true,
+   "detail": null
+  },
+  "aucun_identifiant_wordnet": {
+   "ok": true,
+   "detail": null
+  },
+  "aucune_cle_langue_ni_lemme_francais": {
+   "ok": true,
+   "detail": null
+  },
+  "aucune_notation_iconclass_des_echantillons": {
+   "ok": true,
+   "detail": []
+  },
+  "aucun_6_gramme_commun_avec_les_textes_d_origine": {
+   "ok": true,
+   "detail": []
+  },
+  "aucun_mot_vide_francais_dans_les_gloses": {
+   "ok": true,
+   "detail": 0
+  },
+  "md_et_json_memes_ids_meme_ordre": {
+   "ok": true,
+   "detail": null
+  },
+  "le_nom_de_dossier_cle_absent_des_feuilles": {
+   "ok": true,
+   "detail": null
+  },
+  "25_doublons_caches": {
+   "ok": true,
+   "detail": 25
+  },
+  "doublons_de_contenu_identique": {
+   "ok": true,
+   "detail": null
+  },
+  "doublons_non_adjacents_(distance_min_>=10)": {
+   "ok": true,
+   "detail": {
+    "A": 10,
+    "B": 10
+   }
+  },
+  "251_synsets_distincts_dans_la_cle": {
+   "ok": true,
+   "detail": null
+  },
+  "sens_ecarte_consigne": {
+   "ok": true,
+   "detail": null
+  },
+  "effectifs_x71": {
+   "ok": true,
+   "detail": null
+  }
+ }
+}

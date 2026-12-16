@@ -1,0 +1,183 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9610e15d",
+  "notation": "98B(VESPASIAN)7",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(VESPASIAN)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (histoire de) l'empereur Vespasien - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique » : le même gabarit, où le générique tient la place du nom",
+     "notation": "98B(VESPASIAN)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« événements posthumes ~ personnage … » : la forme « R ~ G » (R-28)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de l'empereur Vespasien, personnage de l'antiquité classique, sous l'aspect des événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "VESPASIAN",
+       "VESPASIEN"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Vespasien"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:empereur",
+      "marque": "non_distinctif",
+      "mots": "empereur"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "difference",
+      "mots": "personnage"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "difference",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:classique",
+      "marque": "difference",
+      "mots": "classique"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:événement",
+      "marque": "difference",
+      "mots": "événements"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e7",
+      "propriete": "lex:posthume",
+      "marque": "difference",
+      "mots": "posthumes"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "Vespasien traité sous l'aspect des événements posthumes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le « ~ » lu à la lettre (4.3) : les événements posthumes pour sujet, et un personnage de l'antiquité, autre que Vespasien, dans l'aspect",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … - souffrance, mésaventures d'un personnage de l'antiquité classique » : le générique tient la place du nom de Vespasien (4.9, R-28)",
+     "notation": "98B(VESPASIAN)6"
+    },
+    {
+     "source": "parent",
+     "citation": "« (histoire de) l'empereur Vespasien » : la figure de la notation",
+     "notation": "98B(VESPASIAN)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : R-28, « R ~ G » d'une notation à nom : un theme de sujet Vespasien (le générique en type sur lui), d'aspect les événements posthumes (concept, 5.13). Le générique « personnage » est une différence : accord de X et Y, non rouvert (O-9). Antiquité : concept, comme la fiche exemplaire 98B(HYPERIDES)68 (O-16)."
+}

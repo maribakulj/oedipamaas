@@ -1,0 +1,64 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1412059f",
+  "notation": "57AA61",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Dishonesty, Falsety",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Malhonnêteté, Fausseté » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« dishonesty » et « falsety » : les deux termes sont mots-clés (3.2 : pas un seul)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la malhonnêteté ou la fausseté",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Dishonesty, Falsety",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:dishonesty",
+        "lex:falsety"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), dishonesty), type(v(x1), falsety)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D1 « Dishonesty, Falsety » : énumération (3.2, aucune source de synonymie). Noms communs à majuscule : des types (5.3). Sorte individu : le sujet de l'image est figuré (5.13). Le libellé ne dit pas la personnification : pas de symbole."
+}

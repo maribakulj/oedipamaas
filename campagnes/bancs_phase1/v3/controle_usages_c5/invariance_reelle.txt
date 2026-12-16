@@ -1,0 +1,1 @@
+invariance reelle (18 documents, K historique) : documents differents = 0 / 18  (hors protocole, couts_ms, versions.regles, champs ajoutes)

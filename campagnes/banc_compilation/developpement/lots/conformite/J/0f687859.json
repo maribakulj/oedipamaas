@@ -1,0 +1,28 @@
+{
+  "id": "0f687859",
+  "notation": "29",
+  "langue": "fr",
+  "annotateur": "J",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "surréalités, représentations surréalistes, fantastiques",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:surréalité, lex:représentation_surréaliste, lex:représentation_fantastique) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:surréalité",
+          "lex:représentation_surréaliste",
+          "lex:représentation_fantastique"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes (lex:surréalité, lex:représentation_surréaliste, lex:représentation_fantastique) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/J/fiches.json"
+}

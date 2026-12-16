@@ -1,0 +1,297 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ec91069e",
+    "notation": "11I72(MALEFACTORS)7",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "les Malfaiteurs (hors du contexte biblique) - autres activités, relations, etc. de personnages masculins du Nouveau Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I72(MALEFACTORS)7 : un nom entre parenthèses suivi du suffixe 7"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« les Malfaiteurs (hors du contexte biblique) - dévotion personnelle de personnages masculins du Nouveau Testament » : le générique tient la place du nom (4.9)",
+          "notation": "11I72(MALEFACTORS)4"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(hors du contexte biblique)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« les Malfaiteurs (hors du contexte biblique) » : la marque est répétée",
+          "notation": "11I72(MALEFACTORS)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres activités, relations, etc.",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "les sœurs 1 à 6 couvrent des aspects particuliers (fondateur, patron, dévotion, adjonctions, posthume)",
+          "notation": "11I72(MALEFACTORS)5"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "activités, relations, etc.",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« activities, relationships, etc. » : les mêmes termes"
+        },
+        {
+          "source": "libelle",
+          "citation": "deux noms nus séparés par une virgule, puis « etc. »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "autres activités, relations et autres choses du même genre de personnages masculins du Nouveau Testament",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » à la fin d'une liste, traité comme « and others » (R-23)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les Malfaiteurs, personnages masculins du Nouveau Testament, hors du contexte biblique, dans d'autres activités ou relations (ou choses du même genre) que celles des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": [
+              "MALEFACTORS",
+              "MALFAITEURS"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Malfaiteurs"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:personnage",
+            "marque": "difference",
+            "mots": "personnages"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:masculin",
+            "marque": "difference",
+            "mots": "masculins"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "NOUVEAU TESTAMENT",
+            "marque": "non_distinctif",
+            "mots": "Nouveau Testament"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "du"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:contexte",
+            "marque": "non_distinctif",
+            "mots": "contexte"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:biblique",
+            "marque": "non_distinctif",
+            "mots": "biblique"
+          },
+          {
+            "id": "e8",
+            "nature": "exclusion",
+            "portee": [
+              "e6",
+              "e7"
+            ],
+            "description": "pas dans le contexte biblique",
+            "marque": "non_distinctif",
+            "mots": "hors du"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:activité",
+                "lex:relation"
+              ]
+            },
+            "marque": "difference",
+            "mots": "activités, relations"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "de personnages"
+          },
+          {
+            "id": "e11",
+            "nature": "autre",
+            "description": "etc. : une autre chose du même genre que les activités et relations des Malfaiteurs",
+            "porte_sur": [
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "etc."
+          },
+          {
+            "id": "e12",
+            "nature": "residu",
+            "classe": [
+              "e9",
+              "e10",
+              "e11"
+            ],
+            "sauf": "ce que couvrent les sœurs 11I72(MALEFACTORS)1 à 11I72(MALEFACTORS)6",
+            "marque": "difference",
+            "mots": "autres"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e9",
+                "e10"
+              ],
+              [
+                "e11"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L4",
+            "description": "« hors du contexte biblique » : une négation"
+          },
+          {
+            "elements": [
+              "e12"
+            ],
+            "limite": "L4",
+            "description": "« autres » : ce que ne couvrent pas les sœurs"
+          },
+          {
+            "elements": [
+              "e11"
+            ],
+            "limite": "autre",
+            "description": "« etc. » : une autre chose du même genre, sans expression"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les Malfaiteurs, et d'autres personnages masculins du Nouveau Testament, distincts d'eux",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - dévotion personnelle de personnages masculins du Nouveau Testament » : le gabarit où le générique désigne X",
+          "notation": "11I72(MALEFACTORS)4"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Groupe nommé par la notation : clés MALEFACTORS, MALFAITEURS, sorte entite (5.3). « activités, relations » après le tiret : noms d'action, un événement dont X est l'agent (4.9, 5.6) ; « de personnages masculins… » est le générique : pas de D4. « etc. » suit R-23 (D13, disjonction avec un élément autre). « autres » : D11, résidu des sœurs 1 à 6. Le générique manque aux sœurs 1 et 2 : différence, mécaniquement."
+}

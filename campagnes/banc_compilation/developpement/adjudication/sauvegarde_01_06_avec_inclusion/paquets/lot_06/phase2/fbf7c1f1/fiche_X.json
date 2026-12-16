@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fbf7c1f1",
+  "notation": "83(OVID, Metamorphoses XIII:123-381)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "The debate over the arms: Ulysses speaks",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« The debate over the arms ») suivi de « : » et d'une description (4.3)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« The debate over the arms: Ajax speaks » : même gabarit",
+     "notation": "83(OVID, Metamorphoses XIII:1-122)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses XIII)",
+   "mots": "Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus",
+   "description": "le livre XIII des Métamorphoses d'Ovide"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le débat sur les armes : Ulysse parle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:debate",
+      "mots": "debate"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:arm",
+      "mots": "arms"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:over",
+      "vers": "e2",
+      "mots": "over"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ULYSSES",
+      "mots": "Ulysses"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:speak",
+      "mots": "speaks"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "Ulysses speaks"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), debate), type(v(x), arm), relation(v(e1), over, v(x)), nom(v(x2), ['ULYSSES']), evenement(v(e2), speak), role(v(e2), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le passage est dans la notation, non dans le libellé : pas de D6, pas de D8. « the arms » : les armes (mot gardé au pluriel nu). Une seule figure parle : pas de D2. Le « debate » est un événement sans participant dit."
+}

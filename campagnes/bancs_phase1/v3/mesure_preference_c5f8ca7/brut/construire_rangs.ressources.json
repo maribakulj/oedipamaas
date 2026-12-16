@@ -1,0 +1,13 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "outils/preference/construire_rangs.pl",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/python-engineer_mesures_pref/base_rangs_tmp"
+ ],
+ "code": 0,
+ "duree_s": 259.1,
+ "cpu_utilisateur_s": 217.8,
+ "cpu_systeme_s": 4.8,
+ "pic_memoire_residente_Go": 0.7
+}

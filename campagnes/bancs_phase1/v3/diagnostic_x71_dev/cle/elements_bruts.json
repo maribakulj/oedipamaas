@@ -1,0 +1,5640 @@
+[
+ {
+  "langue": "fr",
+  "fiche": 96,
+  "g": "positif",
+  "o": "e_1_15",
+  "s0": "102844056",
+  "appuis": [
+   {
+    "id_echantillon": "01cecc8e",
+    "notation": "11P3113",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 20090
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 43,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "107418822",
+  "appuis": [
+   {
+    "id_echantillon": "032a2e95",
+    "notation": "73D68",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 594,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 43,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "101064148",
+  "appuis": [
+   {
+    "id_echantillon": "032a2e95",
+    "notation": "73D68",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2049,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 182,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "105125377",
+  "appuis": [
+   {
+    "id_echantillon": "0537c9d2",
+    "notation": "43B5",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 29580,
+    "sn": "105125377",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 166,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "104464125",
+  "appuis": [
+   {
+    "id_echantillon": "0570ac33",
+    "notation": "47D8(CHAIN)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 28093,
+    "sn": "113893786"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 178,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "105217168",
+  "appuis": [
+   {
+    "id_echantillon": "05a445aa",
+    "notation": "71O8111",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 28588,
+    "sn": "105216365"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 133,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "102730930",
+  "appuis": [
+   {
+    "id_echantillon": "06cd034d",
+    "notation": "41D2321",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4576
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 191,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "102907391",
+  "appuis": [
+   {
+    "id_echantillon": "0764ed80",
+    "notation": "45C1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5824,
+    "sn": "104565375"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 150,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "114696793",
+  "appuis": [
+   {
+    "id_echantillon": "0b0e106c",
+    "notation": "97H",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26782,
+    "sn": "113809207"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 129,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "107646067",
+  "appuis": [
+   {
+    "id_echantillon": "0badd0fe",
+    "notation": "22A0",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4505,
+    "sn": "100020827"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 129,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "114805899",
+  "appuis": [
+   {
+    "id_echantillon": "0badd0fe",
+    "notation": "22A0",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3987,
+    "sn": "100020827"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 5,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "113863771",
+  "appuis": [
+   {
+    "id_echantillon": "0bf2cf9b",
+    "notation": "49B2",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 311,
+    "sn": "100027807"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 5,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "113893786",
+  "appuis": [
+   {
+    "id_echantillon": "0bf2cf9b",
+    "notation": "49B2",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 310,
+    "sn": "100027807"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 163,
+  "g": "positif",
+  "o": "e_2_24",
+  "s0": "103308297",
+  "appuis": [
+   {
+    "id_echantillon": "12eeb64b",
+    "notation": "31A2212",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1235
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 73,
+  "g": "negatif",
+  "o": "e_1_13",
+  "s0": "101041968",
+  "appuis": [
+   {
+    "id_echantillon": "13773364",
+    "notation": "73C9",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2903
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "107442569",
+  "appuis": [
+   {
+    "id_echantillon": "139d5e9c",
+    "notation": "73D68",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 858,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_23",
+  "s0": "107294550",
+  "appuis": [
+   {
+    "id_echantillon": "139d5e9c",
+    "notation": "73D68",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1755,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "100104409",
+  "appuis": [
+   {
+    "id_echantillon": "139d5e9c",
+    "notation": "73D68",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2602,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 10,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "109998907",
+  "appuis": [
+   {
+    "id_echantillon": "1401f6ff",
+    "notation": "48C83",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8909,
+    "sn": "109812338"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 10,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "109767197",
+  "appuis": [
+   {
+    "id_echantillon": "1401f6ff",
+    "notation": "48C83",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8921,
+    "sn": "109767197",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 61,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "107028373",
+  "appuis": [
+   {
+    "id_echantillon": "14510e45",
+    "notation": "49D32",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2598,
+    "sn": "107028373",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 175,
+  "g": "positif",
+  "o": "v_1_25",
+  "s0": "201205153",
+  "appuis": [
+   {
+    "id_echantillon": "14562530",
+    "notation": "46C127",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 831,
+    "sn": "201205153",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 175,
+  "g": "positif",
+  "o": "e_1_28",
+  "s0": "109875353",
+  "appuis": [
+   {
+    "id_echantillon": "14562530",
+    "notation": "46C127",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 86,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "indetermine",
+  "o": "e_1_20",
+  "s0": "114515041",
+  "appuis": [
+   {
+    "id_echantillon": "147e0b05",
+    "notation": "43C8",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3973,
+    "sn": "114514039"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 22,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "106652064",
+  "appuis": [
+   {
+    "id_echantillon": "1576067e",
+    "notation": "49E3949",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11755,
+    "sn": "106598915"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "108511970",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26452,
+    "sn": "108630039"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "106396142",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 12142,
+    "sn": "106392001"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "106822034",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 12093,
+    "sn": "106817782"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "105602683",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 14215,
+    "sn": "109385911"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "100850425",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 4,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7577,
+    "sn": "100850425",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 5,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7576,
+    "sn": "100850425",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 8,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7574,
+    "sn": "100850425",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 9,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7573,
+    "sn": "100850425",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 10,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 6963
+   },
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 11,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7356,
+    "sn": "100850425",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "104681387",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 6,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7203,
+    "sn": "104681387",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 170,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "101327322",
+  "appuis": [
+   {
+    "id_echantillon": "1a801539",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 7,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7575,
+    "sn": "101327322",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 15,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "105217168",
+  "appuis": [
+   {
+    "id_echantillon": "1aa8d4e4",
+    "notation": "31A2",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 331,
+    "sn": "105217168",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 39,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "104379243",
+  "appuis": [
+   {
+    "id_echantillon": "1ac3fb31",
+    "notation": "41A711",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1341
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 139,
+  "g": "positif",
+  "o": "e_2_16",
+  "s0": "106856568",
+  "appuis": [
+   {
+    "id_echantillon": "1bf2718c",
+    "notation": "46A54",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4743,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 139,
+  "g": "positif",
+  "o": "e_2_1",
+  "s0": "106773976",
+  "appuis": [
+   {
+    "id_echantillon": "1bf2718c",
+    "notation": "46A54",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4742,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 75,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "110066732",
+  "appuis": [
+   {
+    "id_echantillon": "1c6fb0d3",
+    "notation": "71F2",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2971
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 173,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "104003856",
+  "appuis": [
+   {
+    "id_echantillon": "1d9df964",
+    "notation": "47H6",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5523,
+    "sn": "103309808"
+   },
+   {
+    "id_echantillon": "1d9df964",
+    "notation": "47H6",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 5521,
+    "sn": "103309808"
+   },
+   {
+    "id_echantillon": "1d9df964",
+    "notation": "47H6",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5522,
+    "sn": "103309808"
+   },
+   {
+    "id_echantillon": "1d9df964",
+    "notation": "47H6",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 5521,
+    "sn": "103309808"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 103,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "102788021",
+  "appuis": [
+   {
+    "id_echantillon": "1ddc07f8",
+    "notation": "44A31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 3733
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "104000311",
+  "appuis": [
+   {
+    "id_echantillon": "1e40a3f1",
+    "notation": "46D",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 13192,
+    "sn": "104000311",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "106267893",
+  "appuis": [
+   {
+    "id_echantillon": "1e40a3f1",
+    "notation": "46D",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6731,
+    "sn": "106263369"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "100113113",
+  "appuis": [
+   {
+    "id_echantillon": "1e40a3f1",
+    "notation": "46D",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 13359
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 188,
+  "g": "indetermine",
+  "o": "v_1_12",
+  "s0": "200143338",
+  "appuis": [
+   {
+    "id_echantillon": "23829dc0",
+    "notation": "47C622",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 7776
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 53,
+  "g": "positif",
+  "o": "v_1_14",
+  "s0": "202757828",
+  "appuis": [
+   {
+    "id_echantillon": "24af8ad4",
+    "notation": "31A65",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2304,
+    "sn": "202757828",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 172,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "100342565",
+  "appuis": [
+   {
+    "id_echantillon": "26ba8196",
+    "notation": "49L51",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 28736
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "102774152",
+  "appuis": [
+   {
+    "id_echantillon": "2903226a",
+    "notation": "41A77",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5460,
+    "sn": "103094503"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "100947923",
+  "appuis": [
+   {
+    "id_echantillon": "2b226308",
+    "notation": "23K32",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10546,
+    "sn": "100947128"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "positif",
+  "o": "v_1_4",
+  "s0": "200052374",
+  "appuis": [
+   {
+    "id_echantillon": "2d92c58e",
+    "notation": "31A2711",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10847,
+    "sn": "200052374",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 3,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "108166552",
+  "appuis": [
+   {
+    "id_echantillon": "2e96a667",
+    "notation": "46A1812",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 158
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 36,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "109468604",
+  "appuis": [
+   {
+    "id_echantillon": "307b4e5f",
+    "notation": "25H12",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 14234
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_13",
+  "s0": "100180770",
+  "appuis": [
+   {
+    "id_echantillon": "326d9712",
+    "notation": "33A61",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 29332,
+    "sn": "101207609"
+   },
+   {
+    "id_echantillon": "326d9712",
+    "notation": "33A61",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 29331,
+    "sn": "101207609"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 143,
+  "g": "indetermine",
+  "o": "r_1_5",
+  "s0": "mot(en,of)",
+  "appuis": [
+   {
+    "id_echantillon": "341bbcfa",
+    "notation": "71K35",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1080
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 143,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "103618101",
+  "appuis": [
+   {
+    "id_echantillon": "341bbcfa",
+    "notation": "71K35",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "c",
+    "c": 4849
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 36,
+  "g": "negatif",
+  "o": "v_1_15",
+  "s0": "200147815",
+  "appuis": [
+   {
+    "id_echantillon": "34e86de4",
+    "notation": "31A2731",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 14105
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 94,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "100414179",
+  "appuis": [
+   {
+    "id_echantillon": "34e93147",
+    "notation": "92B",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10659,
+    "sn": "101017987"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 12,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "103112099",
+  "appuis": [
+   {
+    "id_echantillon": "355393d0",
+    "notation": "41A2111",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 9327
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 79,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "100721141",
+  "appuis": [
+   {
+    "id_echantillon": "3554ca87",
+    "notation": "41D221(HAT)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1882
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 117,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "104603081",
+  "appuis": [
+   {
+    "id_echantillon": "35a2589a",
+    "notation": "49D31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4164,
+    "sn": "108620061"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 117,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "108621099",
+  "appuis": [
+   {
+    "id_echantillon": "35a2589a",
+    "notation": "49D31",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4130,
+    "sn": "108620061"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "106345878",
+  "appuis": [
+   {
+    "id_echantillon": "3641987f",
+    "notation": "31A2215",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26519,
+    "sn": "106343971"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "indetermine",
+  "o": "e_1_24",
+  "s0": "109770472",
+  "appuis": [
+   {
+    "id_echantillon": "3641987f",
+    "notation": "31A2215",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 9529,
+    "sn": "110162991"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "108663354",
+  "appuis": [
+   {
+    "id_echantillon": "3641987f",
+    "notation": "31A2215",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26517,
+    "sn": "108510666"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 191,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "102789271",
+  "appuis": [
+   {
+    "id_echantillon": "3840555e",
+    "notation": "45G12",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5828,
+    "sn": "103839993"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 154,
+  "g": "negatif",
+  "o": "e_1_6",
+  "s0": "103587318",
+  "appuis": [
+   {
+    "id_echantillon": "3a42e7cd",
+    "notation": "25K24",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 26997
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 183,
+  "g": "negatif",
+  "o": "e_2_6",
+  "s0": "103698360",
+  "appuis": [
+   {
+    "id_echantillon": "3a80f49c",
+    "notation": "44A11",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5739,
+    "sn": "103183080"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 183,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "107105475",
+  "appuis": [
+   {
+    "id_echantillon": "3a80f49c",
+    "notation": "44A11",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 351,
+    "sn": "107068844"
+   },
+   {
+    "id_echantillon": "3f603477",
+    "notation": "48A",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 367,
+    "sn": "107066659"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "110485440",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1740,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "100572043",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1707,
+    "sn": "100279835"
+   },
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1707,
+    "sn": "100279835"
+   },
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 2,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1707,
+    "sn": "100279835"
+   },
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 3,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1707,
+    "sn": "100279835"
+   },
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 4,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1707,
+    "sn": "100279835"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "104612722",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1739,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "109351905",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1335,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "103619890",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1701,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 35,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "103624134",
+  "appuis": [
+   {
+    "id_echantillon": "3b4756c4",
+    "notation": "31A274",
+    "indice_preuve": 4,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1700,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "102737833",
+  "appuis": [
+   {
+    "id_echantillon": "3e2c4e51",
+    "notation": "11Q611",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2055,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "110787470",
+  "appuis": [
+   {
+    "id_echantillon": "3e2c4e51",
+    "notation": "11Q611",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 62,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "112582231",
+  "appuis": [
+   {
+    "id_echantillon": "3e2c4e51",
+    "notation": "11Q611",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2402,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "108650157",
+  "appuis": [
+   {
+    "id_echantillon": "3e2c4e51",
+    "notation": "11Q611",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 75,
+    "sn": "100002684"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 194,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "102576575",
+  "appuis": [
+   {
+    "id_echantillon": "3ecb97e8",
+    "notation": "43C12",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 24023,
+    "sn": "102512053"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 183,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "103178782",
+  "appuis": [
+   {
+    "id_echantillon": "3f603477",
+    "notation": "48A",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 347,
+    "sn": "103169390"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 183,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "106999647",
+  "appuis": [
+   {
+    "id_echantillon": "3f603477",
+    "notation": "48A",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 350,
+    "sn": "106998748"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 126,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "102737833",
+  "appuis": [
+   {
+    "id_echantillon": "3f6b331a",
+    "notation": "31A254",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6160,
+    "sn": "102737833",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "8e022f11",
+    "notation": "31A253",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6160,
+    "sn": "102737833",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 126,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "107349532",
+  "appuis": [
+   {
+    "id_echantillon": "3f6b331a",
+    "notation": "31A254",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 24984,
+    "sn": "107352190"
+   },
+   {
+    "id_echantillon": "8e022f11",
+    "notation": "31A253",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 24984,
+    "sn": "107352190"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "113388245",
+  "appuis": [
+   {
+    "id_echantillon": "3fd16b3d",
+    "notation": "46B311",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 499
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 2,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "104680465",
+  "appuis": [
+   {
+    "id_echantillon": "3fe79cf4",
+    "notation": "47F12",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6337,
+    "sn": "103178782"
+   },
+   {
+    "id_echantillon": "3fe79cf4",
+    "notation": "47F12",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 6336,
+    "sn": "103178782"
+   },
+   {
+    "id_echantillon": "3fe79cf4",
+    "notation": "47F12",
+    "indice_preuve": 0,
+    "indice_appui": 2,
+    "k": "p",
+    "c": 6335,
+    "sn": "103178782"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 184,
+  "g": "positif",
+  "o": "e_1_31",
+  "s0": "100621627",
+  "appuis": [
+   {
+    "id_echantillon": "40bac927",
+    "notation": "23K31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 18082,
+    "sn": "100620752"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 8,
+  "g": "negatif",
+  "o": "e_1_27",
+  "s0": "102788021",
+  "appuis": [
+   {
+    "id_echantillon": "432581f2",
+    "notation": "48C7351",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 8094
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 190,
+  "g": "negatif",
+  "o": "e_1_25",
+  "s0": "102118643",
+  "appuis": [
+   {
+    "id_echantillon": "43288b43",
+    "notation": "25F29",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17526,
+    "sn": "101861778"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 16,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "100644702",
+  "appuis": [
+   {
+    "id_echantillon": "434fc1c3",
+    "notation": "47F14",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10440,
+    "sn": "100644702",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "434fc1c3",
+    "notation": "47F14",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10438
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 16,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "100791078",
+  "appuis": [
+   {
+    "id_echantillon": "434fc1c3",
+    "notation": "47F14",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10439,
+    "sn": "100791078",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 121,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "104562658",
+  "appuis": [
+   {
+    "id_echantillon": "43850f59",
+    "notation": "43B51",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4138
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "109917593",
+  "appuis": [
+   {
+    "id_echantillon": "4396aa81",
+    "notation": "42B741",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1008
+   },
+   {
+    "id_echantillon": "4396aa81",
+    "notation": "42B741",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1008
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "106706676",
+  "appuis": [
+   {
+    "id_echantillon": "44570af0",
+    "notation": "42E38",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2401,
+    "sn": "106806469"
+   },
+   {
+    "id_echantillon": "44570af0",
+    "notation": "42E38",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2419,
+    "sn": "106791372"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 153,
+  "g": "negatif",
+  "o": "e_2_20",
+  "s0": "101036996",
+  "appuis": [
+   {
+    "id_echantillon": "47ee513d",
+    "notation": "42D2",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5096,
+    "sn": "101036996",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "indetermine",
+  "o": "e_1_21",
+  "s0": "103286383",
+  "appuis": [
+   {
+    "id_echantillon": "49a8f0a1",
+    "notation": "44B197",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17663,
+    "sn": "103309808"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 39,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "108072837",
+  "appuis": [
+   {
+    "id_echantillon": "4a03a6fa",
+    "notation": "47B29",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1518,
+    "sn": "108065234"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 44,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "105750948",
+  "appuis": [
+   {
+    "id_echantillon": "4feeb8be",
+    "notation": "41D1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 15089,
+    "sn": "105750657"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 113,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "102472293",
+  "appuis": [
+   {
+    "id_echantillon": "50144310",
+    "notation": "42B741",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 58,
+  "g": "negatif",
+  "o": "q_1_2",
+  "s0": "300818008",
+  "appuis": [
+   {
+    "id_echantillon": "510c8db0",
+    "notation": "31D12",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 7915
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 58,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "100007846",
+  "appuis": [
+   {
+    "id_echantillon": "510c8db0",
+    "notation": "31D12",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "c",
+    "c": 10825
+   },
+   {
+    "id_echantillon": "be094748",
+    "notation": "11I4261",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10825
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 173,
+  "g": "negatif",
+  "o": "v_1_8",
+  "s0": "200688261",
+  "appuis": [
+   {
+    "id_echantillon": "51bff53e",
+    "notation": "31A2321",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 670
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 127,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "107946851",
+  "appuis": [
+   {
+    "id_echantillon": "549a2675",
+    "notation": "33B5",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4433
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 6,
+  "g": "positif",
+  "o": "e_1_28",
+  "s0": "103110470",
+  "appuis": [
+   {
+    "id_echantillon": "58561fe5",
+    "notation": "73F2129",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 7015
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 36,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "105127782",
+  "appuis": [
+   {
+    "id_echantillon": "586f8a63",
+    "notation": "31A311",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11792,
+    "sn": "105125377"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "negatif",
+  "o": "e_1_22",
+  "s0": "108163025",
+  "appuis": [
+   {
+    "id_echantillon": "5ab388f3",
+    "notation": "11P342",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 996,
+    "sn": "108163792"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "negatif",
+  "o": "e_1_22",
+  "s0": "108078020",
+  "appuis": [
+   {
+    "id_echantillon": "5ab388f3",
+    "notation": "11P342",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 995,
+    "sn": "108008335"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 59,
+  "g": "indetermine",
+  "o": "e_1_18",
+  "s0": "106721949",
+  "appuis": [
+   {
+    "id_echantillon": "5be8faa1",
+    "notation": "31A2214",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2519,
+    "sn": "106721949",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 59,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "103794392",
+  "appuis": [
+   {
+    "id_echantillon": "5be8faa1",
+    "notation": "31A2214",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 16
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 29,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "104105068",
+  "appuis": [
+   {
+    "id_echantillon": "5c6a9869",
+    "notation": "41A36",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 214
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 27,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "112136720",
+  "appuis": [
+   {
+    "id_echantillon": "5ca46cf5",
+    "notation": "25G4(REED)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1394
+   },
+   {
+    "id_echantillon": "5ca46cf5",
+    "notation": "25G4(REED)",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1392,
+    "sn": "100017222"
+   },
+   {
+    "id_echantillon": "5ca46cf5",
+    "notation": "25G4(REED)",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1394
+   },
+   {
+    "id_echantillon": "5ca46cf5",
+    "notation": "25G4(REED)",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 1393,
+    "sn": "112205694"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 112,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "103853924",
+  "appuis": [
+   {
+    "id_echantillon": "5cd39229",
+    "notation": "31A2757",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 23202,
+    "sn": "102834778"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 49,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "101208460",
+  "appuis": [
+   {
+    "id_echantillon": "5ed97d5f",
+    "notation": "31A2245",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 81
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "101208460",
+  "appuis": [
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 6174
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "107958196",
+  "appuis": [
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8623,
+    "sn": "107956887"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "102737833",
+  "appuis": [
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6160,
+    "sn": "102737833",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6160,
+    "sn": "102737833",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "d7f2a7b6",
+    "notation": "45C1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6260,
+    "sn": "102737833",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "100064789",
+  "appuis": [
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 2,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 18011,
+    "sn": "100030358"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "100108965",
+  "appuis": [
+   {
+    "id_echantillon": "5f201a4c",
+    "notation": "31A25",
+    "indice_preuve": 3,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 8630,
+    "sn": "100030358"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 80,
+  "g": "indetermine",
+  "o": "e_1_15",
+  "s0": "113265425",
+  "appuis": [
+   {
+    "id_echantillon": "5f4ed267",
+    "notation": "23A3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 19190,
+    "sn": "113265011"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 135,
+  "g": "negatif",
+  "o": "e_1_21",
+  "s0": "101229223",
+  "appuis": [
+   {
+    "id_echantillon": "5fa1d06c",
+    "notation": "98A",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2491,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "108625846",
+  "appuis": [
+   {
+    "id_echantillon": "634fee4b",
+    "notation": "49D31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1866,
+    "sn": "108620061"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 123,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "108477634",
+  "appuis": [
+   {
+    "id_echantillon": "635a6c77",
+    "notation": "42B742",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 61
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 39,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "101208460",
+  "appuis": [
+   {
+    "id_echantillon": "63e04c10",
+    "notation": "31A251",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 81
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 18,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "100414179",
+  "appuis": [
+   {
+    "id_echantillon": "654aac20",
+    "notation": "11P3154",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10532
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 149,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "108505573",
+  "appuis": [
+   {
+    "id_echantillon": "662e0f3e",
+    "notation": "25K16",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4261
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 161,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "107565259",
+  "appuis": [
+   {
+    "id_echantillon": "666e3b7e",
+    "notation": "49B412",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1346,
+    "sn": "107565259",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 187,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "103581125",
+  "appuis": [
+   {
+    "id_echantillon": "67a96cd1",
+    "notation": "25I144",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5782,
+    "sn": "108664443"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 165,
+  "g": "positif",
+  "o": "e_2_13",
+  "s0": "109917593",
+  "appuis": [
+   {
+    "id_echantillon": "6a2981f1",
+    "notation": "42A5",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1008
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 97,
+  "g": "indetermine",
+  "o": "e_1_8",
+  "s0": "104838210",
+  "appuis": [
+   {
+    "id_echantillon": "6a6c8384",
+    "notation": "31A2265",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 813,
+    "sn": "104838210",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 91,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "101900150",
+  "appuis": [
+   {
+    "id_echantillon": "6afbecbe",
+    "notation": "31A22621",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2682
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 46,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "110804406",
+  "appuis": [
+   {
+    "id_echantillon": "6ff0384f",
+    "notation": "33C333",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10863,
+    "sn": "110804406",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 174,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "108477634",
+  "appuis": [
+   {
+    "id_echantillon": "713894c3",
+    "notation": "31D150",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10181,
+    "sn": "108477634",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 135,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "109923673",
+  "appuis": [
+   {
+    "id_echantillon": "751ec1dc",
+    "notation": "31G",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4659,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 135,
+  "g": "negatif",
+  "o": "e_1_19",
+  "s0": "111346710",
+  "appuis": [
+   {
+    "id_echantillon": "751ec1dc",
+    "notation": "31G",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 674,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 10,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "103023878",
+  "appuis": [
+   {
+    "id_echantillon": "77340355",
+    "notation": "47D8(WEDGE)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 8880
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "107971141",
+  "appuis": [
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 5158
+   },
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 5157,
+    "sn": "107970721"
+   },
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 5157,
+    "sn": "107970721"
+   },
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 2,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 5157,
+    "sn": "107970721"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "108433575",
+  "appuis": [
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3845,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "108505573",
+  "appuis": [
+   {
+    "id_echantillon": "775a8bd0",
+    "notation": "42B74",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4267,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 40,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "101003936",
+  "appuis": [
+   {
+    "id_echantillon": "7764e509",
+    "notation": "22C8",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 14683
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "108477634",
+  "appuis": [
+   {
+    "id_echantillon": "7a22f0ee",
+    "notation": "11D3281",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 61
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 132,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "110176679",
+  "appuis": [
+   {
+    "id_echantillon": "7ba76600",
+    "notation": "46C223",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6319,
+    "sn": "110241300"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 29,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "110642988",
+  "appuis": [
+   {
+    "id_echantillon": "7d0aedb0",
+    "notation": "31D82",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1537,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 29,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "110720453",
+  "appuis": [
+   {
+    "id_echantillon": "7d0aedb0",
+    "notation": "31D82",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1483
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "104051825",
+  "appuis": [
+   {
+    "id_echantillon": "7d5c73dc",
+    "notation": "45K122",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 157,
+    "sn": "104051825",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "109917593",
+  "appuis": [
+   {
+    "id_echantillon": "7e0b1c89",
+    "notation": "24C216",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1008
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "108570634",
+  "appuis": [
+   {
+    "id_echantillon": "801c235d",
+    "notation": "25H17",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 14
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 142,
+  "g": "positif",
+  "o": "e_1_24",
+  "s0": "103538037",
+  "appuis": [
+   {
+    "id_echantillon": "81e785ce",
+    "notation": "45C2",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11090,
+    "sn": "103294048"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 39,
+  "g": "positif",
+  "o": "e_1_33",
+  "s0": "103221720",
+  "appuis": [
+   {
+    "id_echantillon": "82441ff5",
+    "notation": "41A71221",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 136
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 188,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "110159434",
+  "appuis": [
+   {
+    "id_echantillon": "8271f4f4",
+    "notation": "31B",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 30135,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 47,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "107005270",
+  "appuis": [
+   {
+    "id_echantillon": "82e1f973",
+    "notation": "45E1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2124,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 197,
+  "g": "indetermine",
+  "o": "e_1_4",
+  "s0": "110282482",
+  "appuis": [
+   {
+    "id_echantillon": "841abae6",
+    "notation": "31D11222",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6036,
+    "sn": "110129825"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 131,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "105399034",
+  "appuis": [
+   {
+    "id_echantillon": "855987d6",
+    "notation": "41C6413",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4550
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 9,
+  "g": "negatif",
+  "o": "e_1_23",
+  "s0": "111495607",
+  "appuis": [
+   {
+    "id_echantillon": "88a85270",
+    "notation": "22A3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 556,
+    "sn": "111419404"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 79,
+  "g": "negatif",
+  "o": "v_1_22",
+  "s0": "202028366",
+  "appuis": [
+   {
+    "id_echantillon": "8b8c2dfd",
+    "notation": "47C611",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 3084
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 5,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "110391416",
+  "appuis": [
+   {
+    "id_echantillon": "8c9e65e3",
+    "notation": "11B333",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 261,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 82,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "102818832",
+  "appuis": [
+   {
+    "id_echantillon": "8d78d6eb",
+    "notation": "41A761",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 19465
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 82,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "103419014",
+  "appuis": [
+   {
+    "id_echantillon": "8daf2cde",
+    "notation": "41D",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10628,
+    "sn": "103051540"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 82,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "100414179",
+  "appuis": [
+   {
+    "id_echantillon": "8daf2cde",
+    "notation": "41D",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10627,
+    "sn": "100414179",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 130,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "103528901",
+  "appuis": [
+   {
+    "id_echantillon": "904ab23d",
+    "notation": "25D12(MARBLE)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 25422,
+    "sn": "103528901",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 139,
+  "g": "positif",
+  "o": "e_2_7",
+  "s0": "108401248",
+  "appuis": [
+   {
+    "id_echantillon": "91e30cd1",
+    "notation": "11P3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3186,
+    "sn": "108008335"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "107567707",
+  "appuis": [
+   {
+    "id_echantillon": "9571a0d9",
+    "notation": "73C726",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 3960
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 48,
+  "g": "positif",
+  "o": "v_1_26",
+  "s0": "200158804",
+  "appuis": [
+   {
+    "id_echantillon": "9594e1a2",
+    "notation": "47C22",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 15606
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "indetermine",
+  "o": "e_1_15",
+  "s0": "101208460",
+  "appuis": [
+   {
+    "id_echantillon": "996042d4",
+    "notation": "91B3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 6174
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 200,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "101032368",
+  "appuis": [
+   {
+    "id_echantillon": "99e306c9",
+    "notation": "11Q712",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18450
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 166,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "100850425",
+  "appuis": [
+   {
+    "id_echantillon": "9a37773b",
+    "notation": "44G321(CROSS)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 6963
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 76,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "104145056",
+  "appuis": [
+   {
+    "id_echantillon": "9b0d2e5f",
+    "notation": "25H2324",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7880,
+    "sn": "104297476"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "102737660",
+  "appuis": [
+   {
+    "id_echantillon": "9b7a677f",
+    "notation": "33A53",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 9845
+   },
+   {
+    "id_echantillon": "9b7a677f",
+    "notation": "33A53",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 9845
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "110153414",
+  "appuis": [
+   {
+    "id_echantillon": "9b7a677f",
+    "notation": "33A53",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10839,
+    "sn": "110153414",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "9b7a677f",
+    "notation": "33A53",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10839,
+    "sn": "110153414",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 167,
+  "g": "positif",
+  "o": "e_1_27",
+  "s0": "107893253",
+  "appuis": [
+   {
+    "id_echantillon": "9bb98f3f",
+    "notation": "41C71",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5397,
+    "sn": "107884567"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 167,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "107893253",
+  "appuis": [
+   {
+    "id_echantillon": "9bb98f3f",
+    "notation": "41C71",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5397,
+    "sn": "107884567"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "104159058",
+  "appuis": [
+   {
+    "id_echantillon": "9bc85d3c",
+    "notation": "49L65",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26677,
+    "sn": "104159058",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "102076196",
+  "appuis": [
+   {
+    "id_echantillon": "9bc85d3c",
+    "notation": "49L65",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 26676,
+    "sn": "102076196",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "9bc85d3c",
+    "notation": "49L65",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 26585
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "100850425",
+  "appuis": [
+   {
+    "id_echantillon": "9fe85d0e",
+    "notation": "73D82(CROSS)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 638
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 18,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "100458286",
+  "appuis": [
+   {
+    "id_echantillon": "a10c6f79",
+    "notation": "41A32",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10537
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 18,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "100458286",
+  "appuis": [
+   {
+    "id_echantillon": "a10c6f79",
+    "notation": "41A32",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10537
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "110587605",
+  "appuis": [
+   {
+    "id_echantillon": "a222555d",
+    "notation": "47I221",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 3289
+   },
+   {
+    "id_echantillon": "a222555d",
+    "notation": "47I221",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3288,
+    "sn": "110171567"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 30,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "115147713",
+  "appuis": [
+   {
+    "id_echantillon": "a3c261b9",
+    "notation": "23B9",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10831,
+    "sn": "115113229"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 84,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "109876454",
+  "appuis": [
+   {
+    "id_echantillon": "a3ea47c6",
+    "notation": "42G222",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 19693
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 144,
+  "g": "indetermine",
+  "o": "e_2_2",
+  "s0": "109197660",
+  "appuis": [
+   {
+    "id_echantillon": "a3ec9297",
+    "notation": "73F2131",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18440
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "108377085",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11256,
+    "sn": "108377085",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 5,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11252,
+    "sn": "108377085",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "103006105",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11255,
+    "sn": "103895293"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_18",
+  "s0": "108377085",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11254,
+    "sn": "108377085",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 7,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11250,
+    "sn": "108377085",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "104461570",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11253,
+    "sn": "103899328"
+   },
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 8,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11249,
+    "sn": "103899328"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "100038262",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 4,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10992
+   },
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 9,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11248,
+    "sn": "100038262",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "102947212",
+  "appuis": [
+   {
+    "id_echantillon": "a474bf3e",
+    "notation": "46C11",
+    "indice_preuve": 6,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11251,
+    "sn": "104564698"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "100031264",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 4184
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "108570634",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 34,
+    "sn": "100031264"
+   },
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 6,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 48,
+    "sn": "107941729"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "107956887",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 100,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "107956887",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 100,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "107961016",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 4,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4216,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 119,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "108244062",
+  "appuis": [
+   {
+    "id_echantillon": "a6bd8dee",
+    "notation": "46A821",
+    "indice_preuve": 5,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2180,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 164,
+  "g": "positif",
+  "o": "e_1_29",
+  "s0": "100440039",
+  "appuis": [
+   {
+    "id_echantillon": "a812cb21",
+    "notation": "31A22552",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 21699,
+    "sn": "100440039",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 49,
+  "g": "positif",
+  "o": "e_1_10",
+  "s0": "114638799",
+  "appuis": [
+   {
+    "id_echantillon": "a8764db5",
+    "notation": "25D13(GOLD)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2164
+   },
+   {
+    "id_echantillon": "a8764db5",
+    "notation": "25D13(GOLD)",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 2167,
+    "sn": "114625458"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "101032368",
+  "appuis": [
+   {
+    "id_echantillon": "a88781cf",
+    "notation": "11P162",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18450
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18450
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "c",
+    "c": 18450
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18450
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 18450
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "104210390",
+  "appuis": [
+   {
+    "id_echantillon": "a88781cf",
+    "notation": "11P162",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 18825,
+    "sn": "103953416"
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 18825,
+    "sn": "103953416"
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 2,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 18825,
+    "sn": "103953416"
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 18825,
+    "sn": "103953416"
+   },
+   {
+    "id_echantillon": "c74d375d",
+    "notation": "11P16",
+    "indice_preuve": 3,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 18825,
+    "sn": "103953416"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 133,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "109833536",
+  "appuis": [
+   {
+    "id_echantillon": "a9052ddb",
+    "notation": "32B382",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4572,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "105516848",
+  "appuis": [
+   {
+    "id_echantillon": "ac351178",
+    "notation": "46C361",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3276,
+    "sn": "109385911"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "109911226",
+  "appuis": [
+   {
+    "id_echantillon": "acf02b19",
+    "notation": "48B111",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10309,
+    "sn": "109632518"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "103147509",
+  "appuis": [
+   {
+    "id_echantillon": "acf02b19",
+    "notation": "48B111",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 17788,
+    "sn": "100022903"
+   },
+   {
+    "id_echantillon": "acf02b19",
+    "notation": "48B111",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 17788,
+    "sn": "100022903"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "110582154",
+  "appuis": [
+   {
+    "id_echantillon": "acf02b19",
+    "notation": "48B111",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17842,
+    "sn": "109632518"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 88,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "107955455",
+  "appuis": [
+   {
+    "id_echantillon": "adffc692",
+    "notation": "22A31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17594,
+    "sn": "107951464"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "indetermine",
+  "o": "e_2_6",
+  "s0": "114483917",
+  "appuis": [
+   {
+    "id_echantillon": "ae289317",
+    "notation": "41A3912",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20928,
+    "sn": "100024720"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "113937075",
+  "appuis": [
+   {
+    "id_echantillon": "ae289317",
+    "notation": "41A3912",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20668,
+    "sn": "100024720"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 74,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "101175316",
+  "appuis": [
+   {
+    "id_echantillon": "aea0133a",
+    "notation": "11I3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10005
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 148,
+  "g": "positif",
+  "o": "e_1_13",
+  "s0": "103455033",
+  "appuis": [
+   {
+    "id_echantillon": "b21ae6a1",
+    "notation": "42E31",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 21206
+   },
+   {
+    "id_echantillon": "b21ae6a1",
+    "notation": "42E31",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 21205,
+    "sn": "103455033",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_4",
+  "s0": "109974496",
+  "appuis": [
+   {
+    "id_echantillon": "b264dfdf",
+    "notation": "31F3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 31131,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_22",
+  "s0": "110027246",
+  "appuis": [
+   {
+    "id_echantillon": "b264dfdf",
+    "notation": "31F3",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20642,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "109859285",
+  "appuis": [
+   {
+    "id_echantillon": "b264dfdf",
+    "notation": "31F3",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6607,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 197,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "107353716",
+  "appuis": [
+   {
+    "id_echantillon": "b2a55602",
+    "notation": "47C622",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6024,
+    "sn": "107353716",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 97,
+  "g": "indetermine",
+  "o": "v_1_2",
+  "s0": "201733477",
+  "appuis": [
+   {
+    "id_echantillon": "b379fd78",
+    "notation": "31A513",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 835,
+    "sn": "201733477",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 190,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "108573472",
+  "appuis": [
+   {
+    "id_echantillon": "b4151699",
+    "notation": "61F",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 30332,
+    "sn": "100027167"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 190,
+  "g": "positif",
+  "o": "e_1_13",
+  "s0": "108568430",
+  "appuis": [
+   {
+    "id_echantillon": "b4151699",
+    "notation": "61F",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 28660,
+    "sn": "100027167"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 45,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "113962048",
+  "appuis": [
+   {
+    "id_echantillon": "b452d319",
+    "notation": "73F22",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1973,
+    "sn": "113961642"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 45,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "110020890",
+  "appuis": [
+   {
+    "id_echantillon": "b5b870c7",
+    "notation": "49G1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2085,
+    "sn": "110020890",
+    "k_trivial": "identite"
+   },
+   {
+    "id_echantillon": "b5b870c7",
+    "notation": "49G1",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2051
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 140,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "108477634",
+  "appuis": [
+   {
+    "id_echantillon": "b5f0e916",
+    "notation": "45B431",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10259,
+    "sn": "107974025"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 176,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "107989373",
+  "appuis": [
+   {
+    "id_echantillon": "b9c567b3",
+    "notation": "25I14511",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10840,
+    "sn": "107970406"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 58,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "110056398",
+  "appuis": [
+   {
+    "id_echantillon": "be094748",
+    "notation": "11I4261",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 16861,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 17,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "109870926",
+  "appuis": [
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 892,
+    "sn": "110287213"
+   },
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 892,
+    "sn": "110287213"
+   },
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 1,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 889,
+    "sn": "109605289"
+   },
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 892,
+    "sn": "110287213"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 17,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "110787470",
+  "appuis": [
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 0,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 60,
+    "sn": "109605289"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 17,
+  "g": "negatif",
+  "o": "e_1_19",
+  "s0": "110559996",
+  "appuis": [
+   {
+    "id_echantillon": "bf12f1a5",
+    "notation": "31D14",
+    "indice_preuve": 2,
+    "indice_appui": 1,
+    "k": "p",
+    "c": 888,
+    "sn": "109605289"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 55,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "107461288",
+  "appuis": [
+   {
+    "id_echantillon": "bf2917c6",
+    "notation": "98A",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2400,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 55,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "101062817",
+  "appuis": [
+   {
+    "id_echantillon": "bf2917c6",
+    "notation": "98A",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2399,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 55,
+  "g": "positif",
+  "o": "e_1_10",
+  "s0": "100621627",
+  "appuis": [
+   {
+    "id_echantillon": "bf2917c6",
+    "notation": "98A",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2398,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 145,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "102819474",
+  "appuis": [
+   {
+    "id_echantillon": "c173ed42",
+    "notation": "44F51",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4056,
+    "sn": "108674739"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 26,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "100582388",
+  "appuis": [
+   {
+    "id_echantillon": "c1a5d756",
+    "notation": "23K33",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10970,
+    "sn": "100582388",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 50,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "103407369",
+  "appuis": [
+   {
+    "id_echantillon": "c219ca3f",
+    "notation": "44G22",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 15949,
+    "sn": "103407369",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "109702673",
+  "appuis": [
+   {
+    "id_echantillon": "c317d60b",
+    "notation": "31A28",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8521,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "109847010",
+  "appuis": [
+   {
+    "id_echantillon": "c317d60b",
+    "notation": "31A28",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 16429,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "109727627",
+  "appuis": [
+   {
+    "id_echantillon": "c317d60b",
+    "notation": "31A28",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 16227,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 40,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "100854876",
+  "appuis": [
+   {
+    "id_echantillon": "c3b4752f",
+    "notation": "48C821",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8425,
+    "sn": "100854876",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "106346220",
+  "appuis": [
+   {
+    "id_echantillon": "c5badcce",
+    "notation": "45E1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 31412,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_22",
+  "s0": "106277803",
+  "appuis": [
+   {
+    "id_echantillon": "c5badcce",
+    "notation": "45E1",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20738,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "106769578",
+  "appuis": [
+   {
+    "id_echantillon": "c5badcce",
+    "notation": "45E1",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 31166,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "106471345",
+  "appuis": [
+   {
+    "id_echantillon": "c5badcce",
+    "notation": "45E1",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6698,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "106678302",
+  "appuis": [
+   {
+    "id_echantillon": "c5badcce",
+    "notation": "45E1",
+    "indice_preuve": 4,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 14569,
+    "sn": "100033020"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 110,
+  "g": "positif",
+  "o": "e_1_24",
+  "s0": "105236029",
+  "appuis": [
+   {
+    "id_echantillon": "c5c31a05",
+    "notation": "47G",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6721,
+    "sn": "105225602"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 110,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "103993703",
+  "appuis": [
+   {
+    "id_echantillon": "c5c31a05",
+    "notation": "47G",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10062,
+    "sn": "104341686"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 98,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "103618219",
+  "appuis": [
+   {
+    "id_echantillon": "c61fd995",
+    "notation": "47H6",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 21458,
+    "sn": "114580897"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 50,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "109249034",
+  "appuis": [
+   {
+    "id_echantillon": "c88bab60",
+    "notation": "43A425",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 15849,
+    "sn": "100027167"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 50,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "103648066",
+  "appuis": [
+   {
+    "id_echantillon": "c88bab60",
+    "notation": "43A425",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 15848,
+    "sn": "100027167"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "108163792",
+  "appuis": [
+   {
+    "id_echantillon": "c89cbd22",
+    "notation": "46A821",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20745,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "108242223",
+  "appuis": [
+   {
+    "id_echantillon": "c89cbd22",
+    "notation": "46A821",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20744,
+    "sn": "100031264"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "106880249",
+  "appuis": [
+   {
+    "id_echantillon": "c89cbd22",
+    "notation": "46A821",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 20705,
+    "sn": "106880249",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 193,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "107780173",
+  "appuis": [
+   {
+    "id_echantillon": "c936cb76",
+    "notation": "41C681",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5932,
+    "sn": "107776866"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 104,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "106343971",
+  "appuis": [
+   {
+    "id_echantillon": "ca910b37",
+    "notation": "11B13",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 22084,
+    "sn": "106343971",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 104,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "104924103",
+  "appuis": [
+   {
+    "id_echantillon": "ca910b37",
+    "notation": "11B13",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 22085,
+    "sn": "104916342"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 104,
+  "g": "positif",
+  "o": "e_1_35",
+  "s0": "101321579",
+  "appuis": [
+   {
+    "id_echantillon": "ca910b37",
+    "notation": "11B13",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 18382,
+    "sn": "100015388"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "108082899",
+  "appuis": [
+   {
+    "id_echantillon": "cad91546",
+    "notation": "25F972",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 18496,
+    "sn": "107965085"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "indetermine",
+  "o": "e_1_21",
+  "s0": "113810818",
+  "appuis": [
+   {
+    "id_echantillon": "cad91546",
+    "notation": "25F972",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17600,
+    "sn": "113809207"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "102440250",
+  "appuis": [
+   {
+    "id_echantillon": "cc62a7a0",
+    "notation": "31A2255",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 82,
+    "sn": "102153445"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 14,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "104379243",
+  "appuis": [
+   {
+    "id_echantillon": "cd2dbc86",
+    "notation": "41A713",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 8156
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_27",
+  "s0": "113743605",
+  "appuis": [
+   {
+    "id_echantillon": "d19a3393",
+    "notation": "31A255",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 29310,
+    "sn": "113741022"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "113741022",
+  "appuis": [
+   {
+    "id_echantillon": "d19a3393",
+    "notation": "31A255",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 28570,
+    "sn": "113741022",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "103341153",
+  "appuis": [
+   {
+    "id_echantillon": "d19a3393",
+    "notation": "31A255",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 29309
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_27",
+  "s0": "101052853",
+  "appuis": [
+   {
+    "id_echantillon": "d19a3393",
+    "notation": "31A255",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 29317,
+    "sn": "101051331"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "negatif",
+  "o": "e_1_7",
+  "s0": "103959701",
+  "appuis": [
+   {
+    "id_echantillon": "d1bb9186",
+    "notation": "46B3311",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 31170,
+    "sn": "103959701",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "103959701",
+  "appuis": [
+   {
+    "id_echantillon": "d1bb9186",
+    "notation": "46B3311",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 31312,
+    "sn": "103959701",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 107,
+  "g": "negatif",
+  "o": "v_1_20",
+  "s0": "200147815",
+  "appuis": [
+   {
+    "id_echantillon": "d25a68ca",
+    "notation": "46C2923",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2254
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 110,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "113404248",
+  "appuis": [
+   {
+    "id_echantillon": "d31d03c1",
+    "notation": "11I3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 22831,
+    "sn": "113404248",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 110,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "101175316",
+  "appuis": [
+   {
+    "id_echantillon": "d31d03c1",
+    "notation": "11I3",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 10005
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 53,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "113962048",
+  "appuis": [
+   {
+    "id_echantillon": "d4bfaead",
+    "notation": "73F34",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 1973,
+    "sn": "113961642"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 17,
+  "g": "indetermine",
+  "o": "e_1_22",
+  "s0": "100881649",
+  "appuis": [
+   {
+    "id_echantillon": "d5d60217",
+    "notation": "98A",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 993,
+    "sn": "100029378"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 161,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "110787197",
+  "appuis": [
+   {
+    "id_echantillon": "d76dfbcd",
+    "notation": "11Q111",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 5256,
+    "sn": "110287213"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 141,
+  "g": "positif",
+  "o": "v_1_23",
+  "s0": "202296153",
+  "appuis": [
+   {
+    "id_echantillon": "d7bf2ce6",
+    "notation": "11Q61",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4716,
+    "sn": "202296153",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 115,
+  "g": "negatif",
+  "o": "v_1_3",
+  "s0": "201205153",
+  "appuis": [
+   {
+    "id_echantillon": "da031169",
+    "notation": "31A2733",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 831,
+    "sn": "201205153",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 69,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "103866721",
+  "appuis": [
+   {
+    "id_echantillon": "da6595e8",
+    "notation": "31A22461",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2190
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 14,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "113830305",
+  "appuis": [
+   {
+    "id_echantillon": "db381c0e",
+    "notation": "31A255",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 6578,
+    "sn": "105074774"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 71,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "106822034",
+  "appuis": [
+   {
+    "id_echantillon": "dcd217b8",
+    "notation": "11D1",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 551,
+    "sn": "106806469"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 40,
+  "g": "positif",
+  "o": "e_1_7",
+  "s0": "102956247",
+  "appuis": [
+   {
+    "id_echantillon": "dd1b1117",
+    "notation": "48C1612",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 8479,
+    "sn": "102956247",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 31,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "104190997",
+  "appuis": [
+   {
+    "id_echantillon": "ddc9bedd",
+    "notation": "43C78421",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 287,
+    "sn": "102858304"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 31,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "102858304",
+  "appuis": [
+   {
+    "id_echantillon": "ddc9bedd",
+    "notation": "43C78421",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1607
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 91,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "101900150",
+  "appuis": [
+   {
+    "id_echantillon": "dfb9f69d",
+    "notation": "31A22621",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 2682
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "101318381",
+  "appuis": [
+   {
+    "id_echantillon": "e10928e8",
+    "notation": "34F",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11859,
+    "sn": "100015388"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "109619168",
+  "appuis": [
+   {
+    "id_echantillon": "e10928e8",
+    "notation": "34F",
+    "indice_preuve": 1,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 10115,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "110582154",
+  "appuis": [
+   {
+    "id_echantillon": "e10928e8",
+    "notation": "34F",
+    "indice_preuve": 2,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 17932,
+    "sn": "100007846"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "100007846",
+  "appuis": [
+   {
+    "id_echantillon": "e10928e8",
+    "notation": "34F",
+    "indice_preuve": 3,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 11856,
+    "sn": "100007846",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 98,
+  "g": "negatif",
+  "o": "e_1_29",
+  "s0": "107893253",
+  "appuis": [
+   {
+    "id_echantillon": "e1f17a37",
+    "notation": "41C75",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 21412,
+    "sn": "103248958"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 166,
+  "g": "negatif",
+  "o": "e_1_2",
+  "s0": "102207647",
+  "appuis": [
+   {
+    "id_echantillon": "e37e089f",
+    "notation": "45D313",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 22054
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 96,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "113104059",
+  "appuis": [
+   {
+    "id_echantillon": "e4399452",
+    "notation": "97O",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 21239,
+    "sn": "100017222"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 41,
+  "g": "indetermine",
+  "o": "e_1_3",
+  "s0": "103176386",
+  "appuis": [
+   {
+    "id_echantillon": "e61e685b",
+    "notation": "41C341",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 1953
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "113893694",
+  "appuis": [
+   {
+    "id_echantillon": "e7c0937d",
+    "notation": "47I2223",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2595,
+    "sn": "113893694",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 105,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "108183290",
+  "appuis": [
+   {
+    "id_echantillon": "e82c6401",
+    "notation": "46A7",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 3787,
+    "sn": "108182379"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 76,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "108646787",
+  "appuis": [
+   {
+    "id_echantillon": "e8b1fff5",
+    "notation": "11Q7551",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 7835,
+    "sn": "108648322"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 106,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "103456024",
+  "appuis": [
+   {
+    "id_echantillon": "e9ccd788",
+    "notation": "46C21",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 22321
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "102464065",
+  "appuis": [
+   {
+    "id_echantillon": "ebd13eba",
+    "notation": "31A2252",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 12961
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 48,
+  "g": "positif",
+  "o": "e_1_18",
+  "s0": "107950418",
+  "appuis": [
+   {
+    "id_echantillon": "f053c4a5",
+    "notation": "32B3",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 15578,
+    "sn": "107942152"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 141,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "109411430",
+  "appuis": [
+   {
+    "id_echantillon": "f191547c",
+    "notation": "21D",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 4763,
+    "sn": "109225146"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 188,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "110432674",
+  "appuis": [
+   {
+    "id_echantillon": "f8768ca5",
+    "notation": "11Q621",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 30127,
+    "sn": "110432674",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 135,
+  "g": "positif",
+  "o": "v_1_25",
+  "s0": "202230772",
+  "appuis": [
+   {
+    "id_echantillon": "f8df7ad4",
+    "notation": "11Q61",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "p",
+    "c": 2878,
+    "sn": "202230772",
+    "k_trivial": "identite"
+   }
+  ]
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "100039545",
+  "appuis": [
+   {
+    "id_echantillon": "fb0c192e",
+    "notation": "41B12(COAL)",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 11100
+   }
+  ]
+ },
+ {
+  "langue": "en",
+  "fiche": 101,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "100283568",
+  "appuis": [
+   {
+    "id_echantillon": "fc55a698",
+    "notation": "31A2711",
+    "indice_preuve": 0,
+    "indice_appui": 0,
+    "k": "c",
+    "c": 3674
+   }
+  ]
+ }
+]

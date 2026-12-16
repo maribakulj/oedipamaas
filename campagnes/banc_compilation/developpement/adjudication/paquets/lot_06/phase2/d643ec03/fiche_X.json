@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d643ec03",
+  "notation": "71E1112",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le Pharaon ordonne le harcèlement du peuple juif",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "PHARAON",
+      "mots": "Pharaon"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:ordonner",
+      "mots": "ordonne"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "le Pharaon ordonne"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:harcèlement",
+      "mots": "harcèlement"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "ordonne le harcèlement"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:peuple",
+      "mots": "peuple juif"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e6",
+      "propriete": "lex:juif",
+      "mots": "juif"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e6",
+      "mots": "du peuple juif"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['PHARAON']), evenement(v(e1), ordonner), role(v(e1), agent, v(x)), evenement(v(e2), 'harcèlement'), role(v(e1), theme, v(e2)), type(v(x2), peuple), propriete(v(x2), juif), role(v(e2), patient, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Pas de D2 retenu : « ordonne » n'a qu'une figure, « harcèlement » n'a qu'un participant (le peuple). Doute : l'ordre pourrait se lire comme discours rapporté (5.6), contenu non figuré ; je garde l'événement du harcèlement avec son patient. « Pharaon » traité comme nom (titre unique, majuscule dans les deux langues), doute."
+}

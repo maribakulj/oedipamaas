@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23R32",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/caea1c9c.json",
+  "empreinte": "aa7f2962c195301811c14ca29853318d158cd9b0c8c78b1a1750e2f6a2c4b92e"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/caea1c9c/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/caea1c9c/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l2.phi",
+   "valeur_X": "lecture « épithète d'un ensemble » : une propriété lex:12 sur les heures",
+   "valeur_Y": "aucun élément pour « 12 »",
+   "valeur_premiere": "aucun élément pour « 12 »",
+   "decision": "aucun élément pour le numéral",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the last 12 hours of the day »"
+    }
+   ],
+   "motif": "Pour l'épithète d'un ensemble, le 4.6 dit : « Pas d'élément nombre ; dites-le dans le commentaire. » Le numéral nomme l'ensemble et ne contraint pas l'image : le réécrire en propriété rétablit dans Φ ce que la précision en retire.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/caea1c9c.json",
+ "regles_creees": []
+}

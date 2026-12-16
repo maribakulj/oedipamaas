@@ -1,0 +1,257 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "51184852",
+    "notation": "92L72168",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "mort de Chiron : il est blessé mortellement au genoux par une flèche d'Hercule, lors du combat de celui-ci avec les centaures",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de scène (« mort de Chiron ») suivi de « : » et de sa description (4.3)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "flèche d'Hercule",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure, après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "combat de celui-ci avec les centaures",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« combat » : un nom d'action dont Hercule (« de celui-ci ») et les centaures (« avec », régi par le nom) sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92L7216",
+      "mots": "suffering, misfortune",
+      "description": "les souffrances et malheurs de Chiron (libellé anglais du parent ; le français est fautif)"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la mort de Chiron : il est blessé mortellement au genou par une flèche d'Hercule, pendant le combat d'Hercule avec les centaures",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:mort",
+            "marque": "difference",
+            "mots": "mort"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHIRON",
+            "marque": "non_distinctif",
+            "mots": "Chiron"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "mort de Chiron"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:blesser",
+            "marque": "difference",
+            "mots": "blessé"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "il est blessé"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:mortellement",
+            "marque": "difference",
+            "mots": "mortellement"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:genou",
+            "marque": "difference",
+            "mots": "genoux"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:à",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "au genoux"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:flèche",
+            "marque": "difference",
+            "mots": "flèche"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e9",
+            "marque": "difference",
+            "mots": "par une flèche"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERCULE",
+            "marque": "difference",
+            "mots": "Hercule"
+          },
+          {
+            "id": "e12",
+            "nature": "relation",
+            "de": "e9",
+            "relation": "lex:de",
+            "vers": "e11",
+            "marque": "difference",
+            "mots": "d'Hercule"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "entre": [
+              "e9",
+              "e11"
+            ],
+            "marque": "difference",
+            "mots": "d'Hercule"
+          },
+          {
+            "id": "e14",
+            "nature": "evenement",
+            "predicat": "lex:combat",
+            "marque": "difference",
+            "mots": "combat"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "evenement": "e14",
+            "role": "agent",
+            "participant": "e11",
+            "marque": "difference",
+            "mots": "combat de celui-ci"
+          },
+          {
+            "id": "e16",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:centaure",
+            "marque": "difference",
+            "mots": "centaures"
+          },
+          {
+            "id": "e17",
+            "nature": "role",
+            "evenement": "e14",
+            "role": "co_agent",
+            "participant": "e16",
+            "marque": "difference",
+            "mots": "avec les centaures"
+          },
+          {
+            "id": "e18",
+            "nature": "distincts",
+            "entre": [
+              "e11",
+              "e16"
+            ],
+            "marque": "difference",
+            "mots": "avec"
+          },
+          {
+            "id": "e19",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:lors_de",
+            "vers": "e14",
+            "marque": "difference",
+            "mots": "lors du"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "et([evenement(v(m), mort), nom(v(c), ['CHIRON']), role(v(m), patient, v(c)), evenement(v(b), blesser), role(v(b), patient, v(c)), propriete(v(b), mortellement), type(v(g), genou), relation(v(b), 'à', v(g)), type(v(f), 'flèche'), role(v(b), agent, v(f)), nom(v(h), ['HERCULE']), relation(v(f), de, v(h)), distincts(v(f), v(h)), evenement(v(k), combat), role(v(k), agent, v(h)), type(v(t), centaure), role(v(k), agent, v(t)), distincts(v(h), v(t)), relation(v(b), lors_de, v(k))])",
+        "ajout": "les centaures agents du combat, et non seulement co-agents",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e17"
+            ],
+            "limite": "L5",
+            "description": "co_agent : le « avec » régi par le nom d'action (3.5)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 categorie : le nom de scène en événement, puis la description (4.3). D4 « flèche d'Hercule » ; D2 « combat … avec » : centaures co_agent, Q plus forte (3.5, L5). Passif : la flèche, complément d'agent, est agent (5.6). « lors du » : relation entre événements ; « au genou » : de l'événement, sans possession non dite (5.8). Parent fr fautif (« (histoire de) Chiron - attributs », en « suffering, misfortune of Chiron ») : défaut de la ressource ; marquage d'après l'anglais. Chiron, dans le parent et la sœur : non distinctif."
+}

@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "741e2b5d",
+  "notation": "11C14",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbol of God the Father",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (Dieu le Père), après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(pillar of) fire ~ symbol of God the Father",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« symbols of God the Father »",
+     "notation": "11C1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (rays of) light ~ symbol of God the Father » : le même « ~ »",
+     "notation": "11C15"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le feu, ou la colonne de feu, traité sous l'aspect de symbole de Dieu le Père",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:fire",
+        "lex:pillar_of_fire"
+       ]
+      },
+      "marque": "difference",
+      "mots": "(pillar of) fire"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:symbol",
+      "marque": "non_distinctif",
+      "mots": "symbol"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GOD THE FATHER",
+      "marque": "non_distinctif",
+      "mots": "God the Father"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la lecture première. « (pillar of) fire » : union (2.1, mots-clés) ; « symbol of God the Father » : D4 écrit par le 3.7 (relation et distincts), dans l'aspect du « ~ »."
+}

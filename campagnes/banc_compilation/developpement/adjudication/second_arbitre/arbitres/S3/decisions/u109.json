@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92L7213",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u109.json",
+    "empreinte": "6c332b0ebe0182a888d7ce459e3f1a678ff6802db49ce3a9a0c6e380612526f0"
+  },
+  "fiches": {
+    "X": "paquets/u109/fiche_X.json",
+    "Y": "paquets/u109/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D13",
+      "valeur_Y": "D13 ellipse tete_seule sur « activités »",
+      "valeur_premiere": "pas de D13",
+      "decision": "pas de D13 : « activités » est complet par lui-même ; la portée des épithètes est un point de portée",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« activités et relations non-agressives, amicales ou neutres de Chiron » : « activités » se lit sans l'épithète"
+        }
+      ],
+      "motif": "Le 3.11 (contre-indice) : un segment complet par lui-même ne fait de la reprise qu'une lecture possible, et c'est un point de portée (§ 8). R-26 le confirme : un terme complet par lui-même ne donne pas de D13. Les deux fiches traitent d'ailleurs la portée en lecture écartée.",
+      "regles": [
+        "R-26"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u109.json",
+  "regles_creees": []
+}

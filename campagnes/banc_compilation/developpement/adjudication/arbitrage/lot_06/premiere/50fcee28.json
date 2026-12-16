@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "50fcee28",
+    "notation": "83(OVID, Metamorphoses V:385-424)",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Calliope sings: Dis and the rape of Proserpine",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "notation": "83(OVID, Metamorphoses V:425-486)",
+          "citation": "« Calliope sings: Ceres searches for Proserpine » : le même cadre avant le « : »"
+        },
+        {
+          "source": "libelle",
+          "citation": "« sings: » : ce qui suit est le contenu du chant"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "Dis and the rape of Proserpine",
+      "description": "un nom de figure et un nom d'action coordonnés, dans le contenu d'un chant : le sujet chanté",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« and » entre un nom propre et un groupe nominal d'action"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Calliope chante ; le contenu de son chant est Dis et l'enlèvement de Proserpine (non figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CALLIOPE",
+            "marque": "difference",
+            "mots": "Calliope"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:sing",
+            "marque": "difference",
+            "mots": "sings"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Calliope sings"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:dis_and_the_rape_of_proserpine",
+            "marque": "difference",
+            "mots": "Dis and the rape of Proserpine"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": ":"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CALLIOPE']), evenement(v(e), sing), role(v(e), agent, v(c)), type(v(x), dis_and_the_rape_of_proserpine), role(v(e), theme, v(x))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'enlèvement de Proserpine par Dis figuré, le chant de Calliope n'étant que le cadre du récit",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Calliope sings: » : ce qui suit le « : » est le contenu d'un chant, un discours rapporté, non figuré (5.6, 4.4 « A voice says: … »)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Je suis le 5.6 : le contenu du chant est un concept, sans ses figures. Doute fort : toutes les sœurs « Calliope sings: … » sont des épisodes du récit d'Ovide, que l'on figure sans Calliope ; la lecture écartée n'est exclue que par la règle du discours rapporté, aucune autre source ne la rend fausse. Le D1 du contenu est relevé (autre) sans effet sur Φ. Calliope n'est pas dans toutes les sœurs, et le parent l'énumère seulement : différence."
+}

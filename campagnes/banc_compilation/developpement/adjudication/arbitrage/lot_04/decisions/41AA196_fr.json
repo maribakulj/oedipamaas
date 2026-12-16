@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41AA196",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/0a682fc2.json",
+    "empreinte": "9ca288acfb6437c403c4dd4f70b20caae008bfac101a926e6a92750b9deea167"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/0a682fc2/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/0a682fc2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "propriété civique portée par l'élément type e2 ; intérieur en propriété",
+      "valeur_Y": "propriété civique sur le référent e1 ; intérieur en type",
+      "valeur_premiere": "propriété civique sur le référent ; intérieur en type",
+      "decision": "propriété lex:civique sur le référent e1, type lex:intérieur",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« architecture civique : intérieur » : « civique » qualifie l'architecture, qui est un type du référent"
+        }
+      ],
+      "motif": "Le 5.12 fait porter une propriété sur un référent (propriete(?x)) ; X la fait porter sur l'élément type e2, ce qui laisse dans sa q_ref une variable v(e2) qu'aucun atome ne pose. Après le « : » de catégorie, « intérieur » est un type de plus du même référent (4.3, 5.13).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/0a682fc2.json",
+  "regles_creees": []
+}

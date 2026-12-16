@@ -1,0 +1,1 @@
+Les PDF et extraits de src/ et src_raganato/ sont des copies de travail d'articles tiers : ne jamais les archiver sur une branche publique.

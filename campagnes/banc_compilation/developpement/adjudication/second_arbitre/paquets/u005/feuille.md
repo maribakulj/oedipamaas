@@ -1,0 +1,21 @@
+### f28e52a5 — 11I62(JESUS SIRACH)5 (fr)
+
+- **Libellé (fr)** : Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament
+- **Libellé (en)** : Jesus Sirach (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament
+- **Parent(s)** :
+  - 11I62(JESUS SIRACH) — en : Jesus Sirach (not in biblical context) ; fr : Jésus Sirach (hors du contexte biblique)
+- **Sœurs** :
+  - 11I62(JESUS SIRACH)1 — en : Jesus Sirach (not in biblical context) - founder, initiator ~ the Old Testament (not in biblical context) ; fr : Jésus Sirach (hors du contexte biblique) - fondateur, ancêtre ~ l'Ancien Testament (hors du contexte biblique)
+  - 11I62(JESUS SIRACH)2 — en : Jesus Sirach (not in biblical context) - patron, intercessor ~ the Old Testament (not in biblical context) ; fr : Jésus Sirach (hors du contexte biblique) - patron, intercesseur ~ l'Ancien Testament (hors du contexte biblique)
+  - 11I62(JESUS SIRACH)3 — en : Jesus Sirach (not in biblical context) - (other) specific aspects, e.g. allegorical and symbolical aspects of male persons from the Old Testament (not in biblical context) ; fr : Jésus Sirach (hors du contexte biblique) - (autres) aspects particuliers de personnages masculins de l'Ancien Testament (hors du contexte biblique), p.ex. aspects allégoriques et symboliques
+  - 11I62(JESUS SIRACH)4 — en : Jesus Sirach (not in biblical context) - personal devotions of male persons from the Old Testament, e.g. vision, prayer, penitence ; fr : Jésus Sirach (hors du contexte biblique) - dévotion personnelle de personnages masculins de l'Ancien Testament, p.ex. vision, prière, pénitence
+  - 11I62(JESUS SIRACH)6 — en : Jesus Sirach (not in biblical context) - post-mortem occurrences of male persons from the Old Testament, e.g. finding and transportation of relics ; fr : Jésus Sirach (hors du contexte biblique) - événements posthumes de personnages masculins de l'Ancien Testament, p.ex. découverte et translation des reliques (hors du contexte biblique)
+  - 11I62(JESUS SIRACH)7 — en : Jesus Sirach (not in biblical context) - other activities, relationships, etc. of male persons from the Old Testament ; fr : Jésus Sirach (hors du contexte biblique) - autres activités, relations etc. de personnages masculins de l'Ancien Testament (hors du contexte biblique)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - history
+  - legend
+- **Mots-clés (fr)** :
+  - histoire
+  - légende
+- **Notes** : non disponibles dans la base

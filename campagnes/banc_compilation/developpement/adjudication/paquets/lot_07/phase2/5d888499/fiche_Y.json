@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5d888499",
+  "notation": "71H9242",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "David gives Solomon the plan of the temple",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe « gives » à deux figures nommées, David et Solomon"
+    },
+    {
+     "source": "parent",
+     "citation": "« David instructs Solomon to build the temple » : les deux figures",
+     "notation": "71H924"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H924",
+   "mots": "instructs … to build the temple (1 Chronicles 28-29:9, 22)",
+   "description": "David donne ses instructions à Salomon pour la construction; le libellé n'en reprend que le don d'un plan"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "David donne à Salomon le plan du temple",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "DAVID",
+      "mots": "David"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "SOLOMON",
+      "mots": "Solomon"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "David gives Solomon"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:give",
+      "mots": "gives"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "David gives"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "destinataire",
+      "participant": "e2",
+      "mots": "gives Solomon"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:plan",
+      "mots": "plan"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e7",
+      "mots": "gives Solomon the plan"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "mots": "temple"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e9",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(d),['DAVID']), nom(v(s),['SOLOMON']), distincts(v(d),v(s)), evenement(v(e),give), role(v(e),agent,v(d)), role(v(e),destinataire,v(s)), type(v(p),plan), role(v(e),patient,v(p)), type(v(t),temple), relation(v(p),of,v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« of the temple » : « of » + chose, sans construction; relation lex:of du plan vers le temple (3.7). David, Salomon et le temple sont dans le parent (et le temple dans toutes les sœurs) : non distinctifs; le don, le plan et la relation distinguent."
+}

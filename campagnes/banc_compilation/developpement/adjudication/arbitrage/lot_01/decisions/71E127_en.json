@@ -1,0 +1,75 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E127",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/685d0db9.json",
+  "empreinte": "bbf39c1ffda4ec581e85900a3dbf7fd21103c31cbbb1fc0a63d4581f55205312"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/685d0db9/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/685d0db9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "les Israélites, patients de l'événement lex:come_to_war",
+   "valeur_Y": "une relation lex:against des Amalécites vers les Israélites",
+   "valeur_premiere": "une relation lex:against de l'événement vers les Israélites",
+   "decision": "le rôle patient des Israélites (X)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« les Amalécites viennent combattre les Israélites » : les Israélites sont l'objet direct du verbe de combat"
+    }
+   ],
+   "motif": "Le 5.6 donne un rôle à chaque participant d'un verbe ; le guide n'emploie une relation que pour ce qui n'a pas de rôle (le compagnon, le lieu d'un déplacement). L'adversaire est un participant, objet direct dans l'autre langue : patient (R-14, R-7). La relation de Y, partie des Amalécites, ne le rattache pas à l'action.",
+   "regles": [
+    "R-14",
+    "R-7"
+   ]
+  },
+  {
+   "point": "marquage:e4",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference (son e2)",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« journey of Israel to Mount Sinai » : le peuple d'Israël",
+     "notation": "71E12"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« journey of the Israelites from Succoth to the Red Sea » : la marche d'Israël est celle des Israélites",
+     "notation": "71E121"
+    }
+   ],
+   "motif": "Le parent dit le peuple d'Israël, que la sœur 71E121 nomme « the Israelites » pour une part de la même marche : le parent implique les Israélites, non distinctifs (§ 6). Doute : l'implication passe par l'identité des deux désignations.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/685d0db9.json",
+ "regles_creees": [
+  "R-14"
+ ]
+}

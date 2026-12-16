@@ -1,0 +1,105 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0c678dbf",
+  "notation": "12L13(ODIN)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "la sagesse et de la magie",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« sagesse » seul des deux termes (3.2, critère 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« god of occult wisdom » : un seul terme pour deux (critère 1)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » : aurait pu faire une énumération ou des épithètes coordonnées (« dieu de la sagesse » et « dieu de la magie ») ; Φ diffère pour les épithètes : doute"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12L13(...)",
+   "mots": "représentations ~ dieux, demi-dieux, héros, etc. (avec NOM) (religion germanique et scandinave)",
+   "description": "la rubrique des dieux de la religion germanique et scandinave, sous l'aspect des représentations"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Odin, dieu de la sagesse ou de la magie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ODIN",
+      "marque": "difference",
+      "mots": "Odin"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:dieu",
+      "marque": "non_distinctif",
+      "mots": "dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:sagesse",
+        "lex:magie"
+       ]
+      },
+      "marque": "difference",
+      "mots": "sagesse et de la magie"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ODIN']), type(v(x1), dieu), ou([type(v(x3), sagesse), type(v(x3), magie)]), relation(v(x1), de, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : le départage 3.2 donne des synonymes (mot-clé « sagesse », anglais « occult wisdom »), mais « et » pourrait coordonner deux titres (conjonction). Je suis le guide : union. « dieu de … » : relation vers une notion, sans D4 (3.7). Le parent impose « dieu » (contexte) : non distinctif."
+}

@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e0a519f4",
+  "notation": "11Q73112",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q7311",
+   "mots": "la Sainte Messe (service divin, principalement celui de l'Église catholique)",
+   "description": "la messe comme service divin de l'Église catholique ; le libellé ne reprend que « la Messe »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la deuxième partie de la Messe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:partie",
+      "marque": "difference",
+      "mots": "partie"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:deuxième",
+      "marque": "difference",
+      "mots": "deuxième"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:messe",
+      "marque": "non_distinctif",
+      "mots": "Messe"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), partie), propriete(v(e1), 'deuxième'), type(v(e3), messe), relation(v(e1), de, v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « de la Messe » est un tout, pas une figure (3.7) ; « deuxième » est un ordinal, un modificateur (4.6). « partie de la Messe » est commun aux sœurs (non distinctif) ; seul l'ordinal distingue."
+}

@@ -1,0 +1,174 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2f8c4d84",
+    "notation": "95B(COMAETHO)7",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(histoire de) Comaetho - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(COMAETHO)7 : un nom entre parenthèses suivi du suffixe 7"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "le parent anglais « (story of) Comaetho »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« allégorie », « patron » : un mot dérivé et un autre mot, aucun terme entier seul (3.2) ; cf. 96A347 dans le guide"
+        },
+        {
+          "source": "enfants",
+          "citation": "« (histoire de) Comaetho - triomphe » : un aspect particulier",
+          "notation": "95B(COMAETHO)78"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "en tant que protecteur de",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« en tant que » suivi d'un nom au singulier, complément tronqué (3.9)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Comaetho, sous ses aspects spécifiques ou allégoriques, ou bien en tant que protecteur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Comaetho",
+            "sorte": "individu",
+            "nom": "COMAETHO"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "aspects spécifiques, aspects allégoriques",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:aspect_spécifique",
+                "lex:aspect_allégorique"
+              ]
+            }
+          },
+          {
+            "id": "e3",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "aspects spécifiques, aspects allégoriques",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2"
+            ]
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "protecteur",
+            "porte_sur": "e1",
+            "type": "lex:protecteur"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e2",
+                "e3"
+              ],
+              [
+                "e4"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « aspects » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un protecteur distinct de Comaetho",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c3": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« en tant que » au singulier, sans déterminant : l'apparence ou le rôle de la figure même (3.9)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le parent français dit « (histoire des) Danaïdes » : un défaut de la ressource, comme E-4 et E-7 ; je suis le parent anglais. Énumération de trois termes ; les deux « aspects » sont des mots de rubrique (theme, 4.9), « en tant que protecteur de » un D5 tronqué (type sur la figure, 3.9) : disjonction des deux. Seul Comaetho est dans le parent."
+}

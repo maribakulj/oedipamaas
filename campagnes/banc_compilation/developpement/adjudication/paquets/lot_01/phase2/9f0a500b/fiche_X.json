@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9f0a500b",
+  "notation": "95B(HERO & LEANDER)79",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Hero and Leander - veneration, honoured by",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)79 : nom entre parenthèses puis suffixe 79"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Hero and Leander",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander - … » : le parent est une histoire",
+     "notation": "95B(HERO & LEANDER)7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "veneration, honoured by",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« veneration » est le seul terme présent tel quel (« honouring » est un dérivé de « honoured ») : règle 2 du 3.2"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« culte, honoré par » : deux termes, comme en anglais"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "95B(HERO & LEANDER)7",
+   "mots": "(story of) Hero and Leander - specific aspects, allegorical aspects, as patron of",
+   "description": "la rubrique des aspects spécifiques, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le culte de Héro et Léandre, ou ce par quoi ils sont honorés",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "HERO"
+      ],
+      "mots": "Hero"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LEANDER"
+      ],
+      "mots": "Leander"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:veneration",
+        "lex:honoured_by"
+       ]
+      },
+      "mots": "veneration, honoured by"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "veneration"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "veneration"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HERO']), nom(v(x2), ['LEANDER']), distincts(v(x1), v(x2)), ou([evenement(v(ev4), veneration), evenement(v(ev4), honoured_by)]), role(v(ev4), patient, v(x1)), role(v(ev4), patient, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D8, D1 (épisode : le parent est une histoire), D1 synonymes (règle 2 appliquée à la lettre ; « honoured by » est tronqué : rien n'est restitué). Les deux figures sont patients de l'événement (choix). Clé de notation « HERO & LEANDER » impossible (schéma)."
+}

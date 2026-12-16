@@ -1,0 +1,161 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bde52d5d",
+  "notation": "12H13(RAMA)61",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Rama in exile in the forest",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 12H13(RAMA)61 : nom entre parenthèses puis suffixe 61"
+    },
+    {
+     "source": "parent",
+     "citation": "« suffering, misfortune of Rama » : même figure",
+     "notation": "12H13(RAMA)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12H13(RAMA)6",
+   "mots": "suffering, misfortune",
+   "description": "la rubrique des souffrances et mésaventures de Rama, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Rama est en exil, et se trouve dans la forêt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Rama",
+      "sorte": "individu",
+      "nom": "RAMA"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "exile",
+      "sorte": "etat",
+      "type": "lex:exile"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in exile",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "forest",
+      "sorte": "individu",
+      "type": "lex:forest"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in the forest",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['RAMA']), type(v(y), exile), relation(v(x), in, v(y)), type(v(z), forest), relation(v(x), in, v(z))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "Rama est en exil, et l'exil est dans la forêt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Rama",
+      "sorte": "individu",
+      "nom": "RAMA"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "exile",
+      "sorte": "etat",
+      "type": "lex:exile"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in exile",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "forest",
+      "sorte": "individu",
+      "type": "lex:forest"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in the forest",
+      "de": "e2",
+      "relation": "lex:in",
+      "vers": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['RAMA']), type(v(y), exile), relation(v(x), in, v(y)), type(v(z), forest), relation(v(y), in, v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "D8 seul : « in exile », « in the forest » : cadres sans verbe (relations). Rattachement de « in the forest » : à Rama, ou à l'exil ; aucune source ne tranche (parent, sœurs, mots-clés « exile », « forest » séparés)."
+}

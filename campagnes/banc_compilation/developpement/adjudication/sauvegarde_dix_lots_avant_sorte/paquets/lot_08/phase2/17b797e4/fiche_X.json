@@ -1,0 +1,135 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "17b797e4",
+  "notation": "71C1321",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abraham négociant une sépulture avec Éphrôn",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« négociant … avec Éphrôn » : « avec » régi par le verbe ; deux figures, Abraham et Éphrôn"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C132",
+   "mots": "la mort de Sara (Genèse 23)",
+   "description": "la mort de Sara et ce qui suit (Genèse 23) ; le libellé précise la négociation"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abraham négocie une sépulture avec Éphrôn",
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(a),['ABRAHAM']), nom(v(p),['EPHRON']), evenement(v(e),'négocier'), role(v(e),agent,v(a)), role(v(e),agent,v(p)), type(v(s),'sépulture'), role(v(e),patient,v(s)), distincts(v(a),v(p))])",
+    "ajout": "Éphrôn est agent de l'événement, et non seulement co_agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5",
+      "description": "le rôle co_agent n'existe pas dans le langage des requêtes (3.5, 71C317)"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Abraham",
+      "sorte": "individu",
+      "nom": [
+       "ABRAHAM"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "négociant",
+      "predicat": "lex:négocier"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Abraham négociant",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "sépulture",
+      "sorte": "individu",
+      "type": "lex:sépulture"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "une sépulture",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Éphrôn",
+      "sorte": "individu",
+      "nom": [
+       "EPHRON"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "avec Éphrôn",
+      "evenement": "e2",
+      "role": "co_agent",
+      "participant": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "avec Éphrôn",
+      "entre": [
+       "e1",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« avec Éphrôn » est régi par « négociant » : co_agent, donc plus forte avec Éphrôn agent (3.5). Abraham n'est pas dans le parent (« la mort de Sara ») : différence."
+}

@@ -1,0 +1,38 @@
+{
+ "fr": {
+  "fiches_total": 100,
+  "fiches_utilisees_X71": 64,
+  "fiche_utilisee_X71": {
+   "textes": 192,
+   "codes_conditionnels": 45298,
+   "elements": 12189,
+   "sens_distincts": 3880,
+   "sens_distincts_non_vus_dans_X71": 3675
+  },
+  "fiche_non_utilisee_X71": {
+   "textes": 108,
+   "codes_conditionnels": 24510,
+   "elements": 6380,
+   "sens_distincts": 2459,
+   "sens_distincts_non_vus_dans_X71": 2324
+  }
+ },
+ "en": {
+  "fiches_total": 100,
+  "fiches_utilisees_X71": 66,
+  "fiche_utilisee_X71": {
+   "textes": 198,
+   "codes_conditionnels": 12509,
+   "elements": 4632,
+   "sens_distincts": 1778,
+   "sens_distincts_non_vus_dans_X71": 1609
+  },
+  "fiche_non_utilisee_X71": {
+   "textes": 102,
+   "codes_conditionnels": 6205,
+   "elements": 2236,
+   "sens_distincts": 1204,
+   "sens_distincts_non_vus_dans_X71": 1106
+  }
+ }
+}

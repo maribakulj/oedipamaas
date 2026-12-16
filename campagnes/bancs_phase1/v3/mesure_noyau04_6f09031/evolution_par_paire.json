@@ -1,0 +1,757 @@
+{
+ "A_code_seul": {
+  "c1": {
+   "comptes_avant": {
+    "fr": {
+     "inconnue": 730,
+     "etablie_sous_hypotheses": 21
+    },
+    "en": {
+     "inconnue": 711,
+     "etablie_sous_hypotheses": 11,
+     "etablie": 20,
+     "ecartee": 1
+    }
+   },
+   "comptes_apres": {
+    "fr": {
+     "inconnue": 731,
+     "etablie_sous_hypotheses": 20
+    },
+    "en": {
+     "inconnue": 713,
+     "etablie_sous_hypotheses": 10,
+     "etablie": 19,
+     "ecartee": 1
+    }
+   },
+   "changements": [
+    {
+     "paire": "co-022#0",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "identite"
+     ],
+     "natures_apres": [],
+     "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of"
+    },
+    {
+     "paire": "mn-012#3",
+     "langue": "fr",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "inconnue",
+     "natures_avant": [
+      "lecture_sens"
+     ],
+     "natures_apres": [],
+     "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+    },
+    {
+     "paire": "sa-015#2",
+     "langue": "en",
+     "avant": "etablie",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [],
+     "natures_apres": [],
+     "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from hi"
+    }
+   ],
+   "matrice": {
+    "fr": {
+     "etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "etablie_sous_hypotheses -> inconnue": 1,
+     "etablie -> inconnue": 1
+    }
+   },
+   "selon_la_reference": {
+    "fr": {
+     "ref=inconnue : etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "ref=ecartee : etablie_sous_hypotheses -> inconnue": 1,
+     "ref=ecartee : etablie -> inconnue": 1
+    }
+   }
+  },
+  "c2": {
+   "comptes_avant": {
+    "fr": {
+     "inconnue": 730,
+     "etablie_sous_hypotheses": 21
+    },
+    "en": {
+     "inconnue": 712,
+     "etablie_sous_hypotheses": 27,
+     "etablie": 4
+    }
+   },
+   "comptes_apres": {
+    "fr": {
+     "inconnue": 731,
+     "etablie_sous_hypotheses": 20
+    },
+    "en": {
+     "inconnue": 714,
+     "etablie_sous_hypotheses": 25,
+     "etablie": 4
+    }
+   },
+   "changements": [
+    {
+     "paire": "co-022#0",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "identite",
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of"
+    },
+    {
+     "paire": "mn-012#3",
+     "langue": "fr",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "inconnue",
+     "natures_avant": [
+      "connaissance_non_attestee",
+      "inventaire_non_exhaustif",
+      "lecture_sens"
+     ],
+     "natures_apres": [],
+     "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+    },
+    {
+     "paire": "sa-015#2",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from hi"
+    }
+   ],
+   "matrice": {
+    "fr": {
+     "etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "etablie_sous_hypotheses -> inconnue": 2
+    }
+   },
+   "selon_la_reference": {
+    "fr": {
+     "ref=inconnue : etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "ref=ecartee : etablie_sous_hypotheses -> inconnue": 2
+    }
+   }
+  },
+  "c3": {
+   "comptes_avant": {
+    "fr": {
+     "inconnue": 751
+    },
+    "en": {
+     "inconnue": 720,
+     "etablie_sous_hypotheses": 19,
+     "etablie": 4
+    }
+   },
+   "comptes_apres": {
+    "fr": {
+     "inconnue": 751
+    },
+    "en": {
+     "inconnue": 722,
+     "etablie_sous_hypotheses": 17,
+     "etablie": 4
+    }
+   },
+   "changements": [
+    {
+     "paire": "co-022#0",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "identite",
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of"
+    },
+    {
+     "paire": "sa-015#2",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from hi"
+    }
+   ],
+   "matrice": {
+    "fr": {},
+    "en": {
+     "etablie_sous_hypotheses -> inconnue": 2
+    }
+   },
+   "selon_la_reference": {
+    "fr": {},
+    "en": {
+     "ref=ecartee : etablie_sous_hypotheses -> inconnue": 2
+    }
+   }
+  },
+  "c4": {
+   "comptes_avant": {
+    "fr": {
+     "inconnue": 751
+    },
+    "en": {
+     "inconnue": 720,
+     "etablie_sous_hypotheses": 19,
+     "etablie": 4
+    }
+   },
+   "comptes_apres": {
+    "fr": {
+     "inconnue": 751
+    },
+    "en": {
+     "inconnue": 722,
+     "etablie_sous_hypotheses": 17,
+     "etablie": 4
+    }
+   },
+   "changements": [
+    {
+     "paire": "co-022#0",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "identite",
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of"
+    },
+    {
+     "paire": "sa-015#2",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from hi"
+    }
+   ],
+   "matrice": {
+    "fr": {},
+    "en": {
+     "etablie_sous_hypotheses -> inconnue": 2
+    }
+   },
+   "selon_la_reference": {
+    "fr": {},
+    "en": {
+     "ref=ecartee : etablie_sous_hypotheses -> inconnue": 2
+    }
+   }
+  },
+  "c5": {
+   "comptes_avant": {
+    "fr": {
+     "inconnue": 732,
+     "etablie_sous_hypotheses": 19
+    },
+    "en": {
+     "inconnue": 712,
+     "etablie_sous_hypotheses": 27,
+     "etablie": 4
+    }
+   },
+   "comptes_apres": {
+    "fr": {
+     "inconnue": 733,
+     "etablie_sous_hypotheses": 18
+    },
+    "en": {
+     "inconnue": 714,
+     "etablie_sous_hypotheses": 25,
+     "etablie": 4
+    }
+   },
+   "changements": [
+    {
+     "paire": "co-022#0",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "identite",
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of"
+    },
+    {
+     "paire": "mn-012#3",
+     "langue": "fr",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "inconnue",
+     "natures_avant": [
+      "connaissance_non_attestee",
+      "lecture_sens"
+     ],
+     "natures_apres": [],
+     "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+    },
+    {
+     "paire": "sa-015#2",
+     "langue": "en",
+     "avant": "etablie_sous_hypotheses",
+     "apres": "inconnue",
+     "reference": "ecartee",
+     "natures_avant": [
+      "inventaire_non_exhaustif"
+     ],
+     "natures_apres": [],
+     "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from hi"
+    }
+   ],
+   "matrice": {
+    "fr": {
+     "etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "etablie_sous_hypotheses -> inconnue": 2
+    }
+   },
+   "selon_la_reference": {
+    "fr": {
+     "ref=inconnue : etablie_sous_hypotheses -> inconnue": 1
+    },
+    "en": {
+     "ref=ecartee : etablie_sous_hypotheses -> inconnue": 2
+    }
+   }
+  }
+ },
+ "B_k_iconclass": {
+  "comptes_c4": {
+   "fr": {
+    "inconnue": 751
+   },
+   "en": {
+    "inconnue": 722,
+    "etablie_sous_hypotheses": 17,
+    "etablie": 4
+   }
+  },
+  "comptes_c5": {
+   "fr": {
+    "inconnue": 733,
+    "etablie_sous_hypotheses": 18
+   },
+   "en": {
+    "inconnue": 714,
+    "etablie_sous_hypotheses": 25,
+    "etablie": 4
+   }
+  },
+  "changements": [
+   {
+    "paire": "co-014#0",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "par_contexte",
+    "natures_avant": [],
+    "natures_apres": [
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Oil on canvas, c. 1830. In a snow-covered cemetery, a young widow in mourning lays a wreath on a grave. A marb"
+   },
+   {
+    "paire": "co-014#2",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de f"
+   },
+   {
+    "paire": "co-014#3",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de f"
+   },
+   {
+    "paire": "co-014#4",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "par_contexte",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de f"
+   },
+   {
+    "paire": "co-014#5",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "par_contexte",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil, qui ne pleure pas, dépo"
+   },
+   {
+    "paire": "co-014#base",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "par_contexte",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de f"
+   },
+   {
+    "paire": "co-016#1",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Holy card, chromolithograph, c. 1890. A little girl is led by the hand across a broken footbridge over a torre"
+   },
+   {
+    "paire": "co-016#4",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl by the hand ac"
+   },
+   {
+    "paire": "co-016#5",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl, who wears no "
+   },
+   {
+    "paire": "co-016#base",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl by the hand ac"
+   },
+   {
+    "paire": "dc-022#1",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Tapisserie, Tournai, vers 1470. Dans un verger, un jeune homme agenouillé donne une pomme à une jeune fille de"
+   },
+   {
+    "paire": "ee-014#1",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Tapisserie de laine et soie, Tournai, vers 1470. Une haute tour est bâtie par des maçons, qui posent encore le"
+   },
+   {
+    "paire": "ee-023#1",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Oil on canvas, Dutch, c. 1660. The tapestry on the back wall, behind a young woman reading a letter, depicts a"
+   },
+   {
+    "paire": "ee-023#4",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Oil on canvas, Dutch, c. 1660. A young woman sits reading a letter; on the back wall a tapestry shows a shephe"
+   },
+   {
+    "paire": "ee-023#base",
+    "langue": "en",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Oil on canvas, Dutch, c. 1660. A young woman sits reading a letter in an interior, her maid standing beside he"
+   },
+   {
+    "paire": "ep-002#2",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Panneau votif peint sur bois. Dans la tempête, la foudre frappe le voilier, dont le grand mât se fend ; trois "
+   },
+   {
+    "paire": "ep-002#5",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "non_certifiee",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Panneau votif peint sur bois. Selon la notice ancienne que cite le catalogue, le panneau montre le voilier fra"
+   },
+   {
+    "paire": "ep-018#1",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie_sous_hypotheses",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "identite",
+     "lecture_sens"
+    ],
+    "texte": "Chapiteau roman sculpté sur deux registres. Au registre supérieur, Caïn tue Abel avec une massue ; au registre"
+   },
+   {
+    "paire": "mn-012#1",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+   },
+   {
+    "paire": "mn-012#2",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+   },
+   {
+    "paire": "mn-012#base",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "non_certifiee",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout de"
+   },
+   {
+    "paire": "mn-022#0",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "inventaire_non_exhaustif",
+     "lecture_sens"
+    ],
+    "texte": "Gravure sur bois, Lyon, 1540. Pharaon dort dans un lit à courtines. Dans une nuée au-dessus de lui est figuré "
+   },
+   {
+    "paire": "nr-009#0",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "inconnue",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Nature morte de perdrix mortes, d'une trompe de chasse et d'une poire à poudre sur un rebord de pierre. Le pei"
+   },
+   {
+    "paire": "rq-008#6",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C. Les trois Grâces, nues, se tiennent enlacées, celle du centre vu"
+   },
+   {
+    "paire": "rq-008#base",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C., restauré au XVIIe siècle. Les trois Grâces, nues, se tiennent e"
+   },
+   {
+    "paire": "sa-011#1",
+    "langue": "fr",
+    "avant": "inconnue",
+    "apres": "etablie_sous_hypotheses",
+    "reference": "etablie",
+    "natures_avant": [],
+    "natures_apres": [
+     "connaissance_non_attestee",
+     "lecture_sens"
+    ],
+    "texte": "Scène de genre, huile sur toile, Delft, vers 1660. Dans une cuisine dallée de blanc et de noir, la servante, q"
+   }
+  ],
+  "matrice": {
+   "fr": {
+    "inconnue -> etablie_sous_hypotheses": 18
+   },
+   "en": {
+    "inconnue -> etablie_sous_hypotheses": 8
+   }
+  },
+  "selon_la_reference": {
+   "fr": {
+    "ref=etablie : inconnue -> etablie_sous_hypotheses": 11,
+    "ref=par_contexte : inconnue -> etablie_sous_hypotheses": 3,
+    "ref=non_certifiee : inconnue -> etablie_sous_hypotheses": 2,
+    "ref=etablie_sous_hypotheses : inconnue -> etablie_sous_hypotheses": 1,
+    "ref=inconnue : inconnue -> etablie_sous_hypotheses": 1
+   },
+   "en": {
+    "ref=etablie : inconnue -> etablie_sous_hypotheses": 7,
+    "ref=par_contexte : inconnue -> etablie_sous_hypotheses": 1
+   }
+  }
+ }
+}

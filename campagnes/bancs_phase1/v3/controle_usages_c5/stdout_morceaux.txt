@@ -1,0 +1,16 @@
+{"chargement_ms":13053.544,"documents":75,"erreurs":0,"incomplets":0,"ms_par_document":1146}
+code 0
+{"chargement_ms":17049.397,"documents":75,"erreurs":0,"incomplets":0,"ms_par_document":1521}
+code 0
+{"chargement_ms":18467.816,"documents":75,"erreurs":0,"incomplets":0,"ms_par_document":1210}
+code 0
+{"chargement_ms":13159.432,"documents":75,"erreurs":0,"incomplets":0,"ms_par_document":1071}
+code 0
+{"chargement_ms":16848.102,"documents":75,"erreurs":0,"incomplets":1,"ms_par_document":14737}
+code 0
+{"chargement_ms":16667.284,"documents":75,"erreurs":0,"incomplets":1,"ms_par_document":12699}
+code 0
+{"chargement_ms":14514.689,"documents":75,"erreurs":0,"incomplets":1,"ms_par_document":12490}
+code 0
+{"chargement_ms":16082.445,"documents":75,"erreurs":0,"incomplets":2,"ms_par_document":14631}
+code 0

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92B29121",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/c91178c0.json",
+    "empreinte": "17b4129c1ef5decf5c9811ed34a54c7c8debc0150a42fea33207704b927783f3"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/c91178c0/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/c91178c0/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "foudre : rôle patient",
+      "valeur_Y": "foudre : rôle theme",
+      "valeur_premiere": "foudre : rôle patient",
+      "decision": "la foudre, objet direct de « remettant », tient le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« remettant la foudre à Jupiter » : objet direct"
+        }
+      ],
+      "motif": "R-7 : objet direct d'un verbe transitif, patient ; le theme est réservé au contenu d'une parole. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c91178c0.json",
+  "regles_creees": []
+}

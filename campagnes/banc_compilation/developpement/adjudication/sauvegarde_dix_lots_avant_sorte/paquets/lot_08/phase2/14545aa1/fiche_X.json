@@ -1,0 +1,349 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "14545aa1",
+  "notation": "71Y2(Eccles. 1:4)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "a generation goes and a generation comes",
+   "description": "deux propositions coordonnées d'une citation : deux événements, deux générations",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux propositions à verbe, dans une citation biblique"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "three ages of man",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« the three ages of man » : un ensemble connu, mais le nombre peut aussi être figuré"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« three », « age » : séparés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'a generation goes and a generation comes ...' ~ the three ages of man",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » après la citation"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« a miser and a premature birth » après un « ~ » : le même gabarit",
+     "notation": "71Y2(Eccles. 6:3)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Y2(...)",
+   "mots": "book of Ecclesiastes, the Preacher (with BOOK CHAPTER:VERSE)",
+   "description": "le livre de l'Ecclésiaste ; le libellé est ici la citation du verset"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la citation (une génération s'en va, une génération vient), traitée sous l'aspect des trois âges de l'homme (trois exigés)",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre la citation et les trois âges de l'homme"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "sorte": "individu",
+      "type": "lex:generation"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "goes",
+      "predicat": "lex:go"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "generation goes",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "sorte": "individu",
+      "type": "lex:generation"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "comes",
+      "predicat": "lex:come"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "generation comes",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ages",
+      "sorte": "collection",
+      "type": "lex:age"
+     },
+     {
+      "id": "e9",
+      "nature": "nombre",
+      "marque": "difference",
+      "mots": "three",
+      "porte_sur": "e8",
+      "valeur": 3
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "man",
+      "sorte": "concept",
+      "type": "lex:man"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e8",
+      "relation": "lex:of",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e4"
+      ],
+      "aspect": [
+       "e8",
+       "e9",
+       "e10",
+       "e11"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  },
+  {
+   "id": "l2",
+   "paraphrase": "la même citation, « les trois âges de l'homme » étant le nom d'un ensemble connu (sans nombre)",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre la citation et les trois âges de l'homme"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "a generation goes",
+      "sorte": "individu",
+      "type": "lex:generation"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "goes",
+      "predicat": "lex:go"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "generation goes",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "a generation comes",
+      "sorte": "individu",
+      "type": "lex:generation"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "comes",
+      "predicat": "lex:come"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "generation comes",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ages",
+      "sorte": "entite",
+      "type": "lex:age"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "man",
+      "sorte": "concept",
+      "type": "lex:man"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e8",
+      "relation": "lex:of",
+      "vers": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e4"
+      ],
+      "aspect": [
+       "e8",
+       "e9",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Pas de D8 (notation sans suffixe). Le libellé est une citation : ses deux propositions sont un D1 `autre`. Le numéral (« three ») : aucune source ne tranche entre cardinalité et ensemble connu. La citation n'a pas de caractère facultatif."
+}

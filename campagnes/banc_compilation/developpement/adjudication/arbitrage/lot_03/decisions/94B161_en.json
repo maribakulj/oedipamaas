@@ -1,0 +1,51 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94B161",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/ef94062e.json",
+  "empreinte": "159481fbd842d2c8227bca050f01a2ea7d0f5e3bd6e888c547a62358378618c6"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/ef94062e/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/ef94062e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "lex:burial concept, cadavres et ennemis en référents (concepts), relations lex:of et lex:'s",
+   "valeur_Y": "lex:burial événement, cadavres patients (entite), ennemis (entite)",
+   "valeur_premiere": "contenu non figuré : concept lex:burial_of_the_enemies_corpses, rôle theme",
+   "decision": "contenu non figuré, ni événement ni participants",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Créon, roi de Thèbes, interdit d'enterrer les ennemis tombés » : un infinitif complément d'un verbe d'ordre"
+    },
+    {
+     "source": "libelle",
+     "citation": "« forbids the burial of the enemies' corpses » : l'enterrement est l'objet de l'interdiction"
+    }
+   ],
+   "motif": "R-13 : le complément d'un verbe d'ordre est un contenu non figuré, un concept en rôle theme, sans événement ni participants ; X écrit les participants, Y aussi l'événement. Enfants (94B1611, 94B1612, 94B1613 : Eurydice se tue) : une image qui en relève ne montre pas l'interdiction, mais aucune lecture admissible ne les couvre ; ils n'excluent rien (§ 8.2).",
+   "regles": [
+    "R-13"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/ef94062e.json",
+ "regles_creees": []
+}

@@ -1,0 +1,175 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71N1342",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/741b354b.json",
+  "empreinte": "a878964eeb40381df74d909867120e1345b3d5e5f976f3f2bae19ef70287bd86"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/741b354b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/741b354b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D5 « roi d'Israël, qu'elle trouve en conversation » (role_apparence)",
+   "valeur_Y": "pas de D5",
+   "valeur_premiere": "pas de D5 (« en » d'état)",
+   "decision": "pas de D5",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« whom she finds talking with Elisha's servant » : aucun marqueur d'apparence"
+    }
+   ],
+   "motif": "« en conversation » dit l'état du roi, non son apparence ni un rôle : règle A10-1. L'autre langue dit « talking with », sans « as ». X note lui-même le doute.",
+   "regles": []
+  },
+  {
+   "point": "constructions",
+   "valeur_X": "un D2 unique « roi d'Israël, qu'elle trouve en conversation avec Élisée »",
+   "valeur_Y": "deux D2 : « roi d'Israël, qu'elle trouve » et « conversation avec Élisée »",
+   "valeur_premiere": "deux D2 (« qu'elle trouve », « conversation avec Élisée »)",
+   "decision": "deux D2, d'étendues « roi d'Israël, qu'elle trouve » et « conversation avec Élisée »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« qu'elle trouve en conversation avec Élisée » : un verbe et un nom d'action, chacun à deux figures"
+    }
+   ],
+   "motif": "Deux déclencheurs D2 distincts : le verbe « trouve » (elle, le roi) et le nom d'action « conversation » (le roi, Élisée). Un déclencheur donne une construction (2.1). L'étendue du D3 est « de la figure à l'entité » (2.2) : « la Shounamite va avec son fils », comme chez Y.",
+   "regles": []
+  },
+  {
+   "point": "constructions",
+   "valeur_X": "deux D1 `autre` : « et » entre « va » et « demande », et le « ; » entre deux propositions",
+   "valeur_Y": "aucun D1 sur ces coordinations",
+   "valeur_premiere": "les deux D1 `autre`",
+   "decision": "les deux D1, de fonction `autre`",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« va … et demande » ; « … de sa terre; la requête est accordée »"
+    }
+   ],
+   "motif": "Le 2.1 compte « et » parmi les D1 sans restriction, et le point-virgule « entre deux termes de même nature (… deux verbes) ». Ici « va … et demande » coordonne deux verbes, et le « ; » deux propositions verbales. Aucune fonction du 3 ne décrit la coordination de deux actions : `autre` (4.8).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« à son retour » : un événement retour figuré, agent la Shounamite, et une relation lex:à de « aller » vers lui",
+   "valeur_Y": "un événement retour figuré, agent la Shounamite, sans lien avec le reste",
+   "valeur_premiere": "un élément source_texte « à son retour » (3.10)",
+   "decision": "source_texte « à son retour » ; la lecture devient non représentable (L2)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« à son retour » en tête : un cadre de temps"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« when the Shunammite woman returns later » : une proposition de temps"
+    }
+   ],
+   "motif": "« à son retour » désigne un moment du récit, non une scène figurée : le 3.10 l'écrit par un source_texte, l'événement de repère n'étant pas un référent ; R-31 réserve à ce cas le source_texte et interdit la relation entre événements de X. L'autre langue en fait une proposition de temps. Par la règle fixe (7.2), la lecture est non représentable (L2, avec L5).",
+   "regles": [
+    "R-31"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "le contenu de la demande : un référent concept (« restitution de sa maison et de sa terre »), rôle theme ; « requête » un type sur lui",
+   "valeur_Y": "un événement restitution, rôle theme de « demander », dont la maison et la terre figurées sont patientes",
+   "valeur_premiere": "un référent concept, rôle theme ; « requête » un second référent concept",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« demande la restitution … ; la requête est accordée » : la requête reprend la demande"
+    }
+   ],
+   "motif": "L'objet de « demander » est le contenu de la parole : un référent concept, rôle theme, sans son événement ni ses participants (R-27). Y figure la restitution, la maison et la terre. « la requête » reprend ce qui est demandé : une seconde mention, donc un seul référent (5.13), comme chez X ; ma lecture première en faisait un second référent.",
+   "regles": [
+    "R-27"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "une relation lex:en du roi vers l'événement conversation, et distincts entre la Shounamite et Élisée",
+   "valeur_Y": "ni relation lex:en, ni distincts entre la Shounamite et Élisée",
+   "valeur_premiere": "ni l'une ni l'autre",
+   "decision": "ni relation lex:en, ni ces distincts",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« qu'elle trouve en conversation avec Élisée » : Élisée n'a de lien qu'avec le roi"
+    }
+   ],
+   "motif": "Sans D5 (règle A10-1), « en conversation » ne fait pas de relation : la conversation est un événement dont le roi est l'agent (5.6). Le libellé ne présente pas la Shounamite et Élisée comme deux figures liées (5.8 : pas de coprésence, ni d'agent et de patient d'un même verbe) : pas de distincts.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e20",
+   "valeur_X": "Élisée : difference",
+   "valeur_Y": "Élisée : non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« Élisée conseille à la Shounamite de quitter le pays »",
+     "notation": "71N1341"
+    }
+   ],
+   "motif": "Une seule sœur : « toutes les sœurs » est cette sœur (§ 6), et elle nomme Élisée.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sur le contenu de la demande, la lecture première faisait de « la requête » un second référent ; c'est une seconde mention de ce qui est demandé, un seul référent (5.13), comme chez X."
+ },
+ "fiche_adjugee": "adjugees/741b354b.json",
+ "regles_creees": []
+}

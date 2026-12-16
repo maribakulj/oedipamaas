@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48A9823",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u064.json",
+  "empreinte": "48734dae3e776822175a584f50b4c21daec38ae03f69036b2c348fa6928eabb2"
+ },
+ "fiches": {
+  "X": "paquets/u064/fiche_X.json",
+  "Y": "paquets/u064/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction : « hybrid beings » | « forms » + propriétés (human & animal, mixed)",
+   "valeur_Y": "même disjonction, terme décomposé",
+   "valeur_premiere": "un seul référent, de type l'union lex:hybrid_being / lex:human_and_animal_form_mixed (termes composés, sans disjonction)",
+   "decision": "un seul référent, de type l'union des deux termes, chacun un seul type composé ; pas de disjonction ni de propriétés",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« hybrid beings; human and animal forms mixed » : deux termes d'une énumération"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 3.1 (un seul référent, de type l'union des termes) et le 5.2 (« Ne décomposez pas un terme d'union en type et propriétés », chaque terme est un seul type composé). La disjonction de groupes est réservée à une alternative entre structures (3.2).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u064.json",
+ "regles_creees": []
+}

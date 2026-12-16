@@ -1,0 +1,213 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6057d0d6",
+  "notation": "12A943",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "confiscation, burning and desecration",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« confiscation, destruction par le feu et profanation » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« confiscating », « burning (books) », « desecration » : séparés"
+    },
+    {
+     "source": "soeurs",
+     "citation": "12A942 « desecration and burning of synagogues » : les actes se déclinent séparément",
+     "notation": "12A942"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'Torah' and other books",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« la Torah et autres livres » : la même coordination"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Torah » est un mot-clé séparé"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« other books » : « other » n'est pas ici le résiduel de § 4.5 (autres que les sœurs) mais « autres que la Torah »"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "confiscation, burning and desecration of 'Torah' and other books ~ anti-semitism",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« outbreaks of violence ~ anti-semitism » : le même « ~ »",
+     "notation": "12A94"
+    },
+    {
+     "source": "soeurs",
+     "citation": "12A941, 12A942, 12A944, 12A945 : « ~ anti-semitism »",
+     "notation": "12A941"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la confiscation, l'incendie ou la profanation de la Torah ou d'autres livres, traités sous l'aspect de l'antisémitisme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:torah",
+        "lex:book"
+       ]
+      },
+      "marque": "difference",
+      "mots": "'Torah' and other books"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:confiscation",
+      "marque": "difference",
+      "mots": "confiscation"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "confiscation"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:burning",
+      "marque": "difference",
+      "mots": "burning"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "burning"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:desecration",
+      "marque": "difference",
+      "mots": "desecration"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "desecration"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:anti_semitism",
+      "marque": "non_distinctif",
+      "mots": "anti-semitism"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e2",
+       "e4",
+       "e6"
+      ],
+      "aspect": [
+       "e8"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5"
+       ],
+       [
+        "e6",
+        "e7"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien thématique avec l'antisémitisme"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 des actes : énumération (une image d'un seul suffit), écrite en disjonction de groupes événement+rôle. « 'Torah' and other books » : D1 énumération ; « other » pris comme « autres que la Torah », donc ni D11 ni D13 (doute) ; le nom entre guillemets est mis en type lex:torah car une union ne porte pas de nom."
+}

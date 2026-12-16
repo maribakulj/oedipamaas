@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73C815",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/b62d22ba.json",
+    "empreinte": "8ea92c4f6172bd1abdf77ef3b56b3c2c7c00b57adf7c30ca36809b8e6eacb0bb"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/b62d22ba/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/b62d22ba/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect : parabole, Jésus-Christ, la relation lex:de et distincts",
+      "valeur_Y": "aspect : parabole et Jésus-Christ",
+      "valeur_premiere": "aspect : les quatre éléments",
+      "decision": "les quatre éléments dans l'aspect (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ parabole de Jésus-Christ » : l'aspect entier"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect tous les éléments de ce qui suit le « ~ » ; hors de l'aspect, la relation et la distinction seraient exigées comme figurées.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/b62d22ba.json",
+  "regles_creees": []
+}

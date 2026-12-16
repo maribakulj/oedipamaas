@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69988e27",
+  "notation": "92L71",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(en général)",
+   "precisions_en_alternative": {
+    "residuel": [
+     "en_general",
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (en général) » : marque entre parenthèses, règle de la version 1 : la classe elle-même"
+    },
+    {
+     "source": "enfants",
+     "citation": "« centaures (en général) - première période de la vie… » : des aspects de la classe générale",
+     "notation": "92L711"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la classe des centaures, en général",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "en_general"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaure",
+      "mots": "centaures"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x1), centaure)"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les centaures, sauf ceux que la sœur couvre (centaures identifiables)",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "autres"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaure",
+      "mots": "centaures"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L72 : centaures qui peuvent être identifiés",
+      "mots": "(en général)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "La lecture résiduelle (l2) n'est admise que par la sœur 92L72 « centaures qui peuvent être identifiés » : elle la suggère sans qu'aucune source exclue l'une des deux. Les enfants « centaures (en général) - X » ne tranchent pas. Une seule construction D11, deux précisions en alternative."
+}

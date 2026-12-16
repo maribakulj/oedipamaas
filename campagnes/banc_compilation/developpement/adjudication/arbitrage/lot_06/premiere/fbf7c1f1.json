@@ -1,0 +1,105 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fbf7c1f1",
+    "notation": "83(OVID, Metamorphoses XIII:123-381)",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "The debate over the arms: Ulysses speaks",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de scène (« The debate over the arms ») suivi de « : » et d'une description (4.3)"
+        },
+        {
+          "source": "soeurs",
+          "notation": "83(OVID, Metamorphoses XIII:1-122)",
+          "citation": "« The debate over the arms: Ajax speaks » : le même gabarit, le moment du débat change"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le débat sur les armes, au moment où Ulysse parle",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:debate",
+            "marque": "difference",
+            "mots": "debate"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:arm",
+            "marque": "difference",
+            "mots": "arms"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "theme",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "over"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ULYSSES",
+            "marque": "non_distinctif",
+            "mots": "Ulysses"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:speak",
+            "marque": "difference",
+            "mots": "speaks"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "Ulysses speaks"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(d), debate), type(v(a), arm), role(v(d), theme, v(a)), nom(v(u), ['ULYSSES']), evenement(v(s), speak), role(v(s), agent, v(u))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Notation sans suffixe après la parenthèse : pas de D8. Le « : » sépare un nom de scène et sa description : D9 categorie (4.3), le débat écrit comme un événement sans rôle non dit ; « over the arms » donne l'objet du débat (theme, choix que le guide ne règle pas). « Ulysses speaks » n'a qu'une figure : pas de D2. Ulysse est dans le parent : non distinctif ; le débat n'est que dans une sœur : différence."
+}

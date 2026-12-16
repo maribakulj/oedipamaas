@@ -1,0 +1,131 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fc6fd799",
+    "notation": "92D19219",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres scènes du conte de l'Amour et de Psyché",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Psyché dans le palais de l'Amour », « Psyché errant »… : les scènes nommées par les sœurs",
+          "notation": "92D19213"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "conte de l'Amour et de Psyché",
+      "precisions": {
+        "reference_texte": [
+          "titre_d_oeuvre"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« le conte de l'Amour (Cupidon) et de Psyché (Apulée, Métamorphoses' (L'Ane d'or) IV 28 - VI 25) » : un récit, avec son texte",
+          "notation": "92D1921"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une scène du conte de l'Amour et de Psyché, autre que celles des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:scène",
+            "marque": "non_distinctif",
+            "mots": "scènes"
+          },
+          {
+            "id": "e2",
+            "nature": "source_texte",
+            "reference": "conte de l'Amour et de Psyché",
+            "marque": "non_distinctif",
+            "mots": "conte de l'Amour et de Psyché"
+          },
+          {
+            "id": "e3",
+            "nature": "residu",
+            "classe": [
+              "e1"
+            ],
+            "sauf": "les scènes des sœurs 92D19211 à 92D19218",
+            "marque": "difference",
+            "mots": "autres"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L2",
+            "description": "le lien entre la scène et le conte qui la raconte"
+          },
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L4",
+            "description": "« autres » : ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'Amour et Psyché, deux figures distinctes, exigées ensemble dans chaque scène",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« le conte de l'Amour (Cupidon) et de Psyché (Apulée, …) » : le conte est un récit délimité par son texte",
+          "notation": "92D1921"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Psyché errant », « Zéphyr emporte Psyché » : des scènes du conte sans l'Amour",
+          "notation": "92D19216"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Le conte est désigné par son titre, celui du parent : D6 titre_d_oeuvre ; sa coordination interne ne fait pas de D1, ni « de » un D4 (3.10). Le guide ne prévoit le titre qu'au nom de la notation : doute. L'autre voie (D1 coprésence, designation_d_episode, parent histoire, 3.3) exigerait les deux figures ; les sœurs montrent des scènes du conte sans l'Amour. Le conte vient du parent : non distinctif ; « autres » distingue (L4)."
+}

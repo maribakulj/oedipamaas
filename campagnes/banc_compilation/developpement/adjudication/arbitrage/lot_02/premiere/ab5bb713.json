@@ -1,0 +1,55 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "ab5bb713", "notation": "25F29(KANGAROO)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["residuel"],
+      "etendue": "other mammals",
+      "precisions": {"residuel": ["autres"]},
+      "indices": [
+        {"source": "parent", "notation": "25F29(...)", "citation": "« other mammals (with NAME) » : la classe résiduelle des mammifères"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["deux_points_aspects"],
+      "etendue": "other mammals: kangaroo",
+      "precisions": {"deux_points_aspects": ["categorie"]},
+      "indices": [
+        {"source": "parent", "notation": "25F29(...)", "citation": "« other mammals (with NAME) » : « kangaroo » remplit la place du nom, une espèce de la catégorie"},
+        {"source": "soeurs", "notation": "25F29(MOLE)", "citation": "« other mammals: mole » : le même gabarit"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un kangourou, mammifère de la classe résiduelle (hors des mammifères que couvrent les classes sœurs de 25F29)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:mammal", "marque": "non_distinctif", "mots": "mammals"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:kangaroo", "marque": "difference", "mots": "kangaroo"},
+          {"id": "e3", "nature": "residu", "classe": ["e1"], "sauf": "les mammifères que couvrent les notations sœurs de 25F29(...), que la feuille ne donne pas", "marque": "non_distinctif", "mots": "other"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e3"], "limite": "L4", "description": "« other » : ce que ne couvrent pas les classes sœurs"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D11 « other mammals » (autres) et D9 de catégorie (4.3). La catégorie est un type de plus sur le même référent, sorte individu (R-4). L'élément residu est dans le parent et toutes les sœurs : non distinctif, mais la lecture reste non représentable (règle fixe du 7.2, qui ne dépend pas du marquage). Les classes sœurs du parent, auxquelles « other » renvoie, ne sont pas sur la feuille. Pas de D8 : la notation n'a pas de suffixe."
+}

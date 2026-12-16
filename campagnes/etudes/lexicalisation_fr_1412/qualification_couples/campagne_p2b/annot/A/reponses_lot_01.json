@@ -1,0 +1,652 @@
+[
+ {
+  "id": "f6937277",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Tourtereau traduit turtledove (jeune tourterelle) ; le synset est une espèce particulière, la tourterelle australienne : relation plus particulier / plus général."
+ },
+ {
+  "id": "e6ae6e20",
+  "reponse": "oui",
+  "justification": "Un socinien est un adepte de Socin ; sens identique."
+ },
+ {
+  "id": "48ecfffc",
+  "reponse": "oui",
+  "justification": "Doute : la glose limite au sport, mais « rang » désigne bien la place dans un classement sportif (rang mondial)."
+ },
+ {
+  "id": "dcb363af",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de la forme à majuscule Ball (Lucille Ball), nom propre ; « bal » traduit le nom commun."
+ },
+ {
+  "id": "b97db7c3",
+  "reponse": "oui",
+  "justification": "Une réservation : ce qui est réservé à l'avance (chambre, place) ; sens courant du français."
+ },
+ {
+  "id": "d69d65b4",
+  "reponse": "oui",
+  "justification": "Doute : sens « interrogation, demande de renseignements » ; enquête (investigation auprès de personnes) correspond à « made inquiries »."
+ },
+ {
+  "id": "64b031ae",
+  "reponse": "oui",
+  "justification": "Doute : l'indication vise l'informatique, mais répertoire (d'adresses, de noms) est un sens français que directory traduit."
+ },
+ {
+  "id": "466c6ac6",
+  "reponse": "oui",
+  "justification": "Belle-fille au sens de fille du conjoint : stepdaughter."
+ },
+ {
+  "id": "543f9d6c",
+  "reponse": "oui",
+  "justification": "Le hongrois, langue de Hongrie ; Hungarian la traduit."
+ },
+ {
+  "id": "647fd17a",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le fer à marquer le bétail ; le fer à repasser (flat iron) est un autre sens de « iron »."
+ },
+ {
+  "id": "1010bd7a",
+  "reponse": "oui",
+  "justification": "Doute : glose plus générale (pillard), mais un flibustier est un pirate qui pille ; freebooter est dans le synset."
+ },
+ {
+  "id": "8bdda583",
+  "reponse": "oui",
+  "justification": "Enquêteur de police : policier qui enquête sur des crimes ; investigator est le mot du synset."
+ },
+ {
+  "id": "032e6a59",
+  "reponse": "oui",
+  "justification": "Le houblon, plante grimpante dont les cônes servent à brasser la bière."
+ },
+ {
+  "id": "7d2b9ca9",
+  "reponse": "oui",
+  "justification": "Doute : banger est familier et britannique, saucisse de porc ; « bangers and mash » = saucisses-purée, registre sans effet."
+ },
+ {
+  "id": "403b1736",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Grey, nom propre (Charles Grey) ; « grey » est la couleur."
+ },
+ {
+  "id": "9ca985ac",
+  "reponse": "oui",
+  "justification": "Doute : mélange asphalte et gravier pour chaussée ; en français « bitume » désigne couramment ce revêtement."
+ },
+ {
+  "id": "156179ef",
+  "reponse": "oui",
+  "justification": "Le mantelet militaire : abri mobile de protection ; sens français attesté."
+ },
+ {
+  "id": "aa6484b8",
+  "reponse": "oui",
+  "justification": "Doute : glose générale (voyage sur radeau), mais le flotteur de bois conduit des radeaux : même personne, rafter."
+ },
+ {
+  "id": "4839bd49",
+  "reponse": "oui",
+  "justification": "Combinaison de travail d'une pièce, boilersuit ; sens français correspondant."
+ },
+ {
+  "id": "e4912c2b",
+  "reponse": "oui",
+  "justification": "Augure romain, interprète des présages ; sens identique."
+ },
+ {
+  "id": "c038606e",
+  "reponse": "oui",
+  "justification": "Silo à missiles, emploi courant en français (silos nucléaires)."
+ },
+ {
+  "id": "b454234d",
+  "reponse": "oui",
+  "justification": "Doute : aménité au sens d'agrément, de charme (d'un lieu, d'un climat) correspond à agreeableness/amenity."
+ },
+ {
+  "id": "62baa4f8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : transfer traduit l'action de transférer ; le synset désigne la personne transférée : relation action / personne concernée."
+ },
+ {
+  "id": "c0e63ede",
+  "reponse": "oui",
+  "justification": "Coup (de feu) : le fait de tirer ; gunshot le traduit."
+ },
+ {
+  "id": "e57f6fad",
+  "reponse": "oui",
+  "justification": "Solidité morale, financière ou factuelle (solidité d'une preuve) : sens figuré courant."
+ },
+ {
+  "id": "dc18bf9d",
+  "reponse": "oui",
+  "justification": "Enseignement : activité d'enseigner et d'instruire ; education est dans le synset."
+ },
+ {
+  "id": "e40e018d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : cime/peak est le sommet matériel ; le synset est le degré le plus élevé (sens figuré, « cime de la gloire », peu courant)."
+ },
+ {
+  "id": "6b26170c",
+  "reponse": "oui",
+  "justification": "Doute : sens de biologie (radiation adaptative) ; « radiation » s'emploie en paléontologie, glose spécialisée mais attestée."
+ },
+ {
+  "id": "f8ebae90",
+  "reponse": "oui",
+  "justification": "Couverture de lit, cover = les couvertures ; sens courant."
+ },
+ {
+  "id": "07d8c8de",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Use traduit l'action d'utiliser ; le synset est l'utilisation intéressée d'autrui (manipulation) : cas plus particulier."
+ },
+ {
+  "id": "dcbd075c",
+  "reponse": "oui",
+  "justification": "Matériel : ce dont on a besoin pour faire ou fabriquer (matériel d'écriture) ; material."
+ },
+ {
+  "id": "f823aaa8",
+  "reponse": "oui",
+  "justification": "Le sénat, assemblée législative ; sens identique."
+ },
+ {
+  "id": "8e4dc509",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset du mois de mars (March, forme à majuscule) ; « marche » (pas, manifestation) n'a pas ce sens."
+ },
+ {
+  "id": "e2c87f3d",
+  "reponse": "oui",
+  "justification": "Agneau : viande de jeune mouton, sens listé."
+ },
+ {
+  "id": "0813488a",
+  "reponse": "oui",
+  "justification": "Chambre noire : pièce où l'on développe les photographies ; darkroom."
+ },
+ {
+  "id": "56c85c57",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Poule traduit hen (femelle du coq) ; le synset est plus général, toute femelle adulte d'oiseau."
+ },
+ {
+  "id": "9a3a30a8",
+  "reponse": "oui",
+  "justification": "Cabane : petit bâtiment de rangement, shed."
+ },
+ {
+  "id": "e76eb24a",
+  "reponse": "oui",
+  "justification": "Organigramme : schéma des liens hiérarchiques ; organization chart."
+ },
+ {
+  "id": "6e426a00",
+  "reponse": "oui",
+  "justification": "Chapeau melon : chapeau de feutre rond et rigide, derby/bowler."
+ },
+ {
+  "id": "bf9855bf",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le sentiment de fierté ; le « pride » français (marche des fiertés) n'a pas ce sens. Casse différente du mot anglais, doute."
+ },
+ {
+  "id": "2c1de017",
+  "reponse": "oui",
+  "justification": "Un nuage : masse de gouttelettes en suspension."
+ },
+ {
+  "id": "5e841543",
+  "reponse": "oui",
+  "justification": "Recherche (du bonheur, de la richesse) : poursuite, quest."
+ },
+ {
+  "id": "7a22b807",
+  "reponse": "oui",
+  "justification": "Jusquiame : plante toxique, henbane."
+ },
+ {
+  "id": "adcb0519",
+  "reponse": "oui",
+  "justification": "Voilement : déformation par flambage, buckle/warp."
+ },
+ {
+  "id": "bdf707a9",
+  "reponse": "oui",
+  "justification": "Dessus-de-lit : couvre-lit décoratif, bedcover."
+ },
+ {
+  "id": "3a2bb594",
+  "reponse": "oui",
+  "justification": "Lance : arme à hampe pointue, lance."
+ },
+ {
+  "id": "d0855b12",
+  "reponse": "oui",
+  "justification": "Doute : simulation comme représentation d'un phénomène (simulation numérique) ; glose vague, sens autre que « action de simuler »."
+ },
+ {
+  "id": "e5e4ebdd",
+  "reponse": "oui",
+  "justification": "Doute : nom au sens de réputation (« se faire un nom », « salir son nom ») est courant en français."
+ },
+ {
+  "id": "3212025d",
+  "reponse": "oui",
+  "justification": "Doute : sens canadien de vitre = verre (matière) selon l'indication ; en France, vitre = panneau de verre."
+ },
+ {
+  "id": "6c12b262",
+  "reponse": "oui",
+  "justification": "Bagarre : combat bruyant et désordonné, melee."
+ },
+ {
+  "id": "797bea8a",
+  "reponse": "oui",
+  "justification": "Firme : entreprise commerciale, firm."
+ },
+ {
+  "id": "30d97041",
+  "reponse": "oui",
+  "justification": "Blessure : dommage physique au corps, injury."
+ },
+ {
+  "id": "995923b5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : nourriture = aliment ; le synset est l'action de nourrir (sens vieilli) : relation action / produit."
+ },
+ {
+  "id": "0e962598",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Hall, nom propre (Radclyffe Hall) ; « hall » est la salle."
+ },
+ {
+  "id": "be96a11a",
+  "reponse": "oui",
+  "justification": "Prémisse : énoncé d'où l'on tire une conclusion."
+ },
+ {
+  "id": "becd6939",
+  "reponse": "oui",
+  "justification": "Mégère : femme acariâtre, shrew."
+ },
+ {
+  "id": "4b502b38",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de la forme à majuscule Order (ordres sacrés) ; « order » minuscule ne le désigne pas."
+ },
+ {
+  "id": "868968c3",
+  "reponse": "oui",
+  "justification": "Doute : boisseau est une mesure ancienne de capacité, bushel la traduit ; la glose britannique précise l'unité."
+ },
+ {
+  "id": "790eb448",
+  "reponse": "oui",
+  "justification": "Doute : papillon (des gaz) du carburateur est un volet tournant ; glose limitée au carburateur."
+ },
+ {
+  "id": "fbe851d1",
+  "reponse": "oui",
+  "justification": "Interdiction : décret qui interdit, prohibition/ban."
+ },
+ {
+  "id": "5e902e7b",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Bell, nom propre (Vanessa Bell) ; « bell » est le pavillon d'instrument."
+ },
+ {
+  "id": "5c5ae2f5",
+  "reponse": "oui",
+  "justification": "Lance : arme à hampe pointue, spear."
+ },
+ {
+  "id": "16b44cd3",
+  "reponse": "oui",
+  "justification": "Gérance : action de gérer, management."
+ },
+ {
+  "id": "30e63791",
+  "reponse": "oui",
+  "justification": "Gros bonnet : personne importante et influente, big shot/big deal."
+ },
+ {
+  "id": "de64b3c3",
+  "reponse": "oui",
+  "justification": "Un shoshone : membre de ce peuple amérindien."
+ },
+ {
+  "id": "c6ac2685",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la hausse de prix ou de valeur ; avancement (progrès, promotion) est un autre sens d'« advance »."
+ },
+ {
+  "id": "0c7db9e3",
+  "reponse": "oui",
+  "justification": "Doute : indication figurée, mais support (étai, appui matériel) est un sens français que prop traduit."
+ },
+ {
+  "id": "c424e13e",
+  "reponse": "oui",
+  "justification": "Trajectoire : chemin suivi par un objet, trajectory."
+ },
+ {
+  "id": "238002eb",
+  "reponse": "oui",
+  "justification": "Tycoon : homme d'affaires très riche ou puissant."
+ },
+ {
+  "id": "16dbe024",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Fusée traduit rocket (engin) ; le synset est le moteur-fusée : relation partie / tout."
+ },
+ {
+  "id": "da8351f2",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Car = autocar (coach bus) ; le synset est l'entraîneur sportif, autre sens de « coach »."
+ },
+ {
+  "id": "9441c09f",
+  "reponse": "oui",
+  "justification": "Doute : « smoke » familier pour cigarette, glose (feuilles roulées en cylindre) approximative ; clope = cigarette."
+ },
+ {
+  "id": "45a82c42",
+  "reponse": "oui",
+  "justification": "Milieu : point équidistant des extrémités, midpoint."
+ },
+ {
+  "id": "c64f6e93",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Base traduit support (physique) ; le synset est le fondement d'un raisonnement : relation sens propre / figuré."
+ },
+ {
+  "id": "315d1ee4",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est un état de difficulté ; la tâche (job = travail confié) est un autre sens, sans relation nette."
+ },
+ {
+  "id": "0e742668",
+  "reponse": "oui",
+  "justification": "Axe de roue : arbre sur lequel tourne la roue, axle."
+ },
+ {
+  "id": "80fa2ebb",
+  "reponse": "oui",
+  "justification": "Générosité : disposition à donner, generosity."
+ },
+ {
+  "id": "3e8bb3e6",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : agitateur désigne tout fauteur de troubles ; le synset est cas plus particulier, alarmiste propageant rumeurs."
+ },
+ {
+  "id": "1e110af4",
+  "reponse": "oui",
+  "justification": "Récréation : activité de détente, diversion/recreation."
+ },
+ {
+  "id": "44cc5bfa",
+  "reponse": "oui",
+  "justification": "Sorcellerie : pratique de magie occulte, sorcery."
+ },
+ {
+  "id": "b159411d",
+  "reponse": "oui",
+  "justification": "Python : grand serpent constricteur de l'Ancien Monde."
+ },
+ {
+  "id": "27271b98",
+  "reponse": "oui",
+  "justification": "Un curry : plat de viande ou légumes épicé au curry."
+ },
+ {
+  "id": "cdf1fe28",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : transplant désigne l'opération ; le « transplant » français est surtout l'organe greffé : relation action / objet."
+ },
+ {
+  "id": "95c2de1d",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est un accrochage ou différend ; le contretemps français est un incident fâcheux, sens sans rapport."
+ },
+ {
+  "id": "832f2ddf",
+  "reponse": "oui",
+  "justification": "Doute : câble, ancienne unité de longueur marine (dixième de mille), cable length ; sens technique rare."
+ },
+ {
+  "id": "eaf5da88",
+  "reponse": "oui",
+  "justification": "Enseignement : activité d'enseigner, teaching."
+ },
+ {
+  "id": "4aec809a",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le complément (protéine du sérum) ; l'attribut grammatical est un sens du mot anglais sans rapport."
+ },
+ {
+  "id": "772ad3ff",
+  "reponse": "oui",
+  "justification": "Valet : carte à figure du jeu, jack/knave."
+ },
+ {
+  "id": "d8492e1e",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le sceptre factice du bouffon ; babiole (bagatelle) est un autre sens de « bauble »."
+ },
+ {
+  "id": "3b9c18fe",
+  "reponse": "oui",
+  "justification": "Doute : creux/trou ; « pit » désigne un grand trou dans le sol, assez proche de « creux »."
+ },
+ {
+  "id": "bbc054d5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Trip traduit voyage ; le synset est l'expérience hallucinatoire sous drogue : relation sens propre / figuré."
+ },
+ {
+  "id": "2a693f8a",
+  "reponse": "oui",
+  "justification": "Emprisonnement : action d'enfermer en prison, imprisonment."
+ },
+ {
+  "id": "413c8df6",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Diesel, nom propre (Rudolf Diesel) ; « diesel » est le carburant."
+ },
+ {
+  "id": "443e1889",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Doute : synset à majuscule Messiah ; sens identique au messie français, mais casse différente du mot anglais."
+ },
+ {
+  "id": "6a0fadf0",
+  "reponse": "oui",
+  "justification": "Calcédoine : variété de quartz translucide."
+ },
+ {
+  "id": "3a8760c5",
+  "reponse": "oui",
+  "justification": "Composition : agencement des parties (d'un tableau, d'une œuvre), sens courant."
+ },
+ {
+  "id": "27fb811b",
+  "reponse": "oui",
+  "justification": "Mimétisme : comportement d'imitation, mimicry."
+ },
+ {
+  "id": "590489a2",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Set, nom propre (dieu égyptien) ; « set » est un autre mot, manche sans rapport."
+ },
+ {
+  "id": "2d21aaf3",
+  "reponse": "oui",
+  "justification": "Doute : territoire au sens figuré de chasse gardée, sphère d'influence ; turf familier."
+ },
+ {
+  "id": "e37df141",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le phoque ; sceau (cachet) traduit seal, autre sens homonyme."
+ },
+ {
+  "id": "b8034f58",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'habileté (maîtrise) ; la méthode (technique = procédé) est un autre sens, sans relation nette."
+ },
+ {
+  "id": "c763c9a0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Overtime travail traduit heures supplémentaires ; le synset est le temps additionnel au-delà du temps réglementaire au jeu : sens étendu."
+ },
+ {
+  "id": "7f3566d7",
+  "reponse": "oui",
+  "justification": "Disharmonie : absence d'harmonie."
+ },
+ {
+  "id": "dc2b4261",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Job, le livre de l'Ancien Testament (forme à majuscule) ; « job » est la tâche."
+ },
+ {
+  "id": "181fff04",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'orifice d'admission de fluide ; crique (petite baie) est un autre sens de « inlet »."
+ },
+ {
+  "id": "83343aee",
+  "reponse": "oui",
+  "justification": "Doute : bassine, large récipient ouvert ; tub (cuve, baquet) un peu plus grand."
+ },
+ {
+  "id": "cf83bad4",
+  "reponse": "oui",
+  "justification": "Pilier : colonne verticale de soutien, column/pillar."
+ },
+ {
+  "id": "84816ea5",
+  "reponse": "oui",
+  "justification": "Dépression au sens d'état dépressif : blue devils."
+ },
+ {
+  "id": "5800a444",
+  "reponse": "oui",
+  "justification": "Capteur : appareil qui reçoit un signal, sensor."
+ },
+ {
+  "id": "9ad6f665",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Stone, nom propre (Oliver Stone) ; « stone » est la pierre."
+ },
+ {
+  "id": "3686f2e3",
+  "reponse": "oui",
+  "justification": "Doute : « embarras de richesses » = excès ; sens du français limité à cette locution."
+ },
+ {
+  "id": "9ac70782",
+  "reponse": "oui",
+  "justification": "Inspection : examen officiel."
+ },
+ {
+  "id": "374362a2",
+  "reponse": "oui",
+  "justification": "Doute : casse (capitale des deux côtés), mais le sens est le point cardinal nord-est."
+ },
+ {
+  "id": "bc2182f6",
+  "reponse": "oui",
+  "justification": "Cuisinière : celle qui fait la cuisine, cook."
+ },
+ {
+  "id": "67fc3610",
+  "reponse": "oui",
+  "justification": "Expat : personne qui vit hors de son pays."
+ },
+ {
+  "id": "06573412",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le patron d'une auberge ; mécène (protecteur des arts) est un autre sens de « patron »."
+ },
+ {
+  "id": "0b9d758c",
+  "reponse": "oui",
+  "justification": "Chapeau melon : bowler hat."
+ },
+ {
+  "id": "16c83c10",
+  "reponse": "oui",
+  "justification": "Proportion : équilibre entre les parties (proportions harmonieuses)."
+ },
+ {
+  "id": "a2445118",
+  "reponse": "oui",
+  "justification": "Unité : formation d'un ensemble plus grand (unité militaire, de police)."
+ },
+ {
+  "id": "12c8a684",
+  "reponse": "oui",
+  "justification": "Doute : épaule du vêtement (partie couvrant l'épaule) est un sens attesté en couture."
+ },
+ {
+  "id": "5f43d9fb",
+  "reponse": "oui",
+  "justification": "Tentative : effort pour réussir, try."
+ },
+ {
+  "id": "064fa826",
+  "reponse": "oui",
+  "justification": "Doute : glose « grades 9 à 12 » (lycée), mais « usually » ne restreint pas ; collège = établissement secondaire."
+ },
+ {
+  "id": "33ed0db1",
+  "reponse": "oui",
+  "justification": "Céramique : objet en terre cuite, sens français courant."
+ }
+]

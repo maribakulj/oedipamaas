@@ -1,0 +1,11 @@
+{
+  "id": "0dde56ec",
+  "notation": "11H(WENCESLAS)2",
+  "langue": "en",
+  "annotateur": "Q",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+}

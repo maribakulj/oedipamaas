@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2305fc33",
+  "notation": "83(OVID, Metamorphoses III:50-94)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Cadmus kills the Dragon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« kills » : verbe à deux figures, Cadmus (agent) et le dragon (patient)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le livre III des Métamorphoses d'Ovide, nommé par la notation ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Cadmus tue le dragon",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Cadmus",
+      "sorte": "individu",
+      "nom": "CADMUS"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "kills",
+      "predicat": "lex:kill"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Dragon",
+      "sorte": "individu",
+      "type": "lex:dragon"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Cadmus kills",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the Dragon",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['CADMUS']), evenement(v(e1), kill), type(v(y), dragon), role(v(e1), agent, v(x)), role(v(e1), patient, v(y)), distincts(v(x), v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 seul. La notation à nom entre parenthèses (une référence au texte) n'a pas de suffixe : pas de D8 ; rien du libellé n'est une référence (pas de D6). « Dragon » majuscule : type (l'autre langue : « le dragon »). Le parent énumère des héros : il n'implique pas Cadmus, qui distingue des sœurs."
+}

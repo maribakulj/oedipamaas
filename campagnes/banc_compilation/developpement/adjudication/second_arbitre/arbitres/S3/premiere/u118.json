@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0e0d2552",
+  "notation": "11P110",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "the Church (or Religion)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre parenthèses : une alternative dite entre deux noms communs"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« triomphe de l'Église (ou de la Religion) » : la même alternative"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11P11",
+   "mots": "personified",
+   "description": "l'Église sous la forme d'une personnification, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le triomphe de l'Église, ou de la Religion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:triumph",
+      "marque": "difference",
+      "mots": "triumph"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:church",
+        "lex:religion"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "the Church (or Religion)"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), triumph), ou([type(v(x), church), type(v(x), religion)]), role(v(e), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « or » entre parenthèses fait un D1 (2.1 : seule la glose sans « or » ni « ou » n'en fait pas) ; ce ne sont pas des noms propres d'une figure (R-22 ne s'applique pas) : une union sur un référent. « triomphe » : nom d'action, le complément accomplit l'action : agent (5.6). L'Église est impliquée par le parent (« l'Église personnifiée ») : non distinctive ; le triomphe distingue."
+}

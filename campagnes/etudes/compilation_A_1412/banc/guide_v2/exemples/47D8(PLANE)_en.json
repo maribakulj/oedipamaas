@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2",
+  "version_guide": "2",
+  "unite": {
+    "id": "3786c515",
+    "notation": "47D8(PLANE)",
+    "langue": "en"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "tools, aids, implements",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« instruments et accessoires » : deux termes pour trois (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "crafts and industries",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« métiers et industries » : la même coordination ; aucune source ne montre des synonymes (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "tools, aids, implements ~ crafts and industries: plane",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect",
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » puis un « : » : deux marques, dans cet ordre"
+        },
+        {
+          "source": "parent",
+          "notation": "47D8(...)",
+          "citation": "« tools, aids, implements ~ crafts and industries (with NAME) » : « plane » remplit la place du nom"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un rabot (« plane »), outil ou instrument, traité sous l'aspect des métiers et industries",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:tool",
+                "lex:aid",
+                "lex:implement"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "tools, aids, implements"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:plane",
+            "marque": "difference",
+            "mots": "plane"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:craft",
+                "lex:industry"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "crafts and industries"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre l'outil et le domaine des métiers"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Une seule construction D9 pour les deux marques (4.3). Le « ~ » est commun au parent et à toutes les sœurs : non distinctif, mais la lecture reste non représentable (règle fixe du § 7.2). Le rabot est une espèce d'outil : un type de plus sur le même référent (élément type), non un second référent. Le sens de « plane » reste ouvert (lex:plane)."
+}

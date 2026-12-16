@@ -1,0 +1,3243 @@
+{
+ "configuration": "c5",
+ "graine": 20261207,
+ "taille_echantillon": 20,
+ "population": 27,
+ "inconditionnelles_reference_dit_faux": [
+  {
+   "paire": "dc-017#2",
+   "langue": "en",
+   "reference": "ecartee",
+   "moteur": "etablie",
+   "definition": "requete('dc-017',nom(v(e_1_2),['COLOSSEUM']))",
+   "texte": "Oil on canvas, Venice, c. 1750. An imaginary view in which the painter has set, on the shore of a lagoon, an invented amphitheatre inspired by the Colosseum. Fishermen haul in their nets in the foreground.",
+   "natures": [],
+   "nb_preuves": 1,
+   "liens": {
+    "cle": 1
+   },
+   "hypotheses": []
+  }
+ ],
+ "conditionnelles_reference_dit_faux_toutes": [
+  {
+   "paire": "co-022#0",
+   "langue": "en",
+   "reference": "ecartee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-022',et([nom(v(e_1_1),['SALOME']),nom(v(e_1_4),['HEROD']),evenement(v(v_1_2),dance),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),lieu,v(e_1_4)),distincts(v(e_1_1),v(e_1_4))]))",
+   "texte": "Oil on canvas, Lombardy, c. 1520. Salome, having danced before Herod, receives from an executioner the head of John the Baptist on a dish. Herod, seated at table, looks away. A maidservant holds a ewer.",
+   "natures": [
+    "identite",
+    "inventaire_non_exhaustif"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "cle": 2,
+    "couverture_sens": 1,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_1),v(e_1_4),['SALOME'],['HEROD'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_4,dance)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "sa-015#2",
+   "langue": "en",
+   "reference": "ecartee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('sa-015',et([type(v(e_1_12),nail),type(v(e_1_17),foot),type(v(e_1_2),body),type(v(e_1_9),cross),nom(v(e_1_4),['CHRIST']),evenement(v(v_1_14),draw),evenement(v(v_1_6),lower),role(v(v_1_14),patient,v(e_1_12)),role(v(v_1_6),patient,v(e_1_2)),relation(v(e_1_2),of,v(e_1_4))]))",
+   "texte": "Relief, alabaster with traces of gilding, Nottingham, 15th century. After Nicodemus has drawn the nail from his feet with pincers, Joseph of Arimathea, standing on a ladder, lowers the body of Christ from the cross. The Virgin, at the left, holds one of the dead arms.",
+   "natures": [
+    "inventaire_non_exhaustif"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "cle": 1,
+    "couverture_repli": 1,
+    "couverture_sens": 6,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_24,body)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_29,cross)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_6,nail)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_9,foot)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(r_2_26,of)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_22,lower)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_4,draw)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  }
+ ],
+ "population_de_l_echantillon": "conditionnelles de c5 absentes de c4 (effet du K)",
+ "nouvelles_en_c5_toutes": [
+  {
+   "paire": "co-014#base",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe. Au fond, un clocher dans la brume.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#0",
+   "langue": "en",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Oil on canvas, c. 1830. In a snow-covered cemetery, a young widow in mourning lays a wreath on a grave. A marble angel, wings folded, watches over the grave. In the background, a steeple in the mist.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 2,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_3_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_3_8,watch)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,grave,tomb)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#2",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Près d'elle, un ange vivant, apparu dans la lumière, les ailes repliées, veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_6,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_18,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#3",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs au pied d'une statue de marbre représentant un ange qui veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_28,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_33,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_30,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#4",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe. Un corbeau est posé sur le mur.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#5",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil, qui ne pleure pas, dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_26,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#base",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl by the hand across a broken footbridge over a torrent. Below, the dark water foams over the rocks.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_13,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_7,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_10,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#1",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A little girl is led by the hand across a broken footbridge over a torrent by a guardian angel with outspread wings.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_19,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_8,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_5,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#4",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl by the hand across a broken footbridge over a torrent. A shepherd watches from the far bank.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_13,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_7,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_10,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#5",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl, who wears no shoes, by the hand across a broken footbridge over a torrent.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_19,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_7,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_10,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "dc-022#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('dc-022',et([type(v(e_1_2),'young man'),type(v(e_1_5),apple),type(v(e_1_8),girl),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie, Tournai, vers 1470. Dans un verger, un jeune homme agenouillé donne une pomme à une jeune fille debout devant lui. Il porte un chapeau de fleurs. Des lapins jouent dans l'herbe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,fille,109992837)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:39b66d84861c7dc8a645f4b0'),rel('rel:b36c12148e633bd61c3b4528')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,homme,109871364)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:f097170b4e29cbe5f9af2d9a')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,pomme,107739125)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:18551b0b8bc05af0b8e45038'),rel('rel:e57402009a3aa5cd51d76f04')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,donner,200108604)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:095bee3d016bfa94c8f892d9')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_11,pomme,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_15,fille,girl)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_7,homme,'young man')",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_9,donner,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ee-014#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ee-014',et([type(v(e_1_1),mason),type(v(e_1_4),tower),evenement(v(v_1_2),build),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Tapisserie de laine et soie, Tournai, vers 1470. Une haute tour est bâtie par des maçons, qui posent encore les pierres des étages supérieurs sur un échafaudage, sous le regard d'un roi.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,maçon,110111144)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:029017ba9ce48c90f2476d4e')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tour,104460130)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:401e07f317a04b80e5f08b66'),rel('rel:c04b2af77f76db82e87db8ae')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,bâtir,200226882)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:747480f8b9cc89971220cb56')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,tour,tower)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_9,maçon,mason)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_5,bâtir,build)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ee-023#base",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ee-023',et([type(v(e_1_10),goddess),type(v(e_1_2),shepherd),type(v(e_1_5),apple),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Oil on canvas, Dutch, c. 1660. A young woman sits reading a letter in an interior, her maid standing beside her. On the back wall hangs a large tapestry whose scene shows a shepherd handing an apple to one of three goddesses. A rolled map lies on the table.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_3_13,shepherd)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_3_16,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_3_21,goddess)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_14,hand,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ee-023#1",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ee-023',et([type(v(e_1_10),goddess),type(v(e_1_2),shepherd),type(v(e_1_5),apple),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Oil on canvas, Dutch, c. 1660. The tapestry on the back wall, behind a young woman reading a letter, depicts a shepherd who hands an apple to one of three goddesses.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_18,shepherd)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_22,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_27,goddess)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_20,hand,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ee-023#4",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ee-023',et([type(v(e_1_10),goddess),type(v(e_1_2),shepherd),type(v(e_1_5),apple),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Oil on canvas, Dutch, c. 1660. A young woman sits reading a letter; on the back wall a tapestry shows a shepherd handing an apple to one of three goddesses. A dog sleeps under the chair.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_17,shepherd)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_20,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_25,goddess)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_18,hand,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ep-002#2",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ep-002',et([type(v(e_1_3),'sailing vessel'),type(v(e_1_6),lightning),evenement(v(v_1_4),strike),role(v(v_1_4),agent,v(e_1_6)),role(v(v_1_4),patient,v(e_1_3))]))",
+   "texte": "Panneau votif peint sur bois. Dans la tempête, la foudre frappe le voilier, dont le grand mât se fend ; trois marins agenouillés implorent la Vierge apparue dans les nuées. La partie inférieure du panneau est perdue.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,foudre,107412993)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:d61f4bd5cf6d5cea93a6578d'),rel('rel:f498341edb5ea6b1ff0b50e3')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,voilier,104128837)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:369007052cdb41e3235ec2ea'),rel('rel:9f4a17a2268198895d8f3601')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,frapper,201123887)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:9cd6e99cefe55ea050fe2511')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_6,foudre,lightning)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_9,voilier,'sailing vessel')",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_7,frapper,strike)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ep-002#5",
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ep-002',et([type(v(e_1_3),'sailing vessel'),type(v(e_1_6),lightning),evenement(v(v_1_4),strike),role(v(v_1_4),agent,v(e_1_6)),role(v(v_1_4),patient,v(e_1_3))]))",
+   "texte": "Panneau votif peint sur bois. Selon la notice ancienne que cite le catalogue, le panneau montre le voilier frappé par la foudre ; trois marins agenouillés y implorent la Vierge apparue dans les nuées.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,foudre,107412993)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:d61f4bd5cf6d5cea93a6578d'),rel('rel:f498341edb5ea6b1ff0b50e3')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,voilier,104128837)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:369007052cdb41e3235ec2ea'),rel('rel:9f4a17a2268198895d8f3601')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,frapper,201123887)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:9cd6e99cefe55ea050fe2511')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_14,voilier,'sailing vessel')",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,foudre,lightning)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_15,frapper,strike)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ep-018#1",
+   "langue": "fr",
+   "reference": "etablie_sous_hypotheses",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ep-018',et([type(v(e_1_6),sacrifice),nom(v(e_1_1),['CAIN']),nom(v(e_1_10),['ABEL']),nom(v(e_1_3),['ABEL']),nom(v(e_1_8),['CAIN']),evenement(v(v_1_4),offer),evenement(v(v_1_9),slay),role(v(v_1_4),agent,v(e_1_1)),role(v(v_1_4),patient,v(e_1_6)),role(v(v_1_9),agent,v(e_1_8)),role(v(v_1_9),patient,v(e_1_10)),distincts(v(e_1_1),v(e_1_10)),distincts(v(e_1_1),v(e_1_3)),distincts(v(e_1_10),v(e_1_8)),distincts(v(e_1_3),v(e_1_8))]))",
+   "texte": "Chapiteau roman sculpté sur deux registres. Au registre supérieur, Caïn tue Abel avec une massue ; au registre inférieur, Caïn et Abel offrent leurs sacrifices, un agneau et une gerbe de blé.",
+   "natures": [
+    "connaissance_non_attestee",
+    "identite",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "cle": 4,
+    "egal": 4
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,sacrifice,100130846)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:09f1a639817dc2d47d37eab4'),rel('rel:9e1b329ff0f3617475412ec4')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,offrir,200706557)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0345dcf25d0c8e5732a930f4')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,tuer,202482425)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:2dc6d872f58581a2fe97262c')],[])"
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_1),v(e_1_10),['CAIN'],['ABEL'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_1),v(e_1_3),['CAIN'],['ABEL'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_10),v(e_1_8),['ABEL'],['CAIN'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_3),v(e_1_8),['ABEL'],['CAIN'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_23,sacrifice,sacrifice)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_21,offrir,offer)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_7,tuer,slay)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#base",
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente. Selon l'inventaire de 1536, la dame remet une bague au chevalier. Cette partie de la tenture est aujourd'hui très lacunaire.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 3,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_11,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_8,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_9,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente ; la dame lui remet une bague. Cette partie de la tenture est aujourd'hui très lacunaire.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_17,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_21,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_19,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#2",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente, et la dame lui remet une bague. Selon l'inventaire de 1536 pourtant, elle ne lui remet rien et se détourne.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_22,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_20,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#3",
+   "langue": "fr",
+   "reference": "inconnue",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente. Selon le roman dont la tenture s'inspire, la dame lui avait remis une bague la veille du tournoi.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_11,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_16,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_14,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-022#0",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-022',et([type(v(e_1_11),riverbank),type(v(e_1_3),cow),type(v(e_1_7),cow),propriete(v(e_1_3),lean),propriete(v(e_1_7),fat),evenement(v(v_1_4),devour),role(v(v_1_4),agent,v(e_1_3)),role(v(v_1_4),lieu,v(e_1_11)),role(v(v_1_4),patient,v(e_1_7))]))",
+   "texte": "Gravure sur bois, Lyon, 1540. Pharaon dort dans un lit à courtines. Dans une nuée au-dessus de lui est figuré son rêve : sur la rive du Nil, sept vaches maigres dévorent sept vaches grasses.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 5,
+    "couverture_sens": 1,
+    "egal": 3
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,300986027)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:c5743ad4cd0fc1bd9ebb615c')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,300991838)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:b3828ac61ebf2288dfa10faf')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,301871349)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:70adf14a8705a6aec81ff94f')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,302411224)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:ab9f25967839dacaa8dd1842')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,maigre,300988232)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:97642e809946f4c0467cc7ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,rive,109415584)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:59eedc0cccfa3a21ade6094a'),rel('rel:8e0ca71dc97b5d0e2957a643')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,vache,101887787)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:9832ccc27ba863601900dcb2'),rel('rel:b86941c3c4d4ea4b95820fdd')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,dévorer,201197014)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:5af5c759f13d7a77bfca6001')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(q_3_25,gras)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_14,rive,riverbank)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_20,vache,cow)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_24,vache,cow)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(q_3_21,maigre,lean)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_22,dévorer,devour)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "nr-009#0",
+   "langue": "fr",
+   "reference": "inconnue",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('nr-009',et([type(v(e_1_1),battle),type(v(e_1_2),scene),type(v(e_1_5),cavalry),type(v(e_1_6),charge),meme(v(e_1_2),v(e_1_6))]))",
+   "texte": "Nature morte de perdrix mortes, d'une trompe de chasse et d'une poire à poudre sur un rebord de pierre. Le peintre traite le plumage à la manière d'un peintre de batailles, tout en fumée et en fureur. Selon un critique du XVIIIe siècle, le tableau est « une charge de cavalerie en plumes ».",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 4
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bataille,100788973)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:ad4a30d104fd1426b80bf3b2'),rel('rel:fe6ef0a2dab4ffa6a13d1d23')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,cavalerie,108389710)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:be3db418828481bd49fe6f98'),rel('rel:caf622097d65d2ad81e92f5d')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,charge,100731222)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:2658c8f913539d04693ec486')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tableau,104144782)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3102343756c947d103ec721a')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_13,bataille,battle)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_10,tableau,scene)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_14,charge,charge)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_16,cavalerie,cavalry)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "rq-008#base",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('rq-008',et([type(v(e_1_3),grace),type(v(e_1_5),nude),meme(v(e_1_3),v(e_1_5))]))",
+   "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C., restauré au XVIIe siècle. Les trois Grâces, nues, se tiennent enlacées, celle du centre vue de dos. Les bras de la figure de droite sont des restitutions modernes.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,grâce,104640356)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:82cc5646332d603988320b43')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,nu,103835197)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:7030fd48506cec51d56e6698'),rel('rel:efa2ed21b330199157cb5417')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,grâce,grace)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_5,nu,nude)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "rq-008#6",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('rq-008',et([type(v(e_1_3),grace),type(v(e_1_5),nude),meme(v(e_1_3),v(e_1_5))]))",
+   "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C. Les trois Grâces, nues, se tiennent enlacées, celle du centre vue de dos. Aucun Amour ne les accompagne.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,grâce,104640356)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:82cc5646332d603988320b43')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,nu,103835197)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:7030fd48506cec51d56e6698'),rel('rel:efa2ed21b330199157cb5417')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,grâce,grace)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_5,nu,nude)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "sa-011#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('sa-011',et([type(v(e_1_10),basin),type(v(e_1_2),maidservant),type(v(e_1_4),water),type(v(e_1_7),jug),evenement(v(v_1_3),pour),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_4))]))",
+   "texte": "Scène de genre, huile sur toile, Delft, vers 1660. Dans une cuisine dallée de blanc et de noir, la servante, qui verse l'eau d'une cruche dans un bassin, regarde vers la fenêtre, tandis que sa maîtresse coud près de l'âtre. Un garçon apporte une brassée de bois.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 5,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bassin,102801525)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:509365905f3d87150ddd7592')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,cruche,103603722)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:dda8c68b7bd8d9dcddf69cea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,eau,104562658)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:523764ce5cf7e08efc04ecbc'),rel('rel:90d7daff2938d5df295c9e05')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,servante,110282672)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:278b9dc244726be7a8110e72')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,verser,202069551)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:85d5862e4380167cbbba6048')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_12,servante,maidservant)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_17,eau,water)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,cruche,jug)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_23,bassin,basin)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_15,verser,pour)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  }
+ ],
+ "echantillon": [
+  {
+   "paire": "co-014#0",
+   "langue": "en",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Oil on canvas, c. 1830. In a snow-covered cemetery, a young widow in mourning lays a wreath on a grave. A marble angel, wings folded, watches over the grave. In the background, a steeple in the mist.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 2,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_3_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_3_8,watch)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,grave,tomb)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#2",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Près d'elle, un ange vivant, apparu dans la lumière, les ailes repliées, veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_6,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_18,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#3",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs au pied d'une statue de marbre représentant un ange qui veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_28,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_33,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_30,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#4",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe. Un corbeau est posé sur le mur.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#5",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil, qui ne pleure pas, dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_26,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-014#base",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-014',et([type(v(e_1_1),angel),type(v(e_1_5),tomb),evenement(v(v_1_2),watch),role(v(v_1_2),agent,v(e_1_1))]))",
+   "texte": "Huile sur toile, vers 1830. Dans un cimetière sous la neige, une jeune veuve en deuil dépose une couronne de fleurs sur une tombe. Un ange de marbre, les ailes repliées, veille sur la tombe. Au fond, un clocher dans la brume.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 1
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,ange,109197660)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0b0dbdb33b555931b3a02981'),rel('rel:637d382bbc2b32aecc4d4c24')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tombe,103455033)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3466f4d23b003514ece4ef62'),rel('rel:b2ca49bd5e3173cf9f577ca7')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,veiller,202128653)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:6c76134c1461478000b88230')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,tombe,tomb)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_2,ange,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_10,veiller,watch)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#4",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl by the hand across a broken footbridge over a torrent. A shepherd watches from the far bank.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_13,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_7,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_10,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "co-016#5",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('co-016',et([type(v(e_1_1),angel),type(v(e_1_4),child),type(v(e_1_7),hand),evenement(v(v_1_2),lead),role(v(v_1_2),agent,v(e_1_1)),role(v(v_1_2),patient,v(e_1_4))]))",
+   "texte": "Holy card, chromolithograph, c. 1890. A guardian angel with outspread wings leads a little girl, who wears no shoes, by the hand across a broken footbridge over a torrent.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(109992837,110084043)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:323789348e534797229749ba')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "inclus(110084043,109918248)",
+     "fait_type": "inclus",
+     "provenance": "prov_k([regle('regle:hyperonymie_vers_inclusion_0_1'),rel('rel:1944b44a2a68a9b95152d5c6')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_19,hand)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_3,angel)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(v_2_7,lead)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_10,girl,child)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "dc-022#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('dc-022',et([type(v(e_1_2),'young man'),type(v(e_1_5),apple),type(v(e_1_8),girl),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie, Tournai, vers 1470. Dans un verger, un jeune homme agenouillé donne une pomme à une jeune fille debout devant lui. Il porte un chapeau de fleurs. Des lapins jouent dans l'herbe.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,fille,109992837)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:39b66d84861c7dc8a645f4b0'),rel('rel:b36c12148e633bd61c3b4528')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,homme,109871364)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:f097170b4e29cbe5f9af2d9a')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,pomme,107739125)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:18551b0b8bc05af0b8e45038'),rel('rel:e57402009a3aa5cd51d76f04')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,donner,200108604)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:095bee3d016bfa94c8f892d9')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_11,pomme,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_15,fille,girl)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_7,homme,'young man')",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_9,donner,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ee-023#1",
+   "langue": "en",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ee-023',et([type(v(e_1_10),goddess),type(v(e_1_2),shepherd),type(v(e_1_5),apple),evenement(v(v_1_3),give),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Oil on canvas, Dutch, c. 1660. The tapestry on the back wall, behind a young woman reading a letter, depicts a shepherd who hands an apple to one of three goddesses.",
+   "natures": [
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 1,
+    "couverture_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_18,shepherd)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_22,apple)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(e_2_27,goddess)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_20,hand,give)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ep-002#5",
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ep-002',et([type(v(e_1_3),'sailing vessel'),type(v(e_1_6),lightning),evenement(v(v_1_4),strike),role(v(v_1_4),agent,v(e_1_6)),role(v(v_1_4),patient,v(e_1_3))]))",
+   "texte": "Panneau votif peint sur bois. Selon la notice ancienne que cite le catalogue, le panneau montre le voilier frappé par la foudre ; trois marins agenouillés y implorent la Vierge apparue dans les nuées.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 3,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,foudre,107412993)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:d61f4bd5cf6d5cea93a6578d'),rel('rel:f498341edb5ea6b1ff0b50e3')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,voilier,104128837)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:369007052cdb41e3235ec2ea'),rel('rel:9f4a17a2268198895d8f3601')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,frapper,201123887)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:9cd6e99cefe55ea050fe2511')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_14,voilier,'sailing vessel')",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,foudre,lightning)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_15,frapper,strike)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "ep-018#1",
+   "langue": "fr",
+   "reference": "etablie_sous_hypotheses",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('ep-018',et([type(v(e_1_6),sacrifice),nom(v(e_1_1),['CAIN']),nom(v(e_1_10),['ABEL']),nom(v(e_1_3),['ABEL']),nom(v(e_1_8),['CAIN']),evenement(v(v_1_4),offer),evenement(v(v_1_9),slay),role(v(v_1_4),agent,v(e_1_1)),role(v(v_1_4),patient,v(e_1_6)),role(v(v_1_9),agent,v(e_1_8)),role(v(v_1_9),patient,v(e_1_10)),distincts(v(e_1_1),v(e_1_10)),distincts(v(e_1_1),v(e_1_3)),distincts(v(e_1_10),v(e_1_8)),distincts(v(e_1_3),v(e_1_8))]))",
+   "texte": "Chapiteau roman sculpté sur deux registres. Au registre supérieur, Caïn tue Abel avec une massue ; au registre inférieur, Caïn et Abel offrent leurs sacrifices, un agneau et une gerbe de blé.",
+   "natures": [
+    "connaissance_non_attestee",
+    "identite",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 3,
+    "cle": 4,
+    "egal": 4
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,sacrifice,100130846)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:09f1a639817dc2d47d37eab4'),rel('rel:9e1b329ff0f3617475412ec4')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,offrir,200706557)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:0345dcf25d0c8e5732a930f4')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,tuer,202482425)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:2dc6d872f58581a2fe97262c')],[])"
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_1),v(e_1_10),['CAIN'],['ABEL'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_1),v(e_1_3),['CAIN'],['ABEL'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_10),v(e_1_8),['ABEL'],['CAIN'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "identite",
+     "genre": "distinction_supposee",
+     "fait": "distinction_supposee(v(e_1_3),v(e_1_8),['ABEL'],['CAIN'])",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_23,sacrifice,sacrifice)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_21,offrir,offer)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_7,tuer,slay)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente ; la dame lui remet une bague. Cette partie de la tenture est aujourd'hui très lacunaire.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_17,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_21,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_19,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#2",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente, et la dame lui remet une bague. Selon l'inventaire de 1536 pourtant, elle ne lui remet rien et se détourne.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 2,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_18,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_22,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_20,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-012#base",
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-012',et([type(v(e_1_2),lady),type(v(e_1_5),ring),type(v(e_1_8),knight),evenement(v(v_1_3),hand),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_5))]))",
+   "texte": "Tapisserie de laine et de soie, Tournai, vers 1460. Un chevalier à cheval tend la main vers une dame debout devant une tente. Selon l'inventaire de 1536, la dame remet une bague au chevalier. Cette partie de la tenture est aujourd'hui très lacunaire.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 3,
+   "liens": {
+    "chemin_sens": 4,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bague,102785191)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:1fe13416b7f27afc56fa725d'),rel('rel:8760961158d54aa6bebaf9ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,chevalier,103624767)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a6e851200492bc42671592c4'),rel('rel:c19885eee6c8a1779f945a35')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,dame,109989290)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:451b0faaa957fc077d1a184b'),rel('rel:64e68e4d4703b08b1cfe98d1')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,remettre,202000133)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:a5e71a73c78fec59f9ed7b47')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_2,chevalier,knight)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_11,bague,ring)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_8,dame,lady)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_9,remettre,hand)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "mn-022#0",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('mn-022',et([type(v(e_1_11),riverbank),type(v(e_1_3),cow),type(v(e_1_7),cow),propriete(v(e_1_3),lean),propriete(v(e_1_7),fat),evenement(v(v_1_4),devour),role(v(v_1_4),agent,v(e_1_3)),role(v(v_1_4),lieu,v(e_1_11)),role(v(v_1_4),patient,v(e_1_7))]))",
+   "texte": "Gravure sur bois, Lyon, 1540. Pharaon dort dans un lit à courtines. Dans une nuée au-dessus de lui est figuré son rêve : sur la rive du Nil, sept vaches maigres dévorent sept vaches grasses.",
+   "natures": [
+    "connaissance_non_attestee",
+    "inventaire_non_exhaustif",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 5,
+    "couverture_sens": 1,
+    "egal": 3
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,300986027)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:c5743ad4cd0fc1bd9ebb615c')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,300991838)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:b3828ac61ebf2288dfa10faf')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,301871349)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:70adf14a8705a6aec81ff94f')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,gras,302411224)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:ab9f25967839dacaa8dd1842')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,a,maigre,300988232)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:97642e809946f4c0467cc7ea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,rive,109415584)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:59eedc0cccfa3a21ade6094a'),rel('rel:8e0ca71dc97b5d0e2957a643')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,vache,101887787)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:9832ccc27ba863601900dcb2'),rel('rel:b86941c3c4d4ea4b95820fdd')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,dévorer,201197014)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:5af5c759f13d7a77bfca6001')],[])"
+    },
+    {
+     "nature": "inventaire_non_exhaustif",
+     "genre": "sens_inventorie",
+     "fait": "sens_inventorie(q_3_25,gras)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_14,rive,riverbank)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_20,vache,cow)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_24,vache,cow)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(q_3_21,maigre,lean)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_3_22,dévorer,devour)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "nr-009#0",
+   "langue": "fr",
+   "reference": "inconnue",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('nr-009',et([type(v(e_1_1),battle),type(v(e_1_2),scene),type(v(e_1_5),cavalry),type(v(e_1_6),charge),meme(v(e_1_2),v(e_1_6))]))",
+   "texte": "Nature morte de perdrix mortes, d'une trompe de chasse et d'une poire à poudre sur un rebord de pierre. Le peintre traite le plumage à la manière d'un peintre de batailles, tout en fumée et en fureur. Selon un critique du XVIIIe siècle, le tableau est « une charge de cavalerie en plumes ».",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 4
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bataille,100788973)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:ad4a30d104fd1426b80bf3b2'),rel('rel:fe6ef0a2dab4ffa6a13d1d23')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,cavalerie,108389710)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:be3db418828481bd49fe6f98'),rel('rel:caf622097d65d2ad81e92f5d')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,charge,100731222)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:2658c8f913539d04693ec486')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,tableau,104144782)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:3102343756c947d103ec721a')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_13,bataille,battle)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_10,tableau,scene)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_14,charge,charge)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_3_16,cavalerie,cavalry)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "rq-008#6",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('rq-008',et([type(v(e_1_3),grace),type(v(e_1_5),nude),meme(v(e_1_3),v(e_1_5))]))",
+   "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C. Les trois Grâces, nues, se tiennent enlacées, celle du centre vue de dos. Aucun Amour ne les accompagne.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,grâce,104640356)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:82cc5646332d603988320b43')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,nu,103835197)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:7030fd48506cec51d56e6698'),rel('rel:efa2ed21b330199157cb5417')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,grâce,grace)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_5,nu,nude)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "rq-008#base",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('rq-008',et([type(v(e_1_3),grace),type(v(e_1_5),nude),meme(v(e_1_3),v(e_1_5))]))",
+   "texte": "Relief en marbre, Rome, IIe siècle apr. J.-C., restauré au XVIIe siècle. Les trois Grâces, nues, se tiennent enlacées, celle du centre vue de dos. Les bras de la figure de droite sont des restitutions modernes.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,grâce,104640356)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:82cc5646332d603988320b43')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,nu,103835197)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:7030fd48506cec51d56e6698'),rel('rel:efa2ed21b330199157cb5417')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_3,grâce,grace)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_5,nu,nude)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  },
+  {
+   "paire": "sa-011#1",
+   "langue": "fr",
+   "reference": "etablie",
+   "moteur": "etablie_sous_hypotheses",
+   "definition": "requete('sa-011',et([type(v(e_1_10),basin),type(v(e_1_2),maidservant),type(v(e_1_4),water),type(v(e_1_7),jug),evenement(v(v_1_3),pour),role(v(v_1_3),agent,v(e_1_2)),role(v(v_1_3),patient,v(e_1_4))]))",
+   "texte": "Scène de genre, huile sur toile, Delft, vers 1660. Dans une cuisine dallée de blanc et de noir, la servante, qui verse l'eau d'une cruche dans un bassin, regarde vers la fenêtre, tandis que sa maîtresse coud près de l'âtre. Un garçon apporte une brassée de bois.",
+   "natures": [
+    "connaissance_non_attestee",
+    "lecture_sens"
+   ],
+   "nb_preuves": 1,
+   "liens": {
+    "chemin_sens": 5,
+    "egal": 2
+   },
+   "hypotheses": [
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,bassin,102801525)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:509365905f3d87150ddd7592')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,cruche,103603722)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:dda8c68b7bd8d9dcddf69cea')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,eau,104562658)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:523764ce5cf7e08efc04ecbc'),rel('rel:90d7daff2938d5df295c9e05')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,n,servante,110282672)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:278b9dc244726be7a8110e72')],[])"
+    },
+    {
+     "nature": "connaissance_non_attestee",
+     "genre": "connaissance",
+     "fait": "sens(fr,v,verser,202069551)",
+     "fait_type": "sens",
+     "provenance": "prov_k([rel('rel:85d5862e4380167cbbba6048')],[])"
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_12,servante,maidservant)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_17,eau,water)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_20,cruche,jug)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(e_2_23,bassin,basin)",
+     "fait_type": null,
+     "provenance": null
+    },
+    {
+     "nature": "lecture_sens",
+     "genre": "sens_suppose",
+     "fait": "sens_suppose(v_2_15,verser,pour)",
+     "fait_type": null,
+     "provenance": null
+    }
+   ]
+  }
+ ]
+}

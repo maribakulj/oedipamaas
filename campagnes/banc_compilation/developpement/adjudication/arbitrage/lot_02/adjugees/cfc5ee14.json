@@ -1,0 +1,145 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cfc5ee14",
+    "notation": "42B122",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnage_objet"
+      ],
+      "etendue": "mère avec sa (ses) fille(s)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« avec » non régi par un verbe : la mère et sa fille qui l'accompagne"
+        },
+        {
+          "source": "soeurs",
+          "citation": "42B121",
+          "notation": "« mère avec son (ses) fils » : même gabarit"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "sa (ses) fille(s)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« sa (ses) » a pour antécédent « mère »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "42B12",
+      "mots": "amour maternel",
+      "description": "le parent est l'amour maternel ; le libellé le reprend entre parenthèses"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une mère avec sa fille (ou ses filles), sous l'aspect de l'amour maternel",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:mère",
+            "marque": "non_distinctif",
+            "mots": "mère"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:fille",
+            "marque": "difference",
+            "mots": "fille(s)"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:avec",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "avec"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "sa (ses)"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "avec"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:amour_maternel",
+            "marque": "non_distinctif",
+            "mots": "amour maternel"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e6"
+            ],
+            "marque": "non_distinctif",
+            "mots": "amour maternel"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "« (amour maternel) » : le sujet de l'image, un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : D3 « mère avec sa (ses) fille(s) » et D4 « sa (ses) fille(s) ». La glose « (amour maternel) » est écrite en theme (L1), par l'accord des deux fiches. Les relations et la distinction qui lient la mère à la fille sont des différences : la sœur 42B121 n'a que le fils (§ 6, relations prises avec leurs termes). Sorte entite de « fille(s) » gardée (accord), contraire à R-8 : à revoir en v2.2."
+}

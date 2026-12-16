@@ -1,0 +1,228 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "48552508",
+  "notation": "71E31211",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "deux trompettes",
+   "precisions": {
+    "numeral": [
+     "cardinalite_figuree"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« deux trompettes » sans article défini : le numéral compte les objets"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« two silver trumpets » : de même"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "faites et utilisées",
+   "description": "coordination de deux participes passifs d'un même sujet : les deux événements sont exigés ; aucune fonction de la liste ne la décrit",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » entre deux participes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "deux trompettes d'argent sont faites et utilisées à rassembler le peuple ~ le livre des Nombres",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« signaux annonçant la levée du camp ~ le livre des Nombres »",
+     "notation": "71E3121"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "deux trompettes d'argent, faites et utilisées pour rassembler le peuple, sous l'aspect du livre des Nombres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:trompette",
+      "marque": "difference",
+      "mots": "trompettes"
+     },
+     {
+      "id": "e2",
+      "nature": "nombre",
+      "porte_sur": "e1",
+      "valeur": 2,
+      "marque": "difference",
+      "mots": "deux"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:argent",
+      "marque": "difference",
+      "mots": "argent"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "d'argent"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:faire",
+      "marque": "difference",
+      "mots": "faites"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "sont faites"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:utiliser",
+      "marque": "difference",
+      "mots": "utilisées"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "utilisées"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:rassembler_le_peuple",
+      "marque": "difference",
+      "mots": "rassembler le peuple"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:à",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "à"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "sorte": "concept",
+      "nom": "NOMBRES",
+      "marque": "non_distinctif",
+      "mots": "Nombres"
+     },
+     {
+      "id": "e12",
+      "nature": "type",
+      "porte_sur": "e11",
+      "type": "lex:livre",
+      "marque": "non_distinctif",
+      "mots": "livre"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e11",
+       "e12"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1",
+      "description": "« ~ le livre des Nombres » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les deux trompettes comme nom d'un ensemble connu, sans exiger que les deux soient figurées",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« deux trompettes d'argent sont faites » : sans article défini, le numéral introduit des objets et les compte ; il ne nomme pas un ensemble connu"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D12 (nombre figuré), D1 « faites et utilisées » (autre : deux verbes), D9 aspect (theme, L1). Le but « à rassembler le peuple » est un contenu non figuré : concept, sans ses participants (R-25, R-13), relié à l'événement (R-42). « le livre des Nombres » : apposition, un référent (3.7) ; sujet du theme : les trompettes (R-48). Le livre des Nombres vient du parent : non distinctif."
+}

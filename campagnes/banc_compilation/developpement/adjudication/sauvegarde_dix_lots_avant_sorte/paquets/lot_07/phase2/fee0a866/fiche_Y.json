@@ -1,0 +1,148 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fee0a866",
+  "notation": "73F3564",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "l'âme d'Étienne",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Étienne), la tête « âme » n'étant pas un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« martyre et mort d'Étienne »",
+     "notation": "73F356"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "une âme n'est ni une personne ni une personnification au sens strict : pas de D2 pour « portent l'âme » (doute)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F356",
+   "mots": "martyrdom and death of Stephen",
+   "description": "le martyre et la mort d'Étienne"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des anges portent l'âme d'Étienne au ciel",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "mots": "anges"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:porter",
+      "mots": "portent"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "anges portent"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:âme",
+      "mots": "âme"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "portent l'âme"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ETIENNE",
+      "mots": "Étienne"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "mots": "de"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e6"
+      ],
+      "mots": "l'âme d'Étienne"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:ciel",
+      "mots": "ciel"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:à",
+      "vers": "e9",
+      "mots": "au"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(a),ange), evenement(v(e),porter), role(v(e),agent,v(a)), type(v(s),'âme'), role(v(e),patient,v(s)), nom(v(t),['ETIENNE']), relation(v(s),de,v(t)), distincts(v(s),v(t)), type(v(c),ciel), relation(v(s),'à',v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doutes : (1) pas de D2 pour « des anges portent l'âme » : l'âme est lue comme un objet, non comme une figure; (2) le but « au ciel » est une relation de l'âme (le porté) vers le ciel : le guide ne décrit pas ce cas (3.6 donne le déplacement de la figure sujet). Étienne est dans le parent et toutes les sœurs : non distinctif."
+}

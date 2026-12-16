@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "07cc2993",
+    "notation": "11H(GREGORY)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints (avec NOM)",
+      "description": "le personnage est un saint (gabarit de la notation à nom) ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Grégoire le Grand, pape",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "GREGORY",
+              "GREGOIRE LE GRAND"
+            ],
+            "marque": "difference",
+            "mots": "Grégoire le Grand"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:pape",
+            "marque": "difference",
+            "mots": "pape"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attributs possibles : colombe, l'empereur Trajan",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x1), ['GREGORY', 'GREGOIRE LE GRAND']), type(v(x1), pape)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Aucune construction : « pape » est une apposition (type de plus, 5.13) ; la liste qui suit « attributs possibles » est facultative (4.9). Clés (5.3) : GREGORY (notation), puis le nom tel que le libellé l'écrit, surnom compris (GREGOIRE LE GRAND) ; le surnom ne fait pas de clé à part. Notation sans suffixe : pas de D8."
+}

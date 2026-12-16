@@ -1,0 +1,84 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "940661ef",
+    "notation": "92L314",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres types de nymphe(s)",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« (Hama)dryades… », « Naïades… », « Oréades… » : les types nommés par les sœurs",
+          "notation": "92L311"
+        },
+        {
+          "source": "parent",
+          "citation": "« types de nymphes »",
+          "notation": "92L31"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une nymphe d'un type autre que ceux des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:nymphe",
+            "marque": "non_distinctif",
+            "mots": "nymphe(s)"
+          },
+          {
+            "id": "e2",
+            "nature": "residu",
+            "classe": [
+              "e1"
+            ],
+            "sauf": "les types des sœurs 92L311 (dryades, hamadryades), 92L312 (naïades), 92L313 (oréades)",
+            "marque": "difference",
+            "mots": "autres types"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L4",
+            "description": "« autres » : ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D11 autres : élément residu (4.5), L4. « types de » classe des nymphes : ni possession ni D4 ; « types » n'est pas une condition de l'image et s'écrit dans le résidu. « nymphe(s) » : sorte du singulier (R-8). Les nymphes viennent du parent : non distinctives."
+}

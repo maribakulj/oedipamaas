@@ -1,0 +1,121 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e4b31cf7",
+    "notation": "47F",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "avant et après",
+      "description": "deux prépositions de temps coordonnées, de complément commun « la production » : l'une ou l'autre période (union)",
+      "indices": [
+        {
+          "source": "enfants",
+          "citation": "« projeter, concevoir, élaborer un plan ~ production » : avant la production seulement",
+          "notation": "47F1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« trier, emballer les produits » : après la production seulement",
+          "notation": "47F2"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "ce qui précède la production, ou ce qui la suit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:production",
+            "marque": "difference",
+            "mots": "production"
+          },
+          {
+            "id": "e2",
+            "nature": "autre",
+            "description": "période antérieure à la production",
+            "porte_sur": [
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "avant"
+          },
+          {
+            "id": "e3",
+            "nature": "autre",
+            "description": "période postérieure à la production",
+            "porte_sur": [
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "après"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e2"
+              ],
+              [
+                "e3"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2",
+              "e3"
+            ],
+            "limite": "autre",
+            "description": "un rapport de temps à un événement de repère non figuré"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "ce qui se rapporte à la fois à l'avant et à l'après de la production",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« projeter, concevoir, élaborer un plan ~ production » relève de la notation et n'est que l'avant",
+          "notation": "47F1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« trier, emballer les produits » relève de la notation et n'est que l'après",
+          "notation": "47F2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« avant et après » : deux prépositions coordonnées, de même nature (D1). Les termes ne sont pas des groupes nominaux : l'énumération est exclue (R-9), d'où autre, avec une disjonction que les enfants imposent. La production est un repère non figuré (concept, cf. 3.10) ; ce qui est figuré n'est pas dit. Aucun élément du parent ni des sœurs : tout est différence. Le guide n'a pas d'élément pour un rapport de temps hors d'un récit."
+}

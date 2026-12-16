@@ -1,0 +1,92 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f86b15b3",
+    "notation": "98C(SPARTAN WOMEN)4",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "aggressive relationships of the women of Sparta",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98C(SPARTAN WOMEN)4 : un nom entre parenthèses suivi du suffixe 4"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) the women of Sparta »",
+          "notation": "98C(SPARTAN WOMEN)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les femmes de Sparte dans des relations agressives (combats, hostilités) où elles agissent",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:relationship",
+            "marque": "difference",
+            "mots": "relationships"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:aggressive",
+            "marque": "difference",
+            "mots": "aggressive"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": [
+              "SPARTAN WOMEN",
+              "WOMEN OF SPARTA"
+            ],
+            "marque": "non_distinctif",
+            "mots": "women of Sparta"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e3",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), relationship), propriete(v(e1), aggressive), nom(v(e3), ['SPARTAN WOMEN', 'WOMEN OF SPARTA']), role(v(e1), agent, v(e3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« relationships » est lu comme un nom d'action ou d'état, au même titre que « activities » de la sœur 5 (le gabarit oppose « aggressive relationships » et « non-aggressive activities ») : « of » + figure après un nom d'action n'est pas un D4 (2.1, 3.7), et les femmes en sont l'agent (5.6). Si l'on tient « relationships » pour un nom ordinaire, c'est un D4 et une possession : ce choix de classe du mot, que le guide ne règle pas, décide de la fiche. Groupe nommé par la notation : un référent entite et ses clés (5.3)."
+}

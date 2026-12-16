@@ -1,0 +1,27 @@
+{
+  "id": "8e48b7f3",
+  "notation": "11H(JANUARIUS)84",
+  "langue": "en",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "beatification, canonization",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:beatification, lex:canonization) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:beatification",
+          "lex:canonization"
+        ],
+        "element": "e6"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes (lex:beatification, lex:canonization) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

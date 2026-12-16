@@ -1,0 +1,227 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ab15a4a3",
+    "notation": "71E5284",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "the trick of the Gibeonites is found out; Joshua decrees that thenceforth they must be the servants of the Israelites, they must cut wood and carry water",
+      "description": "« ; » entre deux propositions qui disent deux moments d'un même épisode (la ruse découverte ; le décret de Josué) : conjonction",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux propositions à verbe conjugué (« is found out », « decrees ») séparées par « ; »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« la ruse des Gabaonites est découverte; Josué ordonne que … » : la même juxtaposition"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "servants of the Israelites",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (un peuple), après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "cut wood and carry water",
+      "description": "deux tâches imposées, coordonnées par « and » dans le contenu du décret : conjonction de deux contenus",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux verbes à objet coordonnés, après « they must »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« chopping », « carrying », « wood(en) », « water », « task »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la ruse des Gabaonites est découverte, et Josué décrète qu'ils seront les serviteurs des Israélites, qu'ils couperont le bois et porteront l'eau (le contenu du décret n'est pas figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "GIBEONITES",
+            "marque": "non_distinctif",
+            "mots": "Gibeonites"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:trick",
+            "marque": "non_distinctif",
+            "mots": "trick"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "non_distinctif",
+            "mots": "trick of the Gibeonites"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:find_out",
+            "marque": "difference",
+            "mots": "found out"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "is found out"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JOSHUA",
+            "marque": "difference",
+            "mots": "Joshua"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:decree",
+            "marque": "difference",
+            "mots": "decrees"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e6",
+            "marque": "difference",
+            "mots": "Joshua decrees"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:servant",
+            "marque": "difference",
+            "mots": "servants"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "theme",
+            "participant": "e9",
+            "marque": "difference",
+            "mots": "decrees that"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "ISRAELITES",
+            "marque": "difference",
+            "mots": "Israelites"
+          },
+          {
+            "id": "e12",
+            "nature": "relation",
+            "de": "e9",
+            "relation": "lex:of",
+            "vers": "e11",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "entre": [
+              "e9",
+              "e11"
+            ],
+            "marque": "difference",
+            "mots": "servants of the Israelites"
+          },
+          {
+            "id": "e14",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:cut_wood",
+            "marque": "difference",
+            "mots": "cut wood"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "theme",
+            "participant": "e14",
+            "marque": "difference",
+            "mots": "cut wood"
+          },
+          {
+            "id": "e16",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:carry_water",
+            "marque": "difference",
+            "mots": "carry water"
+          },
+          {
+            "id": "e17",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "theme",
+            "participant": "e16",
+            "marque": "difference",
+            "mots": "carry water"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(g), ['GIBEONITES']), evenement(v(t), trick), role(v(t), agent, v(g)), evenement(v(f), find_out), role(v(f), patient, v(t)), nom(v(j), ['JOSHUA']), evenement(v(d), decree), role(v(d), agent, v(j)), type(v(s), servant), role(v(d), theme, v(s)), nom(v(i), ['ISRAELITES']), relation(v(s), of, v(i)), distincts(v(s), v(i)), type(v(c), cut_wood), role(v(d), theme, v(c)), type(v(w), carry_water), role(v(d), theme, v(w))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Le décret est un ordre : son contenu est non figuré (R-13), en référents concept, rôle theme ; je l'écris en trois contenus pour garder ce que dit le libellé (R-13 n'en prévoit qu'un). Ses participants (« they ») ne comptent pas pour un D2. La virgule entre les deux propositions du contenu est une apposition explicative, non un D1. « ; » entre deux propositions : D1 autre (le guide ne nomme que des mots). « thenceforth » n'est pas écrit (contenu). Gabaonites, ruse : du parent."
+}

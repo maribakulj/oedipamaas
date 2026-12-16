@@ -1,0 +1,25 @@
+### ec9cac73 — 43C1144 (en)
+
+- **Libellé (en)** : blowing the hunting horn
+- **Libellé (fr)** : sonner le cor de chasse
+- **Parent(s)** :
+  - 43C114 — en : hunter ; fr : chasseur
+- **Sœurs** :
+  - 43C1141 — en : assembling, 'départ pour la chasse' ; fr : rassemblement des chasseurs, départ pour la chasse
+  - 43C1142 — en : hunters hunting ; fr : chasseurs chassant
+  - 43C1143 — en : beaters (~ hunt) ; fr : rabatteurs (~ chasse)
+  - 43C1145 — en : 'halali' (~ hunt) ; fr : hallali (~ chasse)
+  - 43C1146 — en : group-portrait of hunters ; fr : portrait d'un groupe de chasseurs
+  - 43C1147 — en : hunting dogs ; fr : chiens de chasse
+  - 43C1148 — en : hunting accoutrement ; fr : accessoires, équipement pour la chasse
+  - 43C1149 — en : return from the hunt ; fr : le retour de la chasse
+  - 43CC114 — en : hunter - CC - female hunter, huntress ; fr : chasseur - CC - chasseuse
+- **Enfants** :
+  - 43CC1144 — en : blowing the hunting horn - CC - female hunter, huntress ; fr : sonner le cor de chasse - CC - chasseuse
+- **Mots-clés (en)** :
+  - blowing
+  - hunting-horn
+- **Mots-clés (fr)** :
+  - cor de chasse
+  - souffler
+- **Notes** : non disponibles dans la base

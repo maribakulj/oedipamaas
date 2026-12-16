@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3a18804c",
+  "notation": "71Q",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "histoire d'Esther",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Esther) après un nom qui n'est pas un nom d'action : D4 (3.7)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "enfants",
+     "citation": "71Q2",
+     "notation": "« Esther devient reine (Esther 1 - 2:20) » : « histoire » est un mot de rubrique (4.9), qui se lirait aussi en theme (L1)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71",
+   "mots": "Ancien Testament",
+   "description": "le parent : l'Ancien Testament ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire d'Esther (le récit lié à Esther)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:histoire",
+      "marque": "difference",
+      "mots": "histoire"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ESTHER",
+      "marque": "difference",
+      "mots": "Esther"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "d'"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), histoire), nom(v(y), ['ESTHER']), relation(v(x), de, v(y)), distincts(v(x), v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Même doute que pour 71G : « histoire d'Esther » déclenche D4 par la lettre du guide (« de » + figure, tête non action), Φ à la possession ; mais « histoire » est un mot de rubrique (4.9) et une lecture theme (L1, non représentable) est défendable. Le guide ne règle pas « histoire de X » hors tiret."
+}

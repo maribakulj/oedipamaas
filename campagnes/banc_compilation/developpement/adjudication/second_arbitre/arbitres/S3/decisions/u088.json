@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71N1342",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u088.json",
+    "empreinte": "5a7a1df3ebad387241fcc0fd000cf1569bfe6722308a29502cf4652b6deac05d"
+  },
+  "fiches": {
+    "X": "paquets/u088/fiche_X.json",
+    "Y": "paquets/u088/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "le contenu de la demande : un référent concept (« restitution de sa maison et de sa terre »), rôle theme ; « requête » un type sur lui",
+      "valeur_Y": "un événement restitution, rôle theme de « demander », dont la maison et la terre figurées sont patientes",
+      "valeur_premiere": "le contenu de la demande en référent concept, rôle theme (R-27) ; « la requête » en second référent concept",
+      "decision": "le contenu de la demande est un référent concept (« restitution de sa maison et de sa terre »), rôle theme de « demander », sans l'événement de restitution ni ses participants ; « requête », qui le reprend, est un type sur lui",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« et demande la restitution de sa maison et de sa terre; la requête est accordée »"
+        }
+      ],
+      "motif": "R-27 : l'objet de « demander » est le contenu de la parole, un référent concept, rôle theme, sans son événement ni ses participants. Y écrit la restitution et la maison et la terre comme figurées. « la requête » reprend ce contenu (anaphore) : un type de plus sur le même référent (5.13), lecture de X.",
+      "regles": [
+        "R-27"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « la requête » comme un second référent concept ; la décision retient la lecture de X, qui en fait un type sur le contenu qu'elle reprend (5.13). Le reste du point est conforme à la lecture première."
+  },
+  "fiche_adjugee": "adjugees/u088.json",
+  "regles_creees": []
+}

@@ -1,0 +1,123 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e4b31cf7",
+    "notation": "47F",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "avant et après",
+      "description": "coordination de deux repères temporels (avant, après) qui portent sur la même production ; chacun est une portée de la notation (un enfant relève de l'un ou de l'autre)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« et » entre deux prépositions de temps"
+        },
+        {
+          "source": "enfants",
+          "citation": "« projeter, concevoir, élaborer un plan ~ production » : avant la production",
+          "notation": "47F1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« trier, emballer les produits » : après la production",
+          "notation": "47F2"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« before and after production »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "avant",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "avant la production et après la production",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« avant » n'a pas de complément : « la production » est reprise du second terme"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« before and after production »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "47",
+      "mots": "métiers et industrie",
+      "description": "le domaine des métiers et de l'industrie, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "ce qui est avant la production, ou ce qui est après la production",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:avant_la_production",
+                "lex:après_la_production"
+              ]
+            },
+            "marque": "difference",
+            "mots": "avant et après la production"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(e1), avant_la_production), type(v(e1), 'après_la_production')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une image qui doit montrer à la fois ce qui précède et ce qui suit la production",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« projeter, concevoir, élaborer un plan ~ production » : relève de la notation sans rien montrer d'après la production",
+          "notation": "47F1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« trier, emballer les produits » : relève de la notation sans rien montrer d'avant",
+          "notation": "47F2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjugée : constructions de Y (étendue du D1 corrigée), Φ de X. « avant et après » : deux prépositions coordonnées (D1 autre, l'énumération veut des groupes nominaux, R-9). « avant » n'a pas de complément : la tête du complément est reprise de « après la production » (D13, règle A4-1). Φ est la lecture restituée : une union de types composés (5.2), sur un référent concept non figuré. Les enfants excluent la lecture conjointe."
+}

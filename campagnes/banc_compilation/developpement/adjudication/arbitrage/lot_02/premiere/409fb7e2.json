@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "409fb7e2", "notation": "11H(BONIFACE)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["epithetes_coordonnees"],
+      "etendue": "'apostle of Germany', and archbishop of Mainz",
+      "indices": [
+        {"source": "libelle", "citation": "deux noms de qualité ou de fonction coordonnés par « and », en apposition à « the martyr Boniface », sans article (3.12)"},
+        {"source": "autre_langue", "citation": "« Boniface, martyr, 'apôtre de Germanie' et archevêque de Mayence » : les qualités d'une seule figure"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "oc:apostle_of_germany",
+      "glose": "le titre d'« apostle of Germany », marqué comme tel par les guillemets, et non un apôtre au sens des Douze",
+      "mots": "'apostle of Germany'",
+      "appuis": [
+        {"source": "libelle", "citation": "les guillemets autour de « apostle of Germany »"},
+        {"source": "mots_cles", "citation": "« apostle of Germany » : un mot-clé entier"}
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11H(...)", "mots": "male saints", "description": "la figure est un saint ; le libellé ne le redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le martyr Boniface, à la fois « apostle of Germany » et archevêque de Mayence",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "BONIFACE", "marque": "difference", "mots": "Boniface"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:martyr", "marque": "difference", "mots": "martyr"},
+          {"id": "e3", "nature": "type", "porte_sur": "e1", "type": {"conjonction": ["oc:apostle_of_germany", "lex:archbishop"]}, "marque": "difference", "mots": "'apostle of Germany', and archbishop"},
+          {"id": "e4", "nature": "referent", "sorte": "individu", "nom": "MAINZ", "marque": "difference", "mots": "Mainz"},
+          {"id": "e5", "nature": "relation", "de": "e1", "relation": "lex:of", "vers": "e4", "marque": "difference", "mots": "of"}
+        ]
+      },
+      "elements_facultatifs": [
+        {"mots": "axe in root of tree, book pierced by a sword, fountain (springing up from under his staff), whip", "marqueur": "possible attributes"}
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(b), ['BONIFACE']), type(v(b), martyr), type(v(b), 'oc:apostle_of_germany'), type(v(b), archbishop), nom(v(m), ['MAINZ']), relation(v(b), of, v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le martyr Boniface, un « apôtre de Germanie » et un archevêque de Mayence : trois figures distinctes présentes ensemble",
+      "point_structurel": "fonction",
+      "choix": {"c1": {"fonction": "coordination_entites", "precision": "copresence"}},
+      "sources": [
+        {"source": "autre_langue", "citation": "« Boniface, martyr, 'apôtre de Germanie' et archevêque de Mayence » : des appositions à Boniface"},
+        {"source": "parent", "notation": "11H(...)", "citation": "« male saints (with NAME) » : un saint, désigné par son nom"},
+        {"source": "enfants", "notation": "11H(BONIFACE)6", "citation": "« martyrdom, suffering, misfortune, death of St. Boniface »"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« the martyr Boniface » : un titre devant le nom, type de plus (5.13). Le D1 « and » coordonne les deux appositions suivantes : épithètes coordonnées (3.12), conjonction. 'apostle of Germany' : sens marqué par les guillemets (5.4). « of Mainz » : siège, relation lex:of (3.7). « possible attributes » : facultatif, sans construction. Tout est différence (parent de gabarit, sœurs d'autres saints). Étendue : la virgule d'Oxford ne fait pas de « the martyr Boniface » un terme coordonné."
+}

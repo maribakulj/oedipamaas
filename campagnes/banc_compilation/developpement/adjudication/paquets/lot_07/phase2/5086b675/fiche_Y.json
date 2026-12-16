@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5086b675",
+  "notation": "46C5134",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "voyageur(s) attaqué(s) par un/des bandit(s), voleur(s)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un participe passif « attaqué(s) par » à deux figures : voyageur(s) et bandit(s)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "bandit(s), voleur(s)",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« robber(s) » : un seul terme pour deux (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "un/des",
+   "description": "alternative de nombre (un/des) : sans effet sur Φ, le pluriel nu ne comptant pas (5.5)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux mots (D1) : alternative de nombre, singulier ou pluriel"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46C513",
+   "mots": "'en route', traveller under way",
+   "description": "le voyageur en cours de route"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des voyageurs attaqués par un ou des bandits (voleurs)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:voyageur",
+      "mots": "voyageur(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:attaquer",
+      "mots": "attaqué(s)"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "voyageur(s) attaqué(s)"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:bandit",
+        "lex:voleur"
+       ]
+      },
+      "mots": "bandit(s), voleur(s)"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "par un/des bandit(s), voleur(s)"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "par"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(v),voyageur), evenement(v(e),attaquer), role(v(e),patient,v(v)), ou([type(v(b),bandit), type(v(b),voleur)]), role(v(e),agent,v(b)), distincts(v(v),v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« un/des » : le « / » est un D1 au sens littéral; fonction `autre` (nombre), sans effet sur Φ. Synonymes par l'autre langue (« robber(s) »). Passif : voyageurs patient, bandits agent (5.6). Sorte `entite` pour « (s) »."
+}

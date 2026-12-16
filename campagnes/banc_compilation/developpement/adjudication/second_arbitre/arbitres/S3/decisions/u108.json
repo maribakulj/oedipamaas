@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25F37(TROCHILUS)",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u108.json",
+    "empreinte": "78b3196e557c823ea33cc5df87e30edc6cf55c4613996cc514c680a3c5a8adf4"
+  },
+  "fiches": {
+    "X": "paquets/u108/fiche_X.json",
+    "Y": "paquets/u108/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 : sorte entite",
+      "valeur_Y": "référent e1 : sorte individu",
+      "valeur_premiere": "référent e1 de sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« échassiers et oiseaux riverains : trochile » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : la sorte suit le mot de l'espèce, individu au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u108.json",
+  "regles_creees": []
+}

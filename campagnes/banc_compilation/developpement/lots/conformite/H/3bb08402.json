@@ -1,0 +1,24 @@
+{
+  "id": "3bb08402",
+  "notation": "84(LITTLE RED RIDING-HOOD)",
+  "langue": "fr",
+  "annotateur": "H",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "contes et contes de fées",
+      "fonction": "enumeration",
+      "verdict": "sans_objet",
+      "raison": "Exception guide § 3.10 (titre d'une œuvre) : la catégorie dont le titre est l'espèce garde ses constructions mais n'est pas un référent ; elle entre dans la `reference` du `source_texte`, reprise telle quelle. L'énumération n'est donc pas exprimée par une union de Φ. Élément source_texte : e1.",
+      "appui": {
+        "exception": "3.10",
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "sans_objet",
+  "raison": "c1 (enumeration, lecture l1) : Exception guide § 3.10 (titre d'une œuvre) : la catégorie dont le titre est l'espèce garde ses constructions mais n'est pas un référent ; elle entre dans la `reference` du `source_texte`, reprise telle quelle. L'énumération n'est donc pas exprimée par une union de Φ. Élément source_texte : e1.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+}

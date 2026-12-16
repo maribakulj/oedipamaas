@@ -1,0 +1,27 @@
+{
+  "id": "5e25b78f",
+  "notation": "48C5113",
+  "langue": "en",
+  "annotateur": "M",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "model, sitter",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:model, lex:sitter) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:model",
+          "lex:sitter"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes (lex:model, lex:sitter) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/M/fiches.json"
+}

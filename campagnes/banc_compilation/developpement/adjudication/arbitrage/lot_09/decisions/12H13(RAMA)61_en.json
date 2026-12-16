@@ -1,0 +1,82 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12H13(RAMA)61",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/bde52d5d.json",
+  "empreinte": "78ca1686f0bcd8251cbc22f5826f83335cab76385e3466021097c3fa18dfefda"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/bde52d5d/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/bde52d5d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "lectures",
+   "valeur_X": "deux lectures : « in the forest » rattaché à Rama (l1) ou à l'exil (l2)",
+   "valeur_Y": "une lecture : rattaché à Rama",
+   "valeur_premiere": "une lecture : rattaché à Rama",
+   "decision": "les deux rattachements sont gardés",
+   "retenue": "les_deux",
+   "classement": "intrinseque",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Rama en exile dans la forêt » : la même ambiguïté de rattachement"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« exile », « forest » : séparés, ils ne disent pas le rattachement"
+    }
+   ],
+   "motif": "8.1 : le rattachement d'un complément est un point de lecture, et le 5.6 écrit un cadre de lieu comme relation « de la figure ou de la scène qu'il situe ». Aucune des sept sources n'exclut l'exil situé dans la forêt, ni Rama situé dans la forêt.",
+   "regles": []
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "intrinseque",
+   "valeur_Y": "aucune",
+   "valeur_premiere": "aucune",
+   "decision": "intrinseque",
+   "retenue": "les_deux",
+   "classement": "intrinseque",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Conséquence du point « lectures » : deux lectures admissibles, qu'aucune source n'exclut.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« exile » : référent de sorte etat",
+   "valeur_Y": "« exile » : référent de sorte concept",
+   "valeur_premiere": "élément evenement (nom d'état, Rama patient)",
+   "decision": "point de sorte : etat (vaut pour l1 et l2)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Rama in exile » : l'exil est l'état de la figure, sans marque de non-figuré (ni « ~ », ni parole, ni but)"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-25 : la sorte concept ne se donne qu'à un référent que le libellé marque comme non figuré ; « in exile » n'a pas de telle marque. La sorte etat (5.6 : la sorte d'un état) reste admissible. La lecture première l'écrivait comme événement ; l'accord des fiches sur un référent n'est pas rouvert.",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait qu'une lecture (la forêt rattachée à Rama) et écrivait l'exil comme un événement d'état dont Rama est patient ; la décision garde les deux rattachements (aucune source n'exclut l'exil situé dans la forêt) et l'écriture par un référent de sorte etat, commune aux fiches (accord sur le référent non rouvert)."
+ },
+ "fiche_adjugee": "adjugees/bde52d5d.json",
+ "regles_creees": []
+}

@@ -1,0 +1,122 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7cd0775a",
+  "notation": "98B(ANACREON)4",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire d') Anacréon - relations agressives d'un personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ANACREON)4 : nom entre parenthèses puis suffixe 4 ; le libellé nomme Anacréon"
+    },
+    {
+     "source": "parent",
+     "notation": "98B(ANACREON)",
+     "citation": "« (histoire d') Anacréon » : même nom"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les relations agressives d'Anacréon, personnage de l'antiquité classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANACREON",
+      "marque": "non_distinctif",
+      "mots": "Anacréon"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "difference",
+      "mots": "personnage"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "difference",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classique",
+      "marque": "difference",
+      "mots": "classique"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de l'antiquité"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:relation",
+      "marque": "difference",
+      "mots": "relations"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:agressif",
+      "marque": "difference",
+      "mots": "agressives"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "relations agressives d'un personnage"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANACREON']), type(v(e1), personnage), type(v(e3), 'antiquité'), propriete(v(e3), classique), relation(v(e1), de, v(e3)), evenement(v(e6), relation), propriete(v(e6), agressif), role(v(e6), agent, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). Pas de D4 : « d'un personnage » reprend X (4.9). « relations agressives » : nom d'action, X en agent, adjectif en propriete de l'événement (choix : le guide ne règle pas les noms de rubrique de ce type). Le générique et l'antiquité sont des différences : la sœur ...5 ne les dit pas."
+}

@@ -1,0 +1,124 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5c80da08",
+  "notation": "42D119",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "essuyer un refus, la proposition rejetée",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une virgule entre deux descriptions parallèles d'une même issue"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« being refused, the proposal rejected » : deux termes aussi"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« amour non partagé » : ne garde aucun des deux termes (3.2)"
+    },
+    {
+     "source": "libelle",
+     "citation": "les deux termes ne sont pas de même nature grammaticale (verbe, nom + participe) : doute sur le D1"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un refus essuyé, ou une proposition rejetée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "essuyer",
+      "predicat": "lex:essuyer"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "refus",
+      "sorte": "concept",
+      "type": "lex:refus"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "essuyer un refus",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e2"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "proposition",
+      "sorte": "individu",
+      "type": "lex:proposition"
+     },
+     {
+      "nature": "evenement",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "rejetée",
+      "predicat": "lex:rejeter"
+     },
+     {
+      "nature": "role",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "proposition rejetée",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e4"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1",
+        "e2",
+        "e3"
+       ],
+       [
+        "e4",
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([et([evenement(v(e1), essuyer), type(v(x1), refus), role(v(e1), theme, v(x1))]), et([type(v(x2), proposition), evenement(v(e2), rejeter), role(v(e2), patient, v(x2))])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : la virgule sépare deux descriptions de même issue mais de forme différente (verbe / nom + participe) : D1 retenu, énumération (aucune source de synonymie), Φ en disjonction de deux structures (5.12). Les agents (le soupirant, la personne refusante) ne sont pas dits. La « proposition » vient du parent « demande en mariage »."
+}

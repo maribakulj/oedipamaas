@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "07cc2993",
+    "notation": "11H(GREGORY)",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints",
+      "description": "la figure est un saint : condition du parent « saints (avec NOM) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Grégoire le Grand, pape (la colombe et l'empereur Trajan sont des attributs possibles, non exigés)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "GREGORY",
+              "GREGOIRE LE GRAND"
+            ],
+            "marque": "difference",
+            "mots": "Grégoire le Grand"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:pape",
+            "marque": "difference",
+            "mots": "pape"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "colombe, l'empereur Trajan",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['GREGORY', 'GREGOIRE LE GRAND']), type(v(x), pape)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Notation à nom sans suffixe : pas de D8 (4.2). « pape » est une apposition (type de plus, 5.13), non un D1 ; le point-virgule sépare le nom de la liste facultative (4.9, 5.9), qui ne donne aucune construction. « le Grand » est un surnom : pas de clé à part (5.3). Clés : GREGORY, puis la désignation du libellé. Le saint du parent reste au contexte."
+}

@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "59108093",
+  "notation": "45B13",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "arrival at company station ~ military service",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "notation": "45B12",
+     "citation": "« departure to join unit, company ~ military service » : même « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "45B1",
+   "mots": "soldier(s) before enlisting",
+   "description": "le parent donne les soldats avant l'enrôlement, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'arrivée au poste de la compagnie, traitée sous l'aspect du service militaire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "arrival",
+      "predicat": "lex:arrival"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "company station",
+      "sorte": "individu",
+      "type": "lex:company_station"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "at",
+      "de": "e1",
+      "relation": "lex:at",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "service",
+      "sorte": "concept",
+      "type": "lex:service"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "military",
+      "porte_sur": "e4",
+      "propriete": "lex:military"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« company station » en un seul type (les mots-clés le donnent entier). Le « ~ military service » est chez deux sœurs sur trois seulement : différence. L'arrivant n'est pas dit."
+}

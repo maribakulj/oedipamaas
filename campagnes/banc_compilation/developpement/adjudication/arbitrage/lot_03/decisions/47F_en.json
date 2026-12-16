@@ -1,0 +1,80 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "47F",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/44c59746.json",
+  "empreinte": "10b33a0a77d9c9058e821099559e0f3288486be878254a263652a752000bf55f"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/44c59746/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/44c59746/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "enumeration ; union lex:before_production | lex:after_production sur un concept",
+   "valeur_Y": "enumeration ; même union",
+   "valeur_premiere": "autre ; deux éléments autre (avant, après la production) en disjonction",
+   "decision": "autre ; disjonction de deux éléments autre",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« before and after production » : deux prépositions coordonnées, non des groupes nominaux"
+    },
+    {
+     "source": "enfants",
+     "citation": "« planning, designing ~ production » : l'avant seul",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« loss, damage, destruction of products » : l'après seul",
+     "notation": "47F9"
+    }
+   ],
+   "motif": "Unité venue par O-4 (R-F1 indéterminé), rouverte sur c1 et décidée avec le journal en vigueur (O-14). R-9 : des termes qui ne sont pas des groupes nominaux excluent l'énumération ; aucune autre fonction de la liste ne convient : autre (2.1). Les enfants : un seul des deux repères suffit (disjonction).",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "non_representable (éléments autre)",
+   "decision": "non_representable",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« before and after production » : le repère de temps n'est pas une chose figurée"
+    }
+   ],
+   "motif": "Conséquence du point c1 : l'avant et l'après d'un repère non figuré n'ont pas d'expression dans le langage des requêtes (7.1 : pas de relation de temps entre l'œuvre et un concept).",
+   "regles": [
+    "R-9"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/44c59746.json",
+ "regles_creees": []
+}

@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2da2e0e8",
+  "notation": "12A913",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "profanation de reliques ~ insinuations antisémites",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » partage le libellé"
+    },
+    {
+     "source": "parent",
+     "citation": "« insinuations antisémites » : l'aspect, repris par la notation",
+     "notation": "12A91"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« profanation d'Hostie ~ insinuations antisémites » : le même gabarit",
+     "notation": "12A912"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la profanation de reliques, traitée sous l'aspect des insinuations antisémites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "profanation",
+      "predicat": "lex:profanation"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "reliques",
+      "sorte": "entite",
+      "type": "lex:relique"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "profanation de reliques",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "insinuations",
+      "sorte": "entite",
+      "type": "lex:insinuation"
+     },
+     {
+      "nature": "propriete",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "antisémites",
+      "porte_sur": "e4",
+      "propriete": "lex:antisémite"
+     },
+     {
+      "nature": "theme",
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 aspect. « de reliques » : « de » + chose après un nom d'action : événement et patient. L'aspect « insinuations antisémites » est le libellé entier du parent : non distinctif, mais non représentable (règle fixe, L1)."
+}

@@ -1,0 +1,6997 @@
+[
+ {
+  "langue": "en",
+  "fiche": 1,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "100546389",
+  "w": "song",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "song"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 3,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "103242713",
+  "w": "drive",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "drive"
+    ],
+    "n_preuves": 5,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 3,
+  "g": "negatif",
+  "o": "e_1_4",
+  "s0": "111366405",
+  "w": "villa",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "villa"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 5,
+  "g": "indetermine",
+  "o": "e_1_25",
+  "s0": "104188368",
+  "w": "sheet",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "sheet"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "sheet"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 5,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "104594218",
+  "w": "wire",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "wire"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "wire"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 7,
+  "g": "negatif",
+  "o": "v_1_23",
+  "s0": "200059019",
+  "w": "carry",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "40"
+    ],
+    "km": [
+     "carry"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 9,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "107163593",
+  "w": "question",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "question"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 9,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "109875353",
+  "w": "hand",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 9,
+  "g": "positif",
+  "o": "v_1_6",
+  "s0": "200732224",
+  "w": "give",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "give"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "115255804",
+  "w": "frame",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "frame"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "indetermine",
+  "o": "e_1_13",
+  "s0": "100565809",
+  "w": "cut",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "cut"
+    ],
+    "n_preuves": 7,
+    "n_codes": 4
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "108082602",
+  "w": "church",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "church"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "church"
+    ],
+    "n_preuves": 8,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "104546855",
+  "w": "wall",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "105604254",
+  "w": "wall",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 11,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "101327322",
+  "w": "cross",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "cross"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 15,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "110344443",
+  "w": "figure",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "figure"
+    ],
+    "n_preuves": 10,
+    "n_codes": 9
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "figure"
+    ],
+    "n_preuves": 10,
+    "n_codes": 9
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 15,
+  "g": "indetermine",
+  "o": "v_1_13",
+  "s0": "202700867",
+  "w": "hold",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 15,
+  "g": "positif",
+  "o": "e_1_10",
+  "s0": "108408709",
+  "w": "side",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 15,
+  "g": "positif",
+  "o": "e_1_10",
+  "s0": "108649167",
+  "w": "side",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 17,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "104547821",
+  "w": "wall",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 21,
+  "g": "negatif",
+  "o": "e_1_15",
+  "s0": "102866106",
+  "w": "bolt",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "bolt"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 23,
+  "g": "indetermine",
+  "o": "e_1_13",
+  "s0": "109432060",
+  "w": "sheet",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "sheet"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 23,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "105703307",
+  "w": "eye",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "eye"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "eye"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 25,
+  "g": "positif",
+  "o": "e_1_16",
+  "s0": "102915480",
+  "w": "bulb",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "bulb"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "bulb"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 27,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "103264136",
+  "w": "edge",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "edge"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 29,
+  "g": "positif",
+  "o": "e_1_22",
+  "s0": "104299370",
+  "w": "stall",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "stall"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 31,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "102920369",
+  "w": "trap",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "trap"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "trap"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 31,
+  "g": "positif",
+  "o": "e_1_16",
+  "s0": "100445529",
+  "w": "crab",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "crab"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "crab"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 33,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "115203791",
+  "w": "year",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "year"
+    ],
+    "n_preuves": 19,
+    "n_codes": 19
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 33,
+  "g": "positif",
+  "o": "e_1_16",
+  "s0": "115203791",
+  "w": "year",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "year"
+    ],
+    "n_preuves": 19,
+    "n_codes": 19
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 37,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "106692238",
+  "w": "hand",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 41,
+  "g": "positif",
+  "o": "e_1_13",
+  "s0": "114757848",
+  "w": "bone",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "bone"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "bone"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 41,
+  "g": "positif",
+  "o": "e_1_18",
+  "s0": "101895735",
+  "w": "skin",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "skin"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 43,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "110163354",
+  "w": "head",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "head"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "head"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 45,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "106332136",
+  "w": "patient",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "patient"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "patient"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 47,
+  "g": "negatif",
+  "o": "e_1_21",
+  "s0": "100027807",
+  "w": "shape",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "shape"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 47,
+  "g": "positif",
+  "o": "v_1_17",
+  "s0": "202150510",
+  "w": "watch",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "watch"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 49,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "105564590",
+  "w": "hand",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 51,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "104428920",
+  "w": "throat",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "throat"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "throat"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 59,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "109249034",
+  "w": "gap",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "gap"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 61,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "104611154",
+  "w": "yard",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "yard"
+    ],
+    "n_preuves": 4,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 63,
+  "g": "positif",
+  "o": "e_1_11",
+  "s0": "105564590",
+  "w": "hand",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 69,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "109875353",
+  "w": "hand",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 73,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "102991555",
+  "w": "cell",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "cell"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 73,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "102992529",
+  "w": "cell",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "cell"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "cell"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 73,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "105669034",
+  "w": "habit",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "habit"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 75,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "105768252",
+  "w": "vision",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "vision"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 79,
+  "g": "indetermine",
+  "o": "v_1_4",
+  "s0": "202700867",
+  "w": "hold",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 81,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "104092609",
+  "w": "ring",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "ring"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "ring"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 83,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "104373894",
+  "w": "sword",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "sword"
+    ],
+    "n_preuves": 9,
+    "n_codes": 8
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "sword"
+    ],
+    "n_preuves": 9,
+    "n_codes": 8
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 83,
+  "g": "positif",
+  "o": "e_1_26",
+  "s0": "105045208",
+  "w": "rain",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "rain"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 85,
+  "g": "indetermine",
+  "o": "v_1_10",
+  "s0": "201205153",
+  "w": "hold",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 85,
+  "g": "indetermine",
+  "o": "v_1_10",
+  "s0": "201733477",
+  "w": "hold",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "104213626",
+  "w": "side",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "110588965",
+  "w": "shepherd",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "shepherd"
+    ],
+    "n_preuves": 9,
+    "n_codes": 8
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "shepherd"
+    ],
+    "n_preuves": 11,
+    "n_codes": 10
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "negatif",
+  "o": "v_1_14",
+  "s0": "200834259",
+  "w": "lie",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "lie"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 87,
+  "g": "positif",
+  "o": "v_1_22",
+  "s0": "201378556",
+  "w": "spread",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "spread"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 89,
+  "g": "positif",
+  "o": "v_1_18",
+  "s0": "200950431",
+  "w": "count",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "count"
+    ],
+    "n_preuves": 4,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 99,
+  "g": "indetermine",
+  "o": "v_1_11",
+  "s0": "200004492",
+  "w": "hold",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "36"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 101,
+  "g": "positif",
+  "o": "e_1_12",
+  "s0": "105564590",
+  "w": "hand",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 7,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 105,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "102814533",
+  "w": "wagon",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "wagon"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "wagon"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "indetermine",
+  "o": "v_1_17",
+  "s0": "200014405",
+  "w": "rest",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "rest"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 109,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "108078020",
+  "w": "family",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "family"
+    ],
+    "n_preuves": 11,
+    "n_codes": 9
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 113,
+  "g": "indetermine",
+  "o": "e_1_8",
+  "s0": "108659076",
+  "w": "bed",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "bed"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 113,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "108227916",
+  "w": "family",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "family"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 115,
+  "g": "indetermine",
+  "o": "e_1_13",
+  "s0": "107094843",
+  "w": "foot",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "foot"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "foot"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 115,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "104611154",
+  "w": "yard",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "yard"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 115,
+  "g": "negatif",
+  "o": "v_1_3",
+  "s0": "202700867",
+  "w": "hold",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 117,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "108684294",
+  "w": "yard",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "yard"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 117,
+  "g": "negatif",
+  "o": "v_1_2",
+  "s0": "201378556",
+  "w": "spread",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "spread"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 121,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "113090594",
+  "w": "beard",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "beard"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 121,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "115043763",
+  "w": "snow",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "snow"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "snow"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 123,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "103250279",
+  "w": "head",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "head"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "head"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "104546855",
+  "w": "wall",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "wall"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "104214046",
+  "w": "sideboard",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "sideboard"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "102881546",
+  "w": "bowl",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "bowl"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 125,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "102882301",
+  "w": "bowl",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "bowl"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 129,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "104294879",
+  "w": "stable",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "stable"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "stable"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 131,
+  "g": "negatif",
+  "o": "v_1_18",
+  "s0": "202700867",
+  "w": "hold",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 133,
+  "g": "negatif",
+  "o": "v_1_14",
+  "s0": "200789448",
+  "w": "ring",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "ring"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 133,
+  "g": "negatif",
+  "o": "v_1_14",
+  "s0": "202180898",
+  "w": "ring",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "ring"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 135,
+  "g": "positif",
+  "o": "e_1_5",
+  "s0": "108524735",
+  "w": "city",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "city"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 137,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "104105893",
+  "w": "room",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "room"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "room"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 137,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "108381296",
+  "w": "house",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "house"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 137,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "103179701",
+  "w": "desk",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "desk"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "desk"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 139,
+  "g": "negatif",
+  "o": "v_1_17",
+  "s0": "202700867",
+  "w": "hold",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 139,
+  "g": "positif",
+  "o": "v_2_12",
+  "s0": "201205153",
+  "w": "hold",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "hold"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 141,
+  "g": "positif",
+  "o": "e_1_30",
+  "s0": "102897572",
+  "w": "briar",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "briar"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "briar"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 141,
+  "g": "positif",
+  "o": "e_1_30",
+  "s0": "112470512",
+  "w": "briar",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "briar"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "briar"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "109437454",
+  "w": "side",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "11"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "106783265",
+  "w": "side",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "side"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "negatif",
+  "o": "e_1_22",
+  "s0": "108222966",
+  "w": "house",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "house"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 147,
+  "g": "negatif",
+  "o": "v_1_8",
+  "s0": "200624476",
+  "w": "take",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "take"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 149,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "102785191",
+  "w": "band",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "band"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 149,
+  "g": "positif",
+  "o": "e_1_18",
+  "s0": "107064715",
+  "w": "rock",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "rock"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "rock"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "negatif",
+  "o": "e_1_22",
+  "s0": "108679972",
+  "w": "way",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "way"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "way"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "positif",
+  "o": "e_1_4",
+  "s0": "102945594",
+  "w": "camp",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "camp"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "camp"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 155,
+  "g": "positif",
+  "o": "v_1_24",
+  "s0": "200059019",
+  "w": "carry",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "40"
+    ],
+    "km": [
+     "carry"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 157,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "103618101",
+  "w": "king",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "king"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 157,
+  "g": "negatif",
+  "o": "e_1_17",
+  "s0": "106483454",
+  "w": "place",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "15"
+    ],
+    "km": [
+     "place"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 161,
+  "g": "negatif",
+  "o": "v_1_21",
+  "s0": "201236164",
+  "w": "strike",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "strike"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 165,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "104174596",
+  "w": "serpent",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "serpent"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "serpent"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 167,
+  "g": "negatif",
+  "o": "e_1_19",
+  "s0": "102396014",
+  "w": "boar",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "boar"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 169,
+  "g": "negatif",
+  "o": "e_1_11",
+  "s0": "104407435",
+  "w": "temple",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "temple"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "110288516",
+  "w": "man",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "man"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "man"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 171,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "110066732",
+  "w": "judge",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "judge"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 175,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "107956887",
+  "w": "hand",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "hand"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 179,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "107327288",
+  "w": "rise",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "rise"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 183,
+  "g": "positif",
+  "o": "e_1_36",
+  "s0": "107094843",
+  "w": "foot",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "foot"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "foot"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 185,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "113246662",
+  "w": "land",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "land"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 187,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "113809207",
+  "w": "part",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "part"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 191,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "108264759",
+  "w": "machine",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "machine"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 191,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "102933842",
+  "w": "cable",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "cable"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "cable"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 191,
+  "g": "negatif",
+  "o": "v_1_12",
+  "s0": "201871979",
+  "w": "push",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "push"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 193,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "104092305",
+  "w": "rim",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "rim"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 193,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "104192858",
+  "w": "shield",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "shield"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 197,
+  "g": "indetermine",
+  "o": "e_1_11",
+  "s0": "104152829",
+  "w": "screen",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "screen"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 197,
+  "g": "indetermine",
+  "o": "v_1_5",
+  "s0": "200082081",
+  "w": "help",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "help"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 199,
+  "g": "negatif",
+  "o": "e_1_18",
+  "s0": "106457442",
+  "w": "litany",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "litany"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "en",
+  "fiche": 199,
+  "g": "positif",
+  "o": "v_1_25",
+  "s0": "200059019",
+  "w": "bear",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "13"
+    ],
+    "km": [
+     "bear"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 2,
+  "g": "negatif",
+  "o": "e_2_17",
+  "s0": "103139089",
+  "w": "casquette",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "casquette"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "casquette"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 4,
+  "g": "negatif",
+  "o": "e_1_13",
+  "s0": "105071556",
+  "w": "bec",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "22"
+    ],
+    "km": [
+     "bec"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 6,
+  "g": "indetermine",
+  "o": "e_1_23",
+  "s0": "106389553",
+  "w": "lieu",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "16"
+    ],
+    "km": [
+     "lieu"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "16"
+    ],
+    "km": [
+     "lieu"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 6,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "108481832",
+  "w": "centre",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "centre"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "centre"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 8,
+  "g": "indetermine",
+  "o": "e_2_15",
+  "s0": "108664443",
+  "w": "lieu",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "lieu"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 8,
+  "g": "indetermine",
+  "o": "v_1_4",
+  "s0": "202370650",
+  "w": "jouer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "jouer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 12,
+  "g": "indetermine",
+  "o": "e_1_14",
+  "s0": "109887850",
+  "w": "visiteur",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "visiteur"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "visiteur"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 14,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "101789740",
+  "w": "oiseau",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "oiseau"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 14,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "110153414",
+  "w": "bras",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "bras"
+    ],
+    "n_preuves": 18,
+    "n_codes": 18
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "bras"
+    ],
+    "n_preuves": 19,
+    "n_codes": 19
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 16,
+  "g": "positif",
+  "o": "v_1_10",
+  "s0": "201205153",
+  "w": "tenir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 18,
+  "g": "indetermine",
+  "o": "v_2_3",
+  "s0": "200921300",
+  "w": "indiquer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "indiquer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 20,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "102947212",
+  "w": "canal",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "canal"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 22,
+  "g": "indetermine",
+  "o": "e_2_7",
+  "s0": "105656537",
+  "w": "vue",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "vue"
+    ],
+    "n_preuves": 2,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 24,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "105290756",
+  "w": "tête",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "26"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 5,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 26,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "108565701",
+  "w": "frise",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "frise"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 28,
+  "g": "negatif",
+  "o": "e_1_6",
+  "s0": "104610503",
+  "w": "cour",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "cour"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "indetermine",
+  "o": "v_1_13",
+  "s0": "201205153",
+  "w": "tenir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 8,
+    "n_codes": 4
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "indetermine",
+  "o": "v_1_13",
+  "s0": "201217043",
+  "w": "tenir",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 32,
+  "g": "positif",
+  "o": "e_1_23",
+  "s0": "113351278",
+  "w": "marge",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "marge"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "marge"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 34,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "110433737",
+  "w": "maquereau",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "maquereau"
+    ],
+    "n_preuves": 17,
+    "n_codes": 16
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "maquereau"
+    ],
+    "n_preuves": 17,
+    "n_codes": 16
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 34,
+  "g": "negatif",
+  "o": "r_1_13",
+  "s0": "mot(fr,à)",
+  "w": "à",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "None"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "None"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 36,
+  "g": "indetermine",
+  "o": "q_2_6",
+  "s0": "301391351",
+  "w": "petit",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "petit"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 36,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "108560952",
+  "w": "vue",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "vue"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 44,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "100359822",
+  "w": "coupe",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "coupe"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 44,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "105290756",
+  "w": "tête",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "26"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 6,
+    "n_codes": 5
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 46,
+  "g": "indetermine",
+  "o": "e_1_13",
+  "s0": "101208460",
+  "w": "main",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "main"
+    ],
+    "n_preuves": 27,
+    "n_codes": 18
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "main"
+    ],
+    "n_preuves": 15,
+    "n_codes": 11
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 46,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "102933112",
+  "w": "bureau",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "bureau"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "bureau"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 46,
+  "g": "negatif",
+  "o": "v_1_8",
+  "s0": "202681795",
+  "w": "tenir",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 2,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 46,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "102856463",
+  "w": "bureau",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "bureau"
+    ],
+    "n_preuves": 8,
+    "n_codes": 8
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "bureau"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "negatif",
+  "o": "e_1_6",
+  "s0": "100573945",
+  "w": "jambe",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "jambe"
+    ],
+    "n_preuves": 10,
+    "n_codes": 9
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "jambe"
+    ],
+    "n_preuves": 17,
+    "n_codes": 11
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 54,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "104317420",
+  "w": "bâton",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "bâton"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 56,
+  "g": "indetermine",
+  "o": "e_2_4",
+  "s0": "104616916",
+  "w": "lettre",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "lettre"
+    ],
+    "n_preuves": 10,
+    "n_codes": 8
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 58,
+  "g": "negatif",
+  "o": "e_1_10",
+  "s0": "107082198",
+  "w": "langue",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "langue"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "langue"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 60,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "102472293",
+  "w": "homme",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "homme"
+    ],
+    "n_preuves": 10,
+    "n_codes": 10
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "homme"
+    ],
+    "n_preuves": 14,
+    "n_codes": 13
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 62,
+  "g": "indetermine",
+  "o": "e_2_5",
+  "s0": "105216365",
+  "w": "corps",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "corps"
+    ],
+    "n_preuves": 4,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 62,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "105463533",
+  "w": "milieu",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "milieu"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 62,
+  "g": "positif",
+  "o": "e_1_9",
+  "s0": "109400485",
+  "w": "taille",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "taille"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 64,
+  "g": "indetermine",
+  "o": "e_1_2",
+  "s0": "106501622",
+  "w": "planche",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "planche"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "planche"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 66,
+  "g": "positif",
+  "o": "q_1_2",
+  "s0": "301643620",
+  "w": "vieux",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "vieux"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "100108965",
+  "w": "couleur",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "couleur"
+    ],
+    "n_preuves": 17,
+    "n_codes": 17
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "couleur"
+    ],
+    "n_preuves": 12,
+    "n_codes": 12
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "indetermine",
+  "o": "e_1_16",
+  "s0": "114336169",
+  "w": "couleur",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "couleur"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "couleur"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 68,
+  "g": "negatif",
+  "o": "e_1_19",
+  "s0": "100044455",
+  "w": "naissance",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "naissance"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "naissance"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "indetermine",
+  "o": "e_1_12",
+  "s0": "113648184",
+  "w": "livre",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "livre"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "107351612",
+  "w": "tour",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "tour"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "109921792",
+  "w": "père",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "père"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "père"
+    ],
+    "n_preuves": 8,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "positif",
+  "o": "v_1_13",
+  "s0": "200054628",
+  "w": "recevoir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "36"
+    ],
+    "km": [
+     "recevoir"
+    ],
+    "n_preuves": 5,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 72,
+  "g": "positif",
+  "o": "v_1_13",
+  "s0": "200094460",
+  "w": "recevoir",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "recevoir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "recevoir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 74,
+  "g": "indetermine",
+  "o": "e_1_14",
+  "s0": "106403393",
+  "w": "main",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "main"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "main"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 76,
+  "g": "indetermine",
+  "o": "v_1_15",
+  "s0": "201601234",
+  "w": "tenir",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "14"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 78,
+  "g": "negatif",
+  "o": "e_1_9",
+  "s0": "110546850",
+  "w": "saint",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "saint"
+    ],
+    "n_preuves": 22,
+    "n_codes": 22
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "saint"
+    ],
+    "n_preuves": 22,
+    "n_codes": 22
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 82,
+  "g": "indetermine",
+  "o": "e_1_24",
+  "s0": "102991302",
+  "w": "cellule",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "7"
+    ],
+    "km": [
+     "cellule"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 84,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "105669034",
+  "w": "habit",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "habit"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "habit"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 84,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "100357275",
+  "w": "coup",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "coup"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "coup"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 84,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "107298982",
+  "w": "coup",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "coup"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 84,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "115270431",
+  "w": "coup",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "coup"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 86,
+  "g": "indetermine",
+  "o": "v_1_12",
+  "s0": "201733477",
+  "w": "tenir",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 90,
+  "g": "indetermine",
+  "o": "e_1_19",
+  "s0": "105933834",
+  "w": "fond",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "fond"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "fond"
+    ],
+    "n_preuves": 12,
+    "n_codes": 12
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 90,
+  "g": "negatif",
+  "o": "e_1_20",
+  "s0": "104379243",
+  "w": "table",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "table"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "indetermine",
+  "o": "e_1_5",
+  "s0": "113785404",
+  "w": "image",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "image"
+    ],
+    "n_preuves": 10,
+    "n_codes": 8
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "image"
+    ],
+    "n_preuves": 10,
+    "n_codes": 8
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "negatif",
+  "o": "v_1_17",
+  "s0": "200199309",
+  "w": "reposer",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "reposer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 92,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "107269916",
+  "w": "image",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "image"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "image"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 100,
+  "g": "negatif",
+  "o": "v_1_16",
+  "s0": "202647497",
+  "w": "étendre",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "étendre"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "étendre"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 102,
+  "g": "negatif",
+  "o": "e_1_3",
+  "s0": "106394564",
+  "w": "cavalier",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "cavalier"
+    ],
+    "n_preuves": 11,
+    "n_codes": 10
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "cavalier"
+    ],
+    "n_preuves": 11,
+    "n_codes": 10
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 102,
+  "g": "positif",
+  "o": "e_1_3",
+  "s0": "109902353",
+  "w": "cavalier",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "cavalier"
+    ],
+    "n_preuves": 10,
+    "n_codes": 10
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 106,
+  "g": "positif",
+  "o": "v_1_12",
+  "s0": "201582645",
+  "w": "tirer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "tirer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 108,
+  "g": "indetermine",
+  "o": "v_1_4",
+  "s0": "200345000",
+  "w": "tomber",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "tomber"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 116,
+  "g": "positif",
+  "o": "e_1_13",
+  "s0": "103365592",
+  "w": "sol",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "sol"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 118,
+  "g": "indetermine",
+  "o": "q_1_2",
+  "s0": "301646941",
+  "w": "jeune",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "jeune"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 118,
+  "g": "indetermine",
+  "o": "v_1_17",
+  "s0": "200341560",
+  "w": "passer",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "8"
+    ],
+    "km": [
+     "passer"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 118,
+  "g": "indetermine",
+  "o": "v_1_17",
+  "s0": "201848718",
+  "w": "passer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "passer"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 118,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "113413294",
+  "w": "bourse",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "bourse"
+    ],
+    "n_preuves": 6,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 120,
+  "g": "positif",
+  "o": "e_1_17",
+  "s0": "106632358",
+  "w": "salve",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "salve"
+    ],
+    "n_preuves": 9,
+    "n_codes": 6
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 122,
+  "g": "indetermine",
+  "o": "e_1_7",
+  "s0": "103343853",
+  "w": "feu",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "feu"
+    ],
+    "n_preuves": 30,
+    "n_codes": 23
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "feu"
+    ],
+    "n_preuves": 30,
+    "n_codes": 23
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 124,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "108570758",
+  "w": "terrain",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "terrain"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 126,
+  "g": "indetermine",
+  "o": "e_1_9",
+  "s0": "107388816",
+  "w": "tonneau",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "tonneau"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 128,
+  "g": "negatif",
+  "o": "v_1_10",
+  "s0": "200074038",
+  "w": "faire",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "29"
+    ],
+    "km": [
+     "faire"
+    ],
+    "n_preuves": 5,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 128,
+  "g": "positif",
+  "o": "v_1_10",
+  "s0": "200038849",
+  "w": "faire",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "faire"
+    ],
+    "n_preuves": 2,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 130,
+  "g": "positif",
+  "o": "e_1_6",
+  "s0": "104981658",
+  "w": "porte",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "porte"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 132,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "105559727",
+  "w": "joue",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "joue"
+    ],
+    "n_preuves": 10,
+    "n_codes": 10
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "joue"
+    ],
+    "n_preuves": 10,
+    "n_codes": 10
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 134,
+  "g": "indetermine",
+  "o": "e_2_7",
+  "s0": "105921123",
+  "w": "corps",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "corps"
+    ],
+    "n_preuves": 7,
+    "n_codes": 6
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "corps"
+    ],
+    "n_preuves": 7,
+    "n_codes": 6
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 134,
+  "g": "positif",
+  "o": "e_1_8",
+  "s0": "105290756",
+  "w": "tête",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "26"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "indetermine",
+  "o": "v_1_20",
+  "s0": "200199309",
+  "w": "reposer",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "reposer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "103313456",
+  "w": "tête",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "13"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "positif",
+  "o": "e_1_16",
+  "s0": "107418822",
+  "w": "tête",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "20"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "20"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 136,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "110780632",
+  "w": "femme",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "femme"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   },
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "femme"
+    ],
+    "n_preuves": 7,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 142,
+  "g": "indetermine",
+  "o": "e_1_10",
+  "s0": "109387222",
+  "w": "route",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "route"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 144,
+  "g": "indetermine",
+  "o": "v_2_4",
+  "s0": "200120796",
+  "w": "tenir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 144,
+  "g": "indetermine",
+  "o": "v_2_4",
+  "s0": "201205153",
+  "w": "tenir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 144,
+  "g": "positif",
+  "o": "v_1_4",
+  "s0": "201205153",
+  "w": "tenir",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "32"
+    ],
+    "km": [
+     "tenir"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 146,
+  "g": "negatif",
+  "o": "e_1_22",
+  "s0": "103955296",
+  "w": "plan",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "plan"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "plan"
+    ],
+    "n_preuves": 11,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 146,
+  "g": "negatif",
+  "o": "e_1_35",
+  "s0": "105768252",
+  "w": "vue",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "vue"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 146,
+  "g": "positif",
+  "o": "v_1_5",
+  "s0": "201902783",
+  "w": "flotter",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "flotter"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 154,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "105526713",
+  "w": "arbre",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "arbre"
+    ],
+    "n_preuves": 28,
+    "n_codes": 23
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "6"
+    ],
+    "km": [
+     "arbre"
+    ],
+    "n_preuves": 28,
+    "n_codes": 23
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 156,
+  "g": "negatif",
+  "o": "e_1_5",
+  "s0": "108160276",
+  "w": "peuple",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "peuple"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 156,
+  "g": "negatif",
+  "o": "v_1_10",
+  "s0": "201552519",
+  "w": "couper",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "couper"
+    ],
+    "n_preuves": 2,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 156,
+  "g": "positif",
+  "o": "e_1_14",
+  "s0": "104679549",
+  "w": "visage",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "visage"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 160,
+  "g": "indetermine",
+  "o": "e_1_6",
+  "s0": "109871364",
+  "w": "homme",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "homme"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "homme"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 160,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "107999584",
+  "w": "champ",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "champ"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 164,
+  "g": "indetermine",
+  "o": "e_1_8",
+  "s0": "107991272",
+  "w": "troupeau",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "troupeau"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 164,
+  "g": "negatif",
+  "o": "e_1_16",
+  "s0": "103365592",
+  "w": "pays",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "pays"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 164,
+  "g": "negatif",
+  "o": "e_1_24",
+  "s0": "106877578",
+  "w": "tête",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 11,
+    "n_codes": 7
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 11,
+    "n_codes": 7
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 168,
+  "g": "negatif",
+  "o": "e_1_12",
+  "s0": "108005260",
+  "w": "champ",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "10"
+    ],
+    "km": [
+     "champ"
+    ],
+    "n_preuves": 5,
+    "n_codes": 5
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 168,
+  "g": "positif",
+  "o": "v_1_17",
+  "s0": "201572728",
+  "w": "tendre",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "tendre"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 172,
+  "g": "positif",
+  "o": "q_1_10",
+  "s0": "300818008",
+  "w": "jeune",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "jeune"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 176,
+  "g": "positif",
+  "o": "e_1_21",
+  "s0": "111436283",
+  "w": "chaîne",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "chaîne"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 176,
+  "g": "positif",
+  "o": "e_1_26",
+  "s0": "113743605",
+  "w": "couple",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "couple"
+    ],
+    "n_preuves": 12,
+    "n_codes": 10
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "couple"
+    ],
+    "n_preuves": 32,
+    "n_codes": 20
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 178,
+  "g": "positif",
+  "o": "e_1_20",
+  "s0": "107267461",
+  "w": "sceptre",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin",
+     "couverture"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "sceptre"
+    ],
+    "n_preuves": 27,
+    "n_codes": 18
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_2",
+  "s0": "103178782",
+  "w": "figure",
+  "strate": "commun",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "figure"
+    ],
+    "n_preuves": 21,
+    "n_codes": 18
+   },
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "12"
+    ],
+    "km": [
+     "figure"
+    ],
+    "n_preuves": 20,
+    "n_codes": 17
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 180,
+  "g": "positif",
+  "o": "e_1_27",
+  "s0": "104176528",
+  "w": "manche",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "13"
+    ],
+    "km": [
+     "manche"
+    ],
+    "n_preuves": 3,
+    "n_codes": 3
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 184,
+  "g": "indetermine",
+  "o": "v_1_4",
+  "s0": "202148788",
+  "w": "montrer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "montrer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 192,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "104087899",
+  "w": "lame",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "lame"
+    ],
+    "n_preuves": 3,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 192,
+  "g": "negatif",
+  "o": "e_1_14",
+  "s0": "113619028",
+  "w": "lame",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "lame"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 192,
+  "g": "negatif",
+  "o": "e_1_23",
+  "s0": "105891572",
+  "w": "plan",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "3"
+    ],
+    "km": [
+     "plan"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 192,
+  "g": "negatif",
+  "o": "v_1_12",
+  "s0": "202030158",
+  "w": "séparer",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "4"
+    ],
+    "km": [
+     "séparer"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 194,
+  "g": "indetermine",
+  "o": "e_1_24",
+  "s0": "105623818",
+  "w": "vue",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "5"
+    ],
+    "km": [
+     "vue"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 194,
+  "g": "positif",
+  "o": "e_1_26",
+  "s0": "104190747",
+  "w": "coque",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "1"
+    ],
+    "km": [
+     "coque"
+    ],
+    "n_preuves": 4,
+    "n_codes": 4
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "indetermine",
+  "o": "e_1_22",
+  "s0": "105766077",
+  "w": "image",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "9"
+    ],
+    "km": [
+     "image"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 196,
+  "g": "positif",
+  "o": "e_1_27",
+  "s0": "109399592",
+  "w": "tête",
+  "strate": "R_seul",
+  "passes": {
+   "H": null,
+   "R": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "16"
+    ],
+    "km": [
+     "tête"
+    ],
+    "n_preuves": 1,
+    "n_codes": 1
+   }
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 198,
+  "g": "negatif",
+  "o": "e_1_8",
+  "s0": "108506641",
+  "w": "campagne",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "2"
+    ],
+    "km": [
+     "campagne"
+    ],
+    "n_preuves": 2,
+    "n_codes": 1
+   },
+   "R": null
+  }
+ },
+ {
+  "langue": "fr",
+  "fiche": 198,
+  "g": "positif",
+  "o": "e_1_19",
+  "s0": "106528783",
+  "w": "jugement",
+  "strate": "H_seul",
+  "passes": {
+   "H": {
+    "kinds": [
+     "chemin"
+    ],
+    "rangs": [
+     "None"
+    ],
+    "km": [
+     "jugement"
+    ],
+    "n_preuves": 2,
+    "n_codes": 2
+   },
+   "R": null
+  }
+ }
+]

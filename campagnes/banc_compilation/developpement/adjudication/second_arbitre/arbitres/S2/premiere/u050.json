@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d1b6a619",
+  "notation": "48C5155",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "implements of painter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (painter) après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "model-books ~ implements of painter",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« brushes ~ implements of painter »",
+     "notation": "48C5153"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des livres de modèles, traités sous l'aspect des accessoires du peintre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:model_book",
+      "marque": "difference",
+      "mots": "model-books"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:implement",
+      "marque": "non_distinctif",
+      "mots": "implements"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:painter",
+      "marque": "non_distinctif",
+      "mots": "painter"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec les accessoires du peintre"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« model-books » : un mot à trait d'union, un seul type (R-38 ; mot-clé « model-book »). Le « ~ » donne un theme (4.3) ; l'aspect n'est pas figuré : sorte concept (R-25). « implements of painter » est dans le parent : non distinctif ; le « ~ » n'est ni dans le parent ni dans toutes les sœurs : différence."
+}

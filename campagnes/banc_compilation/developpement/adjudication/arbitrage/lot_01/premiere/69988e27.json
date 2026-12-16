@@ -1,0 +1,105 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "69988e27",
+    "notation": "92L71",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "(en général)",
+      "precisions": {
+        "residuel": [
+          "en_general"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (en général) » : une marque de classe générale (4.5)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« centaures qui peuvent être identifiés » : la sœur suggère, par contraste, les centaures non identifiés",
+          "notation": "92L72"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un ou des centaures, en général",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:centaure",
+            "marque": "non_distinctif",
+            "mots": "centaures"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "type(v(x), centaure)"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "un ou des centaures, hors des centaures nommément identifiés (que couvre la sœur 92L72)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:centaure",
+            "marque": "non_distinctif",
+            "mots": "centaures"
+          },
+          {
+            "id": "e2",
+            "nature": "residu",
+            "classe": [
+              "e1"
+            ],
+            "sauf": "92L72 (centaures qui peuvent être identifiés)",
+            "marque": "difference",
+            "mots": "(en général)"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L4",
+            "description": "« ce que ne couvre pas la sœur » : un défaut"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Règle v1 (4.5) : « en général » marque la classe générale. La sœur 92L72 (centaures identifiés) suggère la lecture résiduelle ; aucune source n'exclut la classe générale (les enfants déclinent les centaures en général sans exclure les nommés), ni la résiduelle : les deux restent. En lecture générale, tout est dans le parent : aucune différence."
+}

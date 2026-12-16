@@ -1,0 +1,27 @@
+{
+  "id": "9e17ef31",
+  "notation": "98B(CATILINE)69",
+  "langue": "en",
+  "annotateur": "D",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "apotheosis, deification",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:apotheosis, lex:deification) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:apotheosis",
+          "lex:deification"
+        ],
+        "element": "e6"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 2 termes (lex:apotheosis, lex:deification) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/D/fiches.json"
+}

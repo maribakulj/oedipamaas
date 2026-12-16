@@ -1,0 +1,87 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46B51",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/ef9bb669.json",
+  "empreinte": "357bb8d72f4e152a1178c38a219ff59afdd5c192ec6c37bc8c32c2c502e99f6b"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/ef9bb669/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/ef9bb669/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "D13 ellipse tete_seule sur « transaction », restitué « transaction monétaire »",
+   "valeur_Y": "pas de D13",
+   "valeur_premiere": "pas de D13",
+   "decision": "pas de D13 ; la portée de « monétaire » est un point de portée",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« transaction, opération monétaire » : « transaction » est un terme complet par lui-même"
+    }
+   ],
+   "motif": "3.11 (contre-indice) et R-26 : un terme complet par lui-même ne donne pas de D13 ; la reprise d'un modificateur n'y est qu'une lecture possible, un point de portée (§ 8).",
+   "regles": [
+    "R-26"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« monétaire » porte sur les deux termes (transaction monétaire ou opération monétaire)",
+   "valeur_Y": "« monétaire » ne porte que sur « opération » (une transaction quelconque, ou une opération monétaire)",
+   "valeur_premiere": "sur le seul dernier terme",
+   "decision": "« monétaire » porte sur les deux termes",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« dealing in money » : un seul terme, monétaire, rend les deux termes français"
+    }
+   ],
+   "motif": "8.1 : point de portée. L'autre langue nomme la notation d'un seul terme qui ne couvre que les opérations d'argent ; une transaction quelconque (un troc) satisferait la lecture de Y et non la feuille : la source l'exclut.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un événement (prédicat en union)",
+   "valeur_Y": "un référent de sorte individu (type en union)",
+   "valeur_premiere": "un événement",
+   "decision": "point de sorte : un événement",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« transaction, opération » : des noms d'action"
+    }
+   ],
+   "motif": "Point de sorte (O-8). 5.6 : un nom d'action est un événement de prédicat le nom. Point voisin de la question ouverte « nom d'action écrit comme référent » (R-25 contre 5.6), tranché ici par le texte du 5.6.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première laissait « monétaire » au seul dernier terme (critère G15) ; la décision le fait porter sur les deux, l'autre langue excluant une transaction quelconque."
+ },
+ "fiche_adjugee": "adjugees/ef9bb669.json",
+ "regles_creees": []
+}

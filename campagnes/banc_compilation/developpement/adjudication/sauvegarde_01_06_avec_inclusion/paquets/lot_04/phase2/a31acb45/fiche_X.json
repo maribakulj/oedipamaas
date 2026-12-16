@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a31acb45",
+  "notation": "71S412",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Malachi 2:1-9)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de livre suivi de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Malachi 02 »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … (Malachi 1:6-14) » : le même gabarit",
+     "notation": "71S411"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Malachie condamne la corruption des prêtres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "condemning",
+      "predicat": "lex:condemn"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Malachi",
+      "sorte": "individu",
+      "nom": "MALACHI"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "Malachi condemning",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "corruption",
+      "predicat": "lex:corruption"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "priests",
+      "sorte": "entite",
+      "type": "lex:priest"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "corruption of the priests",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "condemning the corruption",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), condemn), nom(v(e2), ['MALACHI']), role(v(e1), agent, v(e2)), evenement(v(e4), corruption), type(v(e5), priest), role(v(e4), patient, v(e5)), role(v(e1), theme, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D6 (renvoi, hors de Φ). Pas de D2 : « condemning » a pour participants Malachi et un événement (la corruption), les prêtres ne sont que le complément du nom d'action « corruption » : doute, un lecteur peut y voir deux figures. Le rôle `theme` pointe vers l'événement de corruption (choix non réglé)."
+}

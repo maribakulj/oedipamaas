@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d47cfbec",
+  "notation": "11D511",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "l'Ame comme épouse du Christ",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« comme » : X = l'Ame, Y = épouse (singulier)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Soul as bride of Christ »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "épouse du Christ",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « épouse » avec son complément « du Christ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Ame figurée comme épouse du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:âme",
+      "mots": "Ame"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:épouse",
+      "mots": "épouse"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "CHRIST"
+      ],
+      "mots": "Christ"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "du"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), 'âme'), type(v(x1), 'épouse'), nom(v(x3), ['CHRIST']), relation(v(x1), de, v(x3)), distincts(v(x1), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D5 (même figure : un référent, un type de plus) et D4 (parenté). « l'Ame » : nom commun à majuscule, un type (5.3). Le Christ et l'Ame viennent du parent « le Christ et l'Ame » : non distinctifs, la distinction aussi ; « épouse » et la relation distinguent."
+}

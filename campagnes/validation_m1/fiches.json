@@ -1,0 +1,1588 @@
+[
+  {
+    "k":1,
+    "langue":"en",
+    "libelle_en":"bride and groom in wedding-dress",
+    "libelle_fr":"marié et mariée en habits de mariage",
+    "notation":"42D21",
+    "strate":"objets"
+  },
+  {
+    "k":2,
+    "langue":"fr",
+    "libelle_en":"soldiers and civilians",
+    "libelle_fr":"soldats et civils",
+    "notation":"45M2",
+    "strate":"objets"
+  },
+  {"k":3,"langue":"en","libelle_en":"quay","libelle_fr":"quai","notation":"25I143","strate":"objets"},
+  {
+    "k":4,
+    "langue":"fr",
+    "libelle_en":"surface of the moon",
+    "libelle_fr":"surface de la lune",
+    "notation":"24B5",
+    "strate":"objets"
+  },
+  {
+    "k":5,
+    "langue":"en",
+    "libelle_en":"(non-fruit) products of fabulous plants or trees",
+    "libelle_fr":"produits de plantes et d'arbres fantastiques autres que des fruits",
+    "notation":"25GG22",
+    "strate":"objets"
+  },
+  {
+    "k":6,
+    "langue":"fr",
+    "libelle_en":"bad wife",
+    "libelle_fr":"mauvaise femme",
+    "notation":"42D36",
+    "strate":"objets"
+  },
+  {
+    "k":7,
+    "langue":"en",
+    "libelle_en":"swimming mammals",
+    "libelle_fr":"mammifères marins",
+    "notation":"25F27",
+    "strate":"objets"
+  },
+  {
+    "k":8,
+    "langue":"fr",
+    "libelle_en":"bony fishes: tunny",
+    "libelle_fr":"poissons osseux : thon",
+    "notation":"25F62(TUNNY)",
+    "strate":"objets"
+  },
+  {
+    "k":9,
+    "langue":"en",
+    "libelle_en":"(marine) drilling platform",
+    "libelle_fr":"plate-forme de forage en mer",
+    "notation":"25D4312",
+    "strate":"objets"
+  },
+  {
+    "k":10,
+    "langue":"fr",
+    "libelle_en":"princess - BB - female ruler",
+    "libelle_fr":"princesse - BB - souveraine",
+    "notation":"44BB15122",
+    "strate":"objets"
+  },
+  {
+    "k":11,
+    "langue":"en",
+    "libelle_en":"trade mark, trade token, trade sign, trade card",
+    "libelle_fr":"marque de fabrique, insigne (d'une société), carte d'une société",
+    "notation":"46B355",
+    "strate":"objets"
+  },
+  {"k":12,"langue":"fr","libelle_en":"vassal","libelle_fr":"vassal","notation":"44B1171","strate":"objets"},
+  {
+    "k":13,
+    "langue":"en",
+    "libelle_en":"group of professors",
+    "libelle_fr":"groupe de professeurs",
+    "notation":"49B431",
+    "strate":"objets"
+  },
+  {
+    "k":14,
+    "langue":"fr",
+    "libelle_en":"cigar-case",
+    "libelle_fr":"étui à cigares, porte-cigares",
+    "notation":"41C7422",
+    "strate":"objets"
+  },
+  {
+    "k":15,
+    "langue":"en",
+    "libelle_en":"signal-box, signal-station ~ accident",
+    "libelle_fr":"cabine d'aiguillage, poste de signalisation ~ accident",
+    "notation":"46C15941",
+    "strate":"objets"
+  },
+  {
+    "k":16,
+    "langue":"fr",
+    "libelle_en":"other string instruments (plucked) (with NAME)",
+    "libelle_fr":"autres instruments à cordes (pincées ou grattées) (avec NOM)",
+    "notation":"48C7326(...)",
+    "strate":"objets"
+  },
+  {
+    "k":17,
+    "langue":"en",
+    "libelle_en":"stalactitic cave - HH - ideal landscapes",
+    "libelle_fr":"grotte à stalactites - HH - paysage idéal",
+    "notation":"25HH1191",
+    "strate":"objets"
+  },
+  {
+    "k":18,
+    "langue":"fr",
+    "libelle_en":"labyrinth, maze ~ garden",
+    "libelle_fr":"labyrinthe, dédale ~ jardin",
+    "notation":"41A634",
+    "strate":"objets"
+  },
+  {
+    "k":19,
+    "langue":"en",
+    "libelle_en":"journalist, reporter",
+    "libelle_fr":"journaliste, correspondant, reporter",
+    "notation":"46D52",
+    "strate":"objets"
+  },
+  {
+    "k":20,
+    "langue":"fr",
+    "libelle_en":"student vacation - BB - female student",
+    "libelle_fr":"vacances estudiantines - BB - étudiante",
+    "notation":"49BB4425",
+    "strate":"objets"
+  },
+  {
+    "k":21,
+    "langue":"en",
+    "libelle_en":"oil, vinegar, sauces",
+    "libelle_fr":"huile, vinaigre, sauces",
+    "notation":"41C67",
+    "strate":"objets"
+  },
+  {
+    "k":22,
+    "langue":"fr",
+    "libelle_en":"viola, violoncello; double bass - CC - out of doors",
+    "libelle_fr":"alto, violoncelle; contrebasse - CC - en plein air",
+    "notation":"48CC7312",
+    "strate":"objets"
+  },
+  {
+    "k":23,
+    "langue":"en",
+    "libelle_en":"seesaw",
+    "libelle_fr":"balançoire à bascule",
+    "notation":"43B613",
+    "strate":"objets"
+  },
+  {
+    "k":24,
+    "langue":"fr",
+    "libelle_en":"marine terms for wind strength",
+    "libelle_fr":"termes maritimes pour la force des vents",
+    "notation":"26C21",
+    "strate":"objets"
+  },
+  {
+    "k":25,
+    "langue":"en",
+    "libelle_en":"tyrant, dictator",
+    "libelle_fr":"tyran, dictateur",
+    "notation":"44B119",
+    "strate":"objets"
+  },
+  {
+    "k":26,
+    "langue":"fr",
+    "libelle_en":"fabulous animals ~ fishes",
+    "libelle_fr":"animaux fabuleux ~ poissons",
+    "notation":"25FF6",
+    "strate":"objets"
+  },
+  {
+    "k":27,
+    "langue":"en",
+    "libelle_en":"antique dealer",
+    "libelle_fr":"antiquaire",
+    "notation":"48A8311",
+    "strate":"objets"
+  },
+  {
+    "k":28,
+    "langue":"fr",
+    "libelle_en":"secretary (of a society) - AA - women (Dutch: 'regentessen')",
+    "libelle_fr":"secrétaire (d'une société) - AA - femmes (Néerlandais : 'regentessen' (les Régentes))",
+    "notation":"46AA612",
+    "strate":"objets"
+  },
+  {
+    "k":29,
+    "langue":"en",
+    "libelle_en":"water clock",
+    "libelle_fr":"horloge à eau",
+    "notation":"23U23",
+    "strate":"objets"
+  },
+  {
+    "k":30,
+    "langue":"fr",
+    "libelle_en":"Halloween, All Hallow's Eve (October 31)",
+    "libelle_fr":"veille de la Toussaint, 'Halloween' (31 octobre)",
+    "notation":"43A1452",
+    "strate":"objets"
+  },
+  {
+    "k":31,
+    "langue":"en",
+    "libelle_en":"upholstering",
+    "libelle_fr":"recouvrir, tapisser (lits, sièges etc.)",
+    "notation":"47G3355",
+    "strate":"objets"
+  },
+  {
+    "k":32,
+    "langue":"fr",
+    "libelle_en":"caul birth",
+    "libelle_fr":"né coiffé",
+    "notation":"42A21194",
+    "strate":"objets"
+  },
+  {
+    "k":33,
+    "langue":"en",
+    "libelle_en":"railway, tramway; rack railway",
+    "libelle_fr":"chemin de fer, tramway; chemin de fer à crémaillère",
+    "notation":"46C151",
+    "strate":"objets"
+  },
+  {
+    "k":34,
+    "langue":"fr",
+    "libelle_en":"ornamental birds: peacock",
+    "libelle_fr":"oiseaux décoratifs : paon",
+    "notation":"25F35(PEACOCK)",
+    "strate":"objets"
+  },
+  {
+    "k":35,
+    "langue":"en",
+    "libelle_en":"armchair, seat",
+    "libelle_fr":"fauteuil, banquette",
+    "notation":"41A7212",
+    "strate":"objets"
+  },
+  {
+    "k":36,
+    "langue":"fr",
+    "libelle_en":"walker and runner birds: pheasant - FF - fabulous animals",
+    "libelle_fr":"oiseaux coureurs et gallinacés : faisan - FF - animaux fabuleux",
+    "notation":"25FF38(PHEASANT)",
+    "strate":"objets"
+  },
+  {
+    "k":37,
+    "langue":"en",
+    "libelle_en":"plants and herbs: hop - GG - fantastic plants, fabulous vegetation",
+    "libelle_fr":"plantes et herbes : houblon - GG - plantes fantastiques, végétation fictive",
+    "notation":"25GG4(HOP)",
+    "strate":"objets"
+  },
+  {
+    "k":38,
+    "langue":"fr",
+    "libelle_en":"sarcophagus",
+    "libelle_fr":"sarcophage",
+    "notation":"42E33",
+    "strate":"objets"
+  },
+  {
+    "k":39,
+    "langue":"en",
+    "libelle_en":"vocal popular music - CC - out of doors",
+    "libelle_fr":"musique vocale populaire - CC - en plein air",
+    "notation":"48CC7562",
+    "strate":"objets"
+  },
+  {
+    "k":40,
+    "langue":"fr",
+    "libelle_en":"flag, colours (as symbol of the state, etc.)",
+    "libelle_fr":"drapeau, les couleurs (en tant que symbole d'un état, etc.)",
+    "notation":"44A3",
+    "strate":"objets"
+  },
+  {
+    "k":41,
+    "langue":"en",
+    "libelle_en":"monsters ~ reptiles",
+    "libelle_fr":"monstres ~ reptiles",
+    "notation":"31A454",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":42,
+    "langue":"fr",
+    "libelle_en":"mania, obsession",
+    "libelle_fr":"manie, obsession",
+    "notation":"31A4642",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":43,
+    "langue":"en",
+    "libelle_en":"phalanges of the toes",
+    "libelle_fr":"phalanges des orteils",
+    "notation":"31A2154",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":44,
+    "langue":"fr",
+    "libelle_en":"fashion plates",
+    "libelle_fr":"gravures de mode",
+    "notation":"41D11",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":45,
+    "langue":"en",
+    "libelle_en":"reflection (in a mirror) - AA - (for) women",
+    "libelle_fr":"reflet (dans un miroir) - AA - (pour) femmes",
+    "notation":"31AA51111",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":46,
+    "langue":"fr",
+    "libelle_en":"hands with finger-tips against each other",
+    "libelle_fr":"mains dont des doigts se touchent par les bouts",
+    "notation":"31A25231",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":47,
+    "langue":"en",
+    "libelle_en":"bones of the legs",
+    "libelle_fr":"os de la jambe",
+    "notation":"31A215",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":48,
+    "langue":"fr",
+    "libelle_en":"false beard or moustache - AA - ~ women",
+    "libelle_fr":"fausse barbe ou moustache - AA - ~ femme",
+    "notation":"31AA5349",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":49,
+    "langue":"en",
+    "libelle_en":"dress, gown: robe à la polonaise",
+    "libelle_fr":"robe: robe à la polonaise",
+    "notation":"41D211(ROBE À LA POLONAISE)",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":50,
+    "langue":"fr",
+    "libelle_en":"body-building - AA - female human figure",
+    "libelle_fr":"exercice de musculation - AA - figure féminine",
+    "notation":"31AA58",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":51,
+    "langue":"en",
+    "libelle_en":"brace, calliper",
+    "libelle_fr":"attache, appareil orthopédique",
+    "notation":"31A4155",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":52,
+    "langue":"fr",
+    "libelle_en":"foot-print, track - AA - female human figure",
+    "libelle_fr":"empreinte du pied, trace - AA - figure féminine",
+    "notation":"31AA22552",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":53,
+    "langue":"en",
+    "libelle_en":"very large number of births - AA - female human figure",
+    "libelle_fr":"un très grand nombre de naissances - AA - figure féminine",
+    "notation":"31AA431",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":54,
+    "langue":"fr",
+    "libelle_en":"hiccoughing",
+    "libelle_fr":"avoir le hoquet",
+    "notation":"31A631",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":55,
+    "langue":"en",
+    "libelle_en":"corsage",
+    "libelle_fr":"petit bouquet de fleurs à accrocher au corsage ou au poignet",
+    "notation":"41D2655",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":56,
+    "langue":"fr",
+    "libelle_en":"dress, gown: chemise à la Reine",
+    "libelle_fr":"robe: chemise à la Reine",
+    "notation":"41D211(CHEMISE À LA REINE)",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":57,
+    "langue":"en",
+    "libelle_en":"bitter (taste) - AA - female human figure",
+    "libelle_fr":"amère (goût) - AA - figure féminine",
+    "notation":"31AA345",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":58,
+    "langue":"fr",
+    "libelle_en":"toes - AA - female human figure",
+    "libelle_fr":"orteils - AA - figure féminine",
+    "notation":"31AA2256",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":59,
+    "langue":"en",
+    "libelle_en":"sperm - AA - female human figure",
+    "libelle_fr":"sperme - AA - figure féminine",
+    "notation":"31AA223613",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":60,
+    "langue":"fr",
+    "libelle_en":"ribs - AA - female human figure",
+    "libelle_fr":"côtes - AA - figure féminine",
+    "notation":"31AA2121",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":61,
+    "langue":"en",
+    "libelle_en":"(other) contagious diseases (with NAME)",
+    "libelle_fr":"(autres) maladies contagieuses (avec NOM)",
+    "notation":"31A4623(...)",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":62,
+    "langue":"fr",
+    "libelle_en":"deaf-mute, deaf and dumb",
+    "libelle_fr":"sourd-muet",
+    "notation":"31A4121",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":63,
+    "langue":"en",
+    "libelle_en":"stomach",
+    "libelle_fr":"estomac",
+    "notation":"31A2233",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":64,
+    "langue":"fr",
+    "libelle_en":"hand",
+    "libelle_fr":"main",
+    "notation":"31A2245",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":65,
+    "langue":"en",
+    "libelle_en":"fashion designer",
+    "libelle_fr":"couturier, dessinateur de mode",
+    "notation":"41D14",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":66,
+    "langue":"fr",
+    "libelle_en":"tonsure - AA - ~ women",
+    "libelle_fr":"tonsure - AA - ~ femme",
+    "notation":"31AA5333",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":67,
+    "langue":"en",
+    "libelle_en":"monsters ~ amphibians - AA - female human figure",
+    "libelle_fr":"monstres ~ batraciens - AA - figure féminine",
+    "notation":"31AA455",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":68,
+    "langue":"fr",
+    "libelle_en":"blood - AA - female human figure",
+    "libelle_fr":"sang - AA - figure féminine",
+    "notation":"31AA22611",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":69,
+    "langue":"en",
+    "libelle_en":"coat: bolero",
+    "libelle_fr":"manteau : boléro",
+    "notation":"41D2121(BOLERO)",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":70,
+    "langue":"fr",
+    "libelle_en":"monsters ~ hoofed animals - AA - female human figure",
+    "libelle_fr":"monstres ~ animaux à sabots - AA - figure féminine",
+    "notation":"31AA4524",
+    "strate":"vetements_anatomie"
+  },
+  {
+    "k":71,
+    "langue":"en",
+    "libelle_en":"Judas Iscariot (not in biblical context) - founder, initiator ~ the New Testament (not in biblical context)",
+    "libelle_fr":"Judas Iscariote (hors du contexte biblique) - fondateur, initiateur ~ le Nouveau Testament (hors du contexte biblique)",
+    "notation":"11I72(JUDAS ISCARIOT)1",
+    "strate":"personnes"
+  },
+  {
+    "k":72,
+    "langue":"fr",
+    "libelle_en":"the warrior martyr Achatius (Acacius); possible attributes: bunch of thorns, crucifix, sword - male saint meditating, in ecstasy",
+    "libelle_fr":"Acace, guerrier martyr; attributs possibles : touffe de branches épineuses, crucifix, épée - saint en méditation, en extase",
+    "notation":"11H(ACHATIUS)37",
+    "strate":"personnes"
+  },
+  {
+    "k":73,
+    "langue":"en",
+    "libelle_en":"St. Pantaleon as patron of medical science (or of physicians)",
+    "libelle_fr":"St Pantaléon, patron des sciences médicales (ou des médecins)",
+    "notation":"11H(PANTALEON)11",
+    "strate":"personnes"
+  },
+  {
+    "k":74,
+    "langue":"fr",
+    "libelle_en":"the warrior martyr Maurice (Mauritius) of Agaunum, commander of the Theban Legion; possible attributes: banner, lance, shield (with trefoil cross) - vision(s), mystic marriage of male saint",
+    "libelle_fr":"Maurice, guerrier martyr d'Agaune (Saint-Maurice), chef de la légion thébaine; attributs possibles: bannière, lance, bouclier (marqué d'une croix suisse ou fleurdelisée) - vision(s), mariage mystique du saint",
+    "notation":"11H(MAURICE)34",
+    "strate":"personnes"
+  },
+  {
+    "k":75,
+    "langue":"en",
+    "libelle_en":"St. Monica and St. Augustine in Ostia",
+    "libelle_fr":"Ste Monique et St Augustin à Ostie",
+    "notation":"11HH(MONICA)41",
+    "strate":"personnes"
+  },
+  {
+    "k":76,
+    "langue":"fr",
+    "libelle_en":"the bishop of Antioch, Ignatius (Theophoros); possible attributes: heart with IHS monogram, (two) lion - male saint ~ confirmation of Order, approval of Rule(s)",
+    "libelle_fr":"Ignace d'Antioche (Theophoros), évêque; attributs possibles : coeur avec le monogramme IHS, (deux) lion(s) - saint ~ consécration d'un Ordre, approbation d'une Règle",
+    "notation":"11H(IGNATIUS OF ANTIOCH)131",
+    "strate":"personnes"
+  },
+  {
+    "k":77,
+    "langue":"en",
+    "libelle_en":"the martyr Sophia of Rome, and her three daughters Fides, Spes and Caritas (Faith, Hope and Charity); possible attributes: triple crown (Sophia), sword (daughters Fides, Spes, Caritas) - non-miraculous activities and events ~ female saint",
+    "libelle_fr":"Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité); attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles) - activités et événements non-miraculeux ~ sainte",
+    "notation":"11HH(SOPHIA)4",
+    "strate":"personnes"
+  },
+  {
+    "k":78,
+    "langue":"fr",
+    "libelle_en":"(other) specific aspects ~ Eve",
+    "libelle_fr":"(autres) aspects particuliers ~ Eve",
+    "notation":"11I63(EVE)3",
+    "strate":"personnes"
+  },
+  {
+    "k":79,
+    "langue":"en",
+    "libelle_en":"Enoch (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+    "libelle_fr":"Hénok (Énoch) (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+    "notation":"11I62(ENOCH)5",
+    "strate":"personnes"
+  },
+  {
+    "k":80,
+    "langue":"fr",
+    "libelle_en":"the prophet Obadiah (not in biblical context); possible attributes: book or scroll, bread and jar, prophets at his feet (because of the erroneous identification with his namesake, Ahab's governor, who hid and fed a hundred prophets) - post-mortem occurrences of male persons from the Old Testament, e.g. finding and transportation of relics",
+    "libelle_fr":"le prophète Obadiah (hors du contexte biblique); attributs possibles : livre ou rouleau, cruche et pain, prophètes à ses pieds (car confondu avec son homonyme, le gouverneur de la maison d'Achab, qui cachât et nourrit cent prophètes) - événements posthumes de personnages masculins de l'Ancien Testament, p.ex. découverte et translation des reliques (hors du contexte biblique)",
+    "notation":"11I62(OBADIAH)6",
+    "strate":"personnes"
+  },
+  {
+    "k":81,
+    "langue":"en",
+    "libelle_en":"specific aspects ~ St. Matthew - male saint as founder of Order",
+    "libelle_fr":"aspects spécifiques ~ St Matthieu - saint comme fondateur d'un Ordre",
+    "notation":"11H(MATTHEW)13",
+    "strate":"personnes"
+  },
+  {
+    "k":82,
+    "langue":"fr",
+    "libelle_en":"the soldier martyr Gereon of Cologne; possible attributes: banner, cross on chest, lance, shield, sword - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+    "libelle_fr":"Géréon de Cologne, soldat martyr; attributs possibles : bannière, croix sur la poitrine, lance, bouclier, épée - saint écrivant, étudiant, enseignant, dictant (p.ex. en tant que Docteur de l'Église)",
+    "notation":"11H(GEREON)12",
+    "strate":"personnes"
+  },
+  {
+    "k":83,
+    "langue":"en",
+    "libelle_en":"the virgin martyr Cunera - early life of female saint",
+    "libelle_fr":"la vierge martyre Cunera - jeunesse de la sainte",
+    "notation":"11HH(CUNERA)2",
+    "strate":"personnes"
+  },
+  {
+    "k":84,
+    "langue":"fr",
+    "libelle_en":"Brunhild",
+    "libelle_fr":"Brunhilde (Brünhild)",
+    "notation":"82AA(BRUNHILD)",
+    "strate":"personnes"
+  },
+  {
+    "k":85,
+    "langue":"en",
+    "libelle_en":"the father of Mary, Joachim; possible attributes: book, two doves, lamb, (shepherd's) staff - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+    "libelle_fr":"Joachim, père de Marie; attributs possibles : livre, deux colombes, agneau, houlette - saint écrivant, étudiant, enseignant, dictant (p.ex. en tant que Docteur de l'Église)",
+    "notation":"11H(JOACHIM)12",
+    "strate":"personnes"
+  },
+  {
+    "k":86,
+    "langue":"fr",
+    "libelle_en":"the monk and theologian John Damascene (of Damascus); possible attributes: hand - male saint represented in a group",
+    "libelle_fr":"Jean Damascène (de Damas), moine et théologien; attribut possible : main - groupe de saints",
+    "notation":"11H(JOHN DAMASCENE)0",
+    "strate":"personnes"
+  },
+  {
+    "k":87,
+    "langue":"en",
+    "libelle_en":"the twin-brothers Cosmas and Damian(us), martyrs and physicians; possible attributes: box of ointment, cap, gown, lancet, pestle and mortar, urinal - male saint meditating, in ecstasy",
+    "libelle_fr":"les jumeaux Côme et Damien, martyrs et médecins; attributs possibles : boîte d'onguents, bonnet, toge, lancette, pilon et mortier, urinal - saint en méditation, en extase",
+    "notation":"11H(COSMAS & DAMIAN)37",
+    "strate":"personnes"
+  },
+  {
+    "k":88,
+    "langue":"fr",
+    "libelle_en":"the Carthusian monk and bishop of Lincoln, Hugh (Hugo); possible attributes: cup with infant Christ, swan - renouncing worldly goods, ascetic life of male saint",
+    "libelle_fr":"Hugues, Chartreux et évêque de Lincoln; attributs possibles : calice avec l'enfant Jésus, cygne - renonçant aux biens terrestres, vie ascétique du saint",
+    "notation":"11H(HUGH OF LINCOLN)33",
+    "strate":"personnes"
+  },
+  {
+    "k":89,
+    "langue":"en",
+    "libelle_en":"the deacon and (proto)martyr Stephen; possible attributes: censer, stones - vision(s), mystic marriage of male saint",
+    "libelle_fr":"Étienne, diacre et (proto)martyr; attributs possibles : encensoir, pierres - vision(s), mariage mystique du saint",
+    "notation":"11H(STEPHEN)34",
+    "strate":"personnes"
+  },
+  {
+    "k":90,
+    "langue":"fr",
+    "libelle_en":"Three Hebrews (not in biblical context) - personal devotions of male persons from the Old Testament, e.g. vision, prayer, penitence",
+    "libelle_fr":"Trois Hébreux (hors du contexte biblique) - dévotion personnelle de personnages masculins de l'Ancien Testament, p.ex. vision, prière, pénitence",
+    "notation":"11I62(THREE HEBREWS)4",
+    "strate":"personnes"
+  },
+  {
+    "k":91,
+    "langue":"en",
+    "libelle_en":"the martyr Quintin(us) (Quentin) of Vermand; possible attributes: nail(s) - male saint represented in a group",
+    "libelle_fr":"Quentin martyr du Vermandois; attributs possibles : clou(s) - groupe de saints",
+    "notation":"11H(QUINTIN)0",
+    "strate":"personnes"
+  },
+  {
+    "k":92,
+    "langue":"fr",
+    "libelle_en":"the martyrs and deacons Gervase and Protase; possible attributes: sword, whip - early life of male saint",
+    "libelle_fr":"Gervais et Protais, diacres martyrs; attributs possibles : épée, fouet - jeunesse du saint",
+    "notation":"11H(GERVASE & PROTASE)2",
+    "strate":"personnes"
+  },
+  {
+    "k":93,
+    "langue":"en",
+    "libelle_en":"the apostle Thomas; possible attributes: book, chalice, girdle, heart, lance or spear, scroll, square, stones - martyrdom, suffering, misfortune, death of male saint",
+    "libelle_fr":"l'apôtre Thomas, attributs possibles : livre, ciboire, ceinture, coeur, lance, rouleau, équerre, pierres - martyre, souffrance, malheurs, mort du saint",
+    "notation":"11H(THOMAS)6",
+    "strate":"personnes"
+  },
+  {
+    "k":94,
+    "langue":"fr",
+    "libelle_en":"Thor, god of war and thunder - love-affairs of non-Christian god or goddess",
+    "libelle_fr":"Thor, dieu de la guerre et du tonnerre - les amours d'une divinité non-chrétienne",
+    "notation":"12L13(THOR)2",
+    "strate":"personnes"
+  },
+  {
+    "k":95,
+    "langue":"en",
+    "libelle_en":"the sisters and martyrs Justa and Rufina of Sevilla; possible attributes: broken idols, palm, pottery - temptation of female saint",
+    "libelle_fr":"Juste et Rufine de Séville, soeurs martyres; attributs possibles : idoles brisées, palme de martyre, poteries - tentations de la sainte",
+    "notation":"11HH(JUSTA & RUFINA)35",
+    "strate":"personnes"
+  },
+  {
+    "k":96,
+    "langue":"fr",
+    "libelle_en":"St. Antony Abbot as plague patron - male saint protecting devotees with cloak, 'Schutzmantel'",
+    "libelle_fr":"St Antoine, patron invoqué contre la peste - saint protégeant des fidèles sous son manteau, 'Schützmantel'",
+    "notation":"11H(ANTONY ABBOT)119",
+    "strate":"personnes"
+  },
+  {
+    "k":97,
+    "langue":"en",
+    "libelle_en":"the pope and martyr Sixtus II; possible attributes: money-bag, deacons Felicissimus and Agapitus, sword - baptism, consecration, taking vows of male saint",
+    "libelle_fr":"Sixte II, pape et martyr; attributs possibles : bourse, les diacres Félicissime et Agapit, épée - baptême, consécration, prononciation des voeux du saint",
+    "notation":"11H(SIXTUS II)32",
+    "strate":"personnes"
+  },
+  {
+    "k":98,
+    "langue":"fr",
+    "libelle_en":"the martyr Wilgefortis (Uncumber, Liberata); possible attributes: beard, crown, fiddler (with shoe), shoe - female saint as foundress of Order",
+    "libelle_fr":"Wilgeforte (Uncumber, Liberata); attributs possibles : barbe, couronne, violoneux (avec soulier), soulier - sainte comme fondatrice d'un ordre",
+    "notation":"11HH(WILGEFORTIS)13",
+    "strate":"personnes"
+  },
+  {
+    "k":99,
+    "langue":"en",
+    "libelle_en":"Amon-Re, god of the sun - triumph of non-Christian god or goddess",
+    "libelle_fr":"Amon-Rê, le dieu-soleil - triomphe d'une divinité non-chrétienne",
+    "notation":"12C13(AMON-RE)78",
+    "strate":"personnes"
+  },
+  {
+    "k":100,
+    "langue":"fr",
+    "libelle_en":"the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - early life of male saint",
+    "libelle_fr":"Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - jeunesse du saint",
+    "notation":"11H(BLAISE)2",
+    "strate":"personnes"
+  },
+  {
+    "k":101,
+    "langue":"en",
+    "libelle_en":"wedding anniversary celebration",
+    "libelle_fr":"célébration d'anniversaire de mariage",
+    "notation":"42D254",
+    "strate":"actions"
+  },
+  {
+    "k":102,
+    "langue":"fr",
+    "libelle_en":"speaking",
+    "libelle_fr":"parler",
+    "notation":"31B6235",
+    "strate":"actions"
+  },
+  {
+    "k":103,
+    "langue":"en",
+    "libelle_en":"body of the executed shown to a few people",
+    "libelle_fr":"corps d'une personne exécutée montré à quelques personnes seulement",
+    "notation":"44G36",
+    "strate":"actions"
+  },
+  {
+    "k":104,
+    "langue":"fr",
+    "libelle_en":"tormenting animals ~ sport and recreation",
+    "libelle_fr":"tourmenter, torturer les animaux ~ sport et récréation",
+    "notation":"43C14",
+    "strate":"actions"
+  },
+  {
+    "k":105,
+    "langue":"en",
+    "libelle_en":"head of a beheaded person on post or pole",
+    "libelle_fr":"tête d'une personne décapitée piquée sur un pieux ou sur une perche",
+    "notation":"31E2362192",
+    "strate":"actions"
+  },
+  {
+    "k":106,
+    "langue":"fr",
+    "libelle_en":"closing the meeting",
+    "libelle_fr":"clôturer la réunion, lever la séance",
+    "notation":"46A637",
+    "strate":"actions"
+  },
+  {
+    "k":107,
+    "langue":"en",
+    "libelle_en":"arm or hand held in front of the chest - AA - both arms or hands",
+    "libelle_fr":"bras ou main tenue devant la poitrine - AA - deux bras ou mains",
+    "notation":"31AA25161",
+    "strate":"actions"
+  },
+  {
+    "k":108,
+    "langue":"fr",
+    "libelle_en":"ruin of a building ~ architecture",
+    "libelle_fr":"ruines d'un bâtiment ~ architecture",
+    "notation":"48C149",
+    "strate":"actions"
+  },
+  {
+    "k":109,
+    "langue":"en",
+    "libelle_en":"making the overground structures (~ building activities)",
+    "libelle_fr":"construire les parties en surface (~ chantier de construction)",
+    "notation":"47G3",
+    "strate":"actions"
+  },
+  {
+    "k":110,
+    "langue":"fr",
+    "libelle_en":"nude with covered genitals - AA - female human figure",
+    "libelle_fr":"nu avec sexe caché - AA - figure féminine",
+    "notation":"31AA141",
+    "strate":"actions"
+  },
+  {
+    "k":111,
+    "langue":"en",
+    "libelle_en":"weight used on scales",
+    "libelle_fr":"poids servant à peser",
+    "notation":"46B3312",
+    "strate":"actions"
+  },
+  {
+    "k":112,
+    "langue":"fr",
+    "libelle_en":"ball games in which ball is hit with racket (or hand)",
+    "libelle_fr":"jeux dans lesquels la balle est projetée au moyen d'une raquette (ou de la main)",
+    "notation":"43C415",
+    "strate":"actions"
+  },
+  {
+    "k":113,
+    "langue":"en",
+    "libelle_en":"adultery",
+    "libelle_fr":"adultère",
+    "notation":"42D39",
+    "strate":"actions"
+  },
+  {
+    "k":114,
+    "langue":"fr",
+    "libelle_en":"huddled figure - AA - female human figure",
+    "libelle_fr":"figure ramassée sur elle-même - AA - figure féminine",
+    "notation":"31AA2341",
+    "strate":"actions"
+  },
+  {
+    "k":115,
+    "langue":"en",
+    "libelle_en":"sitting or standing on clouds",
+    "libelle_fr":"assis ou debout sur des nuages",
+    "notation":"31A27631",
+    "strate":"actions"
+  },
+  {
+    "k":116,
+    "langue":"fr",
+    "libelle_en":"'Spinario', child pulling a thorn out of its foot",
+    "libelle_fr":"'Spinario', enfant tirant une épine de son pied",
+    "notation":"31A523",
+    "strate":"actions"
+  },
+  {
+    "k":117,
+    "langue":"en",
+    "libelle_en":"reading to somebody",
+    "libelle_fr":"faire la lecture à quelqu'un",
+    "notation":"49N1",
+    "strate":"actions"
+  },
+  {
+    "k":118,
+    "langue":"fr",
+    "libelle_en":"scratching one's head",
+    "libelle_fr":"se gratter la tête",
+    "notation":"31B6263",
+    "strate":"actions"
+  },
+  {
+    "k":119,
+    "langue":"en",
+    "libelle_en":"kicking something - AA - female human figure",
+    "libelle_fr":"donner un coup de pied à quelque chose - AA - figure féminine",
+    "notation":"31AA2744",
+    "strate":"actions"
+  },
+  {
+    "k":120,
+    "langue":"fr",
+    "libelle_en":"massacre ~ war",
+    "libelle_fr":"massacre ~ guerre",
+    "notation":"45A1411",
+    "strate":"actions"
+  },
+  {
+    "k":121,
+    "langue":"en",
+    "libelle_en":"planing, filing, abrading (industrial processes)",
+    "libelle_fr":"aplanir, limer, abraser (processus industriel)",
+    "notation":"47C35",
+    "strate":"actions"
+  },
+  {
+    "k":122,
+    "langue":"fr",
+    "libelle_en":"blessings of peace",
+    "libelle_fr":"bienfaits de la paix",
+    "notation":"45A231",
+    "strate":"actions"
+  },
+  {
+    "k":123,
+    "langue":"en",
+    "libelle_en":"death by drowning (non-violent) - EE - getting wounded by accident (death not involved)",
+    "libelle_fr":"mort par noyade (non violente) - EE - être blessé accidentellement (sans que la mort s'en suive)",
+    "notation":"31EE2211",
+    "strate":"actions"
+  },
+  {
+    "k":124,
+    "langue":"fr",
+    "libelle_en":"going to heaven without dying, translation",
+    "libelle_fr":"qui monte au ciel sans mourir, translation",
+    "notation":"31E15",
+    "strate":"actions"
+  },
+  {
+    "k":125,
+    "langue":"en",
+    "libelle_en":"strike (political demonstration)",
+    "libelle_fr":"grève (démonstration politique)",
+    "notation":"44C41",
+    "strate":"actions"
+  },
+  {
+    "k":126,
+    "langue":"fr",
+    "libelle_en":"wandering student, 'Bettelstudent' - BB - female student",
+    "libelle_fr":"étudiant vagabondant, 'Bettelstudent' - BB - étudiante",
+    "notation":"49BB4429",
+    "strate":"actions"
+  },
+  {
+    "k":127,
+    "langue":"en",
+    "libelle_en":"(descendants of) African emigrants, person migrating from Africa",
+    "libelle_fr":"(descendants) d'émigrants africains, personne émigrant d'Afrique",
+    "notation":"32B3212",
+    "strate":"actions"
+  },
+  {
+    "k":128,
+    "langue":"fr",
+    "libelle_en":"shaping in a mould (industrial process)",
+    "libelle_fr":"façonner dans un moule (processus industriel)",
+    "notation":"47C621",
+    "strate":"actions"
+  },
+  {
+    "k":129,
+    "langue":"en",
+    "libelle_en":"sitting figure",
+    "libelle_fr":"figure assise",
+    "notation":"31A235",
+    "strate":"actions"
+  },
+  {
+    "k":130,
+    "langue":"fr",
+    "libelle_en":"group of various hunted mammals",
+    "libelle_fr":"groupe de différents mammifères traqués",
+    "notation":"43C11121",
+    "strate":"actions"
+  },
+  {
+    "k":131,
+    "langue":"en",
+    "libelle_en":"animals used in the army",
+    "libelle_fr":"animaux utilisés à l'armée",
+    "notation":"45E4",
+    "strate":"actions"
+  },
+  {
+    "k":132,
+    "langue":"fr",
+    "libelle_en":"cultivation ~ agriculture",
+    "libelle_fr":"culture ~ agriculture",
+    "notation":"47I13",
+    "strate":"actions"
+  },
+  {
+    "k":133,
+    "langue":"en",
+    "libelle_en":"stimulating drinks",
+    "libelle_fr":"boissons stimulantes",
+    "notation":"41C72",
+    "strate":"actions"
+  },
+  {
+    "k":134,
+    "langue":"fr",
+    "libelle_en":"pacing, striding",
+    "libelle_fr":"arpenter, aller à grandes enjambées",
+    "notation":"31A27111",
+    "strate":"actions"
+  },
+  {
+    "k":135,
+    "langue":"en",
+    "libelle_en":"lock ~ furniture",
+    "libelle_fr":"serrure ~ meubles",
+    "notation":"41A735",
+    "strate":"actions"
+  },
+  {
+    "k":136,
+    "langue":"fr",
+    "libelle_en":"liberating the imprisoned",
+    "libelle_fr":"délivrer un prisonnier",
+    "notation":"44G83",
+    "strate":"actions"
+  },
+  {
+    "k":137,
+    "langue":"en",
+    "libelle_en":"luring ships to shipwreck",
+    "libelle_fr":"provoquer des navires à faire naufrage",
+    "notation":"46C295",
+    "strate":"actions"
+  },
+  {
+    "k":138,
+    "langue":"fr",
+    "libelle_en":"topiary work (shrubs and trees trimmed and trained into ornamental shape); bonsai, espalliered, etc.",
+    "libelle_fr":"oeuvres topiaires (buissons et arbres taillés en formes ornementales); bonsaï, arbre en espalier, etc.",
+    "notation":"41A672",
+    "strate":"actions"
+  },
+  {
+    "k":139,
+    "langue":"en",
+    "libelle_en":"the soul examined; the soul before its judge",
+    "libelle_fr":"l'âme examinée; l'âme devant ses juges",
+    "notation":"31G33",
+    "strate":"actions"
+  },
+  {
+    "k":140,
+    "langue":"fr",
+    "libelle_en":"carpus and metacarpus, parts of the hand",
+    "libelle_fr":"carpe et métacarpe, parties de la main",
+    "notation":"31A2143",
+    "strate":"actions"
+  },
+  {
+    "k":141,
+    "langue":"en",
+    "libelle_en":"a serpent of brass is made and is set on a pole",
+    "libelle_fr":"un serpent d'airain est confectionné et fixé à une hampe",
+    "notation":"71E3242",
+    "strate":"narratives"
+  },
+  {
+    "k":142,
+    "langue":"fr",
+    "libelle_en":"Melampus is released after curing Iphiclus, Phylacus' son, and obtains the oxen",
+    "libelle_fr":"Mélampus est relâché et obtient les boeufs après avoir guéri Iphiclus, le fils de Phylacus",
+    "notation":"95A(MELAMPUS)5211",
+    "strate":"narratives"
+  },
+  {
+    "k":143,
+    "langue":"en",
+    "libelle_en":"after a three-day sojourn in the belly of the monster Jonah is cast on dry land; Jonah may be shown nude and bald-headed",
+    "libelle_fr":"après avoir séjourné trois jours dans le ventre du monstre Jonas est rejeté sur terre ferme; Jonas peut être figuré nu et chauve",
+    "notation":"71V22",
+    "strate":"narratives"
+  },
+  {
+    "k":144,
+    "langue":"fr",
+    "libelle_en":"Eve simultaneously offers some of the fruit to Adam and takes some more from the serpent (or the tree)",
+    "libelle_fr":"Eve offre un fruit à Adam et simultanément en prend d'autres du serpent (ou en cueille de l'arbre)",
+    "notation":"71A4221",
+    "strate":"narratives"
+  },
+  {
+    "k":145,
+    "langue":"en",
+    "libelle_en":"death of the Cimbrian women: standing at their waggons they kill their families and themselves, to escape falling into the hands of the Roman soldiers",
+    "libelle_fr":"mort des femmes cimbriques : pour éviter de tomber entre les mains des soldats romains elles tuent leurs familles et se donnent la mort devant leurs chariots",
+    "notation":"98C(CIMBRIAN WOMEN)68",
+    "strate":"narratives"
+  },
+  {
+    "k":146,
+    "langue":"fr",
+    "libelle_en":"two disciples of John the Baptist are sent to Christ (Matthew 11:2-6; Luke 7:18-23)",
+    "libelle_fr":"deux disciples de Jean Baptiste sont envoyés vers Jésus-Christ (Matthieu 11:2-6; Luc 7:18-23)",
+    "notation":"73C7251",
+    "strate":"narratives"
+  },
+  {
+    "k":147,
+    "langue":"en",
+    "libelle_en":"death of Regulus: he is enclosed in a nail-studded barrel by the Carthaginians",
+    "libelle_fr":"mort de Regulus : il est enfermé par les Carthaginois dans un tonneau garni de clous",
+    "notation":"98B(REGULUS, M.A.)68",
+    "strate":"narratives"
+  },
+  {
+    "k":148,
+    "langue":"fr",
+    "libelle_en":"Diana implores Aesculapius to revive Orion",
+    "libelle_fr":"Diane implore Esculape de ranimer Orion",
+    "notation":"94Q683",
+    "strate":"narratives"
+  },
+  {
+    "k":149,
+    "langue":"en",
+    "libelle_en":"David settles in Jerusalem",
+    "libelle_fr":"David s'établit à Jérusalem",
+    "notation":"71H513",
+    "strate":"narratives"
+  },
+  {
+    "k":150,
+    "langue":"fr",
+    "libelle_en":"God blesses Jacob, and names him Israel",
+    "libelle_fr":"Dieu bénit Jacob, et le nomme Israël",
+    "notation":"71C3255",
+    "strate":"narratives"
+  },
+  {
+    "k":151,
+    "langue":"en",
+    "libelle_en":"the plague of hail: Moses raises his rod towards the sky, and hail and fire fall to the ground",
+    "libelle_fr":"le fléau de la grêle : Moïse lève son bâton vers les cieux; de la grêle et du feu descendent sur terre",
+    "notation":"71E11727",
+    "strate":"narratives"
+  },
+  {
+    "k":152,
+    "langue":"fr",
+    "libelle_en":"the erection of the cross: Christ is nailed to the cross which lies on the ground",
+    "libelle_fr":"élévation de la croix : Jésus-Christ est cloué à la croix, qui est couchée par terre",
+    "notation":"73D55",
+    "strate":"narratives"
+  },
+  {
+    "k":153,
+    "langue":"en",
+    "libelle_en":"Ulysses departs from the island of Circe and passes through a series of dangers, which Circe had warned him about (Homer, Odyssey XII)",
+    "libelle_fr":"Ulysse quitte l'île de Circé et passe mille dangers dont il avait été averti par Circé (Homère, Odyssée XII)",
+    "notation":"94I18",
+    "strate":"narratives"
+  },
+  {
+    "k":154,
+    "langue":"fr",
+    "libelle_en":"Jupiter animating Cura's man",
+    "libelle_fr":"Jupiter animant l'homme fabriqué par Cura",
+    "notation":"91E121",
+    "strate":"narratives"
+  },
+  {
+    "k":155,
+    "langue":"en",
+    "libelle_en":"Erigone, led by the faithful dog Maera, discovers the grave of her father Icarius",
+    "libelle_fr":"Érigone découvre la tombe de son père, Icare, sous la conduite de son fidèle chien Maera",
+    "notation":"95B(ERIGONE)61",
+    "strate":"narratives"
+  },
+  {
+    "k":156,
+    "langue":"fr",
+    "libelle_en":"Adam and Eve holding (and possibly eating) the fruit",
+    "libelle_fr":"Adam et Eve tenant (éventuellement mangeant) le fruit",
+    "notation":"71A423",
+    "strate":"narratives"
+  },
+  {
+    "k":157,
+    "langue":"en",
+    "libelle_en":"the Thracian women throw Orpheus' head into the river Hebrus",
+    "libelle_fr":"les femmes de Thrace jettent la tête d'Orphée dans l'Hèbre",
+    "notation":"94O681",
+    "strate":"narratives"
+  },
+  {
+    "k":158,
+    "langue":"fr",
+    "libelle_en":"the Son of Man (Christ) before the throne of the Ancient of days",
+    "libelle_fr":"le Fils d'Homme (Christ) se tient devant le trône de l'Ancien des Jours",
+    "notation":"71P513",
+    "strate":"narratives"
+  },
+  {
+    "k":159,
+    "langue":"en",
+    "libelle_en":"disciples receiving gifts",
+    "libelle_fr":"les disciples recevant des dons",
+    "notation":"73F152",
+    "strate":"narratives"
+  },
+  {
+    "k":160,
+    "langue":"fr",
+    "libelle_en":"penitence of Shimei; he kneels before David; David forgives him",
+    "libelle_fr":"Shiméï fait pénitence; il se prosterne devant David; David lui pardonne",
+    "notation":"71H863",
+    "strate":"narratives"
+  },
+  {
+    "k":161,
+    "langue":"en",
+    "libelle_en":"Jeremiah condemning Judah's insincerity",
+    "libelle_fr":"Jérémie condamnant l'insincérité de Juda",
+    "notation":"71O7315",
+    "strate":"narratives"
+  },
+  {
+    "k":162,
+    "langue":"fr",
+    "libelle_en":"Ezekiel condemning the women that sew pillows to all armholes",
+    "libelle_fr":"Ézéchiel condamnant les femmes cousant des bandelettes aux poignets",
+    "notation":"71O97(Ez. 13:18)",
+    "strate":"narratives"
+  },
+  {
+    "k":163,
+    "langue":"en",
+    "libelle_en":"the prodigal son tends the swine and eats from their trough",
+    "libelle_fr":"le fils prodigue garde les porcs et mange de leur auge",
+    "notation":"73C8645",
+    "strate":"narratives"
+  },
+  {
+    "k":164,
+    "langue":"fr",
+    "libelle_en":"Perseus and Andromeda married by Cepheus",
+    "libelle_fr":"Persée et Andromède mariés par Céphée",
+    "notation":"94P215",
+    "strate":"narratives"
+  },
+  {
+    "k":165,
+    "langue":"en",
+    "libelle_en":"when the bridegroom arrives, all wake up and the foolish virgins ask the wise virgins oil for their lamps",
+    "libelle_fr":"quand l'époux est annoncé toutes se réveillent; les vierges folles demandent aux vierges sages de l'huile pour leurs lampes",
+    "notation":"73C8412",
+    "strate":"narratives"
+  },
+  {
+    "k":166,
+    "langue":"fr",
+    "libelle_en":"Jacob names the place Peniel",
+    "libelle_fr":"Jacob nomme l'endroit Peniël (Penuel)",
+    "notation":"71C3223",
+    "strate":"narratives"
+  },
+  {
+    "k":167,
+    "langue":"en",
+    "libelle_en":"the calling of Elisha (1 Kings 19:19-21)",
+    "libelle_fr":"la vocation d'Élisée (1 Rois 19:19-21)",
+    "notation":"71M6",
+    "strate":"narratives"
+  },
+  {
+    "k":168,
+    "langue":"fr",
+    "libelle_en":"the Ziphites betray David to Saul",
+    "libelle_fr":"les habitants de Ziph trahissent David auprès de Saül",
+    "notation":"71H2262",
+    "strate":"narratives"
+  },
+  {
+    "k":169,
+    "langue":"en",
+    "libelle_en":"a hundred men are fed with twenty loaves of bread: Elisha receives barley bread of the first-fruits and a sack of corn which he multiplies to feed a hundred men",
+    "libelle_fr":"cent personnes sont nourries avec vingt pains : Élisée reçoit du pain de prémices : vingt pains d'orge et un sac de blé nouveau, qu'il multiplie si bien que cent personnes en sont nourries",
+    "notation":"71N15",
+    "strate":"narratives"
+  },
+  {
+    "k":170,
+    "langue":"fr",
+    "libelle_en":"Jason ploughs all day",
+    "libelle_fr":"Jason laboure toute la journée",
+    "notation":"94A441",
+    "strate":"narratives"
+  },
+  {
+    "k":171,
+    "langue":"en",
+    "libelle_en":"Inquiry, Investigation; 'Investigatione' (Ripa)",
+    "libelle_fr":"Enquête, Investigation; 'Investigatione' (Ripa)",
+    "notation":"52EE11",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":172,
+    "langue":"fr",
+    "libelle_en":"December; 'Decembre' (Ripa)",
+    "libelle_fr":"décembre; 'Decembre' (Ripa)",
+    "notation":"23I43",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":173,
+    "langue":"en",
+    "libelle_en":"Abundance; 'Abondanza', 'Abondanza maritima' (Ripa)",
+    "libelle_fr":"Abondance; 'Abondanza', 'Abondanza maritima' (Ripa)",
+    "notation":"51H42",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":174,
+    "langue":"fr",
+    "libelle_en":"Rest; 'Quiete' (Ripa)",
+    "libelle_fr":"Repos; 'Quiete' (Ripa)",
+    "notation":"54A46",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":175,
+    "langue":"en",
+    "libelle_en":"Youth, Adolescence, 'Iuventus'; 'Adolescenza', 'Gioventù' (Ripa)",
+    "libelle_fr":"Jeune Homme, Adolescence, 'Iuventus'; 'Adolescenza', 'Gioventù' (Ripa)",
+    "notation":"31D120",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":176,
+    "langue":"fr",
+    "libelle_en":"Hierarchical Order (opposing concepts)",
+    "libelle_fr":"Ordre Hiérarchique (concepts opposés)",
+    "notation":"51EE",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":177,
+    "langue":"en",
+    "libelle_en":"Guilelessness, Artlessness, Openness, Ingenuousness",
+    "libelle_fr":"Ingénuité, Simplicité, Franchise, Candeur",
+    "notation":"57A6131",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":178,
+    "langue":"fr",
+    "libelle_en":"Newness",
+    "libelle_fr":"Nouveauté, État Neuf",
+    "notation":"51F51",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":179,
+    "langue":"en",
+    "libelle_en":"metaphysics, 'Metaphysica'; 'Metafisica' (Ripa)",
+    "libelle_fr":"métaphysique, 'Metaphysica'; 'Metafisica' (Ripa)",
+    "notation":"49C211",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":180,
+    "langue":"fr",
+    "libelle_en":"Credulity",
+    "libelle_fr":"Crédulité",
+    "notation":"52B21",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":181,
+    "langue":"en",
+    "libelle_en":"Partiality; 'Partialità' (Ripa)",
+    "libelle_fr":"Partialité; 'Partialità' (Ripa)",
+    "notation":"59CC22",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":182,
+    "langue":"fr",
+    "libelle_en":"Indispensability",
+    "libelle_fr":"Indispensabilité",
+    "notation":"54B2",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":183,
+    "langue":"en",
+    "libelle_en":"Betrayal",
+    "libelle_fr":"Trahison",
+    "notation":"57AA6142",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":184,
+    "langue":"fr",
+    "libelle_en":"Reaction",
+    "libelle_fr":"Réaction",
+    "notation":"51K5",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":185,
+    "langue":"en",
+    "libelle_en":"personification of the morning, 'Aurora'; 'Aurora' (Ripa)",
+    "libelle_fr":"personnification du matin, 'Aurora'; 'Aurora' (Ripa)",
+    "notation":"23R110",
+    "strate":"genres_allegories"
+  },
+  {
+    "k":186,
+    "langue":"fr",
+    "libelle_en":"symbols of Mary from litanies: Pulchra ut luna",
+    "libelle_fr":"symboles des litanies de Marie: Pulchra ut luna",
+    "notation":"11F111(PULCHRA UT LUNA)",
+    "strate":"attributs"
+  },
+  {
+    "k":187,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: tympanum",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: tympan",
+    "notation":"11Q7121(TYMPANUM)",
+    "strate":"attributs"
+  },
+  {
+    "k":188,
+    "langue":"fr",
+    "libelle_en":"parts of machines: mill-stone",
+    "libelle_fr":"parties de machines : meule",
+    "notation":"47D7(MILL-STONE)",
+    "strate":"attributs"
+  },
+  {
+    "k":189,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: chapel - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: chapelle - QQ - petite église, chapelle",
+    "notation":"11QQ7121(CHAPEL)",
+    "strate":"attributs"
+  },
+  {
+    "k":190,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: porch",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: porche",
+    "notation":"11Q7121(PORCH)",
+    "strate":"attributs"
+  },
+  {
+    "k":191,
+    "langue":"en",
+    "libelle_en":"parts of the face: nose",
+    "libelle_fr":"partie du visage : nez",
+    "notation":"31A22111(NOSE)",
+    "strate":"attributs"
+  },
+  {
+    "k":192,
+    "langue":"fr",
+    "libelle_en":"symbols of Mary from litanies: Stella matutina",
+    "libelle_fr":"symboles des litanies de Marie: Stella matutina",
+    "notation":"11F111(STELLA MATUTINA)",
+    "strate":"attributs"
+  },
+  {
+    "k":193,
+    "langue":"en",
+    "libelle_en":"symbols of Mary from litanies: Hortus conclusus",
+    "libelle_fr":"symboles des litanies de Marie: Hortus conclusus",
+    "notation":"11F111(HORTUS CONCLUSUS)",
+    "strate":"attributs"
+  },
+  {
+    "k":194,
+    "langue":"fr",
+    "libelle_en":"parts of ship's exterior: bow",
+    "libelle_fr":"partie de l'extérieur du navire : proue",
+    "notation":"46C215(BOW)",
+    "strate":"attributs"
+  },
+  {
+    "k":195,
+    "langue":"en",
+    "libelle_en":"attributes of Pandora: box",
+    "libelle_fr":"attributs de Pandore : boîte",
+    "notation":"91E68(BOX)",
+    "strate":"attributs"
+  },
+  {
+    "k":196,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: transept - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: transept - QQ - petite église, chapelle",
+    "notation":"11QQ7121(TRANSEPT)",
+    "strate":"attributs"
+  },
+  {
+    "k":197,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: spire",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: flèche",
+    "notation":"11Q7121(SPIRE)",
+    "strate":"attributs"
+  },
+  {
+    "k":198,
+    "langue":"fr",
+    "libelle_en":"parts of ship's exterior: bow - CC - more than one ship",
+    "libelle_fr":"partie de l'extérieur du navire : proue - CC - plus d'un navire",
+    "notation":"46CC215(BOW)",
+    "strate":"attributs"
+  },
+  {
+    "k":199,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: west façade - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: façade ouest - QQ - petite église, chapelle",
+    "notation":"11QQ7121(WEST FACADE)",
+    "strate":"attributs"
+  },
+  {
+    "k":200,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: tympanum - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: tympan - QQ - petite église, chapelle",
+    "notation":"11QQ7121(TYMPANUM)",
+    "strate":"attributs"
+  }
+]

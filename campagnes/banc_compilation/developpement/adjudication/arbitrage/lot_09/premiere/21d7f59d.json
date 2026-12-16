@@ -1,0 +1,133 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21d7f59d",
+  "notation": "31AA4512",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "animals with human head",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre des animaux et une tête"
+    },
+    {
+     "source": "parent",
+     "citation": "« animals with human head »",
+     "notation": "31A4512"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA451",
+   "mots": "monsters ~ animals in general (of undetermined kind)",
+   "description": "les monstres, animaux d'espèce indéterminée, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des animaux à tête humaine, figure humaine féminine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animals"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:head",
+      "marque": "non_distinctif",
+      "mots": "head"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:human",
+      "marque": "non_distinctif",
+      "mots": "human head"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "with"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:figure",
+      "marque": "non_distinctif",
+      "mots": "figure"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "marque": "non_distinctif",
+      "mots": "female"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:human",
+      "marque": "non_distinctif",
+      "mots": "human figure"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(a), animal), type(v(h), head), propriete(v(h), human), relation(v(a), with, v(h)), type(v(a), figure), propriete(v(a), female), propriete(v(a), human)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des animaux à tête humaine, et une figure féminine distincte d'eux",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« monsters ~ animals in general (of undetermined kind) - AA - female human figure » : le parent qualifié fait du monstre lui-même la figure féminine (4.10)",
+     "notation": "31AA451"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« monsters with animal head - AA - female human figure » : la qualification porte sur le monstre",
+     "notation": "31AA4511"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées : la base vient de 31A4512, la qualification de 31AA451, qui la rattache au monstre lui-même (4.10) : un seul référent. Rien n'est une différence (deux parents, § 6). « with » : D3 ; la tête est une relation lex:with. « female human figure » se décompose : l'autre langue dit « figure féminine » en deux mots (5.2). Le pluriel de gabarit « animals » garde la sorte entite."
+}

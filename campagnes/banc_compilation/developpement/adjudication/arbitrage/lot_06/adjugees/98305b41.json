@@ -1,0 +1,145 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "98305b41",
+    "notation": "71L122",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Abijah's war",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : déclencheur D4 à la lettre du 2.1 ; la tête « war » est un nom d'action, dont Abiam est l'agent (5.6)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "la tête est un nom d'action : pas de relation de possession dans Φ"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Abijah's war against Jeroboam",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« war » : un nom d'action à deux participants figures, Abiam et Jéroboam (« against »)"
+        },
+        {
+          "source": "enfants",
+          "notation": "71L1222",
+          "citation": "« Abijah defeats Jeroboam » : les deux rois s'affrontent"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71L12",
+      "mots": "son of Rehoboam, king of Judah",
+      "description": "Abiam, fils de Roboam, roi de Juda : le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la guerre que mène Abiam contre Jéroboam, roi d'Israël",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ABIJAH",
+            "marque": "non_distinctif",
+            "mots": "Abijah"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:war",
+            "marque": "difference",
+            "mots": "war"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Abijah's"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JEROBOAM",
+            "marque": "difference",
+            "mots": "Jeroboam"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "against"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ISRAEL",
+            "marque": "difference",
+            "mots": "Israel"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:of",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "against"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ABIJAH']), evenement(v(e), war), role(v(e), agent, v(a)), nom(v(j), ['JEROBOAM']), role(v(e), patient, v(j)), nom(v(i), ['ISRAEL']), relation(v(j), of, v(i)), distincts(v(a), v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Le « 's » est un D4 de la liste fermée (2.1), relevé à la lettre ; devant un nom d'action, il ne donne pas de possession : Abiam est l'agent de la guerre (5.6 ; règle A6-1). L'adversaire (« against ») est patient (R-14). « of Israel » : lieu, relation lex:of, sans construction (3.7). Le D2 va du premier participant au dernier, Jéroboam (2.2). Abiam est dans le parent et la sœur unique : non distinctif."
+}

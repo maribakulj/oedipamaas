@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b0c1d229",
+  "notation": "71H751",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Bathsheba bears David a son",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « bears » : Bathsheba (agent), David (destinataire) et le fils : des figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bethsabée enfante un fils pour David",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Bathsheba",
+      "sorte": "individu",
+      "nom": "BATHSHEBA"
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "bears",
+      "predicat": "lex:bear"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "Bathsheba bears",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "David",
+      "sorte": "individu",
+      "nom": "DAVID"
+     },
+     {
+      "nature": "role",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "bears David",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e4"
+     },
+     {
+      "nature": "referent",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "son",
+      "sorte": "individu",
+      "type": "lex:son"
+     },
+     {
+      "nature": "role",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "David a son",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e6"
+     },
+     {
+      "nature": "distincts",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "Bathsheba bears David a son",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "nature": "distincts",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "Bathsheba bears David a son",
+      "entre": [
+       "e1",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BATHSHEBA']), evenement(v(e1), bear), role(v(e1), agent, v(x1)), nom(v(x2), ['DAVID']), role(v(e1), destinataire, v(x2)), type(v(x3), son), role(v(e1), patient, v(x3)), distincts(v(x1), v(x2)), distincts(v(x1), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2. « bears David a son » : bénéficiaire David, écrit destinataire (le langage n'a pas de bénéficiaire : choix) ; le fils : patient (choix). Bathsheba et David sont dans le parent (« marriage of David and Bathsheba ») ; aucune sœur : seul le parent compte."
+}

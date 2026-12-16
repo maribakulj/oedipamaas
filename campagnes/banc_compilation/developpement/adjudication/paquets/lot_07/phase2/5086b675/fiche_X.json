@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5086b675",
+  "notation": "46C5134",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "voyageur(s) attaqué(s) par un/des bandit(s), voleur(s)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "participe passif « attaqué(s) par » : voyageur (patient) et bandit (agent), deux figures"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« traveller(s) attacked by robber(s) »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "bandit(s), voleur(s)",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« robber(s) » : un seul terme pour les deux (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46C513",
+   "mots": "'en route', voyageur en cours de route",
+   "description": "le voyageur en route"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des voyageurs attaqués par des bandits (ou voleurs)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:voyageur",
+      "marque": "non_distinctif",
+      "mots": "voyageur(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:attaquer",
+      "marque": "difference",
+      "mots": "attaqué(s)"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "voyageur(s) attaqué(s)"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:bandit",
+        "lex:voleur"
+       ]
+      },
+      "marque": "difference",
+      "mots": "bandit(s), voleur(s)"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "par un/des bandit(s), voleur(s)"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "voyageur(s) attaqué(s) par un/des bandit(s), voleur(s)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(v), voyageur), evenement(v(e), attaquer), role(v(e), patient, v(v)), ou([type(v(b), bandit), type(v(b), voleur)]), role(v(e), agent, v(b)), distincts(v(v), v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Passif : l'agresseur est l'agent. « un/des » (barre oblique entre déterminants) et « (s) » : marques du nombre, pas de construction. « bandit(s), voleur(s) » : synonymes, l'anglais n'a qu'un terme (3.2). Le voyageur est dans le parent : non distinctif."
+}

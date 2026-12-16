@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0940f365",
+  "notation": "47H521",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "47H52",
+   "mots": "imprimer les tissus",
+   "description": "la rubrique de l'impression des tissus"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une peinture sur tissu",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:peinture",
+      "marque": "difference",
+      "mots": "peinture"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tissu",
+      "marque": "non_distinctif",
+      "mots": "tissu"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "sur"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), peinture), type(v(t), tissu), relation(v(e), sur, v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « peinture » nom d'action (le mot-clé est « peinture »), « sur tissu » cadre de lieu sans verbe : relation lex:sur vers le tissu (5.6). Le tissu est dans le parent : non distinctif. Pas de sœurs."
+}

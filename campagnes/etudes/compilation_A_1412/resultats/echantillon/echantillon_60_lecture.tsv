@@ -1,0 +1,61 @@
+id	categorie	note
+E01	P	nombre « two » perdu (disciples lu comme un seul type) ; le reste est lu
+E02	A	gabarit : le texte « fable of the Raven and the Scorpion » n'est pas lu ; la requête est type 'raven and scorpion' + type fable (nom de l'animal collé en un seul type)
+E03	P	« musical » (ADJ) absent de la requête : segment écarté sans raison
+E04	P	gabarit : citation biblique non lue, seul le nom de gabarit compte
+E05	P	gabarit : texte après le nom ignoré (Dioscuri, apothéose perdus)
+E06	F	nombre « one person » : perte négligeable
+E07	F	union de deux synonymes/quasi-synonymes : lecture conforme à la convention documentée
+E08	P	références bibliques numériques perdues (NUM)
+E09	P	gabarit : texte ignoré
+E10	C	individu : biographie réduite à la compatibilité par conception (FONDEMENTS)
+E11	P	exclusion « (not in biblical context) » retirée sans trace
+E12	C	récit : le texte après « (story of) » réduit par conception
+E13	F	« weaving with pattern » : relation de moyen lue
+E14	A	« Lachesis, usually with spindle » lu comme union ou(Lachesis, spindle) alors que c'est une apposition/attribut
+E15	P	gabarit : texte ignoré
+E16	F	possessif « Samson's birth » lu par nmod
+E17	A	« Enoch, son of Cain » lu comme union (virgule en classe)
+E18	P	gabarit : texte ignoré
+E19	P	gabarit : texte ignoré
+E20	C	individu : attributs possibles non lus par conception (partie « possible attributes »)
+E21	P	exclusion retirée sans trace
+E22	F	scène lue correctement
+E23	C	récit par conception
+E24	C	récit par conception
+E25	P	gabarit : texte ignoré
+E26	P	gabarit : texte ignoré
+E27	P	gabarit : texte ignoré (citation biblique, négation « non-biblical » non lue)
+E28	P	gabarit : texte ignoré
+E29	P	gabarit : texte ignoré
+E30	P	gabarit : texte ignoré
+E31	P	gabarit : partie de gabarit après le nom ignorée
+E32	A	genre : union de tous les mots du libellé (représentation symbolique / esprit) au lieu d'une catégorie
+E33	A	« Samson et la mâchoire d'âne » lu comme union
+E34	A	individu : le texte du libellé est perdu, seul le nom THE NETHERLANDS reste
+E35	A	« le souverain et ses sujets » lu comme union
+E36	A	« enseigne » lu comme lemme verbal « enseigner » (type(enseigner))
+E37	F	« avec Marie » lu
+E38	P	adverbe « allégoriquement » perdu
+E39	F	union de synonymes, convention documentée
+E40	C	individu par conception
+E41	F	union de synonymes
+E42	F	union de synonymes
+E43	F	gabarit sans texte propre : fidèle
+E44	C	individu par conception
+E45	F	union de deux désignations du même lieu : convention documentée
+E46	C	récit par conception
+E47	P	qualificatif « (en général) » retiré sans trace (perte mineure)
+E48	F	union de deux disciplines (« et » en classe = union, documenté)
+E49	F	relative lue
+E50	F	lue correctement
+E51	D	union de variantes ; douteux entre alternative et coordination
+E52	F	union de deux référents
+E53	A	synonymes « thé, goûter » lus comme conjonction type + propriété
+E54	F	lue correctement
+E55	P	gabarit : texte ignoré, un seul type
+E56	A	genre : union de mots du libellé, sens perdu
+E57	A	« en transe ou en extase ayant une vision » : alternative lue comme conjonction
+E58	C	individu par conception
+E59	F	union de synonymes
+E60	D	« etc. » : douteux

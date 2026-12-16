@@ -1,0 +1,106 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "73ed61b9", "notation": "71C3183", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Laban tond ses brebis",
+      "indices": [{"source": "libelle", "citation": "« tond » : un verbe dont deux participants sont des figures (Laban, et les brebis, des animaux) (D2)"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["possession_parente"],
+      "etendue": "ses brebis",
+      "indices": [{"source": "libelle", "citation": "le possessif « ses » a pour antécédent Laban"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": ["coordination_entites"],
+      "etendue": "Jacob et ses femmes",
+      "precisions": {"coordination_entites": ["copresence"]},
+      "indices": [{"source": "libelle", "citation": "un nom propre et un groupe nominal coordonnés, sujets d'un verbe commun : coprésence (3.4, 3.3)"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Jacob et ses femmes préparent le départ",
+      "indices": [{"source": "libelle", "citation": "« préparent » : un verbe dont deux figures (Jacob, ses femmes) sont les participants (D2, 3.4)"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": ["possession_parente"],
+      "etendue": "ses femmes",
+      "indices": [{"source": "libelle", "citation": "le possessif « ses » a pour antécédent Jacob"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c6",
+      "fonctions": ["possession_parente"],
+      "etendue": "les idoles de son père",
+      "indices": [{"source": "libelle", "citation": "« de » suivi d'une figure (« son père ») après « idoles », qui n'est pas un nom d'action (D4)"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c7",
+      "fonctions": ["possession_parente"],
+      "etendue": "son père",
+      "indices": [{"source": "libelle", "citation": "le possessif « son » a pour antécédent Rachel ; un nom de parenté"}],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "pendant que Laban tond ses brebis, Jacob et ses femmes préparent le départ ; Rachel vole les idoles de son père",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "LABAN", "marque": "non_distinctif", "mots": "Laban"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:tondre", "marque": "difference", "mots": "tond"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Laban tond"},
+          {"id": "e4", "nature": "referent", "sorte": "entite", "type": "lex:brebis", "marque": "difference", "mots": "brebis"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "patient", "participant": "e4", "marque": "difference", "mots": "tond ses brebis"},
+          {"id": "e6", "nature": "relation", "de": "e4", "relation": "lex:de", "vers": "e1", "marque": "difference", "mots": "ses"},
+          {"id": "e7", "nature": "distincts", "entre": ["e1", "e4"], "marque": "difference", "mots": "ses"},
+          {"id": "e8", "nature": "referent", "sorte": "individu", "nom": "JACOB", "marque": "non_distinctif", "mots": "Jacob"},
+          {"id": "e9", "nature": "referent", "sorte": "entite", "type": "lex:femme", "marque": "difference", "mots": "femmes"},
+          {"id": "e10", "nature": "relation", "de": "e9", "relation": "lex:de", "vers": "e8", "marque": "difference", "mots": "ses"},
+          {"id": "e11", "nature": "distincts", "entre": ["e8", "e9"], "marque": "difference", "mots": "et"},
+          {"id": "e12", "nature": "evenement", "predicat": "lex:préparer", "marque": "difference", "mots": "préparent"},
+          {"id": "e13", "nature": "role", "evenement": "e12", "role": "agent", "participant": "e8", "marque": "difference", "mots": "Jacob"},
+          {"id": "e14", "nature": "role", "evenement": "e12", "role": "agent", "participant": "e9", "marque": "difference", "mots": "ses femmes"},
+          {"id": "e15", "nature": "referent", "sorte": "concept", "type": "lex:départ", "marque": "non_distinctif", "mots": "départ"},
+          {"id": "e16", "nature": "role", "evenement": "e12", "role": "patient", "participant": "e15", "marque": "difference", "mots": "préparent le départ"},
+          {"id": "e17", "nature": "relation", "de": "e12", "relation": "lex:pendant_que", "vers": "e2", "marque": "difference", "mots": "pendant que"},
+          {"id": "e18", "nature": "referent", "sorte": "individu", "nom": "RACHEL", "marque": "difference", "mots": "Rachel"},
+          {"id": "e19", "nature": "evenement", "predicat": "lex:voler", "marque": "difference", "mots": "vole"},
+          {"id": "e20", "nature": "role", "evenement": "e19", "role": "agent", "participant": "e18", "marque": "difference", "mots": "Rachel vole"},
+          {"id": "e21", "nature": "referent", "sorte": "entite", "type": "lex:idole", "marque": "difference", "mots": "idoles"},
+          {"id": "e22", "nature": "role", "evenement": "e19", "role": "patient", "participant": "e21", "marque": "difference", "mots": "vole les idoles"},
+          {"id": "e23", "nature": "referent", "sorte": "individu", "type": "lex:père", "marque": "difference", "mots": "père"},
+          {"id": "e24", "nature": "relation", "de": "e21", "relation": "lex:de", "vers": "e23", "marque": "difference", "mots": "de"},
+          {"id": "e25", "nature": "distincts", "entre": ["e21", "e23"], "marque": "difference", "mots": "de"},
+          {"id": "e26", "nature": "relation", "de": "e23", "relation": "lex:de", "vers": "e18", "marque": "difference", "mots": "son"},
+          {"id": "e27", "nature": "distincts", "entre": ["e18", "e23"], "marque": "difference", "mots": "son"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(l), ['LABAN']), evenement(v(t), tondre), role(v(t), agent, v(l)), type(v(b), brebis), role(v(t), patient, v(b)), relation(v(b), de, v(l)), distincts(v(l), v(b)), nom(v(j), ['JACOB']), type(v(f), femme), relation(v(f), de, v(j)), distincts(v(j), v(f)), evenement(v(p), 'préparer'), role(v(p), agent, v(j)), role(v(p), agent, v(f)), type(v(d), 'départ'), role(v(p), patient, v(d)), relation(v(p), pendant_que, v(t)), nom(v(r), ['RACHEL']), evenement(v(v), voler), role(v(v), agent, v(r)), type(v(i), idole), role(v(v), patient, v(i)), type(v(q), 'père'), relation(v(i), de, v(q)), distincts(v(i), v(q)), relation(v(q), de, v(r)), distincts(v(r), v(q))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D2 (tondre : Laban et ses brebis, des animaux ; préparer : Jacob et ses femmes), un D1 de coprésence (verbe commun, 3.4), quatre D4. Je ne relève pas de D1 pour le « ; » ni la virgule : ils séparent des propositions, non des termes de même nature (noms, verbes, adjectifs). « pendant que » : relation entre les deux événements. Le père n'est pas identifié à Laban : le libellé ne le dit pas (5.8). Le départ, non figuré (concept), est impliqué par le parent « Jacob quitte Laban », comme Jacob et Laban."
+}

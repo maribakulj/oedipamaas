@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69988e27",
+  "notation": "92L71",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "centaures (en général)",
+   "precisions_en_alternative": {
+    "residuel": [
+     "en_general",
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (en général) » : marque de la classe générale (4.5, règle de la version 1)"
+    },
+    {
+     "source": "parent",
+     "notation": "92L7",
+     "citation": "« centaures » : le parent est la classe elle-même"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les centaures, pris comme classe générale",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "en_general"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "centaures",
+      "sorte": "entite",
+      "type": "lex:centaure"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x1), centaure)"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les centaures, sauf ceux que la sœur 92L72 couvre (centaures individuellement identifiés)",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "autres"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "centaures",
+      "sorte": "entite",
+      "type": "lex:centaure"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "(en général)",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L72 (centaures qui peuvent être identifiés)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "la négation, ou ce que ne couvrent pas les sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Lecture générale par défaut (4.5). La sœur 92L72 « centaures qui peuvent être identifiés » suggère la lecture résiduelle, mais ne l'impose pas et aucune source n'exclut la générale (les enfants parlent des centaures en général) : les deux gardées. La différence est dans le « sauf »."
+}

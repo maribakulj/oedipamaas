@@ -1,0 +1,198 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6df6ea08",
+  "notation": "11S714",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "freedom, 'Libertas' ~ one of the seven gifts of the body",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body » : le « ~ » ramène à l'ensemble des sept dons",
+     "notation": "11S71"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body » : même gabarit",
+     "notation": "11S711"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "freedom, 'Libertas'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« liberté, 'Libertas' » : mêmes deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Libertas » et « freedom » : les deux termes sont mots-clés ; aucun synonyme montré (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven gifts",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the seven gifts » : l'image montre un seul don, jamais sept : cardinalité figurée exclue"
+    },
+    {
+     "source": "soeurs",
+     "citation": "six sœurs, une par don : « beauty », « agility », etc. : l'ensemble est nommé, non figuré en entier",
+     "notation": "11S711"
+    },
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body » : un ensemble nommé",
+     "notation": "11S71"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la liberté (Libertas), traitée comme l'un des sept dons du corps",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:freedom",
+        "lex:libertas"
+       ]
+      },
+      "marque": "difference",
+      "mots": "freedom, 'Libertas'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:gift",
+      "marque": "non_distinctif",
+      "mots": "gifts"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:body",
+      "marque": "non_distinctif",
+      "mots": "body"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:one_of",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "one of"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien « au sujet de » entre la figure et l'ensemble des dons du corps"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "sept dons figurés ensemble",
+   "point_structurel": "portee",
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of the seven » : un seul don est figuré"
+    },
+    {
+     "source": "soeurs",
+     "citation": "chaque sœur est un don à elle seule",
+     "notation": "11S711"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« 'Libertas' » entre guillemets est un nom de personnification ; je l'écris comme type lex:libertas dans l'union avec « freedom », car un nom ne peut entrer dans une union de types : doute. Le numéral est l'épithète d'un ensemble nommé (4.6) : pas d'élément nombre. « one of » : relation lex:one_of, choix non réglé."
+}

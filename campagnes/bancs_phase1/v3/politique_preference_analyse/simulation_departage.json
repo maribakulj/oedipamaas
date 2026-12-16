@@ -1,0 +1,1199 @@
+[
+ {
+  "id": "co-014",
+  "n": "base",
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_2",
+    "w": "ange",
+    "hist": "109197660",
+    "mini": "109538915",
+    "groupe": [
+     "109197660",
+     "109538915",
+     "109793717",
+     "110546850"
+    ],
+    "choix": "109538915",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_20",
+    "w": "tombe",
+    "hist": "103455033",
+    "mini": "102921884",
+    "groupe": [
+     "103455033"
+    ],
+    "choix": "103455033",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_3_10",
+    "w": "veiller",
+    "hist": "202128653",
+    "mini": "202455407",
+    "groupe": [
+     "202128653",
+     "202455407"
+    ],
+    "choix": "202455407",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 2,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_6",
+    "w": "ange",
+    "hist": "109197660",
+    "mini": "109538915",
+    "groupe": [
+     "109197660",
+     "109538915",
+     "109793717",
+     "110546850"
+    ],
+    "choix": "109538915",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_20",
+    "w": "tombe",
+    "hist": "103455033",
+    "mini": "102921884",
+    "groupe": [
+     "103455033"
+    ],
+    "choix": "103455033",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_3_18",
+    "w": "veiller",
+    "hist": "202128653",
+    "mini": "202455407",
+    "groupe": [
+     "202128653",
+     "202455407"
+    ],
+    "choix": "202455407",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 3,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_28",
+    "w": "ange",
+    "hist": "109197660",
+    "mini": "109538915",
+    "groupe": [
+     "109197660",
+     "109538915",
+     "109793717",
+     "110546850"
+    ],
+    "choix": "109538915",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_33",
+    "w": "tombe",
+    "hist": "103455033",
+    "mini": "102921884",
+    "groupe": [
+     "103455033"
+    ],
+    "choix": "103455033",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_2_30",
+    "w": "veiller",
+    "hist": "202128653",
+    "mini": "202455407",
+    "groupe": [
+     "202128653",
+     "202455407"
+    ],
+    "choix": "202455407",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 4,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_2",
+    "w": "ange",
+    "hist": "109197660",
+    "mini": "109538915",
+    "groupe": [
+     "109197660",
+     "109538915",
+     "109793717",
+     "110546850"
+    ],
+    "choix": "109538915",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_20",
+    "w": "tombe",
+    "hist": "103455033",
+    "mini": "102921884",
+    "groupe": [
+     "103455033"
+    ],
+    "choix": "103455033",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_3_10",
+    "w": "veiller",
+    "hist": "202128653",
+    "mini": "202455407",
+    "groupe": [
+     "202128653",
+     "202455407"
+    ],
+    "choix": "202455407",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "co-014",
+  "n": 5,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_2",
+    "w": "ange",
+    "hist": "109197660",
+    "mini": "109538915",
+    "groupe": [
+     "109197660",
+     "109538915",
+     "109793717",
+     "110546850"
+    ],
+    "choix": "109538915",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_26",
+    "w": "tombe",
+    "hist": "103455033",
+    "mini": "102921884",
+    "groupe": [
+     "103455033"
+    ],
+    "choix": "103455033",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_3_10",
+    "w": "veiller",
+    "hist": "202128653",
+    "mini": "202455407",
+    "groupe": [
+     "202128653",
+     "202455407"
+    ],
+    "choix": "202455407",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "dc-022",
+  "n": 1,
+  "mini_tous_plausibles": false,
+  "occurrences": [
+   {
+    "o": "e_2_7",
+    "w": "homme",
+    "hist": "109871364",
+    "mini": "109871364",
+    "groupe": [
+     "109871364"
+    ],
+    "choix": "109871364",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_11",
+    "w": "pomme",
+    "hist": "107739125",
+    "mini": "107739125",
+    "groupe": [
+     "107739125",
+     "112633994"
+    ],
+    "choix": "107739125",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_2_15",
+    "w": "fille",
+    "hist": "109992837",
+    "mini": "109992837",
+    "groupe": [
+     "109992837",
+     "110084295",
+     "110129825",
+     "110130447",
+     "110130686"
+    ],
+    "choix": "109992837",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_2_9",
+    "w": "donner",
+    "hist": "200108604",
+    "mini": "202296153",
+    "groupe": [
+     "200108604",
+     "200108747",
+     "200341184",
+     "200673571",
+     "200732224",
+     "200748616",
+     "200748972",
+     "200771806",
+     "200878876",
+     "200944247",
+     "201060317",
+     "201060494",
+     "201060746",
+     "201069638",
+     "201175810",
+     "201449796",
+     "201629000",
+     "201629403",
+     "201647672",
+     "201716112",
+     "201716283",
+     "201733477",
+     "201848465",
+     "202199590",
+     "202200498",
+     "202200686",
+     "202230772",
+     "202235842",
+     "202296153",
+     "202308741",
+     "202309165",
+     "202309374",
+     "202316868",
+     "202317094",
+     "202339171",
+     "202343595",
+     "202358034",
+     "202359553",
+     "202562901",
+     "202564052"
+    ],
+    "choix": "202296153",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "ep-002",
+  "n": 2,
+  "mini_tous_plausibles": false,
+  "occurrences": [
+   {
+    "o": "e_2_9",
+    "w": "voilier",
+    "hist": "104128837",
+    "mini": "104128499",
+    "groupe": [
+     "104128837"
+    ],
+    "choix": "104128837",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_2_6",
+    "w": "foudre",
+    "hist": "107412993",
+    "mini": "111475279",
+    "groupe": [
+     "107412993",
+     "111475279"
+    ],
+    "choix": "111475279",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_2_7",
+    "w": "frapper",
+    "hist": "201123887",
+    "mini": "202286687",
+    "groupe": [
+     "201123887",
+     "201209135",
+     "201209426",
+     "201639105",
+     "202104161",
+     "202108791",
+     "202286687"
+    ],
+    "choix": "202286687",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "ep-002",
+  "n": 5,
+  "mini_tous_plausibles": false,
+  "occurrences": [
+   {
+    "o": "e_2_14",
+    "w": "voilier",
+    "hist": "104128837",
+    "mini": "104128499",
+    "groupe": [
+     "104128837"
+    ],
+    "choix": "104128837",
+    "classe_choix": "plausible",
+    "base": "seul",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_2_18",
+    "w": "foudre",
+    "hist": "107412993",
+    "mini": "111475279",
+    "groupe": [
+     "107412993",
+     "111475279"
+    ],
+    "choix": "111475279",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_2_15",
+    "w": "frapper",
+    "hist": "201123887",
+    "mini": "202286687",
+    "groupe": [
+     "201123887",
+     "201209135",
+     "201209426",
+     "201639105",
+     "202104161",
+     "202108791",
+     "202286687"
+    ],
+    "choix": "202286687",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "ep-018",
+  "n": 1,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_11",
+    "w": "sacrifice",
+    "hist": "100130846",
+    "mini": "100205891",
+    "groupe": [
+     "100130846",
+     "100205891",
+     "100227595",
+     "107340895",
+     "113328073"
+    ],
+    "choix": "100205891",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "v_3_9",
+    "w": "offrir",
+    "hist": "200706557",
+    "mini": "202296726",
+    "groupe": [
+     "200706557",
+     "200879764",
+     "202157361",
+     "202296726",
+     "202297142",
+     "202297409",
+     "202297742",
+     "202297948",
+     "202298632",
+     "202425112",
+     "202613487"
+    ],
+    "choix": "202296726",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "v_2_7",
+    "w": "tuer",
+    "hist": "202482425",
+    "mini": "202482425",
+    "groupe": [
+     "202482425"
+    ],
+    "choix": "202482425",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   }
+  ]
+ },
+ {
+  "id": "ee-014",
+  "n": 1,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_9",
+    "w": "maçon",
+    "hist": "110111144",
+    "mini": "110297531",
+    "groupe": [
+     "110111144",
+     "110297531",
+     "111162915",
+     "111163041",
+     "111163160"
+    ],
+    "choix": "110297531",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_3",
+    "w": "tour",
+    "hist": "104460130",
+    "mini": "104460130",
+    "groupe": [
+     "104460130",
+     "104495843",
+     "113900422"
+    ],
+    "choix": "104460130",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_2_5",
+    "w": "bâtir",
+    "hist": "200226882",
+    "mini": "201654628",
+    "groupe": [
+     "200226882",
+     "200252990",
+     "200253277",
+     "200447158",
+     "200637115",
+     "201654628",
+     "201655505",
+     "201685601",
+     "201739099",
+     "202443424"
+    ],
+    "choix": "201654628",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": "base",
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_8",
+    "w": "dame",
+    "hist": "109989290",
+    "mini": "110243137",
+    "groupe": [
+     "109989290",
+     "110242791",
+     "110243137"
+    ],
+    "choix": "110243137",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_3_11",
+    "w": "bague",
+    "hist": "102785191",
+    "mini": "104981658",
+    "groupe": [
+     "102785191",
+     "103533972",
+     "104092609",
+     "104092959",
+     "104981658",
+     "107391863",
+     "108244062",
+     "109246883",
+     "113875392"
+    ],
+    "choix": "104981658",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_2",
+    "w": "chevalier",
+    "hist": "103624767",
+    "mini": "110238375",
+    "groupe": [
+     "103624767",
+     "110238375"
+    ],
+    "choix": "110238375",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_3_9",
+    "w": "remettre",
+    "hist": "202000133",
+    "mini": "202230772",
+    "groupe": [
+     "202000133",
+     "202230772"
+    ],
+    "choix": "202230772",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 1,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_17",
+    "w": "dame",
+    "hist": "109989290",
+    "mini": "110243137",
+    "groupe": [
+     "109989290",
+     "110242791",
+     "110243137"
+    ],
+    "choix": "110243137",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_2_21",
+    "w": "bague",
+    "hist": "102785191",
+    "mini": "104981658",
+    "groupe": [
+     "102785191",
+     "103533972",
+     "104092609",
+     "104092959",
+     "104981658",
+     "107391863",
+     "108244062",
+     "109246883",
+     "113875392"
+    ],
+    "choix": "104981658",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_2",
+    "w": "chevalier",
+    "hist": "103624767",
+    "mini": "110238375",
+    "groupe": [
+     "103624767",
+     "110238375"
+    ],
+    "choix": "110238375",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_2_19",
+    "w": "remettre",
+    "hist": "202000133",
+    "mini": "202230772",
+    "groupe": [
+     "202000133",
+     "202230772"
+    ],
+    "choix": "202230772",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 2,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_18",
+    "w": "dame",
+    "hist": "109989290",
+    "mini": "110243137",
+    "groupe": [
+     "109989290",
+     "110242791",
+     "110243137"
+    ],
+    "choix": "110243137",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_2_22",
+    "w": "bague",
+    "hist": "102785191",
+    "mini": "104981658",
+    "groupe": [
+     "102785191",
+     "103533972",
+     "104092609",
+     "104092959",
+     "104981658",
+     "107391863",
+     "108244062",
+     "109246883",
+     "113875392"
+    ],
+    "choix": "104981658",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_2",
+    "w": "chevalier",
+    "hist": "103624767",
+    "mini": "110238375",
+    "groupe": [
+     "103624767",
+     "110238375"
+    ],
+    "choix": "110238375",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_2_20",
+    "w": "remettre",
+    "hist": "202000133",
+    "mini": "202230772",
+    "groupe": [
+     "202000133",
+     "202230772"
+    ],
+    "choix": "202230772",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "n": 3,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_11",
+    "w": "dame",
+    "hist": "109989290",
+    "mini": "110243137",
+    "groupe": [
+     "109989290",
+     "110242791",
+     "110243137"
+    ],
+    "choix": "110243137",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_3_16",
+    "w": "bague",
+    "hist": "102785191",
+    "mini": "104981658",
+    "groupe": [
+     "102785191",
+     "103533972",
+     "104092609",
+     "104092959",
+     "104981658",
+     "107391863",
+     "108244062",
+     "109246883",
+     "113875392"
+    ],
+    "choix": "104981658",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_2",
+    "w": "chevalier",
+    "hist": "103624767",
+    "mini": "110238375",
+    "groupe": [
+     "103624767",
+     "110238375"
+    ],
+    "choix": "110238375",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "v_3_14",
+    "w": "remettre",
+    "hist": "202000133",
+    "mini": "202230772",
+    "groupe": [
+     "202000133",
+     "202230772"
+    ],
+    "choix": "202230772",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "mn-022",
+  "n": 0,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_3_14",
+    "w": "rive",
+    "hist": "109415584",
+    "mini": "109415584",
+    "groupe": [
+     "109415584"
+    ],
+    "choix": "109415584",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_3_20",
+    "w": "vache",
+    "hist": "101887787",
+    "mini": "102403454",
+    "groupe": [
+     "101887787",
+     "102403454",
+     "109972587"
+    ],
+    "choix": "102403454",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_3_24",
+    "w": "vache",
+    "hist": "101887787",
+    "mini": "102403454",
+    "groupe": [
+     "101887787",
+     "102403454",
+     "109972587"
+    ],
+    "choix": "102403454",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "q_3_21",
+    "w": "maigre",
+    "hist": "300988232",
+    "mini": "300988232",
+    "groupe": [
+     "300988232",
+     "302337188"
+    ],
+    "choix": "300988232",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_3_22",
+    "w": "dévorer",
+    "hist": "201197014",
+    "mini": "201197014",
+    "groupe": [
+     "201197014",
+     "201565360",
+     "201820798"
+    ],
+    "choix": "201197014",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   }
+  ]
+ },
+ {
+  "id": "nr-009",
+  "n": 0,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_13",
+    "w": "bataille",
+    "hist": "100788973",
+    "mini": "100953559",
+    "groupe": [
+     "100788973",
+     "100953559",
+     "100958896"
+    ],
+    "choix": "100953559",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_3_10",
+    "w": "tableau",
+    "hist": "104144782",
+    "mini": "108645963",
+    "groupe": [
+     "104144782",
+     "104145056",
+     "105933246",
+     "106614729",
+     "107009808",
+     "107360841",
+     "108568256",
+     "108645963",
+     "113937075",
+     "114406303"
+    ],
+    "choix": "108645963",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_3_16",
+    "w": "cavalerie",
+    "hist": "108389710",
+    "mini": "108397856",
+    "groupe": [
+     "108389710",
+     "108397856"
+    ],
+    "choix": "108397856",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "douteux"
+   },
+   {
+    "o": "e_3_14",
+    "w": "charge",
+    "hist": "100731222",
+    "mini": "100974762",
+    "groupe": [
+     "100731222",
+     "100829378",
+     "100974762",
+     "103008275",
+     "103008565",
+     "106561942",
+     "106730780",
+     "107169480",
+     "107190941",
+     "107528470",
+     "109185612",
+     "109909760",
+     "111435028",
+     "113306870",
+     "113400798"
+    ],
+    "choix": "100974762",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   }
+  ]
+ },
+ {
+  "id": "rq-008",
+  "n": "base",
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_3",
+    "w": "grâce",
+    "hist": "104640356",
+    "mini": "114458181",
+    "groupe": [
+     "104640356",
+     "104840715",
+     "104900357",
+     "105003590",
+     "107190039",
+     "109495382",
+     "114458181"
+    ],
+    "choix": "114458181",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_5",
+    "w": "nu",
+    "hist": "103835197",
+    "mini": "103835197",
+    "groupe": [
+     "103835197",
+     "103835298",
+     "110365399",
+     "114456435"
+    ],
+    "choix": "103835197",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   }
+  ]
+ },
+ {
+  "id": "rq-008",
+  "n": 6,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_3",
+    "w": "grâce",
+    "hist": "104640356",
+    "mini": "114458181",
+    "groupe": [
+     "104640356",
+     "104840715",
+     "104900357",
+     "105003590",
+     "107190039",
+     "109495382",
+     "114458181"
+    ],
+    "choix": "114458181",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_5",
+    "w": "nu",
+    "hist": "103835197",
+    "mini": "103835197",
+    "groupe": [
+     "103835197",
+     "103835298",
+     "110365399",
+     "114456435"
+    ],
+    "choix": "103835197",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   }
+  ]
+ },
+ {
+  "id": "sa-011",
+  "n": 1,
+  "mini_tous_plausibles": true,
+  "occurrences": [
+   {
+    "o": "e_2_23",
+    "w": "bassin",
+    "hist": "102801525",
+    "mini": "102801525",
+    "groupe": [
+     "102801525",
+     "104553920",
+     "108518940",
+     "109215437",
+     "113765086"
+    ],
+    "choix": "102801525",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_2_12",
+    "w": "servante",
+    "hist": "110282672",
+    "mini": "110282672",
+    "groupe": [
+     "110282672"
+    ],
+    "choix": "110282672",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "e_2_17",
+    "w": "eau",
+    "hist": "104562658",
+    "mini": "114845743",
+    "groupe": [
+     "104562658",
+     "107935504",
+     "109225146",
+     "114845743",
+     "114847357",
+     "114855724"
+    ],
+    "choix": "114845743",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "absurde"
+   },
+   {
+    "o": "e_2_20",
+    "w": "cruche",
+    "hist": "103603722",
+    "mini": "103603722",
+    "groupe": [
+     "103603722",
+     "113767956"
+    ],
+    "choix": "103603722",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   },
+   {
+    "o": "v_2_15",
+    "w": "verser",
+    "hist": "202069551",
+    "mini": "202069551",
+    "groupe": [
+     "202069551",
+     "202070296",
+     "202355806",
+     "202758033"
+    ],
+    "choix": "202069551",
+    "classe_choix": "plausible?",
+    "base": "mini",
+    "classe_hist": "plausible"
+   }
+  ]
+ }
+]

@@ -1,0 +1,102 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C3146",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/2c1c4d09.json",
+    "empreinte": "c19fde7f83b6198990dd6b0c5c7008db992527204794cf4c3646967d17c43f65"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/2c1c4d09/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/2c1c4d09/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D1 (c2 de X) d'étendue « de Jacob et de Rachel »",
+      "valeur_Y": "D1 (c1 de Y) d'étendue « Jacob et de Rachel »",
+      "valeur_premiere": "D1 d'étendue « Jacob et de Rachel »",
+      "decision": "Étendue du D1 : « Jacob et de Rachel », du premier nom coordonné au dernier.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "le mariage de Jacob et de Rachel"
+        }
+      ],
+      "motif": "Le D1 coordonne deux noms (2.1 : termes de même nature), et le 2.2 fait aller l'étendue du premier mot du premier terme, avec ses déterminants, au dernier mot du dernier terme. La préposition « de » qui précède « Jacob » est régie par « mariage » ; elle n'est ni un terme ni un déterminant. Désaccord non signalé par le relevé (constructions appariées).",
+      "regles": []
+    },
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "coordination_entites, précision copresence",
+      "valeur_Y": "coordination_entites, précision designation_d_episode",
+      "valeur_premiere": "coordination_entites, précision copresence",
+      "decision": "Précision copresence.",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Jacob serving Laban for Rachel and Leah (Genesis 29:14-30)",
+          "notation": "71C314"
+        }
+      ],
+      "motif": "Le 3.3 réserve designation_d_episode au cas, « et seulement le cas », où le parent est une histoire ou un recueil, ou bien où le libellé porte un renvoi : le parent est une scène, et le libellé n'a pas de renvoi. La précision ne change pas Φ (3.3, O-2) : désaccord de forme (§ 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "agents Jacob et Rachel, distincts (difference), élément autre de réciprocité (L5), plus forte",
+      "valeur_Y": "mêmes éléments ; distincts non_distinctif ; description de l'élément autre et mots un peu différents",
+      "valeur_premiere": "mêmes éléments dans l'aspect d'un theme de sujet Rachel (critère C1)",
+      "decision": "Les deux Φ disent la même chose (paire à juger) : l'écriture de Y est retenue.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "le mariage de Jacob et de Rachel"
+        }
+      ],
+      "motif": "Mêmes référents, même événement, mêmes rôles, même distinction et même élément autre de réciprocité (L5) : seules la description de l'élément autre et quelques mots diffèrent. Écriture de Y retenue, son marquage étant le bon (point de marquage ci-dessous).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "e6 distincts Jacob/Rachel : difference",
+      "valeur_Y": "e3 distincts Jacob/Rachel : non_distinctif",
+      "valeur_premiere": "distincts Jacob/Rachel : non_distinctif",
+      "decision": "La distinction de Jacob et de Rachel est non_distinctif.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Jacob serving Laban for Rachel and Leah (Genesis 29:14-30)",
+          "notation": "71C314"
+        }
+      ],
+      "motif": "Le parent présente Jacob et Rachel comme deux figures (Jacob sert Laban pour Rachel) : il implique leur distinction, non_distinctif (§ 6). Point sur e6 de X, e3 de Y.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait un theme de sujet Rachel, la scène du mariage étant écartée par l'enfant 71C31461 « Bilhah is given to Rachel as her maid » (critère C1). X et Y s'accordent sur la scène ; l'unité n'est pas venue par O-4 et l'accord ne contredit aucun texte explicite du guide (le 3.3 garde même Φ littéral pour une désignation d'épisode) : il n'est pas rouvert (O-9). C1 n'est pas appliqué."
+  },
+  "fiche_adjugee": "adjugees/2c1c4d09.json"
+}

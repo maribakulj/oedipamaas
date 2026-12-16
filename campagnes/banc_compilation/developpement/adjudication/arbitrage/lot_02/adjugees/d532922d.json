@@ -1,0 +1,123 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d532922d",
+    "notation": "71G",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "story of Saul",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (« Saul ») après « story », qui n'est pas un nom d'action, et sans parenthèses (ce n'est pas le préfixe de gabarit « (story of) ») : D4 (2.1)"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "soeurs",
+          "notation": "71H",
+          "citation": "« story of David » : « story » est un mot de rubrique commun à plusieurs sœurs (4.9)"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71",
+      "mots": "Old Testament",
+      "description": "le domaine de l'Ancien Testament, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Saül sous l'aspect de son histoire (les épisodes de sa vie)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SAUL",
+            "marque": "difference",
+            "mots": "Saul"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:story",
+            "marque": "difference",
+            "mots": "story"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "story"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "« story » est un mot de rubrique : un lien « au sujet de » entre l'image et l'histoire de Saül"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une scène où Saül est figuré avec un objet « histoire » qui lui appartient (la possession écrite comme deux référents figurés)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "71G2",
+          "citation": "« war against the Philistines (1 Samuel 13-14) » : un épisode de l'histoire, non un objet qui appartient à Saül"
+        },
+        {
+          "source": "enfants",
+          "notation": "71G1",
+          "citation": "« Saul chosen as king (1 Samuel 9-12) » : de même"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : D4 « story of Saul » (2.1, 3.7 : of + figure, hors du préfixe entre parenthèses). Φ par le theme du mot de rubrique (4.9 ; règle proposée A2-1) : sujet Saül, aspect l'histoire et la relation of ; L1, non représentable. La possession littérale est trop étroite : les enfants 71G1 et 71G4 ne montrent pas un objet « histoire ». Saül n'est ni dans le parent ni dans les sœurs : différence."
+}

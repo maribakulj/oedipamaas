@@ -1,0 +1,48 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12H13(RAMA)61",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u008.json",
+    "empreinte": "3cb383f7317de01e8f44aaf8e84adeed80b88900c861b523f86a2dea756f1d83"
+  },
+  "fiches": {
+    "X": "paquets/u008/fiche_X.json",
+    "Y": "paquets/u008/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« exile » : référent de sorte etat",
+      "valeur_Y": "« exile » : référent de sorte concept",
+      "valeur_premiere": "pas de référent « exile » : propriété lex:in_exile sur Rama",
+      "decision": "point de sorte : le référent « exile » est de sorte individu",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Rama in exile in the forest » : « exile », nom au singulier, sans marque de non-figuration"
+        }
+      ],
+      "motif": "Point de sorte (O-8). Écrire « exile » en référent est l'accord des fiches, non rouvert (O-9) ; seule la sorte est en désaccord. Le 5.13 ne donne pas la sorte etat à un référent ; R-25 : concept seulement si le libellé marque le référent comme non figuré, ce qu'il ne fait pas ; un nom au singulier est individu.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première n'écrivait pas « exile » en référent ; l'accord des fiches sur le référent n'est pas rouvert (O-9), seule sa sorte est décidée (individu, R-25)."
+  },
+  "fiche_adjugee": "adjugees/u008.json",
+  "regles_creees": []
+}

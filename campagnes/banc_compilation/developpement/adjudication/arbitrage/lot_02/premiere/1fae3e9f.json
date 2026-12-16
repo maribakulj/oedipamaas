@@ -1,0 +1,59 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "1fae3e9f", "notation": "11H(FIDELIS)", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["epithetes_coordonnees"],
+      "etendue": "frère capucin et martyr",
+      "indices": [
+        {"source": "libelle", "citation": "deux noms de qualité coordonnés par « et », en apposition à « Fidèle de Sigmaringen » (3.12)"},
+        {"source": "parent", "notation": "11H(...)", "citation": "« saints (avec NOM) » : un seul saint"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11H(...)", "mots": "saints", "description": "la figure est un saint ; le libellé ne le redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Fidèle de Sigmaringen, à la fois frère capucin et martyr",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": ["FIDELIS", "FIDELE"], "marque": "difference", "mots": "Fidèle"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "SIGMARINGEN", "marque": "difference", "mots": "Sigmaringen"},
+          {"id": "e3", "nature": "relation", "de": "e1", "relation": "lex:de", "vers": "e2", "marque": "difference", "mots": "de"},
+          {"id": "e4", "nature": "type", "porte_sur": "e1", "type": {"conjonction": ["lex:frère", "lex:martyr"]}, "marque": "difference", "mots": "frère capucin et martyr"},
+          {"id": "e5", "nature": "propriete", "porte_sur": "e1", "propriete": "lex:capucin", "marque": "difference", "mots": "capucin"}
+        ]
+      },
+      "elements_facultatifs": [
+        {"mots": "épée, palme de martyr, massue", "marqueur": "attributs possibles"}
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(f), ['FIDELIS', 'FIDELE']), nom(v(s), ['SIGMARINGEN']), relation(v(f), de, v(s)), type(v(f), 'frère'), type(v(f), martyr), propriete(v(f), capucin)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Fidèle de Sigmaringen avec d'autres figures distinctes, un frère capucin et un martyr",
+      "point_structurel": "fonction",
+      "choix": {"c1": {"fonction": "coordination_entites", "precision": "copresence"}},
+      "sources": [
+        {"source": "parent", "notation": "11H(...)", "citation": "« saints (avec NOM) » : un saint, désigné par son nom"},
+        {"source": "enfants", "notation": "11H(FIDELIS)6", "citation": "« martyre, souffrance, malheurs, mort de St Fidèle » : le martyr est Fidèle"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D1 d'épithètes coordonnées (3.12) : « frère capucin et martyr », conjonction de types. « capucin » se décompose en propriété, aucune source n'en faisant un seul mot avec frère (5.2 ; mot-clé « Capucins » seul). Clés : FIDELIS (notation), puis FIDELE (libellé) ; « de Sigmaringen » est une origine, relation vers un lieu (5.3). « attributs possibles » : facultatif. Tout est différence."
+}

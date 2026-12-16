@@ -1,0 +1,129 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "49L6453",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/d9644787.json",
+    "empreinte": "afefed8751118987d05cdc7c20549ed9a5791ea95a91086363634ad70d896431"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/d9644787/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/d9644787/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference (type unique support_d_écriture)",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tablettes à écrire » : un support sur lequel on écrit",
+          "notation": "49L645"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« tablette de cire » : une tablette à écrire, donc un support d'écriture",
+          "notation": "49L6452"
+        }
+      ],
+      "motif": "§ 6 : le parent (« tablettes à écrire ») implique un support d'écriture ; le support, l'écriture et la relation « de » qui les lie sont non distinctifs.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference (type unique)",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tablettes à écrire » : un support sur lequel on écrit",
+          "notation": "49L645"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« tablette de cire » : une tablette à écrire, donc un support d'écriture",
+          "notation": "49L6452"
+        }
+      ],
+      "motif": "§ 6 : le parent (« tablettes à écrire ») implique un support d'écriture ; le support, l'écriture et la relation « de » qui les lie sont non distinctifs.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference (type unique)",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tablettes à écrire » : un support sur lequel on écrit",
+          "notation": "49L645"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« tablette de cire » : une tablette à écrire, donc un support d'écriture",
+          "notation": "49L6452"
+        }
+      ],
+      "motif": "§ 6 : le parent (« tablettes à écrire ») implique un support d'écriture ; le support, l'écriture et la relation « de » qui les lie sont non distinctifs.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tablettes à écrire » : ni ardoise ni « ~ »",
+          "notation": "49L645"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« tablette d'argile, tablette de pierre », « tablette de cire » : aucun « ~ »",
+          "notation": "49L6451"
+        }
+      ],
+      "motif": "§ 6 : une relation se marque avec ses termes ; le theme relie l'ardoise, qui est la différence, à l'aspect. 4.3 : un « ~ Y » n'est non distinctif que si le parent ou toutes les sœurs le portent, ce qui n'est pas le cas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « support d'écriture » en un seul type, marqué différence ; X et Y s'accordent à le décomposer, accord non rouvert (O-9), et dans cette écriture le parent implique le support et l'écriture."
+  },
+  "fiche_adjugee": "adjugees/d9644787.json",
+  "regles_creees": []
+}

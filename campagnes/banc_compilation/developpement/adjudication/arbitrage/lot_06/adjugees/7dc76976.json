@@ -1,0 +1,73 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7dc76976",
+    "notation": "48CC73513",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une flûte traversière, en plein air",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:flûte",
+            "marque": "non_distinctif",
+            "mots": "flûte"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:traversier",
+            "marque": "non_distinctif",
+            "mots": "traversière"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:air",
+            "marque": "non_distinctif",
+            "mots": "air"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:plein",
+            "marque": "non_distinctif",
+            "mots": "plein"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "en"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x1), 'flûte'), propriete(v(x1), traversier), type(v(x3), air), propriete(v(x3), plein), relation(v(x1), en, v(x3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Aucune construction : « - CC - » n'en est pas une (4.10) ; « en plein air » est un cadre de lieu sans verbe (2.1, 5.6), rattaché à la flûte comme le fixe le parent qualifié 48CC7351. Aucune source ne fait de « flûte traversière » ni de « plein air » un seul mot : décomposés (5.2). Deux parents : tout non distinctif."
+}

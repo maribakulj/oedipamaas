@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c93bd9f0",
+  "notation": "92G47",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« allegory » : dérivé de « allegorical aspects », ne compte pas (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » + nom au singulier sans déterminant : le rôle d'une seule figure ; complément tronqué"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« patron », « patroness »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Momus, du point de vue des aspects spécifiques ou allégoriques ; en tant que patron (de)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Momus",
+      "sorte": "individu",
+      "nom": "MOMUS"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "patron",
+      "porte_sur": "e1",
+      "type": "lex:patron"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (aucun suffixe). D1 énumération et D5 « as patron of » (même figure, complément tronqué : type patron seul). « (story of) » : préfixe de gabarit, sans élément ; « aspects » : mot de rubrique, theme (L1). Le parent donne Momus."
+}

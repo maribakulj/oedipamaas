@@ -1,0 +1,128 @@
+{
+  "version_schema": "fiche-banc-definitions/2",
+  "version_guide": "2",
+  "unite": {
+    "id": "ex-11Q73213",
+    "notation": "11Q73213",
+    "langue": "en"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration",
+        "coordination_entites"
+      ],
+      "etendue": "godfather and godmother",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« godfather » et « godmother » séparés : indice d'énumération, qui n'exclut pas la paire"
+        },
+        {
+          "source": "parent",
+          "notation": "11Q7321",
+          "citation": "« baptism, christening ceremony » : une cérémonie où parrain et marraine figurent d'ordinaire ensemble ; indice de paire, qui n'exclut pas l'énumération"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11Q7321",
+      "mots": "baptism, christening ceremony",
+      "description": "le contexte du baptême, que le libellé ne reprend pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figure (au moins) qui est un parrain ou une marraine",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:godfather",
+                "lex:godmother"
+              ]
+            },
+            "marque": "difference",
+            "mots": "godfather and godmother"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), godfather), type(v(x), godmother)])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "un parrain et une marraine, deux figures distinctes présentes ensemble",
+      "choix": {
+        "c1": {
+          "fonction": "coordination_entites",
+          "precision": "copresence"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:godfather",
+            "marque": "difference",
+            "mots": "godfather"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:godmother",
+            "marque": "difference",
+            "mots": "godmother"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), godfather), type(v(y), godmother), distincts(v(x), v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Aucune source n'exclut l'une des deux lectures : le français a la même structure (« parrain et marraine ») ; les sœurs mêlent scènes et objets et ne fixent pas de gabarit ; le seul enfant (11QQ73213) répète le libellé ; les mots-clés séparés et le parent ne sont que des indices."
+}

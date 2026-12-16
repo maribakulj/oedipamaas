@@ -1,0 +1,269 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f28e52a5",
+  "notation": "11I62(JESUS SIRACH)5",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(JESUS SIRACH)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "11I62(JESUS SIRACH)",
+     "notation": "« Jésus Sirach (hors du contexte biblique) » : le libellé nomme la personne"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "Jésus Sirach (hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "11I62(JESUS SIRACH)",
+     "notation": "« Jésus Sirach (hors du contexte biblique) » : l'exclusion est celle du parent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "légendaires/historiques",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs de même niveau : légendaires ou historiques"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« legendary/historical addition » : même barre oblique"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "adjonctions légendaires/historiques (hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "11I62(JESUS SIRACH)6",
+     "notation": "« … (hors du contexte biblique) » : même marque, après le complément des sœurs"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11I62(JESUS SIRACH)",
+   "mots": "Jésus Sirach (hors du contexte biblique)",
+   "description": "le parent est le nom et son exclusion ; le libellé répète l'exclusion"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus Sirach (hors contexte biblique) : adjonctions légendaires ou historiques (hors contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JESUS SIRACH",
+      "marque": "non_distinctif",
+      "mots": "Jésus Sirach"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "non_distinctif",
+      "mots": "personnages"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:masculin",
+      "marque": "non_distinctif",
+      "mots": "masculins"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:ancien_testament",
+      "marque": "non_distinctif",
+      "mots": "l'Ancien Testament"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:adjonction",
+      "marque": "difference",
+      "mots": "adjonctions"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:légendaire",
+      "marque": "difference",
+      "mots": "légendaires"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:historique",
+      "marque": "difference",
+      "mots": "historiques"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:vie",
+      "marque": "difference",
+      "mots": "vie"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:à",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "à"
+     },
+     {
+      "id": "e11",
+      "nature": "exclusion",
+      "portee": [
+       "e1"
+      ],
+      "description": "hors du contexte biblique : Jésus Sirach n'est pas pris dans le contexte biblique",
+      "marque": "non_distinctif",
+      "mots": "(hors du contexte biblique)"
+     },
+     {
+      "id": "e12",
+      "nature": "exclusion",
+      "portee": [
+       "e6"
+      ],
+      "description": "hors du contexte biblique : les adjonctions ne sont pas prises dans le contexte biblique",
+      "marque": "difference",
+      "mots": "(hors du contexte biblique)"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e9"
+      ],
+      "marque": "difference",
+      "mots": "adjonctions"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e7"
+       ],
+       [
+        "e8"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1",
+      "description": "« adjonctions … à la vie de X » : mot de rubrique, un lien « au sujet de » entre l'image et ce qu'elle traite"
+     },
+     {
+      "elements": [
+       "e11",
+       "e12"
+      ],
+      "limite": "L4",
+      "description": "« (hors du contexte biblique) », deux fois : une négation de contexte"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D8, deux D10 (la parenthèse, répétée), D1 (« / » : alternative). « adjonctions … à la vie de personnages … » : mots de rubrique (4.9), theme sur X ; le générique « personnages masculins de l'Ancien Testament » est X (3.7). Générique non_distinctif bien que les sœurs 1 et 2 ne le redisent pas. Portée de la seconde exclusion (adjonctions ou vie) : choix."
+}

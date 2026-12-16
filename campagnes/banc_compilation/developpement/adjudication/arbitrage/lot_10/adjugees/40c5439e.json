@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "40c5439e",
+  "notation": "73D82(REED)",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "le roseau ~ instrument de la Passion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« un seul instrument de la Passion (avec NOM) » : « roseau » remplit la place du nom",
+     "notation": "73D82(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "73D82(CROSS) « la croix ~ instrument de la Passion » : le même gabarit",
+     "notation": "73D82(CROSS)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un roseau, traité sous l'aspect de l'instrument de la Passion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:roseau",
+      "marque": "difference",
+      "mots": "roseau"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:instrument",
+      "marque": "non_distinctif",
+      "mots": "instrument"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:passion",
+      "marque": "non_distinctif",
+      "mots": "Passion"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien thématique avec l'instrument de la Passion"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 : « ~ instrument de la Passion » est commun au parent et à toutes les sœurs : non distinctif (la lecture reste non représentable, règle fixe). « roseau » est la seule différence."
+}

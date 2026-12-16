@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fdea0909",
+  "notation": "71B23",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71B2",
+   "mots": "the descendants of Seth (Genesis 4:26, 5:9-32)",
+   "description": "la lignée de Seth, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire de Mahalaleel",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "« story of X » : un lien thématique entre l'image et l'histoire de X ; absent du langage des requêtes"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Mahalaleel",
+      "sorte": "individu",
+      "nom": [
+       "MAHALALEEL"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "story",
+      "sorte": "concept",
+      "type": "lex:story"
+     },
+     {
+      "id": "e3",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "story of",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : « story of » sans parenthèses, mot de rubrique (4.9) : theme (L1), non D4. Si l'on lisait comme « (story of) X », Φ ne serait que le nom (représentable). Toutes les sœurs portent « story of » : non distinctif."
+}

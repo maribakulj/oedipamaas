@@ -1,0 +1,11 @@
+{
+  "id": "ex-24C216",
+  "notation": "24C216",
+  "langue": "en",
+  "annotateur": "exemple",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/24C216_en.json"
+}

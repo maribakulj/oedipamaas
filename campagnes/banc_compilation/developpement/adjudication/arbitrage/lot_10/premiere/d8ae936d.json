@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8ae936d",
+  "notation": "92E55",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92E5",
+   "mots": "gods",
+   "description": "Éole parmi les dieux des vents"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Éole, gardien des vents, que Ripa nomme 'Eolo'",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AEOLUS",
+       "EOLO"
+      ],
+      "marque": "difference",
+      "mots": "Aeolus"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:guardian",
+      "marque": "difference",
+      "mots": "guardian"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:wind",
+      "marque": "non_distinctif",
+      "mots": "winds"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['AEOLUS', 'EOLO']), type(v(a), guardian), type(v(w), wind), relation(v(a), of, v(w))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (story of) » est du gabarit (4.9). Le « ; » sépare deux désignations d'Éole : pas de D1 ; 'Eolo' est une clé (R-21 ; les mots-clés donnent les deux noms). « (Ripa) » est un renvoi, hors de Φ. « of the winds » : les vents comme choses, relation lex:of sans D4 (3.7). Les vents sont dans le parent et toutes les sœurs : non distinctifs ; Éole et son rôle de gardien distinguent."
+}

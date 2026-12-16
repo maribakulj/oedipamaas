@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5f86b2c6",
+    "notation": "97O8",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres métamorphoses d'objets, de plantes et de fleurs",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« autres » dans le groupe nominal"
+        },
+        {
+          "source": "soeurs",
+          "notation": "97O1",
+          "citation": "des métamorphoses particulières (97O1 à 97O7), que la notation ne couvre pas"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "d'objets, de plantes et de fleurs",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« objects, plants or flowers » : trois termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "aucun mot-clé : pas de synonymes par le 3.2"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une métamorphose d'objets, de plantes ou de fleurs, autre que celles des sœurs 97O1 à 97O7",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:métamorphose",
+            "marque": "non_distinctif",
+            "mots": "métamorphoses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:objet",
+                "lex:plante",
+                "lex:fleur"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "objets, de plantes et de fleurs"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "d'objets"
+          },
+          {
+            "id": "e4",
+            "nature": "residu",
+            "classe": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "sauf": "les métamorphoses des sœurs 97O1, 97O2, 97O3, 97O4, 97O5, 97O6, 97O7",
+            "marque": "difference",
+            "mots": "autres"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L4",
+            "description": "« autres » : ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D11 « autres » (4.5) : un résidu, sauf les sœurs ; non représentable (L4). D1 énumération des trois termes (aucune source de synonymes) ; le complément d'un nom d'action transitif est patient (5.6). Les métamorphoses et leurs objets viennent du parent : non distinctifs ; seul le résidu distingue."
+}

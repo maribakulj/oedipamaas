@@ -1,0 +1,121 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "de31f540",
+  "notation": "23R",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "day and night",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« day from sunrise to sunset » : le jour sans la nuit relève de la notation",
+     "notation": "23R2"
+    },
+    {
+     "source": "enfants",
+     "citation": "« day of 24 hours, natural day »",
+     "notation": "23R1"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« jour et nuit »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« time » : parent d'unités de temps; indice de paire, pas une exclusion (3.1)",
+     "notation": "23"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23",
+   "mots": "time",
+   "description": "le temps"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un jour ou une nuit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:day",
+        "lex:night"
+       ]
+      },
+      "mots": "day and night"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x),day), type(v(x),night)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le jour et la nuit tous deux figurés",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« day from sunrise to sunset » : une image du jour seul relève de la notation, donc la coprésence est trop étroite",
+     "notation": "23R2"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "paraphrase": "« day and night » comme un seul objet (le cycle de 24 heures)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "paire_lexicalisee"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« day from sunrise to sunset » : le jour sans la nuit, qui n'est pas le tout",
+     "notation": "23R2"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« jour et nuit » coordonne aussi deux noms, sans mot unique"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Seul l'enfant 23R2 (le jour de lever à coucher du soleil) écarte la coprésence et la paire; 23R1 et 23R3 vont avec « day and night » comme tout. Pas de mot-clé. Sorte `individu` par défaut pour une période : le guide ne dit pas comment sortir les durées."
+}

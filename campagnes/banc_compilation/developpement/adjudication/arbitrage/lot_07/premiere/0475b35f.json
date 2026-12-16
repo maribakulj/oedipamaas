@@ -1,0 +1,111 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0475b35f",
+    "notation": "92E55",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Ripa)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un auteur entre parenthèses après un nom cité (« 'Eolo' (Ripa) ») : un renvoi (3.10)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92E5",
+      "mots": "dieux",
+      "description": "Éole est un dieu des vents ; le libellé ne dit pas « dieu »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Éole (Eolo), maître des vents",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "EOLE",
+              "EOLO"
+            ],
+            "marque": "difference",
+            "mots": "Éole"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:maître",
+            "marque": "difference",
+            "mots": "maître"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:vent",
+            "marque": "non_distinctif",
+            "mots": "vents"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "des"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['EOLE', 'EOLO']), type(v(x), 'maître'), type(v(v), vent), relation(v(x), de, v(v))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "deux figures, Éole et une autre nommée Eolo (une coordination par le point-virgule)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Aeolus », « Eolo » (en) : les deux noms d'une même figure"
+        },
+        {
+          "source": "enfants",
+          "citation": "« (story of) Aeolus, guardian of the winds; 'Eolo' (Ripa) - love-affairs » : tous les enfants traitent d'Éole seul",
+          "notation": "92E552"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« (histoire d') » est du gabarit. Le point-virgule sépare des désignations d'une même figure (R-21) : 'Eolo' est une clé, « maître des vents » une apposition (type). « (Ripa) » est un renvoi (D6), hors de Φ. « des vents » : je lis les vents comme des choses (le parent parle des « dieux des vents ») : pas de D4, une relation lex:de. Le parent implique les vents et le lien d'un dieu des vents à eux : non distinctifs."
+}

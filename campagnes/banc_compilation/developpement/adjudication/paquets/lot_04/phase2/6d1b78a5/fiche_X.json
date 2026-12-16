@@ -1,0 +1,65 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6d1b78a5",
+  "notation": "92N1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Pluto (Hades), Dis Pater, Orcus",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pluto » seul parmi les termes coordonnés"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la figure nommée Pluton, aussi Hadès, Dis Pater, Orcus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PLUTO",
+       "HADES",
+       "DIS PATER",
+       "ORCUS"
+      ],
+      "marque": "difference",
+      "mots": "Pluto (Hades), Dis Pater, Orcus"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['PLUTO', 'HADES', 'DIS PATER', 'ORCUS'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Départage 3.2 : le mot-clé « Pluto » est le seul des termes ; synonymes, donc un seul référent aux clés multiples (variante entre parenthèses : clé ; termes synonymes : clés). « (story of) » est un préfixe sans élément. Les sœurs nomment d'autres figures : différence."
+}

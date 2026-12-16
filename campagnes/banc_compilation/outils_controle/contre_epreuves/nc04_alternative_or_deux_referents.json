@@ -1,0 +1,63 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "nc04",
+    "notation": "99Z1",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "lion or tiger",
+      "indices": [],
+      "contre_indices": [],
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      }
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "lion",
+            "type": "lex:lion"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "tiger",
+            "type": "lex:tiger"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« or » écrit comme deux référents conjoints."
+}

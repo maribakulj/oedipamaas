@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4b2c07ad",
+  "notation": "71F311",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "annonce par un ange de la naissance de Samson à la femme de Manoah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action dont les participants figures sont l'ange (agent) et la femme de Manoah (destinataire)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la femme de Manoah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté (« femme ») avec son complément « de Manoah »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F31",
+   "mots": "(Juges 13)",
+   "description": "le renvoi à Juges 13 et la jeunesse de Samson ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'annonce, par un ange, de la naissance de Samson, à la femme de Manoah",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:annonce",
+      "marque": "difference",
+      "mots": "annonce"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ange",
+      "marque": "difference",
+      "mots": "ange"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "par un ange"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "marque": "difference",
+      "mots": "femme"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MANOAH",
+      "marque": "difference",
+      "mots": "Manoah"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "de Manoah"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "destinataire",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "à la femme"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:naissance_de_samson",
+      "marque": "non_distinctif",
+      "mots": "naissance de Samson"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "de la naissance"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "annonce"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), annonce), type(v(e2), ange), role(v(e1), agent, v(e2)), type(v(e4), femme), nom(v(e5), ['MANOAH']), relation(v(e4), de, v(e5)), distincts(v(e4), v(e5)), role(v(e1), destinataire, v(e4)), type(v(e9), naissance_de_samson), role(v(e1), theme, v(e9)), distincts(v(e2), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (nom d'action : ange, femme) et D4 (« la femme de Manoah »). Le contenu de l'annonce est traité comme le discours rapporté (5.6) : référent concept, rôle theme, sans Samson ni naissance figurés ; le guide ne parle pas d'un nom d'action de parole : doute. Un autre choix : naissance (événement) avec Samson patient."
+}

@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48C8548",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u080.json",
+  "empreinte": "88bcf01d0ef55579080d59be2d822661b42f415b0ae61700d23701775e55bdf0"
+ },
+ "fiches": {
+  "X": "paquets/u080/fiche_X.json",
+  "Y": "paquets/u080/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« autres genres de la littérature théâtrale »",
+   "valeur_Y": "« autres genres »",
+   "valeur_premiere": "« autres genres de la littérature théâtrale »",
+   "decision": "« autres genres de la littérature théâtrale »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« autres genres de la littérature théâtrale » : le complément fait partie du groupe nominal que modifie « autres »"
+    },
+    {
+     "source": "parent",
+     "citation": "« genres de littérature théâtrale » : la classe dont les sœurs sont des cas",
+     "notation": "48C854"
+    }
+   ],
+   "motif": "Le 2.2 : l'étendue d'un D11 est la marque et le groupe nominal qu'elle modifie. Ce groupe est « genres de la littérature théâtrale », complément compris : c'est lui qui définit la classe du résidu. Y coupe le groupe nominal après sa tête.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u080.json",
+ "regles_creees": []
+}

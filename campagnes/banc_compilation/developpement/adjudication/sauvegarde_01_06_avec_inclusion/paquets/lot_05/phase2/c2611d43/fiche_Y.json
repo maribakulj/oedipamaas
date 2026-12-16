@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c2611d43",
+  "notation": "71I3321",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the children's sex",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : un génitif saxon dont le possesseur est « children », une figure"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« riddle of … sex » : « of » suivi d'une chose, sans construction (3.7)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71I332",
+   "mots": "the queen of Sheba before Solomon, testing him with questions",
+   "description": "la scène de la reine de Saba ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Salomon résout une énigme, qui porte sur le sexe des enfants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Solomon",
+      "sorte": "individu",
+      "nom": "SOLOMON"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "solving",
+      "predicat": "lex:solve"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "Solomon solving",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "riddle",
+      "sorte": "individu",
+      "type": "lex:riddle"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "solving the riddle",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "children",
+      "sorte": "entite",
+      "type": "lex:child"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "sex",
+      "sorte": "individu",
+      "type": "lex:sex"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e7",
+      "relation": "lex:'s",
+      "vers": "e6"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e7"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "'s",
+      "entre": [
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SOLOMON']), evenement(v(ev2), solve), role(v(ev2), agent, v(x1)), type(v(x3), riddle), role(v(ev2), patient, v(x3)), type(v(x4), child), type(v(x5), sex), relation(v(x5), '\\'s', v(x4)), relation(v(x3), of, v(x5)), distincts(v(x4), v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Pas de D2 : Salomon est la seule figure participante de « solving » ; « children » est possesseur d'un D4. La sœur unique (71I3322) dit « Solomon solving the riddle of … » : Salomon, solving, riddle sont non distinctifs ; seul « the children's sex » distingue."
+}

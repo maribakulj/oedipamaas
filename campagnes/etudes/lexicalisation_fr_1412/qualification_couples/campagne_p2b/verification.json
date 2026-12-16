@@ -1,0 +1,681 @@
+{
+ "scratch_hors_de_out_dir": {
+  "ok": true,
+  "detail": null
+ },
+ "consigne_v3_empreinte_actuelle": {
+  "ok": true,
+  "detail": null
+ },
+ "p2a_gele_complet": {
+  "ok": true,
+  "detail": null
+ },
+ "unites_retenues_613_sur_701": {
+  "ok": true,
+  "detail": [
+   613,
+   701
+  ]
+ },
+ "au_plus_3_mots_anglais_par_couple": {
+  "ok": true,
+  "detail": null
+ },
+ "ids_p1_p2a_p2b_disjoints": {
+  "ok": true,
+  "detail": null
+ },
+ "extrait_p2b_attendu_non_vide_et_sans_autre_jugement": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_complete_701": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_restreinte_json_egale_restriction_de_la_complete": {
+  "ok": true,
+  "detail": 613
+ },
+ "A_feuille_restreinte_json_memes_en_tetes": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_restreinte_md_meme_ordre_que_json": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_restreinte_md_annonce_613": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_restreinte_sans_unite_p2a_non_oui": {
+  "ok": true,
+  "detail": null
+ },
+ "A_feuille_restreinte_numerotee_de_1_a_613": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_complete_701": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_restreinte_json_egale_restriction_de_la_complete": {
+  "ok": true,
+  "detail": 613
+ },
+ "B_feuille_restreinte_json_memes_en_tetes": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_restreinte_md_meme_ordre_que_json": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_restreinte_md_annonce_613": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_restreinte_sans_unite_p2a_non_oui": {
+  "ok": true,
+  "detail": null
+ },
+ "B_feuille_restreinte_numerotee_de_1_a_613": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_memes_ids": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_ordres_differents": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_feuilles_memes_valeurs": {
+  "ok": true,
+  "detail": null
+ },
+ "A_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P2B.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md"
+  ]
+ },
+ "A_consigne_egale_a_l_extrait_p2b_de_CONSIGNES_v3": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_sans_terme_interdit": {
+  "ok": true,
+  "detail": [
+   "ressource",
+   "moteur"
+  ]
+ },
+ "A_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "A_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_01_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_01_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_01_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_01_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "A_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_02_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_02_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "A_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_03_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_03_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   122,
+   122
+  ]
+ },
+ "A_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_04_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_04_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   122,
+   122
+  ]
+ },
+ "A_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_05_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_05_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "A_nombre_de_lots_voisin_de_115": {
+  "ok": true,
+  "detail": [
+   123,
+   123,
+   123,
+   122,
+   122
+  ]
+ },
+ "A_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   123,
+   123,
+   123,
+   122,
+   122
+  ]
+ },
+ "A_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 5 lots, 613 éléments, union égale à la feuille campagne_p2b/feuilles/p2b_A.md (mêmes blocs, même ordre)"
+ },
+ "A_ids_dans_la_cle_p2b_et_retenus": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucun_id_de_p1_ni_de_p2a_dans_les_textes": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucun_id_d_unite_exclue_de_p2b": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucune_reponse_de_p2a_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "B_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P2B.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md"
+  ]
+ },
+ "B_consigne_egale_a_l_extrait_p2b_de_CONSIGNES_v3": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_sans_terme_interdit": {
+  "ok": true,
+  "detail": [
+   "ressource",
+   "moteur"
+  ]
+ },
+ "B_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "B_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_01_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_01_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_01_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_01_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "B_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_02_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_02_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   123,
+   123
+  ]
+ },
+ "B_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_03_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_03_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   122,
+   122
+  ]
+ },
+ "B_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_04_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_04_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   122,
+   122
+  ]
+ },
+ "B_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_ligne_de_lot_et_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_elements_conformes_a_la_feuille_json": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_05_sans_terme_de_source_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_05_aucun_identifiant_de_wordnet": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "B_nombre_de_lots_voisin_de_115": {
+  "ok": true,
+  "detail": [
+   123,
+   123,
+   123,
+   122,
+   122
+  ]
+ },
+ "B_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   123,
+   123,
+   123,
+   122,
+   122
+  ]
+ },
+ "B_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 5 lots, 613 éléments, union égale à la feuille campagne_p2b/feuilles/p2b_B.md (mêmes blocs, même ordre)"
+ },
+ "B_ids_dans_la_cle_p2b_et_retenus": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucun_id_de_p1_ni_de_p2a_dans_les_textes": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucun_id_d_unite_exclue_de_p2b": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucune_reponse_de_p2a_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_consignes_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_en_tetes_de_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "A_toutes_unites_d_une_source_D_ou_DW": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 3.3,
+   "ddl": 4,
+   "effectifs_par_lot": {
+    "0": 123,
+    "1": 123,
+    "2": 123,
+    "3": 122,
+    "4": 122
+   }
+  }
+ },
+ "B_toutes_unites_d_une_source_D_ou_DW": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 1.76,
+   "ddl": 4,
+   "effectifs_par_lot": {
+    "0": 123,
+    "1": 123,
+    "2": 123,
+    "3": 122,
+    "4": 122
+   }
+  }
+ },
+ "motifs_p2b_attendus": {
+  "ok": true,
+  "detail": [
+   "autre_sens_du_mot_anglais",
+   "sens_voisin",
+   "autre_categorie",
+   "autre_casse",
+   "autre"
+  ]
+ },
+ "A_fusion_synthetique_acceptee_613": {
+  "ok": true,
+  "detail": "OK : 613 réponses fusionnées\n"
+ },
+ "A_fusion_refuse_identifiant_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_identifiant_inconnu": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_identifiant_repete": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_identifiant_p2a_ou_exclu": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_non_sans_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_motif_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_motif_de_p2a_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_oui_avec_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_justification_vide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_justification_absente": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_reponse_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_fichier_de_lot_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_synthetique_acceptee_613": {
+  "ok": true,
+  "detail": "OK : 613 réponses fusionnées\n"
+ },
+ "B_fusion_refuse_identifiant_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_identifiant_inconnu": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_identifiant_repete": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_identifiant_p2a_ou_exclu": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_non_sans_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_motif_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_motif_de_p2a_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_oui_avec_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_justification_vide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_justification_absente": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_reponse_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_fichier_de_lot_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "out_dir_sans_reponse_synthetique": {
+  "ok": true,
+  "detail": null
+ }
+}

@@ -1,0 +1,264 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f6001511",
+    "notation": "11H(ANTONY OF PADUA)342",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "l'enfant Jésus apparaît à St Antoine de Padoue, qui embrasse l'enfant ou l'adore",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(ANTONY OF PADUA)342 : un nom entre parenthèses suivi du suffixe 342"
+        },
+        {
+          "source": "parent",
+          "citation": "« visions de St Antoine de Padoue »",
+          "notation": "11H(ANTONY OF PADUA)34"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "l'enfant Jésus apparaît à St Antoine de Padoue",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « apparaît », et deux figures : l'enfant Jésus et St Antoine"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "St Antoine de Padoue, qui embrasse l'enfant",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« embrasse » : Antoine et l'enfant"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "St Antoine de Padoue, qui embrasse l'enfant ou l'adore",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« l'adore » : Antoine et l'enfant (le même couple)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "embrasse l'enfant ou l'adore",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ou » entre deux verbes de même niveau, de même sujet"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« he embraces or worships the child » : la même alternative"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(ANTONY OF PADUA)34",
+      "mots": "visions de St Antoine de Padoue",
+      "description": "la rubrique des visions du saint"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'enfant Jésus apparaît à saint Antoine de Padoue, qui embrasse l'enfant ou l'adore",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": [
+              "ANTONY OF PADUA",
+              "ANTOINE DE PADOUE"
+            ],
+            "mots": "St Antoine de Padoue"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "mots": "St"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "JESUS",
+            "mots": "Jésus"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e3",
+            "type": "lex:enfant",
+            "mots": "l'enfant"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "predicat": "lex:apparaître",
+            "mots": "apparaît"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e3",
+            "mots": "l'enfant Jésus apparaît"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "evenement": "e5",
+            "role": "destinataire",
+            "participant": "e1",
+            "mots": "à St Antoine de Padoue"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e3",
+              "e1"
+            ]
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:embrasser",
+            "mots": "embrasse"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e1",
+            "mots": "qui embrasse"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e3",
+            "mots": "embrasse l'enfant"
+          },
+          {
+            "id": "e12",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:adorer",
+            "mots": "adore"
+          },
+          {
+            "id": "e13",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e12",
+            "role": "agent",
+            "participant": "e1",
+            "mots": "l'adore"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e12",
+            "role": "patient",
+            "participant": "e3",
+            "mots": "l'adore"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e9",
+                "e10",
+                "e11"
+              ],
+              [
+                "e12",
+                "e13",
+                "e14"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ANTONY OF PADUA', 'ANTOINE DE PADOUE']), type(v(e1), saint), nom(v(e3), ['JESUS']), type(v(e3), enfant), evenement(v(e5), 'apparaître'), role(v(e5), agent, v(e3)), role(v(e5), destinataire, v(e1)), distincts(v(e3), v(e1)), ou([et([evenement(v(e9), embrasser), role(v(e9), agent, v(e1)), role(v(e9), patient, v(e3))]), et([evenement(v(e12), adorer), role(v(e12), agent, v(e1)), role(v(e12), patient, v(e3))])])])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche X (un D2 par verbe, 2.1 ; l'enfant agent de « apparaître »)."
+}

@@ -1,0 +1,24 @@
+### 631fcd61 — 94A11 (fr)
+
+- **Libellé (fr)** : Jason, en route vers Iolcos, perd une sandale en portant à travers la rivière Junon, déguisée en vieille femme
+- **Libellé (en)** : Jason on his way to Iolcus carries Juno, disguised as an old woman, across the river and loses a sandal
+- **Parent(s)** :
+  - 94A1 — en : Jason, son of Aeson, in Iolcus ; fr : Jason, fils d'Éson, à Iolcos
+- **Sœurs** :
+  - 94A12 — en : Jason before his uncle Pelias, wearing only one sandal ; fr : Jason, portant une seule sandale, se présente devant son oncle Pélias
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Juno
+  - carrying
+  - crossing a river
+  - disguise
+  - old woman
+  - sandal
+- **Mots-clés (fr)** :
+  - Junon
+  - déguisement
+  - porter
+  - sandale
+  - traverser une rivière
+  - vieille femme
+- **Notes** : non disponibles dans la base

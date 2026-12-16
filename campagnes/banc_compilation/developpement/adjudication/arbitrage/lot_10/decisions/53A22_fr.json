@@ -1,0 +1,48 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "53A22",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/2360d434.json",
+  "empreinte": "a0b2da3f5f686b9acc2cd439fdb3cb32edfe07a4c37ee909600269a86f2ce03a"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/2360d434/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/2360d434/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D1 (enumeration) sur « 'Fermezza', 'Stabilimento', 'Stabilità' »",
+   "valeur_Y": "le même D1 (enumeration)",
+   "valeur_premiere": "pas de D1 : des noms de Ripa en clés",
+   "decision": "pas de D1 sur les noms de Ripa : une chaîne d'appositions, chaque nom une clé",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'Fermezza', 'Stabilimento', 'Stabilità' (Ripa) » : les noms de la figure chez Ripa"
+    }
+   ],
+   "motif": "Unité venue par O-4 : les deux fiches sont non conformes à R-F1 sur ce D1, rouvert et décidé avec les règles en vigueur (O-14). Une suite de noms d'une même figure séparés par des virgules est une chaîne d'appositions, non un D1 : les noms sont des clés (R-15) ; le « ; » qui les sépare de « Stabilité, Fermeté » n'en fait pas non plus (R-21). Les deux fiches écrivent d'ailleurs ces noms en clés, sans union.",
+   "regles": [
+    "R-15",
+    "R-21"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/2360d434.json",
+ "regles_creees": []
+}

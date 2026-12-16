@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(LAMBERT)",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/5a9c8e15.json",
+    "empreinte": "28cca751ebf0eb76749fc29f5f699c019ee8541621ed2d7dfea83db2e920dcfa"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/5a9c8e15/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/5a9c8e15/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "martyr : élément type",
+      "valeur_Y": "martyr : propriété",
+      "valeur_premiere": "martyr : élément type",
+      "decision": "martyr écrit par un élément type",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« martyr » : un nom"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Lambert, martyr évêque de Maastricht » : un nom apposé"
+        }
+      ],
+      "motif": "Deux écritures d'une même lecture (4.2). « martyr » est un nom de qualité, non un adjectif : le 5.13 écrit chaque autre type d'une même figure par un élément type ; la propriété est réservée aux adjectifs (5.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5a9c8e15.json",
+  "regles_creees": []
+}

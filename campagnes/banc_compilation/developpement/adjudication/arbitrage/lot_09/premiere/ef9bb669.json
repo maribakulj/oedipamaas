@@ -1,0 +1,70 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ef9bb669",
+  "notation": "46B51",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "transaction, opération monétaire",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« dealing in money » : un seul terme pour deux (3.2, source 1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46B5",
+   "mots": "organisation du commerce et des finances",
+   "description": "le domaine du commerce et des finances, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une transaction, une opération monétaire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:transaction",
+        "lex:opération_monétaire"
+       ]
+      },
+      "marque": "difference",
+      "mots": "transaction, opération monétaire"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(t), transaction), evenement(v(t), 'opération_monétaire')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 de synonymes : l'autre langue n'a qu'un terme. Union sur un même événement (noms d'action), chaque terme un seul type, composé s'il a plusieurs mots (5.2) ; « monétaire » reste dans le second terme. Les enfants (agent de change, prêteur, prêteur sur gages) nomment des personnes : ils n'excluent pas la lecture d'une opération. Rien ne vient du parent ni de toutes les sœurs."
+}

@@ -1,0 +1,191 @@
+{
+ "langue_du_texte": "en",
+ "elements": [
+  {
+   "id": "51bff53e",
+   "texte": "A young woman personifying Slowness creeps along leaning on a staff, a tortoise at her feet, her garment hanging still.",
+   "notation": "31A2321",
+   "libelle_langue_du_texte": "leaning forward",
+   "libelle_en": "leaning forward",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A23",
+     "libelle_langue_du_texte": "postures of the human figure",
+     "libelle_en": "postures of the human figure"
+    },
+    {
+     "notation": "31A232",
+     "libelle_langue_du_texte": "leaning figure",
+     "libelle_en": "leaning figure"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "indecidable",
+     "justification": "S’appuie sur un bâton sans préciser une inclinaison en avant."
+    },
+    {
+     "reponse": "fausse",
+     "justification": "Lenteur appuyée sur un bâton ; aucune inclinaison vers l'avant dite."
+    }
+   ]
+  },
+  {
+   "id": "4a03a6fa",
+   "texte": "A satirical cartoon shows bloated industrialists in top hats shaking hands round a table as they carve up the market between them, while a small trader is squeezed out of the door.",
+   "notation": "47B29",
+   "libelle_langue_du_texte": "other industries",
+   "libelle_en": "other industries",
+   "ancetres": [
+    {
+     "notation": "4",
+     "libelle_langue_du_texte": "Society, Civilization, Culture",
+     "libelle_en": "Society, Civilization, Culture"
+    },
+    {
+     "notation": "47",
+     "libelle_langue_du_texte": "crafts and industries",
+     "libelle_en": "crafts and industries"
+    },
+    {
+     "notation": "47B",
+     "libelle_langue_du_texte": "handicrafts and industries",
+     "libelle_en": "handicrafts and industries"
+    },
+    {
+     "notation": "47B2",
+     "libelle_langue_du_texte": "industries",
+     "libelle_en": "industries"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "juste",
+     "specificite": "adequate",
+     "justification": "Des industriels se partagent le marché : l’industrie est impliquée, secteur non précisé."
+    },
+    {
+     "reponse": "juste",
+     "specificite": "trop_generale",
+     "justification": "Des industriels se partagent le marché : industrie en cause, mais non précisée (« autres industries »)."
+    }
+   ]
+  },
+  {
+   "id": "63e04c10",
+   "texte": "A satirical cartoon shows bloated industrialists in top hats shaking hands round a table as they carve up the market between them, while a small trader is squeezed out of the door.",
+   "notation": "31A251",
+   "libelle_langue_du_texte": "postures and gestures of arms and hands in general",
+   "libelle_en": "postures and gestures of arms and hands in general",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A25",
+     "libelle_langue_du_texte": "postures and gestures of arms and hands",
+     "libelle_en": "postures and gestures of arms and hands"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "juste",
+     "specificite": "adequate",
+     "justification": "« shaking hands » est un geste des mains."
+    },
+    {
+     "reponse": "juste",
+     "specificite": "trop_generale",
+     "justification": "Industriels qui se serrent la main : geste des mains, mais un code plus précis (poignée de main) serait attendu."
+    }
+   ]
+  },
+  {
+   "id": "5be8faa1",
+   "texte": "A portrait of a young woman holding a fan before her mouth, which hides her upper lip.",
+   "notation": "31A2214",
+   "libelle_langue_du_texte": "mouth",
+   "libelle_en": "mouth",
+   "ancetres": [
+    {
+     "notation": "3",
+     "libelle_langue_du_texte": "Human Being, Man in General",
+     "libelle_en": "Human Being, Man in General"
+    },
+    {
+     "notation": "31",
+     "libelle_langue_du_texte": "man in a general biological sense",
+     "libelle_en": "man in a general biological sense"
+    },
+    {
+     "notation": "31A",
+     "libelle_langue_du_texte": "the (nude) human figure; 'Corpo humano' (Ripa)",
+     "libelle_en": "the (nude) human figure; 'Corpo humano' (Ripa)"
+    },
+    {
+     "notation": "31A2",
+     "libelle_langue_du_texte": "anatomy (non-medical)",
+     "libelle_en": "anatomy (non-medical)"
+    },
+    {
+     "notation": "31A22",
+     "libelle_langue_du_texte": "parts of the human body (skeleton excepted)",
+     "libelle_en": "parts of the human body (skeleton excepted)"
+    },
+    {
+     "notation": "31A221",
+     "libelle_langue_du_texte": "head (human)",
+     "libelle_en": "head (human)"
+    }
+   ],
+   "avis": [
+    {
+     "reponse": "fausse",
+     "justification": "L'éventail couvre la bouche ; la bouche n'est pas montrée."
+    },
+    {
+     "reponse": "juste",
+     "specificite": "adequate",
+     "justification": "Éventail devant la bouche, lèvre supérieure cachée : bouche partiellement visible."
+    }
+   ]
+  }
+ ]
+}

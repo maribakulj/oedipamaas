@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97O",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u111.json",
+    "empreinte": "a4e42fd1151f391842bd1ce0d9bf1ac3039af581c48e0edba4c5758cb13b81de"
+  },
+  "fiches": {
+    "X": "paquets/u111/fiche_X.json",
+    "Y": "paquets/u111/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "union sur e2, de mots « d'objets, de plantes et de fleurs » (l'étendue du D1) : R-F1 conforme",
+      "valeur_Y": "même union, de mots « objets, de plantes et de fleurs » : R-F1 indéterminé",
+      "valeur_premiere": "mots de l'union : « objets, de plantes et de fleurs »",
+      "decision": "mots de l'union : « d'objets, de plantes et de fleurs », l'étendue du D1",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« métamorphoses d'objets, de plantes et de fleurs »"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 indéterminé pour Y). Φ est identique ; seuls les mots de l'union diffèrent. Le 5.13 ne fixe pas les mots à la lettre ; ceux de X couvrent toute l'étendue du D1, ce qui rend le contrôle R-F1 décidable. Désaccord de forme.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Forme seulement : la lecture première donnait à l'union les mots « objets, de plantes et de fleurs » (ceux de Y) ; la décision retient ceux de X, qui couvrent l'étendue du D1."
+  },
+  "fiche_adjugee": "adjugees/u111.json",
+  "regles_creees": []
+}

@@ -1,0 +1,89 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "42c8db0d",
+    "notation": "83(OVID, Metamorphoses V:200-249)",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "83(OVID, Metamorphoses V)",
+      "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+      "description": "les épisodes du livre V des Métamorphoses d'Ovide, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Phinée est changé en pierre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHINEUS",
+            "marque": "difference",
+            "mots": "Phineus"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:turn",
+            "marque": "difference",
+            "mots": "turned"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Phineus is turned"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:stone",
+            "marque": "difference",
+            "mots": "stone"
+          },
+          {
+            "id": "e5",
+            "nature": "autre",
+            "description": "résultat de la transformation : Phinée devient pierre",
+            "porte_sur": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "to"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L5",
+            "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : un verbe à une seule figure (pas de D2) ; « to » donne le résultat d'une transformation (« turned to » comme « turned into ») : pas de D5, élément autre (5.6, L5). Le passif sans complément d'agent : Phinée patient, aucun agent écrit (Persée et la tête de Gorgone sont dans une sœur, non dans le libellé). Pas de D8 : la notation n'a pas de suffixe après la parenthèse. Rien du parent ni de toutes les sœurs : tout est différence."
+}

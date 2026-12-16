@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11Q611",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/92514278.json",
+    "empreinte": "aeb176f379f36258a78d51ae455c748032e05736c05311ace1390bdf6f739344"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/92514278/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/92514278/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D13 ellipse tete_seule sur « object » (restitué « votive object »)",
+      "valeur_Y": "pas de D13 (Φ restitue pourtant votive_object)",
+      "valeur_premiere": "D13 ellipse tete_seule sur « object »",
+      "decision": "Un D13 tete_seule sur « object ».",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "'ex-voto', image votive ou objet votif"
+        }
+      ],
+      "motif": "« object » est réduit à sa tête, l'adjectif « votive » élidé : l'autre langue le répète (« objet votif »). Le 3.11 en fait un D13 tete_seule ; Y écrit la restitution dans Φ sans relever le déclencheur (§ 4.2 bis). Unité venue par O-4 : l'indétermination R-F1 tient à des mots d'union plus larges que l'étendue du « or », non à un défaut de Φ.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e1",
+      "valeur_X": "e1 (union ex_voto / votive_image / votive_object) : difference",
+      "valeur_Y": "e1 : difference",
+      "valeur_premiere": "e1 : non_distinctif",
+      "decision": "Accord rouvert (unité venue par O-4) : e1 est non_distinctif.",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "giving an 'ex voto'",
+          "notation": "11Q61"
+        }
+      ],
+      "motif": "Le § 6 rend non_distinctif un élément que le libellé d'un parent implique. Le parent exige un ex-voto ; toute image qui le satisfait satisfait l'union dont ex_voto est un terme. Sans sœur, aucun élément ne distingue : le § 6 le permet.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au « or » l'étendue « image or object » ; X et Y, d'accord, donnent « votive image or object » (2.2 : chaque terme avec ses adjectifs), que la décision sur 6ac35733 retient aussi. L'unité est venue par O-4, mais l'accord est conforme au texte : non rouvert."
+  },
+  "fiche_adjugee": "adjugees/92514278.json"
+}

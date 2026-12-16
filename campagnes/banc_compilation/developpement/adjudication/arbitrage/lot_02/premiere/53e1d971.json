@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "53e1d971", "notation": "11H(JOSEPH)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["possession_parente"],
+      "etendue": "the foster-father of Christ",
+      "indices": [
+        {"source": "libelle", "citation": "un nom de parenté (« foster-father ») avec son complément, une figure (« Christ ») : D4 (2.1, 3.7)"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["possession_parente"],
+      "etendue": "husband of Mary",
+      "indices": [
+        {"source": "libelle", "citation": "un nom de parenté (« husband ») avec son complément, une figure (« Mary ») : D4"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11H(...)", "mots": "male saints", "description": "la figure est un saint ; le libellé ne le redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Joseph de Nazareth, père nourricier du Christ et époux de Marie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "JOSEPH", "marque": "difference", "mots": "Joseph"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:foster_father", "marque": "difference", "mots": "foster-father"},
+          {"id": "e3", "nature": "referent", "sorte": "individu", "nom": "CHRIST", "marque": "difference", "mots": "Christ"},
+          {"id": "e4", "nature": "relation", "de": "e1", "relation": "lex:of", "vers": "e3", "marque": "difference", "mots": "of"},
+          {"id": "e5", "nature": "distincts", "entre": ["e1", "e3"], "marque": "difference", "mots": "of"},
+          {"id": "e6", "nature": "referent", "sorte": "individu", "nom": "NAZARETH", "marque": "difference", "mots": "Nazareth"},
+          {"id": "e7", "nature": "relation", "de": "e1", "relation": "lex:of", "vers": "e6", "marque": "difference", "mots": "of"},
+          {"id": "e8", "nature": "type", "porte_sur": "e1", "type": "lex:husband", "marque": "difference", "mots": "husband"},
+          {"id": "e9", "nature": "referent", "sorte": "individu", "nom": "MARY", "marque": "difference", "mots": "Mary"},
+          {"id": "e10", "nature": "relation", "de": "e1", "relation": "lex:of", "vers": "e9", "marque": "difference", "mots": "of"},
+          {"id": "e11", "nature": "distincts", "entre": ["e1", "e9"], "marque": "difference", "mots": "of"}
+        ]
+      },
+      "elements_facultatifs": [
+        {"mots": "flowering rod or wand, lily, carpenter's tools", "marqueur": "possible attributes"}
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(j), ['JOSEPH']), type(v(j), foster_father), nom(v(c), ['CHRIST']), relation(v(j), of, v(c)), distincts(v(j), v(c)), nom(v(n), ['NAZARETH']), relation(v(j), of, v(n)), type(v(j), husband), nom(v(m), ['MARY']), relation(v(j), of, v(m)), distincts(v(j), v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Une chaîne d'appositions d'une même figure, sans coordination (R-15) : pas de D1. Deux noms de parenté avec leur complément : deux D4 (3.7), écrits possession (relation of du possédé, Joseph, vers le possesseur, et distincts). « of Nazareth » : origine, relation vers un lieu (5.3). Je n'ai pas écrit distincts entre le Christ et Marie : le libellé ne les présente pas l'un à l'autre. « possible attributes » : facultatif, sans construction (y compris « or » et « 's »)."
+}

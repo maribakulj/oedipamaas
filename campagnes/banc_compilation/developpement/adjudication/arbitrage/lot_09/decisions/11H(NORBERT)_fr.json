@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(NORBERT)",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/3adb2f05.json",
+  "empreinte": "e1ef5982407ef98129082e925a10d5ad766771c642a596baf6e1ad415cc20aba"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/3adb2f05/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/3adb2f05/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "deux référents : un ordre (individu) et le groupe PREMONTRES (nom), reliés par lex:de",
+   "valeur_Y": "un référent entite de type composé lex:ordre_des_prémontrés, sans nom",
+   "valeur_premiere": "un référent entite : nom PREMONTRES, type lex:ordre",
+   "decision": "un seul référent, nom de groupe PREMONTRES, avec le type lex:ordre",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« the founder of the Praemonstratensians » : ce qui est fondé est le groupe lui-même, nommé d'un mot à majuscule"
+    },
+    {
+     "source": "libelle",
+     "citation": "« l'ordre des Prémontrés » : « Prémontrés » à majuscule, sans article indéfini"
+    }
+   ],
+   "motif": "3.7 : une apposition (« la ville de Harân ») fait un seul référent ; l'autre langue montre que l'ordre est le groupe des Prémontrés, ce qui exclut deux référents (X). 5.3 : un groupe écrit avec majuscule dans les deux langues est un nom, non un type composé (Y).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/3adb2f05.json",
+ "regles_creees": []
+}

@@ -1,0 +1,90 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ec9cac73",
+    "notation": "43C1144",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un chasseur qui sonne du cor de chasse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "herite": true,
+            "sorte": "individu",
+            "type": "lex:hunter"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "blowing",
+            "predicat": "lex:blow"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "hunting horn",
+            "sorte": "individu",
+            "type": "lex:hunting_horn"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "blowing the hunting horn",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), hunter), evenement(v(e2), blow), role(v(e2), agent, v(e1)), type(v(e4), hunting_horn), role(v(e2), patient, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "quelqu'un qui sonne du cor, sans être le chasseur",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« hunter » : la figure de la notation",
+          "notation": "43C114"
+        },
+        {
+          "source": "enfants",
+          "citation": "« blowing the hunting horn - CC - female hunter, huntress » : celle qui sonne est la chasseuse",
+          "notation": "43CC1144"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de déclencheur : un verbe à une seule figure. L'agent que le libellé suppose sans le nommer vient du parent, « hunter » : hérité, non distinctif (5.11). « hunting horn » en un seul type : les mots-clés le donnent entier (« hunting-horn »). Le gérondif se lemmatise à l'infinitif (R-16), l'objet est patient (R-7)."
+}

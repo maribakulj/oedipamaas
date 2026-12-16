@@ -1,0 +1,72 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25FF39(WRYNECK)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/78a54e5b.json",
+  "empreinte": "1754744b300675beab0cddffeb3ac7d3ede96e852817648402c2802a2aadaf37"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/78a54e5b/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/78a54e5b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e1 entite",
+   "valeur_Y": "point de sorte : e1 individu",
+   "valeur_premiere": "e1 individu",
+   "decision": "e1 individu (point de sorte)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« other birds: wryneck » : l'espèce au singulier"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« other birds: cuckoo - FF - fabulous animals » : le pluriel est celui du gabarit",
+     "notation": "25FF39(CUCKOO)"
+    }
+   ],
+   "motif": "Point de sorte. R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte du mot de l'espèce : individu au singulier.",
+   "regles": [
+    "R-4"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "residu, sauf : les oiseaux des autres rubriques d'oiseaux du parent (description)",
+   "valeur_Y": "residu, sauf : les huit sœurs de la feuille, par leurs notations",
+   "valeur_premiere": "residu, sauf : description (sœurs hors feuille)",
+   "decision": "le « sauf » de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« other birds: cuckoo - FF - fabulous animals » : la sœur est elle-même un « other bird »",
+     "notation": "25FF39(CUCKOO)"
+    }
+   ],
+   "motif": "4.5 : « sauf » les cas des sœurs de la classe résiduelle. Les sœurs de la feuille sont des espèces de la même classe « other birds » : les en exclure contredit leur libellé. Les cas exclus ne sont pas sur la feuille.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/78a54e5b.json",
+ "regles_creees": []
+}

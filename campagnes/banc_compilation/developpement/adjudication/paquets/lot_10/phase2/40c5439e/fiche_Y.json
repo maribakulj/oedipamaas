@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "40c5439e",
+  "notation": "73D82(REED)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "le roseau ~ instrument de la Passion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « le roseau ~ instrument de la Passion »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« la croix ~ instrument de la Passion » : le même « ~ »",
+     "notation": "73D82(CROSS)"
+    },
+    {
+     "source": "parent",
+     "citation": "« un seul instrument de la Passion (avec NOM) »",
+     "notation": "73D82(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le roseau, traité comme instrument de la Passion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:roseau",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "roseau"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:instrument",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "instrument"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:passion",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "Passion"
+     },
+     {
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le roseau et la Passion"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 aspect, non distinctif (parent et sœurs) mais non représentable (7.2). « de la Passion » : un événement, non une figure : relation lex:de. Pas de D8 (aucun suffixe)."
+}

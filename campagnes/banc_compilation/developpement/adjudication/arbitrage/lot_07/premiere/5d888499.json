@@ -1,0 +1,138 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5d888499",
+    "notation": "71H9242",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "David gives Solomon the plan of the temple",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe avec deux figures : David (agent) et Salomon (destinataire)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71H924",
+      "mots": "instructs Solomon to build the temple",
+      "description": "l'ordre de David de construire le temple, cadre que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "David donne à Salomon le plan du temple",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "DAVID",
+            "marque": "non_distinctif",
+            "mots": "David"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:give",
+            "marque": "difference",
+            "mots": "gives"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "David gives"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SOLOMON",
+            "marque": "non_distinctif",
+            "mots": "Solomon"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "destinataire",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "gives Solomon"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "gives"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:plan",
+            "marque": "difference",
+            "mots": "plan"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "the plan"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:temple",
+            "marque": "non_distinctif",
+            "mots": "temple"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:of",
+            "vers": "e9",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(d), ['DAVID']), evenement(v(e), give), role(v(e), agent, v(d)), nom(v(s), ['SOLOMON']), role(v(e), destinataire, v(s)), distincts(v(d), v(s)), type(v(p), plan), role(v(e), patient, v(p)), type(v(t), temple), relation(v(p), of, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D2 : deux figures. L'objet donné est le patient (R-7), Salomon le destinataire. « of the temple » : « of » suivi d'une chose, pas de D4 (3.7). David, Salomon, leur distinction et le temple sont dans le parent : non distinctifs ; « give » manque à la sœur 71H9241 : différence."
+}

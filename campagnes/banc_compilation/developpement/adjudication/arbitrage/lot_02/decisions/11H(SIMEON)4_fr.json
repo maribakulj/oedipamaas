@@ -1,0 +1,111 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(SIMEON)4",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/6ac35733.json",
+    "empreinte": "904d99efd34abc37552c1bb350f1a96015cd7b0869ad5caa90fafaff4ce36b7d"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/6ac35733/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/6ac35733/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D8",
+      "valeur_Y": "D8 subdivision (nom_repete), étendue le libellé entier",
+      "valeur_premiere": "D8 subdivision (nom_repete), étendue le libellé entier",
+      "decision": "Un D8 : la notation a la forme Racine(NOM)Suffixe.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Simeon Christophorus (the Just, the Grey); possible attributes: the infant Christ in his arms",
+          "notation": "11H(SIMEON)"
+        }
+      ],
+      "motif": "La notation 11H(SIMEON)4, subdivision de la notation à nom 11H(SIMEON), porte un suffixe après la parenthèse : le 2.1 (D8) et le 4.2 en font une subdivision, nom répété ici. X oublie le déclencheur (§ 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "D13 ellipse tete_seule sur « activités »",
+      "valeur_Y": "pas de D13",
+      "valeur_premiere": "D13 ellipse tete_seule sur « activités »",
+      "decision": "Un D13 tete_seule sur « activités », restitué « activités non-miraculeuses et événements non-miraculeux ».",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "non-miraculous activities and events"
+        },
+        {
+          "source": "soeurs",
+          "citation": "activités et événement miraculeux ~ saint",
+          "notation": "11H(SIMEON)5"
+        }
+      ],
+      "motif": "« non-miraculeux » porte sur les deux termes (l'autre langue l'antépose aux deux ; la sœur 11H(SIMEON)5 couvre les activités miraculeuses) ; « activités » est réduit à sa tête, son modificateur élidé : le 3.11 en fait un D13 tete_seule (« old men and women »). Y oublie le déclencheur.",
+      "regles": []
+    },
+    {
+      "point": "c2.etendue",
+      "valeur_X": "D1 d'étendue « activités et événements non-miraculeux »",
+      "valeur_Y": "D1 d'étendue « activités et événements »",
+      "valeur_premiere": "D1 d'étendue « activités et événements »",
+      "decision": "Étendue du D1 : « activités et événements non-miraculeux ».",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "activités et événements non-miraculeux"
+        }
+      ],
+      "motif": "Le 2.2 prend chaque terme avec ses adjectifs : l'adjectif appartient au dernier terme, élidé du premier (D13), comme « old » dans « old men and women » ; ce n'est pas un complément commun extérieur aux termes. La lecture première l'excluait : elle est corrigée.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme de sujet Siméon et d'aspect les activités (référent concept, union, propriété non_miraculeux), sans rôle de Siméon",
+      "valeur_Y": "theme de sujet les activités (référent processus, union, propriété) et d'aspect le type saint, sans rôle de Siméon",
+      "valeur_premiere": "événement (union de termes composés), Siméon agent, theme de sujet l'événement et d'aspect le type saint",
+      "decision": "Un événement de prédicat l'union activité/événement, propriété non_miraculeux, dont Siméon est l'agent ; theme de sujet l'événement et d'aspect le type saint (le générique, qui est Siméon).",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint"
+        }
+      ],
+      "motif": "Le 4.3 donne au theme d'un « X ~ Y » pour sujets les référents de X et pour aspect les éléments de Y : X l'inverse. Le 4.9 lit l'aspect d'un tiret avec la figure pour participant (nom d'action : événement, rôle du 5.6) : ni X ni Y ne donnent de rôle à Siméon, et Y écrit les noms d'action en référent. L'union et la propriété, communes aux deux fiches, sont gardées.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Deux accords de X et Y ne sont pas rouverts. « le Vieillard » : la lecture première en faisait un type (R-15), X et Y un surnom sans élément, avant R-15 (O-10, listé). L'union : la lecture première l'écrivait en termes composés (5.2 : ne pas décomposer un terme d'union) ; X et Y la décomposent en union et propriété commune, ce qui est ici équivalent : non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/6ac35733.json"
+}

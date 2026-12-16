@@ -1,0 +1,68 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47F",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u033.json",
+    "empreinte": "a911161fd5099ce2451be4204b2e9c9cfe67b64f89e8685064cccb83cddbbe9c"
+  },
+  "fiches": {
+    "X": "paquets/u033/fiche_X.json",
+    "Y": "paquets/u033/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "enumeration ; union lex:before_production | lex:after_production sur un concept",
+      "valeur_Y": "enumeration ; même union",
+      "valeur_premiere": "enumeration ; union lex:before_production | lex:after_production, portée par un événement",
+      "decision": "enumeration ; l'union des deux termes restitués satisfait R-F1 (accord confirmé sur la fonction et l'union)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "47F1",
+          "citation": "« planning, designing ~ production » : l'avant"
+        },
+        {
+          "source": "enfants",
+          "notation": "47F2",
+          "citation": "« sorting, packing of products » : l'après"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 indéterminé). Les enfants reprennent l'avant et l'après séparément : énumération ; l'union de deux types composés est celle de R-26 (O-14) : R-F1 satisfait. Hors de ce point : le D13 de R-26, et la sorte concept du porteur, que R-25 ne marque pas (ma lecture première écrit un événement). Classé desaccord_de_forme faute d'un classement « accord » au schéma (critère manquant, BILAN).",
+      "regles": [
+        "R-26"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "representable_equivalente (accord confirmé)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« before and after production »"
+        }
+      ],
+      "motif": "Accord confirmé : une union de types sur une même variable s'écrit exactement par un ou (7.1, 7.2) ; la restitution de R-26 ne change pas la classe. Classé desaccord_de_forme faute d'un classement « accord » au schéma (critère manquant, BILAN).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u033.json",
+  "regles_creees": []
+}

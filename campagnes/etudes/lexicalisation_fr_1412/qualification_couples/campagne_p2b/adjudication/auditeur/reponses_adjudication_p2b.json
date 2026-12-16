@@ -1,0 +1,480 @@
+[
+ {
+  "id": "848d8b9b",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Doute : « doric » français, emprunt, désigne le scots du Nord-Est ; le grec ancien se dit « dorien ». Synset grec : autre sens, lien seulement historique.",
+  "type": "aucune",
+  "regle": "Règle emprunt de P2a (sens d'origine) et précision 1 ; un avis manque de connaissance sur l'emprunt."
+ },
+ {
+  "id": "ca2151f3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Gemme = pierre précieuse ou fine, montée ou non ; le synset, restreint dans la glose à la pierre sertie dans un bijou, est un cas plus particulier. Doute.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "c0dcd6cb",
+  "reponse": "oui",
+  "justification": "Répertoire (liste alphabétique de noms et d'adresses, répertoire professionnel) est un sens français que directory traduit ; l'indication informatique ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "071969d9",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Hand traduit main (organe) ; le synset, le côté (« on every hand »), en est le sens étendu, relation transparente (à main droite). Non imposé par l'accord des avis.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "f6cfea63",
+  "reponse": "oui",
+  "justification": "Carré désigne aussi un objet ou espace de forme carrée (carré de soie, de jardin) ; square le traduit. L'indication géométrique ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "031af758",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Colle = adhésif en général ; le synset est la colle de farine ou d'amidon pour papier, cas plus particulier, sans sens français distinct. Doute.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "a1858b1a",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Technique traduit méthode (procédé) ; le synset est l'habileté acquise par la pratique. Procédé et maîtrise : aucune relation de la liste. Doute.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "b41ddb57",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Overtime traduit heures supplémentaires (travail au-delà de la durée réglementaire) ; le synset applique la même définition au jeu (prolongation) : sens étendu.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "62f6710c",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Stand traduit stand (étalage, présentoir, support) ; le synset est le kiosque à musique, sens de stand sans relation de la liste avec l'étalage.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "e730979b",
+  "reponse": "oui",
+  "justification": "Tare désigne aussi un défaut grave d'une personne, moral ou de caractère ; flaw le traduit. Nuance d'intensité seulement ; l'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "44d06112",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Enquête = investigation ; le synset est une question, une demande de renseignements isolée : cas plus particulier, partie d'une enquête. Le français n'a pas ce sens.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "12f43994",
+  "reponse": "oui",
+  "justification": "Doute : gorge (gosier, passage des aliments) est un sens français ; gorge, gullet anglais le traduisent. L'indication (défilé) ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "51af0849",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Cuneus français : région anatomique ; le synset est la forme en coin. Lien seulement étymologique (latin « coin »), pas une relation de la liste. Doute.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "66571261",
+  "reponse": "oui",
+  "justification": "Doute (terme spécialisé) : radiation adaptative ou évolutive, attestée en biologie française ; radiation la traduit. L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "49fc8a5f",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "March (mois) traduit mars ; le synset est le nom commun march (marche, progression), autre mot anglais par la casse (casse inverse).",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "9ccb4bef",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Drink traduit consommation (boisson prise) ; le synset est l'acte de boire à l'excès : relation objet et action. L'avis « cas plus particulier » nomme mal la relation.",
+  "type": "action_agent_cause_effet",
+  "regle": "Métonymies régulières = relations nommables ; oui si le mot français a lui-même ce sens, sinon sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "f82fd223",
+  "reponse": "oui",
+  "justification": "Doute : échantillonnage désigne aussi l'ensemble des échantillons retenus ; sampling le traduit (a sampling of). Le français a ce sens de résultat.",
+  "type": "action_agent_cause_effet",
+  "regle": "Métonymies régulières = relations nommables ; oui si le mot français a lui-même ce sens, sinon sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "9397119f",
+  "reponse": "oui",
+  "justification": "Nom au sens de réputation (se faire un nom, salir son nom) est un sens français courant ; name le traduit. L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "f7e1d6d4",
+  "reponse": "oui",
+  "justification": "Patriarcat désigne aussi l'organisation sociale patriarcale ; patriarchate, moins courant que patriarchy, le traduit (règle P2a). L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "0f112f2a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Timber traduit bois (matière) ; le synset est le terrain boisé : relation contenant et contenu (terre portant le bois sur pied).",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "a608cc29",
+  "reponse": "oui",
+  "justification": "Doute (terme spécialisé) : forme, rang ou variante infraspécifique en biologie, est attestée en français ; form le traduit. L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "1fc70469",
+  "reponse": "oui",
+  "justification": "Tubercule a un sens médical distinct : lésion caractéristique de la tuberculose ; tubercle le traduit. Sens distinct de même extension, donc oui.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "51868a95",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Majuscule de Sabbath conventionnelle, pas autre_casse. Sabbat (repos juif du samedi) traduit sabbath ; le synset couvre aussi dimanche et vendredi : cas plus général.",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "c05795c0",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Angle (peuple germanique) traduit Angle ; le synset est le nom commun angle (point de vue partial), autre mot anglais par la casse (casse inverse).",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "7dbeb9e3",
+  "reponse": "oui",
+  "justification": "Doute : cime au figuré (la cime des honneurs, le plus haut degré) est lexicalisée, littéraire ; peak la traduit (at the peak of his fame).",
+  "type": "propre_figure",
+  "regle": "Un sens figuré lexicalisé du mot français compte (partie commune, registres) ; s'il manque au français, sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "83ea114f",
+  "reponse": "oui",
+  "justification": "Sol, dispersion colloïdale (procédé sol-gel), est un terme français de chimie ; sol le traduit. L'indication (note de musique) ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "344906df",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Hole traduit trou (cavité) ; le synset, situation difficile (in a hole), en est le sens figuré, métaphore transparente : propre et figuré.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "6a12ac9f",
+  "reponse": "oui",
+  "justification": "Rachat (action de racheter un bien, des titres) est un sens français courant ; redemption le traduit (redemption of bonds). L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "6945b29b",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Exile traduit exil (état) ; le synset est la personne qui vit hors de son pays : relation état et personne dans cet état.",
+  "type": "action_agent_cause_effet",
+  "regle": "Métonymies régulières = relations nommables ; oui si le mot français a lui-même ce sens, sinon sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "f70b4a75",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Transfer traduit transfert (action) ; le synset est la personne transférée : relation action et personne qui la subit, métonymie régulière.",
+  "type": "action_agent_cause_effet",
+  "regle": "Métonymies régulières = relations nommables ; oui si le mot français a lui-même ce sens, sinon sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "27b4f423",
+  "reponse": "oui",
+  "justification": "Doute : embarras de richesses, rattaché à embarras, désigne la surabondance ; an embarrassment of riches, même chose dans la même phrase.",
+  "type": "autre",
+  "regle": "Emploi en locution, au pluriel ou collectif : oui si rattaché au mot et désignant la même chose (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "20dbffee",
+  "reponse": "oui",
+  "justification": "Doute : angle figuré (sous cet angle, l'angle d'un article) est courant ; la partialité de slant est une connotation. L'indication géométrique ne restreint pas.",
+  "type": "propre_figure",
+  "regle": "Un sens figuré lexicalisé du mot français compte (partie commune, registres) ; s'il manque au français, sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "43ce4c4a",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Pride (marche des fiertés) traduit pride, emprunt ; le synset est le nom commun pride (fierté, satisfaction), autre mot anglais par la casse.",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "a4c04242",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Contretemps traduit contretemps (incident fâcheux) ; le synset est une altercation, un accrochage : aucune relation de la liste, glissement historique.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "d20580bc",
+  "reponse": "oui",
+  "justification": "Doute : météo, abréviation de météorologie, désigne aussi la science ; meteorology la traduit (règle P2a des abréviations). L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "cd959d49",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Minuscule de stockage (le chien s'écrit Alsatian) : la casse ne compte pas. Le synset est le berger allemand, sans relation de la liste avec le gentilé ou la langue.",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "6238da50",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Gouffre (abîme profond, ou gouffre financier) ; le synset, tout trou de taille notable, est plus général que gouffre. Doute.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "e6c377f8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Cutting traduit découpe (action de couper) ; le synset, la coupe du jeu de cartes, en est le sens étendu : diviser en deux.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "be9e361c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Base traduit support (socle) ; le synset, fondement d'un raisonnement, en est le sens figuré : propre et figuré.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "9bd148b1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : rang = place dans un ordre quelconque ; le synset, restreint au sport dans sa glose, est un cas plus particulier sans sens français distinct.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "4d29a885",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Core traduit noyau (partie centrale) ; le synset, cœur de réacteur, est un cas plus particulier de partie centrale, que noyau ne désigne pas.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "fc694414",
+  "reponse": "oui",
+  "justification": "Les actualités (radio, télévision) désignent l'émission d'information ; the news, même chose dans la même phrase. Doute : emploi au pluriel, un peu vieilli.",
+  "type": "autre",
+  "regle": "Emploi en locution, au pluriel ou collectif : oui si rattaché au mot et désignant la même chose (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "db8bf8ae",
+  "reponse": "oui",
+  "justification": "Couverture de lit est un sens français courant ; cover (the covers) le traduit. L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "f4fb0133",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Trap traduit piège ; le synset, obstacle de golf (sand trap), en est le sens étendu : l'obstacle piège la balle, métaphore transparente.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "06103a7c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Simulation traduit simulation (action) ; le synset est une représentation tangible, une maquette : action et résultat, sens que le français n'a pas. Doute.",
+  "type": "action_agent_cause_effet",
+  "regle": "Métonymies régulières = relations nommables ; oui si le mot français a lui-même ce sens, sinon sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "83493467",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : rate traduit taux (grandeur rapportée à une autre) ; le synset, vitesse de progression, en est le cas particulier rapporté au temps.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "4d7f73a5",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Majuscule de Holy Order conventionnelle, pas autre_casse. Ordonnance (prescription, règlement) ; le synset est l'ordre sacré : aucune relation de la liste.",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "fc88eb9f",
+  "reponse": "oui",
+  "justification": "Doute : le synset réunit leaf, leafage, foliage ; la glose générique vaut pour l'emploi collectif foliage, qui désigne le feuillage.",
+  "type": "autre",
+  "regle": "Emploi en locution, au pluriel ou collectif : oui si rattaché au mot et désignant la même chose (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "07e6ba8e",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Stirrer traduit aussi agitateur (fauteur de troubles) ; le synset, alarmiste qui répand des rumeurs, en est un cas plus particulier.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "8e4cf009",
+  "reponse": "oui",
+  "justification": "Axe géométrique (droite passant par un corps ou une figure) est un sens français ; axis le traduit. L'indication (pièce matérielle) ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "604ebebd",
+  "reponse": "oui",
+  "justification": "Doute : remarque a le sens distinct de note écrite ajoutée à un texte (remarques en marge) ; comment le traduit.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "c6bd889d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Maintenance traduit maintenance (entretien des choses) ; le synset, subsistance des personnes, applique la même définition à un autre domaine : sens étendu.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "ddadff8a",
+  "reponse": "oui",
+  "justification": "Charge au sens d'accusation (les charges retenues, témoin à charge) est un sens français courant ; charge le traduit. L'indication ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "75f05965",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Poule traduit hen pour la femelle des gallinacés ; le synset, toute femelle adulte d'oiseau, est plus général que poule.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "1baa2a84",
+  "reponse": "oui",
+  "justification": "Abîme au figuré (un abîme les sépare) est courant ; gulf le traduit. L'indication littérale ne restreint pas.",
+  "type": "propre_figure",
+  "regle": "Un sens figuré lexicalisé du mot français compte (partie commune, registres) ; s'il manque au français, sens_voisin (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "b9ea3123",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pyramid traduit pyramide (forme) ; le synset, spéculation par achats empilés, en est le sens figuré : propre et figuré.",
+  "type": "sens_voisin_contre_autre_sens",
+  "regle": "Précision 1 : sens_voisin seulement avec une relation de la liste ou un sens étendu transparent ; sinon autre_sens_du_mot_anglais (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "4a2ebdea",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Pole (Polonais) traduit Polonais ; le synset est le nom commun pole (pôle terrestre), autre mot anglais par la casse (casse inverse).",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "3da6f110",
+  "reponse": "oui",
+  "justification": "Une céramique désigne aussi l'objet en céramique, sens français courant ; ceramic le traduit. L'indication (matériau) ne restreint pas.",
+  "type": "indication_contre_synset",
+  "regle": "L'indication ne restreint pas : oui si le synset est un sens attesté du mot français que le mot anglais traduit (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "d39a4524",
+  "reponse": "oui",
+  "justification": "Doute (sens technique rare) : câble, longueur de câble, unité marine (encablure) ; cable, cable length le traduit.",
+  "type": "aucune",
+  "regle": "Partie commune : un sens spécialisé attesté compte ; question de connaissance, pas d'ambiguïté de la consigne."
+ },
+ {
+  "id": "6162ad4d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : merde = chose sans valeur en général ; le synset, message sans valeur, en est un cas plus particulier sans sens français distinct.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "b4b5fd13",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Pride (marche des fiertés) traduit pride, emprunt ; le synset est le nom commun pride (estime de soi), autre mot anglais par la casse.",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "8b13a9c7",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Doute : Géant et Giant, écrits avec majuscule, sont des noms propres ; le synset est le nom commun giant, autre mot par la casse (règle P2a).",
+  "type": "casse_fr_en",
+  "regle": "Casse jugée telle qu'écrite ; autre_casse si la casse sépare deux mots anglais, dans les deux directions (la consigne ne tranche pas : règle du journal)"
+ },
+ {
+  "id": "2524dfe9",
+  "reponse": "oui",
+  "justification": "Doute : nouvelle lune désigne aussi le premier mince croissant observé (calendrier musulman) ; new moon, même phase dans la même phrase.",
+  "type": "plus_general_plus_precis",
+  "regle": "Précision 2 et règle « autre » de P2a : synset plus général ou plus particulier = sens_voisin, sauf sens français distinct de même extension (la consigne ne tranche pas : règle du journal)"
+ }
+]

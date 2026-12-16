@@ -1,0 +1,81 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6d1b78a5",
+  "notation": "92N1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Pluto (Hades), Dis Pater, Orcus",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pluto » : un seul des termes parmi les mots-clés (3.2, règle 2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« gods of the underworld »",
+     "notation": "92N"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "trois noms propres : pourraient être trois dieux (coprésence) ; mais le mot-clé unique « Pluto » les fait lire comme noms d'un seul"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "gods of the underworld",
+   "description": "le parent : les dieux des Enfers ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pluton, aussi nommé Hadès, Dis Pater, Orcus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Pluto (Hades), Dis Pater, Orcus",
+      "sorte": "individu",
+      "nom": [
+       "PLUTO",
+       "HADES",
+       "DIS PATER",
+       "ORCUS"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['PLUTO', 'HADES', 'DIS PATER', 'ORCUS'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 : synonymes par le mot-clé unique « Pluto » (règle 2 du 3.2). « (Hades) » : variante entre parenthèses, une clé. Un seul référent à plusieurs clés. « (story of) » : préfixe, pas de construction."
+}

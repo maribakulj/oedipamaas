@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4812c851",
+  "notation": "31A140",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "représentation allégorique de figure humaine de proportions idéales",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« représentation allégorique » : le mot dit ce qu'est l'œuvre, avec un sujet (figure humaine …)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« représentation allégorique de … ; 'Bellezza feminile' (Ripa) » : le même libellé, une allégorie",
+     "notation": "31AA140"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une représentation allégorique dont le sujet est une figure humaine de proportions idéales",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "genre",
+      "marque": "difference",
+      "mots": "représentation allégorique",
+      "genre": "lex:représentation_allégorique"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "figure humaine",
+      "sorte": "individu",
+      "type": "lex:figure"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "humaine",
+      "porte_sur": "e2",
+      "propriete": "lex:humain"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "proportions",
+      "sorte": "entite",
+      "type": "lex:proportion"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "idéales",
+      "porte_sur": "e4",
+      "propriete": "lex:idéal"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "de proportions",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "marque": "difference",
+      "mots": "de figure",
+      "sujets": [
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D7 (genre_et_sujet). « représentation allégorique » : écrit en un seul type de genre (choix non réglé : « allégorique » pourrait être un symbole, L9). « de figure humaine » après un mot de genre : le sujet de l'œuvre, pas un D4. La figure idéale est le libellé du parent (non distinctif) ; le genre distingue."
+}

@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12A43492",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/f07cbd55.json",
+  "empreinte": "d87a8357426a759ed411ee9a07ad1bdfb7bd5eafb8b21c16c505ddd7938a3cea"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/f07cbd55/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/f07cbd55/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sujets du theme : e1, e2 (les ruines, le Temple)",
+   "valeur_Y": "sujets du theme : e1, e2, e3 (avec la relation lex:de)",
+   "valeur_premiere": "sujets du theme : e1, e2",
+   "decision": "sujets du theme : les référents e1 et e2",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Le 4.3 donne pour sujets du theme « les référents de X » ; la relation e3 n'est pas un référent, et elle reste conjointe dans les deux fiches. Même lecture, écriture de X.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/f07cbd55.json",
+ "regles_creees": []
+}

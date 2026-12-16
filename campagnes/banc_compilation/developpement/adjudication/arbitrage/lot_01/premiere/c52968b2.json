@@ -1,0 +1,224 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c52968b2",
+    "notation": "95B(HERO & LEANDER)7",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(histoire d') Héro et Léandre - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(HERO & LEANDER)7 : un nom entre parenthèses suivi du suffixe 7"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (histoire d') Héro et Léandre - exploits majeurs » : le même gabarit",
+          "notation": "95B(HERO & LEANDER)3"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Héro et Léandre",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus, sous « (histoire d') »"
+        },
+        {
+          "source": "parent",
+          "citation": "en : « (story of) Hero and Leander » : une histoire (le libellé français du parent, « (histoire d') Ino », est fautif : E-4)",
+          "notation": "95B(HERO & LEANDER)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "aspects spécifiques, aspects allégoriques",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« specific aspects, allegorical aspects » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« allégorie » est un mot dérivé, non un des termes : il ne compte pas (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "en tant que protecteur de",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« en tant que » suivi d'un nom au singulier : le rôle de la figure ; complément tronqué"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Héro et Léandre, sous leurs aspects spécifiques ou allégoriques, ou bien en tant que protecteurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERO",
+            "marque": "non_distinctif",
+            "mots": "Héro"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "LEANDER",
+              "LEANDRE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Léandre"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "et"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:aspect_spécifique",
+                "lex:aspect_allégorique"
+              ]
+            },
+            "marque": "difference",
+            "mots": "aspects spécifiques, aspects allégoriques"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "aspects"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:protecteur",
+            "marque": "difference",
+            "mots": "protecteur"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:protecteur",
+            "marque": "difference",
+            "mots": "protecteur"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e4",
+                "e5"
+              ],
+              [
+                "e6",
+                "e7"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "mot de rubrique (aspects) : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Héro et Léandre à la fois sous des aspects spécifiques ou allégoriques et en tant que protecteurs",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« (histoire d') Héro et Léandre - triomphe » : relève de la notation sans les montrer en protecteurs",
+          "notation": "95B(HERO & LEANDER)78"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "La liste a trois termes ; le troisième (« en tant que protecteur de ») n'est pas de même nature : le D1 ne couvre que les deux « aspects », et le D5 fait sa construction. Les enfants (triomphe, culte) montrent que la liste est une union, non une conjonction. Mot de rubrique « aspects » : theme (4.9). Complément tronqué : le type seul (3.9). Parent pris en anglais (E-4). Clés : HERO & LEANDER partagée (E-3)."
+}

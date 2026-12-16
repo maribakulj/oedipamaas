@@ -1,0 +1,246 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f2408b7c",
+    "notation": "71H26662",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "David rejette les objections : tous les hommes reçoivent la même part du butin",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « : » entre le rejet et ce qui le suit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "David rejette les objections, et tous les hommes reçoivent la même part du butin (figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "David",
+            "sorte": "individu",
+            "nom": "DAVID"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "rejette",
+            "predicat": "lex:rejeter"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "David rejette",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "objections",
+            "sorte": "entite",
+            "type": "lex:objection"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "rejette les objections",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "hommes",
+            "sorte": "entite",
+            "type": "lex:homme"
+          },
+          {
+            "id": "e7",
+            "nature": "quantification",
+            "marque": "difference",
+            "mots": "tous",
+            "quant": "tous",
+            "porte_sur": "e6"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "reçoivent",
+            "predicat": "lex:recevoir"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "les hommes reçoivent",
+            "evenement": "e8",
+            "role": "destinataire",
+            "participant": "e6"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "part",
+            "sorte": "individu",
+            "type": "lex:part"
+          },
+          {
+            "id": "e11",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "même",
+            "porte_sur": "e10",
+            "propriete": "lex:même"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "reçoivent la même part",
+            "evenement": "e8",
+            "role": "patient",
+            "participant": "e10"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "butin",
+            "sorte": "individu",
+            "type": "lex:butin"
+          },
+          {
+            "id": "e14",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "du",
+            "de": "e10",
+            "relation": "lex:de",
+            "vers": "e13"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L8",
+            "description": "« tous les hommes » : une quantification universelle"
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "David rejette les objections, en disant (décidant) que tous les hommes reçoivent la même part du butin (contenu non figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "David",
+            "sorte": "individu",
+            "nom": "DAVID"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "rejette",
+            "predicat": "lex:rejeter"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "David rejette",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "objections",
+            "sorte": "entite",
+            "type": "lex:objection"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "rejette les objections",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "tous les hommes reçoivent la même part du butin",
+            "sorte": "concept",
+            "type": "lex:tous_les_hommes_reçoivent_la_même_part_du_butin"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e6"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['DAVID']), evenement(v(e2), rejeter), role(v(e2), agent, v(e1)), type(v(e4), objection), role(v(e2), patient, v(e4)), type(v(e6), 'tous_les_hommes_reçoivent_la_même_part_du_butin'), role(v(e2), theme, v(e6))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "Ce qui suit le « : » est soit une scène figurée (l1 : le partage égal), soit la teneur de la décision de David, non figurée (l2, comme un discours rapporté, 5.6, R-13). Aucune source ne tranche : les mots-clés « recevoir », « égalité » conviennent aux deux, le parent (« David partage le butin ») aussi ; aucun verbe de parole n'introduit la proposition. Pas de D2 : chaque verbe n'a qu'une figure. Le « : » : contexte_restrictif, au plus près."
+}

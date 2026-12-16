@@ -1,0 +1,110 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5affb18b",
+  "notation": "26C114",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "four main directions",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the four main directions » : la notation est l'une des quatre"
+    },
+    {
+     "source": "parent",
+     "citation": "« the four main directions of the wind »",
+     "notation": "26C11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "26C11",
+   "mots": "of the wind",
+   "description": "les directions du vent, du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le vent d'ouest, l'une des quatre directions principales",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:west_wind",
+      "marque": "difference",
+      "mots": "west wind"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:direction",
+      "marque": "non_distinctif",
+      "mots": "directions"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:main",
+      "marque": "non_distinctif",
+      "mots": "main"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), west_wind), type(v(x), direction), propriete(v(x), main)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les quatre directions principales, toutes figurées",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of the four » : une seule des quatre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« north wind (one of the four main directions) » : les trois autres directions sont des sœurs",
+     "notation": "26C111"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La glose entre parenthèses n'est pas une partie exclue : son numéral fait un D12, qui nomme l'ensemble (4.6). Elle dit le genre dont le vent d'ouest est l'espèce : des types de plus sur le même référent (5.13). « west wind » en un type : le mot-clé le donne entier. La glose est dans toutes les sœurs : non distinctive."
+}

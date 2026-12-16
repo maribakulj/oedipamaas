@@ -1,0 +1,88 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71K422",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/89a8334d.json",
+  "empreinte": "c30459abbc3aa273b5236e34952d319319d660e30fc29511af008c6688386980"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/89a8334d/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/89a8334d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D5 « les dix tribus sont emmenées en exil » (autre_entite)",
+   "valeur_Y": "pas de D5",
+   "valeur_premiere": "pas de D5",
+   "decision": "pas de D5",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« les dix tribus sont emmenées en exil en Assyrie »"
+    }
+   ],
+   "motif": "« en exil » dit l'état ou la destination des tribus, non une apparence ni un rôle : règle A10-1. X note lui-même que c'est une destination.",
+   "regles": []
+  },
+  {
+   "point": "l2.phi",
+   "valeur_X": "lecture « épithète d'un ensemble » : une propriété lex:dix sur les tribus",
+   "valeur_Y": "aucun élément pour « dix »",
+   "valeur_premiere": "aucun élément pour « dix »",
+   "decision": "aucun élément pour le numéral",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Tribus du Nord » : l'ensemble connu"
+    }
+   ],
+   "motif": "Pour l'épithète d'un ensemble, le 4.6 dit : « Pas d'élément nombre ; dites-le dans le commentaire. » Le numéral nomme l'ensemble et ne contraint pas l'image (même décision en caea1c9c).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« exil » : sorte etat",
+   "valeur_Y": "« exil » : sorte concept",
+   "valeur_premiere": "pas de référent (une propriété lex:en_exil)",
+   "decision": "sorte individu (point de sorte)",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« emmenées en exil »"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8), dans les deux lectures. Le référent « exil » et sa relation lex:en sont l'accord des fiches, gardé (O-10 ; la règle A10-1 en ferait une propriété). Le 5.13 ne donne pas la sorte etat à un référent ; le libellé ne marque pas l'exil comme non figuré : un nom au singulier est individu (R-25).",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait « en exil » par une propriété (A10-1) ; l'accord des fiches sur un référent et une relation est gardé (O-10)."
+ },
+ "fiche_adjugee": "adjugees/89a8334d.json",
+ "regles_creees": []
+}

@@ -1,0 +1,1777 @@
+{
+ "titre": "Adjudication G0 (à l'aveugle) : pour chaque champ en désaccord, rends la valeur adjugée ; pour les autres champs reprends la valeur commune",
+ "elements": [
+  {
+   "id": "3e81e818",
+   "lemmes_en": [
+    "figure",
+    "fig"
+   ],
+   "glose_en": "a diagram or picture illustrating textual material; \"the area covered can be seen from Figure 2\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "illustration"
+     ],
+     "glose_en": "artwork that helps make something clear or attractive"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable",
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "désigne l'image elle-même, non ce qu'elle montre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "vocabulaire de publication",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "image illustrée dans un texte",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« fig. » courant dans les notices et les catalogues",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de catalogue"
+    }
+   ]
+  },
+  {
+   "id": "4360576e",
+   "lemmes_en": [
+    "enemy"
+   ],
+   "glose_en": "any hostile group of people; \"he viewed lawyers as the real enemy\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "people"
+     ],
+     "glose_en": "(plural) any group of human beings (men or women or children) collectively; \"old people\"; \"there were at least 200 people in the audience\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "hostilité non visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre de groupe ennemi",
+     "usuel": "oui",
+     "usuel_motif": "« ennemi » fréquent dans les scènes de bataille",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de bataille"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "statut d'ennemi non visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "322110d2",
+   "lemmes_en": [
+    "press",
+    "printing press"
+   ],
+   "glose_en": "a machine used for printing",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "machine"
+     ],
+     "glose_en": "any mechanical or electrical device that transmits or modifies energy to perform or assist in the performance of human tasks"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "machine visible (atelier d'imprimeur)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare dans les cartels",
+     "e3_global": "oui",
+     "e3_global_motif": "appartient au vocabulaire de l'estampe"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "machine visible, objet d'atelier d'imprimeur",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "presse figure dans les notices d'estampes et de typographie",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire d'estampe"
+    }
+   ]
+  },
+  {
+   "id": "b8083fdb",
+   "lemmes_en": [
+    "young",
+    "offspring"
+   ],
+   "glose_en": "any immature animal",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "animal",
+      "animate being",
+      "beast",
+      "brute",
+      "creature",
+      "fauna"
+     ],
+     "glose_en": "a living organism characterized by voluntary movement"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "jeune animal visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme générique rare en notice",
+     "e3_global": "non",
+     "e3_global_motif": "trop générique"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "petits d'animaux visibles",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« petits » fréquent dans les notices d'animaux",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    }
+   ]
+  },
+  {
+   "id": "b832d986",
+   "lemmes_en": [
+    "course",
+    "line"
+   ],
+   "glose_en": "a connected series of events or actions or developments; \"the government took a firm course\"; \"historians can only point out those lines for which evidence is available\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "series"
+     ],
+     "glose_en": "similar things placed in order or happening one after another; \"they were investigating a series of bank robberies\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "suite abstraite d'événements",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "suite abstraite d'événements",
+     "litteral": "non",
+     "litteral_motif": "emploi figuré",
+     "usuel": "non",
+     "usuel_motif": "jamais employé",
+     "e3_global": "non",
+     "e3_global_motif": "figuré"
+    }
+   ]
+  },
+  {
+   "id": "5bd9bacc",
+   "lemmes_en": [
+    "press",
+    "pressure",
+    "pressing"
+   ],
+   "glose_en": "the act of pressing; the exertion of pressure; \"he gave the button a press\"; \"he used pressure to stop the bleeding\"; \"at the pressing of a button\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "push",
+      "pushing"
+     ],
+     "glose_en": "the act of applying force in order to move something away; \"he gave the door a hard push\"; \"the pushing is good exercise\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "geste visible mais peu spécifique",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "l'acte de presser est rare comme tel",
+     "e3_global": "non",
+     "e3_global_motif": "abstrait et peu iconographique"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "force abstraite",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "df248054",
+   "lemmes_en": [
+    "col",
+    "gap"
+   ],
+   "glose_en": "a pass between mountain peaks",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "pass",
+      "mountain pass",
+      "notch"
+     ],
+     "glose_en": "the location in a range of mountains of a geological formation that is lower than the surrounding peaks; \"we got through the pass before it started to snow\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "col visible en paysage de montagne",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme géographique rare",
+     "e3_global": "non",
+     "e3_global_motif": "trop spécialisé"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "lieu visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare en notice",
+     "e3_global": "oui",
+     "e3_global_motif": "terme de paysage montagnard"
+    }
+   ]
+  },
+  {
+   "id": "9d9e3f2d",
+   "lemmes_en": [
+    "crisscross",
+    "cross",
+    "mark"
+   ],
+   "glose_en": "a marking that consists of lines that cross each other",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "marking"
+     ],
+     "glose_en": "a pattern of marks"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "un motif de lignes croisées se dessine",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "sens trop générique, on dit « hachures » ou « croix »",
+     "e3_global": "non",
+     "e3_global_motif": "trop générique pour le vocabulaire iconographique"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "motif visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "croisillons ou hachures fréquents",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de motifs"
+    }
+   ]
+  },
+  {
+   "id": "9036d347",
+   "lemmes_en": [
+    "scope",
+    "range",
+    "reach",
+    "orbit",
+    "compass",
+    "ambit"
+   ],
+   "glose_en": "an area in which something acts or operates or has power or control: \"the range of a supersonic jet\"; \"a piano has a greater range than the human voice\"; \"the ambit of municipal legislation\"; \"within the compass of this article\"; \"within the scope of an investigation\"; \"outside the reach of the law\"; \"in the political orbit of a world power\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "extent"
+     ],
+     "glose_en": "the distance or area or volume over which something extends; \"the vast extent of the desert\"; \"an orchard of considerable extent\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "portée abstraite",
+     "litteral": "non",
+     "litteral_motif": "emploi figuré et abstrait",
+     "usuel": "non",
+     "usuel_motif": "jamais employé",
+     "e3_global": "non",
+     "e3_global_motif": "figuré"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "notion abstraite d'étendue",
+     "litteral": "oui",
+     "litteral_motif": "sens propre abstrait",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "abstrait"
+    }
+   ]
+  },
+  {
+   "id": "f8773033",
+   "lemmes_en": [
+    "decorator",
+    "ornamentalist"
+   ],
+   "glose_en": "someone who decorates",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "artist",
+      "creative person"
+     ],
+     "glose_en": "a person whose creative work shows sensitivity and imagination"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "une personne au travail se montre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« décorateur » apparaît dans les notices d'arts décoratifs",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire d'art courant"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "personne visible en train de décorer",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "métier rarement nommé dans les cartels",
+     "e3_global": "non",
+     "e3_global_motif": "terme de métier peu usuel"
+    }
+   ]
+  },
+  {
+   "id": "53605926",
+   "lemmes_en": [
+    "set"
+   ],
+   "glose_en": "the act of putting something in position; \"he gave a final set to his hat\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "placement",
+      "location",
+      "locating",
+      "position",
+      "positioning",
+      "emplacement"
+     ],
+     "glose_en": "the act of putting something in a certain place"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "acte abstrait",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "geste de placer peut se voir",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "peu spécifique, pas employé comme tel",
+     "e3_global": "non",
+     "e3_global_motif": "trop générique"
+    }
+   ]
+  },
+  {
+   "id": "3cd00aca",
+   "lemmes_en": [
+    "couple",
+    "pair",
+    "twosome",
+    "twain",
+    "brace",
+    "span",
+    "yoke",
+    "couplet",
+    "distich",
+    "duo",
+    "duet",
+    "dyad",
+    "duad"
+   ],
+   "glose_en": "two items of the same kind",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "two",
+      "2",
+      "II",
+      "deuce"
+     ],
+     "glose_en": "the cardinal number that is the sum of one and one or a numeral representing this number"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "paire d'éléments visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« paire » très fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "quantité, sans figuration propre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "paire et couple très employés en description",
+     "e3_global": "oui",
+     "e3_global_motif": "mot courant"
+    }
+   ]
+  },
+  {
+   "id": "d16d436b",
+   "lemmes_en": [
+    "back",
+    "rear"
+   ],
+   "glose_en": "the part of something that is furthest from the normal viewer; \"he stood at the back of the stage\"; \"it was hidden in the rear of the store\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "position",
+      "place"
+     ],
+     "glose_en": "the particular portion of space occupied by something; \"he put the lamp back in its place\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "position spatiale, relation",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "arrière fréquent pour décrire une composition",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de description"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "l'arrière d'une chose se voit",
+     "litteral": "oui",
+     "litteral_motif": "sens propre spatial",
+     "usuel": "oui",
+     "usuel_motif": "« à l'arrière-plan », « au dos » fréquents",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de composition courant"
+    }
+   ]
+  },
+  {
+   "id": "52346639",
+   "lemmes_en": [
+    "seal"
+   ],
+   "glose_en": "any of numerous marine mammals that come on shore to breed; chiefly of cold regions",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "pinniped mammal",
+      "pinniped",
+      "pinnatiped"
+     ],
+     "glose_en": "aquatic carnivorous mammal having a streamlined body specialized for swimming with limbs modified as flippers"
+    }
+   ],
+   "champs_en_desaccord": [
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "animal visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "animal rare dans les descriptions",
+     "e3_global": "non",
+     "e3_global_motif": "animal peu fréquent"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "animal marin visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "animal peu courant dans les notices",
+     "e3_global": "oui",
+     "e3_global_motif": "nom d'animal du vocabulaire iconographique"
+    }
+   ]
+  },
+  {
+   "id": "db24d2c9",
+   "lemmes_en": [
+    "brother",
+    "blood brother"
+   ],
+   "glose_en": "a male with the same parents as someone else; \"my brother still lives with our parents\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "male sibling"
+     ],
+     "glose_en": "a sibling who is male"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "deux frères se représentent (Caïn et Abel)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "fréquent dans les notices",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "relation de parenté, sans figuration propre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "frère très courant dans les notices (portrait du frère)",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire courant"
+    }
+   ]
+  },
+  {
+   "id": "46d9350f",
+   "lemmes_en": [
+    "schoolmaster"
+   ],
+   "glose_en": "any person (or institution) who acts as an educator",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "educator",
+      "pedagogue",
+      "pedagog"
+     ],
+     "glose_en": "someone who educates young people"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "maître d'école visible dans les scènes de genre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "figure visible (maître d'école)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "a3be0742",
+   "lemmes_en": [
+    "court",
+    "homage"
+   ],
+   "glose_en": "respectful deference; \"pay court to the emperor\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "deference",
+      "respect"
+     ],
+     "glose_en": "a courteous expression (by word or deed) of esteem or regard; \"his deference to her wishes was very flattering\"; \"be sure to give my respects to the dean\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable",
+    "usuel"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "déférence abstraite, hommage",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "incertain",
+     "usuel_motif": "la glose vise la déférence, mais hommage au sens de tribut est fréquent en notice",
+     "e3_global": "oui",
+     "e3_global_motif": "hommage est courant en histoire de l'art"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "scène d'hommage ou de révérence visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre de marque de respect",
+     "usuel": "oui",
+     "usuel_motif": "« hommage » courant dans les notices",
+     "e3_global": "oui",
+     "e3_global_motif": "motif usuel"
+    }
+   ]
+  },
+  {
+   "id": "97de1954",
+   "lemmes_en": [
+    "hired hand",
+    "hand",
+    "hired man"
+   ],
+   "glose_en": "a hired laborer on a farm or ranch; \"the hired hand fixed the railing\"; \"a ranch hand\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "laborer",
+      "manual laborer",
+      "labourer",
+      "jack"
+     ],
+     "glose_en": "someone who works with their hands; someone engaged in manual labor"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "ouvrier agricole visible dans les scènes rurales",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "fréquent comme « paysan, ouvrier agricole »",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "figure visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "3bbcb6a7",
+   "lemmes_en": [
+    "track",
+    "running"
+   ],
+   "glose_en": "the act of participating in an athletic competition involving running on a track",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "track and field"
+     ],
+     "glose_en": "participating in athletic sports performed on a running track or on the field associated with it"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "activité sportive abstraite",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "sport",
+     "e3_global": "non",
+     "e3_global_motif": "sport"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "course d'athlètes visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "sport rare dans les notices",
+     "e3_global": "non",
+     "e3_global_motif": "spécialisé sport"
+    }
+   ]
+  },
+  {
+   "id": "e77239c9",
+   "lemmes_en": [
+    "bottom"
+   ],
+   "glose_en": "the lowest part of anything; \"they started at the bottom of the hill\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "region",
+      "part"
+     ],
+     "glose_en": "the extended spatial location of something; \"the farming regions of France\"; \"religions in all parts of the world\"; \"regions of outer space\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "position spatiale",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "bas de la composition fréquent en description",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de description"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "bas d'une chose visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre spatial",
+     "usuel": "oui",
+     "usuel_motif": "« en bas » très fréquent dans les notices",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de composition"
+    }
+   ]
+  },
+  {
+   "id": "8cb12c90",
+   "lemmes_en": [
+    "house"
+   ],
+   "glose_en": "an official assembly having legislative powers; \"a bicameral legislature has two houses\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "legislature",
+      "legislative assembly",
+      "legislative body",
+      "general assembly",
+      "law-makers"
+     ],
+     "glose_en": "persons who make or amend or repeal laws"
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "institution, sans figuration",
+     "litteral": "oui",
+     "litteral_motif": "sens propre d'assemblée politique",
+     "usuel": "non",
+     "usuel_motif": "« chambre » ou « parlement » plutôt",
+     "e3_global": "non",
+     "e3_global_motif": "institution"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "assemblée législative non montrable",
+     "litteral": "non",
+     "litteral_motif": "métonymie (chambre pour assemblée)",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "36dc1012",
+   "lemmes_en": [
+    "peace",
+    "peace treaty",
+    "pacification"
+   ],
+   "glose_en": "a treaty to cease hostilities; \"peace came on November 11th\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "treaty",
+      "pact",
+      "accord"
+     ],
+     "glose_en": "a written agreement between two states or sovereigns"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable",
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "traité écrit sans figuration usuelle",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare en notice (peut apparaître pour une scène historique)",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "traité, signature, personnification de la Paix",
+     "litteral": "oui",
+     "litteral_motif": "sens propre de traité",
+     "usuel": "oui",
+     "usuel_motif": "« paix de... » fréquent dans les notices historiques",
+     "e3_global": "oui",
+     "e3_global_motif": "sujet historique et allégorique fréquent"
+    }
+   ]
+  },
+  {
+   "id": "86a5e04e",
+   "lemmes_en": [
+    "top",
+    "top side",
+    "upper side",
+    "upside"
+   ],
+   "glose_en": "the highest or uppermost side of anything; \"put your books on top of the desk\"; \"only the top side of the box was painted\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "side",
+      "face"
+     ],
+     "glose_en": "a surface forming part of the outside of an object; \"he examined all sides of the crystal\"; \"dew dripped from the face of the leaf\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "position spatiale",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "dessus très employé pour décrire une composition",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de description"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "face supérieure visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre spatial",
+     "usuel": "oui",
+     "usuel_motif": "« dessus », « partie haute » courants",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de composition"
+    }
+   ]
+  },
+  {
+   "id": "afe2cd8e",
+   "lemmes_en": [
+    "front",
+    "front end",
+    "forepart"
+   ],
+   "glose_en": "the side that is forward or prominent",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "side",
+      "face"
+     ],
+     "glose_en": "a surface forming part of the outside of an object; \"he examined all sides of the crystal\"; \"dew dripped from the face of the leaf\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "position spatiale",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "avant très employé en description",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de description"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "face avant visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« devant », « face » fréquents",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de composition"
+    }
+   ]
+  },
+  {
+   "id": "f59c2018",
+   "lemmes_en": [
+    "seal",
+    "stamp"
+   ],
+   "glose_en": "a device incised to make an impression; used to secure a closing or to authenticate documents",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "device"
+     ],
+     "glose_en": "any ornamental pattern or design (as in embroidery)"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "sceau et empreinte visibles",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« sceau » courant dans les notices de documents et d'antiquités",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire d'objets"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "objet visible (sceau, matrice)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare en notice courante",
+     "e3_global": "oui",
+     "e3_global_motif": "objet d'art décoratif et d'histoire"
+    }
+   ]
+  },
+  {
+   "id": "66c37c98",
+   "lemmes_en": [
+    "oral sex",
+    "head"
+   ],
+   "glose_en": "oral stimulation of the genitals; \"they say he gives good head\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "perversion",
+      "sexual perversion"
+     ],
+     "glose_en": "an aberrant sexual practice;"
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "acte pouvant se montrer (art érotique)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre, bien que head soit argotique",
+     "usuel": "non",
+     "usuel_motif": "rare",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "acte représentable en art érotique",
+     "litteral": "non",
+     "litteral_motif": "argot",
+     "usuel": "non",
+     "usuel_motif": "registre argotique",
+     "e3_global": "non",
+     "e3_global_motif": "argotique"
+    }
+   ]
+  },
+  {
+   "id": "da0cf310",
+   "lemmes_en": [
+    "sick"
+   ],
+   "glose_en": "people who are sick; \"they devote their lives to caring for the sick\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "people"
+     ],
+     "glose_en": "(plural) any group of human beings (men or women or children) collectively; \"old people\"; \"there were at least 200 people in the audience\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "malades visibles (guérisons, hôpitaux)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« guérir les malades » fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "figures visibles (malades)",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "usage possible mais peu fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "thème iconographique (guérisons, soins)"
+    }
+   ]
+  },
+  {
+   "id": "ec79c204",
+   "lemmes_en": [
+    "trader",
+    "bargainer",
+    "dealer",
+    "monger"
+   ],
+   "glose_en": "someone who purchases and maintains an inventory of goods to be sold",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "merchant",
+      "merchandiser"
+     ],
+     "glose_en": "a businessperson engaged in retail trade"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "marchand figurable",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme de commerce général, peu employé",
+     "e3_global": "non",
+     "e3_global_motif": "peu usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "marchand visible dans les scènes de genre",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    }
+   ]
+  },
+  {
+   "id": "2f259916",
+   "lemmes_en": [
+    "view",
+    "survey",
+    "sight"
+   ],
+   "glose_en": "the act of looking or seeing or observing; \"he tried to get a better view of it\"; \"his survey of the battlefield was limited\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "look",
+      "looking",
+      "looking at"
+     ],
+     "glose_en": "the act of directing the eyes toward something and perceiving it visually; \"he went out to have a look\"; \"his look was fixed on her eyes\"; \"he gave it a good looking at\"; \"his camera does his looking for him\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "regard visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "sens général, pas l'acte de regarder",
+     "e3_global": "non",
+     "e3_global_motif": "abstrait"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "regard visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "incertain",
+     "usuel_motif": "la glose vise l'acte de regarder, alors que view est surtout employé pour une vue ; je ne tranche pas",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de la vue courant en art"
+    }
+   ]
+  },
+  {
+   "id": "3da21f8d",
+   "lemmes_en": [
+    "baker",
+    "bread maker"
+   ],
+   "glose_en": "someone who bakes bread or cake",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "skilled worker",
+      "trained worker",
+      "skilled workman"
+     ],
+     "glose_en": "a worker who has acquired special skills"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "boulanger visible dans les scènes de métier",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "fréquent",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "figure visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "66e34982",
+   "lemmes_en": [
+    "course",
+    "course of action"
+   ],
+   "glose_en": "a mode of action; \"if you persist in that course you will surely fail\"; \"once a nation is embarked on a course of action it becomes extremely difficult for any retraction to take place\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "action"
+     ],
+     "glose_en": "something done (usually as opposed to something said); \"there were stories of murders and other unnatural actions\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "mode d'action abstrait",
+     "litteral": "non",
+     "litteral_motif": "emploi figuré de « cours »",
+     "usuel": "non",
+     "usuel_motif": "jamais employé",
+     "e3_global": "non",
+     "e3_global_motif": "figuré"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "mode d'action abstrait",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "83265a5c",
+   "lemmes_en": [
+    "point",
+    "head"
+   ],
+   "glose_en": "a V-shaped mark at one end of an arrow pointer; \"the point of the arrow was due north\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "mark"
+     ],
+     "glose_en": "a written or printed symbol (as for punctuation); \"his answer was just a punctuation mark\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "pointe de flèche ou symbole visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme typographique",
+     "e3_global": "non",
+     "e3_global_motif": "spécialisé typographie"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "signe graphique sans figuration usuelle",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme de typographie",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "903b8077",
+   "lemmes_en": [
+    "citizen"
+   ],
+   "glose_en": "a native or naturalized member of a state or other political community",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "national",
+      "subject"
+     ],
+     "glose_en": "a person who owes allegiance to that nation; \"a monarch has a duty to his subjects\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "statut civique non visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« citoyens » courant dans les notices historiques",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire d'histoire courant"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "statut politique non visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "rare",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "565db21d",
+   "lemmes_en": [
+    "cut"
+   ],
+   "glose_en": "the style in which a garment is cut; \"a dress of traditional cut\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "fashion"
+     ],
+     "glose_en": "the latest and most admired style in clothes and cosmetics and behavior"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "coupe de vêtement visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "peu employé tel quel",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "forme d'un vêtement visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« coupe » fréquent dans les notices de costume",
+     "e3_global": "oui",
+     "e3_global_motif": "vocabulaire de costume"
+    }
+   ]
+  },
+  {
+   "id": "17288582",
+   "lemmes_en": [
+    "track"
+   ],
+   "glose_en": "a groove on a phonograph recording",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "groove",
+      "channel"
+     ],
+     "glose_en": "a long narrow furrow cut either by a natural process (such as erosion) or by a tool (as e.g. a groove in a phonograph record)"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "sillon visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "technique audio",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "sillon de disque, sans figuration",
+     "litteral": "oui",
+     "litteral_motif": "sens propre technique",
+     "usuel": "non",
+     "usuel_motif": "terme d'audio",
+     "e3_global": "non",
+     "e3_global_motif": "spécialisé audio"
+    }
+   ]
+  },
+  {
+   "id": "f472312c",
+   "lemmes_en": [
+    "people"
+   ],
+   "glose_en": "members of a family line; \"his people have been farmers for generations\"; \"are your people still alive?\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "family",
+      "family line",
+      "folk",
+      "kinfolk",
+      "kinsfolk",
+      "sept",
+      "phratry"
+     ],
+     "glose_en": "people descended from a common ancestor; \"his family has lived in Massachusetts since the Mayflower\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "non",
+     "representable_motif": "parenté abstraite",
+     "litteral": "non",
+     "litteral_motif": "emploi informel et idiomatique",
+     "usuel": "non",
+     "usuel_motif": "non",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "lignée familiale sans figuration",
+     "litteral": "oui",
+     "litteral_motif": "sens propre mais familier",
+     "usuel": "non",
+     "usuel_motif": "sens rare dans les notices",
+     "e3_global": "non",
+     "e3_global_motif": "peu employé"
+    }
+   ]
+  },
+  {
+   "id": "16e0284f",
+   "lemmes_en": [
+    "pour",
+    "swarm",
+    "stream",
+    "teem",
+    "pullulate"
+   ],
+   "glose_en": "move in large numbers; \"people were pouring out of the theater\"; \"beggars pullulated in the plaza\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "crowd",
+      "crowd together"
+     ],
+     "glose_en": "to gather together in large numbers; \"men in straw boaters and waxed mustaches crowded the verandah\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "foule en mouvement visible",
+     "litteral": "non",
+     "litteral_motif": "emploi métaphorique du verbe (verser, grouiller)",
+     "usuel": "non",
+     "usuel_motif": "verbe rare dans les notices",
+     "e3_global": "non",
+     "e3_global_motif": "figuré"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "foule en mouvement visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "verbe peu employé en cartel",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "5f8220a1",
+   "lemmes_en": [
+    "rest",
+    "ease",
+    "repose",
+    "relaxation"
+   ],
+   "glose_en": "freedom from activity (work or strain or responsibility); \"took his repose by the swimming pool\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "inactivity"
+     ],
+     "glose_en": "being inactive; being less active"
+    }
+   ],
+   "champs_en_desaccord": [
+    "representable",
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "repos et détente peuvent se montrer",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« repos » fréquent (repos en Égypte, sieste)",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "non",
+     "representable_motif": "état abstrait sans figuration propre à ce sens",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "notion abstraite peu employée telle quelle",
+     "e3_global": "non",
+     "e3_global_motif": "abstraction peu utilisée"
+    }
+   ]
+  },
+  {
+   "id": "92096e18",
+   "lemmes_en": [
+    "assembly"
+   ],
+   "glose_en": "a group of persons who are gathered together for a common purpose",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "gathering",
+      "assemblage"
+     ],
+     "glose_en": "a group of persons together in one place"
+    }
+   ],
+   "champs_en_desaccord": [
+    "usuel",
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "groupe de personnes réunies se représente",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "oui",
+     "usuel_motif": "« assemblée » fréquent dans les notices",
+     "e3_global": "oui",
+     "e3_global_motif": "sens usuel"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "groupe de personnes visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "assemblée peu employée comme telle",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    }
+   ]
+  },
+  {
+   "id": "fe605b7c",
+   "lemmes_en": [
+    "guy",
+    "cat",
+    "hombre",
+    "bozo"
+   ],
+   "glose_en": "an informal term for a youth or man; \"a nice guy\"; \"the guy's only doing it for some doll\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "man",
+      "adult male"
+     ],
+     "glose_en": "an adult person who is male (as opposed to a woman); \"there were two women and six men on the bus\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "litteral"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "un homme se montre",
+     "litteral": "non",
+     "litteral_motif": "terme informel et argotique",
+     "usuel": "non",
+     "usuel_motif": "registre familier",
+     "e3_global": "non",
+     "e3_global_motif": "non"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "figure d'homme visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre mais familier",
+     "usuel": "non",
+     "usuel_motif": "registre familier, absent des notices",
+     "e3_global": "non",
+     "e3_global_motif": "registre familier"
+    }
+   ]
+  },
+  {
+   "id": "13581802",
+   "lemmes_en": [
+    "temple"
+   ],
+   "glose_en": "the flat area on either side of the forehead; \"the veins in his temple throbbed\"",
+   "hyperonymes": [
+    {
+     "lemmes_en": [
+      "feature",
+      "lineament"
+     ],
+     "glose_en": "the characteristic parts of a person's face: eyes and nose and mouth and chin; \"an expression of pleasure crossed his features\"; \"his lineaments were very regular\""
+    }
+   ],
+   "champs_en_desaccord": [
+    "e3_global"
+   ],
+   "avis": [
+    {
+     "representable": "oui",
+     "representable_motif": "tempe visible dans un portrait",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "terme anatomique rare dans les notices",
+     "e3_global": "non",
+     "e3_global_motif": "trop spécifique"
+    },
+    {
+     "representable": "oui",
+     "representable_motif": "partie du visage visible",
+     "litteral": "oui",
+     "litteral_motif": "sens propre",
+     "usuel": "non",
+     "usuel_motif": "détail anatomique rarement cité",
+     "e3_global": "oui",
+     "e3_global_motif": "terme anatomique employé en portrait"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "id": "78ac5c73",
+  "notation": "11H(STEPHEN)9",
+  "langue": "en",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

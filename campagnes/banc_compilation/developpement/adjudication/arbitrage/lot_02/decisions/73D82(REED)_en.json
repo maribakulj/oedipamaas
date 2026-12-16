@@ -1,0 +1,63 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D82(REED)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/514f8056.json",
+    "empreinte": "67a7b8db89ce816e8c49a883783274b57f8d2949438aa26e37c56418df404cc6"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/514f8056/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/514f8056/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référents de l'aspect, instrument (entite) et passion (individu)",
+      "valeur_Y": "point de sorte : instrument et passion de sorte concept",
+      "valeur_premiere": "instrument et passion de sorte concept",
+      "decision": "Point de sorte (O-5, O-8) : les référents de l'aspect du theme sont de sorte concept.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "reed ~ instruments of the Passion"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne la sorte concept à ce qui n'est pas figuré, et cite l'aspect d'un thème ; « instruments of the Passion » est l'aspect du « ~ » (4.3), non exigé comme figuré.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : e2, e3, e4 (la relation of comprise)",
+      "valeur_Y": "aspect : e2, e3 ; la relation of (e4) hors de l'aspect",
+      "valeur_premiere": "aspect : e2, e3, e4",
+      "decision": "Sous-point aspect : la relation lex:of est dans l'aspect.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "reed ~ instruments of the Passion"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect les éléments de ce qui suit le « ~ », et le 5.12 rend conjoint au reste un élément qui n'y est pas : la relation of de Y serait exigée de l'image, alors que ses termes ne valent que dans l'aspect.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/514f8056.json"
+}

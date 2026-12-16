@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d47cfbec",
+  "notation": "11D511",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "épouse du Christ",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « épouse » avec son complément « du Christ »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "l'Ame comme épouse du Christ",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« comme » suivi d'un nom au singulier : l'Ame représentée comme épouse"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Soul as bride of Christ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Ame représentée sous l'apparence de l'épouse du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Ame",
+      "sorte": "individu",
+      "type": "lex:ame"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "épouse",
+      "porte_sur": "e1",
+      "type": "lex:épouse"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Christ",
+      "sorte": "individu",
+      "nom": "CHRIST"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "épouse du Christ",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), ame), type(v(x1), 'épouse'), nom(v(x3), ['CHRIST']), relation(v(x1), de, v(x3)), distincts(v(x1), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'Ame et une épouse du Christ sont deux référents distincts (`autre_entite`)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« comme épouse » : accord au singulier, l'épouse est l'apparence de l'Ame (3.9)"
+    },
+    {
+     "source": "parent",
+     "notation": "11D51",
+     "citation": "« le Christ et l'Ame » : l'Ame est une figure, l'épouse est son rôle"
+    }
+   ],
+   "choix": {
+    "c2": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« l'Ame » : lemme lex:ame tel qu'écrit dans le libellé (majuscule sans accent). Le Christ et l'Ame viennent du parent (non distinctifs) ; le rôle d'épouse est la différence."
+}

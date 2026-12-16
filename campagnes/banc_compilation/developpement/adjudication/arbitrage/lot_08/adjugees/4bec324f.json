@@ -1,0 +1,79 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4bec324f",
+    "notation": "83(OVID, Metamorphoses II:90-110)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "83(OVID, Metamorphoses II)",
+      "mots": "Phaethon's fall, Callisto, Coronis, Aglauros, Europa",
+      "description": "le livre II des Métamorphoses d'Ovide ; la référence (OVID, Metamorphoses II:90-110) est dans la notation, non dans le libellé"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Phaéton insiste pour conduire le char (le contenu de son insistance n'est pas figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "nature": "referent",
+            "id": "e1",
+            "marque": "difference",
+            "mots": "Phaethon",
+            "sorte": "individu",
+            "nom": "PHAETHON"
+          },
+          {
+            "nature": "evenement",
+            "id": "e2",
+            "marque": "difference",
+            "mots": "insists",
+            "predicat": "lex:insist"
+          },
+          {
+            "nature": "role",
+            "id": "e3",
+            "marque": "difference",
+            "mots": "Phaethon insists",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "nature": "referent",
+            "id": "e4",
+            "marque": "difference",
+            "mots": "driving the chariot",
+            "sorte": "concept",
+            "type": "lex:drive_the_chariot"
+          },
+          {
+            "nature": "role",
+            "id": "e5",
+            "marque": "difference",
+            "mots": "insists on driving the chariot",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['PHAETHON']), evenement(v(e2), insist), role(v(e2), agent, v(e1)), type(v(e4), drive_the_chariot), role(v(e2), theme, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Une seule figure : pas de D2. Ce sur quoi Phaéton insiste est le but de sa demande, non figuré (l'autre langue : « pour ») : concept, rôle theme (R-25, R-27), gérondif à l'infinitif (R-16). Le parent est une liste de noms (R-32) et les sœurs ne nomment pas toutes Phaéton : tout est différence."
+}

@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b5c4c3f2",
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une Vestale enterrée vivante, pour des relations charnelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:vestale",
+      "mots": "Vestale"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:enterrer",
+      "mots": "enterrée"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Vestale enterrée"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:vivant",
+      "mots": "vivante"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:relation",
+      "mots": "relations"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "propriete": "lex:charnel",
+      "mots": "charnelles"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:pour",
+      "vers": "e5",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), vestale), evenement(v(e2), enterrer), role(v(e2), patient, v(e1)), propriete(v(e1), vivant), evenement(v(e5), relation), propriete(v(e5), charnel), relation(v(e2), pour, v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « enterrée » n'a qu'une figure ; « pour relations charnelles » est une cause (sans verbe ni figure nommée). J'écris la relation lex:pour entre événements (à vérifier dans le langage de requêtes) ; l'auteur des relations n'est pas dit : pas de rôle (appartenance non dite, 5.8). L'anglais « found guilty » est plus riche que le français : non repris."
+}

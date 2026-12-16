@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92C35",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/d53531ba.json",
+    "empreinte": "ee517309c3a88302a513b090f7d823139299765775bef5556f1c6583d46a0a7c"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/d53531ba/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/d53531ba/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D13",
+      "valeur_Y": "c3 ellipse (tete_seule) « activités », restitution « activités non-agressives, amicales ou neutres et relations … »",
+      "valeur_premiere": "pas de D13",
+      "decision": "pas de construction elliptique sur « activités »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« activités et relations non-agressives, amicales ou neutres » : « activités » est un groupe nominal complet"
+        }
+      ],
+      "motif": "Le contre-indice du 3.11 est explicite : quand le segment est complet par lui-même, la reprise n'est qu'une lecture possible, et c'est un point de portée (§ 8), non une ellipse. Y garde d'ailleurs la lecture sans reprise (l2), ce qui contredit un D13 relevé.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne gardait que la lecture de portée large (ambiguïté aucune). X et Y s'accordent sur deux lectures (portée large et portée sur « relations ») et sur l'ambiguïté intrinsèque ; aucun texte explicite du guide ne contredit cet accord, qui n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/d53531ba.json",
+  "regles_creees": []
+}

@@ -1,0 +1,174 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(JUBELLIUS TAUREA, T.)68",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/95978174.json",
+    "empreinte": "58ea90a8b8823a12f4ca88f67f5c6023997729424fa988a9c58075602c8a11d7"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/95978174/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/95978174/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c9 possession_parente « la clémence du Sénat » (D4)",
+      "valeur_Y": "pas de D4 sur « la clémence du Sénat »",
+      "valeur_premiere": "pas de D4 sur « la clémence du Sénat »",
+      "decision": "pas de D4",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la clémence du Sénat » : le Sénat est une assemblée, une institution"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« senate », « sénat » : un nom commun d'institution"
+        }
+      ],
+      "motif": "Le 2.1 ne fait un D4 de « de » que suivi d'une figure : personne, être divin, animal, personnification. Le Sénat est une institution ; le complément est d'ailleurs pris dans un contenu non figuré, écrit d'un seul type par les deux fiches.",
+      "regles": []
+    },
+    {
+      "point": "c5.etendue",
+      "valeur_X": "« il tue sa femme, ses enfants » (X c3)",
+      "valeur_Y": "« il tue sa femme, ses enfants et puis se tue lui-même » (Y c5)",
+      "valeur_premiere": "« il tue sa femme, ses enfants »",
+      "decision": "« il tue sa femme, ses enfants »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« se tue lui-même » : un second verbe, réfléchi, à une seule figure"
+        }
+      ],
+      "motif": "Le 2.2 donne au D2 l'étendue du premier participant nommé au dernier, verbe compris : les participants de « tue » s'arrêtent à « ses enfants ». « se tue lui-même » est un autre verbe, à une seule figure, qui ne fait pas de D2 (2.1).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« devant le tribunal » : relation lex:devant de l'événement porter vers le tribunal",
+      "valeur_Y": "« devant le tribunal » : rôle lieu de l'événement porter",
+      "valeur_premiere": "« devant le tribunal » : relation lex:devant de la figure vers le tribunal",
+      "decision": "relation lex:devant de Taurea vers le tribunal",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer … »"
+        }
+      ],
+      "motif": "Le lieu d'un déplacement ou d'une position s'écrit par une relation de la figure vers le lieu ; elle ne part de l'événement que si la figure n'est pas dite, et le rôle lieu n'est pas employé (R-3). La figure est dite (« il », Taurea).",
+      "regles": [
+        "R-3"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« et puis » : aucun élément",
+      "valeur_Y": "« et puis » : élément autre (succession) sur les deux meurtres",
+      "valeur_premiere": "« et puis » : élément autre (succession) sur les deux meurtres",
+      "decision": "élément autre « succession », mots « et puis »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« il tue sa femme, ses enfants et puis se tue lui-même » : un ordre dit entre deux actions"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« and finally himself » : l'ordre est aussi dit"
+        }
+      ],
+      "motif": "Question de principe « et puis ». Le 5.1 met dans Φ tout ce que dit le libellé ; l'ordre des deux meurtres est dit dans les deux langues. Il s'écrit par un élément autre sur les deux événements (règle A6-2), non par rien.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« pour » : aucun lien entre les actes et « montrer »",
+      "valeur_Y": "« pour » : élément autre (but) sur montrer et les deux meurtres",
+      "valeur_premiere": "« pour » : relation lex:pour de la figure vers un concept (montrer et son contenu en un seul type)",
+      "decision": "élément autre « but », mots « pour »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« se tue lui-même pour montrer qu'il préfère mourir … »"
+        }
+      ],
+      "motif": "Les deux fiches écrivent « montrer » comme un événement figuré (accord non rouvert) ; le but qui le relie aux meurtres est dit par « pour » et doit être dans Φ (5.1). Entre deux événements figurés, il s'écrit par un élément autre (règle A6-2).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "contenu : lex:préférer_mourir_plutôt_que_bénéficier_de_la_clémence_du_sénat",
+      "valeur_Y": "contenu : lex:préférer_mourir_plutôt_que_de_bénéficier_de_la_clémence_du_sénat",
+      "valeur_premiere": "contenu : lex:montrer_qu_il_préfère_mourir_plutôt_que_de_bénéficier_de_la_clémence_du_sénat",
+      "decision": "lex:préférer_mourir_plutôt_que_de_bénéficier_de_la_clémence_du_sénat",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« préfère mourir plutôt que de bénéficier de la clémence du Sénat »"
+        }
+      ],
+      "motif": "Même contenu, même type composé ; X omet le « de » du libellé. Le 5.2 garde les mots d'une locution, les verbes à l'infinitif : l'écriture de Y est retenue.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (limite autre : succession, but)",
+      "valeur_premiere": "non_representable (limite autre : succession)",
+      "decision": "non_representable, limite autre (e25, e30)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer … »"
+        }
+      ],
+      "motif": "Conséquence des points précédents (règle A6-2) : aucune requête n'exprime la succession ni le but entre événements, et une requête sans eux n'implique pas Φ (7.2). La lecture équivalente de X tient à l'omission de ces liens.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « pour montrer … » comme un seul concept (R-25) relié à la figure par lex:pour, sans événement « montrer ». X et Y s'accordent sur un événement « montrer » figuré et un contenu concept ; l'accord, contraire à R-25, n'est pas rouvert (O-10), et le but s'écrit alors entre événements (règle A6-2)."
+  },
+  "fiche_adjugee": "adjugees/95978174.json",
+  "regles_creees": []
+}

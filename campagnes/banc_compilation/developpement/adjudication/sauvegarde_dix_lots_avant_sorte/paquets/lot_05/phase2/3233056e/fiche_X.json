@@ -1,0 +1,174 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3233056e",
+  "notation": "11HH(PETRONILLA)81",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - finding, transportation of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(PETRONILLA)81 : un nom entre parenthèses suivi du suffixe 81"
+    },
+    {
+     "source": "parent",
+     "citation": "« the virgin and martyr Petronilla - post-mortem occurrences of female saint »",
+     "notation": "11HH(PETRONILLA)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "the virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« virgin » et « martyr » : deux qualités en apposition au nom « Petronilla »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "finding, transportation",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« finding » et « transporting » : deux mots-clés, aucun terme unique (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« découverte, translation » : deux termes pour deux"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(PETRONILLA)8",
+   "mots": "post-mortem occurrences of female saint",
+   "description": "la rubrique des événements posthumes de la sainte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la découverte ou le transport des reliques de Pétronille, vierge et martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETRONILLA",
+      "mots": "Petronilla"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      },
+      "mots": "virgin and martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "female saint"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "mots": "female"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:finding",
+        "lex:transportation"
+       ]
+      },
+      "mots": "finding, transportation"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "mots": "relics"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e6",
+      "mots": "of relics"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e6",
+      "relation": "lex:of",
+      "vers": "e1",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PETRONILLA']), type(v(e1), virgin), type(v(e1), martyr), type(v(e1), saint), propriete(v(e1), female), ou([evenement(v(e5), finding), evenement(v(e5), transportation)]), type(v(e6), relic), role(v(e5), patient, v(e6)), relation(v(e6), of, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un D8, un D1 d'épithètes, un D1 d'aspects (noms d'action : un événement en union, 4.9). « of relics of female saint » : le générique reprend X, d'où une relation lex:of des reliques vers Pétronille, sans D4. Le patient de « finding, transportation » : les reliques (verbe transitif, 5.6)."
+}

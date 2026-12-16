@@ -1,0 +1,65 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7dc76976",
+  "notation": "48CC73513",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une flûte traversière, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:flûte",
+      "mots": "flûte"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:traversier",
+      "mots": "traversière"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:plein_air",
+      "mots": "plein air"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e3",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), 'flûte'), propriete(v(x), traversier), type(v(x2), plein_air), relation(v(x), en, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : 48C73513 donne la flûte traversière, 48CC7351 le « en plein air » : tout non distinctif. « en plein air » : cadre de lieu sans verbe (non-déclencheur 2.1), non D5 (doute, le D5 étant lexical). « flûte traversière » décomposé (aucune source n'en fait un mot)."
+}

@@ -1,0 +1,239 @@
+{
+ "fr": {
+  "documents": 300,
+  "usage_par_groupe": {
+   "positif": {
+    "exploratoire": 24967,
+    "appui_lexical_direct": 767,
+    "hors_usage": 232
+   },
+   "negatif": {
+    "exploratoire": 23502,
+    "appui_lexical_direct": 748,
+    "hors_usage": 276
+   },
+   "indetermine": {
+    "exploratoire": 20043,
+    "hors_usage": 505,
+    "appui_lexical_direct": 611
+   }
+  },
+  "classe_lexicale_par_groupe": {
+   "positif": {
+    "direct": 7662,
+    "inclusion": 17242,
+    "mot_egal_type": 830,
+    "None": 232
+   },
+   "negatif": {
+    "direct": 7071,
+    "inclusion": 16367,
+    "mot_egal_type": 812,
+    "None": 276
+   },
+   "indetermine": {
+    "inclusion": 13971,
+    "direct": 6037,
+    "None": 504,
+    "mot_egal_type": 647
+   }
+  },
+  "ecarts_statuts": [
+   {
+    "document": "56:indetermine",
+    "moteur": {
+     "conditionnel": 153
+    },
+    "reference": {
+     "conditionnel": 434,
+     "non_certifie": 8,
+     "sans_suffisante": 760
+    }
+   }
+  ],
+  "interrompus": [
+   {
+    "document": "28:indetermine",
+    "moteur": null,
+    "reference": "interrompu",
+    "codes_ecrits": 274
+   },
+   {
+    "document": "42:indetermine",
+    "moteur": {
+     "cause": "delai",
+     "phase": "verification"
+    },
+    "reference": "interrompu",
+    "codes_ecrits": 139
+   },
+   {
+    "document": "70:indetermine",
+    "moteur": {
+     "cause": "delai",
+     "phase": "verification"
+    },
+    "reference": "interrompu",
+    "codes_ecrits": 188
+   },
+   {
+    "document": "84:indetermine",
+    "moteur": null,
+    "reference": "interrompu",
+    "codes_ecrits": 175
+   },
+   {
+    "document": "126:negatif",
+    "moteur": {
+     "cause": "delai",
+     "phase": "verification"
+    },
+    "reference": "interrompu",
+    "codes_ecrits": 273
+   },
+   {
+    "document": "142:negatif",
+    "moteur": null,
+    "reference": "interrompu",
+    "codes_ecrits": 182
+   },
+   {
+    "document": "156:positif",
+    "moteur": {
+     "cause": "delai",
+     "phase": "verification"
+    },
+    "reference": "interrompu",
+    "codes_ecrits": 240
+   },
+   {
+    "document": "200:indetermine",
+    "moteur": {
+     "cause": "delai",
+     "phase": "verification"
+    },
+    "reference": "interrompu",
+    "codes_ecrits": 179
+   }
+  ],
+  "erreurs": [],
+  "non_conformes": 0,
+  "statuts_par_usage": {
+   "exploratoire": {
+    "conditionnel": 68349,
+    "etablissable": 121,
+    "candidat": 42
+   },
+   "appui_lexical_direct": {
+    "conditionnel": 2126
+   },
+   "hors_usage": {
+    "non_certifie": 604,
+    "incomplet": 409
+   }
+  },
+  "incoherences_usage_relues": 0,
+  "preuves": 112176,
+  "preuves_sans_appui_lexical": 164,
+  "preuves_LT_different_de_LQ": 0,
+  "positifs_mesures_entiers": 99,
+  "codes_par_texte_positif": {
+   "moyenne": 259.86
+  },
+  "appui_lexical_direct_par_texte_positif": {
+   "moyenne": 7.68,
+   "mediane": 7,
+   "max": 28,
+   "total": 760,
+   "textes_sans_aucun": 3
+  },
+  "certifie_par_texte_positif": {
+   "moyenne": 0.0,
+   "total": 0
+  },
+  "codes_a_appui_mot_egal_type_par_texte_positif": {
+   "moyenne": 8.29,
+   "total": 821
+  }
+ },
+ "en": {
+  "documents": 300,
+  "usage_par_groupe": {
+   "positif": {
+    "exploratoire": 6321,
+    "appui_lexical_direct": 731,
+    "hors_usage": 19
+   },
+   "negatif": {
+    "exploratoire": 5835,
+    "appui_lexical_direct": 681,
+    "hors_usage": 20
+   },
+   "indetermine": {
+    "exploratoire": 4925,
+    "appui_lexical_direct": 488,
+    "hors_usage": 11
+   }
+  },
+  "classe_lexicale_par_groupe": {
+   "positif": {
+    "inclusion": 5191,
+    "mot_egal_type": 825,
+    "direct": 1036,
+    "None": 19
+   },
+   "negatif": {
+    "inclusion": 4804,
+    "mot_egal_type": 782,
+    "direct": 930,
+    "None": 20
+   },
+   "indetermine": {
+    "inclusion": 3988,
+    "mot_egal_type": 560,
+    "direct": 865,
+    "None": 11
+   }
+  },
+  "ecarts_statuts": [],
+  "interrompus": [],
+  "erreurs": [],
+  "non_conformes": 0,
+  "statuts_par_usage": {
+   "exploratoire": {
+    "conditionnel": 16814,
+    "etablissable": 146,
+    "candidat": 121
+   },
+   "appui_lexical_direct": {
+    "conditionnel": 1900
+   },
+   "hors_usage": {
+    "non_certifie": 50
+   }
+  },
+  "incoherences_usage_relues": 0,
+  "preuves": 26118,
+  "preuves_sans_appui_lexical": 286,
+  "preuves_LT_different_de_LQ": 0,
+  "positifs_mesures_entiers": 100,
+  "codes_par_texte_positif": {
+   "moyenne": 70.71
+  },
+  "appui_lexical_direct_par_texte_positif": {
+   "moyenne": 7.31,
+   "mediane": 6.5,
+   "max": 40,
+   "total": 731,
+   "textes_sans_aucun": 0
+  },
+  "certifie_par_texte_positif": {
+   "moyenne": 0.0,
+   "total": 0
+  },
+  "codes_a_appui_mot_egal_type_par_texte_positif": {
+   "moyenne": 8.25,
+   "total": 825
+  }
+ }
+}

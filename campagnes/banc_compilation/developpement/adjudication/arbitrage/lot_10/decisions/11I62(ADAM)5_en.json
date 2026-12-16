@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I62(ADAM)5",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/bf2b1640.json",
+  "empreinte": "d3f6e368cf4275785786d47d40aff1cf829a8f762e34258cdcc7ef11dc978ddc"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/bf2b1640/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/bf2b1640/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "enumeration",
+   "valeur_Y": "variante_alternative (alternative_explicite)",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« legendary/historical » : deux adjectifs reliés par « / »"
+    }
+   ],
+   "motif": "Φ est la même union de propriétés chez X et Y : désaccord de forme (R-11). « / » n'est pas « or » pour le départage (R-11), et aucune source du 3.2 ne montre des synonymes : énumération.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "le générique en types et propriétés sur Adam ; « Old Testament » décomposé (concept lex:testament, propriété lex:old) ; le theme sans relation de la rubrique vers Adam",
+   "valeur_Y": "« the Old Testament » un concept à nom ; une relation lex:of de « life-story » vers Adam, dans l'aspect du theme",
+   "valeur_premiere": "l'écriture de X",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … to life-story of male persons from the Old Testament » : le générique d'Adam"
+    }
+   ],
+   "motif": "« of male persons from the Old Testament » est le générique qui reprend X : il donne des types sur Adam, non une relation (2.1, 3.7, 4.9) ; Adam est déjà le sujet du theme. Le générique du gabarit se décompose comme « classical antiquity » de la fiche exemplaire 98B(HYPERIDES)68 (concept et propriété), sans clé de nom.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/bf2b1640.json",
+ "regles_creees": []
+}

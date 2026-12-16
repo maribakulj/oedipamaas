@@ -1,0 +1,162 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e040a6b9",
+    "notation": "23R32",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "12 dernières heures",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« douze » : le nombre est indexé, indice de nombre figuré"
+        },
+        {
+          "source": "enfants",
+          "citation": "« 'Hore della notte' ('Hora prima', … 'Hora duodecima') (Ripa) » : les douze heures personnifiées, ensemble",
+          "notation": "23R320"
+        },
+        {
+          "source": "libelle",
+          "citation": "« les 12 dernières heures » : le numéral délimite une partie du jour, comme le nom d'un ensemble"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les douze dernières heures du jour, figurées au nombre de douze",
+      "choix": {
+        "c1": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:heure",
+            "marque": "non_distinctif",
+            "mots": "heures"
+          },
+          {
+            "id": "e2",
+            "nature": "nombre",
+            "porte_sur": "e1",
+            "valeur": 12,
+            "marque": "non_distinctif",
+            "mots": "12"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:dernier",
+            "marque": "difference",
+            "mots": "dernières"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jour",
+            "marque": "non_distinctif",
+            "mots": "jour"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "du"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(h), heure), nombre(v(h), 12), propriete(v(h), dernier), type(v(j), jour), relation(v(h), de, v(j))])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "les dernières heures du jour, ensemble que désigne « les 12 dernières heures », sans exiger les douze",
+      "choix": {
+        "c1": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:heure",
+            "marque": "non_distinctif",
+            "mots": "heures"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:dernier",
+            "marque": "difference",
+            "mots": "dernières"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jour",
+            "marque": "non_distinctif",
+            "mots": "jour"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "du"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(h), heure), propriete(v(h), dernier), type(v(j), jour), relation(v(h), de, v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "Le numéral : l'enfant 23R320 (les douze heures de la nuit, personnifiées) et le mot-clé « douze » sont des indices de nombre figuré ; « les 12 dernières heures » peut aussi nommer la moitié du jour sans exiger douze figures. Aucune source n'exclut l'une des deux (4.6). « du jour » : une chose, pas de D4. Les heures, le jour et le nombre sont dans le parent ou dans la sœur unique : non distinctifs ; « dernières » distingue."
+}

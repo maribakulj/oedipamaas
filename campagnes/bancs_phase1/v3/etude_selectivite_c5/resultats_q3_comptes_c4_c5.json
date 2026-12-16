@@ -1,0 +1,98 @@
+{
+ "fr_positif": {
+  "textes_appaires": 99,
+  "c5_moyenne": 257.13,
+  "c4_moyenne": 11.81,
+  "c5_moins_c4_stats": {
+   "moy": 245.32,
+   "med": 252,
+   "p90": 340,
+   "max": 490
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 21.8,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 39.63,
+  "textes_ou_c4_depasse_cette_borne": 2,
+  "c4_c5_correlation": 0.497
+ },
+ "fr_negatif": {
+  "textes_appaires": 99,
+  "c5_moyenne": 242.56,
+  "c4_moyenne": 11.71,
+  "c5_moins_c4_stats": {
+   "moy": 230.85,
+   "med": 226,
+   "p90": 340,
+   "max": 490
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 20.7,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 39.15,
+  "textes_ou_c4_depasse_cette_borne": 3,
+  "c4_c5_correlation": 0.287
+ },
+ "fr_indetermine": {
+  "textes_appaires": 96,
+  "c5_moyenne": 213.7,
+  "c4_moyenne": 10.22,
+  "c5_moins_c4_stats": {
+   "moy": 203.48,
+   "med": 190.5,
+   "p90": 326,
+   "max": 498
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 20.9,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 45.73,
+  "textes_ou_c4_depasse_cette_borne": 1,
+  "c4_c5_correlation": 0.421
+ },
+ "en_positif": {
+  "textes_appaires": 100,
+  "c5_moyenne": 69.61,
+  "c4_moyenne": 10.24,
+  "c5_moins_c4_stats": {
+   "moy": 59.37,
+   "med": 57.5,
+   "p90": 86,
+   "max": 119
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 6.8,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 13.87,
+  "textes_ou_c4_depasse_cette_borne": 0,
+  "c4_c5_correlation": 0.543
+ },
+ "en_negatif": {
+  "textes_appaires": 100,
+  "c5_moyenne": 64.17,
+  "c4_moyenne": 9.02,
+  "c5_moins_c4_stats": {
+   "moy": 55.15,
+   "med": 54.5,
+   "p90": 82,
+   "max": 111
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 7.1,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 11.43,
+  "textes_ou_c4_depasse_cette_borne": 1,
+  "c4_c5_correlation": 0.505
+ },
+ "en_indetermine": {
+  "textes_appaires": 100,
+  "c5_moyenne": 53.41,
+  "c4_moyenne": 7.38,
+  "c5_moins_c4_stats": {
+   "moy": 46.03,
+   "med": 41.5,
+   "p90": 75,
+   "max": 117
+  },
+  "textes_ou_c5_inferieur_a_c4": 0,
+  "rapport_c5_sur_c4_moyen": 7.2,
+  "codes_c5_dans_le_vocabulaire_K4_moyenne": 11.71,
+  "textes_ou_c4_depasse_cette_borne": 0,
+  "c4_c5_correlation": 0.196
+ }
+}

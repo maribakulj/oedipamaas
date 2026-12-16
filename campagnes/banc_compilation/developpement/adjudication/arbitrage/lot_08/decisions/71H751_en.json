@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71H751",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/b0c1d229.json",
+    "empreinte": "842be78ee46e15eaf6599cb6ed157ef667fe6d577822a489806e70199dcaca53"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/b0c1d229/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/b0c1d229/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre David et le fils",
+      "valeur_Y": "pas de distincts entre David et le fils",
+      "valeur_premiere": "distincts entre David et le fils",
+      "decision": "distincts entre David et le fils",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Bathsheba bears David a son » : trois figures participantes"
+        }
+      ],
+      "motif": "5.8 : distincts entre deux référents que le libellé présente comme deux figures ; Y l'omet entre David et le fils.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e8",
+      "valeur_X": "distincts Bethsabée / David : non_distinctif",
+      "valeur_Y": "distincts Bethsabée / David : difference",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« marriage of David and Bathsheba » : les deux figures, coordonnées",
+          "notation": "71H75"
+        }
+      ],
+      "motif": "§ 6 : la règle vaut pour les contraintes prises avec leurs termes ; le parent implique David et Bethsabée comme deux figures.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/b0c1d229.json",
+  "regles_creees": []
+}

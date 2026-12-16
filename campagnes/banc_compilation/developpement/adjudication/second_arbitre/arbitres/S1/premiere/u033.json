@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "44c59746",
+  "notation": "47F",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "before and after",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux prépositions de même nature"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« avant et après la production » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "before",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "before production and after production",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« before » n'a pas de complément : le complément commun « production » n'est écrit qu'avec « after » (R-26)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "47",
+   "mots": "crafts and industries",
+   "description": "le domaine des métiers et industries, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "ce qui se fait avant la production, ou après la production",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:before_production",
+        "lex:after_production"
+       ]
+      },
+      "marque": "difference",
+      "mots": "before and after production"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(e), before_production), evenement(v(e), after_production)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "R-26 : une préposition sans son complément donne un D13 sur elle-même (précision autre), la restitution, et un Φ restitué en union de types composés (5.2). Le D1 est une énumération : ses enfants couvrent l'avant (« planning, designing ~ production ») et l'après (« sorting, packing of products »). J'écris l'union comme un événement (des activités) ; le guide ne dit pas la nature de ce référent. Le parent (crafts and industries) n'est pas repris : contexte."
+}

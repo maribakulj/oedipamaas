@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12A751",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u072.json",
+  "empreinte": "e9df7d72ab45baa2f6547ad430faafd54c83b19eef527b9faa67e443d5f85e18"
+ },
+ "fiches": {
+  "X": "paquets/u072/fiche_X.json",
+  "Y": "paquets/u072/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e3 : rôle lieu de « going » tenu par la synagogue (mots « to the synagogue ») ; contexte 12A75",
+   "valeur_Y": "e3 : relation lex:to de l'événement « going » vers la synagogue (mots « to »)",
+   "valeur_premiere": "e3 : relation lex:to de l'événement « going » vers la synagogue (R-3)",
+   "decision": "« to the synagogue » : relation lex:to de l'événement vers la synagogue",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« going to the synagogue » : le but d'un déplacement, la figure n'étant pas dite"
+    }
+   ],
+   "motif": "R-3 : le but d'un déplacement s'écrit par une relation lex:<préposition> de la figure, ou de l'événement si le libellé ne dit pas la figure ; jamais par le rôle lieu.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u072.json",
+ "regles_creees": []
+}

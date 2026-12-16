@@ -1,0 +1,60 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "cd163eb0", "notation": "71E1134", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Moses' marriage with Zipporah",
+      "indices": [
+        {"source": "libelle", "citation": "un nom d'action (« marriage ») dont deux figures sont les participants : Moïse par le génitif, Séphora par un « with » régi (D2, 3.5)"},
+        {"source": "autre_langue", "citation": "« mariage de Moïse et de Séphorah »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "71E113", "mots": "the flight to Midian (Exodus 2:11-25)", "description": "la fuite au pays de Madiân, cadre de l'épisode"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Moïse sous l'aspect de son mariage avec Séphora (l'épisode)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "MOSES", "marque": "non_distinctif", "mots": "Moses"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:marriage", "marque": "difference", "mots": "marriage"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Moses'"},
+          {"id": "e4", "nature": "referent", "sorte": "individu", "nom": "ZIPPORAH", "marque": "difference", "mots": "Zipporah"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "co_agent", "participant": "e4", "marque": "difference", "mots": "with Zipporah"},
+          {"id": "e6", "nature": "distincts", "entre": ["e1", "e4"], "marque": "difference", "mots": "with"},
+          {"id": "e7", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3", "e4", "e5", "e6"], "marque": "difference", "mots": "Moses' marriage with Zipporah"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e7"], "limite": "L1", "description": "le libellé désigne l'épisode : un lien « au sujet de » entre l'image, Moïse, et son mariage"},
+          {"elements": ["e5"], "limite": "L5", "description": "Séphora, introduite par un « with » régi, est co-agent"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la scène du mariage : Moïse et Séphora figurés, qui se marient",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {"source": "enfants", "notation": "71E11341", "citation": "« birth of Gershom, son of Moses » relève de la notation sans montrer le mariage : la scène serait plus étroite que la notation"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D2 : Moïse agent (le génitif d'un nom d'action donne un rôle, non une possession : je ne relève pas de D4 pour « Moses' », la condition « tête non d'action » du 3.7 valant pour tout génitif) ; Séphora co-agent (with régi, 3.5, L5). L'enfant 71E11341 (naissance de Gershom) relève de la notation sans le mariage : scène trop étroite (8.2). Rubrique d'épisode : theme, sujet Moïse (nommé par l'enfant), le reste en aspect (critère à moi). Moïse est dans le parent."
+}

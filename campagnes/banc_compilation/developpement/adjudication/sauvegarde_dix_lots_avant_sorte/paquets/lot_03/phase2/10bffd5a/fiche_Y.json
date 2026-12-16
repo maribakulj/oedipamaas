@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "10bffd5a",
+  "notation": "92B1121",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Amalthea, the nymph, usually in the shape of a goat, suckles the new-born Jupiter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « suckles » avec deux figures : Amalthea (agent) et Jupiter (patient)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92B112",
+   "mots": "infancy, upbringing of Jupiter",
+   "description": "l'enfance de Jupiter, dont l'allaitement fait partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Amalthée, nymphe, allaite Jupiter nouveau-né",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "AMALTHEA",
+      "mots": "Amalthea"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:nymph",
+      "mots": "nymph"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:suckle",
+      "mots": "suckles"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Amalthea, the nymph, usually in the shape of a goat, suckles"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JUPITER",
+      "mots": "Jupiter"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "suckles the new-born Jupiter"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "propriete": "lex:new-born",
+      "mots": "new-born"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "mots": "suckles"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "usually in the shape of a goat",
+     "marqueur": "usually"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['AMALTHEA']), type(v(e1), nymph), evenement(v(e3), suckle), role(v(e3), agent, v(e1)), nom(v(e5), ['JUPITER']), role(v(e3), patient, v(e5)), propriete(v(e5), 'new-born'), distincts(v(e1), v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« usually in the shape of a goat » est facultatif (« usually », 5.9) : hors Φ, aucune construction (le D5 « in the shape of » n'est donc pas relevé). Le nom d'Amalthea est repris par la seule sœur (92B1122 : « the goat Amalthea ») : non distinctif ; la nymphe est une différence."
+}

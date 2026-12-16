@@ -1,0 +1,128 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(TARQUIN THE ELDER)9",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/704eb232.json",
+    "empreinte": "9fdf9193dd5fed3ba398f49b26a7beb27946bc0ce3d98903c676347ae5d5161f"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/704eb232/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/704eb232/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "e2 type lex:personnage : difference",
+      "valeur_Y": "e2 type lex:personnage : non_distinctif",
+      "valeur_premiere": "type lex:personnage : difference",
+      "decision": "e2 (type lex:personnage) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives de Tarquin l'Ancien",
+          "notation": "98B(TARQUIN THE ELDER)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire de) Tarquin l'Ancien (Tarquinius Priscus)",
+          "notation": "98B(TARQUIN THE ELDER)"
+        }
+      ],
+      "motif": "Le parent ne dit pas « personnage de l'antiquité classique », et la sœur 98B(TARQUIN THE ELDER)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6). Y le note lui-même, sans en tirer la marque.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "e3 référent lex:antiquité : difference",
+      "valeur_Y": "e3 référent lex:antiquité : non_distinctif",
+      "valeur_premiere": "référent lex:antiquité : difference",
+      "decision": "e3 (référent lex:antiquité) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives de Tarquin l'Ancien",
+          "notation": "98B(TARQUIN THE ELDER)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire de) Tarquin l'Ancien (Tarquinius Priscus)",
+          "notation": "98B(TARQUIN THE ELDER)"
+        }
+      ],
+      "motif": "Le parent ne dit pas « personnage de l'antiquité classique », et la sœur 98B(TARQUIN THE ELDER)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6). Y le note lui-même, sans en tirer la marque.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 propriété lex:classique : difference",
+      "valeur_Y": "e4 propriété lex:classique : non_distinctif",
+      "valeur_premiere": "propriété lex:classique : difference",
+      "decision": "e4 (propriété lex:classique) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives de Tarquin l'Ancien",
+          "notation": "98B(TARQUIN THE ELDER)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire de) Tarquin l'Ancien (Tarquinius Priscus)",
+          "notation": "98B(TARQUIN THE ELDER)"
+        }
+      ],
+      "motif": "Le parent ne dit pas « personnage de l'antiquité classique », et la sœur 98B(TARQUIN THE ELDER)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6). Y le note lui-même, sans en tirer la marque.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e5 relation lex:de : difference",
+      "valeur_Y": "e5 relation lex:de : non_distinctif",
+      "valeur_premiere": "relation lex:de : difference",
+      "decision": "e5 (relation lex:de) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "activités non agressives de Tarquin l'Ancien",
+          "notation": "98B(TARQUIN THE ELDER)5"
+        },
+        {
+          "source": "parent",
+          "citation": "(histoire de) Tarquin l'Ancien (Tarquinius Priscus)",
+          "notation": "98B(TARQUIN THE ELDER)"
+        }
+      ],
+      "motif": "Le parent ne dit pas « personnage de l'antiquité classique », et la sœur 98B(TARQUIN THE ELDER)5 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6). Y le note lui-même, sans en tirer la marque.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La seconde clé : la lecture première écrivait TARQUIN L'ANCIEN (le nom tel que le libellé l'écrit, surnom compris) ; X et Y s'accordent sur TARQUIN, le surnom ne faisant pas de clé : le 5.3 se lit dans les deux sens, l'accord n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/704eb232.json"
+}

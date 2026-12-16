@@ -1,0 +1,80 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11G25",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/e3009ec1.json",
+  "empreinte": "2f42a2e61639df6c128467bb0aedd778dee82b4e91f721a08534d29d12933166"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/e3009ec1/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/e3009ec1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D5 « ange(s) en adoration », role_apparence (autre_entite)",
+   "valeur_Y": "aucune construction",
+   "valeur_premiere": "aucune construction (« en » d'état, non D5)",
+   "decision": "aucune construction",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« angels in adoration » : aucun marqueur d'apparence"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités des anges (au ciel) » : l'adoration est une activité",
+     "notation": "11G2"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ange(s) chantant, jouant de la musique » : le même gabarit d'activité",
+     "notation": "11G21"
+    }
+   ],
+   "motif": "Le « en » de « en adoration » dit un état ou une activité, non une apparence ni un rôle de la figure : règle A10-1. Les contre-indices du 3.9 écartent déjà le « as » de temps ou de cause ; l'autre langue (« angels in adoration ») n'a ni « as » ni « en » ; le parent et les sœurs font de l'adoration une activité des anges. X le note lui-même dans son commentaire.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un événement lex:adoration, et une relation lex:en des anges vers lui",
+   "valeur_Y": "un référent concept lex:adoration, et une relation lex:en des anges vers lui",
+   "valeur_premiere": "un événement lex:adoration, dont les anges sont l'agent",
+   "decision": "un événement lex:adoration, les anges agents (5.6)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« ange(s) en adoration » : les anges adorent"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités des anges » : les anges sont les auteurs des activités",
+     "notation": "11G2"
+    }
+   ],
+   "motif": "« adoration » est un nom d'action : le 5.6 en fait un événement, et donne à la figure qui accomplit l'action le rôle agent. Y en fait un référent concept, contre le 5.6. X garde l'événement mais le relie à la figure par une relation lex:en, que le 5.6 réserve aux compléments sans rôle ; une relation vers une variable d'événement n'est pas prévue (O-7).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/e3009ec1.json",
+ "regles_creees": []
+}

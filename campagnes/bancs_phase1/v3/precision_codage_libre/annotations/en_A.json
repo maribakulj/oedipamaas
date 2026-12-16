@@ -1,0 +1,523 @@
+[
+ {
+  "id": "35a2589a",
+  "reponse": "fausse",
+  "justification": "Écheveaux de fil dans une cour d'atelier ; aucun point géométrique."
+ },
+ {
+  "id": "3fd16b3d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« purse of coins » : des pièces sont montrées dans la bourse glissée au juge."
+ },
+ {
+  "id": "44570af0",
+  "reponse": "fausse",
+  "justification": "Femme aux bras ouverts ; rien de funéraire (tombe, sépulture) dans le texte."
+ },
+ {
+  "id": "5ab388f3",
+  "reponse": "fausse",
+  "justification": "Adieux de Marie à ses parents ; aucune organisation d'Église protestante."
+ },
+ {
+  "id": "dcd217b8",
+  "reponse": "fausse",
+  "justification": "Consécration de saint Cassien ; il n'est pas un symbole ou une préfiguration du Christ."
+ },
+ {
+  "id": "549a2675",
+  "reponse": "fausse",
+  "justification": "L'ennemi n'apparaît que par son plan de fortifications ; aucune relation d'inimitié montrée."
+ },
+ {
+  "id": "1c6fb0d3",
+  "reponse": "fausse",
+  "justification": "« judge of the Areopagus » est un juge athénien ; rien à voir avec le livre des Juges."
+ },
+ {
+  "id": "841abae6",
+  "reponse": "fausse",
+  "justification": "Une femme de chambre et sa maîtresse ; aucune fillette."
+ },
+ {
+  "id": "d4bfaead",
+  "reponse": "fausse",
+  "justification": "Portrait d'une fille rousse ; aucun rapport avec l'apôtre Matthias."
+ },
+ {
+  "id": "cc62a7a0",
+  "reponse": "fausse",
+  "justification": "Famille à table, mains sur les genoux ; aucun pied n'est mentionné ni montré."
+ },
+ {
+  "id": "7e0b1c89",
+  "reponse": "fausse",
+  "justification": "Enfants qui courent dans un pré ; aucun Mercure ni planète."
+ },
+ {
+  "id": "63e04c10",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Industriels qui se serrent la main : geste des mains, mais un code plus précis (poignée de main) serait attendu."
+ },
+ {
+  "id": "4a03a6fa",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Des industriels se partagent le marché : industrie en cause, mais non précisée (« autres industries »)."
+ },
+ {
+  "id": "da031169",
+  "reponse": "fausse",
+  "justification": "Dressage d'un poulain à la longe ; personne n'est porté."
+ },
+ {
+  "id": "635a6c77",
+  "reponse": "fausse",
+  "justification": "Paysanne seule portant des œufs et un sac ; aucun enfant."
+ },
+ {
+  "id": "8c9e65e3",
+  "reponse": "fausse",
+  "justification": "Simple spirale plane ; aucune Trinité."
+ },
+ {
+  "id": "5ca46cf5",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Hérons et cigogne dans les roseaux au bord de l'étang : roseaux explicitement montrés."
+ },
+ {
+  "id": "d76dfbcd",
+  "reponse": "fausse",
+  "justification": "Lycaon et Jupiter (mythe) ; aucun croyant ni choix entre bien et mal chrétien."
+ },
+ {
+  "id": "82e1f973",
+  "reponse": "fausse",
+  "justification": "Un tatoueur et un marin ; aucune communication militaire."
+ },
+ {
+  "id": "12eeb64b",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« she answers with lowered eyes » : les yeux baissés sont un trait montré de Michal."
+ },
+ {
+  "id": "fc55a698",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Garçons qui « walk on their hands » en course : locomotion explicite en marchant."
+ },
+ {
+  "id": "3554ca87",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Borgia « lays down his ducal hat » : le chapeau est représenté."
+ },
+ {
+  "id": "3b4756c4",
+  "reponse": "fausse",
+  "justification": "Tarte sur une table ; aucun mouvement du corps humain."
+ },
+ {
+  "id": "d25a68ca",
+  "reponse": "fausse",
+  "justification": "Retraite d'une armée sur une colline ; ni navire ni chute à l'eau."
+ },
+ {
+  "id": "bf2917c6",
+  "reponse": "fausse",
+  "justification": "Moissonneur en sueur ; aucune histoire classique."
+ },
+ {
+  "id": "e7c0937d",
+  "reponse": "fausse",
+  "justification": "Famille mangeant de la bouillie ; l'auge est pour le bétail, absent du texte."
+ },
+ {
+  "id": "7d5c73dc",
+  "reponse": "fausse",
+  "justification": "Buffet chargé de vaisselle ; aucune fortification."
+ },
+ {
+  "id": "a6bd8dee",
+  "reponse": "fausse",
+  "justification": "Enfants jouant à la balle ; aucune communauté idéaliste."
+ },
+ {
+  "id": "5ed97d5f",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Gros plan d'une main tenant une bague : la main est montrée."
+ },
+ {
+  "id": "9fe85d0e",
+  "reponse": "fausse",
+  "justification": "Croix de bois d'un cimetière ; pas la croix instrument de la Passion."
+ },
+ {
+  "id": "b2a55602",
+  "reponse": "fausse",
+  "justification": "Une camériste noue un jupon ; aucun étirage industriel."
+ },
+ {
+  "id": "0bf2cf9b",
+  "reponse": "fausse",
+  "justification": "Spirale plane ; aucune école."
+ },
+ {
+  "id": "a8764db5",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« a gold ring » est glissée à l'annulaire : de l'or est montré."
+ },
+ {
+  "id": "82441ff5",
+  "reponse": "fausse",
+  "justification": "Caricature d'industriels ; aucun meuble bibliothèque."
+ },
+ {
+  "id": "f191547c",
+  "reponse": "fausse",
+  "justification": "Psyché près d'un fleuve ; paysage fluvial, pas l'eau comme élément."
+ },
+ {
+  "id": "88a85270",
+  "reponse": "fausse",
+  "justification": "Refus de mariage ; aucun phénomène physique."
+ },
+ {
+  "id": "5fa1d06c",
+  "reponse": "fausse",
+  "justification": "Jurés citoyens ordinaires ; aucune histoire de l'Antiquité."
+ },
+ {
+  "id": "d5d60217",
+  "reponse": "fausse",
+  "justification": "Deux garçons cachés derrière un mur ; aucune histoire classique."
+ },
+ {
+  "id": "14562530",
+  "reponse": "fausse",
+  "justification": "Personnification de l'illibéralité devant des mendiants ; personne n'est porté."
+ },
+ {
+  "id": "ac351178",
+  "reponse": "fausse",
+  "justification": "Les Sept Dormants flottent dans les nuages ; aucun aéronef."
+ },
+ {
+  "id": "91e30cd1",
+  "reponse": "fausse",
+  "justification": "Paix et Justice qui s'embrassent ; aucune organisation d'Église."
+ },
+ {
+  "id": "666e3b7e",
+  "reponse": "fausse",
+  "justification": "Mythe de Lycaon ; aucune université."
+ },
+ {
+  "id": "9bb98f3f",
+  "reponse": "fausse",
+  "justification": "Vénus, roses blanches teintées de sang ; aucune boisson alcoolisée."
+ },
+ {
+  "id": "139d5e9c",
+  "reponse": "fausse",
+  "justification": "Buffet et table d'appoint ; aucun événement de la mort du Christ."
+ },
+ {
+  "id": "c936cb76",
+  "reponse": "fausse",
+  "justification": "Une chouette sur un bouclier ; aucun fruit de mer."
+ },
+ {
+  "id": "b452d319",
+  "reponse": "fausse",
+  "justification": "Médecin examinant un bras malade ; rien sur l'apôtre Paul."
+ },
+ {
+  "id": "ddc9bedd",
+  "reponse": "fausse",
+  "justification": "Pêcheurs de moules ; pas de jeu de bateaux d'enfants."
+ },
+ {
+  "id": "13773364",
+  "reponse": "fausse",
+  "justification": "Prière de saint Benoît, non du Christ."
+ },
+ {
+  "id": "3e2c4e51",
+  "reponse": "fausse",
+  "justification": "Femme aux bras ouverts ; aucun ex-voto mentionné."
+ },
+ {
+  "id": "a222555d",
+  "reponse": "fausse",
+  "justification": "Crosse et besace sont des attributs ; les Dormants ne gardent pas de troupeau."
+ },
+ {
+  "id": "801c235d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« In a meadow » : le pré est le lieu de la scène."
+ },
+ {
+  "id": "bf12f1a5",
+  "reponse": "fausse",
+  "justification": "Garçons et vieille femme ; aucun homme adulte."
+ },
+ {
+  "id": "e61e685b",
+  "reponse": "fausse",
+  "justification": "« anatomical plate » (planche) ; pas de vaisselle."
+ },
+ {
+  "id": "2903226a",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Une bourse est un contenant, mais un code plus précis serait attendu."
+ },
+ {
+  "id": "24af8ad4",
+  "reponse": "fausse",
+  "justification": "Taches de rousseur ; aucun crachat."
+ },
+ {
+  "id": "634fee4b",
+  "reponse": "fausse",
+  "justification": "Corruption et juge ; aucun point géométrique."
+ },
+ {
+  "id": "147e0b05",
+  "reponse": "fausse",
+  "justification": "Famille à table ; aucun terrain de sport."
+ },
+ {
+  "id": "775a8bd0",
+  "reponse": "fausse",
+  "justification": "Longue colonne de gens et de troupeaux ; aucun groupe familial dit."
+ },
+ {
+  "id": "1ddc07f8",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« banners lowered » : bannières de la garnison montrées."
+ },
+ {
+  "id": "50144310",
+  "reponse": "fausse",
+  "justification": "La famille se réjouit ; un père avec enfants n'est pas dit."
+ },
+ {
+  "id": "1aa8d4e4",
+  "reponse": "fausse",
+  "justification": "Tapisserie de souverains ; aucune anatomie."
+ },
+ {
+  "id": "8b8c2dfd",
+  "reponse": "fausse",
+  "justification": "Des serviteurs versent le vin au banquet ; ce n'est pas un procédé industriel."
+ },
+ {
+  "id": "47ee513d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Raguel unit Tobie et Sara par la main : cérémonie de mariage montrée."
+ },
+ {
+  "id": "7a22f0ee",
+  "reponse": "fausse",
+  "justification": "Corruption personnifiée ; aucun Christ en femme."
+ },
+ {
+  "id": "f8df7ad4",
+  "reponse": "fausse",
+  "justification": "Échevins qui jugent ; aucun ex-voto."
+ },
+ {
+  "id": "0badd0fe",
+  "reponse": "fausse",
+  "justification": "Animaux de ferme ; aucune matière allégorique."
+ },
+ {
+  "id": "0764ed80",
+  "reponse": "fausse",
+  "justification": "Matelots au guindeau ; aucune arme."
+ },
+ {
+  "id": "67a96cd1",
+  "reponse": "fausse",
+  "justification": "Nef intérieure d'une cathédrale ; ni place ni rue."
+ },
+ {
+  "id": "032a2e95",
+  "reponse": "fausse",
+  "justification": "Monstre à tête de rat ; aucune crucifixion."
+ },
+ {
+  "id": "a9052ddb",
+  "reponse": "fausse",
+  "justification": "Boulanger ; aucun métis eurasien."
+ },
+ {
+  "id": "b379fd78",
+  "reponse": "fausse",
+  "justification": "Véronique et son voile ; aucun maquillage."
+ },
+ {
+  "id": "2e96a667",
+  "reponse": "fausse",
+  "justification": "Un toit lointain ; aucune traite d'esclaves."
+ },
+ {
+  "id": "06cd034d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« white apron » : le tablier est montré."
+ },
+ {
+  "id": "662e0f3e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« across a desert » : le désert est explicite."
+ },
+ {
+  "id": "b5b870c7",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« A physician examines the arm » : le médecin est montré."
+ },
+ {
+  "id": "341bbcfa",
+  "reponse": "fausse",
+  "justification": "Achab reçoit des envoyés ; Zacharie fils de Jéroboam II est absent."
+ },
+ {
+  "id": "855987d6",
+  "reponse": "fausse",
+  "justification": "Dent de lait ; aucun lait."
+ },
+ {
+  "id": "6a2981f1",
+  "reponse": "fausse",
+  "justification": "Philippe et Olympias ; aucun enfant au foyer, l'enfant est évoqué."
+ },
+ {
+  "id": "3f603477",
+  "reponse": "fausse",
+  "justification": "Allégorie de l'Ouïe ; aucune question d'art et de public."
+ },
+ {
+  "id": "51bff53e",
+  "reponse": "fausse",
+  "justification": "Lenteur appuyée sur un bâton ; aucune inclinaison vers l'avant dite."
+ },
+ {
+  "id": "4396aa81",
+  "reponse": "fausse",
+  "justification": "Enfants jouant à chat ; aucun père."
+ },
+ {
+  "id": "e82c6401",
+  "reponse": "fausse",
+  "justification": "Armée en colonne ; ce n'est pas une foule."
+ },
+ {
+  "id": "3840555e",
+  "reponse": "fausse",
+  "justification": "Matelots au cabestan ; aucune barricade."
+ },
+ {
+  "id": "7d0aedb0",
+  "reponse": "fausse",
+  "justification": "Marché sur la place ; aucune notion de nom propre."
+ },
+ {
+  "id": "5c6a9869",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« great timber roof » d'une halle : le toit est explicite."
+ },
+ {
+  "id": "6afbecbe",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« roses in her hair » : cheveux montrés."
+ },
+ {
+  "id": "6a6c8384",
+  "reponse": "fausse",
+  "justification": "Voile de Véronique ; aucun nerf."
+ },
+ {
+  "id": "dfb9f69d",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« roses in her hair » : cheveux montrés."
+ },
+ {
+  "id": "14510e45",
+  "reponse": "fausse",
+  "justification": "Pavillon parfumé ; aucune ligne géométrique."
+ },
+ {
+  "id": "3a80f49c",
+  "reponse": "fausse",
+  "justification": "Allégorie de l'Ouïe ; aucun emblème de l'État."
+ },
+ {
+  "id": "43850f59",
+  "reponse": "fausse",
+  "justification": "Voyageur mort dans le désert ; ni plage ni baignade."
+ },
+ {
+  "id": "d7bf2ce6",
+  "reponse": "fausse",
+  "justification": "Psyché cueille la laine d'or ; aucun ex-voto."
+ },
+ {
+  "id": "c173ed42",
+  "reponse": "fausse",
+  "justification": "Gallus transformé en coq ; aucune conspiration révolutionnaire."
+ },
+ {
+  "id": "da6595e8",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Le pouce presse l'index pour faire un anneau : pouce explicite."
+ },
+ {
+  "id": "1ac3fb31",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Des industriels « round a table » : la table est montrée."
+ },
+ {
+  "id": "9571a0d9",
+  "reponse": "fausse",
+  "justification": "Famille paysanne qui prie ; le Christ n'est pas montré."
+ },
+ {
+  "id": "751ec1dc",
+  "reponse": "fausse",
+  "justification": "Jurés au tribunal ; aucune âme."
+ },
+ {
+  "id": "1d9df964",
+  "reponse": "fausse",
+  "justification": "Jeune femme sur le rivage ; aucun tissu."
+ },
+ {
+  "id": "5be8faa1",
+  "reponse": "fausse",
+  "justification": "L'éventail couvre la bouche ; la bouche n'est pas montrée."
+ },
+ {
+  "id": "1bf2718c",
+  "reponse": "fausse",
+  "justification": "Paix et Justice s'embrassent ; aucun sourd ou muet."
+ }
+]

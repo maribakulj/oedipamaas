@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e289368b",
+  "notation": "44G3191",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "44G319",
+   "mots": "élargissement de détenus",
+   "description": "les détenus libérés, du parent, non redits"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mise en liberté sous caution",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mise_en_liberté",
+      "marque": "non_distinctif",
+      "mots": "mise en liberté"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:caution",
+      "marque": "difference",
+      "mots": "caution"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:sous",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "sous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), 'mise_en_liberté'), type(v(c), caution), relation(v(e), sous, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « en liberté » appartient à la locution « mise en liberté » (un nom d'action), non à un D5. Un seul type : l'autre langue dit « release » d'un mot (5.2). Le détenu n'est pas dans le libellé : hors de Φ (contexte du parent). La caution, condition juridique, en sorte concept : choix que le guide ne règle pas."
+}

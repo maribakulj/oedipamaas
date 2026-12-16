@@ -1,0 +1,27 @@
+{
+  "id": "c217dd8f",
+  "notation": "12H13(VAMANA)11",
+  "langue": "en",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "god or goddess",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:god, lex:goddess) portée par e7, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:god",
+          "lex:goddess"
+        ],
+        "element": "e7"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (variante_alternative, lecture l1) : union de 2 termes (lex:god, lex:goddess) portée par e7, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

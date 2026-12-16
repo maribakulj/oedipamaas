@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1430110c",
+  "notation": "73B691",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "73B69",
+   "mots": "la Sainte Famille (parfois en compagnie d'autres) retourne en Israël",
+   "description": "le retour de la Sainte Famille en Israël ; le libellé précise le repos"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le repos (de la Sainte Famille) sur le chemin du retour en Israël",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),sainte_famille), evenement(v(e),repos), role(v(e),agent,v(h)), type(v(c),chemin), role(v(e),lieu,v(c)), evenement(v(r),retour), relation(v(c),de,v(r)), nom(v(i),['ISRAEL']), role(v(r),lieu,v(i))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "herite": true,
+      "sorte": "individu",
+      "type": "lex:sainte_famille"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "repos",
+      "predicat": "lex:repos"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "repos",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "chemin",
+      "sorte": "individu",
+      "type": "lex:chemin"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "sur le chemin",
+      "evenement": "e2",
+      "role": "lieu",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "retour",
+      "predicat": "lex:retour"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "du retour",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Israël",
+      "sorte": "individu",
+      "nom": [
+       "ISRAEL"
+      ]
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "en Israël",
+      "evenement": "e6",
+      "role": "lieu",
+      "participant": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le libellé ne nomme pas qui se repose : la Sainte Famille est héritée du parent. « en Israël » n'est pas relevé comme D5 (locatif, non rôle) : doute sur le déclencheur lexical. Écritures de « chemin du retour » (relation vers un événement) et du lieu du retour à choix : non réglées par le guide."
+}

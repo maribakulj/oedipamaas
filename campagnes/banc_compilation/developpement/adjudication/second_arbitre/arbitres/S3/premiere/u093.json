@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7db38721",
+  "notation": "71U432",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Judith montre au peuple la tête d'Holopherne",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« montre » : Judith et le peuple, deux figures participantes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la tête d'Holopherne",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71U43",
+   "mots": "Judith et sa servante s'en retournent vers Béthulie",
+   "description": "le retour à Béthulie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judith montre au peuple la tête d'Holopherne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDITH",
+      "marque": "non_distinctif",
+      "mots": "Judith"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:montrer",
+      "marque": "difference",
+      "mots": "montre"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Judith montre"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:peuple",
+      "marque": "difference",
+      "mots": "peuple"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "au peuple"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tête",
+      "marque": "difference",
+      "mots": "tête"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "la tête"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "HOLOPHERNE",
+      "marque": "difference",
+      "mots": "Holopherne"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e6",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "montre au peuple"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(j), ['JUDITH']), evenement(v(e), montrer), role(v(e), agent, v(j)), type(v(p), peuple), role(v(e), destinataire, v(p)), type(v(t), 'tête'), role(v(e), patient, v(t)), nom(v(h), ['HOLOPHERNE']), relation(v(t), de, v(h)), distincts(v(t), v(h)), distincts(v(j), v(p))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 (montrer : Judith, le peuple) et D4 (« la tête d'Holopherne »). L'objet montré est patient (R-7), le peuple destinataire ; sorte entite pour un nom collectif (5.13). Judith est dans le parent : non distinctive. La tête d'Holopherne n'est pas dans toutes les sœurs : différence."
+}

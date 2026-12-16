@@ -1,0 +1,166 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "50737c2e",
+  "notation": "73F2921",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the king's daughter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » et un nom de parenté"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F292",
+   "mots": "miracles of Thomas",
+   "description": "les miracles de Thomas, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite du mariage de la fille du roi à Andrapolis, sous l'aspect de son récit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:story",
+      "marque": "difference",
+      "mots": "story"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:wedding",
+      "marque": "difference",
+      "mots": "wedding"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:daughter",
+      "marque": "difference",
+      "mots": "daughter"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "wedding of the king's daughter"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:king",
+      "marque": "difference",
+      "mots": "king"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:'s",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e3",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDRAPOLIS",
+      "marque": "difference",
+      "mots": "Andrapolis"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:in",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "in Andrapolis"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "sujets": [
+       "e2"
+      ],
+      "aspect": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "story of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "le mot de rubrique « story » : l'image traite du récit du mariage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la seule scène du mariage, sans le mot de rubrique « story »",
+   "point_structurel": "forme_du_libelle",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« story of » : un mot de rubrique du 4.9, que Φ ne peut omettre (5.1, R-19)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« the cup-bearer is killed by a lion at the well ~ wedding of the king's daughter in Andrapolis » : un épisode du récit, non la noce",
+     "notation": "73F29214"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« story of » + un événement : R-19 (écrite pour « story of » + figure) appliquée par analogie : un theme, de sujet le mariage (conjoint), d'aspect le mot de rubrique (L1). « of the wedding » : pas de D4 (un événement) ; « wedding of the king's daughter » : nom d'action à un participant, la fille agent (5.6). D4 « the king's daughter ». « in Andrapolis » : relation de la figure vers le lieu (R-3). Les enfants qui ne figurent pas la noce ne sont couverts par aucune lecture ; ils n'excluent rien (R-19)."
+}

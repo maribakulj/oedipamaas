@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "31bac024",
+  "notation": "11P341",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "dignitaires, religieux et autres préposés du culte",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« functionaries and dignitaries » : deux termes pour trois (3.2, règle 1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres préposés du culte",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » : le dernier terme est ouvert, relativement aux termes précédents"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« functionaries and dignitaries » : aucun « other » en anglais"
+    },
+    {
+     "source": "soeurs",
+     "citation": "organisations, assemblées, etc. des Eglises protestantes : la sœur n'est pas un cas écarté par « autres »",
+     "notation": "11P342"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "dignitaires, religieux et autres préposés du culte ~ Églises protestantes",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "parent",
+     "citation": "structure ~ Églises protestantes : le même « ~ »",
+     "notation": "11P34"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des dignitaires, religieux ou autres préposés du culte, sous l'aspect des Églises protestantes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "dignitaires, religieux et autres préposés du culte",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:dignitaire",
+        "lex:religieux",
+        "lex:préposé_du_culte"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres préposés du culte",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les dignitaires et les religieux, nommés avant « autres »"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Églises",
+      "sorte": "concept",
+      "type": "lex:église"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "protestantes",
+      "porte_sur": "e3",
+      "propriete": "lex:protestant"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« autres » : la classe résiduelle, sauf les termes précédents"
+     },
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) la règle mécanique du 3.2 donne « synonymes » (l'anglais a moins de termes), mais le sens est une énumération ; (2) « autres » relevé comme D11 `autres`, bien que la référence ne soit pas les sœurs : j'écris un residu, lecture non représentable ; sans lui, l'union seule serait représentable."
+}

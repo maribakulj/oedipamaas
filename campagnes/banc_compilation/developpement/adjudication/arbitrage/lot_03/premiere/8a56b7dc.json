@@ -1,0 +1,182 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8a56b7dc",
+  "notation": "11H(BLAISE)1",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BLAISE)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ... - jeunesse du saint » : le même gabarit, où « saint » tient la place du nom",
+     "notation": "11H(BLAISE)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "évêque de Sébaste et martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« Blaise, évêque de Sébaste et martyr » : deux qualités d'une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the martyr Blaise (Blasius), bishop of Sebaste »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » ; le « : » des attributs possibles est exclu (2.1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Blaise, évêque de Sébaste, martyr et saint, traité sous l'aspect de ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BLAISE",
+      "marque": "non_distinctif",
+      "mots": "Blaise"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:évêque",
+        "lex:martyr"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "évêque de Sébaste et martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SEBASTE",
+      "marque": "non_distinctif",
+      "mots": "Sébaste"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "de Sébaste"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "difference",
+      "mots": "aspects"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:spécifique",
+      "marque": "difference",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le mot de rubrique et le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Les attributs possibles sont facultatifs, avec leur « : » et leur numéral. « de Sébaste » : siège, relation vers un lieu. « saint » reprend X (4.9). Un seul theme (sujets Blaise, aspect les aspects spécifiques), comme pour 11H(LEO THE GREAT)1. Le parent porte le nom et les épithètes ; « saint » est dans toutes les sœurs."
+}

@@ -1,0 +1,135 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d47cfbec",
+    "notation": "11D511",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "l'Ame comme épouse du Christ",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« comme » suivi d'un nom au singulier sans déterminant : une seule figure, dans un rôle"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the Soul as bride of Christ »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "épouse du Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« épouse », nom de parenté, avec son complément « du Christ » (D4)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'Âme, figurée en épouse du Christ, et le Christ",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:âme",
+            "marque": "non_distinctif",
+            "mots": "Ame"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:épouse",
+            "marque": "difference",
+            "mots": "épouse"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "du"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "du"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(a), 'âme'), type(v(a), 'épouse'), nom(v(c), ['CHRIST']), relation(v(a), de, v(c)), distincts(v(a), v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'Âme, et une épouse du Christ distincte d'elle (deux référents liés par « comme »)",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c1": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« épouse » au singulier, sans déterminant, après « comme » : le rôle d'une seule figure"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the Soul as bride of Christ »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« l'Ame » : un nom commun à majuscule, un type (5.3), au lemme âme. Le possessif « du Christ » fait un D4 : le Christ est un référent, distinct de l'Âme. Le parent « le Christ et l'Ame » rend l'Âme, le Christ et leur distinction non distinctifs ; le rôle d'épouse et le lien au Christ distinguent."
+}

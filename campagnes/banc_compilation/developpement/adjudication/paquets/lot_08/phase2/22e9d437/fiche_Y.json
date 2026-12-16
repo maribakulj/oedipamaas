@@ -1,0 +1,288 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "22e9d437",
+  "notation": "11HH(MYRRHOPHORES)83",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the three (sometimes four) Maries together; possible attributes: jar of ointment - posthumous deeds, appearances of female saints",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(MYRRHOPHORES)83 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« the three (sometimes four) Maries together; possible attributes: jar of ointment - post-mortem occurrences of female saint » : même gabarit",
+     "notation": "11HH(MYRRHOPHORES)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "three (sometimes four) Maries",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« three » devant « Maries » ; « (sometimes four) » marque que le nombre n'est pas strict"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« les trois (parfois quatre) saintes Maries, représentées ensemble »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« together » : les Maries sont figurées ensemble, ce qui irait vers la cardinalité figurée, sans l'imposer"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "posthumous deeds, appearances",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'action coordonnés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« événements posthumes, apparitions » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« appearance » et « deed » : les deux termes séparément, donc pas de synonymie"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(MYRRHOPHORES)8",
+   "mots": "post-mortem occurrences of female saint",
+   "description": "la rubrique des événements posthumes de la sainte ; le libellé précise les actes et apparitions"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les trois saintes Maries, figurées ensemble (exactement trois), accomplissent des actes ou apparaissent après leur mort",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(g),mary), nombre(v(g),3), propriete(v(g),together), type(v(g),saint), propriete(v(g),female), ou([evenement(v(e),deed), evenement(v(e),appearance)]), propriete(v(e),posthumous), role(v(e),agent,v(g))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Maries",
+      "sorte": "collection",
+      "type": "lex:mary"
+     },
+     {
+      "id": "e2",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "mots": "three",
+      "porte_sur": "e1",
+      "valeur": 3
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "together",
+      "porte_sur": "e1",
+      "propriete": "lex:together"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saints",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e1",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "deeds, appearances",
+      "predicat": {
+       "union": [
+        "lex:deed",
+        "lex:appearance"
+       ]
+      }
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "posthumous",
+      "porte_sur": "e6",
+      "propriete": "lex:posthumous"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "of female saints",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "(sometimes four)",
+     "marqueur": "sometimes"
+    },
+    {
+     "mots": "possible attributes: jar of ointment",
+     "marqueur": "possible attributes"
+    }
+   ]
+  },
+  {
+   "id": "l2",
+   "paraphrase": "« les trois Maries » comme désignation d'un ensemble connu, figuré ensemble, sans exigence de nombre",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(g),mary), propriete(v(g),together), type(v(g),saint), propriete(v(g),female), ou([evenement(v(e),deed), evenement(v(e),appearance)]), propriete(v(e),posthumous), role(v(e),agent,v(g))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Maries",
+      "sorte": "entite",
+      "type": "lex:mary"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "together",
+      "porte_sur": "e1",
+      "propriete": "lex:together"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saints",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e1",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "deeds, appearances",
+      "predicat": {
+       "union": [
+        "lex:deed",
+        "lex:appearance"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "posthumous",
+      "porte_sur": "e5",
+      "propriete": "lex:posthumous"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "of female saints",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "(sometimes four)",
+     "marqueur": "sometimes"
+    },
+    {
+     "mots": "possible attributes: jar of ointment",
+     "marqueur": "possible attributes"
+    }
+   ]
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Deux lectures du numéral (4.6) : aucune source ne tranche entre cardinalité figurée et épithète d'un ensemble (« together » penche vers la première, « sometimes four » vers la seconde ; ni l'un ni l'autre n'exclut). « posthumous » porte sur les deux termes (le parent dit « post-mortem occurrences »). « agent » pour les deux événements (intransitifs)."
+}

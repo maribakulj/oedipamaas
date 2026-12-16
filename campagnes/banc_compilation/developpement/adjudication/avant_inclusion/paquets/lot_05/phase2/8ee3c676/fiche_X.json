@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ee3c676",
+  "notation": "73D733",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "concepts": [
+  {
+   "id": "oc:homme_de_douleurs",
+   "glose": "le type iconographique du Christ souffrant montrant ses plaies (Imago Pietatis, Schmerzensmann)",
+   "mots": "l'Homme de Douleurs",
+   "appuis": [
+    {
+     "source": "parent",
+     "citation": "« l'Homme de Douleurs, 'Imago Pietatis', 'Erbärmdebild', 'Schmerzensmann' » : des termes techniques entre guillemets en regard du terme",
+     "notation": "73D73"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Man of Sorrows » : un terme d'iconographie"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D73",
+   "mots": "Jésus-Christ, montrant ses plaies, … debout sur, ou bien assis dans sa tombe",
+   "description": "la description de l'Homme de Douleurs : Christ montrant ses plaies, couronne d'épines, instruments de la Passion, au tombeau"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Homme de Douleurs (type iconographique) accompagné d'autres figures",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "oc:homme_de_douleurs",
+      "mots": "l'Homme de Douleurs"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:autre",
+      "mots": "d'autres"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:en_compagnie_de",
+      "vers": "e2",
+      "mots": "en compagnie d'"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "autres"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), 'oc:homme_de_douleurs'), type(v(e2), autre), relation(v(e1), en_compagnie_de, v(e2)), distincts(v(e1), v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« en compagnie d' » n'est pas dans la liste des déclencheurs (D3 : with, avec, …) : pas de construction ; l'autre langue dit « together with ». « d'autres » : des autres figures, non un D11 (pas la classe résiduelle des sœurs). Terme technique d'iconographie lu comme concept (5.4). Lacune du guide : « en compagnie de »."
+}

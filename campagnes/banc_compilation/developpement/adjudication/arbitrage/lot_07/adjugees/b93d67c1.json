@@ -1,0 +1,142 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b93d67c1",
+    "notation": "91E12",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Cura making man with a clod of earth",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "verbe « making » : Cura (agent) et man (patient) sont deux figures ; « with a clod of earth » est le moyen (instrument)"
+        },
+        {
+          "source": "parent",
+          "citation": "« creation of man by some creative force »",
+          "notation": "91E1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Vulcan creating man » : même schéma agent / homme",
+          "notation": "91E11"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Cura fabrique l'homme avec une motte de terre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CURA",
+            "marque": "difference",
+            "mots": "Cura"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:make",
+            "marque": "non_distinctif",
+            "mots": "making"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Cura making"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:man",
+            "marque": "non_distinctif",
+            "mots": "man"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "non_distinctif",
+            "mots": "man"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Cura making man"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:clod",
+            "marque": "difference",
+            "mots": "a clod"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "instrument",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:earth",
+            "marque": "difference",
+            "mots": "earth"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:of",
+            "vers": "e9",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CURA']), evenement(v(e), make), role(v(e), agent, v(c)), type(v(m), man), role(v(e), patient, v(m)), distincts(v(c), v(m)), type(v(t), clod), role(v(e), instrument, v(t)), type(v(r), earth), relation(v(t), of, v(r))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« with » est régi par le verbe (moyen, instrument) : un seul D2, pas de D3 (3.5, 3.6). « clod of earth » : deux choses, relation lex:of (3.7). Parent « creation of man » : l'homme et le fait de créer sont non distinctifs, Cura et le moyen distinguent. Le rôle instrument pour la matière est un choix : le guide ne dit pas matière."
+}

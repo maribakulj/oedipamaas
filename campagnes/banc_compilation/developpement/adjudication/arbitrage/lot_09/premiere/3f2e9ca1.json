@@ -1,0 +1,134 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3f2e9ca1",
+  "notation": "12F2123(TAUROBOLIA)",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Taurobolia', offering a bull ~ Roman religion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« sacrificial feast (with NAME) ~ Roman religion » : le même « ~ »",
+     "notation": "12F2123(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Suovetaurilia', offering of a boar, a ram and a bull ~ Roman religion »",
+     "notation": "12F2123(SUOVETAURILIA)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12F2123(...)",
+   "mots": "sacrificial feast",
+   "description": "une fête sacrificielle, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le rite des « Taurobolia », l'offrande d'un taureau, traité sous l'aspect de la religion romaine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "processus",
+      "nom": "TAUROBOLIA",
+      "marque": "difference",
+      "mots": "Taurobolia"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:offer",
+      "marque": "non_distinctif",
+      "mots": "offering"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:bull",
+      "marque": "non_distinctif",
+      "mots": "bull"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "non_distinctif",
+      "mots": "offering a bull"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:religion",
+      "marque": "non_distinctif",
+      "mots": "religion"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:roman",
+      "marque": "non_distinctif",
+      "mots": "Roman"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5",
+       "e6"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "le rite traité sous l'aspect de la religion romaine"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (pas de suffixe). Le nom du rite apposé au nom d'action : un seul référent de sorte processus, qui porte le nom et le type de l'offrande, et sert d'événement au rôle (R-10). « offering a bull » : gérondif à objet direct, lemme à l'infinitif (R-16), le taureau patient (R-7). Le « ~ » vient du parent ; l'offrande et le taureau sont dans la sœur unique (§ 6) : seul le nom distingue."
+}

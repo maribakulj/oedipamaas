@@ -1,0 +1,1066 @@
+[
+ {
+  "id": "4e5c84eb",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Le sens 'acte de tester' existe ; ici « tenant un test de grossesse » désigne le dispositif tenu en main, non l'acte.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "e7ef0b89",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "La femme comme classe collective (la condition féminine) est rarement le sens des descriptions d'œuvres, qui désignent des individus ; non.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "7a8dfb05",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03178782-n": "non"
+  },
+  "justification": "Groupe n'est pas une rayure. E3 : les bandes et rayures de couleur sont un vocabulaire courant des descriptions (vêtements, étoffes, ornements). K : une rayure n'est pas une œuvre décorative.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "f76fcd61",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Coquille n'est pas un blindage métallique. E3 : le bouclier de pièce d'artillerie est un terme technique militaire, rarement nommé dans les descriptions.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "9b7e95ac",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00024720-n": "oui"
+  },
+  "justification": "« Image » ne désigne pas une situation observable en français (on dit « tableau », « scène », « paysage politique ») ; « l'image de » = représentation ou réputation, autre sens. K : une situation est un état.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "832bebc8",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:09632518-n": "oui"
+  },
+  "justification": "E3 : servantes et femmes de ménage sont des figures récurrentes de la peinture de genre (scènes domestiques, récurages). Le reste concorde.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "a33b2e5a",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "En français, l'office se dit messe, office ou culte ; « église » désigne l'institution ou l'édifice (« aller à l'église » est une métonymie du lieu). E3 : la célébration d'un office est un sujet iconographique courant.",
+  "points_tranches": [
+   "e1",
+   "e2",
+   "e3"
+  ]
+ },
+ {
+  "id": "0cf9017c",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Le sens 'examen des caractéristiques' existe ; ici le test de grossesse est l'objet tenu en main.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "f2f143e1",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:05216365-n": "oui"
+  },
+  "justification": "« Figure » pour le corps ou la silhouette d'une personne est attesté mais vieilli ou réservé à l'atelier (« figure humaine ») ; doute réel. Ici, « figure allégorique » désigne un personnage représenté, non le corps : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "7ee953b2",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : l'accoudoir (« bras du fauteuil ») est souvent nommé dans les descriptions de portraits assis.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "6eff9526",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "« Genou » désigne couramment le grasset du chien ou du chat en français vétérinaire (« luxation de la rotule du genou »), sens conforme à la glose. Ici le genou est humain : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "3b82a6ca",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Route n'est pas la course sur piste. E3 : la course à pied athlétique (stade antique, vases grecs) est un sujet iconographique.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "7e5dd4a6",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:09812338-n": "incertain"
+  },
+  "justification": "K : la glose 'someone who decorates' est assez large pour inclure des décorateurs dont l'œuvre n'est pas créative au sens de la glose cible ; le synset (ornamentalist) suggère cependant un artiste décoratif. Le doute est réel.",
+  "points_tranches": [
+   "k:wn30:09812338-n"
+  ]
+ },
+ {
+  "id": "233455dc",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03895293-n": "oui"
+  },
+  "justification": "La glose vise un conduit d'écoulement (rigoles d'irrigation, caniveaux) ; ici, un canal de navigation avec chemin de halage et péniche, sens distinct et plus précis : E2 non. E3 : conduits, rigoles et canaux figurent dans les paysages et les jardins.",
+  "points_tranches": [
+   "e2",
+   "e3"
+  ]
+ },
+ {
+  "id": "79fe62e8",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : la marque en croix est iconographique (le tau marqué au front en Ézéchiel 9, les portes marquées pendant la peste, les signes et les croisillons).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "37a5f551",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06263369-n": "oui"
+  },
+  "justification": "« Feuille » (« feuille de chou ») rend bien le registre de rag ou sheet, mais la glose définit un format (pages demi-format) que le mot n'exprime pas : doute réel. Ici, la feuille imprimée : E2 non. K : un tabloïd relève de la presse (un organe de presse).",
+  "points_tranches": [
+   "e1",
+   "e2",
+   "k:wn30:06263369-n"
+  ]
+ },
+ {
+  "id": "db858f81",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:01861778-n": "oui"
+  },
+  "justification": "E3 : la renarde est représentée dans le Roman de Renart (Hermeline), dans les fables et les chasses ; les noms d'animaux femelles (louve, lionne) appartiennent au vocabulaire iconographique.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "fc6252a6",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "E3 : les pièces d'échecs figurent dans les scènes de jeu et dans l'iconographie allégorique des échecs (manuscrits de Jacques de Cessoles).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "81f5a483",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Le sens d'aide ne vit en français que dans des locutions (« coup de main », « prêter la main », « main secourable ») ; « donner une main » est régional (Québec). Doute réel sur l'existence du sens hors locution. Ici, la main du corps.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "7fdf81f0",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "incertain",
+  "e3": "oui",
+  "justification": "Une longue galerie à hautes fenêtres où se promènent des visiteurs peut être un passage couvert (corridor) ou une salle de promenade et d'exposition ; le texte ne tranche pas.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "282dbbb1",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:07352190-n": "oui"
+  },
+  "justification": "E3 : les rouleaux et les vagues déferlantes sont un vocabulaire courant des marines.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "a360c6c7",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "La glose vise une accumulation qui croît en quantité (dossiers, travail) ; ici, des malades qui s'entassent, c'est-à-dire qui s'agglutinent dans un espace restreint, sens distinct (crowd, pack).",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "6391c58d",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:03899328-n": "oui"
+  },
+  "justification": "« Le halage » s'emploie elliptiquement pour le chemin de halage (« à vélo sur le halage ») ; le sens existe en dehors du composé.",
+  "points_tranches": [
+   "e1"
+  ]
+ },
+ {
+  "id": "cb58426f",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Même jugement que pour l'autre occurrence : « église » ne désigne pas l'office en français. E3 : l'office est un sujet iconographique courant.",
+  "points_tranches": [
+   "e1",
+   "e2",
+   "e3"
+  ]
+ },
+ {
+  "id": "95594d40",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:07974025-n": "non"
+  },
+  "justification": "Même jugement que pour l'autre occurrence : la femme comme classe est rarement le sens des descriptions d'œuvres.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "b9544aad",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "« Jeune homme » emploie « homme » au sens de mâle (adulte), sens distinct du français, et non au sens d'être humain en général.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "3afd9d28",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "K : une coquille est un élément d'un texte imprimé, donc de ce qui est communiqué.",
+  "points_tranches": [
+   "k:wn30:00033020-n"
+  ]
+ },
+ {
+  "id": "72900a6c",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "La glose désigne la matrice gravée (l'instrument) ; les sceaux intacts sur le tombeau sont les empreintes, ou scellés, apposées. Sens distinct.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "20446815",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "« Imprimerie » désigne l'art, l'établissement ou le matériel collectif d'impression, non la machine (une presse).",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "7dd2d4db",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03953416-n": "oui"
+  },
+  "justification": "K : la glose de shrine commence par « a place of worship », qui est le sens cible.",
+  "points_tranches": [
+   "k:wn30:03953416-n"
+  ]
+ },
+ {
+  "id": "dcab42bc",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "« Tête » au sens de personne est lexicalisé (« par tête », « tête couronnée », « une tête connue »).",
+  "points_tranches": [
+   "e1"
+  ]
+ },
+ {
+  "id": "f53a4c61",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:07970406-n": "non"
+  },
+  "justification": "K : la glose cible exige des parents et des enfants ; un couple marié sans enfant n'en relève pas.",
+  "points_tranches": [
+   "k:wn30:07970406-n"
+  ]
+ },
+ {
+  "id": "718928b7",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:04916342-n": "oui"
+  },
+  "justification": "K : la glose cible est celle de l'attribut en général ; l'âge (la durée d'existence) est un attribut de toute chose.",
+  "points_tranches": [
+   "k:wn30:04916342-n"
+  ]
+ },
+ {
+  "id": "8cdaf6d9",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:10241300-n": "oui"
+  },
+  "justification": "E3 : les ouvriers agricoles sont un sujet constant de la peinture rurale.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "73d430e7",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:08630039-n": "oui"
+  },
+  "justification": "E3 : « le bas de » (partie inférieure) est d'emploi constant dans les descriptions (« au bas de la colline », « en bas du tableau »).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "3c60661d",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:14580897-n": "non"
+  },
+  "justification": "E3 : les cartes à jouer, figures comprises, apparaissent dans les scènes de jeu (tricheurs, joueurs de cartes).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "e9e56ae5",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:03248958-n": "non"
+  },
+  "justification": "Le vin se dit « rosé », non « rose ». E3 : le rosé, catégorie moderne, n'est guère distingué dans les descriptions.",
+  "points_tranches": [
+   "e1",
+   "e2",
+   "e3"
+  ]
+ },
+ {
+  "id": "b7f242cb",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Même jugement que pour l'autre occurrence : le sens d'aide n'existe qu'en locution ou régionalement. Doute réel. Ici, la main du corps.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "c8409bf1",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:05074774-n": "oui"
+  },
+  "justification": "K : la direction est définie par sa glose comme une relation spatiale, et la glose cible inclut 'the way in which something is situated' (orientation).",
+  "points_tranches": [
+   "k:wn30:05074774-n"
+  ]
+ },
+ {
+  "id": "79192681",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "La glose définit le sens par son registre (« informal term ») ; « homme » a la même dénotation mais pas ce registre. L'admissibilité d'un sens distingué par le seul registre n'est pas tranchée (dépendance). Ici, le sens neutre « homme adulte » est distinct et mieux ajusté : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "253e611e",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:09385911-n": "oui"
+  },
+  "justification": "E3 : la tempe est iconographique (Jaël enfonçant le pieu dans la tempe de Sisera, couronnes ceignant les tempes).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "9e0b8482",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:05125377-n": "oui"
+  },
+  "justification": "« Vue », « vues » signifie point de vue, opinion ou intention, non l'horizon des activités prévisibles (« horizon », « perspectives ») ; non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "1f22154e",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:13265011-n": "oui"
+  },
+  "justification": "E3 : la dot est iconographique (saint Nicolas dotant les trois jeunes filles pauvres, contrats de mariage).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "1aa8de43",
+  "langue": "fr",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "« Jeune » se dit des légumes récoltés avant maturité (« jeunes carottes », « jeunes poireaux », « jeunes oignons ») : le sens existe. Ici une personne : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "212da32a",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00027167-n": "oui"
+  },
+  "justification": "E3 : la blanchisserie est un lieu des scènes de genre (repasseuses, blanchisseuses).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "d4865ba3",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Le français dit « générique », « intertitres » ou « sous-titres » ; « titres » pour les cartons du cinéma muet est attesté mais rare. Doute réel. Ici, le titre de la gravure : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "fe585e83",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:02512053-n": "oui"
+  },
+  "justification": "E3 : la carangue, poisson de mers chaudes, n'a pas d'iconographie propre.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "7f883308",
+  "langue": "fr",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:13809207-n": "non"
+  },
+  "justification": "La glose vise la matière rocheuse ; ici un rocher, bloc individuel sur lequel on s'assied.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "eafdb293",
+  "langue": "fr",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:15113229-n": "oui"
+  },
+  "justification": "E3 : la jeunesse, comme âge de la vie, est un thème iconographique (âges de l'homme).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "2c072b92",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00031264-n": "non"
+  },
+  "justification": "E3 : une masse compacte (boulette, motte) n'est guère un sens des descriptions d'œuvres.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "a7480bd2",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : le juge de la beauté ou du talent est iconographique (jugement de Pâris, Midas arbitre du concours entre Apollon et Pan).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "b440b978",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "E3 : la forme concave abstraite n'est pas un sens des descriptions, qui nomment le récipient ou le bassin.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "13633e1f",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03169390-n": "oui"
+  },
+  "justification": "E3 : le motif décoratif est un vocabulaire central des descriptions.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "9dc8d8ab",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : le col d'une jarre ou d'un vase est souvent nommé (urnes renversées des dieux fleuves, fleurs dans un vase).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "11266720",
+  "langue": "en",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00020827-n": "oui"
+  },
+  "justification": "La glose définit la menue paille et la balle (enveloppes, fragments). Straw désigne plutôt les tiges sèches après le battage, mais l'emploi pour la paille hachée est attesté (Exode 5) : doute réel. Ici, la litière d'une vache est de la paille en tiges, sens distinct (fibre ou fourrage) : E2 non.",
+  "points_tranches": [
+   "e1",
+   "e2"
+  ]
+ },
+ {
+  "id": "52382be7",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:08182379-n": "oui"
+  },
+  "justification": "Le texte désigne une armée militaire, sens distinct et plus précis que le sens figuré de multitude unie par un but.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "d8e0d308",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "incertain",
+  "e3": "oui",
+  "k": {
+   "wn30:00029378-n": "oui"
+  },
+  "justification": "E3 : l'acte de regarder ou d'observer est constamment décrit (regards, observateurs, le sens de la vue). K : un acte est quelque chose qui a lieu en un lieu et un temps.",
+  "points_tranches": [
+   "e3",
+   "k:wn30:00029378-n"
+  ]
+ },
+ {
+  "id": "b6860537",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "E3 : les traités de paix sont des sujets de la peinture d'histoire (ratification du traité de Münster). K : un traité écrit est un accord communiqué entre des États.",
+  "points_tranches": [
+   "e3",
+   "k:wn30:00033020-n"
+  ]
+ },
+ {
+  "id": "5d73120e",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "La glose vise un sens figuré (compter sur quelqu'un, hyperonyme trust ou rely) ; ici un appui physique sur un bâton, sens distinct. E3 : le sens figuré n'est pas un sens des descriptions.",
+  "points_tranches": [
+   "e2",
+   "e3"
+  ]
+ },
+ {
+  "id": "337a61db",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : les pièces d'échecs figurent dans les scènes de jeu et dans l'iconographie des échecs ; même jugement que pour les autres pièces.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "c6982c8b",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:08664443-n": "oui"
+  },
+  "justification": "E3 : le carrefour est iconographique (Hercule à la croisée des chemins, Œdipe au carrefour).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "a153ac2f",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00029378-n": "oui"
+  },
+  "justification": "K : la glose de l'hyperonyme définit juncture comme 'an event that occurs at a critical time'.",
+  "points_tranches": [
+   "k:wn30:00029378-n"
+  ]
+ },
+ {
+  "id": "5332ac64",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00027807-n": "oui"
+  },
+  "justification": "E3 : rainures, sillons et cannelures sont un vocabulaire de la description des sculptures et de l'architecture. K : un sillon est une concavité, c'est-à-dire une configuration spatiale (forme).",
+  "points_tranches": [
+   "e3",
+   "k:wn30:00027807-n"
+  ]
+ },
+ {
+  "id": "936223e7",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00002684-n": "oui"
+  },
+  "justification": "E3 : les reliefs (plateaux, mesas) sont du vocabulaire de paysage. K : une mesa est une entité tangible et visible qui projette une ombre.",
+  "points_tranches": [
+   "e3",
+   "k:wn30:00002684-n"
+  ]
+ },
+ {
+  "id": "e46e790f",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:02153445-n": "non"
+  },
+  "justification": "La glose restreint le sens à certains vertébrés (singes, kangourous) ; les mains humaines relèvent du sens premier, distinct : E2 non. E3 : la main du singe est décrite dans les singeries. K : 'pedal extremity' désigne le pied ; la main du singe n'est pas un pied.",
+  "points_tranches": [
+   "e2",
+   "e3",
+   "k:wn30:02153445-n"
+  ]
+ },
+ {
+  "id": "7f2bfe32",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:07776866-n": "oui"
+  },
+  "justification": "E3 : la perche figure dans les natures mortes de poissons et les scènes de marché. K, correction d'une erreur manifeste malgré l'accord des deux avis (non) : le synset proposé est le poisson comme aliment (hyperonyme 'flesh of fish from fresh water used as food'), et la glose cible inclut expressément les poissons d'eau douce comestibles.",
+  "points_tranches": [
+   "e3",
+   "k:wn30:07776866-n"
+  ]
+ },
+ {
+  "id": "a535b9cd",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Le texte désigne un homme adulte (mâle), sens distinct du sens zoologique d'hominidé ou d'être humain en général.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "fc6e634b",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "K : un diagramme est une représentation graphique qui transmet une information ; il relève de la communication, au même titre que les textes et les titres.",
+  "points_tranches": [
+   "k:wn30:00033020-n"
+  ]
+ },
+ {
+  "id": "05edc4ac",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:08620061-n": "incertain"
+  },
+  "justification": "« Behind his back » renvoie au dos du juge (partie du corps) ou à l'idiome « à son insu », et non à la partie d'une chose la plus éloignée de l'observateur.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "374e32a9",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00002684-n": "oui"
+  },
+  "justification": "E3 : les bras de la croix et du fauteuil, et les bras de mer, sont nommés couramment. K : toute saillie en forme de bras (bras de mer compris) est une entité tangible et visible.",
+  "points_tranches": [
+   "e3",
+   "k:wn30:00002684-n"
+  ]
+ },
+ {
+  "id": "40774f3b",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:08008335-n": "non"
+  },
+  "justification": "K : les exemples de la glose (« branch of biology », langues germaniques) étendent le sens à des subdivisions qui ne sont pas des groupes de personnes.",
+  "points_tranches": [
+   "k:wn30:08008335-n"
+  ]
+ },
+ {
+  "id": "dbff0c20",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00002684-n": "non"
+  },
+  "justification": "« Fruit(s) » au sens de produit ou de rendement est attesté (« the fruits of the earth », « the fruit of the land »).",
+  "points_tranches": [
+   "e1"
+  ]
+ },
+ {
+  "id": "d65e1614",
+  "langue": "en",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Le terme usuel est « thumb moulding », « thumbnail moulding » ; « thumb » seul pour l'ovolo est rare : doute réel. E3 : les moulures (ovolo, échine) appartiennent au vocabulaire de la description architecturale et mobilière.",
+  "points_tranches": [
+   "e1",
+   "e3"
+  ]
+ },
+ {
+  "id": "aadfa352",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:11419404-n": "oui"
+  },
+  "justification": "K : la pression d'un fluide est un phénomène naturel qui met en jeu les propriétés physiques de la matière.",
+  "points_tranches": [
+   "k:wn30:11419404-n"
+  ]
+ },
+ {
+  "id": "75246413",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:09605289-n": "non"
+  },
+  "justification": "K : la glose inclut des institutions (« person (or institution) »), qui ne sont pas des adultes.",
+  "points_tranches": [
+   "k:wn30:09605289-n"
+  ]
+ },
+ {
+  "id": "e6fcaf98",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "E3 : les airs joués ou chantés sont décrits dans les scènes musicales (berger jouant un air).",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "133adf6e",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "non"
+  },
+  "justification": "K : une gamme est un schème de hauteurs, non un message communiqué ; son classement sous la notation musicale ne suffit pas.",
+  "points_tranches": [
+   "k:wn30:00033020-n"
+  ]
+ },
+ {
+  "id": "d6c1edfc",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00029378-n": "oui"
+  },
+  "justification": "K : la glose de l'hyperonyme définit la déférence comme une expression « by word or deed », c'est-à-dire un acte, donc quelque chose qui a lieu. Réserve sur E3, repris des deux avis : l'hommage rendu à un souverain est un sujet iconographique, mais l'erreur n'est pas manifeste.",
+  "points_tranches": [
+   "k:wn30:00029378-n"
+  ]
+ },
+ {
+  "id": "7e8bc79e",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:08674739-n": "oui"
+  },
+  "justification": "E3 : plates-bandes et parterres sont courants dans les descriptions de jardins.",
+  "points_tranches": [
+   "e3"
+  ]
+ },
+ {
+  "id": "bfff9114",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:06791372-n": "non",
+   "wn30:06806469-n": "non"
+  },
+  "justification": "K symbole : la glose cible vise un signe écrit ou imprimé ; une médaille ou une palme est un objet, non un signe écrit.",
+  "points_tranches": [
+   "k:wn30:06806469-n"
+  ]
+ },
+ {
+  "id": "6f178181",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "La glose vise une bande décorative ou publicitaire ; les bannières qu'une garnison abaisse en se rendant sont des étendards militaires (emblèmes), sens distinct.",
+  "points_tranches": [
+   "e2"
+  ]
+ },
+ {
+  "id": "cd1c8544",
+  "langue": "en",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "La glose vise le déplacement à pied ; marcher sur les mains n'en relève pas, et c'est ici une forme verbale.",
+  "points_tranches": [
+   "e2"
+  ]
+ }
+]

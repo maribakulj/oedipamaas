@@ -1,0 +1,192 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "06771660",
+  "notation": "11S711",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "beauty, 'Pulchritudo'",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pulchritudo » et « beauty » : les deux termes sont mots-clés, aucun n'est seul (règle de départage 3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« beauté, 'Pulchritudo' » : autant de termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "beauty, 'Pulchritudo' ~ one of the seven gifts of the body",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body » : le domaine après « ~ »",
+     "notation": "11S71"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« X, 'Latin' ~ one of the seven gifts of the body » chez toutes",
+     "notation": "11S712"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven gifts",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body » : « seven » fait partie du nom de l'ensemble",
+     "notation": "11S71"
+    },
+    {
+     "source": "libelle",
+     "citation": "« one of the seven » : un seul don est figuré"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of » exclut que l'image doive montrer sept dons"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "beauté (ou Pulchritudo), traitée sous l'aspect d'un des sept dons du corps",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:beauty",
+        "lex:pulchritudo"
+       ]
+      },
+      "mots": "beauty, 'Pulchritudo'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:gift",
+      "mots": "gifts"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:body",
+      "mots": "body"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien « au sujet de » entre la beauté et le domaine des dons du corps"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'image doit montrer sept dons (cardinalité figurée)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of the seven gifts » : un seul des sept"
+    },
+    {
+     "source": "parent",
+     "citation": "« the seven gifts of the body » : nom de l'ensemble",
+     "notation": "11S71"
+    }
+   ],
+   "choix": {
+    "c3": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "'Pulchritudo' est le nom latin entre guillemets (nom de personnification ? rien dans la feuille ne le dit) : traité comme second type d'une union, par le départage 3.2/3.1. « seven » = nom de l'ensemble, donc pas d'élément nombre ; « one of » est rendu par le seul don. Le « ~ » est commun au parent et aux sœurs."
+}

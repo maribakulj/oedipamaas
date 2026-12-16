@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25F72(SQUID)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/dcb49e8b.json",
+    "empreinte": "4ffc652321c7c6e7b9813a53657ae373c31f3f8771d3a4293f0a318455813d24"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/dcb49e8b/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/dcb49e8b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « molluscs » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « molluscs » de sorte individu",
+      "valeur_premiere": "référent « molluscs » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « molluscs » est de sorte individu.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "molluscs: squid"
+        }
+      ],
+      "motif": "Point de sorte. Catégorie de gabarit au pluriel (« molluscs ») et espèce au singulier (« squid ») sur un même référent : la sorte est celle du mot de l'espèce, individu (R-4). Le libellé français fautif de la feuille (E-4) n'entre pas dans la décision.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/dcb49e8b.json"
+}

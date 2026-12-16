@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8133c8a1",
+    "notation": "11H(PHILIP BENIZZI)",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "male saints",
+      "description": "Philippe Benizzi est un saint ; le libellé ne le dit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHILIP BENIZZI",
+            "marque": "difference",
+            "mots": "Philip Benizzi"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:prior",
+            "marque": "difference",
+            "mots": "prior"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:general",
+            "marque": "difference",
+            "mots": "general"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "SERVITES",
+            "marque": "difference",
+            "mots": "Servites"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e4",
+            "type": "lex:order",
+            "marque": "difference",
+            "mots": "Order"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "FLORENCE",
+            "marque": "difference",
+            "mots": "Florence"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "book, cross, lily, tiara at his feet",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(p), ['PHILIP BENIZZI']), type(v(p), prior), propriete(v(p), general), nom(v(o), ['SERVITES']), type(v(o), order), relation(v(p), of, v(o)), nom(v(f), ['FLORENCE']), relation(v(p), of, v(f))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un ordre, et en outre des Servites figurés, distincts de l'ordre, qui le possèdent (possession)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Order of the Servites » nomme l'ordre par ses membres : une apposition, comme « the city of Thebes » (3.7), un seul référent"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Servites » : le nom de l'ordre"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Notation à nom sans suffixe : pas de D8. Titre et nom séparés par une virgule : appositions (R-15), pas de D1. « of the Order », « of Florence » : une institution, un lieu, pas de D4 (3.7). « Order of the Servites » : apposition, nom SERVITES et type order. « prior general » décomposé (aucune source n'en fait un mot). Attributs facultatifs. Aucune sœur ne partage ces éléments : tous différence."
+}

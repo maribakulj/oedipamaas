@@ -1,0 +1,2826 @@
+{
+ "0020ca9e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "00e6669b": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "012bcc42": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "01e4bf50": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "021e7c1d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "02ca7df0": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "032e6a59": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "033c3d28": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "037e08be": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "045ae037": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "04936885": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "04a81c98": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "04c04e47": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "05246df6": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "064fa826": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "06573412": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "06760e2f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "07c251fe": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "07cd8587": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "07d8c8de": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "0813488a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "08736d94": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "08c3db54": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "08e15867": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "08e7a5f1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "09e4ee58": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "09f492e4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "09fa614d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0a1fc656": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0a72039f": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "0ab9c30b": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "0abc3784": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "0b5ca3d3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0b620175": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0b9d758c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0c07b7c1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0c309e9d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0c7db9e3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0cac4868": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "0d2cd715": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "0d2e8f01": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0d5ad922": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0daf9afe": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0db693c7": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "0e742668": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0e962598": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "0f15c3b7": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "0f7a47c7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0f869ce9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "0fdccc9e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1010bd7a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "10c98985": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "115c7ec2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "12c8a684": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "12ee9d83": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "12f134f3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1371aac1": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "1379c403": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "14bb0485": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1558c199": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "156179ef": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "15a41fb2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "160fe571": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "16b42516": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "16b44cd3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "16c83c10": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "16dbe024": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "17395d41": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "casse_fr_en"
+ },
+ "173e6515": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "177438fe": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "17b4c72c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "181fff04": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "18b7f835": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "18e594ea": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1a0c37db": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1a30329f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1b3aca59": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1b718779": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "1cc418c2": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "1d4e065e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1d8f6a60": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1e110af4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "1fb3117e": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "20233da0": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "206eb737": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "20bf16e5": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "20feaaa6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "230c707e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2322a2df": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "23291845": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "238002eb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "23b5f112": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "251cfe02": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "2606192e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "267141d5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "27271b98": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "27293d37": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "27dbaa1f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "27fb811b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "29db51e6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2a059cd4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2a190399": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2a693f8a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2bc889f4": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "2c1a34ce": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "2c1de017": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2c8a80f4": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "2d21aaf3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2e1b6685": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2f51acf0": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "2f76c89c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "2fb5d1a2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "30c6ec92": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "30d97041": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "30e538ad": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "30e63791": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "30eaad9f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "30ff166a": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "315d1ee4": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "31d839b0": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "31da1329": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3212025d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "328cea19": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "32c08bb2": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "32f0b33f": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "33ed0db1": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "340a587b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "347767f2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "34ad3717": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "35e46f04": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3617ed67": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3622b32f": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "3673be53": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "action_agent_cause_effet"
+ },
+ "3686f2e3": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "autre"
+ },
+ "374362a2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "376111b4": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "386bd51a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "387f234a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3985dc61": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "3991970c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "39b97cfa": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3a2bb594": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3a8760c5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3ae60b9a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3b9c18fe": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3baff1b3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3d7b6bde": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3d9697bd": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "3e613099": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "3e8a2fb7": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "3e8bb3e6": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "3fc6c527": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "403ae6a1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "403b1736": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "41217601": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "413c8df6": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "4158a3bc": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "424babb0": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "435533fe": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "439ee54a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "43c2faf9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "43f06160": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "43f5fda0": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "443e1889": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "44cc5bfa": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "452f43b5": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "45a82c42": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "462fcbb1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "466c6ac6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4759b201": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4839bd49": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "486a52e1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "48c1b64e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "48ecfffc": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "4921fa9f": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "495b46bf": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "496b77e3": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "498088eb": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "49aec1bd": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "49e4f3db": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "4aec809a": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "4b502b38": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "4c039d05": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4c62b6d5": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "4debf94e": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "4ded770c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4e02fa88": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4e564a84": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4ef10a3d": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "4f0c7983": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4f0f89ec": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "4f6142d4": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "4fb79d3d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "50093ee6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5036259f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "50407644": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "50e22b06": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5112fbb4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5307fe73": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "538af398": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "543f9d6c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "54d21178": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "54e873c5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5586a9a0": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "55f50ccd": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5632256c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5633bae1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "565ea6cd": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "56700dc1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "56c85c57": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "56daff7c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5800a444": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "580e6c92": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "581617dc": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "58ec85cb": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "590489a2": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "59285ebd": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "594db8c6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "598eb7ad": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "5b616c41": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "5bb16bb8": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "5c0405ce": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5c5ae2f5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5d132a7e": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "5d737de3": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "aucune"
+ },
+ "5e30f305": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "5e43761e": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "5e826d9d": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "5e841543": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5e902e7b": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "5ed78133": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5f354649": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5f43d9fb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "5fe03ff1": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "60f8cff1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "61df883c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "62247687": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6284d32d": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "62baa4f8": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "action_agent_cause_effet"
+ },
+ "632cdf30": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "63df0fb6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "642bf403": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "647fd17a": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "648810b1": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "64b031ae": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "6777e6be": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "67d5ad3c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "67dc2ceb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "67e32724": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "67fc3610": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "68b38cb4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "68f99192": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "6905dc69": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6966ef77": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "69b2ec33": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "69b3aecb": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "69ee9e3b": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "6a0fadf0": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6a2cdb41": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6a80b297": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6aeca89e": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "6b26170c": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "6b362f05": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6b545011": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "6bfbf174": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6c12b262": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6cac5b48": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "6d2ebf88": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "6dbd8253": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "6e426a00": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "6f67626b": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "6f812629": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "70fc82f5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "71d527bc": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "735e5bda": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7418735f": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "7470305b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "74f70c7c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7513a85b": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "75203f93": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "75aaafbf": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "75b18b92": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "76fa78ea": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "772ad3ff": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "777d4dcc": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "77faae50": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "78500de7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "787d246c": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "790eb448": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "797bea8a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "799ec95f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "79ab21fd": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "autre"
+ },
+ "7a22b807": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7aea5b73": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "7b974a96": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "7bb7333e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7c47bb72": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7c576722": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7d2b9ca9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7d5c47a1": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "7e3bd169": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7e59a3ee": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "7e644a25": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "7ea64ee5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7f298492": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7f3566d7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7f35731b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7fb5f4c1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "7fc1515f": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "80b316f7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "80fa2ebb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "812ce9fb": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "819339bb": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "8299894d": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "832f2ddf": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "aucune"
+ },
+ "83343aee": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "84816ea5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "849b639c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "84b76d19": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "84c3a94d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "84c879ea": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "85122b37": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "852796f7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "85549087": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "action_agent_cause_effet"
+ },
+ "8581f12a": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "867608a7": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "868968c3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "86c8aa19": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "8893daf7": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "89557774": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "89b76d17": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "89c6a2c2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8ab7c9fe": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "8ac59eba": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8b623dfd": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "8bdda583": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8c73531a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8ce55d1c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8cebfe43": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "8d5568a7": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "8e33af7e": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "8e4dc509": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "8f4fcba3": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "autre"
+ },
+ "8f87b0a2": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "8fbe890d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "90943c8c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "91b658f3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "921269e2": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "9222776e": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "92885e35": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "92b5f5c9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9441c09f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "946e2f8f": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "9515fca9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "95c2de1d": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "966766a2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9774531e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9806c3d5": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "98dc909b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "99403c09": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "995923b5": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "995ca1e8": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "9a3a30a8": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9aadd51c": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "9ac70782": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9ad6f665": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "9b5cf4a0": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "9c008bae": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9c12ddb9": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "9c86bd2f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9ca985ac": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "9dc21006": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "9ef4bbdf": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "a09693c9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a0da61d5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a162815e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a178f11e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a18c0a9f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a2445118": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a2627bea": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a3715da2": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "a3993d2f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a3bae19c": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "a3f35673": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "a53ada3f": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "a5779848": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a5b73c7e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a62e9d05": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a69a90dd": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "a6b0e413": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "a6b0e477": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "a711b7b2": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "a7b671ec": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "a831b1b6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "a8851d24": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "a99c107c": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "aa2cdca1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "aa6484b8": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ab366711": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "adcb0519": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "af03b232": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "af9129ed": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "afa2c263": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "afb512db": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b0450248": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b159411d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b2ef63af": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b31a3ba3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b454234d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b485edc6": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "b4bab4ae": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b524cc87": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b5fdb38a": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "b736984d": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "b7a0ad5e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "b8034f58": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "b842696f": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "b97db7c3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ba2a767e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bb4f674e": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "bb6bb9ad": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bbb931b4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bbc054d5": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "bbf41acf": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bc02b868": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "bc2182f6": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bc8c34b3": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "bcdfaca7": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "bdb2e70c": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "bdbc75c7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bdf707a9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "be43e8b8": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "be96a11a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "beb1a7eb": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "becd6939": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bef660a9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "bf9855bf": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "c038606e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c092e57e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c0c4a0d5": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "c0e63ede": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c21e13d4": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "c32643b9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c32ed97a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c39b9596": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "c424e13e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c4e2ac08": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c50517ae": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "c5531484": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c574a6a2": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "c59501f5": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "c620603f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c645bfdf": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c64f6e93": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "c65e2670": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "c6ac2685": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "c763c9a0": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "c766ad77": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c76c60a3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "c782198b": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "c790873d": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "c9734156": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "ca257820": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ca5a390c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "cb94b41a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "cc20bbe8": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "ccd8bd2c": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "cce86fd7": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "cdae3acb": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "action_agent_cause_effet"
+ },
+ "cdf1fe28": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "ce6863b8": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "ce7ea105": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "cf83bad4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d00ba344": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "d01d5d31": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d04b78c0": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d0811e6a": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "d0855b12": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "action_agent_cause_effet"
+ },
+ "d08f766e": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d108a432": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d194e8bd": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d1aeb0df": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d24efb8c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d33ea7a4": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d3f0f296": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d573dfae": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "d575abb5": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "d61a656f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d64098ac": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d69d65b4": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d6be0a52": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "d6faeee0": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "d7607c5b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d81c08bf": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d81c7524": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d8492e1e": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d8b1791c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d920c919": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d92fc4a7": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "d98c3381": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "d9c68ad7": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "da35d0b3": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "da5b494d": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "da6545f2": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "da8351f2": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "da936ba7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "daf8a33a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "db7dcb0b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "dbce2736": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "dc18bf9d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "dc2b4261": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "dcb363af": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "dcbd075c": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "dce9342d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "dd2c59a9": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "dd912e4b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ddb6e587": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "dded7069": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ddeec03f": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "de3b31d3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "de64b3c3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "df17087a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e025b77f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e0f9bc8a": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "plus_general_plus_precis"
+ },
+ "e2a1b9db": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "e2c87f3d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e36d08d8": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "e37df141": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "e3e4995e": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "e3f310de": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e40e018d": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "propre_figure"
+ },
+ "e4912c2b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e49315bd": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e546585b": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "e57e3ca3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e57f6fad": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e5e4ebdd": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "e68394d2": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "e6ae6e20": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e76eb24a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e8c9f679": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "propre_figure"
+ },
+ "e8e69519": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "sens_voisin_contre_autre_sens"
+ },
+ "e998bbc3": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "e9a14fdf": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ea525fce": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "eac9792d": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "eae4ced5": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "eaf5da88": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "eb034bd1": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "eb8c83a1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ebc78013": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ebd0aa03": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ec447100": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "ec68d29a": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ec848752": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ecfeaeb1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ed0a0e41": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ed2ac11b": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "ed4a5b51": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "eda6efe9": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ee69642b": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "eee29b44": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ef209086": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "ef3b1d4a": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "ef6b4451": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "f00ed407": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f01b952e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f0c4165b": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "f1677953": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f1bdb14f": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f1ca76e2": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "f1cb8903": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "f247c6af": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "f2797b07": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "f3406fed": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f3f53eb3": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "f5579b37": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f6937277": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "f6da4aad": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f6ec5d13": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "f6fedeeb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f721dc6e": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f75027cd": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f795e4c6": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "f7e3e4dd": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "f7eedd78": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f823aaa8": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f8ebae90": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "indication_contre_synset"
+ },
+ "f9395213": {
+  "reponse": "oui",
+  "origine": "adjudique",
+  "nature_du_desaccord": "reponses",
+  "type": "propre_figure"
+ },
+ "f96cb3cf": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "f9bedbaa": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "fa29298d": {
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "origine": "concordant"
+ },
+ "faca2237": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "faf8fb7d": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fb37c957": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fb39c2c7": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fb476b49": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fb603528": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "fb75db62": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fb8f5f22": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fbe851d1": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fc163d35": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fc35e6f9": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "fc74fdcb": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fca8fc92": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "adjudique",
+  "nature_du_desaccord": "motifs",
+  "type": "casse_fr_en"
+ },
+ "fcfc4418": {
+  "reponse": "non",
+  "motif": "autre_casse",
+  "origine": "concordant"
+ },
+ "fd10288a": {
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "origine": "concordant"
+ },
+ "fd64ecad": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fdb80fe0": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fde2fb65": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "fe9b3aa8": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "feef8675": {
+  "reponse": "oui",
+  "origine": "concordant"
+ },
+ "ff1138db": {
+  "reponse": "oui",
+  "origine": "concordant"
+ }
+}

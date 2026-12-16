@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF24(BISON)",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/4e1db6a1.json",
+    "empreinte": "fb3fca4fa66aeaf48fdf1157be23f26308e791607eec2b7055a5ba8b3ef9e6ea"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/4e1db6a1/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/4e1db6a1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 : sorte entite",
+      "valeur_Y": "référent e1 : sorte individu",
+      "valeur_premiere": "référent e1 : sorte individu",
+      "decision": "sorte individu (point de sorte)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« hoofed animals: bison » : la catégorie au pluriel, l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« hoofed animals: boar - FF - fabulous animals » : le pluriel est celui du gabarit commun",
+          "notation": "25FF24(BOAR)"
+        }
+      ],
+      "motif": "Point de sorte. Un référent qui porte une catégorie au pluriel de gabarit et une espèce au singulier prend la sorte de l'espèce : individu (R-4).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « fabulous animals » par un second élément type lex:animal ; X et Y ne l'écrivent qu'une fois (même type sur le même référent), accord non rouvert : le Φ est le même."
+  },
+  "fiche_adjugee": "adjugees/4e1db6a1.json",
+  "regles_creees": []
+}

@@ -1,0 +1,135 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2d2f26fc",
+  "notation": "73D82(COCK ON COLUMN)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "cock on column ~ instruments of the Passion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "parent",
+     "citation": "« single instruments of the Passion (with NAME) » : le parent porte « instruments of the Passion »",
+     "notation": "73D82(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« cross ~ instruments of the Passion » : même gabarit",
+     "notation": "73D82(CROSS)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un coq sur une colonne, sous l'aspect des instruments de la Passion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:cock",
+      "mots": "cock",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:column",
+      "mots": "column",
+      "id": "e2"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e2",
+      "mots": "on",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:instrument",
+      "mots": "instruments",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:passion",
+      "mots": "Passion",
+      "id": "e5"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e5",
+      "mots": "of",
+      "id": "e6"
+     },
+     {
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "mots": "~",
+      "id": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le coq sur la colonne et les instruments de la Passion"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche X. Les éléments de l'aspect du « ~ » ne sont pas figurés : concept (5.13, 4.3)."
+}

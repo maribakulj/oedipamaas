@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ANTONY OF PADUA)81",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u014.json",
+    "empreinte": "251ac72223b3b80f76334b852f62d769d704d8416f410940d1aa6c4e1425b0ca"
+  },
+  "fiches": {
+    "X": "paquets/u014/fiche_X.json",
+    "Y": "paquets/u014/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés ANTONY OF PADUA, ANTOINE DE PADOUE",
+      "valeur_Y": "clés ANTONY OF PADUA, ANTOINE DE PADOUE",
+      "valeur_premiere": "clés ANTONY OF PADUA, ANTOINE ; « de Padoue » : relation lex:de vers un référent PADOUE",
+      "decision": "clés ANTONY OF PADUA, ANTOINE ; « de Padoue » : relation lex:de du saint vers un référent de lieu PADOUE",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St Antoine de Padoue » : « de Padoue » est une origine"
+        }
+      ],
+      "motif": "5.3, texte explicite : une origine (« d'Égypte », « of Rheims ») n'est pas une clé, c'est une relation vers un lieu (3.7). La clé de la notation vient d'abord telle quelle (point 1) ; la forme du libellé est ANTOINE. L'accord contredit ce texte : rouvert (O-9). R-37, née après, va dans le même sens.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u014.json",
+  "regles_creees": []
+}

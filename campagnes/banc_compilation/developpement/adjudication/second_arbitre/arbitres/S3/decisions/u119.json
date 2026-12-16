@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F25211",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u119.json",
+    "empreinte": "d9dca064f8a3b0c60de3192bc61aef5bf0e1bf070d1fbfb94c22cbd7d44341c4"
+  },
+  "fiches": {
+    "X": "paquets/u119/fiche_X.json",
+    "Y": "paquets/u119/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 variante_alternative (alternative_explicite) « Matthew (or Matthias) »",
+      "valeur_Y": "c2 variante_alternative (alternative_explicite) « Matthew (or Matthias) »",
+      "valeur_premiere": "D1 variante_alternative (alternative_explicite) « Matthew (or Matthias) », écrit dans Φ par une disjonction de deux figures",
+      "decision": "le D1 variante_alternative (alternative_explicite) « Matthew (or Matthias) » est maintenu, mais Φ doit l'exprimer : disjonction de deux figures (MATTHEW ou MATTHIAS), non un nom à deux clés",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Matthew (St.) », « Matthias (St.) » : deux saints distincts"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Matthieu (ou Matthias) » : le « ou » est gardé"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme) : rouverte, règles en vigueur (O-14). R-22 : un « or » entre parenthèses n'est une clé que pour un autre nom d'une même figure ; un « or » qui ouvre une vraie alternative entre deux figures reste un D1. Les mots-clés indexent deux saints : D1 maintenu, et Φ l'exprime par une disjonction (3.2), ce qui lève la non-conformité.",
+      "regles": [
+        "R-22"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u119.json",
+  "regles_creees": []
+}

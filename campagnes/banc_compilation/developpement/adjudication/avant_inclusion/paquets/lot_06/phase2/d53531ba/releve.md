@@ -1,0 +1,34 @@
+# Relevé des désaccords : unité d53531ba (92C35, fr)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 2 construction(s) ; Y : 3 ; appariées : 2.
+
+- Sans correspondante dans l'autre fiche : construction de Y, c3 [ellipse] « activités », déclencheur(s) D13.
+
+## 2. Ambiguïté
+
+Aucun désaccord (X : intrinseque ; Y : intrinseque).
+
+## 3. Lectures (le comparateur d'inclusion n'est pas branché : l'identité de Φ normalisé, sans marque, tient lieu d'équivalence)
+
+X : 2 lecture(s) ; Y : 2.
+
+Équivalentes (Φ normalisé identique) : X l1 = Y l1 ; X l2 = Y l2.
+
+Aucun désaccord.
+
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+Aucun désaccord.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : conforme ; Y : conforme.

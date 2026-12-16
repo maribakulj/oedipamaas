@@ -1,0 +1,74 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "53ea3afc",
+    "notation": "25F711(BUTTERFLY)",
+    "langue": "en"
+  },
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "insects: butterfly",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "25F711(...)",
+          "citation": "« insects (with NAME) » : « butterfly » remplit la place du nom, une espèce d'insecte"
+        },
+        {
+          "source": "soeurs",
+          "notation": "25F711(MOTH)",
+          "citation": "« insects: moth » : le même gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un papillon, insecte",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:insect",
+            "marque": "non_distinctif",
+            "mots": "insects"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:butterfly",
+            "marque": "difference",
+            "mots": "butterfly"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), insect), type(v(x), butterfly)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D9 de catégorie (4.3) : « insects » est un type de plus sur le même référent, non distinctif (parent, toutes les sœurs) ; « butterfly » distingue. Sorte individu (R-4). Pas de D8 : pas de suffixe. Les mots-clés « dragon-fly », « flea », « louse » ne sont pas des termes du libellé et ne changent pas Φ."
+}

@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "26c7a46d",
+  "notation": "31AA3332",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA333",
+   "mots": "notions olfactives",
+   "description": "le parent : notions olfactives, avec la même qualification"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des porteurs d'odeurs, et une figure féminine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "porteurs",
+      "sorte": "entite",
+      "type": "lex:porteur"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "odeurs",
+      "sorte": "entite",
+      "type": "lex:odeur"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "figure féminine",
+      "sorte": "individu",
+      "type": "lex:figure"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "féminine",
+      "porte_sur": "e4",
+      "propriete": "lex:féminin"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), porteur), type(v(y), odeur), relation(v(x), de, v(y)), type(v(z), figure), propriete(v(z), 'féminin')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « - AA - » est une marque de lettres doublées (4.10) ; « d'odeurs » : « de » + chose. La qualification « figure féminine » est un référent de plus (parent qualifié 31AA333 et sœurs : non distinctif), sans relation avec les porteurs : le libellé n'en dit aucune (5.8, comme 31AA2623). Doute : le 4.10 pourrait la rattacher au référent des porteurs."
+}

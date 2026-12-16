@@ -1,0 +1,22 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "oedipamaas/socle/commande.pl",
+  "--base",
+  "/home/user/donnees/base_pref",
+  "--entree",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/docs_production.jsonl",
+  "--sortie",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_H_production.jsonl",
+  "--k",
+  "/home/user/donnees/k/iconclass_04",
+  "--preference",
+  "historique"
+ ],
+ "code": 2,
+ "duree_s": 1215.9,
+ "cpu_utilisateur_s": 1261.3,
+ "cpu_systeme_s": 31.6,
+ "pic_memoire_residente_Go": 5.1
+}

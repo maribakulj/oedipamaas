@@ -1,0 +1,759 @@
+{
+ "titre": "Feuille d'adjudication",
+ "question": "« Le mot anglais proposé est-il une traduction correcte d'un sens du mot français ? »",
+ "motifs_si_non": {
+  "sans_rapport": "le mot anglais n'a aucun rapport de sens avec le mot français",
+  "sens_voisin": "le mot anglais est trop général, trop précis ou seulement apparenté",
+  "autre_categorie": "le mot anglais traduit un mot français d'une autre catégorie grammaticale",
+  "forme_fautive": "le mot anglais n'est pas un mot anglais ou est mal formé",
+  "autre": "autre (préciser)"
+ },
+ "elements": [
+  {
+   "id": "274d3fff",
+   "mot": "potager",
+   "categorie": "nom",
+   "traduction": "garden",
+   "indication_jointe_a_la_traduction": "Jardin destiné à la culture des légumes",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Potager = vegetable garden ; « garden » trop général."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : potager = kitchen garden ; 'garden' plus général mais usage américain."
+   }
+  },
+  {
+   "id": "2f538b76",
+   "mot": "hipparque",
+   "categorie": "nom",
+   "traduction": "hipparchus",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "forme_fautive",
+    "justification": "Doute : 'hipparque' (commandant de cavalerie) = hipparch ; 'hipparchus' minuscule n'est pas le mot usuel."
+   },
+   "avis_2": {
+    "reponse": "indecidable",
+    "justification": "Hipparque (chef de cavalerie grec) : je ne sais pas si hipparchus minuscule est attesté (hipparch)."
+   }
+  },
+  {
+   "id": "08c0e563",
+   "mot": "curate",
+   "categorie": "nom",
+   "traduction": "curate",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Curate, vicaire anglican, même mot. Doute : emprunt rare en français."
+   },
+   "avis_2": {
+    "reponse": "indecidable",
+    "justification": "Je ne connais pas de nom français « curate » ; peut-être anglicisme rare (curate anglican). Trop rare ou douteux pour juger."
+   }
+  },
+  {
+   "id": "cbf9c76e",
+   "mot": "fuite",
+   "categorie": "nom",
+   "traduction": "run",
+   "indication_jointe_a_la_traduction": "Action de fuir",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Fuite (action de fuir) = flight, run (« on the run », « make a run for it »). Doute : flight est plus usuel."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Fuite = flight, escape ; « run » seul ne rend pas l'action de fuir (« on the run » seulement). Doute."
+   }
+  },
+  {
+   "id": "d07987c5",
+   "mot": "histoire",
+   "categorie": "nom",
+   "traduction": "account",
+   "indication_jointe_a_la_traduction": "Récit, aventure, conte",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Histoire = story, tale ; account désigne un compte rendu, apparenté seulement. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : 'account' = récit, relation d'événements ; équivalent partiel d'histoire (récit)."
+   }
+  },
+  {
+   "id": "ae8f60ec",
+   "mot": "couvre-lit",
+   "categorie": "nom",
+   "traduction": "quilt",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Couvre-lit = bedspread, quilt ; quilt peut désigner la même chose. Doute : plus précis."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Couvre-lit = bedspread ; quilt (courtepointe) est plus précis. Doute."
+   }
+  },
+  {
+   "id": "fb47b26f",
+   "mot": "terme",
+   "categorie": "nom",
+   "traduction": "expression",
+   "indication_jointe_a_la_traduction": "mathématiques : ensemble de symboles",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Terme = term, expression (choisir ses termes). Doute : en maths, term est plus exact."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Terme (mathématiques) = term ; expression est l'ensemble de symboles, non le terme."
+   }
+  },
+  {
+   "id": "e5f3a84d",
+   "mot": "atmosphère",
+   "categorie": "nom",
+   "traduction": "air",
+   "indication_jointe_a_la_traduction": "Ambiance",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Atmosphère (ambiance) = atmosphere ; air ne rend que « an air of » et l'air physique. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Atmosphère (ambiance) = air (« an air of tension ») ; même phrase possible. Doute."
+   }
+  },
+  {
+   "id": "4ec5ba0c",
+   "mot": "jeu",
+   "categorie": "nom",
+   "traduction": "looseness",
+   "indication_jointe_a_la_traduction": "(Mécanique) Espace entre deux pièces provoquant un mouvement non désiré",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Jeu (mécanique, espace entre pièces) = play, slack ; looseness est acceptable. Doute."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Jeu mécanique = play, slack, clearance ; looseness désigne l'état lâche. Doute."
+   }
+  },
+  {
+   "id": "917dd78b",
+   "mot": "semestre",
+   "categorie": "nom",
+   "traduction": "term",
+   "indication_jointe_a_la_traduction": "(Université) Partie de l’année universitaire",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Semestre = semester, half-year ; term (trimestre britannique) apparenté seulement. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : semestre = semester ; 'term' pour une période universitaire (britannique)."
+   }
+  },
+  {
+   "id": "20bc8c82",
+   "mot": "fervent",
+   "categorie": "nom",
+   "traduction": "admirer",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : fervent (adepte) = devotee, enthusiast ; 'admirer' est un peu plus faible mais défendable."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Fervent = devotee, enthusiast ; « admirer » apparenté seulement ; doute."
+   }
+  },
+  {
+   "id": "fe590150",
+   "mot": "bassine",
+   "categorie": "nom",
+   "traduction": "tub",
+   "indication_jointe_a_la_traduction": "Ce que contient ce récipient. | Sorte de bassin en métal, large et profond",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Bassine = bowl, basin ; tub est plus grand (baquet). Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Bassine = basin, tub ; tub rend un grand récipient large. Doute léger."
+   }
+  },
+  {
+   "id": "700d2684",
+   "mot": "aménité",
+   "categorie": "nom",
+   "traduction": "amenity",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : aménité = affability ; 'amenity' (agrément des manières) vieilli, faux ami courant."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Aménité = affability, courtesy ; « amenity » = commodité, faux ami."
+   }
+  },
+  {
+   "id": "e7098eb6",
+   "mot": "concordance",
+   "categorie": "nom",
+   "traduction": "concord",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Concordance = agreement, concord (accord). Doute léger : concord plus rare."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Concordance = agreement, correspondence ; concord relève de l'harmonie ou de l'accord grammatical. Doute."
+   }
+  },
+  {
+   "id": "aee9d1bc",
+   "mot": "effort",
+   "categorie": "nom",
+   "traduction": "load",
+   "indication_jointe_a_la_traduction": "Pression exercée par un corps",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "« load » = effort en mécanique (charge) ; doute, « stress » ou « force » aussi."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Effort (mécanique) = stress, strain ; load est la charge, apparenté. Doute."
+   }
+  },
+  {
+   "id": "e798402a",
+   "mot": "gros bonnet",
+   "categorie": "nom",
+   "traduction": "big deal",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : 'big deal' nom familier = personnage important, proche de gros bonnet (bigwig), emploi un peu moins courant."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Gros bonnet = bigwig, big shot ; « big deal » surtout interjection ou chose importante ; doute (« he's a big deal »)."
+   }
+  },
+  {
+   "id": "ee5290b4",
+   "mot": "ennui",
+   "categorie": "nom",
+   "traduction": "lassitude",
+   "indication_jointe_a_la_traduction": "Lassitude, langueur temporaire",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Ennui usuel = boredom ; lassitude correspond à lassitude. Sens classique rare ; doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Ennui au sens de lassitude, vieilli ; doute, sens courant boredom."
+   }
+  },
+  {
+   "id": "33c47bb5",
+   "mot": "bassine",
+   "categorie": "nom",
+   "traduction": "dishpan",
+   "indication_jointe_a_la_traduction": "Récipient en métal ou plus communément en plastique utilisé en général pour y mettre de l’eau",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Bassine = bowl, basin ; « dishpan » (américain) bassine à vaisselle ; doute, sens spécifique."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Bassine = basin, bowl ; dishpan est un bac américain pour la vaisselle, trop précis. Doute."
+   }
+  },
+  {
+   "id": "dbd0bebc",
+   "mot": "camarade",
+   "categorie": "nom",
+   "traduction": "fellow",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Camarade = fellow (« fellow student », compagnon) ; emploi réel."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Camarade = comrade, mate ; « fellow » plus général ou archaïque ; doute."
+   }
+  },
+  {
+   "id": "5efe2227",
+   "mot": "héroïne",
+   "categorie": "nom",
+   "traduction": "hero",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Héroïne = heroine ; « hero » est la forme masculine ou neutre."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Héroïne = heroine ; hero est employé aussi pour une femme. Doute : heroine plus exact."
+   }
+  },
+  {
+   "id": "f564c33c",
+   "mot": "arrondi",
+   "categorie": "nom",
+   "traduction": "roundness",
+   "indication_jointe_a_la_traduction": "partie arrondie",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : arrondi (partie arrondie, courbe) ; 'roundness' est un peu abstrait mais défendable."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Arrondi = curve, rounded part ; roundness désigne la qualité, non la partie. Doute."
+   }
+  },
+  {
+   "id": "06a1c3f3",
+   "mot": "donnée",
+   "categorie": "nom",
+   "traduction": "premise",
+   "indication_jointe_a_la_traduction": "Point sur lequel on fonde un raisonnement",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Donnée (point de départ d'un raisonnement) = premise, given."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Donnée = datum, given ; premise traduit prémisse. Doute : sens logique voisin."
+   }
+  },
+  {
+   "id": "21bdb275",
+   "mot": "combinaison",
+   "categorie": "nom",
+   "traduction": "petticoat",
+   "indication_jointe_a_la_traduction": "Sous-vêtement féminin, des épaules aux genoux",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Combinaison (lingerie) = slip ; petticoat est un jupon, apparenté seulement. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Combinaison (sous-vêtement) = slip, petticoat (vieilli)."
+   }
+  },
+  {
+   "id": "15df039c",
+   "mot": "attitude",
+   "categorie": "nom",
+   "traduction": "position",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Attitude = attitude, posture ; « position » = place, opinion, apparenté ; doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : attitude (posture, position prise) = position ; 'attitude' plus direct."
+   }
+  },
+  {
+   "id": "8d733eb1",
+   "mot": "python",
+   "categorie": "nom",
+   "traduction": "Python",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre",
+    "justification": "Doute : 'python' (serpent) minuscule ≠ 'Python' majuscule (langage, mythologie), autre mot."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Langage Python ou genre ; majuscule anglaise de convention ; doute sur la casse."
+   }
+  },
+  {
+   "id": "be7eceb6",
+   "mot": "directeur",
+   "categorie": "nom",
+   "traduction": "administrator",
+   "indication_jointe_a_la_traduction": "Personne qui dirige un établissement, un service",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Directeur = director, manager ; « administrator » traduit administrateur ; doute (hôpital, école)."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Directeur d'établissement = administrator (d'hôpital, d'école). Doute : manager ou director plus usuels."
+   }
+  },
+  {
+   "id": "fc1e8154",
+   "mot": "Géant",
+   "categorie": "nom",
+   "traduction": "Giant",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "indecidable",
+    "justification": "Référent de « Géant » en majuscule inconnu (marque, constellation ?) ; je ne peux pas dire si « Giant » équivaut."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Géant = Giant (mythologie, nom propre)."
+   }
+  },
+  {
+   "id": "54ff8a56",
+   "mot": "PAT",
+   "categorie": "nom",
+   "traduction": "PAT",
+   "indication_jointe_a_la_traduction": "protocole",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "PAT, sigle réseau, même sigle."
+   },
+   "avis_2": {
+    "reponse": "indecidable",
+    "justification": "Sigle PAT ambigu ; je ne sais pas à quel protocole le français se rapporte."
+   }
+  },
+  {
+   "id": "b1dab0b3",
+   "mot": "apothicaire",
+   "categorie": "nom",
+   "traduction": "chemist",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Apothicaire = apothecary ; « chemist » = pharmacien britannique actuel, apparenté ; doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : apothicaire = apothecary ; 'chemist' (pharmacien britannique) proche."
+   }
+  },
+  {
+   "id": "e78fa088",
+   "mot": "pie",
+   "categorie": "nom",
+   "traduction": "loudmouth",
+   "indication_jointe_a_la_traduction": "Personne bavarde",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : pie (bavarde, figuré) ; 'loudmouth' est plutôt le grande gueule, nuance."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Pie bavarde = chatterbox ; loudmouth (grande gueule) est apparenté seulement. Doute."
+   }
+  },
+  {
+   "id": "a7cbb4cc",
+   "mot": "méfait",
+   "categorie": "nom",
+   "traduction": "malfeasance",
+   "indication_jointe_a_la_traduction": "mauvaise action",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Méfait = misdeed ; « malfeasance » = faute d'un agent public, plus étroit ; doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Méfait = misdeed, wrongdoing ; malfeasance est plus juridique mais la même phrase est possible. Doute."
+   }
+  },
+  {
+   "id": "1b4e08c5",
+   "mot": "Mat",
+   "categorie": "nom",
+   "traduction": "AB",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "indecidable",
+    "justification": "Je ne sais pas ce que désigne 'Mat' (sigle ou nom propre) ni son lien avec 'AB'."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sans_rapport",
+    "justification": "Aucun équivalent connu entre « Mat » et « AB » ; doute, forme inconnue."
+   }
+  },
+  {
+   "id": "90c3c1b4",
+   "mot": "malchance",
+   "categorie": "nom",
+   "traduction": "adversity",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Malchance = bad luck, misfortune ; adversity désigne les difficultés, apparenté seulement. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Malchance = bad luck, misfortune ; adversity proche. Doute : adversity plus fort."
+   }
+  },
+  {
+   "id": "16ef1d57",
+   "mot": "mèche",
+   "categorie": "nom",
+   "traduction": "ploy",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Chose secrète, dissimulée",
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Mèche (vendre la mèche, secret) ≠ ploy (stratagème) ; apparenté au mieux."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sans_rapport",
+    "justification": "Mèche (secret) ne se traduit pas « ploy » (stratagème)."
+   }
+  },
+  {
+   "id": "2acf170d",
+   "mot": "platine",
+   "categorie": "nom",
+   "traduction": "platter",
+   "indication_jointe_a_la_traduction": "Pièce plate dans divers appareils ou instruments.",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Platine = turntable, platinum ; platter est un plat ou un plateau de disque, non l'équivalent usuel. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Platine de tourne-disque = platter ; doute, sens technique."
+   }
+  },
+  {
+   "id": "32529461",
+   "mot": "doric",
+   "categorie": "nom",
+   "traduction": "Doric",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "indecidable",
+    "justification": "Mot français « doric » inconnu en français courant (dorique) ; je ne sais pas s'il désigne le dialecte écossais."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre",
+    "justification": "Doute : 'doric' minuscule n'est pas le mot français usuel (dorique) ; la forme à majuscule 'Doric' est un autre mot."
+   }
+  },
+  {
+   "id": "55dd7706",
+   "mot": "épiscopal",
+   "categorie": "nom",
+   "traduction": "episcopalian",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Épiscopal est adjectif ; « episcopalian » traduit épiscopalien ; doute sur l'emploi nominal."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_categorie",
+    "justification": "Doute : 'épiscopal' est surtout adjectif ; 'episcopalian' (nom) correspond à 'épiscopalien'."
+   }
+  },
+  {
+   "id": "10060ec9",
+   "mot": "plume",
+   "categorie": "nom",
+   "traduction": "plume",
+   "indication_jointe_a_la_traduction": "Plume d’oiseau",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Plume = plume (grande plume ornementale) ; feather plus courant. Doute léger."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Plume (oiseau) = feather ; « plume » anglais = grande plume ornementale, faux ami ; doute."
+   }
+  },
+  {
+   "id": "95bffd20",
+   "mot": "pride",
+   "categorie": "nom",
+   "traduction": "Pride",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Pride (marche des fiertés) ; majuscule normale pour le nom de l'événement en anglais. Doute."
+   },
+   "avis_2": {
+    "reponse": "indecidable",
+    "justification": "Pride (marche des fiertés) en minuscule en français, majuscule en anglais ; la règle de casse et l'équivalence de l'anglicisme donnent deux réponses différentes."
+   }
+  },
+  {
+   "id": "6ae0dfb1",
+   "mot": "pêche",
+   "categorie": "nom",
+   "traduction": "Fish",
+   "indication_jointe_a_la_traduction": "Jeu de cartes",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Le jeu de cartes s'appelle « Go Fish » ; « Fish » seul, avec majuscule, n'est pas l'équivalent établi. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Pêche, jeu de cartes = Go Fish / Fish. Doute : majuscule, nom de jeu rare sans Go."
+   }
+  },
+  {
+   "id": "f9c7c0cb",
+   "mot": "casse-pied",
+   "categorie": "nom",
+   "traduction": "gadfly",
+   "indication_jointe_a_la_traduction": "Personne qui ennuie autrui",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : casse-pied = pain in the neck ; 'gadfly' désigne un importun, surtout critique."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Casse-pied = pest, bore, pain in the neck ; gadfly (critique importun) apparenté seulement. Doute."
+   }
+  },
+  {
+   "id": "dcce83e1",
+   "mot": "sous-vêtement",
+   "categorie": "nom",
+   "traduction": "pants",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Sous-vêtement = underwear, undergarment ; pants (britannique) désigne seulement le slip, trop précis ; en américain, pantalon."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Sous-vêtement = pants (anglais britannique, underpants). Doute : sens plus étroit."
+   }
+  },
+  {
+   "id": "765ce535",
+   "mot": "puissance",
+   "categorie": "nom",
+   "traduction": "force",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Puissance = power ; « force » = force, voisin ; doute (puissance militaire)."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : puissance (du vent, d'une armée) = force ; power plus courant."
+   }
+  },
+  {
+   "id": "ee302b40",
+   "mot": "allumeuse",
+   "categorie": "nom",
+   "traduction": "flirt",
+   "indication_jointe_a_la_traduction": "Femme qui cherche à exciter le désir",
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Allumeuse = tease ; « flirt » = personne qui flirte, plus général ; doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : allumeuse = tease ; 'flirt' (femme qui flirte) proche, nuance."
+   }
+  }
+ ]
+}

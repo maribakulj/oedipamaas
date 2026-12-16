@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71Z41",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/280c787b.json",
+  "empreinte": "1f910746b16c18b17bb360c284f169214f53dcd7e98f7b26826418cd3e11d77b"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/280c787b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/280c787b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« for the dead » : relation lex:for de Judas vers les morts ; lecture représentable",
+   "valeur_Y": "relation lex:for de l'événement vers les morts ; lecture représentable",
+   "valeur_premiere": "un élément autre (bénéficiaire) sur la prière et les morts ; non représentable (L5)",
+   "decision": "un élément autre, bénéficiaire, sur l'événement et les morts ; non représentable, L5",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« praying for the dead » : les morts, bénéficiaires de la prière"
+    }
+   ],
+   "motif": "Accord rouvert sur la représentabilité (O-9 : contraire à un texte explicite). La table des limites range le bénéficiaire parmi les rôles absents (L5) et n'exempte que le compagnon, écrit par lex:with (3.6). Les deux fiches le notent puis le contournent par une relation. Un rôle absent s'écrit par un élément autre hors du langage, comme le résultat du 5.6. Le désaccord X/Y sur l'origine de la relation tombe avec elle.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait la sorte concept aux morts par R-25 (« for ») ; « for the dead » introduit un bénéficiaire, non une cause ni un but : l'accord des fiches sur la sorte entite (un pluriel, 5.13) est gardé. Les distincts de l'accord sont gardés aussi (O-9)."
+ },
+ "fiche_adjugee": "adjugees/280c787b.json",
+ "regles_creees": []
+}

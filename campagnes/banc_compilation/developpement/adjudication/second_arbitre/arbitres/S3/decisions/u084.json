@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25F29(KANGAROO)",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u084.json",
+    "empreinte": "fc653e464340690833e50634c2099e4a16678c87f3db964760b55894db4f6271"
+  },
+  "fiches": {
+    "X": "paquets/u084/fiche_X.json",
+    "Y": "paquets/u084/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « mammals » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « mammals » de sorte individu",
+      "valeur_premiere": "référent « mammals » de sorte individu (espèce au singulier)",
+      "decision": "point de sorte : individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« other mammals: kangaroo » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte de l'espèce, individu au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u084.json",
+  "regles_creees": []
+}

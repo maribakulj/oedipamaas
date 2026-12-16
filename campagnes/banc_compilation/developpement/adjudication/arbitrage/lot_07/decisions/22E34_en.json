@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "22E34",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/df714ec9.json",
+    "empreinte": "665be277f5b3b0f4ca9bf9311ae5bf74f748b34caedeb3219cb537c0c7a4e64e"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/df714ec9/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/df714ec9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "résidu sauf « 22E31, 22E32 et 22E33 »",
+      "valeur_Y": "résidu sauf « 22E31, 22E32, 22E33 »",
+      "valeur_premiere": "résidu sur un seul type temperature_scale",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« other temperature scales »"
+        }
+      ],
+      "motif": "Les deux Φ sont identiques hors des textes libres (sauf, descriptions). Même lecture (§ 4.2) ; aucune règle ne départage, je retiens X.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « temperature scale » en un seul type ; X et Y s'accordent à le décomposer (type scale, propriété temperature), accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/df714ec9.json",
+  "regles_creees": []
+}

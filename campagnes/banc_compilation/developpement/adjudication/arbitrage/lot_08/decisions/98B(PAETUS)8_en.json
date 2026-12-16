@@ -1,0 +1,82 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(PAETUS)8",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/fdb022ba.json",
+    "empreinte": "acf63f37484765479c502b0c0ccb866ca84f4067532480d47ffbda821be4789f"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/fdb022ba/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/fdb022ba/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un seul theme : sujet Paetus (générique en type), aspect « extensions » et ses épithètes",
+      "valeur_Y": "deux themes : « extensions » (mot de rubrique) de sujet Paetus, puis « ~ » de sujet les extensions et d'aspect le générique",
+      "valeur_premiere": "un seul theme : sujet Paetus, aspect la rubrique",
+      "decision": "un seul theme, de sujet Paetus, le générique en type sur lui",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history »"
+        }
+      ],
+      "motif": "R-28 : « R ~ G » d'une notation à nom suit le gabarit du 4.9 : un seul theme, de sujets X, le générique en type ; ni second theme, ni générique dans l'aspect.",
+      "regles": [
+        "R-28"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « extensions » de sorte concept",
+      "valeur_Y": "point de sorte : « extensions » de sorte entite",
+      "valeur_premiere": "« extensions » de sorte concept",
+      "decision": "point de sorte : l'aspect, de sorte concept",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fabulous, clearly legendary extensions ~ » : la rubrique est l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "deux propriétés lex:fabulous et lex:legendary",
+      "valeur_Y": "une propriété en conjonction lex:fabulous & lex:legendary",
+      "valeur_premiere": "une union de propriétés (énumération)",
+      "decision": "épithètes coordonnées : une propriété en conjonction",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Même lecture (les deux épithètes exigées). 5.2 : la conjonction s'écrit pour des épithètes coordonnées (3.12).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première lisait les deux adjectifs en énumération (union) ; X et Y s'accordent sur des épithètes coordonnées : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/fdb022ba.json",
+  "regles_creees": []
+}

@@ -1,0 +1,521 @@
+[
+ {
+  "id": "5f201a4c",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Une main est montrée, donc dans une posture ; code plus précis (31A255) attendu"
+ },
+ {
+  "id": "1a801539",
+  "reponse": "fausse",
+  "justification": "La croix est celle du martyre de Philippe, pas un instrument de la Passion du Christ"
+ },
+ {
+  "id": "7ba76600",
+  "reponse": "fausse",
+  "justification": "Aucun port : deux personnages, geste de la main sur l'épaule"
+ },
+ {
+  "id": "654aac20",
+  "reponse": "fausse",
+  "justification": "Habit noir de crieur, non un habit monastique"
+ },
+ {
+  "id": "5cd39229",
+  "reponse": "fausse",
+  "justification": "Un brasero n'a rien d'une roue acrobatique"
+ },
+ {
+  "id": "0537c9d2",
+  "reponse": "fausse",
+  "justification": "Allégorie de la Raison, aucune plage"
+ },
+ {
+  "id": "9b7a677f",
+  "reponse": "fausse",
+  "justification": "Homme seul, couché ; pas de bras dessus bras dessous entre amis"
+ },
+ {
+  "id": "9a37773b",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "La croix est montrée, instrument d'exécution de Jésus, le soldat cloue le titulus à son sommet"
+ },
+ {
+  "id": "1e40a3f1",
+  "reponse": "fausse",
+  "justification": "Atelier d'imprimerie sans journalisme ni presse périodique ; sens différent de « presse »"
+ },
+ {
+  "id": "c317d60b",
+  "reponse": "fausse",
+  "justification": "Aucune ombre mentionnée"
+ },
+ {
+  "id": "43288b43",
+  "reponse": "fausse",
+  "justification": "Sirènes sculptées, créatures mythiques, pas des mammifères"
+ },
+ {
+  "id": "d1bb9186",
+  "reponse": "fausse",
+  "justification": "Casse-noix et coquille, pas de balance"
+ },
+ {
+  "id": "b5f0e916",
+  "reponse": "fausse",
+  "justification": "Jeune femme baissant les yeux, aucun contexte militaire"
+ },
+ {
+  "id": "ca910b37",
+  "reponse": "fausse",
+  "justification": "Planche d'éducation, aucune Trinité"
+ },
+ {
+  "id": "e1f17a37",
+  "reponse": "fausse",
+  "justification": "Pains changés en roses, aucune drogue"
+ },
+ {
+  "id": "8e022f11",
+  "reponse": "fausse",
+  "justification": "Main sur le ventre, non en relation avec la tête"
+ },
+ {
+  "id": "c74d375d",
+  "reponse": "fausse",
+  "justification": "Procession de reliquaire, aucune allégorie de la vraie Église"
+ },
+ {
+  "id": "be094748",
+  "reponse": "fausse",
+  "justification": "Jeune homme goûtant du sel, aucun tétramorphe"
+ },
+ {
+  "id": "586f8a63",
+  "reponse": "fausse",
+  "justification": "Cascade, rien à voir avec des lunettes"
+ },
+ {
+  "id": "326d9712",
+  "reponse": "fausse",
+  "justification": "Allégorie de la Vulgarité, aucun secours"
+ },
+ {
+  "id": "adffc692",
+  "reponse": "fausse",
+  "justification": "Descente de croix, rien sur les états de la matière"
+ },
+ {
+  "id": "58561fe5",
+  "reponse": "fausse",
+  "justification": "Croix de place de marché, aucune scène de saint Pierre"
+ },
+ {
+  "id": "ae289317",
+  "reponse": "fausse",
+  "justification": "Bannière dans une église, aucune pompe hydraulique"
+ },
+ {
+  "id": "0570ac33",
+  "reponse": "fausse",
+  "justification": "Pilate écrit l'inscription, aucune chaîne"
+ },
+ {
+  "id": "9594e1a2",
+  "reponse": "fausse",
+  "justification": "« S'entassent » des malades dans un hospice, pas un procédé industriel"
+ },
+ {
+  "id": "434fc1c3",
+  "reponse": "fausse",
+  "justification": "Test de grossesse, sens étranger à un essai de production"
+ },
+ {
+  "id": "307b4e5f",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Vallée des Alpes explicitement représentée"
+ },
+ {
+  "id": "355393d0",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Longue galerie éclairée par de hautes fenêtres : galerie au sens de long espace de circulation"
+ },
+ {
+  "id": "e4399452",
+  "reponse": "fausse",
+  "justification": "Martyre par le feu, aucune métamorphose"
+ },
+ {
+  "id": "4feeb8be",
+  "reponse": "fausse",
+  "justification": "Coupe anatomique de la tête, aucun habillement ni mode"
+ },
+ {
+  "id": "c88bab60",
+  "reponse": "fausse",
+  "justification": "Barbier et client, aucune décoration de rue"
+ },
+ {
+  "id": "2b226308",
+  "reponse": "fausse",
+  "justification": "Vision de sainte Gertrude, aucun mois ni travaux"
+ },
+ {
+  "id": "a3ea47c6",
+  "reponse": "fausse",
+  "justification": "« Frères » est religieux, pas de parenté au second degré"
+ },
+ {
+  "id": "a812cb21",
+  "reponse": "fausse",
+  "justification": "Marche dans le désert évoquée ; pas d'empreinte de pied montrée"
+ },
+ {
+  "id": "db381c0e",
+  "reponse": "fausse",
+  "justification": "Pélican (oiseau) naturalisé, aucun geste de main"
+ },
+ {
+  "id": "b21ae6a1",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Le tombeau est montré, couvercle fermé, sceaux intacts"
+ },
+ {
+  "id": "a3c261b9",
+  "reponse": "fausse",
+  "justification": "Scène de salon avec stéréoscope, aucune période"
+ },
+ {
+  "id": "77340355",
+  "reponse": "fausse",
+  "justification": "Chevalet, palette, pinceaux, etc. ; aucun coin à fendre"
+ },
+ {
+  "id": "cd2dbc86",
+  "reponse": "fausse",
+  "justification": "« Pélican » est un alambic ; la table n'est que le support, pas un dessus de table"
+ },
+ {
+  "id": "a3ec9297",
+  "reponse": "fausse",
+  "justification": "Isaïe et l'autel : scène de l'Ancien Testament, pas Corneille"
+ },
+ {
+  "id": "9b0d2e5f",
+  "reponse": "fausse",
+  "justification": "Pantaléon dans un paysage, aucun détroit"
+ },
+ {
+  "id": "8d78d6eb",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Saint Thomas gît sur son lit de mort"
+ },
+ {
+  "id": "b4151699",
+  "reponse": "fausse",
+  "justification": "Figure de proue, aucun nom de lieu historique"
+ },
+ {
+  "id": "49a8f0a1",
+  "reponse": "fausse",
+  "justification": "Reliquaire en procession, aucun manteau de souveraineté"
+ },
+ {
+  "id": "e8b1fff5",
+  "reponse": "fausse",
+  "justification": "Instruments chirurgicaux, aucun tronc d'aumône"
+ },
+ {
+  "id": "3ecb97e8",
+  "reponse": "fausse",
+  "justification": "Navires à sec au port, pas de pêche sportive"
+ },
+ {
+  "id": "510c8db0",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un jeune homme est représenté"
+ },
+ {
+  "id": "23829dc0",
+  "reponse": "fausse",
+  "justification": "« Dessiné » désigne ici la technique de l'image, pas le processus industriel"
+ },
+ {
+  "id": "3a42e7cd",
+  "reponse": "fausse",
+  "justification": "Île de Calypso méditerranéenne, pas polaire"
+ },
+ {
+  "id": "ebd13eba",
+  "reponse": "fausse",
+  "justification": "Jambe de bois sous le genou, genou non représenté en tant que tel"
+ },
+ {
+  "id": "d7f2a7b6",
+  "reponse": "fausse",
+  "justification": "Main gravée, aucune arme"
+ },
+ {
+  "id": "a88781cf",
+  "reponse": "fausse",
+  "justification": "Procession de reliquaire, aucune allégorie Église contre paganisme"
+ },
+ {
+  "id": "9bc85d3c",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Sceaux intacts du tombeau explicitement montrés"
+ },
+ {
+  "id": "a474bf3e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Chemin de halage sur lequel avance le cheval"
+ },
+ {
+  "id": "acf02b19",
+  "reponse": "fausse",
+  "justification": "Scène de toilette, aucun atelier d'artiste"
+ },
+ {
+  "id": "996042d4",
+  "reponse": "fausse",
+  "justification": "Sainte Barbe, aucun Hécatonchire"
+ },
+ {
+  "id": "fb0c192e",
+  "reponse": "fausse",
+  "justification": "Charbon transporté par péniche, aucune combustion"
+ },
+ {
+  "id": "713894c3",
+  "reponse": "fausse",
+  "justification": "Vieille femme allégorique de la Vieillesse, non une femme adulte (womanhood)"
+ },
+ {
+  "id": "c61fd995",
+  "reponse": "fausse",
+  "justification": "Manteau de sainte, pas du tissu comme sujet d'industrie textile"
+ },
+ {
+  "id": "cad91546",
+  "reponse": "fausse",
+  "justification": "Reliquaire en procession, aucun monstre"
+ },
+ {
+  "id": "f053c4a5",
+  "reponse": "fausse",
+  "justification": "Épidémie, malades, aucun peuple ni nationalité"
+ },
+ {
+  "id": "2d92c58e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Moines portant le reliquaire en procession : ils marchent"
+ },
+ {
+  "id": "b264dfdf",
+  "reponse": "fausse",
+  "justification": "Image manquante, rien ne permet d'attribuer la danse macabre"
+ },
+ {
+  "id": "1401f6ff",
+  "reponse": "fausse",
+  "justification": "Atelier de peintre sans acteur ni scène"
+ },
+ {
+  "id": "01cecc8e",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Un évêque endormi est explicitement figuré"
+ },
+ {
+  "id": "0b0e106c",
+  "reponse": "fausse",
+  "justification": "Thésée et Pirithoüs captifs, aucune métamorphose"
+ },
+ {
+  "id": "f8768ca5",
+  "reponse": "fausse",
+  "justification": "Chapelle de pèlerinage, mais aucun pèlerin montré"
+ },
+ {
+  "id": "b9c567b3",
+  "reponse": "fausse",
+  "justification": "Aucun pont dans la scène"
+ },
+ {
+  "id": "5f4ed267",
+  "reponse": "fausse",
+  "justification": "Dépôt de reliques, aucune allégorie du temps"
+ },
+ {
+  "id": "c5badcce",
+  "reponse": "fausse",
+  "justification": "Image manquante, aucune communication militaire"
+ },
+ {
+  "id": "1576067e",
+  "reponse": "fausse",
+  "justification": "Pêche aux harengs, aucune substance alchimique"
+ },
+ {
+  "id": "c5c31a05",
+  "reponse": "fausse",
+  "justification": "Étal de livres, aucune construction"
+ },
+ {
+  "id": "e9ccd788",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Scène vue depuis le pont d'un navire"
+ },
+ {
+  "id": "c89cbd22",
+  "reponse": "fausse",
+  "justification": "Cérémonie de canonisation, aucune communauté idéaliste"
+ },
+ {
+  "id": "d19a3393",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Elle mange avec les doigts et s'essuie la bouche : gestes de mains"
+ },
+ {
+  "id": "8daf2cde",
+  "reponse": "juste",
+  "specificite": "trop_generale",
+  "justification": "Habit dominicain = vêtement ; code précis de l'habit religieux (11P) attendu"
+ },
+ {
+  "id": "8271f4f4",
+  "reponse": "fausse",
+  "justification": "Cathédrale et portail, rien sur l'esprit"
+ },
+ {
+  "id": "c1a5d756",
+  "reponse": "fausse",
+  "justification": "Frise effacée, aucun mois"
+ },
+ {
+  "id": "a10c6f79",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« De porte en porte » implique des portes de village montrées"
+ },
+ {
+  "id": "c219ca3f",
+  "reponse": "fausse",
+  "justification": "Barbier, aucune police"
+ },
+ {
+  "id": "3f6b331a",
+  "reponse": "fausse",
+  "justification": "Main sur le ventre, aucune autre personne"
+ },
+ {
+  "id": "3fe79cf4",
+  "reponse": "fausse",
+  "justification": "Ouvriers désœuvrés, aucun plan de production"
+ },
+ {
+  "id": "7764e509",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Ombres projetées sur la paroi"
+ },
+ {
+  "id": "d31d03c1",
+  "reponse": "fausse",
+  "justification": "Colporteur de manuscrits, aucun apôtre"
+ },
+ {
+  "id": "34e86de4",
+  "reponse": "fausse",
+  "justification": "Cascade qui tombe, non un corps humain qui tombe"
+ },
+ {
+  "id": "c3b4752f",
+  "reponse": "fausse",
+  "justification": "Hommes enchaînés dans une caverne, aucune scène théâtrale"
+ },
+ {
+  "id": "904ab23d",
+  "reponse": "fausse",
+  "justification": "Porte lourde sans mention de marbre"
+ },
+ {
+  "id": "81e785ce",
+  "reponse": "fausse",
+  "justification": "Saul à cheval, aucun équipement militaire mentionné"
+ },
+ {
+  "id": "6ff0384f",
+  "reponse": "fausse",
+  "justification": "Rage de dents, aucun choix amoureux"
+ },
+ {
+  "id": "e37e089f",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "« Un soldat » cloue l'inscription : simple soldat"
+ },
+ {
+  "id": "e10928e8",
+  "reponse": "fausse",
+  "justification": "Vieille femme et servante, aucun animal sauvage"
+ },
+ {
+  "id": "05a445aa",
+  "reponse": "fausse",
+  "justification": "Allégorie de la Comédie, aucune Ninive"
+ },
+ {
+  "id": "aea0133a",
+  "reponse": "fausse",
+  "justification": "Gudule et sa marraine, aucun apôtre"
+ },
+ {
+  "id": "3641987f",
+  "reponse": "fausse",
+  "justification": "Christ assis au bord du tombeau, aucune partie interne de tête"
+ },
+ {
+  "id": "99e306c9",
+  "reponse": "fausse",
+  "justification": "Vue de l'intérieur, alors que le code est l'extérieur de l'église"
+ },
+ {
+  "id": "26ba8196",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Le jeune homme tient une plume à écrire"
+ },
+ {
+  "id": "40bac927",
+  "reponse": "fausse",
+  "justification": "Rouleau taoïste sur météores, aucun mois"
+ },
+ {
+  "id": "dd1b1117",
+  "reponse": "fausse",
+  "justification": "Caverne, aucun chapiteau"
+ },
+ {
+  "id": "432581f2",
+  "reponse": "juste",
+  "specificite": "adequate",
+  "justification": "Trois jeunes gens jouent de la flûte, entre autres"
+ },
+ {
+  "id": "34e93147",
+  "reponse": "fausse",
+  "justification": "Sainte chrétienne, aucun dieu de l'Antiquité"
+ }
+]

@@ -1,0 +1,193 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b62d22ba",
+    "notation": "73C815",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "les ouvriers dans la vigne ~ parabole de Jésus-Christ (Matthieu 20:1-16)",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » ; le « : » de « 20:1-16 » est celui d'une référence"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« le semeur ~ parabole de Jésus-Christ (Matthieu 13:3-9…) » : le même gabarit",
+          "notation": "73C811"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "parabole de Jésus-Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure, après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Matthieu 20:1-16)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73C81",
+      "mots": "~ agriculture",
+      "description": "le domaine de l'agriculture, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des ouvriers dans la vigne, sous l'aspect d'une parabole de Jésus-Christ",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "ouvriers",
+            "sorte": "entite",
+            "type": "lex:ouvrier"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "vigne",
+            "sorte": "individu",
+            "type": "lex:vigne"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "dans",
+            "de": "e1",
+            "relation": "lex:dans",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "parabole",
+            "sorte": "concept",
+            "type": "lex:parabole"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jésus-Christ",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "de",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e5"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "de",
+            "entre": [
+              "e4",
+              "e5"
+            ]
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "~",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : la scène au sujet d'une parabole du Christ"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le Christ racontant la parabole, figuré avec les ouvriers dans la vigne",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« à la fin de la journée le maître de maison paie le même salaire à tous les ouvriers… » : relève de la notation sans le Christ",
+          "notation": "73C8152"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le « ~ » s'écrit par un theme (4.3) : la parabole et le Christ ne valent que dans l'aspect, non comme figures. « parabole de Jésus-Christ » : un D4 (parabole n'est pas un nom d'action). Le renvoi est hors de Φ. La parabole du Christ est dans le parent : non distinctive ; les ouvriers et la vigne distinguent."
+}

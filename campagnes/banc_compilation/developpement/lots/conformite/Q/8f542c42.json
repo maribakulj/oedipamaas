@@ -1,0 +1,11 @@
+{
+  "id": "8f542c42",
+  "notation": "98B(COMMODUS)3",
+  "langue": "en",
+  "annotateur": "Q",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+}

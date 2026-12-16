@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5b398861",
+    "notation": "73F223812",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "l'oreille de Jérôme",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure après « oreille », qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Paul guérit l'oreille de Jérôme",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:guérir",
+            "marque": "non_distinctif",
+            "mots": "guérissant"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "non_distinctif",
+            "mots": "Paul guérissant"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:oreille",
+            "marque": "difference",
+            "mots": "oreille"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "guérissant l'oreille"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JEROME",
+            "marque": "difference",
+            "mots": "Jérôme"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e4",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e9",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "de Jérôme"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(p), ['PAUL']), evenement(v(e), 'guérir'), role(v(e), agent, v(p)), type(v(o), oreille), role(v(e), patient, v(o)), nom(v(j), ['JEROME']), relation(v(o), de, v(j)), distincts(v(o), v(j)), distincts(v(p), v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Jérôme n'est participant que par « de » (D4) : le verbe n'a qu'une figure, pas de D2 (3.5, « St. Jerome pulling a thorn »). L'objet direct est patient (R-7). Paul et la guérison viennent du parent « Paul guérissant des malades… » : non distinctifs. Distincts entre Paul et Jérôme, deux figures nommées (5.8)."
+}

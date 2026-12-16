@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c3b950f5",
+  "notation": "94D211",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Tenes, who hurls a rock on the ships, is killed by Achilles",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« is killed by Achilles » : passif à deux figures, Tenes (patient) et Achilles (agent)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Tenes », « Achilles », « killing »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94D21",
+   "mots": "the Greeks on Tenedos",
+   "description": "les Grecs à Ténédos : le parent ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ténès, qui lance un rocher sur les navires, est tué par Achille",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Tenes",
+      "sorte": "individu",
+      "nom": "TENES"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "hurls",
+      "predicat": "lex:hurl"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Tenes, who hurls",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "rock",
+      "sorte": "individu",
+      "type": "lex:rock"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "a rock",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ships",
+      "sorte": "entite",
+      "type": "lex:ship"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "on the ships",
+      "de": "e2",
+      "relation": "lex:on",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Achilles",
+      "sorte": "individu",
+      "nom": "ACHILLES"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "killed",
+      "predicat": "lex:kill"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Tenes",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "by Achilles",
+      "evenement": "e9",
+      "role": "agent",
+      "participant": "e8"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e8"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['TENES']), evenement(v(e1), hurl), role(v(e1), agent, v(x)), type(v(y), rock), role(v(e1), patient, v(y)), type(v(z), ship), relation(v(e1), on, v(z)), nom(v(u), ['ACHILLES']), evenement(v(e2), kill), role(v(e2), patient, v(x)), role(v(e2), agent, v(u)), distincts(v(x), v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un D2 : « is killed by Achilles ». La relative « who hurls a rock on the ships » n'a qu'une figure : pas de D2, un événement. « on the ships » : relation de l'événement vers les navires. Aucune sœur : seul le parent compte (il ne nomme rien de tout cela)."
+}

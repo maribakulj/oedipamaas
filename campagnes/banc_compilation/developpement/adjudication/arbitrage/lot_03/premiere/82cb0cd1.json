@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "82cb0cd1",
+  "notation": "23T22",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "23T2",
+   "mots": "modern division",
+   "description": "la division moderne des époques historiques"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire ancienne, en tant qu'époque historique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ancient_history",
+      "marque": "difference",
+      "mots": "ancient history"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:epoch",
+      "marque": "non_distinctif",
+      "mots": "epoch"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:historical",
+      "marque": "non_distinctif",
+      "mots": "historical"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), ancient_history), type(v(x), epoch), propriete(v(x), historical)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (historical epoch) » : un nom commun entre parenthèses, sans « or » : pas de déclencheur. Il nomme le genre dont l'histoire ancienne est l'espèce : un type de plus sur le même référent (5.13), non un synonyme ni un concept, puisque les lemmes le disent. « ancient history » en un type : mots-clés. La glose est dans le parent et toutes les sœurs : non distinctive."
+}

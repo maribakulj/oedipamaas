@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "46fb8b61",
+  "notation": "83(OVID, Metamorphoses XIII:1-122)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Le débat sur les armes : l'Ajax parle",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« Le débat sur les armes ») suivi de « : » et d'une description (4.3)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Le débat sur les armes : Ulysse parle » : même gabarit",
+     "notation": "83(OVID, Metamorphoses XIII:123-381)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses XIII)",
+   "mots": "Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus",
+   "description": "le livre XIII des Métamorphoses ; la référence XIII:1-122 est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le débat sur les armes, où Ajax parle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:débat",
+      "marque": "difference",
+      "mots": "débat"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:arme",
+      "marque": "difference",
+      "mots": "armes"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "sur les armes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "AJAX",
+      "marque": "non_distinctif",
+      "mots": "l'Ajax"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:parler",
+      "marque": "difference",
+      "mots": "parle"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "l'Ajax parle"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), 'débat'), type(v(a), arme), role(v(e1), theme, v(a)), nom(v(j), ['AJAX']), evenement(v(e2), parler), role(v(e2), agent, v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Nom de scène + « : » + description : categorie (4.3). La référence est dans la notation seule : pas de D6, pas de source_texte. Je ne relie pas l'événement « parler » au débat : le langage n'a pas de lien entre événements, et le guide ne dit pas comment les rattacher. Un seul personnage dans la description : pas de D2."
+}

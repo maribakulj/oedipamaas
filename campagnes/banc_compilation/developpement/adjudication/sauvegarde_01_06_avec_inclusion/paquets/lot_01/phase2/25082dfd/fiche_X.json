@@ -1,0 +1,107 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "25082dfd",
+  "notation": "48CC7523",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne qui joue d'un instrument à clavier, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:personne",
+      "mots": "personne"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:jouer",
+      "mots": "jouant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "personne jouant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:instrument",
+      "mots": "instrument"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "jouant un instrument"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:clavier",
+      "mots": "clavier(s)"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e4",
+      "relation": "lex:à",
+      "vers": "e6",
+      "mots": "à"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:plein_air",
+      "mots": "plein air"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e8",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), personne), evenement(v(ev2), jouer), role(v(ev2), agent, v(x1)), type(v(x4), instrument), role(v(ev2), theme, v(x4)), type(v(x6), clavier), relation(v(x4), 'à', v(x6)), type(v(x8), plein_air), relation(v(x1), en, v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « jouant » n'a qu'une figure ; « - CC - » n'est pas une construction (4.10) ; « en plein air » est un cadre de lieu sans verbe (relation, 5.6). « instrument à clavier(s) » est décomposé (aucune source ne le dit en un mot). Tout est non distinctif : 48C7523 donne la partie de base, 48CC752 le plein air."
+}

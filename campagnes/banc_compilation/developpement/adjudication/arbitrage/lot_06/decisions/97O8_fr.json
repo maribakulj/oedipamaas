@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97O8",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/5f86b2c6.json",
+    "empreinte": "bfe712ad67c7d9b08db0a9857bd0df6454d20ac5ded86692aef68da275a39344"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/5f86b2c6/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/5f86b2c6/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "residu, mots « autres »",
+      "valeur_Y": "residu, mots « autres métamorphoses d'objets, de plantes et de fleurs »",
+      "valeur_premiere": "residu, mots « autres »",
+      "decision": "residu de mots « autres »",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« autres métamorphoses … » : la marque résiduelle est « autres »"
+        }
+      ],
+      "motif": "Les deux fiches écrivent le même residu (la classe, sauf les sœurs 97O1 à 97O7). Les mots d'un élément sont ceux qui le disent le plus directement (5.13) : la marque « autres ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au D1 l'étendue « d'objets, de plantes et de fleurs » ; X et Y s'accordent sur « objets, de plantes et de fleurs », accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/5f86b2c6.json",
+  "regles_creees": []
+}

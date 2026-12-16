@@ -1,0 +1,126 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a7057432",
+  "notation": "92L211",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Mère des Dieux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté « Mère » avec son complément « des Dieux »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la naissance de Cybèle (Rhéa Cybèle, Berecyntia), Grande Déesse, mère des dieux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "CYBELE",
+       "RHEA CYBELE",
+       "BERECYNTIA"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Cybèle"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:déesse",
+      "marque": "non_distinctif",
+      "mots": "Déesse"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:grand",
+      "marque": "non_distinctif",
+      "mots": "Grande"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:mère",
+      "marque": "non_distinctif",
+      "mots": "Mère"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:dieu",
+      "marque": "non_distinctif",
+      "mots": "Dieux"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "non_distinctif",
+      "mots": "des"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Mère des Dieux"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:naissance",
+      "marque": "difference",
+      "mots": "naissance"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "naissance"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CYBELE', 'RHEA CYBELE', 'BERECYNTIA']), type(v(c), 'déesse'), propriete(v(c), grand), type(v(c), 'mère'), type(v(d), dieu), relation(v(c), de, v(d)), distincts(v(c), v(d)), evenement(v(e), naissance), role(v(e), patient, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "R-15 : la suite « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) » est une chaîne d'appositions, non un D1 ; les noms sont des clés (Berecyntia, variante entre parenthèses), « Grande Déesse » et « Mère » des types sur le même référent, « Mère des Dieux » un D4. « (histoire de) » et le tiret sont du gabarit. La naissance est un nom d'action dont Cybèle est patient (5.6) ; elle seule distingue (le parent porte toute la désignation)."
+}

@@ -1,0 +1,628 @@
+[
+ {
+  "id": "e863f4b5",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« nid » : abri d'oiseau ; les meubles encastrables se disent « tables gigognes » ou « gigognes »."
+ },
+ {
+  "id": "e2c91bd9",
+  "reponse": "oui",
+  "justification": "« un suçon dans le cou » : marque rouge laissée par un baiser appuyé."
+ },
+ {
+  "id": "f9215249",
+  "reponse": "oui",
+  "justification": "« comité d'entreprise » : instance représentant les salariés auprès de la direction."
+ },
+ {
+  "id": "8c1c7a2b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« tâche » : travail à accomplir, ou salissure ; le livre de la Bible est « Job »."
+ },
+ {
+  "id": "dace4f51",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« schiste » : roche feuilletée ; la tablette à écrire en ardoise se dit « ardoise »."
+ },
+ {
+  "id": "0dcdff47",
+  "reponse": "oui",
+  "justification": "« une opinion orthodoxe » : conforme à ce qui est communément admis."
+ },
+ {
+  "id": "e8978cbc",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« broche » : tige de rôtissage, bijou ; la pointe en haut d'un mur se dit « pointe » ou « pique »."
+ },
+ {
+  "id": "4a820aab",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« romain » en minuscules désigne le caractère typographique ; « Romain » avec majuscule est le citoyen de Rome, donc ne vaut que pour une forme."
+ },
+ {
+  "id": "7d06265a",
+  "reponse": "oui",
+  "justification": "« l'interdiction de fumer » : prohibition, acte qui défend quelque chose."
+ },
+ {
+  "id": "ff3f2339",
+  "reponse": "oui",
+  "justification": "« la reproduction des espèces » : processus qui engendre des descendants."
+ },
+ {
+  "id": "e51d85a5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« nourriture » : aliments en général ; le petit en-cas se dit « collation » ou « casse-croûte ». Relation : sens plus général."
+ },
+ {
+  "id": "e556ac18",
+  "reponse": "oui",
+  "justification": "« fils de pute » : injure vulgaire adressée à quelqu'un de détestable ou stupide."
+ },
+ {
+  "id": "864c92b5",
+  "reponse": "oui",
+  "justification": "« ce travail exige de la patience » : demander comme nécessaire."
+ },
+ {
+  "id": "b8143aca",
+  "reponse": "oui",
+  "justification": "« le propriétaire précédent » : qui précède immédiatement dans le temps."
+ },
+ {
+  "id": "b511d6d7",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« transplant » : organe ou tissu à greffer ; l'opération se dit « greffe » ou « transplantation ». Relation : objet et opération ; doute."
+ },
+ {
+  "id": "21badda3",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« piège » : engin pour capturer ou embûche ; le bunker de golf se dit « bunker » ou « obstacle de sable »."
+ },
+ {
+  "id": "1a71947a",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« doric » n'est pas français ; le français dit « dorique » (adjectif) ou « le dorien » pour le dialecte."
+ },
+ {
+  "id": "cd3e6aaf",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« intimidation » : action d'intimider ou état de gêne qu'elle cause ; le sentiment de découragement devant un supérieur est l'effet. Relation : cause et effet ; doute."
+ },
+ {
+  "id": "4c7df4b5",
+  "reponse": "oui",
+  "justification": "« le crawl » : nage où les bras tournent alternativement."
+ },
+ {
+  "id": "0d526501",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« sol » : terre, note de musique ou monnaie ancienne ; le gramme se dit « gramme »."
+ },
+ {
+  "id": "1c800f39",
+  "reponse": "oui",
+  "justification": "« boudoir » : petit biscuit allongé et sucré, dit aussi « biscuit à la cuillère »."
+ },
+ {
+  "id": "3b499043",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« émission » : diffusion, programme, rejet ; la démonstration d'un sentiment se dit « démonstration » ou « étalage »."
+ },
+ {
+  "id": "1414053d",
+  "reponse": "oui",
+  "justification": "« j'ai manqué sa remarque » : ne pas saisir ce qui est dit ; doute : « rater » est plus courant."
+ },
+ {
+  "id": "ebaedc41",
+  "reponse": "oui",
+  "justification": "« tenir la maison propre », « tenir son poste » : maintenir quelque chose dans un état ou à une place."
+ },
+ {
+  "id": "38ea2f60",
+  "reponse": "oui",
+  "justification": "« avoir une défaillance » : perte de connaissance, malaise."
+ },
+ {
+  "id": "26a8c25a",
+  "reponse": "oui",
+  "justification": "« jurer vengeance » : action de se venger."
+ },
+ {
+  "id": "cce4ecab",
+  "reponse": "oui",
+  "justification": "« une bagarre dans la rue » : bataille bruyante et confuse."
+ },
+ {
+  "id": "d499fc2b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« platine » : métal ou plateau de tourne-disque ; le grand plat de service se dit « plat » ou « plateau »."
+ },
+ {
+  "id": "85675ecb",
+  "reponse": "oui",
+  "justification": "« les loutres » : sous-famille Lutrinae ; « loutre » désigne le groupe des loutres ; doute : sens taxonomique."
+ },
+ {
+  "id": "ff47f0d5",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« flaque » est un nom (mare) ; « puddle iron » se dit « puddler » (verbe), forme non remplacée."
+ },
+ {
+  "id": "d3556fb9",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« pride » n'est pas un mot français ; c'est de l'anglais."
+ },
+ {
+  "id": "7489b2fe",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« poule » : femelle du coq ; la femelle de tout oiseau adulte est le sens plus général, dit « femelle »."
+ },
+ {
+  "id": "6766dcf1",
+  "reponse": "oui",
+  "justification": "« une chercheuse d'or », « chercheuse de vérité » : celle qui mène une recherche ; doute : forme féminine."
+ },
+ {
+  "id": "cd1cca44",
+  "reponse": "oui",
+  "justification": "« il est encore vert dans le métier » : sans expérience ni formation ; emploi rare, doute."
+ },
+ {
+  "id": "c43d0555",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« cuneus » : lobe cunéiforme du cerveau (terme anatomique) ; la forme en coin se dit « coin » ; doute."
+ },
+ {
+  "id": "62540787",
+  "reponse": "oui",
+  "justification": "« faire attention aux conseils » : tenir compte, prêter une attention soutenue."
+ },
+ {
+  "id": "6e08555e",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« barre » : tige, bar, barre de gouvernail ; la planchette d'un tonneau se dit « douve » ou « douelle »."
+ },
+ {
+  "id": "0a9343df",
+  "reponse": "oui",
+  "justification": "« croyances traditionnelles » : conforme aux doctrines consacrées par le temps."
+ },
+ {
+  "id": "08155239",
+  "reponse": "oui",
+  "justification": "« un artiste de music-hall » : personne qui divertit le public."
+ },
+ {
+  "id": "6c263e3d",
+  "reponse": "oui",
+  "justification": "« un collaborateur » : personne qui s'associe à une tâche."
+ },
+ {
+  "id": "a41b34bd",
+  "reponse": "oui",
+  "justification": "« la sacristie » : pièce d'une église où l'on garde vases sacrés et vêtements."
+ },
+ {
+  "id": "5ec20341",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« arête » : crête rocheuse, os de poisson ; l'élévation sous-marine est un cas plus précis, dit « dorsale ». Relation : sens plus précis."
+ },
+ {
+  "id": "33df91ae",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« cabillaud » est un nom (le poisson) ; il n'est pas adjectif ; « contre remboursement » dit le sens proposé."
+ },
+ {
+  "id": "e2a447f2",
+  "reponse": "oui",
+  "justification": "« une cuisinière » : femme qui prépare les repas (ou appareil de cuisson)."
+ },
+ {
+  "id": "e2e02fa1",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« jeter » : lancer, se débarrasser de ; donner à contrecœur se dit « cracher » ou « débourser » (familier)."
+ },
+ {
+  "id": "ca433fd6",
+  "reponse": "oui",
+  "justification": "« un astronome » : savant qui étudie les astres."
+ },
+ {
+  "id": "eb046859",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« badinage » : échange léger et enjoué ; la réplique spirituelle isolée se dit « bon mot » ou « trait d'esprit ». Relation : tout et partie."
+ },
+ {
+  "id": "5090a75a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« tourtereau » : jeune tourterelle ou amoureux (figuré) ; la colombe australienne est une espèce précise, dite « tourterelle ». Relation : cas plus général."
+ },
+ {
+  "id": "dd7095ad",
+  "reponse": "oui",
+  "justification": "« un capteur de pression, de température » : dispositif qui reçoit un signal."
+ },
+ {
+  "id": "09a742e2",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« biche » : femelle du cerf ; le ministère américain de l'énergie se dit « ministère de l'Énergie »."
+ },
+ {
+  "id": "d7b83fee",
+  "reponse": "oui",
+  "justification": "« la réservation d'une chambre » : ce qui est retenu à l'avance."
+ },
+ {
+  "id": "0baa52a0",
+  "reponse": "oui",
+  "justification": "« le panorama depuis la colline » : vue étendue sur une région."
+ },
+ {
+  "id": "afa7ea84",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« ensorceleur » : masculin, celui qui ensorcelle ; la femme est « ensorceleuse ». Relation : sens plus précis (féminin)."
+ },
+ {
+  "id": "7af9be43",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« Argus » avec majuscule est le géant aux cent yeux ; « argus » désigne un guide de cotes ou un oiseau."
+ },
+ {
+  "id": "afa84b22",
+  "reponse": "oui",
+  "justification": "« le koudou » : antilope africaine aux cornes spiralées."
+ },
+ {
+  "id": "291a0cbf",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« de notre ère » est une locution adjectivale, pas un nom ; le nom est « notre ère » ou « ère chrétienne »."
+ },
+ {
+  "id": "4dc6eb52",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« inhibiteur » : substance qui inhibe ; le paquebot se dit « paquebot »."
+ },
+ {
+  "id": "2ce62b0c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« brut » : non raffiné, sans transformation ; « grossier » est le sens vulgaire proche, mais « brut » ne désigne pas l'indécence. Relation : apparenté."
+ },
+ {
+  "id": "d7cdac5c",
+  "reponse": "oui",
+  "justification": "« un défaut de fabrication » : imperfection dans un objet."
+ },
+ {
+  "id": "44b03894",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« slick » : pneu lisse de course ; la glissance se dit « glissant » ou « onctuosité »."
+ },
+ {
+  "id": "2fa2cec9",
+  "reponse": "oui",
+  "justification": "« clé de voûte » : pierre centrale qui ferme l'arc ou la voûte."
+ },
+ {
+  "id": "07fb7731",
+  "reponse": "oui",
+  "justification": "« le football américain » : jeu à deux équipes de onze joueurs."
+ },
+ {
+  "id": "3caca83f",
+  "reponse": "oui",
+  "justification": "« l'impression du sceau dans la cire » : action de presser une marque sur une surface ; doute : « empreinte » plus courant."
+ },
+ {
+  "id": "f1e71ccf",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« frontière » : limite entre deux pays ; la part qu'on doit jouer se dit « rôle » ou « part »."
+ },
+ {
+  "id": "001c2a8b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« continuer » : poursuivre ; contenir ou réprimer se dit « refouler » ou « se retenir »."
+ },
+ {
+  "id": "a9bf74c7",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« histoire » : récit, passé ; l'article de presse se dit « article » ou « reportage », pas « histoire »."
+ },
+ {
+  "id": "46b3f816",
+  "reponse": "oui",
+  "justification": "« une dépression nerveuse » : état de tristesse et d'abattement."
+ },
+ {
+  "id": "478a8d2d",
+  "reponse": "oui",
+  "justification": "« un fax » : télécopieur ou document transmis par télécopie."
+ },
+ {
+  "id": "48553de0",
+  "reponse": "oui",
+  "justification": "« l'incertitude du résultat » : état de ce qui est douteux ou instable."
+ },
+ {
+  "id": "d7098480",
+  "reponse": "oui",
+  "justification": "« Florence » : ville de Caroline du Sud, même nom que la ville italienne ; doute : sens secondaire, peu connu."
+ },
+ {
+  "id": "7d46c5d0",
+  "reponse": "oui",
+  "justification": "« le golfe du Mexique » : bras de mer plus grand qu'une baie."
+ },
+ {
+  "id": "c7dd0f71",
+  "reponse": "oui",
+  "justification": "« un réverbère » : lampe d'éclairage de la rue sur un poteau."
+ },
+ {
+  "id": "42c90b1f",
+  "reponse": "oui",
+  "justification": "« croissance positive » : dans le sens qui indique l'augmentation."
+ },
+ {
+  "id": "e8c8fbfb",
+  "reponse": "oui",
+  "justification": "« un commerçant » : marchand qui possède ou gère un magasin."
+ },
+ {
+  "id": "b64796a7",
+  "reponse": "oui",
+  "justification": "« un milieu hostile, un milieu social » : environnement et influence qui entourent."
+ },
+ {
+  "id": "f6c74c17",
+  "reponse": "oui",
+  "justification": "« la racine carrée de 9 » : nombre qui élevé à une puissance donne le nombre."
+ },
+ {
+  "id": "01b23e30",
+  "reponse": "oui",
+  "justification": "« le sillon du disque » : rainure du disque microsillon."
+ },
+ {
+  "id": "63b56df2",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« maison » : bâtiment d'habitation ; l'établissement de soins se dit « maison de retraite », l'expression plus longue fait le travail. Relation : sens plus précis."
+ },
+ {
+  "id": "f1d7653a",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« câble » : corde épaisse, fil, télégramme ; l'unité nautique se dit « encablure »."
+ },
+ {
+  "id": "3a72c788",
+  "reponse": "oui",
+  "justification": "« attendez un instant » : durée très brève."
+ },
+ {
+  "id": "136fa5e4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« large » : étendu en largeur, ample ; « volumineux » est une autre notion, proche (jupe ample) ; doute."
+ },
+ {
+  "id": "c6062ec0",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« mettre » : placer ; « mettre à jour » ou « mettre au courant » est l'expression qui désigne l'actualisation."
+ },
+ {
+  "id": "88c11da2",
+  "reponse": "oui",
+  "justification": "« un Tchécoslovaque » : habitant de l'ancienne Tchécoslovaquie ; doute sur la forme en minuscules."
+ },
+ {
+  "id": "ed6ec13c",
+  "reponse": "oui",
+  "justification": "« un courant dissident » : qui s'écarte des croyances admises."
+ },
+ {
+  "id": "c5338b43",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« choix » : sélection, alternative ; la demande ou la sollicitation se dit « demande »."
+ },
+ {
+  "id": "c485280e",
+  "reponse": "oui",
+  "justification": "« les charges retenues contre lui » : accusation d'une faute ; doute : surtout au pluriel."
+ },
+ {
+  "id": "938e9d6d",
+  "reponse": "oui",
+  "justification": "« la décharge du navire » : opération de décharger un véhicule ou un navire."
+ },
+ {
+  "id": "f28315c2",
+  "reponse": "oui",
+  "justification": "« un creux dans le sol » : cavité creusée ; doute : « sizeable » n'est pas de rigueur."
+ },
+ {
+  "id": "31223706",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« assistance » : aide, public ; Service est un nom d'écrivain, sans lien avec « assistance »."
+ },
+ {
+  "id": "b819d38e",
+  "reponse": "oui",
+  "justification": "« laisser un blanc » : espace vide dans un texte."
+ },
+ {
+  "id": "26d51893",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« mars » : mois ; « Mars » : planète ou dieu ; la marche progressive se dit « marche »."
+ },
+ {
+  "id": "127cd83b",
+  "reponse": "oui",
+  "justification": "« un homme marié » : uni par le mariage."
+ },
+ {
+  "id": "d9ce6183",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« socket » : prise réseau (informatique) ou emboîture ; la cavité osseuse se dit « orbite » ou « cavité »."
+ },
+ {
+  "id": "4dc4c099",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« avancement » : promotion ou progression ; la hausse de prix se dit « hausse » ou « augmentation »."
+ },
+ {
+  "id": "9c07e3dd",
+  "reponse": "oui",
+  "justification": "« un conspirateur » : membre d'une conspiration."
+ },
+ {
+  "id": "f0b7a1bf",
+  "reponse": "oui",
+  "justification": "« une sanction sportive » : désavantage infligé pour une infraction aux règles ; doute : surtout général."
+ },
+ {
+  "id": "f207d71d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« trouble » : désordre dans les esprits ou l'ordre public ; le désordre matériel est « désordre ». Relation : cas plus particulier."
+ },
+ {
+  "id": "378b0a76",
+  "reponse": "oui",
+  "justification": "« éclairement » : flux lumineux reçu par unité de surface, en lux."
+ },
+ {
+  "id": "19e842fa",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« semestre » : période de six mois ; « term » est une période limitée en général, sens plus général dit « période »."
+ },
+ {
+  "id": "e3746146",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« rond » : cercle, forme ronde ; le parcours de golf se dit « parcours » ou « partie »."
+ },
+ {
+  "id": "ed63d045",
+  "reponse": "oui",
+  "justification": "« le milieu du segment » : point équidistant des extrémités."
+ },
+ {
+  "id": "91c3df31",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« tape » : coup léger ; l'échec complet se dit « fiasco » ou « bide »."
+ },
+ {
+  "id": "1b4ea10d",
+  "reponse": "oui",
+  "justification": "« le module d'un nombre complexe » : valeur absolue."
+ },
+ {
+  "id": "678e641b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« intérêt » : curiosité, avantage, rente ; la force de gravité se dit « poids »."
+ },
+ {
+  "id": "013419dd",
+  "reponse": "oui",
+  "justification": "« la révision d'un texte » : réécriture pour amélioration."
+ },
+ {
+  "id": "14ffc96c",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« cas instrumental » est un nom (cas grammatical) ; l'adjectif est « instrumental », pas l'expression."
+ },
+ {
+  "id": "0aeef61c",
+  "reponse": "oui",
+  "justification": "« le won » : monnaie coréenne, dont le won nord-coréen ; doute : sens plus général dit aussi sud-coréen."
+ },
+ {
+  "id": "bc7d5edf",
+  "reponse": "oui",
+  "justification": "« une clope » : cigarette, familier."
+ },
+ {
+  "id": "678b748b",
+  "reponse": "oui",
+  "justification": "« recourir à des artifices » : ruse pour tromper."
+ },
+ {
+  "id": "db6bede9",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« pièce » : pièce de monnaie en général ; la pièce américaine de dix dollars en or est un cas précis (« aigle »)."
+ },
+ {
+  "id": "2b70ec93",
+  "reponse": "oui",
+  "justification": "« la jusquiame noire » : plante vénéneuse fétide d'Europe."
+ },
+ {
+  "id": "a0d44638",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« pile » : tas, source d'énergie, côté d'une pièce ; l'habit de soirée se dit « habit » ou « queue-de-pie »."
+ },
+ {
+  "id": "94f3402b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« composer » : constituer, créer ; « consister en » ou « résider dans » pour le sens proposé."
+ },
+ {
+  "id": "7dde5447",
+  "reponse": "oui",
+  "justification": "« un limier » : chien de chasse à l'odorat très fin."
+ },
+ {
+  "id": "42653918",
+  "reponse": "oui",
+  "justification": "« un conclave de ministres » : réunion secrète ; emploi figuré, assemblée de cardinaux au sens propre ; doute."
+ }
+]

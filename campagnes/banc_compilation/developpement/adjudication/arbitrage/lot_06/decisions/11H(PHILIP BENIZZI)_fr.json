@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(PHILIP BENIZZI)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/bc1df206.json",
+    "empreinte": "bc44c3769ab54ecd00055a7ad15b01a562a74eb2a7c44d0bf7ed6a3e772ea6dd"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/bc1df206/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/bc1df206/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "deux référents : l'ordre (type ordre) et le groupe SERVANTS, relation lex:de de l'ordre vers le groupe",
+      "valeur_Y": "un référent : nom SERVANTS, type ordre",
+      "valeur_premiere": "un référent : nom SERVANTS, type ordre",
+      "decision": "un seul référent pour « l'ordre des Servants » (nom SERVANTS, type ordre)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« the Order of the Servites » : un seul nom d'institution, à majuscule"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Servants », « Servites » : le nom de l'ordre"
+        }
+      ],
+      "motif": "Les deux écritures disent que le saint est prieur général de l'ordre servite ; aucune n'ajoute de distincts. L'écriture retenue est celle du 5.13 (une figure, un référent) et de l'apposition du 3.7 (« the city of Thebes ») : un référent qui porte le nom et le type.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/bc1df206.json",
+  "regles_creees": []
+}

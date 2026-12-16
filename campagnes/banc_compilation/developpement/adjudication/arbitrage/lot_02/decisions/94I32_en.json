@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94I32",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/7fe66b24.json",
+    "empreinte": "0dd24bfda05886b18aca0e6421b56b3bc14b7098c753d9abcb879be77bf01589"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/7fe66b24/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/7fe66b24/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e6",
+      "valeur_X": "e6 distincts Telemachus/suitors : difference",
+      "valeur_Y": "e3 distincts Telemachus/suitors : non_distinctif",
+      "valeur_premiere": "distincts Telemachus/suitors : non_distinctif",
+      "decision": "La distinction de Télémaque et des prétendants est non_distinctif.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Penelope, Telemachus, and the suitors (Homer, Odyssey I-IV)",
+          "notation": "94I3"
+        }
+      ],
+      "motif": "Le parent coordonne Télémaque et les prétendants (coprésence de figures distinctes, 3.3) : il implique leur distinction, qui est donc non_distinctif (§ 6). Le point porte sur l'élément e6 de X, e3 de Y.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait un theme (sujet Télémaque, L1), la scène étant écartée par trois enfants (critère C1). X et Y s'accordent sur la scène (D2, co_agent, plus forte) : l'unité n'est pas venue par O-4 et l'accord ne contredit aucun texte explicite du guide (le 8.2 donne un argument, non une règle d'écriture) ; il n'est pas rouvert (O-9). C1 n'est donc pas appliqué ici."
+  },
+  "fiche_adjugee": "adjugees/7fe66b24.json"
+}

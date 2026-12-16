@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71U432",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u093.json",
+    "empreinte": "6100f45178fc0e8bbb3fee0528096e09cd0f963fe23726a2b768b7590bca98a7"
+  },
+  "fiches": {
+    "X": "paquets/u093/fiche_X.json",
+    "Y": "paquets/u093/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre Judith et Holopherne",
+      "valeur_Y": "pas de distincts entre Judith et Holopherne",
+      "valeur_premiere": "pas de distincts entre Judith et Holopherne (distincts entre la tête et Holopherne, et entre Judith et le peuple)",
+      "decision": "pas de distincts entre Judith et Holopherne",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Judith montre au peuple la tête d'Holopherne » : Holopherne n'est que le possesseur de la tête"
+        }
+      ],
+      "motif": "Le 5.8 écrit distincts entre deux référents que le libellé présente comme deux figures : termes d'une coprésence, possesseur et possédé, agent et patient, figure et compagnon. Judith et Holopherne ne sont liés par aucun de ces rapports : le patient de « montrer » est la tête. Le possesseur et le possédé (la tête, Holopherne) restent distincts.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u093.json",
+  "regles_creees": []
+}

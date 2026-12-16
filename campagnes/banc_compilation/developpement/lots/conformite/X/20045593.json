@@ -1,0 +1,28 @@
+{
+  "id": "20045593",
+  "notation": "33C3211",
+  "langue": "fr",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:rivalité_entre_femmes_pour_l_amour_d_un_homme, lex:lutte_pour_la_culotte, lex:andouille) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:rivalité_entre_femmes_pour_l_amour_d_un_homme",
+          "lex:lutte_pour_la_culotte",
+          "lex:andouille"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes (lex:rivalité_entre_femmes_pour_l_amour_d_un_homme, lex:lutte_pour_la_culotte, lex:andouille) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

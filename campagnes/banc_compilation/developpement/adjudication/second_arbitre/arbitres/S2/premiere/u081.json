@@ -1,0 +1,187 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "20045593",
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« andouille » : le seul terme coordonné que donnent les mots-clés (« pantalon » n'en est pas un) (3.2, critère 2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« rivalité entre hommes pour l'amour d'une femme; se disputer les faveurs d'une femme; 'Rivalità' (Ripa) » : trois désignations d'un même sujet",
+     "notation": "33C321"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "rivalité entre femmes",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« entre » : un nom d'action dont les participants sont des femmes, au moins deux"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une rivalité entre femmes pour l'amour d'un homme, ou une lutte pour la culotte, ou une « andouille » : trois noms du même sujet",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:rivalité",
+      "marque": "non_distinctif",
+      "mots": "rivalité"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:femme",
+      "marque": "non_distinctif",
+      "mots": "femmes"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "entre femmes"
+     },
+     {
+      "id": "e4",
+      "nature": "autre",
+      "description": "réciprocité : les femmes sont rivales les unes des autres",
+      "porte_sur": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "entre"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:amour_d_un_homme",
+      "marque": "difference",
+      "mots": "l'amour d'un homme"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:pour",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "pour"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:lutte",
+      "marque": "difference",
+      "mots": "lutte"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:culotte",
+      "marque": "difference",
+      "mots": "culotte"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:pour",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "pour"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDOUILLE",
+      "marque": "difference",
+      "mots": "andouille"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1",
+        "e2",
+        "e3",
+        "e4",
+        "e5",
+        "e6"
+       ],
+       [
+        "e7",
+        "e8",
+        "e9"
+       ],
+       [
+        "e10"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "ou([et([evenement(v(l), lutte), type(v(c), culotte), relation(v(l), pour, v(c))]), nom(v(a), ['ANDOUILLE'])])",
+    "ajout": "l'une des deux dernières désignations (la lutte pour la culotte, 'andouille'), non la rivalité réciproque",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité de la rivalité"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Trois désignations séparées par « ; » : D1 de synonymes par le critère 2 du 3.2 (« andouille »). Les termes sont des structures : disjonction de groupes (3.2). Réciprocité (3.5, L5). « pour » : but, concept (R-25), relation de l'événement (R-42). « l'amour d'un homme » : nom de sentiment, pas de D4 (R-39), dans le concept. 'andouille' : nom entre guillemets (5.3). Doutes : la culotte figurée (mot-clé « pantalon ») ; 'andouille' nom ou concept ; la forme plus forte."
+}

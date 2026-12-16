@@ -1,0 +1,84 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ebd167c2",
+    "notation": "44BB16511",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un cortège du couronnement, dont la souveraine est celle qu'on couronne",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "procession",
+            "sorte": "entite",
+            "type": "lex:procession"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "coronation",
+            "predicat": "lex:coronation"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "female ruler",
+            "sorte": "individu",
+            "type": "lex:female_ruler"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), procession), evenement(v(e2), coronation), relation(v(e1), of, v(e2)), type(v(e4), female_ruler), role(v(e2), patient, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une souveraine présente dans le cortège, sans être celle que l'on couronne",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« ceremonial procession, parade, pageant ~ installation of a ruler - BB - female ruler » : la souveraine est le souverain que l'on installe",
+          "notation": "44BB1651"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de construction : « - BB - » n'en fait pas (4.10). « female ruler » : un seul type, le français dit « souveraine » (5.2). « coronation procession » se décompose faute de source ; le complément nominal « coronation » est écrit par une relation lex:of sans mots (pratique de R-24). Le parent qualifié fixe la souveraine comme celle qu'on installe : rôle patient, non distinctif (§ 6). Aucune différence (deux parents)."
+}

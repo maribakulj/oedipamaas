@@ -1,0 +1,11 @@
+{
+  "id": "94462aa3",
+  "notation": "11H(PHILIP)",
+  "langue": "fr",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

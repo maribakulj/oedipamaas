@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "61e1918e",
+  "notation": "95B(HERO & LEANDER)3",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire d') Héro et Léandre - exploits majeurs",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)3 : nom entre parenthèses puis suffixe 3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Héro et Léandre",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander » : le parent est une histoire",
+     "notation": "95B(HERO & LEANDER)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les amours de Héro et de Léandre »",
+     "notation": "95B(HERO & LEANDER)2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les exploits majeurs de Héro et de Léandre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "HERO"
+      ],
+      "mots": "Héro"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LEANDRE"
+      ],
+      "mots": "Léandre"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "et"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:exploit",
+      "mots": "exploits"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": "lex:majeur",
+      "mots": "majeurs"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "exploits"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e2",
+      "mots": "exploits"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HERO']), nom(v(x2), ['LEANDRE']), distincts(v(x1), v(x2)), evenement(v(ev4), exploit), propriete(v(ev4), majeur), role(v(ev4), agent, v(x1)), role(v(ev4), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D1 (désignation d'épisode : le parent est une histoire). Le parent français (« Ino ») contredit l'anglais : je suis l'anglais, cohérent avec les sœurs. « exploits » : nom d'action, X agent ; ni D2 ni D4 (3.7). Clé de notation « HERO & LEANDER » impossible (schéma)."
+}

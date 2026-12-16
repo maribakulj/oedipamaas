@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5c7f3c7a",
+  "notation": "46C131614",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "46C13161",
+   "mots": "(saddlery)",
+   "description": "la sellerie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une selle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:saddle",
+      "marque": "difference",
+      "mots": "saddle"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), saddle)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur. Le parent « saddle and bridle » est une coordination que ses enfants reprennent séparément (la selle ici, les pièces de la bride ailleurs) : il n'implique pas la selle en particulier (R-32). Aucune sœur ne la contient : différence."
+}

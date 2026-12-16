@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "999aa721",
+  "notation": "31A32",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "hearing, listening",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« l'ouïe, entendre » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« hearing » et « listening » : les deux termes, non un seul (3.2)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking », « smell, smelling » : le sens et l'acte, deux termes",
+     "notation": "31A31"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "five senses",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the five senses » : l'ensemble connu des cinq sens, dont la notation est un membre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'ouïe ou l'écoute, qui est un des sens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:hearing",
+        "lex:listen"
+       ]
+      },
+      "marque": "difference",
+      "mots": "hearing, listening"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:sense",
+      "marque": "non_distinctif",
+      "mots": "senses"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x), hearing), type(v(x), listen)]), type(v(x), sense)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'image montre les cinq sens",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« one of the five senses » : la notation est un seul des cinq"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking (one of the five senses) » : chaque sœur est un autre sens",
+     "notation": "31A31"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 « , » : énumération (aucune source de synonymie). « listening » : gérondif, lemme à l'infinitif (R-16) ; « hearing » est ici le nom du sens. La glose « (one of the five senses) » dit ce qu'est le terme : un type de plus (sense) ; « five » est un D12, épithète de l'ensemble connu des cinq sens (pas de nombre) ; « one » est un pronom. Le sens vient du parent ; l'ouïe et l'écoute distinguent."
+}

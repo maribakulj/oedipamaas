@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "49H1",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/1bb9a343.json",
+  "empreinte": "c6409ab1e36b9533bf12dc0dff7f9f7ba12c3968f3e4016abc515d6ae1b85c55"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/1bb9a343/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/1bb9a343/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte individu",
+   "valeur_Y": "sorte concept",
+   "valeur_premiere": "sorte individu",
+   "decision": "sorte individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« sociology » : un nom seul, au singulier, sans marque de non-figuration"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). La sorte concept se donne à un référent que le libellé marque comme non figuré (R-25) ; « sociology » n'a aucune telle marque : un nom au singulier, sorte individu (5.13). La nature de discipline est un sens du mot, que le guide laisse ouvert.",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/1bb9a343.json",
+ "regles_creees": []
+}

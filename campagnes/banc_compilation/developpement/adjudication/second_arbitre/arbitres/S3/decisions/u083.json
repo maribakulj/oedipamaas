@@ -1,0 +1,72 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71K422",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u083.json",
+    "empreinte": "a685f16fbfffbc18ecfab6200bad89bb20d1c9574c51c13deb6ccd26e1b60644"
+  },
+  "fiches": {
+    "X": "paquets/u083/fiche_X.json",
+    "Y": "paquets/u083/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l2.phi",
+      "valeur_X": "lecture « épithète d'un ensemble » : une propriété lex:dix sur les tribus",
+      "valeur_Y": "aucun élément pour « dix »",
+      "valeur_premiere": "lecture l2 (épithète d'un ensemble) : aucun élément pour « dix » ; « dix tribus » nomme l'ensemble",
+      "decision": "aucun élément pour « dix » dans la lecture « épithète d'un ensemble » : le numéral nomme l'ensemble, sans nombre ni propriété",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les dix tribus sont emmenées en exil » : le numéral fait partie du nom de l'ensemble connu"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« ten » … « Northern Kingdom » : l'ensemble des dix tribus du royaume du Nord"
+        }
+      ],
+      "motif": "Le 4.6 dit de la précision epithete_d_un_ensemble : « Pas d'élément nombre ; dites-le dans le commentaire ». Une propriété lex:dix est un nombre déguisé : elle rend à la lecture ce que la précision lui retire, et elle la confond avec la lecture cardinalite_figuree. La lecture l2 n'écrit rien pour « dix ».",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« exil » : sorte etat",
+      "valeur_Y": "« exil » : sorte concept",
+      "valeur_premiere": "pas de référent « exil » : propriété lex:en_exil sur les tribus",
+      "decision": "point de sorte : le référent « exil », tel que les deux fiches l'écrivent (référent et relation lex:en, accord non rouvert), est de sorte individu",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« emmenées en exil » : « exil » au singulier, sans marque de non-figuré (ni aspect, ni contenu de parole, ni cause ou but)"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque du libellé, un référent au singulier est individu ; ni etat (sorte d'un événement en nr1, 5.6) ni concept. L'écriture en référent est l'accord des fiches : R-46 nomme cette unité (71K422) et ne la rouvre pas (O-10). Dépendance nommée : la sorte d'un nom d'état écrit comme référent (R-25 contre 5.6) est un point ouvert de la v2.2.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Point 2 (sorte de « exil ») : la lecture première écrivait une propriété lex:en_exil, sans référent ; la décision garde l'écriture en référent des deux fiches, que R-46 ne rouvre pas (O-10), et lui donne la sorte individu (R-25)."
+  },
+  "fiche_adjugee": "adjugees/u083.json",
+  "regles_creees": []
+}

@@ -1,0 +1,206 @@
+{
+ "hypotheses": "p vrai de conception ; deff = effet de plan (grappes : fiche/texte) ; X7.1 : deff observé ≈ 2 pour la spécificité (bootstrap par fiche contre binomial)",
+ "sensibilite": {
+  "S_vraie=0.98|puissance=0.8": {
+   "n_sens_corrects": 35,
+   "rejette_si_au_moins": 34,
+   "avec_deff_1.3": 46,
+   "avec_deff_1.5": 53
+  },
+  "S_vraie=0.98|puissance=0.9": {
+   "n_sens_corrects": 46,
+   "rejette_si_au_moins": 44,
+   "avec_deff_1.3": 60,
+   "avec_deff_1.5": 69
+  },
+  "S_vraie=0.95|puissance=0.8": {
+   "n_sens_corrects": 75,
+   "rejette_si_au_moins": 70,
+   "avec_deff_1.3": 98,
+   "avec_deff_1.5": 113
+  },
+  "S_vraie=0.95|puissance=0.9": {
+   "n_sens_corrects": 93,
+   "rejette_si_au_moins": 86,
+   "avec_deff_1.3": 121,
+   "avec_deff_1.5": 140
+  },
+  "S_vraie=0.92|puissance=0.8": {
+   "n_sens_corrects": 169,
+   "rejette_si_au_moins": 153,
+   "avec_deff_1.3": 220,
+   "avec_deff_1.5": 254
+  },
+  "S_vraie=0.92|puissance=0.9": {
+   "n_sens_corrects": 225,
+   "rejette_si_au_moins": 202,
+   "avec_deff_1.3": 293,
+   "avec_deff_1.5": 338
+  }
+ },
+ "specificite": {
+  "Sp_vraie=0.75|puissance=0.8": {
+   "n_appuis_errones": 30,
+   "avec_deff_2": 60
+  },
+  "Sp_vraie=0.75|puissance=0.9": {
+   "n_appuis_errones": 42,
+   "avec_deff_2": 84
+  },
+  "Sp_vraie=0.65|puissance=0.8": {
+   "n_appuis_errones": 90,
+   "avec_deff_2": 180
+  },
+  "Sp_vraie=0.65|puissance=0.9": {
+   "n_appuis_errones": 114,
+   "avec_deff_2": 228
+  },
+  "Sp_vraie=0.6|puissance=0.8": {
+   "n_appuis_errones": 199,
+   "avec_deff_2": 398
+  },
+  "Sp_vraie=0.6|puissance=0.9": {
+   "n_appuis_errones": 263,
+   "avec_deff_2": 526
+  }
+ },
+ "effectifs_totaux": {
+  "fr|prevalence=0.087|appuis_corrects_vises=60": {
+   "appuis_a_classer": 690,
+   "elements_(≈1,2 appui/élément)": 575,
+   "sens_distincts_corrects_(≈0,75/appui)": 45
+  },
+  "fr|prevalence=0.087|appuis_corrects_vises=100": {
+   "appuis_a_classer": 1150,
+   "elements_(≈1,2 appui/élément)": 958,
+   "sens_distincts_corrects_(≈0,75/appui)": 75
+  },
+  "fr|prevalence=0.087|appuis_corrects_vises=150": {
+   "appuis_a_classer": 1725,
+   "elements_(≈1,2 appui/élément)": 1437,
+   "sens_distincts_corrects_(≈0,75/appui)": 113
+  },
+  "en|prevalence=0.239|appuis_corrects_vises=60": {
+   "appuis_a_classer": 252,
+   "elements_(≈1,2 appui/élément)": 210,
+   "sens_distincts_corrects_(≈0,75/appui)": 45
+  },
+  "en|prevalence=0.239|appuis_corrects_vises=100": {
+   "appuis_a_classer": 419,
+   "elements_(≈1,2 appui/élément)": 349,
+   "sens_distincts_corrects_(≈0,75/appui)": 75
+  },
+  "en|prevalence=0.239|appuis_corrects_vises=150": {
+   "appuis_a_classer": 628,
+   "elements_(≈1,2 appui/élément)": 524,
+   "sens_distincts_corrects_(≈0,75/appui)": 113
+  },
+  "fr_population|prevalence=0.096|appuis_corrects_vises=60": {
+   "appuis_a_classer": 625,
+   "elements_(≈1,2 appui/élément)": 521,
+   "sens_distincts_corrects_(≈0,75/appui)": 45
+  },
+  "fr_population|prevalence=0.096|appuis_corrects_vises=100": {
+   "appuis_a_classer": 1042,
+   "elements_(≈1,2 appui/élément)": 869,
+   "sens_distincts_corrects_(≈0,75/appui)": 75
+  },
+  "fr_population|prevalence=0.096|appuis_corrects_vises=150": {
+   "appuis_a_classer": 1563,
+   "elements_(≈1,2 appui/élément)": 1303,
+   "sens_distincts_corrects_(≈0,75/appui)": 113
+  },
+  "en_population|prevalence=0.178|appuis_corrects_vises=60": {
+   "appuis_a_classer": 338,
+   "elements_(≈1,2 appui/élément)": 281,
+   "sens_distincts_corrects_(≈0,75/appui)": 45
+  },
+  "en_population|prevalence=0.178|appuis_corrects_vises=100": {
+   "appuis_a_classer": 562,
+   "elements_(≈1,2 appui/élément)": 469,
+   "sens_distincts_corrects_(≈0,75/appui)": 75
+  },
+  "en_population|prevalence=0.178|appuis_corrects_vises=150": {
+   "appuis_a_classer": 843,
+   "elements_(≈1,2 appui/élément)": 703,
+   "sens_distincts_corrects_(≈0,75/appui)": 113
+  }
+ },
+ "mcnemar": {
+  "n_sens=252|part_discordante=0.15": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.068
+  },
+  "n_sens=252|part_discordante=0.25": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.088
+  },
+  "n_sens=252|part_discordante=0.35": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.104
+  },
+  "n_sens=400|part_discordante=0.15": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.054
+  },
+  "n_sens=400|part_discordante=0.25": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.07
+  },
+  "n_sens=400|part_discordante=0.35": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.083
+  },
+  "n_sens=600|part_discordante=0.15": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.044
+  },
+  "n_sens=600|part_discordante=0.25": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.057
+  },
+  "n_sens=600|part_discordante=0.35": {
+   "ecart_detectable_(puissance 0,8, alpha 0,05 bilat.)": 0.068
+  }
+ },
+ "auc_hanley_mcneil": {
+  "AUC=0.75|n_pos=n_neg=100": {
+   "SE": 0.034,
+   "borne_inf_IC95": 0.683
+  },
+  "AUC=0.75|n_pos=n_neg=150": {
+   "SE": 0.028,
+   "borne_inf_IC95": 0.695
+  },
+  "AUC=0.75|n_pos=n_neg=250": {
+   "SE": 0.022,
+   "borne_inf_IC95": 0.707
+  },
+  "AUC=0.75|n_pos=n_neg=400": {
+   "SE": 0.017,
+   "borne_inf_IC95": 0.716
+  },
+  "AUC=0.8|n_pos=n_neg=100": {
+   "SE": 0.031,
+   "borne_inf_IC95": 0.739
+  },
+  "AUC=0.8|n_pos=n_neg=150": {
+   "SE": 0.026,
+   "borne_inf_IC95": 0.75
+  },
+  "AUC=0.8|n_pos=n_neg=250": {
+   "SE": 0.02,
+   "borne_inf_IC95": 0.761
+  },
+  "AUC=0.8|n_pos=n_neg=400": {
+   "SE": 0.016,
+   "borne_inf_IC95": 0.769
+  }
+ },
+ "kappa_simulation_accord_brut_0.88_marge_oui_0.40": {
+  "n=150": {
+   "kappa_moyen": 0.75,
+   "demi_largeur_IC95": 0.107
+  },
+  "n=250": {
+   "kappa_moyen": 0.752,
+   "demi_largeur_IC95": 0.083
+  },
+  "n=400": {
+   "kappa_moyen": 0.753,
+   "demi_largeur_IC95": 0.065
+  }
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f9e09bee",
+  "notation": "11H(GEORGE)66",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Georges est déchiré avec des onglets de fer",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(GEORGE)66 : nom entre parenthèses + suffixe 66 ; le libellé nomme « St Georges »"
+    },
+    {
+     "source": "parent",
+     "citation": "« martyre, souffrance, malheurs, mort de St Georges » : même personne",
+     "notation": "11H(GEORGE)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "St Georges est déchiré avec des onglets de fer",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » entre la figure et un objet (« onglets de fer ») ; second participant objet, donc pas de D2 (3.5)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » est rattaché au participe : rôle d'instrument ; le guide (2.1 D3, 3.5) reste hésitant"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(GEORGE)6",
+   "mots": "martyre, souffrance, malheurs, mort",
+   "description": "la rubrique du martyre et des souffrances ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Georges est déchiré (patient) avec des onglets de fer (instrument)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "GEORGE",
+       "GEORGES"
+      ],
+      "mots": "Georges"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:déchirer",
+      "mots": "déchiré"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "St Georges est déchiré"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:onglet",
+      "mots": "onglets"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "instrument",
+      "participant": "e5",
+      "mots": "avec"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:fer",
+      "mots": "fer"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e7",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['GEORGE', 'GEORGES']), type(v(e1), saint), evenement(v(e3), 'déchirer'), role(v(e3), patient, v(e1)), type(v(e5), onglet), role(v(e3), instrument, v(e5)), type(v(e7), fer), relation(v(e5), de, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 relevé (« avec » + objet, 3.5 renvoie à 3.6) mais Φ écrit l'instrument comme rôle (le langage l'a), non comme relation lex:avec : le guide dit relation pour D3 (3.6), rôle instrument est plus exact ici. Doute : « avec » régi par le participe ? Le passif sans agent nommé : pas d'agent dans Φ. « onglets de fer » : chose et matière, relation lex:de."
+}

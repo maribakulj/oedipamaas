@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(FRANCIS)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/6efe058e.json",
+  "empreinte": "13b9bdee65874bb1e877c71e2546e8a19ed9a49cb38dd0b4fb39669a2d9a2fd5"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/6efe058e/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/6efe058e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent entite de types composés lex:order_of_friars_minor | lex:franciscan, sans nom",
+   "valeur_Y": "deux référents : un ordre (individu, type lex:order) et le groupe FRIARS MINOR / FRANCISCANS (nom), reliés par lex:of",
+   "valeur_premiere": "un référent entite : nom FRIARS MINOR / FRANCISCANS, type lex:order",
+   "decision": "un seul référent, nom de groupe FRIARS MINOR (variante FRANCISCANS), avec le type lex:order",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« fondateur de l'ordre des Mineurs, ou Franciscains » : « Mineurs » et « Franciscains » à majuscule, « ordre » en minuscule"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Franciscans » / « Franciscains » : le groupe nommé"
+    }
+   ],
+   "motif": "3.7 : une apposition (« the city of Thebes ») fait un seul référent ; « ordre » et « Mineurs » désignent le même groupe, ce qui exclut deux référents (Y). 5.3 : un groupe écrit avec majuscule dans les deux langues, sans article indéfini, est un nom (clés FRIARS MINOR, FRANCISCANS), non un type (X) ; 5.2 : aucune source ne montre un type composé.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/6efe058e.json",
+ "regles_creees": []
+}

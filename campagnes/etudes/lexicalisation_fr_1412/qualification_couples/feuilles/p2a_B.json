@@ -1,0 +1,4850 @@
+{
+ "titre": "Feuille d'annotation lexicale, jugement 2a : le mot anglais et le mot français",
+ "question": "« Le mot anglais proposé est-il une traduction correcte d'un sens du mot français ? »",
+ "regles": [
+  "oui : un bon dictionnaire bilingue donnerait ce mot anglais comme équivalent du mot français, pour au moins un sens du mot français.",
+  "non : le mot anglais n'est pas un équivalent (trop général, trop précis, apparenté seulement, sans rapport, ou mal formé). Donne un motif.",
+  "indecidable : tu ne peux pas trancher après réflexion.",
+  "L'indication jointe, quand il y en a, n'est qu'une aide : elle peut être fausse ou incomplète."
+ ],
+ "motifs_si_non": {
+  "sans_rapport": "le mot anglais n'a aucun rapport de sens avec le mot français",
+  "sens_voisin": "le mot anglais est trop général, trop précis ou seulement apparenté",
+  "autre_categorie": "le mot anglais traduit un mot français d'une autre catégorie grammaticale",
+  "forme_fautive": "le mot anglais n'est pas un mot anglais ou est mal formé",
+  "autre": "autre (préciser)"
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, reponse, motif (seulement si reponse vaut non), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "oui | non | indecidable",
+   "motif": "un des codes de motifs_si_non ; absent si la réponse n'est pas non",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "oui",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "non",
+    "motif": "sans_rapport",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "dded8481",
+   "mot": "fretin",
+   "categorie": "nom",
+   "traduction": "small fry",
+   "indication_jointe_a_la_traduction": "chose peu importante"
+  },
+  {
+   "id": "f1118c12",
+   "mot": "montagne",
+   "categorie": "nom",
+   "traduction": "highlands",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b142a2c8",
+   "mot": "fissure",
+   "categorie": "nom",
+   "traduction": "fissure",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a31aac12",
+   "mot": "balançoire à bascule",
+   "categorie": "nom",
+   "traduction": "seesaw",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "245cab39",
+   "mot": "stupéfaction",
+   "categorie": "nom",
+   "traduction": "awe",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "012a5b9a",
+   "mot": "pêche",
+   "categorie": "nom",
+   "traduction": "Fish",
+   "indication_jointe_a_la_traduction": "Jeu de cartes"
+  },
+  {
+   "id": "131dcafe",
+   "mot": "basse",
+   "categorie": "nom",
+   "traduction": "bass",
+   "indication_jointe_a_la_traduction": "Guitare basse | Voix propre à chanter la partie de basse"
+  },
+  {
+   "id": "a86ab9f4",
+   "mot": "gazole",
+   "categorie": "nom",
+   "traduction": "diesel",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f7e8016f",
+   "mot": "mallette",
+   "categorie": "nom",
+   "traduction": "briefcase",
+   "indication_jointe_a_la_traduction": "Petite malle."
+  },
+  {
+   "id": "fc921897",
+   "mot": "curry",
+   "categorie": "nom",
+   "traduction": "curry",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "09886ab1",
+   "mot": "taux",
+   "categorie": "nom",
+   "traduction": "rate",
+   "indication_jointe_a_la_traduction": "loyer de l’argent | somme à laquelle une personne est taxée | taux d’intérêt déterminé par le marché"
+  },
+  {
+   "id": "8834a29e",
+   "mot": "permis",
+   "categorie": "nom",
+   "traduction": "dispensation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "15fddf55",
+   "mot": "bitume",
+   "categorie": "nom",
+   "traduction": "asphalt",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "587dbbc8",
+   "mot": "lutte",
+   "categorie": "nom",
+   "traduction": "struggle",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Guerre ; dispute ; controverse ; conflit."
+  },
+  {
+   "id": "1dfbec82",
+   "mot": "stratification",
+   "categorie": "nom",
+   "traduction": "stratification",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "98180162",
+   "mot": "chambranle",
+   "categorie": "nom",
+   "traduction": "frame",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "697f2aa6",
+   "mot": "heures supplémentaires",
+   "categorie": "nom",
+   "traduction": "overtime",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d2b29637",
+   "mot": "sous-vêtement",
+   "categorie": "nom",
+   "traduction": "pants",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e2a3ee1d",
+   "mot": "colophane",
+   "categorie": "nom",
+   "traduction": "rosin",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "80123015",
+   "mot": "nid",
+   "categorie": "nom",
+   "traduction": "nest",
+   "indication_jointe_a_la_traduction": "abri d’autre animal | abri d’oiseau | abri, cachette | endroit confortable"
+  },
+  {
+   "id": "e2a30f0f",
+   "mot": "alambic",
+   "categorie": "nom",
+   "traduction": "still",
+   "indication_jointe_a_la_traduction": "Appareil qui sert à distiller."
+  },
+  {
+   "id": "33d783c7",
+   "mot": "dessus-de-lit",
+   "categorie": "nom",
+   "traduction": "bedcover",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "86f9900c",
+   "mot": "ensorceleur",
+   "categorie": "nom",
+   "traduction": "sorceress",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "55c70fbc",
+   "mot": "utilité",
+   "categorie": "nom",
+   "traduction": "instrumentality",
+   "indication_jointe_a_la_traduction": "Caractére de ce qui est utile"
+  },
+  {
+   "id": "cff80af2",
+   "mot": "pouls",
+   "categorie": "nom",
+   "traduction": "beat",
+   "indication_jointe_a_la_traduction": "Battement des artères..."
+  },
+  {
+   "id": "5e4cf9f5",
+   "mot": "envoi",
+   "categorie": "nom",
+   "traduction": "package",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ddf6092c",
+   "mot": "assaut",
+   "categorie": "nom",
+   "traduction": "assault",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7ecbe411",
+   "mot": "flibustier",
+   "categorie": "nom",
+   "traduction": "freebooter",
+   "indication_jointe_a_la_traduction": "Membre d’une association de pirates qui, aux XVIIe et XVIIIe siècles, couraient les mers d’Amérique."
+  },
+  {
+   "id": "95ed9631",
+   "mot": "crawl",
+   "categorie": "nom",
+   "traduction": "front crawl",
+   "indication_jointe_a_la_traduction": "(Natation)"
+  },
+  {
+   "id": "722ee7af",
+   "mot": "opprobre",
+   "categorie": "nom",
+   "traduction": "shame",
+   "indication_jointe_a_la_traduction": "Très grande honte publique, déshonneur."
+  },
+  {
+   "id": "8d75a287",
+   "mot": "tricherie",
+   "categorie": "nom",
+   "traduction": "deceit",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "21e7ae3e",
+   "mot": "cuneus",
+   "categorie": "nom",
+   "traduction": "cuneus",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9bb644ed",
+   "mot": "bienveillance",
+   "categorie": "nom",
+   "traduction": "kindheartedness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "12fdb073",
+   "mot": "jusquiame",
+   "categorie": "nom",
+   "traduction": "henbane",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f7522ee6",
+   "mot": "junior",
+   "categorie": "nom",
+   "traduction": "junior",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bcfce1e8",
+   "mot": "arrestation",
+   "categorie": "nom",
+   "traduction": "arrest",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d9c0997a",
+   "mot": "transmission",
+   "categorie": "nom",
+   "traduction": "transmission",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6cc7cf16",
+   "mot": "ordonnance",
+   "categorie": "nom",
+   "traduction": "order",
+   "indication_jointe_a_la_traduction": "Disposition des choses selon l’ordre, la convenance. | Prescription d’un médecin. | Prescription, règlement fait par une ou plusieurs personnes qui ont droit et pouvoir de le faire."
+  },
+  {
+   "id": "3a631a47",
+   "mot": "choix",
+   "categorie": "nom",
+   "traduction": "call",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ccf84f51",
+   "mot": "avril",
+   "categorie": "nom",
+   "traduction": "April",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7493dff1",
+   "mot": "bogue",
+   "categorie": "nom",
+   "traduction": "bug",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "79492eda",
+   "mot": "rade",
+   "categorie": "nom",
+   "traduction": "dive",
+   "indication_jointe_a_la_traduction": "voir bar"
+  },
+  {
+   "id": "f3642aee",
+   "mot": "cercueil",
+   "categorie": "nom",
+   "traduction": "casket",
+   "indication_jointe_a_la_traduction": "Caisse destinée à un défunt"
+  },
+  {
+   "id": "f9349337",
+   "mot": "spire",
+   "categorie": "nom",
+   "traduction": "turn",
+   "indication_jointe_a_la_traduction": "Un seul tour d'un circuit"
+  },
+  {
+   "id": "cabea50a",
+   "mot": "boléro",
+   "categorie": "nom",
+   "traduction": "bolero",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "56e1affe",
+   "mot": "Anglais",
+   "categorie": "nom",
+   "traduction": "Englishwoman",
+   "indication_jointe_a_la_traduction": "Habitant de l’Angleterre"
+  },
+  {
+   "id": "23e26735",
+   "mot": "localité",
+   "categorie": "nom",
+   "traduction": "abode",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d2d3f69c",
+   "mot": "unité",
+   "categorie": "nom",
+   "traduction": "unit",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "44a9214a",
+   "mot": "lutin",
+   "categorie": "nom",
+   "traduction": "fairy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2cbf96bd",
+   "mot": "commerçant",
+   "categorie": "nom",
+   "traduction": "tradesman",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c46f9da1",
+   "mot": "Mr.",
+   "categorie": "nom",
+   "traduction": "Mr.",
+   "indication_jointe_a_la_traduction": "Titre d’un anglophone"
+  },
+  {
+   "id": "2d5c03b3",
+   "mot": "lieu",
+   "categorie": "nom",
+   "traduction": "field",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "046b77a5",
+   "mot": "nouvelle lune",
+   "categorie": "nom",
+   "traduction": "new moon",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e52d3d10",
+   "mot": "sommation",
+   "categorie": "nom",
+   "traduction": "warning",
+   "indication_jointe_a_la_traduction": "Action de sommer, de mettre en demeure."
+  },
+  {
+   "id": "7813a6fb",
+   "mot": "faucon",
+   "categorie": "nom",
+   "traduction": "falcon",
+   "indication_jointe_a_la_traduction": "Oiseau du genre Falco"
+  },
+  {
+   "id": "ca2a07db",
+   "mot": "abrogation",
+   "categorie": "nom",
+   "traduction": "cancellation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6f6b7657",
+   "mot": "coupe",
+   "categorie": "nom",
+   "traduction": "cut",
+   "indication_jointe_a_la_traduction": "Action de couper"
+  },
+  {
+   "id": "fe12317b",
+   "mot": "matériel",
+   "categorie": "nom",
+   "traduction": "material",
+   "indication_jointe_a_la_traduction": "Ensemble des objets de toute nature qui sont employés à quelque service public"
+  },
+  {
+   "id": "dfd9e193",
+   "mot": "papillon",
+   "categorie": "nom",
+   "traduction": "butterfly valve",
+   "indication_jointe_a_la_traduction": "Volet orientable servant de vanne / valve"
+  },
+  {
+   "id": "c1c88a2a",
+   "mot": "culte",
+   "categorie": "nom",
+   "traduction": "cult",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9f18ca5f",
+   "mot": "bassine",
+   "categorie": "nom",
+   "traduction": "dishpan",
+   "indication_jointe_a_la_traduction": "Récipient en métal ou plus communément en plastique utilisé en général pour y mettre de l’eau"
+  },
+  {
+   "id": "423eeeaf",
+   "mot": "collège",
+   "categorie": "nom",
+   "traduction": "high school",
+   "indication_jointe_a_la_traduction": "Établissement d’enseignement secondaire du premier cycle"
+  },
+  {
+   "id": "fbcaaa62",
+   "mot": "rédacteur en chef",
+   "categorie": "nom",
+   "traduction": "editor in chief",
+   "indication_jointe_a_la_traduction": "Responsable de la rédaction"
+  },
+  {
+   "id": "a23a397d",
+   "mot": "timon",
+   "categorie": "nom",
+   "traduction": "pole",
+   "indication_jointe_a_la_traduction": "Pièce d’attelage"
+  },
+  {
+   "id": "1361ce46",
+   "mot": "quarantaine",
+   "categorie": "nom",
+   "traduction": "quarantine",
+   "indication_jointe_a_la_traduction": "Isolement durant une certaine période"
+  },
+  {
+   "id": "72b90a14",
+   "mot": "ascétisme",
+   "categorie": "nom",
+   "traduction": "asceticism",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3e37887d",
+   "mot": "origine",
+   "categorie": "nom",
+   "traduction": "origin",
+   "indication_jointe_a_la_traduction": "(Mathématiques) En géométrie, singularité d’un espace repéré correspondant à l’intersection des axes. | Commencement. | Milieu de naissance ; lieu ou condition de création. | Point de départ ; première cause."
+  },
+  {
+   "id": "beaa678f",
+   "mot": "platine",
+   "categorie": "nom",
+   "traduction": "platter",
+   "indication_jointe_a_la_traduction": "Pièce plate dans divers appareils ou instruments."
+  },
+  {
+   "id": "f47b2ac5",
+   "mot": "dinde",
+   "categorie": "nom",
+   "traduction": "turkey",
+   "indication_jointe_a_la_traduction": "Femelle du dindon | Viande"
+  },
+  {
+   "id": "5f425f28",
+   "mot": "bourgeon",
+   "categorie": "nom",
+   "traduction": "acne",
+   "indication_jointe_a_la_traduction": "Bouton d’acnée"
+  },
+  {
+   "id": "7b7e1e12",
+   "mot": "interdiction",
+   "categorie": "nom",
+   "traduction": "prohibition",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "029b13af",
+   "mot": "teneur",
+   "categorie": "nom",
+   "traduction": "tenor",
+   "indication_jointe_a_la_traduction": "(Musique) Note sur laquelle on chante un psaume. Voix en valeurs longues considérée comme partie principale au Moyen-Age. | Ce qui est contenu mot à mot dans un écrit, son texte littéral."
+  },
+  {
+   "id": "8863cf80",
+   "mot": "solive",
+   "categorie": "nom",
+   "traduction": "beam",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "34d5c877",
+   "mot": "glacière",
+   "categorie": "nom",
+   "traduction": "cooler",
+   "indication_jointe_a_la_traduction": "Récipient portatif"
+  },
+  {
+   "id": "c0e134f5",
+   "mot": "boudoir",
+   "categorie": "nom",
+   "traduction": "ladyfinger",
+   "indication_jointe_a_la_traduction": "Biscuit sec"
+  },
+  {
+   "id": "991da2e9",
+   "mot": "ennui",
+   "categorie": "nom",
+   "traduction": "lassitude",
+   "indication_jointe_a_la_traduction": "Lassitude, langueur temporaire"
+  },
+  {
+   "id": "dbe3e340",
+   "mot": "glissade",
+   "categorie": "nom",
+   "traduction": "slip",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fb740575",
+   "mot": "adorateur",
+   "categorie": "nom",
+   "traduction": "worshipper",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "98e81e96",
+   "mot": "sorcellerie",
+   "categorie": "nom",
+   "traduction": "sorcery",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "62ececc6",
+   "mot": "consommation",
+   "categorie": "nom",
+   "traduction": "drink",
+   "indication_jointe_a_la_traduction": "Ce que l’on a bu"
+  },
+  {
+   "id": "ef2bfff0",
+   "mot": "bois",
+   "categorie": "nom",
+   "traduction": "timberland",
+   "indication_jointe_a_la_traduction": "Ensemble d’arbres assez proches"
+  },
+  {
+   "id": "8a61bcd6",
+   "mot": "militaire",
+   "categorie": "nom",
+   "traduction": "military",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0a738f27",
+   "mot": "couverture",
+   "categorie": "nom",
+   "traduction": "cover",
+   "indication_jointe_a_la_traduction": "Fausse identité | Moyens militaires servant à se protéger | Partie extérieure d’un livre | Première page d’un ouvrage imprimé"
+  },
+  {
+   "id": "1e550a82",
+   "mot": "Angle",
+   "categorie": "nom",
+   "traduction": "Angle",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f296be36",
+   "mot": "dominion",
+   "categorie": "nom",
+   "traduction": "dominion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2c15fec2",
+   "mot": "langue",
+   "categorie": "nom",
+   "traduction": "tongue",
+   "indication_jointe_a_la_traduction": "(Anatomie) Organe musculaire charnu et mobile, situé à l’intérieur de la bouche | (Linguistique) Système d’expression orale ou écrite | (Par analogie) Chose qui a une forme longue, étroite et peu épaisse"
+  },
+  {
+   "id": "98e14b33",
+   "mot": "physique",
+   "categorie": "nom",
+   "traduction": "physique",
+   "indication_jointe_a_la_traduction": "aspect"
+  },
+  {
+   "id": "348a9cb3",
+   "mot": "emplette",
+   "categorie": "nom",
+   "traduction": "buy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4bf42668",
+   "mot": "chapeau melon",
+   "categorie": "nom",
+   "traduction": "derby",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "77484e78",
+   "mot": "dinghy",
+   "categorie": "nom",
+   "traduction": "dinghy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c5404ee2",
+   "mot": "reproduction",
+   "categorie": "nom",
+   "traduction": "reproduction",
+   "indication_jointe_a_la_traduction": "action perpétuant l’espèce"
+  },
+  {
+   "id": "92987807",
+   "mot": "bassine",
+   "categorie": "nom",
+   "traduction": "tub",
+   "indication_jointe_a_la_traduction": "Ce que contient ce récipient. | Sorte de bassin en métal, large et profond"
+  },
+  {
+   "id": "8cc36a07",
+   "mot": "rutabaga",
+   "categorie": "nom",
+   "traduction": "swede",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "57b024b4",
+   "mot": "geste",
+   "categorie": "nom",
+   "traduction": "deed",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0e36fbd7",
+   "mot": "augure",
+   "categorie": "nom",
+   "traduction": "augur",
+   "indication_jointe_a_la_traduction": "(Antiquité) Prêtre dont la charge était d’observer le vol des oiseaux, afin d’en tirer des présages pour la conduite des affaires publiques."
+  },
+  {
+   "id": "83325c26",
+   "mot": "couverture",
+   "categorie": "nom",
+   "traduction": "blanket",
+   "indication_jointe_a_la_traduction": "Grande pièce d’étoffe épaisse"
+  },
+  {
+   "id": "9701d57d",
+   "mot": "dixième",
+   "categorie": "nom",
+   "traduction": "tenth",
+   "indication_jointe_a_la_traduction": "Fraction | Ordinal"
+  },
+  {
+   "id": "93104e70",
+   "mot": "Tchécoslovaque / tchécoslovaque",
+   "categorie": "nom",
+   "traduction": "Czechoslovak",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b9a30bce",
+   "mot": "proportion",
+   "categorie": "nom",
+   "traduction": "proportion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "15fe5cac",
+   "mot": "octogone",
+   "categorie": "nom",
+   "traduction": "octagon",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a01ce222",
+   "mot": "enculé",
+   "categorie": "nom",
+   "traduction": "bugger",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c1ce0f75",
+   "mot": "exemple",
+   "categorie": "nom",
+   "traduction": "sample",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8190ba79",
+   "mot": "pile",
+   "categorie": "nom",
+   "traduction": "tails",
+   "indication_jointe_a_la_traduction": "Côté d’une pièce de monnaie opposée au côté face"
+  },
+  {
+   "id": "af3d5471",
+   "mot": "bal",
+   "categorie": "nom",
+   "traduction": "ball",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7899a3fa",
+   "mot": "canon",
+   "categorie": "nom",
+   "traduction": "round",
+   "indication_jointe_a_la_traduction": "polyphonie d’un thème se superposant à lui-même tout en étant décalé dans le temps"
+  },
+  {
+   "id": "91d37728",
+   "mot": "directeur",
+   "categorie": "nom",
+   "traduction": "administrator",
+   "indication_jointe_a_la_traduction": "Personne qui dirige un établissement, un service"
+  },
+  {
+   "id": "7c248555",
+   "mot": "atmosphère",
+   "categorie": "nom",
+   "traduction": "air",
+   "indication_jointe_a_la_traduction": "Ambiance"
+  },
+  {
+   "id": "114943b1",
+   "mot": "défaut",
+   "categorie": "nom",
+   "traduction": "fault",
+   "indication_jointe_a_la_traduction": "(En particulier) Ce qui n’est pas conforme aux règles de l’art | Imperfection morale"
+  },
+  {
+   "id": "161bc5d4",
+   "mot": "prestation",
+   "categorie": "nom",
+   "traduction": "service",
+   "indication_jointe_a_la_traduction": "(En particulier) Service fourni. | Action de prêter, de fournir."
+  },
+  {
+   "id": "a16a2637",
+   "mot": "variance",
+   "categorie": "nom",
+   "traduction": "variance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fb85caf3",
+   "mot": "étrille",
+   "categorie": "nom",
+   "traduction": "currycomb",
+   "indication_jointe_a_la_traduction": "brosse"
+  },
+  {
+   "id": "c53e6feb",
+   "mot": "cap",
+   "categorie": "nom",
+   "traduction": "cap",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d8134cdd",
+   "mot": "local",
+   "categorie": "nom",
+   "traduction": "premises",
+   "indication_jointe_a_la_traduction": "Ensemble regroupant une propriété ou une surface cadastrale. | Lieu, bâtiment à destination de commerce ou d’industrie."
+  },
+  {
+   "id": "a771eac5",
+   "mot": "accommodation",
+   "categorie": "nom",
+   "traduction": "acclimatization",
+   "indication_jointe_a_la_traduction": "Adaptation à un milieu de vie"
+  },
+  {
+   "id": "ddd3695e",
+   "mot": "pognon",
+   "categorie": "nom",
+   "traduction": "dough",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2d8b00b9",
+   "mot": "bel",
+   "categorie": "nom",
+   "traduction": "bel",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8f5ad17e",
+   "mot": "gaule",
+   "categorie": "nom",
+   "traduction": "stave",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9b3b4073",
+   "mot": "ab",
+   "categorie": "nom",
+   "traduction": "ab",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ad655fb7",
+   "mot": "marche",
+   "categorie": "nom",
+   "traduction": "march",
+   "indication_jointe_a_la_traduction": "Ensemble de pas | Manifestation | Musique"
+  },
+  {
+   "id": "66cc4ebb",
+   "mot": "tribut",
+   "categorie": "nom",
+   "traduction": "cost",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a1a68d5d",
+   "mot": "houille",
+   "categorie": "nom",
+   "traduction": "hard coal",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4fee1d5e",
+   "mot": "matériel",
+   "categorie": "nom",
+   "traduction": "hardware",
+   "indication_jointe_a_la_traduction": "Ensemble des éléments physiques employés pour le traitement des données, par opposition au logiciel"
+  },
+  {
+   "id": "44e1015c",
+   "mot": "silo",
+   "categorie": "nom",
+   "traduction": "silo",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "98ae6ce5",
+   "mot": "pride",
+   "categorie": "nom",
+   "traduction": "Pride",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4e8e3299",
+   "mot": "crosse",
+   "categorie": "nom",
+   "traduction": "trail",
+   "indication_jointe_a_la_traduction": "Partie d’une arme de poing"
+  },
+  {
+   "id": "b80f4c00",
+   "mot": "intention",
+   "categorie": "nom",
+   "traduction": "plan",
+   "indication_jointe_a_la_traduction": "Volonté"
+  },
+  {
+   "id": "f4adfeb3",
+   "mot": "manche",
+   "categorie": "nom",
+   "traduction": "set",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6772c374",
+   "mot": "contretemps",
+   "categorie": "nom",
+   "traduction": "contretemps",
+   "indication_jointe_a_la_traduction": "Accident inopiné qui nuit au succès d’une affaire"
+  },
+  {
+   "id": "de08384f",
+   "mot": "bunker",
+   "categorie": "nom",
+   "traduction": "bunker",
+   "indication_jointe_a_la_traduction": "(Golf) Fosse de sable artificielle | (Militaire) casemate"
+  },
+  {
+   "id": "3733f930",
+   "mot": "indulgence",
+   "categorie": "nom",
+   "traduction": "mercy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "77a7e6e6",
+   "mot": "pompe",
+   "categorie": "nom",
+   "traduction": "press-up",
+   "indication_jointe_a_la_traduction": "En musculation"
+  },
+  {
+   "id": "c91a68f7",
+   "mot": "exploration",
+   "categorie": "nom",
+   "traduction": "exploration",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bec997c6",
+   "mot": "cuisinière",
+   "categorie": "nom",
+   "traduction": "cook",
+   "indication_jointe_a_la_traduction": "Celle qui cuisine"
+  },
+  {
+   "id": "3814d603",
+   "mot": "malchance",
+   "categorie": "nom",
+   "traduction": "adversity",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "10f13b34",
+   "mot": "valet",
+   "categorie": "nom",
+   "traduction": "knave",
+   "indication_jointe_a_la_traduction": "Carte"
+  },
+  {
+   "id": "0ec837f4",
+   "mot": "mécène",
+   "categorie": "nom",
+   "traduction": "patron",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "47063e1d",
+   "mot": "opposé",
+   "categorie": "nom",
+   "traduction": "opposite",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4a8b4b42",
+   "mot": "suçon",
+   "categorie": "nom",
+   "traduction": "love bite",
+   "indication_jointe_a_la_traduction": "marque sur la peau"
+  },
+  {
+   "id": "c24d7fa9",
+   "mot": "affrontement",
+   "categorie": "nom",
+   "traduction": "clash",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9507b6d8",
+   "mot": "cercle",
+   "categorie": "nom",
+   "traduction": "round",
+   "indication_jointe_a_la_traduction": "(Géométrie) Dans un plan euclidien, lieu de tous les points équidistants d’un point donné."
+  },
+  {
+   "id": "d10b8242",
+   "mot": "statut",
+   "categorie": "nom",
+   "traduction": "article",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e0d9b59f",
+   "mot": "chercheuse",
+   "categorie": "nom",
+   "traduction": "searcher",
+   "indication_jointe_a_la_traduction": "Femme qui cherche"
+  },
+  {
+   "id": "a3c9b015",
+   "mot": "échantillonnage",
+   "categorie": "nom",
+   "traduction": "sampling",
+   "indication_jointe_a_la_traduction": "Action d’échantillonner"
+  },
+  {
+   "id": "730da7e0",
+   "mot": "vulcain",
+   "categorie": "nom",
+   "traduction": "red admiral",
+   "indication_jointe_a_la_traduction": "Papillon"
+  },
+  {
+   "id": "a63197aa",
+   "mot": "artiste",
+   "categorie": "nom",
+   "traduction": "entertainer",
+   "indication_jointe_a_la_traduction": "Personne qui crée de l’art"
+  },
+  {
+   "id": "eac1a534",
+   "mot": "sursaut",
+   "categorie": "nom",
+   "traduction": "spike",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "26498a0c",
+   "mot": "jaguar",
+   "categorie": "nom",
+   "traduction": "jaguar",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9cbc4707",
+   "mot": "won",
+   "categorie": "nom",
+   "traduction": "won",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2a152dea",
+   "mot": "éventail",
+   "categorie": "nom",
+   "traduction": "fan",
+   "indication_jointe_a_la_traduction": "Instrument pour s’éventer"
+  },
+  {
+   "id": "3233f6e7",
+   "mot": "coup",
+   "categorie": "nom",
+   "traduction": "gunshot",
+   "indication_jointe_a_la_traduction": "Décharge et bruit que font les armes à feu lorsqu’on les tire."
+  },
+  {
+   "id": "9525ae02",
+   "mot": "plume",
+   "categorie": "nom",
+   "traduction": "plume",
+   "indication_jointe_a_la_traduction": "Plume d’oiseau"
+  },
+  {
+   "id": "61bd56e6",
+   "mot": "nom",
+   "categorie": "nom",
+   "traduction": "name",
+   "indication_jointe_a_la_traduction": "Mot ou groupe de mots permettant de nommer un être ou une chose."
+  },
+  {
+   "id": "6c8e6181",
+   "mot": "gros bonnet",
+   "categorie": "nom",
+   "traduction": "big cheese",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a034da21",
+   "mot": "biche",
+   "categorie": "nom",
+   "traduction": "doe",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c13fb651",
+   "mot": "irritation",
+   "categorie": "nom",
+   "traduction": "irritation",
+   "indication_jointe_a_la_traduction": "Colère | Inflammation douloureuse | État d’une personne irritée"
+  },
+  {
+   "id": "5d0d8dfc",
+   "mot": "bide",
+   "categorie": "nom",
+   "traduction": "belly",
+   "indication_jointe_a_la_traduction": "Gros ventre : voyez bedaine"
+  },
+  {
+   "id": "839df4f9",
+   "mot": "axe",
+   "categorie": "nom",
+   "traduction": "axle",
+   "indication_jointe_a_la_traduction": "Pièce de fer ou de bois qui passe par le centre d’un corps et qui sert à faire tourner ce corps sur lui-même"
+  },
+  {
+   "id": "307dd528",
+   "mot": "crasse",
+   "categorie": "nom",
+   "traduction": "filth",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a8ed8197",
+   "mot": "couvre-lit",
+   "categorie": "nom",
+   "traduction": "quilt",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b572328f",
+   "mot": "clope",
+   "categorie": "nom",
+   "traduction": "smoke",
+   "indication_jointe_a_la_traduction": "(Familier) Cigarette"
+  },
+  {
+   "id": "eb24d7ca",
+   "mot": "accouchement",
+   "categorie": "nom",
+   "traduction": "labour",
+   "indication_jointe_a_la_traduction": "(Reproduction) Action d’accoucher"
+  },
+  {
+   "id": "b4ea6a8e",
+   "mot": "sauvetage",
+   "categorie": "nom",
+   "traduction": "save",
+   "indication_jointe_a_la_traduction": "Baseball"
+  },
+  {
+   "id": "e9f39795",
+   "mot": "jaune citron",
+   "categorie": "nom",
+   "traduction": "lemon yellow",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a50728e2",
+   "mot": "coutume",
+   "categorie": "nom",
+   "traduction": "mores",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "97a5b898",
+   "mot": "gare",
+   "categorie": "nom",
+   "traduction": "station",
+   "indication_jointe_a_la_traduction": "Gare de chemin de fer"
+  },
+  {
+   "id": "1be1038b",
+   "mot": "dauphin",
+   "categorie": "nom",
+   "traduction": "crown prince",
+   "indication_jointe_a_la_traduction": "prince héritier"
+  },
+  {
+   "id": "1702b712",
+   "mot": "magnificence",
+   "categorie": "nom",
+   "traduction": "magnificence",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6332567e",
+   "mot": "vitre",
+   "categorie": "nom",
+   "traduction": "glass",
+   "indication_jointe_a_la_traduction": "(Canada) (Indénombrable) Verre, en tant que matière."
+  },
+  {
+   "id": "74527f57",
+   "mot": "furcula",
+   "categorie": "nom",
+   "traduction": "wishbone",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fbdaaaea",
+   "mot": "impression",
+   "categorie": "nom",
+   "traduction": "impression",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9030ceb5",
+   "mot": "pilotage",
+   "categorie": "nom",
+   "traduction": "piloting",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1f012481",
+   "mot": "saucisse",
+   "categorie": "nom",
+   "traduction": "banger",
+   "indication_jointe_a_la_traduction": "Charcuterie"
+  },
+  {
+   "id": "2e88e6d4",
+   "mot": "altération",
+   "categorie": "nom",
+   "traduction": "conversion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1205f448",
+   "mot": "voyage",
+   "categorie": "nom",
+   "traduction": "trip",
+   "indication_jointe_a_la_traduction": "Action de se déplacer par un chemin plus ou moins long"
+  },
+  {
+   "id": "61913a28",
+   "mot": "discussion",
+   "categorie": "nom",
+   "traduction": "account",
+   "indication_jointe_a_la_traduction": "action de discuter, conversation"
+  },
+  {
+   "id": "b179be4c",
+   "mot": "plantation",
+   "categorie": "nom",
+   "traduction": "plantation",
+   "indication_jointe_a_la_traduction": "Établissement agricole"
+  },
+  {
+   "id": "088c9d20",
+   "mot": "illustrateur",
+   "categorie": "nom",
+   "traduction": "illustrator",
+   "indication_jointe_a_la_traduction": "dessinateur d’illustrations"
+  },
+  {
+   "id": "e1238173",
+   "mot": "cuvelage",
+   "categorie": "nom",
+   "traduction": "casing",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "364a313c",
+   "mot": "importance",
+   "categorie": "nom",
+   "traduction": "importance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "242b13ce",
+   "mot": "héroïne",
+   "categorie": "nom",
+   "traduction": "hero",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b575eb77",
+   "mot": "chapeau melon",
+   "categorie": "nom",
+   "traduction": "bowler hat",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0028f1d0",
+   "mot": "zéphyr",
+   "categorie": "nom",
+   "traduction": "zephyr",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f4dfa770",
+   "mot": "miche",
+   "categorie": "nom",
+   "traduction": "buns",
+   "indication_jointe_a_la_traduction": "Fesse"
+  },
+  {
+   "id": "bcc520d0",
+   "mot": "camarade",
+   "categorie": "nom",
+   "traduction": "comrade",
+   "indication_jointe_a_la_traduction": "(Politique) Appellation que se donnent entre eux les partisans de certains partis socialistes et communistes."
+  },
+  {
+   "id": "556c6306",
+   "mot": "gérance",
+   "categorie": "nom",
+   "traduction": "management",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "26508121",
+   "mot": "mars",
+   "categorie": "nom",
+   "traduction": "March",
+   "indication_jointe_a_la_traduction": "Troisième mois"
+  },
+  {
+   "id": "93cfd61d",
+   "mot": "cause",
+   "categorie": "nom",
+   "traduction": "question",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "70d5bcb2",
+   "mot": "député",
+   "categorie": "nom",
+   "traduction": "representative",
+   "indication_jointe_a_la_traduction": "(France) (Canada)Selon les régimes, personne élue comme représentant d’une nation pour faire partie de la chambre basse ou unique du parlement. | Envoyé, délégué par une nation… pour faire partie d’une assemblée."
+  },
+  {
+   "id": "3a3eecea",
+   "mot": "navet",
+   "categorie": "nom",
+   "traduction": "turkey",
+   "indication_jointe_a_la_traduction": "Mauvais film."
+  },
+  {
+   "id": "a0c57327",
+   "mot": "puits",
+   "categorie": "nom",
+   "traduction": "well",
+   "indication_jointe_a_la_traduction": "Trou dans le sol pour tirer un fluide"
+  },
+  {
+   "id": "795861d3",
+   "mot": "recherche",
+   "categorie": "nom",
+   "traduction": "quest",
+   "indication_jointe_a_la_traduction": "Action de rechercher."
+  },
+  {
+   "id": "57f86a69",
+   "mot": "homicide",
+   "categorie": "nom",
+   "traduction": "murderer",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8092b247",
+   "mot": "support",
+   "categorie": "nom",
+   "traduction": "prop",
+   "indication_jointe_a_la_traduction": "(Sens figuré) (Vieilli) Aide, appui, soutien moral, protection."
+  },
+  {
+   "id": "986afeb0",
+   "mot": "tronçon",
+   "categorie": "nom",
+   "traduction": "stump",
+   "indication_jointe_a_la_traduction": "section d'un objet allongé"
+  },
+  {
+   "id": "0c98342c",
+   "mot": "inhibiteur",
+   "categorie": "nom",
+   "traduction": "liner",
+   "indication_jointe_a_la_traduction": "1a"
+  },
+  {
+   "id": "258476ac",
+   "mot": "vitellus",
+   "categorie": "nom",
+   "traduction": "yolk",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "38be4d99",
+   "mot": "frontière",
+   "categorie": "nom",
+   "traduction": "end",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "143161e8",
+   "mot": "valet",
+   "categorie": "nom",
+   "traduction": "jack",
+   "indication_jointe_a_la_traduction": "Carte"
+  },
+  {
+   "id": "a0e9b1cb",
+   "mot": "épisode",
+   "categorie": "nom",
+   "traduction": "episode",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a603a246",
+   "mot": "impératoire",
+   "categorie": "nom",
+   "traduction": "masterwort",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a641a749",
+   "mot": "provocateur",
+   "categorie": "nom",
+   "traduction": "provocateur",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f849649f",
+   "mot": "camarade",
+   "categorie": "nom",
+   "traduction": "fellow",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3a5d919c",
+   "mot": "méfait",
+   "categorie": "nom",
+   "traduction": "malfeasance",
+   "indication_jointe_a_la_traduction": "mauvaise action"
+  },
+  {
+   "id": "1a324d5e",
+   "mot": "tentative",
+   "categorie": "nom",
+   "traduction": "try",
+   "indication_jointe_a_la_traduction": "action par laquelle on tente"
+  },
+  {
+   "id": "c72b75e8",
+   "mot": "rouge",
+   "categorie": "nom",
+   "traduction": "red",
+   "indication_jointe_a_la_traduction": "couleur | feu tricolore"
+  },
+  {
+   "id": "fc0f7450",
+   "mot": "motif",
+   "categorie": "nom",
+   "traduction": "reason",
+   "indication_jointe_a_la_traduction": "Justification d’un acte"
+  },
+  {
+   "id": "0b4576ee",
+   "mot": "ré",
+   "categorie": "nom",
+   "traduction": "re",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7ec657dc",
+   "mot": "accommodation",
+   "categorie": "nom",
+   "traduction": "acclimation",
+   "indication_jointe_a_la_traduction": "Adaptation à un milieu de vie"
+  },
+  {
+   "id": "ac640f7a",
+   "mot": "pétard",
+   "categorie": "nom",
+   "traduction": "torpedo",
+   "indication_jointe_a_la_traduction": "(Chemin de fer) Petite boîte détonante que l’on place sur un rail comme signal"
+  },
+  {
+   "id": "08fb42eb",
+   "mot": "fléau",
+   "categorie": "nom",
+   "traduction": "plague",
+   "indication_jointe_a_la_traduction": "(Figuré) Toute grande calamité | (Par extension) Être ou chose nuisible, redoutable ; calamité"
+  },
+  {
+   "id": "330a7ff8",
+   "mot": "fer à repasser",
+   "categorie": "nom",
+   "traduction": "iron",
+   "indication_jointe_a_la_traduction": "instrument ménager"
+  },
+  {
+   "id": "dd356e7f",
+   "mot": "pierre",
+   "categorie": "nom",
+   "traduction": "stone",
+   "indication_jointe_a_la_traduction": "roche"
+  },
+  {
+   "id": "7d446030",
+   "mot": "pétrin",
+   "categorie": "nom",
+   "traduction": "trouble",
+   "indication_jointe_a_la_traduction": "Embarras"
+  },
+  {
+   "id": "5ceefa41",
+   "mot": "sénat",
+   "categorie": "nom",
+   "traduction": "senate",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "50c60914",
+   "mot": "fonction",
+   "categorie": "nom",
+   "traduction": "capacity",
+   "indication_jointe_a_la_traduction": "Activité qui tend à un but précis"
+  },
+  {
+   "id": "b060e839",
+   "mot": "mouchard",
+   "categorie": "nom",
+   "traduction": "bug",
+   "indication_jointe_a_la_traduction": "Espion, indicateur pour la police"
+  },
+  {
+   "id": "f43c7621",
+   "mot": "effort",
+   "categorie": "nom",
+   "traduction": "load",
+   "indication_jointe_a_la_traduction": "Pression exercée par un corps"
+  },
+  {
+   "id": "044b2c3a",
+   "mot": "squash",
+   "categorie": "nom",
+   "traduction": "squash",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "05fca9d7",
+   "mot": "interdiction",
+   "categorie": "nom",
+   "traduction": "ban",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9b4ef648",
+   "mot": "sens",
+   "categorie": "nom",
+   "traduction": "smell",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "de01accd",
+   "mot": "coureur",
+   "categorie": "nom",
+   "traduction": "runner",
+   "indication_jointe_a_la_traduction": "personne qui court"
+  },
+  {
+   "id": "8ccb01f2",
+   "mot": "frère",
+   "categorie": "nom",
+   "traduction": "brother",
+   "indication_jointe_a_la_traduction": "Fils proche | Terme religieux marquant l’appartenance à un ordre"
+  },
+  {
+   "id": "846b0fb8",
+   "mot": "romani",
+   "categorie": "nom",
+   "traduction": "Romany",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c2255c3d",
+   "mot": "enquête",
+   "categorie": "nom",
+   "traduction": "enquiry",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4f6f33bc",
+   "mot": "limier",
+   "categorie": "nom",
+   "traduction": "bloodhound",
+   "indication_jointe_a_la_traduction": "Chien de chasse"
+  },
+  {
+   "id": "ce4da4f3",
+   "mot": "épistolier",
+   "categorie": "nom",
+   "traduction": "correspondent",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "965e0dc3",
+   "mot": "patron",
+   "categorie": "nom",
+   "traduction": "owner",
+   "indication_jointe_a_la_traduction": "Celui qui dirige une petite entreprise artisanale ou commerciale"
+  },
+  {
+   "id": "5a606436",
+   "mot": "brebis",
+   "categorie": "nom",
+   "traduction": "flock",
+   "indication_jointe_a_la_traduction": "(Religion) Chrétien, en tant qu’il est sous la conduite de son pasteur."
+  },
+  {
+   "id": "36b072a1",
+   "mot": "abîme",
+   "categorie": "nom",
+   "traduction": "black hole",
+   "indication_jointe_a_la_traduction": "Chose qui entraîne à une dépense ruineuse"
+  },
+  {
+   "id": "9e04704f",
+   "mot": "collaborateur",
+   "categorie": "nom",
+   "traduction": "collaborator",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f0ac1386",
+   "mot": "intimidation",
+   "categorie": "nom",
+   "traduction": "intimidation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7a9a208b",
+   "mot": "romani",
+   "categorie": "nom",
+   "traduction": "Romani",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0bdc2cf4",
+   "mot": "notation",
+   "categorie": "nom",
+   "traduction": "credit rating",
+   "indication_jointe_a_la_traduction": "Notation qualitative d'une société ou d’un titre émis par une société."
+  },
+  {
+   "id": "759dbacf",
+   "mot": "malaise",
+   "categorie": "nom",
+   "traduction": "malaise",
+   "indication_jointe_a_la_traduction": "(Figuré) Sorte d’inquiétude ou de gêne résultant de causes obscures. | Trouble plus ou moins léger de la santé, qui ne peut guère se localiser avec précision."
+  },
+  {
+   "id": "4ad8333e",
+   "mot": "suçon",
+   "categorie": "nom",
+   "traduction": "hickey",
+   "indication_jointe_a_la_traduction": "marque sur la peau"
+  },
+  {
+   "id": "98bfe792",
+   "mot": "museau",
+   "categorie": "nom",
+   "traduction": "snout",
+   "indication_jointe_a_la_traduction": "Partie de la tête de certains animaux, qui comprend la gueule et le nez"
+  },
+  {
+   "id": "5b7bb75b",
+   "mot": "désir",
+   "categorie": "nom",
+   "traduction": "want",
+   "indication_jointe_a_la_traduction": "Action de désirer"
+  },
+  {
+   "id": "346234f2",
+   "mot": "charge",
+   "categorie": "nom",
+   "traduction": "charge",
+   "indication_jointe_a_la_traduction": "ce dont on est chargé : magistrature, poste | héraldique | lourde attaque contre un ennemi"
+  },
+  {
+   "id": "8a481245",
+   "mot": "inspection",
+   "categorie": "nom",
+   "traduction": "inspection",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "365ed0af",
+   "mot": "henry",
+   "categorie": "nom",
+   "traduction": "henry",
+   "indication_jointe_a_la_traduction": "Unité de mesure d’inductance"
+  },
+  {
+   "id": "74b5884b",
+   "mot": "fuite",
+   "categorie": "nom",
+   "traduction": "run",
+   "indication_jointe_a_la_traduction": "Action de fuir"
+  },
+  {
+   "id": "e987e9aa",
+   "mot": "armature",
+   "categorie": "nom",
+   "traduction": "framework",
+   "indication_jointe_a_la_traduction": "Composants qui maintiennent un ouvrage"
+  },
+  {
+   "id": "9bfbf1c8",
+   "mot": "gorge",
+   "categorie": "nom",
+   "traduction": "gorge",
+   "indication_jointe_a_la_traduction": "Passage étroit entre deux montagnes"
+  },
+  {
+   "id": "a58ebca7",
+   "mot": "artifice",
+   "categorie": "nom",
+   "traduction": "wile",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3e8f5028",
+   "mot": "aérostat",
+   "categorie": "nom",
+   "traduction": "lighter-than-air craft",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "da0cbf1e",
+   "mot": "conclave",
+   "categorie": "nom",
+   "traduction": "conclave",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "89b318a9",
+   "mot": "curate",
+   "categorie": "nom",
+   "traduction": "curate",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c72ccac2",
+   "mot": "chaos",
+   "categorie": "nom",
+   "traduction": "disarray",
+   "indication_jointe_a_la_traduction": "Confusion totale"
+  },
+  {
+   "id": "58f857ac",
+   "mot": "mante religieuse",
+   "categorie": "nom",
+   "traduction": "praying mantis",
+   "indication_jointe_a_la_traduction": "Insecte"
+  },
+  {
+   "id": "81623a9f",
+   "mot": "Allemande",
+   "categorie": "nom",
+   "traduction": "German",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5cfdaf5d",
+   "mot": "territoire",
+   "categorie": "nom",
+   "traduction": "territory",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fdee536b",
+   "mot": "trépied",
+   "categorie": "nom",
+   "traduction": "tripod",
+   "indication_jointe_a_la_traduction": "Dans l’Antiquité | Tout support à trois pieds"
+  },
+  {
+   "id": "a43e5ae3",
+   "mot": "cow-boy",
+   "categorie": "nom",
+   "traduction": "buckaroo",
+   "indication_jointe_a_la_traduction": "Gardien de troupeau de vaches, ce mot étant associé au western"
+  },
+  {
+   "id": "cf62f9d4",
+   "mot": "agneau",
+   "categorie": "nom",
+   "traduction": "lamb",
+   "indication_jointe_a_la_traduction": "Petit du bélier et de la brebis | Viande de l’agneau"
+  },
+  {
+   "id": "99d7dd31",
+   "mot": "collège",
+   "categorie": "nom",
+   "traduction": "secondary school",
+   "indication_jointe_a_la_traduction": "Établissement d’enseignement secondaire du premier cycle"
+  },
+  {
+   "id": "9a414adb",
+   "mot": "tour de contrôle",
+   "categorie": "nom",
+   "traduction": "control tower",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "59e0b25c",
+   "mot": "logiciel",
+   "categorie": "nom",
+   "traduction": "software",
+   "indication_jointe_a_la_traduction": "(Au singulier) Secteur d’activité concernant la réalisation de programmes informatiques, de logiciels | (Informatique) Ensemble de programmes, procédés et règles d’un système de traitement informatique des données. | (Informatique) Programme informatique."
+  },
+  {
+   "id": "27d55ab1",
+   "mot": "mégère",
+   "categorie": "nom",
+   "traduction": "termagant",
+   "indication_jointe_a_la_traduction": "Femme méchante"
+  },
+  {
+   "id": "05f328a8",
+   "mot": "répertoire",
+   "categorie": "nom",
+   "traduction": "directory",
+   "indication_jointe_a_la_traduction": "(Informatique) Liste des identificateurs"
+  },
+  {
+   "id": "61040130",
+   "mot": "délit",
+   "categorie": "nom",
+   "traduction": "misdemeanor",
+   "indication_jointe_a_la_traduction": "Infraction pénale moyenne."
+  },
+  {
+   "id": "c2972b53",
+   "mot": "greffier",
+   "categorie": "nom",
+   "traduction": "registrar",
+   "indication_jointe_a_la_traduction": "Officier public"
+  },
+  {
+   "id": "40fed771",
+   "mot": "pouls",
+   "categorie": "nom",
+   "traduction": "pulsation",
+   "indication_jointe_a_la_traduction": "Battement des artères..."
+  },
+  {
+   "id": "86543dc4",
+   "mot": "sceau",
+   "categorie": "nom",
+   "traduction": "seal",
+   "indication_jointe_a_la_traduction": "Cachet officiel gravé en creux | Empreinte de cire"
+  },
+  {
+   "id": "59818f67",
+   "mot": "objurgation",
+   "categorie": "nom",
+   "traduction": "objurgation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "06e6a9d7",
+   "mot": "château",
+   "categorie": "nom",
+   "traduction": "castle",
+   "indication_jointe_a_la_traduction": "Forteresse entourée de tours et de bastions"
+  },
+  {
+   "id": "5682a4c9",
+   "mot": "Romain / romain",
+   "categorie": "nom",
+   "traduction": "Roman",
+   "indication_jointe_a_la_traduction": "Citoyen de l’Empire romain | Habitant de Rome | typographie"
+  },
+  {
+   "id": "ca6f10b8",
+   "mot": "rock",
+   "categorie": "nom",
+   "traduction": "rock",
+   "indication_jointe_a_la_traduction": "Style de musique"
+  },
+  {
+   "id": "92b2c256",
+   "mot": "dentition",
+   "categorie": "nom",
+   "traduction": "teething",
+   "indication_jointe_a_la_traduction": "formation des dents"
+  },
+  {
+   "id": "80721733",
+   "mot": "distribution",
+   "categorie": "nom",
+   "traduction": "cast",
+   "indication_jointe_a_la_traduction": "troupe d’acteurs"
+  },
+  {
+   "id": "0d61d529",
+   "mot": "sexe",
+   "categorie": "nom",
+   "traduction": "sex",
+   "indication_jointe_a_la_traduction": "Genre biologique | Rapport sexuel"
+  },
+  {
+   "id": "12f54b23",
+   "mot": "amorçage",
+   "categorie": "nom",
+   "traduction": "boot",
+   "indication_jointe_a_la_traduction": "En informatique"
+  },
+  {
+   "id": "c71651b1",
+   "mot": "rachat",
+   "categorie": "nom",
+   "traduction": "repurchase",
+   "indication_jointe_a_la_traduction": "Action de racheter"
+  },
+  {
+   "id": "4a2c44c6",
+   "mot": "rang",
+   "categorie": "nom",
+   "traduction": "ranking",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2498c3df",
+   "mot": "géant",
+   "categorie": "nom",
+   "traduction": "giant",
+   "indication_jointe_a_la_traduction": "Créature mythologique | Personne qui excède de beaucoup la stature ordinaire."
+  },
+  {
+   "id": "318276ac",
+   "mot": "concordance",
+   "categorie": "nom",
+   "traduction": "concord",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "06c82203",
+   "mot": "chinois",
+   "categorie": "nom",
+   "traduction": "strainer",
+   "indication_jointe_a_la_traduction": "Passoire"
+  },
+  {
+   "id": "c2835a8c",
+   "mot": "koudou",
+   "categorie": "nom",
+   "traduction": "kudu",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ff65ffe2",
+   "mot": "réverbère",
+   "categorie": "nom",
+   "traduction": "streetlight",
+   "indication_jointe_a_la_traduction": "Lanterne contenant une lampe munie d’un ou de plusieurs réflecteurs"
+  },
+  {
+   "id": "77bd4153",
+   "mot": "quintette",
+   "categorie": "nom",
+   "traduction": "quintet",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a43f3bf1",
+   "mot": "affolement",
+   "categorie": "nom",
+   "traduction": "madness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "77b7cf21",
+   "mot": "poil pubien",
+   "categorie": "nom",
+   "traduction": "pubes",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e8aea645",
+   "mot": "moonshine",
+   "categorie": "nom",
+   "traduction": "moonshine",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9b4a6422",
+   "mot": "patriarcat",
+   "categorie": "nom",
+   "traduction": "patriarchate",
+   "indication_jointe_a_la_traduction": "Dignité de patriarche"
+  },
+  {
+   "id": "b86c8738",
+   "mot": "voilement",
+   "categorie": "nom",
+   "traduction": "warp",
+   "indication_jointe_a_la_traduction": "déformation des plaques"
+  },
+  {
+   "id": "818f9b65",
+   "mot": "embarras",
+   "categorie": "nom",
+   "traduction": "embarrassment",
+   "indication_jointe_a_la_traduction": "(Absolument) Manque d’argent, pénurie. | Ce qui embarrasse ou résultat de l’action d’embarrasser. | Gêne, malaise que cause la nécessité d’agir ou de parler, lorsqu’on ne sait que faire ni que dire."
+  },
+  {
+   "id": "f91666cc",
+   "mot": "radiation",
+   "categorie": "nom",
+   "traduction": "radiation",
+   "indication_jointe_a_la_traduction": "Propagation d’énergie."
+  },
+  {
+   "id": "961b893d",
+   "mot": "piège",
+   "categorie": "nom",
+   "traduction": "trap",
+   "indication_jointe_a_la_traduction": "(Figuré) Embûche : artifice pour tromper quelqu’un ou via lequel l’on peut se tromper | Dispositif dissimulé ou d’aspect inoffensif destiné à prendre par surprise | Instrument, machine dissimulée dont on se sert pour prendre des animaux | Technique, sciences : dispositif pour retenir une substance ou des particules"
+  },
+  {
+   "id": "17f7f705",
+   "mot": "échec",
+   "categorie": "nom",
+   "traduction": "reversal",
+   "indication_jointe_a_la_traduction": "Revers dans une entreprise."
+  },
+  {
+   "id": "044f99e5",
+   "mot": "gemme",
+   "categorie": "nom",
+   "traduction": "gem",
+   "indication_jointe_a_la_traduction": "pierre fine et précieuse"
+  },
+  {
+   "id": "ac67b346",
+   "mot": "nourriture",
+   "categorie": "nom",
+   "traduction": "nourishment",
+   "indication_jointe_a_la_traduction": "(à trier)"
+  },
+  {
+   "id": "bef365b3",
+   "mot": "remarque",
+   "categorie": "nom",
+   "traduction": "comment",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3b38223a",
+   "mot": "angle",
+   "categorie": "nom",
+   "traduction": "angle",
+   "indication_jointe_a_la_traduction": "(Géométrie) Espace entre deux lignes ou deux plans qui se croisent"
+  },
+  {
+   "id": "8b8650eb",
+   "mot": "bleuet",
+   "categorie": "nom",
+   "traduction": "blueberry",
+   "indication_jointe_a_la_traduction": "Fruit"
+  },
+  {
+   "id": "066eda23",
+   "mot": "déficience",
+   "categorie": "nom",
+   "traduction": "impairment",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4826202b",
+   "mot": "galilée",
+   "categorie": "nom",
+   "traduction": "galilee",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2b6d2ed8",
+   "mot": "intromission",
+   "categorie": "nom",
+   "traduction": "intromission",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1791f95e",
+   "mot": "évidence",
+   "categorie": "nom",
+   "traduction": "obviousness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "77ecda63",
+   "mot": "défaillance",
+   "categorie": "nom",
+   "traduction": "faint",
+   "indication_jointe_a_la_traduction": "Perte momentanée des forces physiques accompagnée souvent d’une perte de connaissance."
+  },
+  {
+   "id": "f578fa6f",
+   "mot": "sinus",
+   "categorie": "nom",
+   "traduction": "sine",
+   "indication_jointe_a_la_traduction": "Fonction mathématique"
+  },
+  {
+   "id": "e4a70c41",
+   "mot": "méthode",
+   "categorie": "nom",
+   "traduction": "technique",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d3455676",
+   "mot": "av",
+   "categorie": "nom",
+   "traduction": "Ab",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "cbda7a82",
+   "mot": "coulisse",
+   "categorie": "nom",
+   "traduction": "groove",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8edef101",
+   "mot": "dérive",
+   "categorie": "nom",
+   "traduction": "diversion",
+   "indication_jointe_a_la_traduction": "(Figuré) Mauvaise direction, mauvaise pente."
+  },
+  {
+   "id": "52fb14c4",
+   "mot": "Nord-Est",
+   "categorie": "nom",
+   "traduction": "Northeast",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4d740b2e",
+   "mot": "incertitude",
+   "categorie": "nom",
+   "traduction": "uncertainty",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5841dd1a",
+   "mot": "phoque",
+   "categorie": "nom",
+   "traduction": "seal",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6188107b",
+   "mot": "squall",
+   "categorie": "nom",
+   "traduction": "squall",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "52e171aa",
+   "mot": "sol",
+   "categorie": "nom",
+   "traduction": "sol",
+   "indication_jointe_a_la_traduction": "Note de musique"
+  },
+  {
+   "id": "6930c1cc",
+   "mot": "transfert",
+   "categorie": "nom",
+   "traduction": "transfer",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6b62ec67",
+   "mot": "conférence",
+   "categorie": "nom",
+   "traduction": "speech",
+   "indication_jointe_a_la_traduction": "Leçons données dans certaines écoles ; causeries débitées devant un public."
+  },
+  {
+   "id": "57af270e",
+   "mot": "indulgence",
+   "categorie": "nom",
+   "traduction": "clemency",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ec8e05c2",
+   "mot": "sonorisation",
+   "categorie": "nom",
+   "traduction": "PA",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "204aa9b4",
+   "mot": "fax",
+   "categorie": "nom",
+   "traduction": "fax",
+   "indication_jointe_a_la_traduction": "appareil | document numérisé"
+  },
+  {
+   "id": "c3a41077",
+   "mot": "grincheux",
+   "categorie": "nom",
+   "traduction": "grouch",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "49018efa",
+   "mot": "moustache",
+   "categorie": "nom",
+   "traduction": "whiskers",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5660e879",
+   "mot": "éclat",
+   "categorie": "nom",
+   "traduction": "splinter",
+   "indication_jointe_a_la_traduction": "Partie détachée brusquement d’un corps qui éclate"
+  },
+  {
+   "id": "c0c741c3",
+   "mot": "scandale",
+   "categorie": "nom",
+   "traduction": "stumbling block",
+   "indication_jointe_a_la_traduction": "Ce qui est occasion de tomber dans l’erreur, occasion de chute."
+  },
+  {
+   "id": "b1003be3",
+   "mot": "EDGE",
+   "categorie": "nom",
+   "traduction": "EDGE",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "db34ff3f",
+   "mot": "caraïbe",
+   "categorie": "nom",
+   "traduction": "Caribbean",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "dec48a1d",
+   "mot": "shoshone",
+   "categorie": "nom",
+   "traduction": "Shoshoni",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0b5fc072",
+   "mot": "golfe",
+   "categorie": "nom",
+   "traduction": "gulf",
+   "indication_jointe_a_la_traduction": "baie marine, large ou profonde"
+  },
+  {
+   "id": "ef4fa324",
+   "mot": "nuage",
+   "categorie": "nom",
+   "traduction": "cloud",
+   "indication_jointe_a_la_traduction": "En internet | Gouttelettes d’eau maintenues en suspension dans l’atmosphère"
+  },
+  {
+   "id": "08489a18",
+   "mot": "feuillage",
+   "categorie": "nom",
+   "traduction": "foliage",
+   "indication_jointe_a_la_traduction": "L’ensemble des feuilles d’un ou de plusieurs arbres. | Représentation plus ou moins fidèles de feuillage, soit en sculpture, soit en ouvrage de tapisserie, etc."
+  },
+  {
+   "id": "93a5e556",
+   "mot": "flotteur",
+   "categorie": "nom",
+   "traduction": "rafter",
+   "indication_jointe_a_la_traduction": "Ouvrier qui fait des trains de bois"
+  },
+  {
+   "id": "5c7c3f0a",
+   "mot": "belle-fille",
+   "categorie": "nom",
+   "traduction": "stepdaughter",
+   "indication_jointe_a_la_traduction": "Fille du conjoint"
+  },
+  {
+   "id": "0842e203",
+   "mot": "équivalent",
+   "categorie": "nom",
+   "traduction": "equivalent",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4eb795ad",
+   "mot": "merde",
+   "categorie": "nom",
+   "traduction": "garbage",
+   "indication_jointe_a_la_traduction": "Chose sans valeur, objet de mauvaise qualité"
+  },
+  {
+   "id": "dce7c862",
+   "mot": "stand",
+   "categorie": "nom",
+   "traduction": "stand",
+   "indication_jointe_a_la_traduction": "Présentoir, étalage | Tablette ou support"
+  },
+  {
+   "id": "c4197fa8",
+   "mot": "heel",
+   "categorie": "nom",
+   "traduction": "heel",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "51f53eac",
+   "mot": "ratiocination",
+   "categorie": "nom",
+   "traduction": "ratiocination",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5b21095e",
+   "mot": "mariage mixte",
+   "categorie": "nom",
+   "traduction": "mixed marriage",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "88588409",
+   "mot": "femme au foyer",
+   "categorie": "nom",
+   "traduction": "housewife",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0571bb68",
+   "mot": "support",
+   "categorie": "nom",
+   "traduction": "base",
+   "indication_jointe_a_la_traduction": "(Sens figuré) (Vieilli) Aide, appui, soutien moral, protection."
+  },
+  {
+   "id": "718a44d1",
+   "mot": "terme",
+   "categorie": "nom",
+   "traduction": "expression",
+   "indication_jointe_a_la_traduction": "mathématiques : ensemble de symboles"
+  },
+  {
+   "id": "80f2378b",
+   "mot": "contusion",
+   "categorie": "nom",
+   "traduction": "contusion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "cf946f20",
+   "mot": "jeu",
+   "categorie": "nom",
+   "traduction": "looseness",
+   "indication_jointe_a_la_traduction": "(Mécanique) Espace entre deux pièces provoquant un mouvement non désiré"
+  },
+  {
+   "id": "fb1655fe",
+   "mot": "transplant",
+   "categorie": "nom",
+   "traduction": "transplant",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "94888892",
+   "mot": "menuisier",
+   "categorie": "nom",
+   "traduction": "cabinetmaker",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "dd0a3d23",
+   "mot": "milieu",
+   "categorie": "nom",
+   "traduction": "ambiance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "cf43b521",
+   "mot": "car",
+   "categorie": "nom",
+   "traduction": "coach",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8f1855be",
+   "mot": "aurige",
+   "categorie": "nom",
+   "traduction": "charioteer",
+   "indication_jointe_a_la_traduction": "(Antiquité) Conducteur de char"
+  },
+  {
+   "id": "ed510bed",
+   "mot": "renaissance",
+   "categorie": "nom",
+   "traduction": "renaissance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f1f67bb3",
+   "mot": "rond",
+   "categorie": "nom",
+   "traduction": "round",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "76c77599",
+   "mot": "Alsacien / alsacien",
+   "categorie": "nom",
+   "traduction": "Alsatian",
+   "indication_jointe_a_la_traduction": "Gentilé d’Alsace | Langue régionale, dialecte d’Alsace"
+  },
+  {
+   "id": "b066bd66",
+   "mot": "arche",
+   "categorie": "nom",
+   "traduction": "ark",
+   "indication_jointe_a_la_traduction": "(Navigation) Nef, bateau biblique | Coffre-armoire où se range la Torah. | mollusque bivalve"
+  },
+  {
+   "id": "c3471745",
+   "mot": "contusion",
+   "categorie": "nom",
+   "traduction": "bruise",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c69005c6",
+   "mot": "cinéma",
+   "categorie": "nom",
+   "traduction": "cinema",
+   "indication_jointe_a_la_traduction": "Images animées | Lieu de projection"
+  },
+  {
+   "id": "ebe5ebdd",
+   "mot": "gros bonnet",
+   "categorie": "nom",
+   "traduction": "big deal",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4bf42ee0",
+   "mot": "creux",
+   "categorie": "nom",
+   "traduction": "cavity",
+   "indication_jointe_a_la_traduction": "Concavité, trou"
+  },
+  {
+   "id": "ae9587d3",
+   "mot": "objectif",
+   "categorie": "nom",
+   "traduction": "aim",
+   "indication_jointe_a_la_traduction": "But que l’on cherche à atteindre"
+  },
+  {
+   "id": "94594593",
+   "mot": "inimitié",
+   "categorie": "nom",
+   "traduction": "feud",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "09871772",
+   "mot": "plinthe",
+   "categorie": "nom",
+   "traduction": "plinth",
+   "indication_jointe_a_la_traduction": "(Antiquité) Pierre plate et carrée qui se trouve sous la colonne ou au-dessus du chapiteau. | (Architecture) Tablette carrée formant un socle."
+  },
+  {
+   "id": "ab63d2ed",
+   "mot": "cime",
+   "categorie": "nom",
+   "traduction": "summit",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2c3e0a9a",
+   "mot": "arête",
+   "categorie": "nom",
+   "traduction": "ridge",
+   "indication_jointe_a_la_traduction": "Ligne formée par la réunion de deux surfaces inclinées l’une sur l’autre."
+  },
+  {
+   "id": "9f940bc1",
+   "mot": "lurcher",
+   "categorie": "nom",
+   "traduction": "lurcher",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a1281b83",
+   "mot": "récréation",
+   "categorie": "nom",
+   "traduction": "diversion",
+   "indication_jointe_a_la_traduction": "Occupation, exercice qui fait diversion au travail et qui sert de délassement."
+  },
+  {
+   "id": "1832f305",
+   "mot": "bagarre",
+   "categorie": "nom",
+   "traduction": "melee",
+   "indication_jointe_a_la_traduction": "Tumulte, mêlée bruyante et désordonnée."
+  },
+  {
+   "id": "284b5bac",
+   "mot": "assertion",
+   "categorie": "nom",
+   "traduction": "assertion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f59e6d8b",
+   "mot": "broche",
+   "categorie": "nom",
+   "traduction": "spike",
+   "indication_jointe_a_la_traduction": "(Usinage) Partie tournante d'une machine-outil."
+  },
+  {
+   "id": "243e4449",
+   "mot": "Hongrois",
+   "categorie": "nom",
+   "traduction": "Magyar",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2221e035",
+   "mot": "disharmonie",
+   "categorie": "nom",
+   "traduction": "disharmony",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "54eb478c",
+   "mot": "doric",
+   "categorie": "nom",
+   "traduction": "Doric",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f80be397",
+   "mot": "décharge",
+   "categorie": "nom",
+   "traduction": "unloading",
+   "indication_jointe_a_la_traduction": "Action de décharger | Moment, endroit où se fait un déchargement"
+  },
+  {
+   "id": "cbc2bffe",
+   "mot": "déification",
+   "categorie": "nom",
+   "traduction": "deification",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "103ae91b",
+   "mot": "tourtereau",
+   "categorie": "nom",
+   "traduction": "turtledove",
+   "indication_jointe_a_la_traduction": "Jeune tourterelle."
+  },
+  {
+   "id": "c9abf32d",
+   "mot": "astronome",
+   "categorie": "nom",
+   "traduction": "astronomer",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "57952629",
+   "mot": "attribut",
+   "categorie": "nom",
+   "traduction": "complement",
+   "indication_jointe_a_la_traduction": "Fonction grammaticale qui attribue une qualité ou une propriété au moyen d’un verbe"
+  },
+  {
+   "id": "3f2e6d9a",
+   "mot": "structure",
+   "categorie": "nom",
+   "traduction": "structure",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "67d600a9",
+   "mot": "étudiant",
+   "categorie": "nom",
+   "traduction": "student",
+   "indication_jointe_a_la_traduction": "Personne étudiant à l’université"
+  },
+  {
+   "id": "6a2d5df4",
+   "mot": "teinte",
+   "categorie": "nom",
+   "traduction": "shade",
+   "indication_jointe_a_la_traduction": "(Peinture) Nuance de couleur."
+  },
+  {
+   "id": "94858fb2",
+   "mot": "lance",
+   "categorie": "nom",
+   "traduction": "lance",
+   "indication_jointe_a_la_traduction": "Arme à long bois, terminée par un fer pointu et qui était fort grosse vers la poignée | Lance de dragons"
+  },
+  {
+   "id": "10f108c2",
+   "mot": "cane",
+   "categorie": "nom",
+   "traduction": "duck",
+   "indication_jointe_a_la_traduction": "Femelle du canard"
+  },
+  {
+   "id": "24c18935",
+   "mot": "épistolier",
+   "categorie": "nom",
+   "traduction": "letter writer",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ea7ddf56",
+   "mot": "histoire",
+   "categorie": "nom",
+   "traduction": "story",
+   "indication_jointe_a_la_traduction": "Récit, aventure, conte"
+  },
+  {
+   "id": "c3636d56",
+   "mot": "surréaliste",
+   "categorie": "nom",
+   "traduction": "surrealist",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "12bd23c9",
+   "mot": "grâce",
+   "categorie": "nom",
+   "traduction": "grace",
+   "indication_jointe_a_la_traduction": "Aide que Dieu donne aux hommes pour leur salut | Ce qui plait dans les attitudes | Prière que l’on fait après le repas"
+  },
+  {
+   "id": "de7f98c1",
+   "mot": "renseignement",
+   "categorie": "nom",
+   "traduction": "message",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9b5d63e0",
+   "mot": "tape",
+   "categorie": "nom",
+   "traduction": "flop",
+   "indication_jointe_a_la_traduction": "Échec"
+  },
+  {
+   "id": "d7e4c1fe",
+   "mot": "milieu",
+   "categorie": "nom",
+   "traduction": "centre",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d448e123",
+   "mot": "bois",
+   "categorie": "nom",
+   "traduction": "wood",
+   "indication_jointe_a_la_traduction": "Club de golf | Substance dure et fibreuse des arbres"
+  },
+  {
+   "id": "e898d0e1",
+   "mot": "Chien / chien",
+   "categorie": "nom",
+   "traduction": "dog",
+   "indication_jointe_a_la_traduction": "Mammifère carnivore"
+  },
+  {
+   "id": "6bfa258f",
+   "mot": "combustible fossile",
+   "categorie": "nom",
+   "traduction": "fossil fuel",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "495ee67f",
+   "mot": "abime",
+   "categorie": "nom",
+   "traduction": "gulf",
+   "indication_jointe_a_la_traduction": "Gouffre très profond"
+  },
+  {
+   "id": "f019ff6a",
+   "mot": "congrès",
+   "categorie": "nom",
+   "traduction": "convention",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6957297a",
+   "mot": "chimie",
+   "categorie": "nom",
+   "traduction": "chemistry",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fd699979",
+   "mot": "actualité",
+   "categorie": "nom",
+   "traduction": "news",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "905d4a4c",
+   "mot": "histoire",
+   "categorie": "nom",
+   "traduction": "account",
+   "indication_jointe_a_la_traduction": "Récit, aventure, conte"
+  },
+  {
+   "id": "3360ca04",
+   "mot": "sabbat",
+   "categorie": "nom",
+   "traduction": "sabbath",
+   "indication_jointe_a_la_traduction": "assemblée démoniaque"
+  },
+  {
+   "id": "83911e0b",
+   "mot": "confrère",
+   "categorie": "nom",
+   "traduction": "brother",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "663067ed",
+   "mot": "barre",
+   "categorie": "nom",
+   "traduction": "wheel",
+   "indication_jointe_a_la_traduction": "Commande du gouvernail d’un navire"
+  },
+  {
+   "id": "f54288aa",
+   "mot": "constipation",
+   "categorie": "nom",
+   "traduction": "constipation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "47ec4860",
+   "mot": "labeur",
+   "categorie": "nom",
+   "traduction": "labour",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a8151813",
+   "mot": "praxis",
+   "categorie": "nom",
+   "traduction": "praxis",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "02a37f3e",
+   "mot": "socket",
+   "categorie": "nom",
+   "traduction": "socket",
+   "indication_jointe_a_la_traduction": "Extrémité logicielle d’un canal de communication | Prise de courant femelle | Réceptacle"
+  },
+  {
+   "id": "89796a35",
+   "mot": "récréation",
+   "categorie": "nom",
+   "traduction": "recreation",
+   "indication_jointe_a_la_traduction": "Dans les maisons d’éducation, temps accordé aux élèves, pour se délasser, pour se divertir. | Divers ouvrages où l’on tire de la science des sujets de récréation. | Occupation, exercice qui fait diversion au travail et qui sert de délassement."
+  },
+  {
+   "id": "e20f7c06",
+   "mot": "bécasseau maubèche",
+   "categorie": "nom",
+   "traduction": "knot",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "29fc4486",
+   "mot": "antécédent",
+   "categorie": "nom",
+   "traduction": "antecedent",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "318d25e6",
+   "mot": "houblon",
+   "categorie": "nom",
+   "traduction": "hop",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "20c6f3c6",
+   "mot": "fils de pute",
+   "categorie": "nom",
+   "traduction": "bastard",
+   "indication_jointe_a_la_traduction": "Personne méprisable"
+  },
+  {
+   "id": "4aaed029",
+   "mot": "girafe",
+   "categorie": "nom",
+   "traduction": "giraffe",
+   "indication_jointe_a_la_traduction": "Animal"
+  },
+  {
+   "id": "e3947c5a",
+   "mot": "tasse",
+   "categorie": "nom",
+   "traduction": "cup",
+   "indication_jointe_a_la_traduction": "Récipient"
+  },
+  {
+   "id": "fbcb1451",
+   "mot": "affolement",
+   "categorie": "nom",
+   "traduction": "craziness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2812ae9c",
+   "mot": "coup de vent",
+   "categorie": "nom",
+   "traduction": "gale",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f0f60243",
+   "mot": "éclat",
+   "categorie": "nom",
+   "traduction": "sliver",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "88b50e94",
+   "mot": "charge",
+   "categorie": "nom",
+   "traduction": "accusation",
+   "indication_jointe_a_la_traduction": "ce qui est retenu contre un accusé"
+  },
+  {
+   "id": "190118d2",
+   "mot": "révélation",
+   "categorie": "nom",
+   "traduction": "disclosure",
+   "indication_jointe_a_la_traduction": "Action de révéler."
+  },
+  {
+   "id": "a5c44003",
+   "mot": "nourriture",
+   "categorie": "nom",
+   "traduction": "nosh",
+   "indication_jointe_a_la_traduction": "(à trier)"
+  },
+  {
+   "id": "a7331dec",
+   "mot": "endroit",
+   "categorie": "nom",
+   "traduction": "field",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "db060e94",
+   "mot": "tout",
+   "categorie": "nom",
+   "traduction": "whole",
+   "indication_jointe_a_la_traduction": "Le tout"
+  },
+  {
+   "id": "cf4970d5",
+   "mot": "cabane",
+   "categorie": "nom",
+   "traduction": "shed",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ec73b987",
+   "mot": "gaule",
+   "categorie": "nom",
+   "traduction": "spar",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f64b0cba",
+   "mot": "semi-voyelle",
+   "categorie": "nom",
+   "traduction": "semivowel",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "23bae05e",
+   "mot": "friche",
+   "categorie": "nom",
+   "traduction": "vacant lot",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b96a1195",
+   "mot": "abc",
+   "categorie": "nom",
+   "traduction": "basics",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e15590ff",
+   "mot": "dysharmonie",
+   "categorie": "nom",
+   "traduction": "disharmony",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5005f393",
+   "mot": "ab",
+   "categorie": "nom",
+   "traduction": "Ab",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "db510e84",
+   "mot": "acharnement",
+   "categorie": "nom",
+   "traduction": "determination",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d449f550",
+   "mot": "œuf",
+   "categorie": "nom",
+   "traduction": "ovum",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "428c4008",
+   "mot": "PAT",
+   "categorie": "nom",
+   "traduction": "PAT",
+   "indication_jointe_a_la_traduction": "protocole"
+  },
+  {
+   "id": "3bdd3c06",
+   "mot": "entrailles",
+   "categorie": "nom",
+   "traduction": "womb",
+   "indication_jointe_a_la_traduction": "Partie du corps dans laquelle la femme porte l’enfant qu’elle a conçu"
+  },
+  {
+   "id": "0493554a",
+   "mot": "nord-est",
+   "categorie": "nom",
+   "traduction": "northeast",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fca02bd6",
+   "mot": "défaut",
+   "categorie": "nom",
+   "traduction": "defect",
+   "indication_jointe_a_la_traduction": "(Arts) Parties faibles ou défectueuses | Imperfection morale | Imperfection physique"
+  },
+  {
+   "id": "6943171d",
+   "mot": "amphisbène",
+   "categorie": "nom",
+   "traduction": "amphisbaena",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1a7f31c4",
+   "mot": "pavillon",
+   "categorie": "nom",
+   "traduction": "bell",
+   "indication_jointe_a_la_traduction": "Extrémité évasée d’une trompette, d’un cor, d’un porte-voix, d'un phonographe, etc"
+  },
+  {
+   "id": "5017739a",
+   "mot": "voilement",
+   "categorie": "nom",
+   "traduction": "buckle",
+   "indication_jointe_a_la_traduction": "déformation des plaques"
+  },
+  {
+   "id": "0296a3bf",
+   "mot": "mode",
+   "categorie": "nom",
+   "traduction": "template",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "11028b15",
+   "mot": "outrage",
+   "categorie": "nom",
+   "traduction": "contempt",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bdb02247",
+   "mot": "infection",
+   "categorie": "nom",
+   "traduction": "infection",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6341bc1d",
+   "mot": "balançoire à bascule",
+   "categorie": "nom",
+   "traduction": "teeter-totter",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "dd48658e",
+   "mot": "vague",
+   "categorie": "nom",
+   "traduction": "wave",
+   "indication_jointe_a_la_traduction": "Masse d’eau agitée"
+  },
+  {
+   "id": "d30a1142",
+   "mot": "convoi",
+   "categorie": "nom",
+   "traduction": "convoy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3ae60073",
+   "mot": "carré",
+   "categorie": "nom",
+   "traduction": "square",
+   "indication_jointe_a_la_traduction": "(Algèbre) Nombre résultant de la multiplication d’un nombre par lui-même | (Géométrie) Figure géométrique plane | (Mathématiques) (Par extension) Objet mathématique résultant de la multiplication d’un objet mathématique par lui-même."
+  },
+  {
+   "id": "29f88176",
+   "mot": "dixieland",
+   "categorie": "nom",
+   "traduction": "dixieland",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9fba7df7",
+   "mot": "Socinien",
+   "categorie": "nom",
+   "traduction": "Socinian",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5cbd25f9",
+   "mot": "cantique",
+   "categorie": "nom",
+   "traduction": "song",
+   "indication_jointe_a_la_traduction": "chant religieux"
+  },
+  {
+   "id": "188b4c3c",
+   "mot": "badinage",
+   "categorie": "nom",
+   "traduction": "wisecrack",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2f6b0bca",
+   "mot": "épaule",
+   "categorie": "nom",
+   "traduction": "shoulder",
+   "indication_jointe_a_la_traduction": "haut du bras | symbole de la solidité d’un caractère"
+  },
+  {
+   "id": "a7eb952d",
+   "mot": "Hongrois / hongrois",
+   "categorie": "nom",
+   "traduction": "Hungarian",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "4fdf52a2",
+   "mot": "quotient",
+   "categorie": "nom",
+   "traduction": "quotient",
+   "indication_jointe_a_la_traduction": "Arithmétique | Sens général : ratio, coefficient"
+  },
+  {
+   "id": "6052d7f4",
+   "mot": "épiscopal",
+   "categorie": "nom",
+   "traduction": "episcopalian",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9a8ff512",
+   "mot": "menora",
+   "categorie": "nom",
+   "traduction": "menorah",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f4e1890e",
+   "mot": "terre",
+   "categorie": "nom",
+   "traduction": "ground",
+   "indication_jointe_a_la_traduction": "Matériau meuble où poussent les végétaux"
+  },
+  {
+   "id": "db776e82",
+   "mot": "utilisation",
+   "categorie": "nom",
+   "traduction": "use",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "48572049",
+   "mot": "cas",
+   "categorie": "nom",
+   "traduction": "case",
+   "indication_jointe_a_la_traduction": "Grammaire | Jurisprudence | Occasion"
+  },
+  {
+   "id": "d208ae62",
+   "mot": "agrément",
+   "categorie": "nom",
+   "traduction": "acclaim",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8c34bc72",
+   "mot": "déchéance",
+   "categorie": "nom",
+   "traduction": "deprivation",
+   "indication_jointe_a_la_traduction": "(Droit) Perte d’un droit"
+  },
+  {
+   "id": "47ff7cd0",
+   "mot": "fouet",
+   "categorie": "nom",
+   "traduction": "whisk",
+   "indication_jointe_a_la_traduction": "Ustensile de cuisine"
+  },
+  {
+   "id": "016c699c",
+   "mot": "Polonais",
+   "categorie": "nom",
+   "traduction": "Pole",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "00fa741c",
+   "mot": "puissance",
+   "categorie": "nom",
+   "traduction": "force",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b562796a",
+   "mot": "Lab",
+   "categorie": "nom",
+   "traduction": "Lab",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "adf300d0",
+   "mot": "consolation",
+   "categorie": "nom",
+   "traduction": "consolation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "95e4e6ff",
+   "mot": "artifice",
+   "categorie": "nom",
+   "traduction": "trickery",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "353cf14b",
+   "mot": "enseignement",
+   "categorie": "nom",
+   "traduction": "education",
+   "indication_jointe_a_la_traduction": "Action de transmettre des connaissances à un élève"
+  },
+  {
+   "id": "5f6c5d8b",
+   "mot": "gala",
+   "categorie": "nom",
+   "traduction": "gala",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3d1abdb6",
+   "mot": "combinaison",
+   "categorie": "nom",
+   "traduction": "petticoat",
+   "indication_jointe_a_la_traduction": "Sous-vêtement féminin, des épaules aux genoux"
+  },
+  {
+   "id": "cad4b2ab",
+   "mot": "nomenclature",
+   "categorie": "nom",
+   "traduction": "nomenclature",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d9250b03",
+   "mot": "processus",
+   "categorie": "nom",
+   "traduction": "process",
+   "indication_jointe_a_la_traduction": "Suite d’actions conduisant à un but défini."
+  },
+  {
+   "id": "512b5e4a",
+   "mot": "crique",
+   "categorie": "nom",
+   "traduction": "inlet",
+   "indication_jointe_a_la_traduction": "Petite baie, partie du rivage qui forme dans les terres un enfoncement où de petits bateaux peuvent se mettre à l’abri."
+  },
+  {
+   "id": "4705c443",
+   "mot": "composition",
+   "categorie": "nom",
+   "traduction": "composition",
+   "indication_jointe_a_la_traduction": "(Linguistique) Juxtaposition de deux mots pour en former un nouveau | (Mathématiques) Opération sur les fonctions | Action de composer quelque chose | Action de composer un ouvrage de l’esprit | Action de mélanger certaines substances, et du résultat de cette action | Devoir que fait un écolier | Ensemble des modifications que s’impose un comédien pour interpréter un personnage | Ouvrage d’un écrivain ou d’un artiste | Préparation faite pour imiter certaines choses | Résultat de cette action de composer"
+  },
+  {
+   "id": "36d574c3",
+   "mot": "robert",
+   "categorie": "nom",
+   "traduction": "tit",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "dad9530a",
+   "mot": "objectif",
+   "categorie": "nom",
+   "traduction": "goal",
+   "indication_jointe_a_la_traduction": "But que l’on cherche à atteindre"
+  },
+  {
+   "id": "67fe39b6",
+   "mot": "abord",
+   "categorie": "nom",
+   "traduction": "connection",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "64759339",
+   "mot": "accord",
+   "categorie": "nom",
+   "traduction": "agreement",
+   "indication_jointe_a_la_traduction": "Convention que l’on fait pour terminer un différend | Rapport des mots entre eux | union, entente, unisson, harmonie"
+  },
+  {
+   "id": "5aaed7f4",
+   "mot": "météo",
+   "categorie": "nom",
+   "traduction": "meteorology",
+   "indication_jointe_a_la_traduction": "Conditions météorologiques"
+  },
+  {
+   "id": "36e996bd",
+   "mot": "arrondi",
+   "categorie": "nom",
+   "traduction": "roundness",
+   "indication_jointe_a_la_traduction": "partie arrondie"
+  },
+  {
+   "id": "6517f30d",
+   "mot": "intérêt",
+   "categorie": "nom",
+   "traduction": "weight",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c95add5e",
+   "mot": "sol",
+   "categorie": "nom",
+   "traduction": "G",
+   "indication_jointe_a_la_traduction": "Note de musique"
+  },
+  {
+   "id": "a81360b0",
+   "mot": "bâton",
+   "categorie": "nom",
+   "traduction": "stick",
+   "indication_jointe_a_la_traduction": "Morceau de bois assez long"
+  },
+  {
+   "id": "80b77229",
+   "mot": "firme",
+   "categorie": "nom",
+   "traduction": "firm",
+   "indication_jointe_a_la_traduction": "Grosse entreprise commerciale, qui possède des filiales ou des succursales."
+  },
+  {
+   "id": "ff7baa31",
+   "mot": "enquête",
+   "categorie": "nom",
+   "traduction": "inquiry",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "85527cf5",
+   "mot": "cime",
+   "categorie": "nom",
+   "traduction": "peak",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "29b1d2ca",
+   "mot": "avancement",
+   "categorie": "nom",
+   "traduction": "advance",
+   "indication_jointe_a_la_traduction": "Progrès"
+  },
+  {
+   "id": "bb09cce4",
+   "mot": "céréale",
+   "categorie": "nom",
+   "traduction": "cereal",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f2c481d3",
+   "mot": "hémisphère est",
+   "categorie": "nom",
+   "traduction": "Eastern Hemisphere",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b49d44e2",
+   "mot": "twin",
+   "categorie": "nom",
+   "traduction": "twin",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "df73a949",
+   "mot": "drapeau",
+   "categorie": "nom",
+   "traduction": "flag",
+   "indication_jointe_a_la_traduction": "Pièce d’étoffe qu’on attache à une espèce de lance"
+  },
+  {
+   "id": "d690084e",
+   "mot": "sacristie",
+   "categorie": "nom",
+   "traduction": "sacristy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "510fc8c6",
+   "mot": "blanc",
+   "categorie": "nom",
+   "traduction": "space",
+   "indication_jointe_a_la_traduction": "Espace vide, sur une feuille de papier"
+  },
+  {
+   "id": "fc4096ef",
+   "mot": "monsieur",
+   "categorie": "nom",
+   "traduction": "master",
+   "indication_jointe_a_la_traduction": "Maître de maison"
+  },
+  {
+   "id": "cc32f0fe",
+   "mot": "chambre noire",
+   "categorie": "nom",
+   "traduction": "darkroom",
+   "indication_jointe_a_la_traduction": "Pièce sombre"
+  },
+  {
+   "id": "aa46fb9d",
+   "mot": "charrette",
+   "categorie": "nom",
+   "traduction": "trolley",
+   "indication_jointe_a_la_traduction": "(Charronnerie) Voiture à deux roues, avec deux ridelles et deux limons."
+  },
+  {
+   "id": "08f53d9b",
+   "mot": "verre",
+   "categorie": "nom",
+   "traduction": "glass",
+   "indication_jointe_a_la_traduction": "Matière | Récipient pour boisson"
+  },
+  {
+   "id": "079380d1",
+   "mot": "vice",
+   "categorie": "nom",
+   "traduction": "vice",
+   "indication_jointe_a_la_traduction": "(Absolument) Disposition habituelle au mal, chez l’humain. En ce sens, il est opposé à la vertu. | (En particulier) Goût du plaisir, libertinage, débauche, recherche du plaisir sexuel. | Disposition à faire un certain mal particulier. | Goût dépravé, pratique contre nature. Goût considéré (cela dépend des lieux et des époques) comme de la perversité."
+  },
+  {
+   "id": "396a2874",
+   "mot": "messie",
+   "categorie": "nom",
+   "traduction": "messiah",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "0c675521",
+   "mot": "football américain",
+   "categorie": "nom",
+   "traduction": "American football",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9cb32a01",
+   "mot": "tare",
+   "categorie": "nom",
+   "traduction": "flaw",
+   "indication_jointe_a_la_traduction": "Vice, défaut ou imperfection qui diminue la valeur d’un objet."
+  },
+  {
+   "id": "27af1d05",
+   "mot": "dédicace",
+   "categorie": "nom",
+   "traduction": "dedication",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "09103d79",
+   "mot": "maisonnette",
+   "categorie": "nom",
+   "traduction": "maisonette",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a785e521",
+   "mot": "divergence",
+   "categorie": "nom",
+   "traduction": "separation",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Différence, désaccord. | Le fait de diverger."
+  },
+  {
+   "id": "71d50401",
+   "mot": "trajectoire",
+   "categorie": "nom",
+   "traduction": "trajectory",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "81ded10f",
+   "mot": "insouciance",
+   "categorie": "nom",
+   "traduction": "airiness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "804a8426",
+   "mot": "commerçant",
+   "categorie": "nom",
+   "traduction": "shopkeeper",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3b11bfa3",
+   "mot": "donnée",
+   "categorie": "nom",
+   "traduction": "premise",
+   "indication_jointe_a_la_traduction": "Point sur lequel on fonde un raisonnement"
+  },
+  {
+   "id": "67b1e018",
+   "mot": "balançoire à bascule",
+   "categorie": "nom",
+   "traduction": "teeterboard",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e23acc64",
+   "mot": "capitaine de vaisseau",
+   "categorie": "nom",
+   "traduction": "captain",
+   "indication_jointe_a_la_traduction": "Grade OF-5 de la marine"
+  },
+  {
+   "id": "385f4327",
+   "mot": "accouchement",
+   "categorie": "nom",
+   "traduction": "labor",
+   "indication_jointe_a_la_traduction": "(Reproduction) Action d’accoucher"
+  },
+  {
+   "id": "ff73d170",
+   "mot": "marin",
+   "categorie": "nom",
+   "traduction": "sailor",
+   "indication_jointe_a_la_traduction": "Celui qui est habile dans l’art de la navigation sur mer"
+  },
+  {
+   "id": "ece1b337",
+   "mot": "lance",
+   "categorie": "nom",
+   "traduction": "spear",
+   "indication_jointe_a_la_traduction": "Arme à long bois, terminée par un fer pointu et qui était fort grosse vers la poignée"
+  },
+  {
+   "id": "4d2ee8b0",
+   "mot": "plat",
+   "categorie": "nom",
+   "traduction": "platter",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bd957bef",
+   "mot": "cime",
+   "categorie": "nom",
+   "traduction": "top",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1005537e",
+   "mot": "fils de pute",
+   "categorie": "nom",
+   "traduction": "son of a bitch",
+   "indication_jointe_a_la_traduction": "Enfant de prostituée | Personne méprisable"
+  },
+  {
+   "id": "2fabbdeb",
+   "mot": "piste",
+   "categorie": "nom",
+   "traduction": "lead",
+   "indication_jointe_a_la_traduction": "Ce qui aide à découvrir"
+  },
+  {
+   "id": "466c2d6c",
+   "mot": "juxtaposition",
+   "categorie": "nom",
+   "traduction": "juxtaposition",
+   "indication_jointe_a_la_traduction": "1 et 2"
+  },
+  {
+   "id": "b34a7cc0",
+   "mot": "anneau",
+   "categorie": "nom",
+   "traduction": "ring",
+   "indication_jointe_a_la_traduction": "(Algèbre) Structure algébrique | (Astronomie) Anneau planétaire | (Géométrie) Figure plane délimitée par deux cercles concentriques | Bague | Cercle fait d’une matière dure et qui sert à attacher quelque chose | Quelque chose qui rappelle cette forme"
+  },
+  {
+   "id": "3912bbf3",
+   "mot": "python",
+   "categorie": "nom",
+   "traduction": "python",
+   "indication_jointe_a_la_traduction": "Serpent"
+  },
+  {
+   "id": "20af5120",
+   "mot": "absorption",
+   "categorie": "nom",
+   "traduction": "taking",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2e8c58a8",
+   "mot": "chose",
+   "categorie": "nom",
+   "traduction": "case",
+   "indication_jointe_a_la_traduction": "mot, idée, évènement ou énumération dont on parle"
+  },
+  {
+   "id": "209694cd",
+   "mot": "pyramide",
+   "categorie": "nom",
+   "traduction": "pyramid",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9dc160f3",
+   "mot": "maintenance",
+   "categorie": "nom",
+   "traduction": "maintenance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "17150f48",
+   "mot": "ensorceleur",
+   "categorie": "nom",
+   "traduction": "enchanter",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "c415e366",
+   "mot": "courge",
+   "categorie": "nom",
+   "traduction": "squash",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d6ff4b9e",
+   "mot": "feinte",
+   "categorie": "nom",
+   "traduction": "feint",
+   "indication_jointe_a_la_traduction": "Action de feindre | Terme de sport"
+  },
+  {
+   "id": "29cad2a0",
+   "mot": "réservation",
+   "categorie": "nom",
+   "traduction": "reservation",
+   "indication_jointe_a_la_traduction": "Action de réserver une place"
+  },
+  {
+   "id": "43761062",
+   "mot": "ordre",
+   "categorie": "nom",
+   "traduction": "order",
+   "indication_jointe_a_la_traduction": "(Biologie) Taxon | Demande impérative | Nombre de sommets d'un graphe | Relation entre des éléments d’un ensemble | Tranquillité, discipline, subordination aux règles établies"
+  },
+  {
+   "id": "5cfaa378",
+   "mot": "judo",
+   "categorie": "nom",
+   "traduction": "judo",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6cbd3e48",
+   "mot": "dépression",
+   "categorie": "nom",
+   "traduction": "blue devils",
+   "indication_jointe_a_la_traduction": "Affaiblissement de l’énergie physique ou morale"
+  },
+  {
+   "id": "ef666839",
+   "mot": "roche",
+   "categorie": "nom",
+   "traduction": "rock",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b0921b45",
+   "mot": "hyperpigmentation",
+   "categorie": "nom",
+   "traduction": "hyperpigmentation",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e6227026",
+   "mot": "pie",
+   "categorie": "nom",
+   "traduction": "loudmouth",
+   "indication_jointe_a_la_traduction": "Personne bavarde"
+  },
+  {
+   "id": "d33e1e9e",
+   "mot": "vaccin",
+   "categorie": "nom",
+   "traduction": "jab",
+   "indication_jointe_a_la_traduction": "(Par métonymie) L’inoculation elle-même, la vaccination."
+  },
+  {
+   "id": "7d292c48",
+   "mot": "expat",
+   "categorie": "nom",
+   "traduction": "expat",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "95a30fce",
+   "mot": "enquêteur",
+   "categorie": "nom",
+   "traduction": "investigator",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9804ffda",
+   "mot": "capteur",
+   "categorie": "nom",
+   "traduction": "sensor",
+   "indication_jointe_a_la_traduction": "Appareil destiné à capter | Capteur électronique | Télédétection spatiale"
+  },
+  {
+   "id": "0fa42dea",
+   "mot": "simulation",
+   "categorie": "nom",
+   "traduction": "simulation",
+   "indication_jointe_a_la_traduction": "Action de simuler"
+  },
+  {
+   "id": "e0746548",
+   "mot": "babiole",
+   "categorie": "nom",
+   "traduction": "bauble",
+   "indication_jointe_a_la_traduction": "(Par extension) Chose de peu d’importance ou de peu de valeur, bagatelle, pacotille | (Vieilli) Jouet d’enfants"
+  },
+  {
+   "id": "f873256d",
+   "mot": "bombe",
+   "categorie": "nom",
+   "traduction": "babe",
+   "indication_jointe_a_la_traduction": "Très belle personne"
+  },
+  {
+   "id": "6ca26e4f",
+   "mot": "bois",
+   "categorie": "nom",
+   "traduction": "timber",
+   "indication_jointe_a_la_traduction": "Substance dure et fibreuse des arbres"
+  },
+  {
+   "id": "7f31511c",
+   "mot": "racine",
+   "categorie": "nom",
+   "traduction": "root",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "28f89b84",
+   "mot": "nuitée",
+   "categorie": "nom",
+   "traduction": "night",
+   "indication_jointe_a_la_traduction": "Espace d’une nuit, notamment pour le sommeil."
+  },
+  {
+   "id": "ea230804",
+   "mot": "calcédoine",
+   "categorie": "nom",
+   "traduction": "chalcedony",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6708445c",
+   "mot": "ficelle",
+   "categorie": "nom",
+   "traduction": "strand",
+   "indication_jointe_a_la_traduction": "Petite corde dont on se sert ordinairement pour lier des paquets"
+  },
+  {
+   "id": "cd13e844",
+   "mot": "éclairement",
+   "categorie": "nom",
+   "traduction": "illuminance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b8023ee7",
+   "mot": "radiofréquence",
+   "categorie": "nom",
+   "traduction": "radio frequency",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5e91d68b",
+   "mot": "floraison",
+   "categorie": "nom",
+   "traduction": "flowering",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6202c268",
+   "mot": "rutabaga",
+   "categorie": "nom",
+   "traduction": "rutabaga",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "6f596cbe",
+   "mot": "calotte",
+   "categorie": "nom",
+   "traduction": "cap",
+   "indication_jointe_a_la_traduction": "chose qui a quelque rapport de forme ou de destination avec une calotte."
+  },
+  {
+   "id": "c39a7fdd",
+   "mot": "cri",
+   "categorie": "nom",
+   "traduction": "scream",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "08bceb87",
+   "mot": "fusée",
+   "categorie": "nom",
+   "traduction": "rocket",
+   "indication_jointe_a_la_traduction": "Fusée feux d’artifice | Fusée spatiale"
+  },
+  {
+   "id": "5a8d4624",
+   "mot": "paire",
+   "categorie": "nom",
+   "traduction": "couple",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "08116840",
+   "mot": "noyau",
+   "categorie": "nom",
+   "traduction": "core",
+   "indication_jointe_a_la_traduction": "(Mathématiques) Algèbre linéaire"
+  },
+  {
+   "id": "710072ee",
+   "mot": "locating",
+   "categorie": "nom",
+   "traduction": "pin",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8ba44997",
+   "mot": "Épiphanie",
+   "categorie": "nom",
+   "traduction": "Epiphany",
+   "indication_jointe_a_la_traduction": "Fête religieuse"
+  },
+  {
+   "id": "1c1c45a1",
+   "mot": "enseignement",
+   "categorie": "nom",
+   "traduction": "teaching",
+   "indication_jointe_a_la_traduction": "Action de transmettre des connaissances à un élève"
+  },
+  {
+   "id": "d0d2fd39",
+   "mot": "avènement",
+   "categorie": "nom",
+   "traduction": "coming",
+   "indication_jointe_a_la_traduction": "Venue de Jésus-Christ sur terre."
+  },
+  {
+   "id": "295d853f",
+   "mot": "territoire",
+   "categorie": "nom",
+   "traduction": "turf",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7ff5ad0e",
+   "mot": "vengeance",
+   "categorie": "nom",
+   "traduction": "vengeance",
+   "indication_jointe_a_la_traduction": "Peine causée à l’offenseur pour la satisfaction personnelle de l’offensé"
+  },
+  {
+   "id": "e4dd04b9",
+   "mot": "solidité",
+   "categorie": "nom",
+   "traduction": "solidness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1b296986",
+   "mot": "module",
+   "categorie": "nom",
+   "traduction": "modulus",
+   "indication_jointe_a_la_traduction": "Longueur d'un vecteur | Valeur absolue d'un nombre complexe"
+  },
+  {
+   "id": "b729fe75",
+   "mot": "conspirateur",
+   "categorie": "nom",
+   "traduction": "conspirator",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b73a74c3",
+   "mot": "verge",
+   "categorie": "nom",
+   "traduction": "birch rod",
+   "indication_jointe_a_la_traduction": "brins liés ensemble avec lesquels on fouette ou fustige"
+  },
+  {
+   "id": "8c511495",
+   "mot": "carré",
+   "categorie": "nom",
+   "traduction": "rack",
+   "indication_jointe_a_la_traduction": "(Boucherie) Morceau de viande d’agneau ou de porc rassemblant l’ensemble des côtes découvertes, secondes et premières."
+  },
+  {
+   "id": "c5a4c400",
+   "mot": "organigramme",
+   "categorie": "nom",
+   "traduction": "organization chart",
+   "indication_jointe_a_la_traduction": "Schéma d’organisation"
+  },
+  {
+   "id": "67d99c2d",
+   "mot": "gris",
+   "categorie": "nom",
+   "traduction": "grey",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7ccef0e4",
+   "mot": "pouls",
+   "categorie": "nom",
+   "traduction": "pulse",
+   "indication_jointe_a_la_traduction": "Battement des artères..."
+  },
+  {
+   "id": "f12977ff",
+   "mot": "émission",
+   "categorie": "nom",
+   "traduction": "show",
+   "indication_jointe_a_la_traduction": "Présentation par la radio ou par la télévision"
+  },
+  {
+   "id": "976d6de7",
+   "mot": "ecclésiastique",
+   "categorie": "nom",
+   "traduction": "ecclesiastic",
+   "indication_jointe_a_la_traduction": "Membre du clergé"
+  },
+  {
+   "id": "7a69a820",
+   "mot": "bureaucrate",
+   "categorie": "nom",
+   "traduction": "bureaucrat",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b0f8effa",
+   "mot": "subversive",
+   "categorie": "nom",
+   "traduction": "subversive",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2ec1fe54",
+   "mot": "député",
+   "categorie": "nom",
+   "traduction": "congressman",
+   "indication_jointe_a_la_traduction": "(France) (Canada)Selon les régimes, personne élue comme représentant d’une nation pour faire partie de la chambre basse ou unique du parlement."
+  },
+  {
+   "id": "86f4d19d",
+   "mot": "retenue",
+   "categorie": "nom",
+   "traduction": "carry",
+   "indication_jointe_a_la_traduction": "(Arithmétique) Chiffre, nombre que l’on retient."
+  },
+  {
+   "id": "f7858da9",
+   "mot": "ascenseur",
+   "categorie": "nom",
+   "traduction": "lift",
+   "indication_jointe_a_la_traduction": "Appareil mécanique (1) et"
+  },
+  {
+   "id": "f2cb95cd",
+   "mot": "mise",
+   "categorie": "nom",
+   "traduction": "ante",
+   "indication_jointe_a_la_traduction": "Ce qu’on met au jeu ou dans une affaire"
+  },
+  {
+   "id": "8269db10",
+   "mot": "rachat",
+   "categorie": "nom",
+   "traduction": "redemption",
+   "indication_jointe_a_la_traduction": "Rédemption"
+  },
+  {
+   "id": "7d76a8fc",
+   "mot": "combinaison",
+   "categorie": "nom",
+   "traduction": "overall",
+   "indication_jointe_a_la_traduction": "Vêtement d’une seule pièce habillant le corps"
+  },
+  {
+   "id": "44774f77",
+   "mot": "attitude",
+   "categorie": "nom",
+   "traduction": "position",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "cbd9b828",
+   "mot": "mise en page",
+   "categorie": "nom",
+   "traduction": "layout",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bcd38fde",
+   "mot": "fond",
+   "categorie": "nom",
+   "traduction": "head",
+   "indication_jointe_a_la_traduction": "(Chaudronnerie) Extrémité d'un réservoir sous pression"
+  },
+  {
+   "id": "efd6d723",
+   "mot": "gestalt",
+   "categorie": "nom",
+   "traduction": "gestalt",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "35f024c1",
+   "mot": "découpe",
+   "categorie": "nom",
+   "traduction": "cutting",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "ce8dee20",
+   "mot": "semestre",
+   "categorie": "nom",
+   "traduction": "term",
+   "indication_jointe_a_la_traduction": "(Université) Partie de l’année universitaire"
+  },
+  {
+   "id": "58e09fc6",
+   "mot": "tonalité",
+   "categorie": "nom",
+   "traduction": "tone",
+   "indication_jointe_a_la_traduction": "Caractère d’un ton"
+  },
+  {
+   "id": "0108da87",
+   "mot": "mantelet",
+   "categorie": "nom",
+   "traduction": "mantlet",
+   "indication_jointe_a_la_traduction": "machine pour se protéger | vêtement ecclésiastique"
+  },
+  {
+   "id": "9a1fd5be",
+   "mot": "révélation",
+   "categorie": "nom",
+   "traduction": "revelation",
+   "indication_jointe_a_la_traduction": "Action de révéler. | Chose révélée par Dieu. | Communications supposées des païens avec leurs dieux. | Enseignement direct ou inspiration par lesquels Dieu a fait connaître ses mystères, sa volonté, sa venue, etc. | Fait inattendu que l’on apprend soudain, ou qui, une fois connu en explique un grand nombre d’autres. | Informations, orales ou écrites, qui expliquent des événements obscurs, ou font connaître des faits nouveaux. | Manifestation directe de la pensée et de la volonté divines. | Manifestation soudaine des qualités, d'un talent qu’on ignorait, chez quelqu'un."
+  },
+  {
+   "id": "c6967922",
+   "mot": "bois",
+   "categorie": "nom",
+   "traduction": "forest",
+   "indication_jointe_a_la_traduction": "Ensemble d’arbres assez proches"
+  },
+  {
+   "id": "44e9507f",
+   "mot": "forme",
+   "categorie": "nom",
+   "traduction": "form",
+   "indication_jointe_a_la_traduction": "Figure extérieure d’un corps, configuration d’une chose | Manière dont une chose est ou peut être faite, présentée, traitée | linguistique, morphologie | linguistique, sémantique"
+  },
+  {
+   "id": "aed7281d",
+   "mot": "patriarcat",
+   "categorie": "nom",
+   "traduction": "patriarchy",
+   "indication_jointe_a_la_traduction": "(Sociologie) Type d’organisation sociale fondé sur la détention de l’autorité par les hommes chefs de famille."
+  },
+  {
+   "id": "8a428e69",
+   "mot": "clé de voûte",
+   "categorie": "nom",
+   "traduction": "keystone",
+   "indication_jointe_a_la_traduction": "Claveau situé au milieu d’une voûte | Point central d’une affaire"
+  },
+  {
+   "id": "df7edabe",
+   "mot": "casse-pied",
+   "categorie": "nom",
+   "traduction": "gadfly",
+   "indication_jointe_a_la_traduction": "Personne qui ennuie autrui"
+  },
+  {
+   "id": "26c09343",
+   "mot": "maison",
+   "categorie": "nom",
+   "traduction": "home",
+   "indication_jointe_a_la_traduction": "Foyer"
+  },
+  {
+   "id": "8ce17191",
+   "mot": "nature",
+   "categorie": "nom",
+   "traduction": "character",
+   "indication_jointe_a_la_traduction": "Essence d’un être ou d’une chose avec les attributs physiques ou moraux qui lui sont propres."
+  },
+  {
+   "id": "9af872be",
+   "mot": "attitude",
+   "categorie": "nom",
+   "traduction": "stance",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "cf170a32",
+   "mot": "Mat",
+   "categorie": "nom",
+   "traduction": "AB",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "733d4ea6",
+   "mot": "osselet",
+   "categorie": "nom",
+   "traduction": "bonelet",
+   "indication_jointe_a_la_traduction": "anatomie"
+  },
+  {
+   "id": "05636e93",
+   "mot": "argument",
+   "categorie": "nom",
+   "traduction": "inverse",
+   "indication_jointe_a_la_traduction": "(Mathématiques) Inverse d'une fonction hyperbolique."
+  },
+  {
+   "id": "806d5ce3",
+   "mot": "pique",
+   "categorie": "nom",
+   "traduction": "pike",
+   "indication_jointe_a_la_traduction": "(Militaire) Sorte d’arme formée d’un long bois dont le bout est garni d’un fer plat et pointu."
+  },
+  {
+   "id": "22fc7c3a",
+   "mot": "faisceau",
+   "categorie": "nom",
+   "traduction": "bundle",
+   "indication_jointe_a_la_traduction": "Anatomie : groupe de muscles, de nerfs… | Assemblage | Magnétisme, assemblage d’aimants | Mathématiques | Télécommunications, câble ou fibre multiple"
+  },
+  {
+   "id": "b92ce500",
+   "mot": "panorama",
+   "categorie": "nom",
+   "traduction": "panorama",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d3c1f751",
+   "mot": "défaut",
+   "categorie": "nom",
+   "traduction": "flaw",
+   "indication_jointe_a_la_traduction": "(Arts) Parties faibles ou défectueuses | Imperfection morale | Imperfection physique"
+  },
+  {
+   "id": "527c1e88",
+   "mot": "fervent",
+   "categorie": "nom",
+   "traduction": "admirer",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "8d382122",
+   "mot": "slick",
+   "categorie": "nom",
+   "traduction": "slick",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5a51c96a",
+   "mot": "castor",
+   "categorie": "nom",
+   "traduction": "beaver",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "1b3e049f",
+   "mot": "tapage",
+   "categorie": "nom",
+   "traduction": "uproar",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "10e4e409",
+   "mot": "shoshone",
+   "categorie": "nom",
+   "traduction": "Shoshone",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "56629b0e",
+   "mot": "parcelle",
+   "categorie": "nom",
+   "traduction": "lot",
+   "indication_jointe_a_la_traduction": "portion de terre"
+  },
+  {
+   "id": "7ebe9ea2",
+   "mot": "fils de pute",
+   "categorie": "nom",
+   "traduction": "motherfucker",
+   "indication_jointe_a_la_traduction": "Personne méprisable"
+  },
+  {
+   "id": "23270902",
+   "mot": "dentition",
+   "categorie": "nom",
+   "traduction": "dentition",
+   "indication_jointe_a_la_traduction": "formation des dents"
+  },
+  {
+   "id": "ceb3b2e3",
+   "mot": "colle",
+   "categorie": "nom",
+   "traduction": "detention",
+   "indication_jointe_a_la_traduction": "(Argot scolaire) (Éducation) (Familier) Retenue, punition au collège ou en lycée qui consiste à retenir l'élève après la fin des horaires de cours normaux"
+  },
+  {
+   "id": "8dfb1e12",
+   "mot": "prémisse",
+   "categorie": "nom",
+   "traduction": "premise",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "940b184e",
+   "mot": "trou",
+   "categorie": "nom",
+   "traduction": "hole",
+   "indication_jointe_a_la_traduction": "(Argot) (Langage des prisons) Cachot où sont détenus les prisonniers punis d'infractions aux règles. | (Golf) Cavité où il faut introduire la balle. | (Physique) (Électronique) Particule fictive à charge positive représentant l'absence d'un électron. | (Sens figuré) Lacune, manque, vide | Ouverture au travers d’un corps"
+  },
+  {
+   "id": "b05d4ef5",
+   "mot": "tycoon",
+   "categorie": "nom",
+   "traduction": "tycoon",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9ad92f07",
+   "mot": "T",
+   "categorie": "nom",
+   "traduction": "T",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3246c766",
+   "mot": "wattage",
+   "categorie": "nom",
+   "traduction": "wattage",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "568441a7",
+   "mot": "gouffre",
+   "categorie": "nom",
+   "traduction": "pit",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Chose qui cause des grandes pertes"
+  },
+  {
+   "id": "19eb90b6",
+   "mot": "rutabaga",
+   "categorie": "nom",
+   "traduction": "Swedish turnip",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "37af5b20",
+   "mot": "arcane",
+   "categorie": "nom",
+   "traduction": "arcanum",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "76c1e2f2",
+   "mot": "épiphanie",
+   "categorie": "nom",
+   "traduction": "epiphany",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "77928a83",
+   "mot": "argus",
+   "categorie": "nom",
+   "traduction": "argus",
+   "indication_jointe_a_la_traduction": "genre de phasianidé"
+  },
+  {
+   "id": "8aabc05e",
+   "mot": "cybernétique",
+   "categorie": "nom",
+   "traduction": "cybernetics",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b9a95b0e",
+   "mot": "abat-jour",
+   "categorie": "nom",
+   "traduction": "shade",
+   "indication_jointe_a_la_traduction": "Cadre ou réflecteur atténuant la lumière d’un éclairage artificiel"
+  },
+  {
+   "id": "e89011b0",
+   "mot": "coquille",
+   "categorie": "nom",
+   "traduction": "shell",
+   "indication_jointe_a_la_traduction": "Enveloppe dure et calcaire"
+  },
+  {
+   "id": "974dd1fa",
+   "mot": "continuation",
+   "categorie": "nom",
+   "traduction": "continuation",
+   "indication_jointe_a_la_traduction": "Action de continuer | Le fait d’être continué, de se continuer | résultat de cette action | suite d’instructions qui reste à executer"
+  },
+  {
+   "id": "ed9ab52d",
+   "mot": "osselet",
+   "categorie": "nom",
+   "traduction": "ossicle",
+   "indication_jointe_a_la_traduction": "anatomie"
+  },
+  {
+   "id": "ad995f00",
+   "mot": "hipparque",
+   "categorie": "nom",
+   "traduction": "hipparchus",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d359861e",
+   "mot": "collège",
+   "categorie": "nom",
+   "traduction": "gymnasium",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d805f3be",
+   "mot": "égout",
+   "categorie": "nom",
+   "traduction": "sewer",
+   "indication_jointe_a_la_traduction": "Conduit par où s’écoulent les eaux et les immondices d’une ville."
+  },
+  {
+   "id": "ef3773c8",
+   "mot": "affliction",
+   "categorie": "nom",
+   "traduction": "sadness",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bf97f6d2",
+   "mot": "pièce",
+   "categorie": "nom",
+   "traduction": "ward",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "67e0ae28",
+   "mot": "pilier",
+   "categorie": "nom",
+   "traduction": "column",
+   "indication_jointe_a_la_traduction": "(Architecture) (Maçonnerie) Ouvrage de maçonnerie en forme de grosse colonne ronde, carrée, etc."
+  },
+  {
+   "id": "a44f7c99",
+   "mot": "batterie de cuisine",
+   "categorie": "nom",
+   "traduction": "cookware",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5eae8815",
+   "mot": "plongée",
+   "categorie": "nom",
+   "traduction": "plunge",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "7b605646",
+   "mot": "tâche",
+   "categorie": "nom",
+   "traduction": "job",
+   "indication_jointe_a_la_traduction": "Mission"
+  },
+  {
+   "id": "6b03e774",
+   "mot": "exil",
+   "categorie": "nom",
+   "traduction": "exile",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "400189c7",
+   "mot": "fléau",
+   "categorie": "nom",
+   "traduction": "scourge",
+   "indication_jointe_a_la_traduction": "(Figuré) Toute grande calamité | (Par extension) Être ou chose nuisible, redoutable ; calamité"
+  },
+  {
+   "id": "b83efd5b",
+   "mot": "axe",
+   "categorie": "nom",
+   "traduction": "axis",
+   "indication_jointe_a_la_traduction": "Pièce de fer ou de bois qui passe par le centre d’un corps et qui sert à faire tourner ce corps sur lui-même"
+  },
+  {
+   "id": "0bca2c86",
+   "mot": "barre",
+   "categorie": "nom",
+   "traduction": "stave",
+   "indication_jointe_a_la_traduction": "Tige de bois ou de métal"
+  },
+  {
+   "id": "42e73eac",
+   "mot": "office",
+   "categorie": "nom",
+   "traduction": "job",
+   "indication_jointe_a_la_traduction": "Fonction, emploi"
+  },
+  {
+   "id": "ed6cbe0f",
+   "mot": "mimétisme",
+   "categorie": "nom",
+   "traduction": "mimicry",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "e11ea91f",
+   "mot": "leurre",
+   "categorie": "nom",
+   "traduction": "decoy",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "2c7a11bd",
+   "mot": "allumeuse",
+   "categorie": "nom",
+   "traduction": "flirt",
+   "indication_jointe_a_la_traduction": "Femme qui cherche à exciter le désir"
+  },
+  {
+   "id": "903d02c4",
+   "mot": "intérêt",
+   "categorie": "nom",
+   "traduction": "stake",
+   "indication_jointe_a_la_traduction": "Participation"
+  },
+  {
+   "id": "bce5e8c1",
+   "mot": "règlement",
+   "categorie": "nom",
+   "traduction": "payment",
+   "indication_jointe_a_la_traduction": "Action de payer, de régler une facture"
+  },
+  {
+   "id": "b7570fcb",
+   "mot": "assistance",
+   "categorie": "nom",
+   "traduction": "service",
+   "indication_jointe_a_la_traduction": "Aide, secours"
+  },
+  {
+   "id": "f8f83b00",
+   "mot": "poule",
+   "categorie": "nom",
+   "traduction": "hen",
+   "indication_jointe_a_la_traduction": "(Argot) Femme | Gallinacée"
+  },
+  {
+   "id": "8a526821",
+   "mot": "agitateur",
+   "categorie": "nom",
+   "traduction": "stirrer",
+   "indication_jointe_a_la_traduction": "Laboratoire"
+  },
+  {
+   "id": "75fe8a5c",
+   "mot": "ladino",
+   "categorie": "nom",
+   "traduction": "Ladino",
+   "indication_jointe_a_la_traduction": "Langue"
+  },
+  {
+   "id": "5200d3e3",
+   "mot": "croisé",
+   "categorie": "nom",
+   "traduction": "crusader",
+   "indication_jointe_a_la_traduction": "Un de ceux qui s’engageaient par un vœu solennel dans une croisade"
+  },
+  {
+   "id": "76744488",
+   "mot": "mèche",
+   "categorie": "nom",
+   "traduction": "ploy",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Chose secrète, dissimulée"
+  },
+  {
+   "id": "056f451f",
+   "mot": "turcie",
+   "categorie": "nom",
+   "traduction": "levee",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "3e244732",
+   "mot": "enseignement",
+   "categorie": "nom",
+   "traduction": "instruction",
+   "indication_jointe_a_la_traduction": "Action de transmettre des connaissances à un élève"
+  },
+  {
+   "id": "2bb0e1f4",
+   "mot": "tentative",
+   "categorie": "nom",
+   "traduction": "attempt",
+   "indication_jointe_a_la_traduction": "action par laquelle on tente"
+  },
+  {
+   "id": "5f0d5f40",
+   "mot": "dessus-de-lit",
+   "categorie": "nom",
+   "traduction": "bedspread",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "b2ebe75e",
+   "mot": "automate",
+   "categorie": "nom",
+   "traduction": "automaton",
+   "indication_jointe_a_la_traduction": "Dispositif électronique destiné à la commande de processus industriel | Machine qui a les ressorts de son mouvement | Personne qui agit comme un robot, comme une machine. | Robot, machine de forme humaine."
+  },
+  {
+   "id": "62871f6c",
+   "mot": "emprisonnement",
+   "categorie": "nom",
+   "traduction": "imprisonment",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a7d64d63",
+   "mot": "tubercule",
+   "categorie": "nom",
+   "traduction": "tubercle",
+   "indication_jointe_a_la_traduction": "excroissance"
+  },
+  {
+   "id": "f32659e3",
+   "mot": "python",
+   "categorie": "nom",
+   "traduction": "Python",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d5927133",
+   "mot": "pilier",
+   "categorie": "nom",
+   "traduction": "pillar",
+   "indication_jointe_a_la_traduction": "(Architecture) (Maçonnerie) Ouvrage de maçonnerie en forme de grosse colonne ronde, carrée, etc. | (Sens figuré) Soutien"
+  },
+  {
+   "id": "66d0a7e5",
+   "mot": "crasse",
+   "categorie": "nom",
+   "traduction": "grime",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5cdaf557",
+   "mot": "creux",
+   "categorie": "nom",
+   "traduction": "pit",
+   "indication_jointe_a_la_traduction": "Concavité, trou"
+  },
+  {
+   "id": "05865d04",
+   "mot": "schiste",
+   "categorie": "nom",
+   "traduction": "slate",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d0efa5d0",
+   "mot": "camarilla",
+   "categorie": "nom",
+   "traduction": "camarilla",
+   "indication_jointe_a_la_traduction": "coterie, clique"
+  },
+  {
+   "id": "168b906d",
+   "mot": "salle",
+   "categorie": "nom",
+   "traduction": "hall",
+   "indication_jointe_a_la_traduction": "Pièce, ou partie d’une pièce, d’une habitation ou d’un bâtiment public réservée à un usage particulier"
+  },
+  {
+   "id": "997877d0",
+   "mot": "crochet",
+   "categorie": "nom",
+   "traduction": "hook",
+   "indication_jointe_a_la_traduction": "Coup en boxe | Morceau de métal recourbé"
+  },
+  {
+   "id": "b380788f",
+   "mot": "mouchard",
+   "categorie": "nom",
+   "traduction": "peephole",
+   "indication_jointe_a_la_traduction": "Espion, indicateur pour la police"
+  },
+  {
+   "id": "6e8a3902",
+   "mot": "collège",
+   "categorie": "nom",
+   "traduction": "middle school",
+   "indication_jointe_a_la_traduction": "Établissement d’enseignement secondaire du premier cycle"
+  },
+  {
+   "id": "97a4206b",
+   "mot": "apothicaire",
+   "categorie": "nom",
+   "traduction": "chemist",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "23cc8195",
+   "mot": "œuvre",
+   "categorie": "nom",
+   "traduction": "creation",
+   "indication_jointe_a_la_traduction": "Production littéraire, artistique ou intellectuelle"
+  },
+  {
+   "id": "cdbd2c30",
+   "mot": "interdiction",
+   "categorie": "nom",
+   "traduction": "proscription",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "fbbd087d",
+   "mot": "profusion",
+   "categorie": "nom",
+   "traduction": "excess",
+   "indication_jointe_a_la_traduction": "Excès"
+  },
+  {
+   "id": "eaf2dd23",
+   "mot": "ogre",
+   "categorie": "nom",
+   "traduction": "ogre",
+   "indication_jointe_a_la_traduction": "Monstre, géant qui passe pour se nourrir de chair humaine"
+  },
+  {
+   "id": "e7f0de79",
+   "mot": "sobriété",
+   "categorie": "nom",
+   "traduction": "self-sufficiency",
+   "indication_jointe_a_la_traduction": "(Par extension) (Écologie) Fait de vivre modestement, sans consommer plus que nécessaire."
+  },
+  {
+   "id": "b259fba2",
+   "mot": "fossé",
+   "categorie": "nom",
+   "traduction": "chasm",
+   "indication_jointe_a_la_traduction": "séparation"
+  },
+  {
+   "id": "89851277",
+   "mot": "bosse",
+   "categorie": "nom",
+   "traduction": "dent",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5f7d925f",
+   "mot": "colle",
+   "categorie": "nom",
+   "traduction": "paste",
+   "indication_jointe_a_la_traduction": "Matière adhérente qui permet de faire tenir l’un contre l’autre deux objets."
+  },
+  {
+   "id": "02943c8e",
+   "mot": "mégère",
+   "categorie": "nom",
+   "traduction": "shrew",
+   "indication_jointe_a_la_traduction": "Femme méchante"
+  },
+  {
+   "id": "90233686",
+   "mot": "main",
+   "categorie": "nom",
+   "traduction": "hand",
+   "indication_jointe_a_la_traduction": "Partie du corps humain située au bout du bras"
+  },
+  {
+   "id": "e2c2c592",
+   "mot": "ardeur",
+   "categorie": "nom",
+   "traduction": "passion",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "eea8f422",
+   "mot": "calicot",
+   "categorie": "nom",
+   "traduction": "caulk",
+   "indication_jointe_a_la_traduction": "Toile de coton"
+  },
+  {
+   "id": "61394c1f",
+   "mot": "astérie",
+   "categorie": "nom",
+   "traduction": "asteroid",
+   "indication_jointe_a_la_traduction": "Terme zoologique désignant une étoile de mer, échinoderme de la classe des Asteroidea"
+  },
+  {
+   "id": "66a0c97a",
+   "mot": "commissariat",
+   "categorie": "nom",
+   "traduction": "police station",
+   "indication_jointe_a_la_traduction": "Commissariat de police"
+  },
+  {
+   "id": "8579ab49",
+   "mot": "page",
+   "categorie": "nom",
+   "traduction": "page",
+   "indication_jointe_a_la_traduction": "(Informatique) Page de mémoire dans la mémoire paginée. | (Par analogie) (Par ellipse) Page web, élément contenu dans un site internet. | (Par métonymie) (Imprimerie) Impression contenue dans la page même. | (Sens figuré) Moment, haut fait. | Contenu de la page considéré sous le rapport littéraire. | Face d’une feuille de papier, de parchemin, de vélin, servant à l’écriture ou à l’impression. | Écriture."
+  },
+  {
+   "id": "672437cf",
+   "mot": "céramique",
+   "categorie": "nom",
+   "traduction": "ceramic",
+   "indication_jointe_a_la_traduction": "Matériau"
+  },
+  {
+   "id": "fab066a7",
+   "mot": "Géant",
+   "categorie": "nom",
+   "traduction": "Giant",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "f6158fc3",
+   "mot": "flotteur",
+   "categorie": "nom",
+   "traduction": "raftsman",
+   "indication_jointe_a_la_traduction": "Ouvrier qui fait des trains de bois"
+  },
+  {
+   "id": "af950ea8",
+   "mot": "boisseau",
+   "categorie": "nom",
+   "traduction": "bushel",
+   "indication_jointe_a_la_traduction": "Ancienne mesure de capacité pour matières sèches | Récipient pour faire cette mesure"
+  },
+  {
+   "id": "80d5aad7",
+   "mot": "face",
+   "categorie": "nom",
+   "traduction": "face",
+   "indication_jointe_a_la_traduction": "Visage, voir visage"
+  },
+  {
+   "id": "2aeec1b0",
+   "mot": "aménité",
+   "categorie": "nom",
+   "traduction": "amenity",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "a272b1d1",
+   "mot": "potager",
+   "categorie": "nom",
+   "traduction": "garden",
+   "indication_jointe_a_la_traduction": "Jardin destiné à la culture des légumes"
+  },
+  {
+   "id": "dea5af22",
+   "mot": "blessure",
+   "categorie": "nom",
+   "traduction": "injury",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "d2ade7b3",
+   "mot": "estime",
+   "categorie": "nom",
+   "traduction": "standing",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "9ddb3bc9",
+   "mot": "écart",
+   "categorie": "nom",
+   "traduction": "departure",
+   "indication_jointe_a_la_traduction": "Action de s’éloigner."
+  },
+  {
+   "id": "e9ef21bf",
+   "mot": "câble",
+   "categorie": "nom",
+   "traduction": "cable",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "aa278e31",
+   "mot": "générosité",
+   "categorie": "nom",
+   "traduction": "generosity",
+   "indication_jointe_a_la_traduction": "Disposition à donner plus qu’on n’est tenu de donner et à recevoir moins qu’on pourrait réclamer"
+  },
+  {
+   "id": "5bd660d6",
+   "mot": "déficience",
+   "categorie": "nom",
+   "traduction": "disability",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "5a60d7c2",
+   "mot": "dialecte",
+   "categorie": "nom",
+   "traduction": "dialect",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "bf2172e5",
+   "mot": "solidité",
+   "categorie": "nom",
+   "traduction": "solidity",
+   "indication_jointe_a_la_traduction": "(aucune)"
+  },
+  {
+   "id": "89320c87",
+   "mot": "suite",
+   "categorie": "nom",
+   "traduction": "sequence",
+   "indication_jointe_a_la_traduction": "(Mathématiques) Succession d’éléments indexés par des entiers | Certain nombre de personnes qui ont succédé les unes aux autres."
+  },
+  {
+   "id": "5639de5b",
+   "mot": "épicéa",
+   "categorie": "nom",
+   "traduction": "spruce",
+   "indication_jointe_a_la_traduction": "Genre de conifères"
+  }
+ ]
+}

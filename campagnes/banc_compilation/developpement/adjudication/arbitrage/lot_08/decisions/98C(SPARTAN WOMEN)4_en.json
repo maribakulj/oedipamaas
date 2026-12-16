@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98C(SPARTAN WOMEN)4",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/f86b15b3.json",
+    "empreinte": "fbf2d809566079fb98f7dc401a9532723d4e1380bf443af5c867a5fdc5b12058"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/f86b15b3/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/f86b15b3/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "groupe : clés SPARTAN WOMEN, WOMEN OF SPARTA ; pas de relation d'origine",
+      "valeur_Y": "groupe : clé SPARTAN WOMEN, type lex:woman, relation lex:of vers SPARTA",
+      "valeur_premiere": "groupe : clés SPARTAN WOMEN, WOMEN OF SPARTA",
+      "decision": "clé de notation seule ; « women » en type ; « of Sparta » relation d'origine vers un référent SPARTA",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the women of Sparta » : un nom commun à article et en minuscule, suivi d'une origine « of Sparta »"
+        }
+      ],
+      "motif": "Règle A8-1 : la désignation du libellé n'est pas un nom propre mais un nom commun et une origine ; 5.3 : une origine n'est pas une clé, c'est une relation vers un lieu. La clé WOMEN OF SPARTA de X fait d'une origine une clé.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait la clé WOMEN OF SPARTA, contre mon propre critère (une origine reste une relation, même quand la clé de notation la contient) ; Y l'applique. Règle A8-1."
+  },
+  "fiche_adjugee": "adjugees/f86b15b3.json",
+  "regles_creees": []
+}

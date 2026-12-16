@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "24D1(POLARIS)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u007.json",
+    "empreinte": "de8878fee59abf9f83a857b5e68d0577e5ec4cee8b395988f94ae58fbcf958db"
+  },
+  "fiches": {
+    "X": "paquets/u007/fiche_X.json",
+    "Y": "paquets/u007/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 « Polaris, Pole star » en énumération",
+      "valeur_Y": "D1 « Polaris, Pole star » en énumération",
+      "valeur_premiere": "pas de D1 : « Polaris, Pole star » est une apposition",
+      "decision": "pas de D1",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Polaris, Pole star » : un nom, puis une désignation à tête nom commun"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme pour les deux fiches) : rouverte (O-9, O-14). R-29, née sur cette unité : une chaîne « Nom, désignation » d'un même individu nommé, figure humaine ou non, est une apposition (2.1), non un D1.",
+      "regles": [
+        "R-29"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un nom à deux clés ['POLARIS', 'POLE STAR']",
+      "valeur_Y": "un nom à deux clés ['POLARIS', 'POLE STAR']",
+      "valeur_premiere": "nom POLARIS ; type lex:pole_star sur le même référent",
+      "decision": "un référent : nom POLARIS ; élément type lex:pole_star",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Polaris, Pole star »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pole star » donné entier"
+        }
+      ],
+      "motif": "R-29 : le nom est une clé, la désignation à tête nom commun un type (5.3) ; « Pole star » n'est pas un nom propre et ne peut entrer ni dans les clés ni dans une union. Un seul type composé : les mots-clés le donnent entier (5.2). O-4, O-14.",
+      "regles": [
+        "R-29"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u007.json",
+  "regles_creees": []
+}

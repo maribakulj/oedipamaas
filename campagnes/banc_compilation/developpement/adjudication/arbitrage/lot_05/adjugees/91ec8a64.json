@@ -1,0 +1,298 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "91ec8a64",
+    "notation": "11I62(JABAL)5",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Jabal (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I62(JABAL)5 : un nom entre parenthèses suivi du suffixe 5"
+        },
+        {
+          "source": "parent",
+          "citation": "« Jabal (hors du contexte biblique) »",
+          "notation": "11I62(JABAL)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(hors du contexte biblique)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la marque « hors du contexte biblique » après « Jabal »"
+        },
+        {
+          "source": "parent",
+          "citation": "« Jabal (hors du contexte biblique) » : la même marque",
+          "notation": "11I62(JABAL)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "adjonctions légendaires/historiques (hors du contexte biblique)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la marque revient après « adjonctions légendaires/historiques »"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - fondateur, ancêtre ~ l'Ancien Testament (hors du contexte biblique) » : la sœur répète aussi la marque après le thème",
+          "notation": "11I62(JABAL)1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "légendaires/historiques",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« legendary/historical » : la même barre oblique"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« histoire » et « légende » : deux mots-clés, aucun terme unique (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jabal, hors du contexte biblique, considéré sous l'aspect d'une adjonction légendaire ou historique (hors contexte biblique) à la vie des personnages masculins de l'Ancien Testament",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "JABAL",
+            "mots": "Jabal"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:contexte",
+            "mots": "contexte biblique"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e2",
+            "propriete": "lex:biblique",
+            "mots": "biblique"
+          },
+          {
+            "id": "e4",
+            "nature": "exclusion",
+            "marque": "non_distinctif",
+            "portee": [
+              "e2",
+              "e3"
+            ],
+            "description": "Jabal n'est pas figuré dans un contexte biblique",
+            "mots": "(hors du contexte biblique)"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:personnage",
+            "mots": "personnages"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "propriete": "lex:masculin",
+            "mots": "masculins"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:testament",
+            "mots": "Ancien Testament"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e7",
+            "propriete": "lex:ancien",
+            "mots": "Ancien"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e7",
+            "mots": "de"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:adjonction",
+            "mots": "adjonctions"
+          },
+          {
+            "id": "e11",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e10",
+            "propriete": {
+              "union": [
+                "lex:légendaire",
+                "lex:historique"
+              ]
+            },
+            "mots": "légendaires/historiques"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:contexte",
+            "mots": "contexte biblique"
+          },
+          {
+            "id": "e13",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e12",
+            "propriete": "lex:biblique",
+            "mots": "biblique"
+          },
+          {
+            "id": "e14",
+            "nature": "exclusion",
+            "marque": "difference",
+            "portee": [
+              "e12",
+              "e13"
+            ],
+            "description": "l'adjonction n'est pas lue dans un contexte biblique",
+            "mots": "(hors du contexte biblique)"
+          },
+          {
+            "id": "e15",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:vie",
+            "mots": "vie"
+          },
+          {
+            "id": "e16",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e10",
+            "relation": "lex:à",
+            "vers": "e15",
+            "mots": "à"
+          },
+          {
+            "id": "e17",
+            "nature": "theme",
+            "marque": "difference",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e10",
+              "e11",
+              "e14",
+              "e12",
+              "e13",
+              "e15",
+              "e16"
+            ],
+            "mots": "adjonctions"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e17"
+            ],
+            "limite": "L1",
+            "description": "la rubrique d'adjonction à la vie du personnage : lien thématique"
+          },
+          {
+            "elements": [
+              "e4",
+              "e14"
+            ],
+            "limite": "L4",
+            "description": "les deux négations du contexte biblique"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y ; étendue du D10 (2.2), énumération (R-11), « Ancien Testament » en type (5.3)."
+}

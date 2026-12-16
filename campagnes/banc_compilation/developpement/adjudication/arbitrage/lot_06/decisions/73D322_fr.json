@@ -1,0 +1,63 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D322",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/a403006e.json",
+    "empreinte": "81caf5e4001047d48ee7ca163f5e130834677abbd28392cea20f0622be9acb5f"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/a403006e/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/a403006e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "coordination_entites, précision designation_d_episode",
+      "valeur_Y": "coordination_entites, précision copresence",
+      "valeur_premiere": "coordination_entites, précision designation_d_episode",
+      "decision": "précision designation_d_episode",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (Matthieu 26:57-66; Marc 14:53-64; Luc 22:54, 22:66-71) » : un renvoi au passage qui raconte la scène"
+        }
+      ],
+      "motif": "La précision ne change pas Φ (O-2, 4.2 bis) : désaccord de forme. Le 3.3 donne designation_d_episode quand le libellé porte un renvoi au passage qui raconte la scène, ce qui est le cas.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre le Christ et le Sanhédrin, et entre le Christ et Caïphe",
+      "valeur_Y": "pas de distincts entre le Christ et ceux devant qui il comparaît",
+      "valeur_premiere": "distincts entre le Christ et le Sanhédrin, et entre le Christ et Caïphe",
+      "decision": "distincts entre le Christ et chacun de ses juges",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Jésus-Christ devant le Sanhédrin et le grand-prêtre, Caïphe » : le Christ comparaît devant d'autres figures"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre deux référents que le libellé présente comme deux figures ; « X devant Y » présente deux figures, celle qui comparaît et ses juges. Sans distincts, un même référent pourrait être le Christ et son juge.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première arrêtait l'étendue du D1 à « le grand-prêtre » ; X et Y s'accordent sur « le Sanhédrin et le grand-prêtre, Caïphe », avec l'apposition. L'accord n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/a403006e.json",
+  "regles_creees": []
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Z41",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u096.json",
+    "empreinte": "2627964060ba27151c614584212f7ec8bcdee960cb3a080fe366b9772b34427a"
+  },
+  "fiches": {
+    "X": "paquets/u096/fiche_X.json",
+    "Y": "paquets/u096/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« for the dead » : relation lex:for de Judas vers les morts ; lecture représentable",
+      "valeur_Y": "relation lex:for de l'événement vers les morts ; lecture représentable",
+      "valeur_premiere": "relation lex:for de l'événement (praying) vers les morts",
+      "decision": "relation lex:for de l'événement vers les morts",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Judas Maccabeus praying for the dead » : complément du verbe, ni rôle de la liste ni lieu"
+        }
+      ],
+      "motif": "R-42 : un complément prépositionnel d'un verbe qui n'a pas de rôle dans la liste fermée et n'est pas un lieu s'écrit par une relation de l'événement vers le complément, non de la figure sujet.",
+      "regles": [
+        "R-42"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u096.json",
+  "regles_creees": []
+}

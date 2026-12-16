@@ -1,0 +1,63 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3009ec1",
+  "notation": "11G25",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11G2",
+   "mots": "activités des anges (au ciel)",
+   "description": "les anges sont au ciel ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des anges en adoration",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "marque": "non_distinctif",
+      "mots": "ange(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:adoration",
+      "marque": "difference",
+      "mots": "adoration"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), ange), type(v(x2), adoration), relation(v(x1), en, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D5 : « en adoration » est un état, non « X en Y » d'une figure nommée (doute : la liste fermée cite « en »). L'état s'écrit en relation lex:en vers l'adoration. « (s) » : pluriel, pas de nombre."
+}

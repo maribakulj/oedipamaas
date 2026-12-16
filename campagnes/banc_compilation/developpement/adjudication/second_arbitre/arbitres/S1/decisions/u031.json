@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F2147",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u031.json",
+    "empreinte": "5e431ed6a5a1366466653fdf85e0346168376ad0875b8bd5125cebcb06c35cf2"
+  },
+  "fiches": {
+    "X": "paquets/u031/fiche_X.json",
+    "Y": "paquets/u031/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "non_representable (L2) : « after the discovery of Peter's escape » est un source_texte",
+      "decision": "non_representable (L2) : « after the discovery of Peter's escape » est un élément source_texte ; la découverte et l'évasion ne sont pas figurées",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« after the discovery of Peter's escape » : une partie du récit désignée par le temps"
+        },
+        {
+          "source": "parent",
+          "notation": "73F214",
+          "citation": "« Peter persecuted in Jerusalem (Acts 12:1-23) » : un récit"
+        }
+      ],
+      "motif": "3.10, texte explicite : une partie d'un récit désignée par le temps (« after the Flood ») est un élément source_texte, et l'événement de repère n'est pas figuré. Les deux fiches figurent la découverte et l'évasion, reliées par lex:after : l'accord contredit ce texte (O-9). La règle fixe du 7.2 rend la lecture non_representable.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u031.json",
+  "regles_creees": []
+}

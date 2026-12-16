@@ -1,0 +1,36 @@
+### 3ef17b5c — 57A7 (en)
+
+- **Libellé (en)** : Benevolence, Beneficence; 'Beneficio', 'Benevolenza o Affettione' (Ripa)
+- **Libellé (fr)** : Bienfaisance, Bienveillance; 'Beneficio', 'Benevolenza o Affettione' (Ripa)
+- **Parent(s)** :
+  - 57A — en : Good and Bad Behaviour, Moral Qualities ; fr : Bonne et Mauvaise Conduite, Qualités Morales
+- **Sœurs** :
+  - 57A1 — en : Good Behaviour ; fr : Bonne Conduite
+  - 57A2 — en : Sense of Duty, Devotion to Duty ; fr : Sentiment du Devoir, Loyauté à son devoir
+  - 57A3 — en : Conscience; 'Coscienza' (Ripa) ; fr : Conscience; 'Coscienza' (Ripa)
+  - 57A4 — en : Shame ; fr : Honte
+  - 57A5 — en : Decency, Shyness, Bashfulness ; fr : Décence, Réserve, Pudeur
+  - 57A6 — en : Virtuousness; 'Amor di Virtù', 'Attione virtuosa', 'Guida sicura de' veri honori', 'Virtù', 'Virtù insuperabile' (Ripa) ; fr : Vertu; 'Amor di Virtù', 'Attione virtuosa', 'Guida sicura de' veri honori', 'Virtù', 'Virtù insuperabile' (Ripa)
+  - 57A8 — en : Gratitude; 'Gratitudine', 'Memoria grata de beneficii ricevuti' (Ripa) ; fr : Gratitude; 'Gratitudine', 'Memoria grata de beneficii ricevuti' (Ripa)
+  - 57A9 — en : Humanity, Politeness; 'Cortesia', 'Humanità' (Ripa) ; fr : Humanité, Politesse; 'Cortesia', 'Humanità' (Ripa)
+- **Enfants** :
+  - 57A71 — en : Magnanimity; 'Grandezza e robustezza d'animo', 'Magnanimità' (Ripa) ; fr : Magnanimité; 'Grandezza e robustezza d'animo', 'Magnanimità' (Ripa)
+  - 57A72 — en : Tolerance, Long-suffering; 'Longanimità', 'Toleranza' (Ripa) ; fr : Tolérance, Longanimité; 'Longanimità', 'Toleranza' (Ripa)
+  - 57A73 — en : Indulgence, Clemency; 'Clemenza', 'Clemenza & Moderatione', 'Indulgenza' (Ripa) ; fr : Indulgence, Clémence; 'Clemenza', 'Clemenza & Moderatione', 'Indulgenza' (Ripa)
+  - 57A74 — en : Forgivingness ; fr : Miséricorde
+  - 57A75 — en : Mercy, Compassion; 'Compassione', 'Misericordia' (Ripa) ; fr : Pitié, Compassion; 'Compassione', 'Misericordia' (Ripa)
+  - 57A76 — en : Favourableness ; fr : État Favorable
+  - 57A77 — en : Friendliness, Gentleness, Affability; 'Affabilità, piacevolezza, amabilità', 'Animo piacevole, trattabile & amorevole', 'Benignità' (Ripa) ; fr : Amabilité, Gentillesse, Affabilité; 'Affabilità, piacevolezza, amabilità', 'Animo piacevole, trattabile & amorevole', 'Benignità' (Ripa)
+- **Mots-clés (en)** :
+  - Beneficio
+  - Benevolenza o Affettione
+  - Ripa
+  - beneficence
+  - benevolence
+- **Mots-clés (fr)** :
+  - Beneficio
+  - Benevolenza o Affettione
+  - Ripa
+  - bienfaisance
+  - bienveillance
+- **Notes** : non disponibles dans la base

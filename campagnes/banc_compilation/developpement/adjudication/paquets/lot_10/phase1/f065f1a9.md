@@ -1,0 +1,23 @@
+### f065f1a9 — 98C(SULPICIA)8 (en)
+
+- **Libellé (en)** : (story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history
+- **Libellé (fr)** : (histoire de) Sulpicia - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+- **Parent(s)** :
+  - 98C(SULPICIA) — en : (story of) Sulpicia ; fr : (histoire de) Sulpicia
+- **Sœurs** :
+  - 98C(SULPICIA)1 — en : (story of) Sulpicia - early life, infancy, upbringing of person from classical history ; fr : (histoire de) Sulpicia - petite enfance, enfance, éducation d'un personnage de l'antiquité classique
+  - 98C(SULPICIA)2 — en : (story of) Sulpicia - love-affairs of person from classical history ; fr : (histoire de) Sulpicia - les amours d'un personnage de l'antiquité classique
+  - 98C(SULPICIA)3 — en : (story of) Sulpicia - representations to which the NAME of a person from classical history may be attached ; fr : (histoire de) Sulpicia - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique
+  - 98C(SULPICIA)4 — en : (story of) Sulpicia - aggressive relationships of person from classical history ; fr : (histoire de) Sulpicia - relations agressives d'un personnage de l'antiquité classique
+  - 98C(SULPICIA)5 — en : non-aggressive activities of Sulpicia ; fr : activités non agressives de Sulpicia
+  - 98C(SULPICIA)6 — en : (story of) Sulpicia - suffering, misfortune of person from classical history ; fr : (histoire de) Sulpicia - souffrance, mésaventures d'un personnage de l'antiquité classique
+  - 98C(SULPICIA)7 — en : (story of) Sulpicia - post-mortem occurrences ~ person from classical history ; fr : (histoire de) Sulpicia - événements posthumes ~ personnage de l'antiquité classique
+  - 98C(SULPICIA)9 — en : (story of) Sulpicia - portrait of person from classical history ; fr : (histoire de) Sulpicia - portrait d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - fable
+  - legend
+- **Mots-clés (fr)** :
+  - fable
+  - légende
+- **Notes** : non disponibles dans la base

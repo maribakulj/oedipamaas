@@ -1,0 +1,112 @@
+[
+ {
+  "id": "9ee9dc1c",
+  "reponse": "oui",
+  "justification": "Anoure s'emploie aussi en adjectif (amphibiens anoures) : dépourvu de queue."
+ },
+ {
+  "id": "16f45389",
+  "reponse": "oui",
+  "justification": "Calotte glaciaire désigne la masse de glace couvrant une région, polaire ou montagneuse."
+ },
+ {
+  "id": "19e890e7",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Requête signifie demande, pétition ou interrogation informatique, jamais effort ni labeur."
+ },
+ {
+  "id": "7b38e75a",
+  "reponse": "oui",
+  "justification": "Frisquet : un peu froid, frais (temps, pièce) ; sens courant et familier proche de cool."
+ },
+ {
+  "id": "ab855a98",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Rapidité seul désigne la vitesse ; la vivacité d'esprit se dit « rapidité d'esprit », paraphrase d'un cas plus précis (léger doute)."
+ },
+ {
+  "id": "8f48dc56",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Consacrer = sanctifier, dédier, sanctionner ; on ne dit pas « enfermer dans une châsse »."
+ },
+ {
+  "id": "84c32821",
+  "reponse": "oui",
+  "justification": "Antipathie : aversion instinctive, répugnance envers quelqu'un ou quelque chose."
+ },
+ {
+  "id": "d37edc78",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Jour ne désigne pas une occasion favorable ; ce sens est celui de l'anglais day (his day in court)."
+ },
+ {
+  "id": "64305f0a",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Faîte est le sommet d'un toit ou le point culminant ; la Couronne se dit « couronne »."
+ },
+ {
+  "id": "9adfb70e",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Cravache est l'instrument ; le coup se dit « coup de cravache » (paraphrase), apparenté mais distinct."
+ },
+ {
+  "id": "293ef611",
+  "reponse": "oui",
+  "justification": "Porte désigne l'ouverture d'accès d'une pièce ou d'un bâtiment, et sa fermeture."
+ },
+ {
+  "id": "09100b7c",
+  "reponse": "indecidable",
+  "justification": "Terme technique de mécanique des cames (course maximale) : je ne sais pas si « jet » s'emploie ainsi."
+ },
+ {
+  "id": "cd264a63",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "Dame est un nom (ou forme de damer) ; le verbe pour promouvoir un pion est « damer »."
+ },
+ {
+  "id": "60ee1761",
+  "reponse": "oui",
+  "justification": "Pignouf : familier, rustre, mufle, individu grossier et balourd ; sens proche de lout (léger doute sur la maladresse)."
+ },
+ {
+  "id": "c166504a",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Affectation = attribution, assignation, ou manière affectée ; pas l'acte de s'approprier (sens de l'anglais appropriation)."
+ },
+ {
+  "id": "08d4ba17",
+  "reponse": "oui",
+  "justification": "Chardonneret : petit passereau au masque rouge et aux ailes jaune et noir."
+ },
+ {
+  "id": "d9952e0b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Fermeture Éclair est le zip du vêtement ; le code postal n'a aucun lien (sens de l'anglais ZIP)."
+ },
+ {
+  "id": "35078cc5",
+  "reponse": "oui",
+  "justification": "Vaticinateur : rare et littéraire, celui qui prophétise, vaticine."
+ },
+ {
+  "id": "1925e6d1",
+  "reponse": "oui",
+  "justification": "Patrimoine : biens hérités des ascendants, héritage familial ; sens de patrimony attesté."
+ },
+ {
+  "id": "c4876400",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Génie : esprit, talent, être surnaturel, art de l'ingénieur ; aucune chute d'eau (Angel Falls est un nom propre anglais)."
+ }
+]

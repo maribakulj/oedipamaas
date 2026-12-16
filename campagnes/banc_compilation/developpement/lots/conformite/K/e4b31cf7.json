@@ -1,0 +1,21 @@
+{
+  "id": "e4b31cf7",
+  "notation": "47F",
+  "langue": "fr",
+  "annotateur": "K",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "avant et après",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e1 dont les mots « avant et après la production » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « avant et après la production » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/K/fiches.json"
+}

@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "678309e3",
+    "notation": "11H(JOHN OF CAPESTRANO)9",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the Franciscan friar John of Capestrano; possible attributes: (monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet - portrait of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(JOHN OF CAPESTRANO)9 : un nom entre parenthèses suivi du suffixe 9"
+        },
+        {
+          "source": "parent",
+          "citation": "the Franciscan friar John of Capestrano; possible attributes : … : le libellé répète le parent",
+          "notation": "11H(JOHN OF CAPESTRANO)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "portrait of male saint",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« portrait of » : un genre, avec son sujet"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« portrait »"
+        },
+        {
+          "source": "soeurs",
+          "citation": "… - portrait of male saint : le gabarit commun",
+          "notation": "11H(JOHN OF CAPESTRANO)9"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un portrait du frère franciscain John of Capestrano, saint",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "John of Capestrano",
+            "sorte": "individu",
+            "nom": "JOHN OF CAPESTRANO"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "friar",
+            "porte_sur": "e1",
+            "type": "lex:friar"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "Franciscan",
+            "porte_sur": "e1",
+            "propriete": "lex:franciscan"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "male saint",
+            "porte_sur": "e1",
+            "type": "lex:male_saint"
+          },
+          {
+            "id": "e5",
+            "nature": "genre",
+            "marque": "difference",
+            "mots": "portrait",
+            "genre": "lex:portrait"
+          },
+          {
+            "id": "e6",
+            "nature": "sujet_oeuvre",
+            "marque": "difference",
+            "mots": "portrait of male saint",
+            "sujets": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "possible attributes: (monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L3",
+            "description": "le sujet du portrait : un lien entre l'œuvre et ce qu'elle représente"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y (« male saint » en un seul type, 5.2)."
+}

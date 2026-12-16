@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fb969bef",
+  "notation": "71M54",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Élie vient au mont Horeb, où il demeure dans une caverne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ELIJAH",
+      "mots": "Elijah"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:come",
+      "mots": "comes"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Elijah comes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HOREB",
+      "mots": "Horeb"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "type": "lex:mount",
+      "mots": "Mount"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:to",
+      "vers": "e4",
+      "mots": "to"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:dwell",
+      "mots": "dwells"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "he dwells"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:where",
+      "vers": "e4",
+      "mots": "where"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:cave",
+      "mots": "cave"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e10",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ELIJAH']), evenement(v(e1), come), role(v(e1), agent, v(x)), nom(v(x2), ['HOREB']), type(v(x2), mount), relation(v(x), to, v(x2)), evenement(v(e2), dwell), role(v(e2), agent, v(x)), relation(v(e2), where, v(x2)), type(v(x3), cave), relation(v(x), in, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Une seule figure (Élie, repris par « he ») : pas de D2 ; « he » n'est pas un possessif. But et lieu du déplacement : relations de la figure (3.6). « where » est pris comme relation de l'événement vers le mont, faute de mieux (doute). Élie et le mont Horeb viennent du parent."
+}

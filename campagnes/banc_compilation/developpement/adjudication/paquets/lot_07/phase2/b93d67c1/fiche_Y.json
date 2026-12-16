@@ -1,0 +1,166 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b93d67c1",
+  "notation": "91E12",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Cura making man",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un participe « making » à complément : deux figures, Cura (agent) et l'homme (patient)"
+    },
+    {
+     "source": "parent",
+     "citation": "« creation of man by some creative force »",
+     "notation": "91E1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Cura making man with a clod of earth",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with a clod of earth » : « with » entre la figure et un objet"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« clod », « earth »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » pourrait introduire l'instrument de « making » (régi par le verbe) : ici lu comme relation figure-objet (3.6)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "91E1",
+   "mots": "creation of man by some creative force",
+   "description": "la création de l'homme par une force créatrice"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Cura fabrique l'homme avec une motte de terre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "CURA",
+      "mots": "Cura"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:make",
+      "mots": "making"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Cura making"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:man",
+      "mots": "man"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "making man"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "Cura making man"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:clod",
+      "mots": "clod"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e7",
+      "mots": "with"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:earth",
+      "mots": "earth"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e9",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c),['CURA']), evenement(v(e),make), role(v(e),agent,v(c)), type(v(m),man), role(v(e),patient,v(m)), distincts(v(c),v(m)), type(v(d),clod), relation(v(c),with,v(d)), type(v(t),earth), relation(v(d),of,v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« with a clod of earth » : relation lex:with (3.6), non un rôle instrument : le guide ne dit pas lequel quand le « with » donne la matière; doute. « of earth » : « of » + chose. « making » et « creation » (parent) : je ne les tiens pas pour le même prédicat. « man » est dans le parent : non distinctif."
+}

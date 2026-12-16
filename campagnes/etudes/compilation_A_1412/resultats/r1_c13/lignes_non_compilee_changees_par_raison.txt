@@ -1,0 +1,9 @@
+devient_compilee([divergence_des_langues]) 19
+autre(partielle,partielle,perdus([])-gagnes([contexte_coupe])) 6
+autre(partielle,partielle,perdus([])-gagnes([coordination_non_resolue])) 2
+autre(partielle,partielle,perdus([])-gagnes([groupe_lu_comme_union])) 2
+autre(partielle,partielle,perdus([])-gagnes([non_couvert])) 4
+autre(partielle,partielle,perdus([])-gagnes([possessif_non_lie])) 293
+autre(partielle,partielle,perdus([divergence_des_langues])-gagnes([coordination_non_resolue])) 10
+autre(partielle,partielle,perdus([divergence_des_langues])-gagnes([non_couvert])) 4
+autre(partielle,partielle,perdus([divergence_des_langues])-gagnes([possessif_non_lie])) 5

@@ -1,0 +1,63 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ebd167c2",
+  "notation": "44BB16511",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un cortège de couronnement, avec une souveraine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:procession",
+      "mots": "procession"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:coronation",
+      "mots": "coronation"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:ruler",
+      "mots": "ruler"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e3",
+      "propriete": "lex:female",
+      "mots": "female"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), procession), propriete(v(e1), coronation), type(v(e3), ruler), propriete(v(e3), female)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : pas de construction pour « - BB - ». Tout est non distinctif (parents 44B16511 et 44BB1651). « coronation procession » : nom composé décomposé (la tête, un événement ; « coronation » en propriété). Le lien entre la souveraine et le cortège n'est pas dit par le libellé : je ne l'écris pas (5.8)."
+}

@@ -1,0 +1,3058 @@
+{
+ "fr_positif": {
+  "textes_mesures": 99,
+  "codes_total": 25456,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 760,
+    "par_texte": 7.68,
+    "part_pct": 3.0
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 7577,
+    "par_texte": 76.54,
+    "part_pct": 29.8
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 17119,
+    "par_texte": 172.92,
+    "part_pct": 67.2
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 7650,
+    "par_texte": 77.27,
+    "part_pct": 44.7
+   },
+   {
+    "valeur": "2",
+    "codes": 5027,
+    "par_texte": 50.78,
+    "part_pct": 29.4
+   },
+   {
+    "valeur": "3",
+    "codes": 2158,
+    "par_texte": 21.8,
+    "part_pct": 12.6
+   },
+   {
+    "valeur": "4",
+    "codes": 1308,
+    "par_texte": 13.21,
+    "part_pct": 7.6
+   },
+   {
+    "valeur": "≥5",
+    "codes": 976,
+    "par_texte": 9.86,
+    "part_pct": 5.7
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 8337
+ },
+ "fr_negatif": {
+  "textes_mesures": 99,
+  "codes_total": 24013,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 746,
+    "par_texte": 7.54,
+    "part_pct": 3.1
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 7007,
+    "par_texte": 70.78,
+    "part_pct": 29.2
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 16260,
+    "par_texte": 164.24,
+    "part_pct": 67.7
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 7044,
+    "par_texte": 71.15,
+    "part_pct": 43.3
+   },
+   {
+    "valeur": "2",
+    "codes": 4975,
+    "par_texte": 50.25,
+    "part_pct": 30.6
+   },
+   {
+    "valeur": "3",
+    "codes": 2234,
+    "par_texte": 22.57,
+    "part_pct": 13.7
+   },
+   {
+    "valeur": "4",
+    "codes": 1163,
+    "par_texte": 11.75,
+    "part_pct": 7.2
+   },
+   {
+    "valeur": "≥5",
+    "codes": 844,
+    "par_texte": 8.53,
+    "part_pct": 5.2
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 7753
+ },
+ "fr_indetermine": {
+  "textes_mesures": 96,
+  "codes_total": 20515,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 595,
+    "par_texte": 6.2,
+    "part_pct": 2.9
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 5970,
+    "par_texte": 62.19,
+    "part_pct": 29.1
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 13950,
+    "par_texte": 145.31,
+    "part_pct": 68.0
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 6109,
+    "par_texte": 63.64,
+    "part_pct": 43.8
+   },
+   {
+    "valeur": "2",
+    "codes": 3983,
+    "par_texte": 41.49,
+    "part_pct": 28.6
+   },
+   {
+    "valeur": "3",
+    "codes": 1976,
+    "par_texte": 20.58,
+    "part_pct": 14.2
+   },
+   {
+    "valeur": "4",
+    "codes": 1101,
+    "par_texte": 11.47,
+    "part_pct": 7.9
+   },
+   {
+    "valeur": "≥5",
+    "codes": 781,
+    "par_texte": 8.14,
+    "part_pct": 5.6
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 6565
+ },
+ "top30_fr": {
+  "type_de_la_requete_T": [
+   {
+    "concept": "représentation",
+    "codes": 676,
+    "par_texte": 6.83,
+    "part_des_codes_pct": 2.7,
+    "requetes_de_l_index_contenant_T": 73
+   },
+   {
+    "concept": "travail",
+    "codes": 497,
+    "par_texte": 5.02,
+    "part_des_codes_pct": 2.0,
+    "requetes_de_l_index_contenant_T": 79
+   },
+   {
+    "concept": "homme",
+    "codes": 443,
+    "par_texte": 4.47,
+    "part_des_codes_pct": 1.7,
+    "requetes_de_l_index_contenant_T": 304
+   },
+   {
+    "concept": "bras",
+    "codes": 395,
+    "par_texte": 3.99,
+    "part_des_codes_pct": 1.6,
+    "requetes_de_l_index_contenant_T": 69
+   },
+   {
+    "concept": "organe",
+    "codes": 348,
+    "par_texte": 3.52,
+    "part_des_codes_pct": 1.4,
+    "requetes_de_l_index_contenant_T": 7
+   },
+   {
+    "concept": "de",
+    "codes": 346,
+    "par_texte": 3.49,
+    "part_des_codes_pct": 1.4,
+    "requetes_de_l_index_contenant_T": 1
+   },
+   {
+    "concept": "tête",
+    "codes": 340,
+    "par_texte": 3.43,
+    "part_des_codes_pct": 1.3,
+    "requetes_de_l_index_contenant_T": 196
+   },
+   {
+    "concept": "parent",
+    "codes": 264,
+    "par_texte": 2.67,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 50
+   },
+   {
+    "concept": "dessin",
+    "codes": 261,
+    "par_texte": 2.64,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 23
+   },
+   {
+    "concept": "atelier",
+    "codes": 251,
+    "par_texte": 2.54,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 16
+   },
+   {
+    "concept": "animal",
+    "codes": 249,
+    "par_texte": 2.52,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 230
+   },
+   {
+    "concept": "instrument",
+    "codes": 243,
+    "par_texte": 2.45,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 95
+   },
+   {
+    "concept": "communication",
+    "codes": 237,
+    "par_texte": 2.39,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 12
+   },
+   {
+    "concept": "objet",
+    "codes": 229,
+    "par_texte": 2.31,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 114
+   },
+   {
+    "concept": "position",
+    "codes": 229,
+    "par_texte": 2.31,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 29
+   },
+   {
+    "concept": "geste",
+    "codes": 217,
+    "par_texte": 2.19,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 20
+   },
+   {
+    "concept": "théâtre",
+    "codes": 215,
+    "par_texte": 2.17,
+    "part_des_codes_pct": 0.8,
+    "requetes_de_l_index_contenant_T": 17
+   },
+   {
+    "concept": "main",
+    "codes": 208,
+    "par_texte": 2.1,
+    "part_des_codes_pct": 0.8,
+    "requetes_de_l_index_contenant_T": 214
+   },
+   {
+    "concept": "construction",
+    "codes": 205,
+    "par_texte": 2.07,
+    "part_des_codes_pct": 0.8,
+    "requetes_de_l_index_contenant_T": 64
+   },
+   {
+    "concept": "esprit",
+    "codes": 198,
+    "par_texte": 2.0,
+    "part_des_codes_pct": 0.8,
+    "requetes_de_l_index_contenant_T": 35
+   },
+   {
+    "concept": "membre",
+    "codes": 182,
+    "par_texte": 1.84,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 23
+   },
+   {
+    "concept": "passage",
+    "codes": 180,
+    "par_texte": 1.82,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 15
+   },
+   {
+    "concept": "science",
+    "codes": 179,
+    "par_texte": 1.81,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 14
+   },
+   {
+    "concept": "événement",
+    "codes": 177,
+    "par_texte": 1.79,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 994
+   },
+   {
+    "concept": "place",
+    "codes": 173,
+    "par_texte": 1.75,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 28
+   },
+   {
+    "concept": "air",
+    "codes": 171,
+    "par_texte": 1.73,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 51
+   },
+   {
+    "concept": "état",
+    "codes": 163,
+    "par_texte": 1.65,
+    "part_des_codes_pct": 0.6,
+    "requetes_de_l_index_contenant_T": 19
+   },
+   {
+    "concept": "signe",
+    "codes": 162,
+    "par_texte": 1.64,
+    "part_des_codes_pct": 0.6,
+    "requetes_de_l_index_contenant_T": 28
+   },
+   {
+    "concept": "élément",
+    "codes": 162,
+    "par_texte": 1.64,
+    "part_des_codes_pct": 0.6,
+    "requetes_de_l_index_contenant_T": 11
+   },
+   {
+    "concept": "décoration",
+    "codes": 161,
+    "par_texte": 1.63,
+    "part_des_codes_pct": 0.6,
+    "requetes_de_l_index_contenant_T": 23
+   }
+  ],
+  "mot_du_texte_W": [
+   {
+    "concept": "tête",
+    "codes": 1442,
+    "par_texte": 14.57,
+    "part_des_codes_pct": 5.7
+   },
+   {
+    "concept": "main",
+    "codes": 1204,
+    "par_texte": 12.16,
+    "part_des_codes_pct": 4.7
+   },
+   {
+    "concept": "homme",
+    "codes": 895,
+    "par_texte": 9.04,
+    "part_des_codes_pct": 3.5
+   },
+   {
+    "concept": "place",
+    "codes": 847,
+    "par_texte": 8.56,
+    "part_des_codes_pct": 3.3
+   },
+   {
+    "concept": "femme",
+    "codes": 781,
+    "par_texte": 7.89,
+    "part_des_codes_pct": 3.1
+   },
+   {
+    "concept": "pied",
+    "codes": 672,
+    "par_texte": 6.79,
+    "part_des_codes_pct": 2.6
+   },
+   {
+    "concept": "figure",
+    "codes": 663,
+    "par_texte": 6.7,
+    "part_des_codes_pct": 2.6
+   },
+   {
+    "concept": "trait",
+    "codes": 649,
+    "par_texte": 6.56,
+    "part_des_codes_pct": 2.5
+   },
+   {
+    "concept": "groupe",
+    "codes": 503,
+    "par_texte": 5.08,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "bras",
+    "codes": 503,
+    "par_texte": 5.08,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "feuille",
+    "codes": 475,
+    "par_texte": 4.8,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "atelier",
+    "codes": 463,
+    "par_texte": 4.68,
+    "part_des_codes_pct": 1.8
+   },
+   {
+    "concept": "milieu",
+    "codes": 417,
+    "par_texte": 4.21,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "route",
+    "codes": 407,
+    "par_texte": 4.11,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "port",
+    "codes": 394,
+    "par_texte": 3.98,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "image",
+    "codes": 371,
+    "par_texte": 3.75,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "porte",
+    "codes": 361,
+    "par_texte": 3.65,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "eau",
+    "codes": 358,
+    "par_texte": 3.62,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "feu",
+    "codes": 348,
+    "par_texte": 3.52,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "de",
+    "codes": 346,
+    "par_texte": 3.49,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "fond",
+    "codes": 320,
+    "par_texte": 3.23,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "bâton",
+    "codes": 320,
+    "par_texte": 3.23,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "bouche",
+    "codes": 318,
+    "par_texte": 3.21,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "planche",
+    "codes": 310,
+    "par_texte": 3.13,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "lumière",
+    "codes": 302,
+    "par_texte": 3.05,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "cœur",
+    "codes": 296,
+    "par_texte": 2.99,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "coup",
+    "codes": 289,
+    "par_texte": 2.92,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "coin",
+    "codes": 279,
+    "par_texte": 2.82,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "mort",
+    "codes": 279,
+    "par_texte": 2.82,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "saint",
+    "codes": 273,
+    "par_texte": 2.76,
+    "part_des_codes_pct": 1.1
+   }
+  ],
+  "couple_mot_type": [
+   {
+    "concept": "de → de",
+    "codes": 346,
+    "par_texte": 3.49,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "planche → représentation",
+    "codes": 270,
+    "par_texte": 2.73,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "femme → fille",
+    "codes": 126,
+    "par_texte": 1.27,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "main → bras",
+    "codes": 104,
+    "par_texte": 1.05,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "homme → bras",
+    "codes": 104,
+    "par_texte": 1.05,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "lettre → représentation",
+    "codes": 90,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "appareil → représentation",
+    "codes": 90,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "échantillon → représentation",
+    "codes": 90,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "jeu → représentation",
+    "codes": 90,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "main → main",
+    "codes": 86,
+    "par_texte": 0.87,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "femme → homme",
+    "codes": 75,
+    "par_texte": 0.76,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "femme → atelier",
+    "codes": 60,
+    "par_texte": 0.61,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → membre",
+    "codes": 59,
+    "par_texte": 0.6,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "femme → tête",
+    "codes": 59,
+    "par_texte": 0.6,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "eau → travail",
+    "codes": 54,
+    "par_texte": 0.55,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "habit → travail",
+    "codes": 52,
+    "par_texte": 0.53,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "homme → animal",
+    "codes": 52,
+    "par_texte": 0.53,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → acteur",
+    "codes": 51,
+    "par_texte": 0.52,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → homme",
+    "codes": 50,
+    "par_texte": 0.51,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → tête",
+    "codes": 50,
+    "par_texte": 0.51,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "lettre → portrait",
+    "codes": 50,
+    "par_texte": 0.51,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → organe",
+    "codes": 48,
+    "par_texte": 0.48,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "femme → parent",
+    "codes": 48,
+    "par_texte": 0.48,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "trait → travail",
+    "codes": 43,
+    "par_texte": 0.43,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "place → travail",
+    "codes": 42,
+    "par_texte": 0.42,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "figure → dessin",
+    "codes": 42,
+    "par_texte": 0.42,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "main → atelier",
+    "codes": 41,
+    "par_texte": 0.41,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "pied → main",
+    "codes": 41,
+    "par_texte": 0.41,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "homme → tête",
+    "codes": 41,
+    "par_texte": 0.41,
+    "part_des_codes_pct": 0.2
+   },
+   {
+    "concept": "atelier → travail",
+    "codes": 40,
+    "par_texte": 0.4,
+    "part_des_codes_pct": 0.2
+   }
+  ],
+  "sens_temoin_s0": [
+   {
+    "concept": "arm/branch/limb.n [102737833]",
+    "codes": 416,
+    "par_texte": 4.2,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "mot(fr,de) [mot(fr,de)]",
+    "codes": 346,
+    "par_texte": 3.49,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "person/individual/someone.n [100007846]",
+    "codes": 277,
+    "par_texte": 2.8,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "plate.n [103960664]",
+    "codes": 271,
+    "par_texte": 2.74,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "female/female person.n [109619168]",
+    "codes": 267,
+    "par_texte": 2.7,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "charwoman/char/cleaning woman.n [109911226]",
+    "codes": 237,
+    "par_texte": 2.39,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "bridge player/hand.n [109875353]",
+    "codes": 221,
+    "par_texte": 2.23,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "hand/helping hand.n [101208460]",
+    "codes": 209,
+    "par_texte": 2.11,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "guy/cat/hombre.n [110153414]",
+    "codes": 203,
+    "par_texte": 2.05,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "stage set/set.n [104297476]",
+    "codes": 181,
+    "par_texte": 1.83,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "womanhood/woman/fair sex.n [108477634]",
+    "codes": 180,
+    "par_texte": 1.82,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "hand.n [108650157]",
+    "codes": 165,
+    "par_texte": 1.67,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "font/fount/typeface.n [106825399]",
+    "codes": 153,
+    "par_texte": 1.55,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "expression/look/aspect.n [104679738]",
+    "codes": 145,
+    "par_texte": 1.46,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "figure.n [100556992]",
+    "codes": 145,
+    "par_texte": 1.46,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "stage/leg.n [100306900]",
+    "codes": 143,
+    "par_texte": 1.44,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "occupation/business/job.n [100582388]",
+    "codes": 137,
+    "par_texte": 1.38,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "human body/physical body/material body.n [105217168]",
+    "codes": 132,
+    "par_texte": 1.33,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "saint/holy man/holy person.n [110546850]",
+    "codes": 130,
+    "par_texte": 1.31,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "marriage/married couple/man and wife.n [107989373]",
+    "codes": 122,
+    "par_texte": 1.23,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "design/pattern/figure.n [103178782]",
+    "codes": 122,
+    "par_texte": 1.23,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "homo/man/human being.n [102472293]",
+    "codes": 121,
+    "par_texte": 1.22,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "head.n [109301844]",
+    "codes": 118,
+    "par_texte": 1.19,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "effort/elbow grease/exertion.n [100621627]",
+    "codes": 118,
+    "par_texte": 1.19,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "point/head.n [106822034]",
+    "codes": 108,
+    "par_texte": 1.09,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "sword/blade/brand.n [104373894]",
+    "codes": 105,
+    "par_texte": 1.06,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "banner/streamer.n [102788021]",
+    "codes": 105,
+    "par_texte": 1.06,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "room/way/elbow room.n [113777764]",
+    "codes": 104,
+    "par_texte": 1.05,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "foot.n [110101078]",
+    "codes": 103,
+    "par_texte": 1.04,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "mouthpiece/mouth.n [110335801]",
+    "codes": 99,
+    "par_texte": 1.0,
+    "part_des_codes_pct": 0.4
+   }
+  ],
+  "noeuds_de_chaine_hors_sens_de_depart": [
+   {
+    "concept": "person/individual/someone.n [100007846]",
+    "codes": 1471,
+    "par_texte": 14.86,
+    "part_des_codes_pct": 5.8
+   },
+   {
+    "concept": "act/deed/human action.n [100030358]",
+    "codes": 618,
+    "par_texte": 6.24,
+    "part_des_codes_pct": 2.4
+   },
+   {
+    "concept": "material/stuff.n [114580897]",
+    "codes": 607,
+    "par_texte": 6.13,
+    "part_des_codes_pct": 2.4
+   },
+   {
+    "concept": "representation.n [104076846]",
+    "codes": 592,
+    "par_texte": 5.98,
+    "part_des_codes_pct": 2.3
+   },
+   {
+    "concept": "part/portion/component part.n [113809207]",
+    "codes": 544,
+    "par_texte": 5.49,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "substance.n [100019613]",
+    "codes": 541,
+    "par_texte": 5.46,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "region/part.n [108630039]",
+    "codes": 499,
+    "par_texte": 5.04,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "worker.n [109632518]",
+    "codes": 468,
+    "par_texte": 4.73,
+    "part_des_codes_pct": 1.8
+   },
+   {
+    "concept": "part/piece.n [109385911]",
+    "codes": 441,
+    "par_texte": 4.45,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "activity.n [100407535]",
+    "codes": 418,
+    "par_texte": 4.22,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "signal/signaling/sign.n [106791372]",
+    "codes": 412,
+    "par_texte": 4.16,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "body part.n [105220461]",
+    "codes": 398,
+    "par_texte": 4.02,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "design/pattern/figure.n [103178782]",
+    "codes": 389,
+    "par_texte": 3.93,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "action.n [100037396]",
+    "codes": 371,
+    "par_texte": 3.75,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "change.n [100191142]",
+    "codes": 371,
+    "par_texte": 3.75,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "location.n [100027167]",
+    "codes": 358,
+    "par_texte": 3.62,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "symbol.n [106806469]",
+    "codes": 354,
+    "par_texte": 3.58,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "structure/construction.n [104341686]",
+    "codes": 326,
+    "par_texte": 3.29,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "adult/grownup.n [109605289]",
+    "codes": 321,
+    "par_texte": 3.24,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "animal/animate being/beast.n [100015388]",
+    "codes": 313,
+    "par_texte": 3.16,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "object/physical object.n [100002684]",
+    "codes": 291,
+    "par_texte": 2.94,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "emblem.n [103282591]",
+    "codes": 283,
+    "par_texte": 2.86,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "whole/unit.n [100003553]",
+    "codes": 282,
+    "par_texte": 2.85,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "motion/movement/move.n [100279835]",
+    "codes": 272,
+    "par_texte": 2.75,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "illustration.n [103561345]",
+    "codes": 271,
+    "par_texte": 2.74,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "contestant.n [109613191]",
+    "codes": 263,
+    "par_texte": 2.66,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "weapon/arm/weapon system.n [104565375]",
+    "codes": 262,
+    "par_texte": 2.65,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "leader.n [109623038]",
+    "codes": 262,
+    "par_texte": 2.65,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "player/participant.n [110439851]",
+    "codes": 253,
+    "par_texte": 2.56,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "decoration/ornament/ornamentation.n [103169390]",
+    "codes": 246,
+    "par_texte": 2.48,
+    "part_des_codes_pct": 1.0
+   }
+  ],
+  "noeuds_intermediaires_de_chaine": [
+   {
+    "concept": "substance.n [100019613]",
+    "codes": 533,
+    "par_texte": 5.38,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "activity.n [100407535]",
+    "codes": 408,
+    "par_texte": 4.12,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "body part.n [105220461]",
+    "codes": 398,
+    "par_texte": 4.02,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "material/stuff.n [114580897]",
+    "codes": 380,
+    "par_texte": 3.84,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "symbol.n [106806469]",
+    "codes": 329,
+    "par_texte": 3.32,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "change.n [100191142]",
+    "codes": 316,
+    "par_texte": 3.19,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "action.n [100037396]",
+    "codes": 309,
+    "par_texte": 3.12,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "illustration.n [103561345]",
+    "codes": 271,
+    "par_texte": 2.74,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "contestant.n [109613191]",
+    "codes": 263,
+    "par_texte": 2.66,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "whole/unit.n [100003553]",
+    "codes": 263,
+    "par_texte": 2.66,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "worker.n [109632518]",
+    "codes": 255,
+    "par_texte": 2.58,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "emblem.n [103282591]",
+    "codes": 238,
+    "par_texte": 2.4,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "skilled worker/trained worker/skilled workman.n [110605985]",
+    "codes": 236,
+    "par_texte": 2.38,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "artifact/artefact.n [100021939]",
+    "codes": 225,
+    "par_texte": 2.27,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "card player.n [109894654]",
+    "codes": 221,
+    "par_texte": 2.23,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "chordate.n [101466257]",
+    "codes": 205,
+    "par_texte": 2.07,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "vertebrate/craniate.n [101471682]",
+    "codes": 205,
+    "par_texte": 2.07,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "motion/movement/move.n [100279835]",
+    "codes": 200,
+    "par_texte": 2.02,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "region/part.n [108630039]",
+    "codes": 199,
+    "par_texte": 2.01,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "placental/placental mammal/eutherian.n [101886756]",
+    "codes": 190,
+    "par_texte": 1.92,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "publication.n [106589574]",
+    "codes": 182,
+    "par_texte": 1.84,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "alcohol/alcoholic drink/alcoholic beverage.n [107884567]",
+    "codes": 179,
+    "par_texte": 1.81,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "organism/being.n [100004475]",
+    "codes": 178,
+    "par_texte": 1.8,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "living thing/animate thing.n [100004258]",
+    "codes": 178,
+    "par_texte": 1.8,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "vascular plant/tracheophyte.n [113083586]",
+    "codes": 176,
+    "par_texte": 1.78,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "player/participant.n [110439851]",
+    "codes": 170,
+    "par_texte": 1.72,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "adult/grownup.n [109605289]",
+    "codes": 169,
+    "par_texte": 1.71,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "written symbol/printed symbol.n [106817623]",
+    "codes": 161,
+    "par_texte": 1.63,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "marking.n [104680285]",
+    "codes": 159,
+    "par_texte": 1.61,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "act/deed/human action.n [100030358]",
+    "codes": 158,
+    "par_texte": 1.6,
+    "part_des_codes_pct": 0.6
+   }
+  ]
+ },
+ "fan_out_fr_positif": {
+  "mots_distincts_par_texte": {
+   "moy": 8.45,
+   "med": 9,
+   "p90": 11,
+   "max": 14
+  },
+  "couples_mot_type_distincts_par_texte": {
+   "moy": 253.59,
+   "med": 253,
+   "p90": 384,
+   "max": 674
+  },
+  "couples_mot_sens_distincts_par_texte": {
+   "moy": 69.16,
+   "med": 67,
+   "p90": 114,
+   "max": 182
+  },
+  "part_des_codes_touchant_les_n_couples_mot_type_les_plus_productifs_moyenne": {
+   "10": 0.228,
+   "20": 0.309,
+   "50": 0.495
+  }
+ },
+ "en_positif": {
+  "textes_mesures": 100,
+  "codes_total": 6961,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 731,
+    "par_texte": 7.31,
+    "part_pct": 10.5
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 1039,
+    "par_texte": 10.39,
+    "part_pct": 14.9
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 5191,
+    "par_texte": 51.91,
+    "part_pct": 74.6
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 1526,
+    "par_texte": 15.26,
+    "part_pct": 29.4
+   },
+   {
+    "valeur": "2",
+    "codes": 1501,
+    "par_texte": 15.01,
+    "part_pct": 28.9
+   },
+   {
+    "valeur": "3",
+    "codes": 1070,
+    "par_texte": 10.7,
+    "part_pct": 20.6
+   },
+   {
+    "valeur": "4",
+    "codes": 680,
+    "par_texte": 6.8,
+    "part_pct": 13.1
+   },
+   {
+    "valeur": "≥5",
+    "codes": 414,
+    "par_texte": 4.14,
+    "part_pct": 8.0
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 1770
+ },
+ "en_negatif": {
+  "textes_mesures": 100,
+  "codes_total": 6417,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 681,
+    "par_texte": 6.81,
+    "part_pct": 10.6
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 932,
+    "par_texte": 9.32,
+    "part_pct": 14.5
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 4804,
+    "par_texte": 48.04,
+    "part_pct": 74.9
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 1407,
+    "par_texte": 14.07,
+    "part_pct": 29.3
+   },
+   {
+    "valeur": "2",
+    "codes": 1442,
+    "par_texte": 14.42,
+    "part_pct": 30.0
+   },
+   {
+    "valeur": "3",
+    "codes": 1007,
+    "par_texte": 10.07,
+    "part_pct": 21.0
+   },
+   {
+    "valeur": "4",
+    "codes": 567,
+    "par_texte": 5.67,
+    "part_pct": 11.8
+   },
+   {
+    "valeur": "≥5",
+    "codes": 381,
+    "par_texte": 3.81,
+    "part_pct": 7.9
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 1613
+ },
+ "en_indetermine": {
+  "textes_mesures": 100,
+  "codes_total": 5341,
+  "classe_du_code": [
+   {
+    "valeur": "mot_du_texte_egal_type",
+    "codes": 488,
+    "par_texte": 4.88,
+    "part_pct": 9.1
+   },
+   {
+    "valeur": "sens_direct_mot_different_du_type",
+    "codes": 865,
+    "par_texte": 8.65,
+    "part_pct": 16.2
+   },
+   {
+    "valeur": "inclusion_hypothetique",
+    "codes": 3988,
+    "par_texte": 39.88,
+    "part_pct": 74.7
+   },
+   {
+    "valeur": "aucun_appui_lexical",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "inclusion_hypothetique_nb_pas_min_sur_les_preuves": [
+   {
+    "valeur": "1",
+    "codes": 1206,
+    "par_texte": 12.06,
+    "part_pct": 30.2
+   },
+   {
+    "valeur": "2",
+    "codes": 1148,
+    "par_texte": 11.48,
+    "part_pct": 28.8
+   },
+   {
+    "valeur": "3",
+    "codes": 743,
+    "par_texte": 7.43,
+    "part_pct": 18.6
+   },
+   {
+    "valeur": "4",
+    "codes": 522,
+    "par_texte": 5.22,
+    "part_pct": 13.1
+   },
+   {
+    "valeur": "≥5",
+    "codes": 369,
+    "par_texte": 3.69,
+    "part_pct": 9.3
+   }
+  ],
+  "codes_dont_une_preuve_est_sans_aucune_inclusion": 1353
+ },
+ "top30_en": {
+  "type_de_la_requete_T": [
+   {
+    "concept": "person",
+    "codes": 365,
+    "par_texte": 3.65,
+    "part_des_codes_pct": 5.2,
+    "requetes_de_l_index_contenant_T": 2215
+   },
+   {
+    "concept": "communication",
+    "codes": 189,
+    "par_texte": 1.89,
+    "part_des_codes_pct": 2.7,
+    "requetes_de_l_index_contenant_T": 10
+   },
+   {
+    "concept": "part",
+    "codes": 180,
+    "par_texte": 1.8,
+    "part_des_codes_pct": 2.6,
+    "requetes_de_l_index_contenant_T": 80
+   },
+   {
+    "concept": "organization",
+    "codes": 178,
+    "par_texte": 1.78,
+    "part_des_codes_pct": 2.6,
+    "requetes_de_l_index_contenant_T": 23
+   },
+   {
+    "concept": "event",
+    "codes": 167,
+    "par_texte": 1.67,
+    "part_des_codes_pct": 2.4,
+    "requetes_de_l_index_contenant_T": 461
+   },
+   {
+    "concept": "child",
+    "codes": 146,
+    "par_texte": 1.46,
+    "part_des_codes_pct": 2.1,
+    "requetes_de_l_index_contenant_T": 231
+   },
+   {
+    "concept": "object",
+    "codes": 140,
+    "par_texte": 1.4,
+    "part_des_codes_pct": 2.0,
+    "requetes_de_l_index_contenant_T": 99
+   },
+   {
+    "concept": "symbol",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7,
+    "requetes_de_l_index_contenant_T": 97
+   },
+   {
+    "concept": "matter",
+    "codes": 116,
+    "par_texte": 1.16,
+    "part_des_codes_pct": 1.7,
+    "requetes_de_l_index_contenant_T": 14
+   },
+   {
+    "concept": "device",
+    "codes": 116,
+    "par_texte": 1.16,
+    "part_des_codes_pct": 1.7,
+    "requetes_de_l_index_contenant_T": 6
+   },
+   {
+    "concept": "adult",
+    "codes": 111,
+    "par_texte": 1.11,
+    "part_des_codes_pct": 1.6,
+    "requetes_de_l_index_contenant_T": 23
+   },
+   {
+    "concept": "soul",
+    "codes": 105,
+    "par_texte": 1.05,
+    "part_des_codes_pct": 1.5,
+    "requetes_de_l_index_contenant_T": 58
+   },
+   {
+    "concept": "hand",
+    "codes": 102,
+    "par_texte": 1.02,
+    "part_des_codes_pct": 1.5,
+    "requetes_de_l_index_contenant_T": 173
+   },
+   {
+    "concept": "group",
+    "codes": 91,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 1.3,
+    "requetes_de_l_index_contenant_T": 263
+   },
+   {
+    "concept": "individual",
+    "codes": 90,
+    "par_texte": 0.9,
+    "part_des_codes_pct": 1.3,
+    "requetes_de_l_index_contenant_T": 2
+   },
+   {
+    "concept": "animal",
+    "codes": 80,
+    "par_texte": 0.8,
+    "part_des_codes_pct": 1.1,
+    "requetes_de_l_index_contenant_T": 214
+   },
+   {
+    "concept": "tool",
+    "codes": 80,
+    "par_texte": 0.8,
+    "part_des_codes_pct": 1.1,
+    "requetes_de_l_index_contenant_T": 37
+   },
+   {
+    "concept": "man",
+    "codes": 78,
+    "par_texte": 0.78,
+    "part_des_codes_pct": 1.1,
+    "requetes_de_l_index_contenant_T": 259
+   },
+   {
+    "concept": "woman",
+    "codes": 74,
+    "par_texte": 0.74,
+    "part_des_codes_pct": 1.1,
+    "requetes_de_l_index_contenant_T": 194
+   },
+   {
+    "concept": "movement",
+    "codes": 72,
+    "par_texte": 0.72,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 19
+   },
+   {
+    "concept": "people",
+    "codes": 70,
+    "par_texte": 0.7,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 80
+   },
+   {
+    "concept": "equipment",
+    "codes": 69,
+    "par_texte": 0.69,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 18
+   },
+   {
+    "concept": "substance",
+    "codes": 67,
+    "par_texte": 0.67,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 15
+   },
+   {
+    "concept": "throw",
+    "codes": 67,
+    "par_texte": 0.67,
+    "part_des_codes_pct": 1.0,
+    "requetes_de_l_index_contenant_T": 2
+   },
+   {
+    "concept": "occurrence",
+    "codes": 66,
+    "par_texte": 0.66,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 523
+   },
+   {
+    "concept": "plant",
+    "codes": 61,
+    "par_texte": 0.61,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 105
+   },
+   {
+    "concept": "ornament",
+    "codes": 61,
+    "par_texte": 0.61,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 76
+   },
+   {
+    "concept": "decoration",
+    "codes": 60,
+    "par_texte": 0.6,
+    "part_des_codes_pct": 0.9,
+    "requetes_de_l_index_contenant_T": 11
+   },
+   {
+    "concept": "family",
+    "codes": 48,
+    "par_texte": 0.48,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 59
+   },
+   {
+    "concept": "operation",
+    "codes": 46,
+    "par_texte": 0.46,
+    "part_des_codes_pct": 0.7,
+    "requetes_de_l_index_contenant_T": 3
+   }
+  ],
+  "mot_du_texte_W": [
+   {
+    "concept": "hand",
+    "codes": 423,
+    "par_texte": 4.23,
+    "part_des_codes_pct": 6.1
+   },
+   {
+    "concept": "woman",
+    "codes": 275,
+    "par_texte": 2.75,
+    "part_des_codes_pct": 4.0
+   },
+   {
+    "concept": "foot",
+    "codes": 240,
+    "par_texte": 2.4,
+    "part_des_codes_pct": 3.4
+   },
+   {
+    "concept": "man",
+    "codes": 132,
+    "par_texte": 1.32,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "figure",
+    "codes": 132,
+    "par_texte": 1.32,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "head",
+    "codes": 131,
+    "par_texte": 1.31,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "arm",
+    "codes": 130,
+    "par_texte": 1.3,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "side",
+    "codes": 125,
+    "par_texte": 1.25,
+    "part_des_codes_pct": 1.8
+   },
+   {
+    "concept": "child",
+    "codes": 119,
+    "par_texte": 1.19,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "hold",
+    "codes": 108,
+    "par_texte": 1.08,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "form",
+    "codes": 94,
+    "par_texte": 0.94,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "face",
+    "codes": 87,
+    "par_texte": 0.87,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "girl",
+    "codes": 85,
+    "par_texte": 0.85,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "palm",
+    "codes": 83,
+    "par_texte": 0.83,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "king",
+    "codes": 81,
+    "par_texte": 0.81,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "cat",
+    "codes": 79,
+    "par_texte": 0.79,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "wall",
+    "codes": 78,
+    "par_texte": 0.78,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "rose",
+    "codes": 74,
+    "par_texte": 0.74,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "house",
+    "codes": 65,
+    "par_texte": 0.65,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "dove",
+    "codes": 63,
+    "par_texte": 0.63,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "saint",
+    "codes": 60,
+    "par_texte": 0.6,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "skin",
+    "codes": 59,
+    "par_texte": 0.59,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "door",
+    "codes": 58,
+    "par_texte": 0.58,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "family",
+    "codes": 55,
+    "par_texte": 0.55,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "rise",
+    "codes": 54,
+    "par_texte": 0.54,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "branch",
+    "codes": 53,
+    "par_texte": 0.53,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "table",
+    "codes": 52,
+    "par_texte": 0.52,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "silver",
+    "codes": 52,
+    "par_texte": 0.52,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "plate",
+    "codes": 50,
+    "par_texte": 0.5,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "ring",
+    "codes": 50,
+    "par_texte": 0.5,
+    "part_des_codes_pct": 0.7
+   }
+  ],
+  "couple_mot_type": [
+   {
+    "concept": "child → child",
+    "codes": 73,
+    "par_texte": 0.73,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "hand → hand",
+    "codes": 72,
+    "par_texte": 0.72,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "woman → person",
+    "codes": 56,
+    "par_texte": 0.56,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "hand → person",
+    "codes": 53,
+    "par_texte": 0.53,
+    "part_des_codes_pct": 0.8
+   },
+   {
+    "concept": "hold → throw",
+    "codes": 47,
+    "par_texte": 0.47,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "woman → adult",
+    "codes": 44,
+    "par_texte": 0.44,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "woman → woman",
+    "codes": 43,
+    "par_texte": 0.43,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "woman → people",
+    "codes": 43,
+    "par_texte": 0.43,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "hand → communication",
+    "codes": 39,
+    "par_texte": 0.39,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "girl → child",
+    "codes": 37,
+    "par_texte": 0.37,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "of → of",
+    "codes": 34,
+    "par_texte": 0.34,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "skin → life",
+    "codes": 33,
+    "par_texte": 0.33,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "foot → organization",
+    "codes": 32,
+    "par_texte": 0.32,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "foot → person",
+    "codes": 32,
+    "par_texte": 0.32,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "hand → part",
+    "codes": 26,
+    "par_texte": 0.26,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "hand → device",
+    "codes": 26,
+    "par_texte": 0.26,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "hand → event",
+    "codes": 26,
+    "par_texte": 0.26,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "foot → communication",
+    "codes": 24,
+    "par_texte": 0.24,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "axe → tool",
+    "codes": 24,
+    "par_texte": 0.24,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "arm → organization",
+    "codes": 24,
+    "par_texte": 0.24,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "man → man",
+    "codes": 21,
+    "par_texte": 0.21,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "face → symbol",
+    "codes": 21,
+    "par_texte": 0.21,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "king → king",
+    "codes": 21,
+    "par_texte": 0.21,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "hold → carry",
+    "codes": 19,
+    "par_texte": 0.19,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "hand → group",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "boy → child",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "year → year",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "arm → division",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "palm → symbol",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   },
+   {
+    "concept": "daughter → child",
+    "codes": 18,
+    "par_texte": 0.18,
+    "part_des_codes_pct": 0.3
+   }
+  ],
+  "sens_temoin_s0": [
+   {
+    "concept": "woman/adult female.n [110787470]",
+    "codes": 147,
+    "par_texte": 1.47,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "womanhood/woman/fair sex.n [108477634]",
+    "codes": 118,
+    "par_texte": 1.18,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "hand/helping hand.n [101208460]",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "child/kid/youngster.n [109917593]",
+    "codes": 107,
+    "par_texte": 1.07,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "daughter/girl.n [109992837]",
+    "codes": 89,
+    "par_texte": 0.89,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "bridge player/hand.n [109875353]",
+    "codes": 81,
+    "par_texte": 0.81,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "hold/throw/have.v [201733477]",
+    "codes": 77,
+    "par_texte": 0.77,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "branch/subdivision/arm.n [108401248]",
+    "codes": 73,
+    "par_texte": 0.73,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "decoration/laurel wreath/medal.n [106706676]",
+    "codes": 69,
+    "par_texte": 0.69,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "handwriting/hand/script.n [106403393]",
+    "codes": 65,
+    "par_texte": 0.65,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "foot.n [100284665]",
+    "codes": 48,
+    "par_texte": 0.48,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "foot.n [110101078]",
+    "codes": 48,
+    "par_texte": 0.48,
+    "part_des_codes_pct": 0.7
+   },
+   {
+    "concept": "name/figure/public figure.n [110344443]",
+    "codes": 45,
+    "par_texte": 0.45,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "saint/holy man/holy person.n [110546850]",
+    "codes": 44,
+    "par_texte": 0.44,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "blush wine/pink wine/rose.n [107893253]",
+    "codes": 44,
+    "par_texte": 0.44,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "hand.n [108650157]",
+    "codes": 41,
+    "par_texte": 0.41,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "infantry/foot.n [108390157]",
+    "codes": 41,
+    "par_texte": 0.41,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "metrical foot/foot/metrical unit.n [107094843]",
+    "codes": 40,
+    "par_texte": 0.4,
+    "part_des_codes_pct": 0.6
+   },
+   {
+    "concept": "homo/man/human being.n [102472293]",
+    "codes": 35,
+    "par_texte": 0.35,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "wall.n [104547592]",
+    "codes": 35,
+    "par_texte": 0.35,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "soldier.n [110622053]",
+    "codes": 35,
+    "par_texte": 0.35,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "human body/physical body/material body.n [105217168]",
+    "codes": 34,
+    "par_texte": 0.34,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "mot(en,of) [mot(en,of)]",
+    "codes": 34,
+    "par_texte": 0.34,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "design/pattern/figure.n [103178782]",
+    "codes": 34,
+    "par_texte": 0.34,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "skin.n [113962048]",
+    "codes": 33,
+    "par_texte": 0.33,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "arm/branch/limb.n [102737833]",
+    "codes": 33,
+    "par_texte": 0.33,
+    "part_des_codes_pct": 0.5
+   },
+   {
+    "concept": "hand/deal.n [107956887]",
+    "codes": 31,
+    "par_texte": 0.31,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "pot/grass/green goddess.n [103990834]",
+    "codes": 31,
+    "par_texte": 0.31,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "foot.n [108511570]",
+    "codes": 31,
+    "par_texte": 0.31,
+    "part_des_codes_pct": 0.4
+   },
+   {
+    "concept": "man.n [110289039]",
+    "codes": 30,
+    "par_texte": 0.3,
+    "part_des_codes_pct": 0.4
+   }
+  ],
+  "noeuds_de_chaine_hors_sens_de_depart": [
+   {
+    "concept": "person/individual/someone.n [100007846]",
+    "codes": 669,
+    "par_texte": 6.69,
+    "part_des_codes_pct": 9.6
+   },
+   {
+    "concept": "adult/grownup.n [109605289]",
+    "codes": 344,
+    "par_texte": 3.44,
+    "part_des_codes_pct": 4.9
+   },
+   {
+    "concept": "organization/organisation.n [108008335]",
+    "codes": 203,
+    "par_texte": 2.03,
+    "part_des_codes_pct": 2.9
+   },
+   {
+    "concept": "communication.n [100033020]",
+    "codes": 189,
+    "par_texte": 1.89,
+    "part_des_codes_pct": 2.7
+   },
+   {
+    "concept": "event.n [100029378]",
+    "codes": 167,
+    "par_texte": 1.67,
+    "part_des_codes_pct": 2.4
+   },
+   {
+    "concept": "substance.n [100019613]",
+    "codes": 157,
+    "par_texte": 1.57,
+    "part_des_codes_pct": 2.3
+   },
+   {
+    "concept": "act/deed/human action.n [100030358]",
+    "codes": 152,
+    "par_texte": 1.52,
+    "part_des_codes_pct": 2.2
+   },
+   {
+    "concept": "device.n [103183080]",
+    "codes": 147,
+    "par_texte": 1.47,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "symbol.n [106806469]",
+    "codes": 144,
+    "par_texte": 1.44,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "object/physical object.n [100002684]",
+    "codes": 140,
+    "par_texte": 1.4,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "unit/social unit.n [108189659]",
+    "codes": 140,
+    "par_texte": 1.4,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "whole/unit.n [100003553]",
+    "codes": 138,
+    "par_texte": 1.38,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "worker.n [109632518]",
+    "codes": 138,
+    "par_texte": 1.38,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "material/stuff.n [114580897]",
+    "codes": 138,
+    "par_texte": 1.38,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "artifact/artefact.n [100021939]",
+    "codes": 122,
+    "par_texte": 1.22,
+    "part_des_codes_pct": 1.8
+   },
+   {
+    "concept": "decoration/ornament/ornamentation.n [103169390]",
+    "codes": 119,
+    "par_texte": 1.19,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "organism/being.n [100004475]",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "living thing/animate thing.n [100004258]",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "happening/occurrence/occurrent.n [107283608]",
+    "codes": 115,
+    "par_texte": 1.15,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "region/part.n [108630039]",
+    "codes": 115,
+    "par_texte": 1.15,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "matter.n [100020827]",
+    "codes": 112,
+    "par_texte": 1.12,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "animal/animate being/beast.n [100015388]",
+    "codes": 110,
+    "par_texte": 1.1,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "message/content/subject matter.n [106598915]",
+    "codes": 108,
+    "par_texte": 1.08,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "activity.n [100407535]",
+    "codes": 105,
+    "par_texte": 1.05,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "contestant.n [109613191]",
+    "codes": 101,
+    "par_texte": 1.01,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "communicator.n [109610660]",
+    "codes": 98,
+    "par_texte": 0.98,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "part/piece.n [109385911]",
+    "codes": 93,
+    "par_texte": 0.93,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "alcohol/alcoholic drink/alcoholic beverage.n [107884567]",
+    "codes": 93,
+    "par_texte": 0.93,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "group/grouping.n [100031264]",
+    "codes": 91,
+    "par_texte": 0.91,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "chordate.n [101466257]",
+    "codes": 90,
+    "par_texte": 0.9,
+    "part_des_codes_pct": 1.3
+   }
+  ],
+  "noeuds_intermediaires_de_chaine": [
+   {
+    "concept": "adult/grownup.n [109605289]",
+    "codes": 233,
+    "par_texte": 2.33,
+    "part_des_codes_pct": 3.3
+   },
+   {
+    "concept": "act/deed/human action.n [100030358]",
+    "codes": 148,
+    "par_texte": 1.48,
+    "part_des_codes_pct": 2.1
+   },
+   {
+    "concept": "unit/social unit.n [108189659]",
+    "codes": 139,
+    "par_texte": 1.39,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "whole/unit.n [100003553]",
+    "codes": 137,
+    "par_texte": 1.37,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "worker.n [109632518]",
+    "codes": 137,
+    "par_texte": 1.37,
+    "part_des_codes_pct": 2.0
+   },
+   {
+    "concept": "substance.n [100019613]",
+    "codes": 130,
+    "par_texte": 1.3,
+    "part_des_codes_pct": 1.9
+   },
+   {
+    "concept": "artifact/artefact.n [100021939]",
+    "codes": 122,
+    "par_texte": 1.22,
+    "part_des_codes_pct": 1.8
+   },
+   {
+    "concept": "organism/being.n [100004475]",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "living thing/animate thing.n [100004258]",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_des_codes_pct": 1.7
+   },
+   {
+    "concept": "material/stuff.n [114580897]",
+    "codes": 113,
+    "par_texte": 1.13,
+    "part_des_codes_pct": 1.6
+   },
+   {
+    "concept": "person/individual/someone.n [100007846]",
+    "codes": 107,
+    "par_texte": 1.07,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "contestant.n [109613191]",
+    "codes": 101,
+    "par_texte": 1.01,
+    "part_des_codes_pct": 1.5
+   },
+   {
+    "concept": "communicator.n [109610660]",
+    "codes": 98,
+    "par_texte": 0.98,
+    "part_des_codes_pct": 1.4
+   },
+   {
+    "concept": "chordate.n [101466257]",
+    "codes": 90,
+    "par_texte": 0.9,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "vertebrate/craniate.n [101471682]",
+    "codes": 90,
+    "par_texte": 0.9,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "placental/placental mammal/eutherian.n [101886756]",
+    "codes": 88,
+    "par_texte": 0.88,
+    "part_des_codes_pct": 1.3
+   },
+   {
+    "concept": "activity.n [100407535]",
+    "codes": 87,
+    "par_texte": 0.87,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "body part.n [105220461]",
+    "codes": 83,
+    "par_texte": 0.83,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "card player.n [109894654]",
+    "codes": 81,
+    "par_texte": 0.81,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "player/participant.n [110439851]",
+    "codes": 81,
+    "par_texte": 0.81,
+    "part_des_codes_pct": 1.2
+   },
+   {
+    "concept": "vascular plant/tracheophyte.n [113083586]",
+    "codes": 79,
+    "par_texte": 0.79,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "alcohol/alcoholic drink/alcoholic beverage.n [107884567]",
+    "codes": 74,
+    "par_texte": 0.74,
+    "part_des_codes_pct": 1.1
+   },
+   {
+    "concept": "written communication/written language/black and white.n [106349220]",
+    "codes": 72,
+    "par_texte": 0.72,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "message/content/subject matter.n [106598915]",
+    "codes": 72,
+    "par_texte": 0.72,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "female offspring.n [110084043]",
+    "codes": 68,
+    "par_texte": 0.68,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "wine/vino.n [107891726]",
+    "codes": 68,
+    "par_texte": 0.68,
+    "part_des_codes_pct": 1.0
+   },
+   {
+    "concept": "location.n [100027167]",
+    "codes": 65,
+    "par_texte": 0.65,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "social group.n [107950920]",
+    "codes": 65,
+    "par_texte": 0.65,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "class/stratum/social class.n [107974025]",
+    "codes": 65,
+    "par_texte": 0.65,
+    "part_des_codes_pct": 0.9
+   },
+   {
+    "concept": "award/accolade/honor.n [106696483]",
+    "codes": 62,
+    "par_texte": 0.62,
+    "part_des_codes_pct": 0.9
+   }
+  ]
+ },
+ "fan_out_en_positif": {
+  "mots_distincts_par_texte": {
+   "moy": 7.49,
+   "med": 7.0,
+   "p90": 10,
+   "max": 12
+  },
+  "couples_mot_type_distincts_par_texte": {
+   "moy": 58.9,
+   "med": 54.0,
+   "p90": 96,
+   "max": 127
+  },
+  "couples_mot_sens_distincts_par_texte": {
+   "moy": 25.84,
+   "med": 24.0,
+   "p90": 40,
+   "max": 61
+  },
+  "part_des_codes_touchant_les_n_couples_mot_type_les_plus_productifs_moyenne": {
+   "10": 0.434,
+   "20": 0.615,
+   "50": 0.895
+  }
+ },
+ "multiplication_fr_positif": {
+  "mots": {
+   "moy": 8.45,
+   "med": 9,
+   "p90": 11,
+   "max": 14
+  },
+  "couples_mot_sens": {
+   "moy": 69.16,
+   "med": 67,
+   "p90": 114,
+   "max": 182
+  },
+  "triplets_mot_sens_noeud_cible": {
+   "moy": 139.6,
+   "med": 140,
+   "p90": 223,
+   "max": 348
+  },
+  "noeuds_cibles": {
+   "moy": 115.24,
+   "med": 119,
+   "p90": 185,
+   "max": 256
+  },
+  "types": {
+   "moy": 176.79,
+   "med": 185,
+   "p90": 252,
+   "max": 378
+  },
+  "codes": {
+   "moy": 257.13,
+   "med": 263,
+   "p90": 358,
+   "max": 524
+  },
+  "sens_par_mot": {
+   "moy": 8.02,
+   "med": 7.75,
+   "p90": 13.67,
+   "max": 16.43
+  },
+  "noeuds_cibles_par_couple_mot_sens": {
+   "moy": 2.01,
+   "med": 2.02,
+   "p90": 2.3,
+   "max": 2.81
+  },
+  "codes_par_type": {
+   "moy": 1.59,
+   "med": 1.43,
+   "p90": 1.68,
+   "max": 4.48
+  },
+  "part_des_codes_dont_une_preuve_emploie_un_type_present_dans_au_moins_N_requetes_de_l_index": {
+   "500": 0.013,
+   "100": 0.177,
+   "20": 0.508
+  }
+ },
+ "multiplication_en_positif": {
+  "mots": {
+   "moy": 7.49,
+   "med": 7.0,
+   "p90": 10,
+   "max": 12
+  },
+  "couples_mot_sens": {
+   "moy": 25.84,
+   "med": 24.0,
+   "p90": 40,
+   "max": 61
+  },
+  "triplets_mot_sens_noeud_cible": {
+   "moy": 50.89,
+   "med": 47.5,
+   "p90": 81,
+   "max": 106
+  },
+  "noeuds_cibles": {
+   "moy": 40.28,
+   "med": 38.5,
+   "p90": 62,
+   "max": 78
+  },
+  "types": {
+   "moy": 44.8,
+   "med": 43.5,
+   "p90": 66,
+   "max": 84
+  },
+  "codes": {
+   "moy": 69.61,
+   "med": 69.0,
+   "p90": 105,
+   "max": 137
+  },
+  "sens_par_mot": {
+   "moy": 3.4,
+   "med": 3.31,
+   "p90": 4.73,
+   "max": 6.0
+  },
+  "noeuds_cibles_par_couple_mot_sens": {
+   "moy": 2.01,
+   "med": 1.975,
+   "p90": 2.34,
+   "max": 2.92
+  },
+  "codes_par_type": {
+   "moy": 1.56,
+   "med": 1.545,
+   "p90": 1.78,
+   "max": 2.4
+  },
+  "part_des_codes_dont_une_preuve_emploie_un_type_present_dans_au_moins_N_requetes_de_l_index": {
+   "500": 0.077,
+   "100": 0.215,
+   "20": 0.525
+  }
+ },
+ "index": {
+  "fr": {
+   "requetes_compilee_ou_partielle": 32614,
+   "requetes_a_une_seule_condition_type": 2093,
+   "top15_types_seuls": [
+    [
+     "théosophie",
+     40
+    ],
+    [
+     "franc-maçonnerie",
+     13
+    ],
+    [
+     "an",
+     13
+    ],
+    [
+     "ion",
+     8
+    ],
+    [
+     "sisyphus",
+     6
+    ],
+    [
+     "apocalypse",
+     5
+    ],
+    [
+     "gordius",
+     5
+    ],
+    [
+     "phénix",
+     5
+    ],
+    [
+     "chien",
+     4
+    ],
+    [
+     "pyramide",
+     4
+    ],
+    [
+     "ariadne",
+     4
+    ],
+    [
+     "poisson",
+     3
+    ],
+    [
+     "bélier",
+     3
+    ],
+    [
+     "montagne",
+     3
+    ],
+    [
+     "île",
+     3
+    ]
+   ],
+   "top15_types_dans_les_requetes": [
+    [
+     "saint",
+     4671
+    ],
+    [
+     "personnage",
+     2278
+    ],
+    [
+     "antiquité",
+     1953
+    ],
+    [
+     "st",
+     1864
+    ],
+    [
+     "mort",
+     1411
+    ],
+    [
+     "activité",
+     1194
+    ],
+    [
+     "événement",
+     994
+    ],
+    [
+     "souffrance",
+     827
+    ],
+    [
+     "aspect",
+     715
+    ],
+    [
+     "relation",
+     670
+    ],
+    [
+     "enfance",
+     670
+    ],
+    [
+     "vie",
+     641
+    ],
+    [
+     "dévotion",
+     618
+    ],
+    [
+     "ordre",
+     583
+    ],
+    [
+     "apothéose",
+     563
+    ]
+   ]
+  },
+  "en": {
+   "requetes_compilee_ou_partielle": 32600,
+   "requetes_a_une_seule_condition_type": 2664,
+   "top15_types_seuls": [
+    [
+     "anthroposophy",
+     40
+    ],
+    [
+     "freemasonry",
+     40
+    ],
+    [
+     "theosophy",
+     40
+    ],
+    [
+     "year",
+     14
+    ],
+    [
+     "ion",
+     8
+    ],
+    [
+     "narcissus",
+     6
+    ],
+    [
+     "revelation",
+     5
+    ],
+    [
+     "phoenix",
+     5
+    ],
+    [
+     "dog",
+     4
+    ],
+    [
+     "pyramid",
+     4
+    ],
+    [
+     "tyro",
+     4
+    ],
+    [
+     "judge",
+     3
+    ],
+    [
+     "prophet",
+     3
+    ],
+    [
+     "marble",
+     3
+    ],
+    [
+     "mountain",
+     3
+    ]
+   ],
+   "top15_types_dans_les_requetes": [
+    [
+     "saint",
+     4644
+    ],
+    [
+     "person",
+     2215
+    ],
+    [
+     "st",
+     1967
+    ],
+    [
+     "history",
+     1953
+    ],
+    [
+     "activity",
+     1149
+    ],
+    [
+     "death",
+     1076
+    ],
+    [
+     "life",
+     999
+    ],
+    [
+     "misfortune",
+     827
+    ],
+    [
+     "aspect",
+     718
+    ],
+    [
+     "relationship",
+     669
+    ],
+    [
+     "devotion",
+     608
+    ],
+    [
+     "apotheosis",
+     565
+    ],
+    [
+     "hero",
+     564
+    ],
+    [
+     "occurrence",
+     523
+    ],
+    [
+     "religion",
+     483
+    ]
+   ]
+  }
+ }
+}

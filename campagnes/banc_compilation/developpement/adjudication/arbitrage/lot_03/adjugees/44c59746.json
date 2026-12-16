@@ -1,0 +1,121 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "44c59746",
+  "notation": "47F",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "before and after",
+   "description": "coordination de deux prépositions de temps sur un complément commun : l'avant ou l'après de la production",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« planning, designing ~ production » : l'avant seul",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« sorting, packing of products » : l'après seul",
+     "notation": "47F2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "ce qui vient avant ou après la production (la production elle-même n'étant pas figurée)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:production",
+      "marque": "difference",
+      "mots": "production"
+     },
+     {
+      "id": "e2",
+      "nature": "autre",
+      "description": "ce qui est figuré précède la production (repère de temps, non figuré)",
+      "porte_sur": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "before"
+     },
+     {
+      "id": "e3",
+      "nature": "autre",
+      "description": "ce qui est figuré suit la production (repère de temps, non figuré)",
+      "porte_sur": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "after"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2"
+       ],
+       [
+        "e3"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2",
+       "e3"
+      ],
+      "limite": "autre",
+      "description": "un repère de temps par rapport à un événement non figuré"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'avant et l'après de la production ensemble dans l'image",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« planning, designing ~ production » relève de la notation et ne montre que l'avant",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« loss, damage, destruction of products » : l'après seul",
+     "notation": "47F9"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la lecture première. Unité venue par O-4, rouverte sur c1 (O-14) : R-9 exclut l'énumération (des prépositions, non des groupes nominaux) ; fonction autre, et les enfants montrent qu'un seul repère suffit."
+}

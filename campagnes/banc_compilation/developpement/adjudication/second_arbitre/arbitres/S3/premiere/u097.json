@@ -1,0 +1,69 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e16abbfb",
+  "notation": "25G41(ORCHID)",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "fleurs : orchidée",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« fleurs (avec NOM) » : « orchidée » remplit la place du nom, une espèce de fleur",
+     "notation": "25G41(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une orchidée, fleur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:fleur",
+      "marque": "non_distinctif",
+      "mots": "fleurs"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:orchidée",
+      "marque": "difference",
+      "mots": "orchidée"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), fleur), type(v(x), 'orchidée')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 (categorie) : la catégorie est un type de plus sur le même référent (4.3, 5.13), sorte individu (R-4). Pas de D8 : la notation n'a pas de suffixe. La catégorie vient du parent : non distinctive ; l'orchidée distingue."
+}

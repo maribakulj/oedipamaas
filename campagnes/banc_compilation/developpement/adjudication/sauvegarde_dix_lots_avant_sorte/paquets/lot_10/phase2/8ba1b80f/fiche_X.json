@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ba1b80f",
+  "notation": "48C5255",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "un dessin en perspective",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom : D5 par le déclencheur lexical (2.1)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« perspective drawing » : « perspective » est un modificateur du dessin"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "48C525",
+   "mots": "outils, accessoires du dessinateur",
+   "description": "les outils du dessinateur"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des instruments pour un dessin qui est en perspective",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:instrument",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "instruments"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:dessin",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "dessin"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:perspective",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "perspective"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:pour",
+      "vers": "e2",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(i),instrument), type(v(d),dessin), type(v(d),perspective), relation(v(i),pour,v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le dessin et la perspective sont deux référents liés par « en »",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c1": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« perspective drawing » : un adjectif de nom, non un second référent"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : le « en » de « en perspective » déclenche D5 par la lettre du § 2.1, mais c'est une manière (dessin en perspective = perspective drawing), non un rôle d'une figure. J'ai retenu meme_figure (type perspective sur le dessin) par l'anglais. Le guide devrait dire si « en + nom de manière » est un D5."
+}

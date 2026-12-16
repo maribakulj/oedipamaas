@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "85464687",
+  "notation": "48C8543",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48C854",
+   "mots": "theatrical genres",
+   "description": "la commedia dell'arte comme genre théâtral ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la commedia dell'arte (le genre théâtral), figurée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:commedia_dell_arte",
+      "marque": "difference",
+      "mots": "commedia dell'arte"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), commedia_dell_arte)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « dell' » est de l'italien, non un D4. Un seul type composé : les mots-clés donnent « commedia dell'arte » entier (5.2). Les guillemets marquent un terme étranger, non un sens que le lemme ne donne pas : pas de concept (5.4). Ce n'est pas un mot de genre de l'œuvre (4.1) : un genre théâtral, que l'image figure. La sorte (individu) est un choix que le guide ne règle pas."
+}

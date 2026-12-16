@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF24(BISON)",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u091.json",
+    "empreinte": "0091c0891e89fde5fff1ba609c4b0a8021b236c337fc3220482bcd6b5d237a4b"
+  },
+  "fiches": {
+    "X": "paquets/u091/fiche_X.json",
+    "Y": "paquets/u091/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 : sorte entite",
+      "valeur_Y": "référent e1 : sorte individu",
+      "valeur_premiere": "référent e1 de sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« hoofed animals: bison » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : la sorte suit le mot de l'espèce, individu au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u091.json",
+  "regles_creees": []
+}

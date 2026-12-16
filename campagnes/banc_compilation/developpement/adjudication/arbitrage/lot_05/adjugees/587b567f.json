@@ -1,0 +1,121 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "587b567f",
+    "notation": "94B155",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Adrastus escapes on Arion",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe et deux figures : Adrastus et le cheval Arion (un animal)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Arion (winged horse) »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "Arion n'est pas un participant du verbe mais le support : la relation « on » est écrite comme relation de lieu (5.6)"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "94B15",
+      "mots": "the siege of Thebes",
+      "description": "le siège de Thèbes"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Adraste s'échappe, monté sur Arion, le cheval ailé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "ADRASTUS",
+            "mots": "Adrastus"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:escape",
+            "mots": "escapes"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "mots": "Adrastus escapes"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "ARION",
+            "mots": "Arion"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e4",
+            "type": "lex:winged_horse",
+            "mots": "winged horse"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e4",
+            "mots": "on"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "mots": "on"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ADRASTUS']), evenement(v(e2), escape), role(v(e2), agent, v(e1)), nom(v(e4), ['ARION']), type(v(e4), winged_horse), relation(v(e1), on, v(e4)), distincts(v(e1), v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche X : relation lex:on (R-3) ; « winged horse » en un seul type (mots-clés, 5.2)."
+}

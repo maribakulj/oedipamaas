@@ -1,0 +1,139 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f42599a7",
+  "notation": "12A755",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "social services ~ personal duties in Jewish life",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« personal duties ~ Jewish life »",
+     "notation": "12A75"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« going to the synagogue ~ personal duties in Jewish life » : le même gabarit",
+     "notation": "12A751"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les services sociaux, sous l'aspect des devoirs personnels de la vie juive",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:service",
+      "marque": "difference",
+      "mots": "services"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:social",
+      "marque": "difference",
+      "mots": "social"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:duty",
+      "marque": "non_distinctif",
+      "mots": "duties"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:personal",
+      "marque": "non_distinctif",
+      "mots": "personal"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:life",
+      "marque": "non_distinctif",
+      "mots": "life"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:jewish",
+      "marque": "non_distinctif",
+      "mots": "Jewish"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:in",
+      "vers": "e5",
+      "marque": "non_distinctif",
+      "mots": "in"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "« ~ personal duties in Jewish life » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 aspect : theme, L1 (4.3) ; l'aspect en sorte concept (R-25). « social services », « personal duties », « Jewish life » se décomposent (aucune source n'en fait un mot, 5.2). L'aspect est dans le parent et dans toutes les sœurs : non distinctif ; les services sociaux, et le theme qui les y rattache, distinguent."
+}

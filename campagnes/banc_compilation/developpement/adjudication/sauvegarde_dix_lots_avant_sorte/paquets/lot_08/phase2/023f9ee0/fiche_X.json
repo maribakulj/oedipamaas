@@ -1,0 +1,197 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "023f9ee0",
+  "notation": "83(OVID, Metamorphoses III:638-691)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "ship and crew",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'êtres distincts coordonnés, sans prédicat propre qui les lie"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Le navire et l’équipage » : deux noms"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le verbe « are transformed » est commun mais n'a qu'une figure parmi ses participants (« crew »), donc pas de D2"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Acoetes’s ship and crew",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ’s » : le possesseur Acoetes ; la portée sur « crew » est discutée dans les lectures écartées"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le navire d'Acoetes et son équipage sont transformés",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a),['ACOETES']), type(v(s),ship), type(v(c),crew), relation(v(s),'''s',v(a)), relation(v(c),'''s',v(a)), distincts(v(a),v(s)), distincts(v(a),v(c)), distincts(v(s),v(c)), evenement(v(e),transform), role(v(e),patient,v(s)), role(v(e),patient,v(c))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Acoetes",
+      "sorte": "individu",
+      "nom": [
+       "ACOETES"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ship",
+      "sorte": "individu",
+      "type": "lex:ship"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "crew",
+      "sorte": "entite",
+      "type": "lex:crew"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "’s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "’s",
+      "de": "e3",
+      "relation": "lex:'s",
+      "vers": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Acoetes’s",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Acoetes’s",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "and",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "transformed",
+      "predicat": "lex:transform"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "are transformed",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "are transformed",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "seul le navire est à Acoetes ; l'équipage n'est relié à personne",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Le navire et l’équipage d’Acoetes » : « d’Acoetes » suit les deux noms et atteint au moins « l’équipage »"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "paraphrase": "seul l'équipage est à Acoetes ; le navire n'est relié à personne",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Acoetes’s ship and crew » : « Acoetes’s » précède immédiatement « ship »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute de portée du possessif : les deux langues placent le génitif à des endroits différents ; chacune exclut une lecture étroite et leur intersection laisse la portée commune. Le verbe n'a que « crew » pour figure : pas de D2."
+}

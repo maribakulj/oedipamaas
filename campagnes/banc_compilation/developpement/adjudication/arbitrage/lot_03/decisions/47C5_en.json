@@ -1,0 +1,117 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "47C5",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/a0e4fe16.json",
+  "empreinte": "ff78157904089219b83320ff939c1fde52e7971dfd0d8b2de63bb19caa7d5abb"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/a0e4fe16/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/a0e4fe16/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 seul ; « etc. » non relevé",
+   "valeur_Y": "c1 et c2 D13 « etc. » (autre)",
+   "valeur_premiere": "c1 et c2 D13 « etc. » (autre)",
+   "decision": "D13 sur « etc. »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« smoothing, polishing, etc. »"
+    },
+    {
+     "source": "enfants",
+     "citation": "« consolidating (industrial process) »",
+     "notation": "47C52"
+    }
+   ],
+   "motif": "« etc. » clôt une liste ouverte, comme « and others », que le 3.1 relève en D1 plus D13. [règles : A3-2]",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriétés lex:process et lex:industrial",
+   "valeur_Y": "propriété lex:industrial_process",
+   "valeur_premiere": "référent processus : type lex:process, propriété lex:industrial",
+   "decision": "décomposé",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« (processus industriel) » : deux mots"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : sans source qui donne le groupe d'un mot (pas de mots-clés), il se décompose.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "union fermée : lissage ou polissage",
+   "valeur_Y": "union fermée (le D13 relevé n'a pas d'élément dans Φ)",
+   "valeur_premiere": "disjonction avec un élément autre (un autre procédé du même genre)",
+   "decision": "disjonction avec un élément autre",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« consolidating (industrial process) »",
+     "notation": "47C52"
+    },
+    {
+     "source": "enfants",
+     "citation": "« blunting (industrial process) »",
+     "notation": "47C56"
+    }
+   ],
+   "motif": "§ 8.2 : une image qui relève de 47C52 ou de 47C56 n'est ni un lissage ni un polissage : X et Y sont trop étroites ; la lecture où « etc. » ajoute un autre procédé du même genre couvre ces enfants et reste admissible. [règles : A3-2]",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "representable_seulement_plus_forte",
+   "decision": "representable_seulement_plus_forte",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« consolidating (industrial process) »",
+     "notation": "47C52"
+    }
+   ],
+   "motif": "Conséquence : l'élément autre n'a pas d'expression ; Q (l'un des deux procédés nommés) implique Φ. [règles : A3-2]",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Lemmes lex:smooth, lex:polish (R-16) et référent processus de la lecture première non retenus : X et Y s'accordent sur les gérondifs (O-10) ; la glose s'écrit en propriétés de l'événement (X)."
+ },
+ "fiche_adjugee": "adjugees/a0e4fe16.json",
+ "regles_creees": []
+}

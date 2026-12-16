@@ -1,0 +1,29 @@
+### 170f1d7f — 98B(AQUILIUS, M'.)1 (en)
+
+- **Libellé (en)** : (story of) Manius Aquilius - early life, infancy, upbringing of person from classical history
+- **Libellé (fr)** : (histoire de) Moenius Aquilius - petite enfance, enfance, éducation d'un personnage de l'antiquité classique
+- **Parent(s)** :
+  - 98B(AQUILIUS, M'.) — en : (story of) Manius Aquilius ; fr : (histoire de) Moenius Aquilius
+- **Sœurs** :
+  - 98B(AQUILIUS, M'.)2 — en : (story of) Manius Aquilius - love-affairs of person from classical history ; fr : (histoire de) Moenius Aquilius - les amours d'un personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)3 — en : (story of) Manius Aquilius - representations to which the NAME of a person from classical history may be attached ; fr : (histoire de) Moenius Aquilius - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)4 — en : (story of) Manius Aquilius - aggressive relationships of person from classical history ; fr : (histoire de) Moenius Aquilius - relations agressives d'un personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)5 — en : (story of) Manius Aquilius - non-aggressive activities of person from classical history ; fr : (histoire de) Moenius Aquilius - activités non-agressives d'un personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)6 — en : suffering, misfortune of Manius Aquilius ; fr : souffrance, mésaventures de Moenius Aquilius
+  - 98B(AQUILIUS, M'.)7 — en : (story of) Manius Aquilius - post-mortem occurrences ~ person from classical history ; fr : (histoire de) Moenius Aquilius - événements posthumes ~ personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)8 — en : (story of) Manius Aquilius - fabulous, clearly legendary extensions ~ person from classical history ; fr : (histoire de) Moenius Aquilius - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+  - 98B(AQUILIUS, M'.)9 — en : (story of) Manius Aquilius - portrait of person from classical history ; fr : (histoire de) Moenius Aquilius - portrait d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - birth
+  - child
+  - infancy
+  - upbringing
+  - youth
+- **Mots-clés (fr)** :
+  - enfant
+  - jeunesse
+  - naissance
+  - petite enfance
+  - éduquer
+- **Notes** : non disponibles dans la base

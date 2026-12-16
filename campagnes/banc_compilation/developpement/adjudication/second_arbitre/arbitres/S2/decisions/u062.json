@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23G2",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u062.json",
+  "empreinte": "052fbd1844cac14cb936774662d78d4734c84ff1116c6977603a92f1fddf5362"
+ },
+ "fiches": {
+  "X": "paquets/u062/fiche_X.json",
+  "Y": "paquets/u062/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e3",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif (la relation lex:divided_into, e4 de la lecture première)",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« seasons of the year represented by still lifes of flowers and/or fruits » : l'année et ses saisons",
+     "notation": "23G"
+    }
+   ],
+   "motif": "Le point porte sur la relation « divided into » (e3 de X et de Y). Le § 6 : un élément est non distinctif si le libellé d'un parent l'implique. « seasons of the year » (23G) dit une année partagée en saisons : la relation, avec ses termes, est impliquée ; le nombre distingue. Y ne consulte que la sœur 23G4, alors qu'un parent suffit.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u062.json",
+ "regles_creees": []
+}

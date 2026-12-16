@@ -1,0 +1,181 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "725bc7f2",
+    "notation": "98B(JASON)1",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(story of) Jason, tyrant of Pherae - early life, infancy, upbringing of person from classical history",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98B(JASON)1 : un nom entre parenthèses suivi du suffixe 1"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Jason, tyrant of Pherae »",
+          "notation": "98B(JASON)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Jason, tyrant of Pherae - love-affairs of person from classical history » : le même gabarit, où le générique tient la place du nom",
+          "notation": "98B(JASON)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "early life, infancy, upbringing",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« petite enfance, enfance, éducation » : trois termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« infancy » et « upbringing » : deux des termes, non un seul (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la petite enfance, l'enfance ou l'éducation de Jason, tyran de Phères, personnage de l'antiquité classique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JASON",
+            "marque": "non_distinctif",
+            "mots": "Jason"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:tyrant",
+            "marque": "non_distinctif",
+            "mots": "tyrant"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHERAE",
+            "marque": "non_distinctif",
+            "mots": "Pherae"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "of"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:person",
+            "marque": "difference",
+            "mots": "person"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:history",
+            "marque": "difference",
+            "mots": "history"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:classical",
+            "marque": "difference",
+            "mots": "classical"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:from",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "from"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:early_life",
+                "lex:infancy",
+                "lex:upbringing"
+              ]
+            },
+            "marque": "difference",
+            "mots": "early life, infancy, upbringing"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "upbringing of person"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(j), ['JASON']), type(v(j), tyrant), nom(v(p), ['PHERAE']), relation(v(j), of, v(p)), type(v(j), person), type(v(h), history), propriete(v(h), classical), relation(v(j), from, v(h)), ou([evenement(v(e), early_life), evenement(v(e), infancy), evenement(v(e), upbringing)]), role(v(e), patient, v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Jason, et un autre personnage de l'antiquité classique, distinct de lui, dont c'est l'enfance",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Jason, tyrant of Pherae - love-affairs of person from classical history » : le gabarit, où le générique désigne Jason",
+          "notation": "98B(JASON)2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Gabarit (4.9) : « (story of) », le tiret, le générique sur le même référent. « tyrant of Pherae » : apposition (type) et siège (relation vers un lieu, 3.7). Énumération d'états ou d'actions : un événement dont Jason est patient ; « early life » n'est pas un mot de rubrique de la liste (doute). Le générique manque à la sœur 98B(JASON)6 : différence (règle mécanique)."
+}

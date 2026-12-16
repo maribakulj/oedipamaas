@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "afc1c248",
+  "notation": "83(OVID, Metamorphoses III:253-272)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Juno sets out to punish Semele",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des verbes, « sets out to punish », et deux figures : Juno et Semele"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le livre III des Métamorphoses ; le passage 253-272 n'est que dans la notation"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Junon se met en route pour punir Sémélé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUNO",
+      "marque": "difference",
+      "mots": "Juno"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SEMELE",
+      "marque": "non_distinctif",
+      "mots": "Semele"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "punish"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:set_out",
+      "marque": "difference",
+      "mots": "sets out"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:punish",
+      "marque": "difference",
+      "mots": "punish"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Juno sets out"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Juno"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "punish Semele"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:to",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JUNO']), nom(v(y), ['SEMELE']), distincts(v(x), v(y)), evenement(v(z), set_out), evenement(v(u), punish), role(v(z), agent, v(x)), role(v(u), agent, v(x)), role(v(u), patient, v(y)), relation(v(z), to, v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : deux figures. Deux événements (« sets out », « punish ») reliés par lex:to : le guide ne règle pas « set out to » ; écriture au choix. Semele est dans le parent : non_distinctif. Le renvoi à Ovide est dans la notation, non dans le libellé."
+}

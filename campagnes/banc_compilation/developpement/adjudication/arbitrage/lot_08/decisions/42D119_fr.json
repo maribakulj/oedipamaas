@@ -1,0 +1,91 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "42D119",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/5c80da08.json",
+    "empreinte": "e83ce1fa791720768c66970714d659c3a290b5cf248457853ba57dd5d87485b8"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/5c80da08/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/5c80da08/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 D1 enumeration « essuyer un refus, la proposition rejetée »",
+      "valeur_Y": "aucune construction",
+      "valeur_premiere": "aucune construction",
+      "decision": "pas de D1 : la virgule sépare un groupe verbal et un groupe nominal",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« essuyer un refus, la proposition rejetée » : un infinitif et son objet, puis un nom et son participe"
+        }
+      ],
+      "motif": "2.1, D1 : la virgule ne déclenche que entre deux termes de même nature ; X relève une construction sans déclencheur (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "disjonction de deux structures : essuyer + refus (theme), ou proposition rejetée (événement)",
+      "valeur_Y": "événement lex:essuyer, refus patient ; proposition avec propriété lex:rejeté",
+      "valeur_premiere": "événement lex:essuyer_un_refus ; proposition avec propriété lex:rejeté",
+      "decision": "la locution verbale lex:essuyer_un_refus, et la proposition rejetée (propriété), en conjonction",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« essuyer un refus, la proposition rejetée »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« being refused » : l'autre langue dit la locution d'un seul verbe"
+        }
+      ],
+      "motif": "Sans D1, pas de disjonction (X). 5.2 : une locution verbale garde ses mots (« faire l'aumône ») ; Y la décompose en verbe et objet.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « proposition » de sorte individu",
+      "valeur_Y": "point de sorte : « proposition » de sorte concept",
+      "valeur_premiere": "« proposition » de sorte individu",
+      "decision": "point de sorte : « proposition », que rien ne marque non figuré, de sorte individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la proposition rejetée » : nom au singulier, sans marque de non-figuration"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque du libellé, un référent nommé au singulier est individu.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5c80da08.json",
+  "regles_creees": []
+}

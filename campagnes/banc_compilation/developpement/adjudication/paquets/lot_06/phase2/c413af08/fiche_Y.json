@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c413af08",
+  "notation": "25II155",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "tour, tour d'horloge",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« tower, clock tower » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé : le départage 3.2 ne donne pas de synonymes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "tour, tour d'horloge ~ décorations monumentales - II - cité idéale",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« tour, tour d'horloge ~ décorations monumentales » : le même « ~ »",
+     "notation": "25I155"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une tour ou tour d'horloge, traitée sous l'aspect des décorations monumentales d'une cité idéale",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:tour",
+        "lex:tour_d_horloge"
+       ]
+      },
+      "mots": "tour, tour d'horloge"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:décoration",
+      "mots": "décorations"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e2",
+      "propriete": "lex:monumental",
+      "mots": "monumentales"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:cité",
+      "mots": "cité"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:idéal",
+      "mots": "idéale"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e2",
+      "relation": "lex:en",
+      "vers": "e4",
+      "herite": true
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien « au sujet de » entre la tour et les décorations monumentales"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents : 25I155 donne tout sauf la cité idéale, 25II15 la qualification : tout non distinctif (cas permis). La relation tour/cité n'a pas de mot dans le libellé : hérité du parent « (en ville) » (doute). « - II - » n'est pas une construction."
+}

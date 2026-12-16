@@ -1,0 +1,74 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F2911",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/13bd446c.json",
+  "empreinte": "ced37b6a5d651a3ffae2f8431fb66f7f7f0e7a318018a5b02d62a0a2513062cc"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/13bd446c/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/13bd446c/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un seul D2, « Jésus-Christ apparaît à Thomas et l'encourage à aller en mission en Inde »",
+   "valeur_Y": "deux D2 : « Jésus-Christ apparaît à Thomas » et « l'encourage à aller en mission en Inde »",
+   "valeur_premiere": "deux D2 : « Jésus-Christ apparaît à Thomas » et « l'encourage »",
+   "decision": "deux D2, un par verbe (étendues de Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« apparaît à Thomas » et « l'encourage » : deux verbes, chacun avec deux figures (Jésus-Christ ; Thomas, repris par « l' »)"
+    }
+   ],
+   "motif": "Un déclencheur donne une construction (2.1) : chaque verbe à deux figures est un D2, d'étendue ses participants et le verbe (2.2). Le D2 unique de X, sur les deux verbes, réunit deux déclencheurs.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "le départ est figuré : un événement lex:aller dont Thomas est agent, theme de l'encouragement, avec la mission et l'Inde",
+   "valeur_Y": "le contenu de l'encouragement est un concept lex:aller_en_mission_en_inde, rôle theme, non figuré",
+   "valeur_premiere": "comme Y",
+   "decision": "l'écriture de Y : un contenu non figuré, rôle theme",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« l'encourage à aller en mission en Inde » : l'infinitif dit ce à quoi Thomas est encouragé, non un départ accompli"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Thomas se rend en bateau en Inde » : le voyage est l'objet d'une autre notation",
+     "notation": "73F2913"
+    }
+   ],
+   "motif": "Le départ n'est que le contenu de l'encouragement : X exige qu'il soit figuré, ce que le libellé ne dit pas, et que la sœur 73F2913 couvre. Par R-13, le contenu d'un verbe d'incitation s'écrit comme un discours rapporté (5.6).",
+   "regles": [
+    "R-13"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait au second D2 l'étendue « l'encourage » ; celle de Y, qui va jusqu'au dernier participant (« à aller en mission en Inde », le theme), suit le 2.2. Elle n'avait pas non plus le contexte du parent 73F291, que Y garde (5.1)."
+ },
+ "fiche_adjugee": "adjugees/13bd446c.json",
+ "regles_creees": [
+  "R-13"
+ ]
+}

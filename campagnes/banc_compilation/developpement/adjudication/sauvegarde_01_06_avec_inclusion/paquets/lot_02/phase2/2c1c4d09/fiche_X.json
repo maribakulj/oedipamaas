@@ -1,0 +1,139 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2c1c4d09",
+  "notation": "71C3146",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "mariage de Jacob et de Rachel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « mariage » dont Jacob et Rachel sont les deux participants"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "de Jacob et de Rachel",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres coordonnés ; le verbe-nom fait son propre D2 (3.3, 3.4)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le mariage de Jacob et de Rachel : les deux époux, deux figures distinctes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JACOB",
+      "marque": "non_distinctif",
+      "mots": "Jacob"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "RACHEL",
+      "marque": "non_distinctif",
+      "mots": "Rachel"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:mariage",
+      "marque": "difference",
+      "mots": "mariage"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "mariage de Jacob"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Rachel"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "et"
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "description": "réciprocité du mariage : Jacob et Rachel s'épousent l'un l'autre",
+      "porte_sur": [
+       "e3",
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "mariage"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['JACOB']), nom(v(e2), ['RACHEL']), evenement(v(e3), mariage), role(v(e3), agent, v(e1)), role(v(e3), agent, v(e2)), distincts(v(e1), v(e2)), role(v(e3), patient, v(e1)), role(v(e3), patient, v(e2))])",
+    "ajout": "Jacob et Rachel sont chacun aussi patient du mariage (agent et patient de l'événement)",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité (« l'un l'autre »)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (nom d'action, deux figures) et D1 en coprésence. Réciprocité du mariage notée en élément autre (L5), comme « X and Y embracing » : c'est mon jugement sur le mot. Choix « copresence » : le parent est une scène, non une histoire ni un recueil."
+}

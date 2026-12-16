@@ -1,0 +1,11 @@
+{
+  "id": "3adb2f05",
+  "notation": "11H(NORBERT)",
+  "langue": "fr",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

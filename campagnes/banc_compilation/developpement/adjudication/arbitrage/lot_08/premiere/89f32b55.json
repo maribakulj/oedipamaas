@@ -1,0 +1,94 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "89f32b55",
+    "notation": "25FF24(MUSK-DEER)",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "animaux à sabots : chevrotin - FF - animaux fabuleux",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« animaux à sabots : chevrotin » : le chevrotin, espèce des animaux à sabots",
+          "notation": "25F24(MUSK-DEER)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un chevrotin, animal à sabots, fabuleux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "animaux"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:sabot",
+            "marque": "non_distinctif",
+            "mots": "sabots"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:à",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "à"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:chevrotin",
+            "marque": "non_distinctif",
+            "mots": "chevrotin"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:fabuleux",
+            "marque": "non_distinctif",
+            "mots": "fabuleux"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), animal), type(v(e2), sabot), relation(v(e1), 'à', v(e2)), type(v(e1), chevrotin), propriete(v(e1), fabuleux)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées, deux parents (4.10) : la base 25F24(MUSK-DEER) dit l'animal à sabots et le chevrotin, le parent qualifié 25FF24(...) le fabuleux sur le même animal : tout est non distinctif (§ 6). « animaux à sabots » se décompose (5.2 : l'anglais a deux mots, pas de mot-clé). Sorte individu par R-4. « - FF - » n'est pas une construction."
+}

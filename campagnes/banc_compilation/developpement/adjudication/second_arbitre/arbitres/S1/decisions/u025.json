@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11S711",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u025.json",
+    "empreinte": "c488f6559e71142702cce327528e9e93a23f679fdec5ed226d86509a57e29bcd"
+  },
+  "fiches": {
+    "X": "paquets/u025/fiche_X.json",
+    "Y": "paquets/u025/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "beauty : sorte individu",
+      "valeur_Y": "beauty et Pulchritudo : sorte concept",
+      "valeur_premiere": "point de sorte : « beauty » (union avec « Pulchritudo ») de sorte individu",
+      "decision": "point de sorte : « beauty » de sorte individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body » : « beauty » est avant le « ~ »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : concept seulement pour un référent que le libellé marque comme non figuré (l'aspect d'un theme, le contenu d'une parole, une cause ou un but). « beauty » est le sujet du theme, non son aspect ; sans marque, un nom au singulier est individu (5.13). Le cas de l'exemplaire (O-16) n'est pas celui-ci.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u025.json",
+  "regles_creees": []
+}

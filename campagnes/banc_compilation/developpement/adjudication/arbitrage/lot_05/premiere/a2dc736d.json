@@ -1,0 +1,132 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a2dc736d",
+    "notation": "48A96",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "psychotic and psychiatric art",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« psychotic art », « psychiatric art » : deux mots-clés séparés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "psychotic",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "psychotic art and psychiatric art",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« psychotic » n'a pas de tête : « art » n'est écrit qu'avec le second terme (R-26)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "psychotic and psychiatric art",
+      "precisions": {
+        "genre": [
+          "genre_pur"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« stylistic and formal differentiation of art » : « art » dit ce qu'est l'œuvre, non ce qu'elle montre",
+          "notation": "48A9"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "48A9",
+      "mots": "stylistic and formal differentiation of art",
+      "description": "la différenciation stylistique et formelle de l'art"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une œuvre d'art psychotique ou d'art psychiatrique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "genre",
+            "marque": "difference",
+            "mots": "psychotic",
+            "genre": "lex:psychotic_art"
+          },
+          {
+            "id": "e2",
+            "nature": "genre",
+            "marque": "difference",
+            "mots": "psychiatric art",
+            "genre": "lex:psychiatric_art"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1"
+              ],
+              [
+                "e2"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([genre(psychotic_art), genre(psychiatric_art)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un objet d'art figuré dans l'image",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« stylistic and formal differentiation of art » : un classement des œuvres par leur style",
+          "notation": "48A9"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« art » n'est pas dans la liste du 4.1, mais il dit ici ce qu'est l'œuvre (le parent classe les œuvres par style) : je relève un D7, genre pur. Le guide est muet sur ce cas. D1 + D13 tête élidée (R-26) ; un élément genre ne porte qu'un terme : disjonction de deux genres composés (R-F1). Le français, plus long (« ; art brut »), ne change pas le Φ anglais."
+}

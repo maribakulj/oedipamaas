@@ -1,0 +1,76 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E121",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/a335ca51.json",
+  "empreinte": "8d4274c1493335428881a5abe26a61607a7a7cbf6664e1650a793f79ec47f151"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/a335ca51/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/a335ca51/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference (son e2)",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Exode (2ième part.) : la marche d'Israël vers le mont Sinaï » : la marche du peuple d'Israël",
+     "notation": "71E12"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les Israélites à Mara et Élim » : une autre étape de la même marche, dite des Israélites",
+     "notation": "71E124"
+    }
+   ],
+   "motif": "La marche d'Israël du parent est celle des Israélites, comme le montrent les sœurs qui en disent les étapes : le parent implique les Israélites (§ 6). Même jugement qu'en 71E127. Doute : l'implication passe par l'identité des deux désignations.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e3",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Exode (2ième part.) : la marche d'Israël vers le mont Sinaï » : la marche du peuple d'Israël",
+     "notation": "71E12"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les Israélites à Mara et Élim » : une autre étape de la même marche, dite des Israélites",
+     "notation": "71E124"
+    }
+   ],
+   "motif": "Le parent dit la marche d'Israël : il implique que les Israélites accomplissent le déplacement ; le rôle agent, pris avec ses termes, est non distinctif. Sukkot et la mer Rouge distinguent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/a335ca51.json",
+ "regles_creees": []
+}

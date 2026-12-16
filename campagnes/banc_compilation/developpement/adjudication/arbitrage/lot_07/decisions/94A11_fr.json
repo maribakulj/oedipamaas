@@ -1,0 +1,132 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94A11",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/631fcd61.json",
+    "empreinte": "bb697d97d600d90cb62bf003c89153365c70d70778c38e27d7fab152e088dde6"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/631fcd61/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/631fcd61/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:vers (mots « en route vers »)",
+      "valeur_Y": "relation lex:en_route_vers",
+      "valeur_premiere": "propriété en_route de Jason et relation lex:vers",
+      "decision": "relation lex:en_route_vers (Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Jason, en route vers Iolcos » : une locution prépositionnelle"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Jason on his way to Iolcus » : la même locution"
+        }
+      ],
+      "motif": "Les deux fiches disent le même lien de Jason vers Iolcos ; elles diffèrent par le lemme de la relation, question de normalisation (§ 4.2, 5.2). Règle A7-2 : une locution prépositionnelle est le mot d'une seule relation et garde tous ses mots, comme un participe et sa préposition (5.2 : lex:doté_de) ; R-3 s'applique avec la locution pour préposition. X réduit le lemme à « vers » alors que ses mots disent « en route vers ».",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "pas de propriété « déguisée » sur Junon",
+      "valeur_Y": "propriété lex:déguisé sur Junon",
+      "valeur_premiere": "propriété lex:déguisé, comme Y",
+      "decision": "propriété lex:déguisé (Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Junon, déguisée en vieille femme » : le participe « déguisée » qualifie Junon"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« déguisement » (en : « disguise ») : le déguisement est un contenu de la notation"
+        }
+      ],
+      "motif": "5.1 : Φ contient ce que dit le libellé. Le 3.9 fait de « en » le déclencheur et de la vieille femme un type de Junon ; il ne range pas « déguisée » parmi les marques d'apparence (« represented as »), et les mots-clés donnent le déguisement. X l'omet.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "élément autre « simultanéité » entre perdre et porter (gérondif « en portant »)",
+      "valeur_Y": "pas d'élément pour le gérondif",
+      "valeur_premiere": "pas d'élément pour le gérondif, comme Y",
+      "decision": "pas d'élément (Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« carries Juno … across the river and loses a sandal » : deux actions coordonnées par « and », sans lien de temps"
+        }
+      ],
+      "motif": "L'autre langue dit les deux actions par une simple coordination : le gérondif n'ajoute pas de contenu qu'une image des deux actions ne montre déjà (5.1). Le gérondif n'a pas de préposition qui ferait une relation (5.2) ; l'élément autre de X rend la lecture non représentable sans rien dire de plus.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "non_representable",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "representable_equivalente",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« carries Juno … and loses a sandal »"
+        }
+      ],
+      "motif": "Conséquence du point précédent : sans l'élément autre, tout Φ de Y s'écrit dans le langage (q_ref de Y).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Jason, portant une seule sandale, se présente devant son oncle Pélias » : la sœur unique contient la sandale",
+          "notation": "94A12"
+        }
+      ],
+      "motif": "§ 6 : un élément que toutes les sœurs contiennent (ici l'unique sœur) est non distinctif ; le cas limite « une seule sœur » du § 6 est explicite.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Sur la relation « en route vers » : ma lecture première écrivait une propriété en_route et une relation lex:vers ; je retiens la locution entière (règle A7-2), qui garde les mêmes mots en un seul élément."
+  },
+  "fiche_adjugee": "adjugees/631fcd61.json",
+  "regles_creees": []
+}

@@ -1,0 +1,143 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "61e1918e",
+    "notation": "95B(HERO & LEANDER)3",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(histoire d') Héro et Léandre - exploits majeurs",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(HERO & LEANDER)3 : un nom entre parenthèses suivi du suffixe 3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (histoire d') Héro et Léandre - souffrance, mésaventures » : le même gabarit",
+          "notation": "95B(HERO & LEANDER)6"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Héro et Léandre",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus, sous « (histoire d') »"
+        },
+        {
+          "source": "parent",
+          "citation": "en : « (story of) Hero and Leander » : une histoire (le libellé français du parent, « (histoire d') Ino », est fautif : E-4)",
+          "notation": "95B(HERO & LEANDER)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les exploits majeurs de Héro et Léandre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERO",
+            "marque": "non_distinctif",
+            "mots": "Héro"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "LEANDER",
+              "LEANDRE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Léandre"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "et"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:exploit",
+            "marque": "difference",
+            "mots": "exploits"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:majeur",
+            "marque": "difference",
+            "mots": "majeurs"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "exploits"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "exploits"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(h), ['HERO']), nom(v(l), ['LEANDER', 'LEANDRE']), distincts(v(h), v(l)), evenement(v(e), exploit), propriete(v(e), majeur), role(v(e), agent, v(h)), role(v(e), agent, v(l))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« exploits » : un nom d'action, non un mot de rubrique de la liste (4.9) : un événement dont X est l'agent. X est le couple : les deux sont agents, ce qui est fort pour des exploits au pluriel (doute ; le guide ne dit pas comment écrire une notation à deux personnes). Parent pris en anglais (E-4). Clés : HERO & LEANDER partagée (E-3), puis la forme du libellé."
+}

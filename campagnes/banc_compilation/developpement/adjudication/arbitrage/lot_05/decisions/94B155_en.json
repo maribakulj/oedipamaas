@@ -1,0 +1,67 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94B155",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/587b567f.json",
+    "empreinte": "90950ae7b71d1e2b67eba05cc3dc4ed680e34848b75ecbef300f4ed881ea56cb"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/587b567f/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/587b567f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« on Arion » : relation lex:on d'Adraste vers Arion",
+      "valeur_Y": "« on Arion » : rôle instrument",
+      "valeur_premiere": "relation lex:on d'Adraste vers Arion",
+      "decision": "relation lex:on (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« escapes on Arion » : la position du fugitif pendant le déplacement"
+        }
+      ],
+      "motif": "R-3 : le lieu d'un déplacement ou d'une position introduit par une préposition s'écrit par une relation de la figure vers le lieu, ni par un rôle, ni autrement. La monture porte Adraste : relation lex:on.",
+      "regles": [
+        "R-3"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« the winged horse » : type lex:horse et propriété lex:winged",
+      "valeur_Y": "type lex:horse et propriété lex:winged",
+      "valeur_premiere": "un seul type lex:winged_horse",
+      "decision": "un seul type lex:winged_horse",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Arion (winged horse) » : le groupe donné entier"
+        }
+      ],
+      "motif": "Accord rouvert contre un texte explicite du 5.2 (O-9) : un groupe de mots s'écrit en un seul type composé quand les mots-clés le donnent entier ; c'est le cas de « winged horse ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/587b567f.json",
+  "regles_creees": []
+}

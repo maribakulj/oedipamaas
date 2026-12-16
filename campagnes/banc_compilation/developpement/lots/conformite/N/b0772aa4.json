@@ -1,0 +1,11 @@
+{
+  "id": "b0772aa4",
+  "notation": "46C14922",
+  "langue": "fr",
+  "annotateur": "annotateur_N",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/N/fiches.json"
+}

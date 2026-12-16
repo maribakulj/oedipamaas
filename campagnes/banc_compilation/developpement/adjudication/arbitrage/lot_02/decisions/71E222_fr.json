@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E222",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/14e5d965.json",
+    "empreinte": "0bb4437544d4e0cbc3ffbc30a255965c6dd40d21f8f47ad1665c2aeadd7ac047"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/14e5d965/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/14e5d965/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune : « sur l'autel » rattaché aux offrandes",
+      "valeur_Y": "intrinseque : « sur l'autel » rattaché aux offrandes (l1) ou à la consomption (l2)",
+      "valeur_premiere": "aucune : « sur l'autel » rattaché aux offrandes",
+      "decision": "Ambiguïté intrinsèque de rattachement : les deux lectures de Y sont gardées.",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "God sends fire which consumes the offerings on the altar"
+        }
+      ],
+      "motif": "Aucune source de la feuille n'exclut l'un des deux rattachements de « sur l'autel » : l'autre langue garde la même ambiguïté, le parent et la sœur n'en disent rien ; X le note lui-même sans source. Seule l'absence de source qui exclut fait l'ambiguïté (§ 4.1). Dans l2, le lieu de la consomption s'écrit par une relation lex:sur partant de l'événement (R-3), non par le rôle lieu.",
+      "regles": [
+        "R-3"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "le feu tient le rôle theme de envoyer",
+      "valeur_Y": "le feu tient le rôle patient de envoyer",
+      "valeur_premiere": "le feu tient le rôle patient de envoyer",
+      "decision": "« un feu », objet direct de « envoie », tient le rôle patient.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Dieu envoie un feu"
+        }
+      ],
+      "motif": "L'objet direct d'un verbe transitif tient le rôle patient (R-7) ; le 5.6 réserve theme au contenu d'une parole.",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne gardait que le rattachement aux offrandes, sans source qui exclue l'autre : la décision applique le § 4.1 (ambiguïté intrinsèque). Elle marquait aussi les offrandes non distinctives (impliquées par le parent « offre des sacrifices ») ; X et Y s'accordent sur difference : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/14e5d965.json"
+}

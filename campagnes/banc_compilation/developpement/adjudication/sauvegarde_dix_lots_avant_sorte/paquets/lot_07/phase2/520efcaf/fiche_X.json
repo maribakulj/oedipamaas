@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "520efcaf",
+  "notation": "31A251611",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31A25161",
+   "mots": "arm or hand held in front of the chest",
+   "description": "un bras ou une main tenue devant la poitrine"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une main qui tient la poitrine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:hand",
+      "mots": "hand"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:hold",
+      "mots": "holding"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "hand holding"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:breast",
+      "mots": "breast"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "holding the breast"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),hand), evenement(v(e),hold), role(v(e),agent,v(h)), type(v(b),breast), role(v(e),patient,v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « holding » (D3) suppose une figure; la main et la poitrine sont des parties du corps, non des figures (D2 non plus). Le possesseur de la poitrine n'est pas dit : non écrit (5.8). Un seul parent donné (lettres doublées, 4.10)."
+}

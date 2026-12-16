@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98C(SULPICIA)8",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/f065f1a9.json",
+  "empreinte": "0b0aa61e92514fb8aa5cd387901b1a3acd5056e4c48495cdef7b10091e9146b5"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/f065f1a9/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/f065f1a9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c2.fonctions",
+   "valeur_X": "enumeration",
+   "valeur_Y": "epithetes_coordonnees",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fabulous, clearly legendary extensions » : deux adjectifs d'une chose"
+    }
+   ],
+   "motif": "Le 3.12 vise des noms de qualité, de fonction ou d'état d'une seule figure (« vierge et martyre ») ; ici deux adjectifs qualifient « extensions », qui n'est pas une figure. Entre énumération et synonymes, aucune source du 3.2 ne montre des synonymes : énumération (R-11), Φ étant le même.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme, sujet Sulpicia, aspect les extensions ; union de deux propriétés (« clearly legendary » un terme)",
+   "valeur_Y": "un theme, sujets Sulpicia et les extensions, aspect le générique ; trois propriétés séparées",
+   "valeur_premiere": "l'écriture de X",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fabulous, clearly legendary extensions ~ person from classical history »"
+    }
+   ],
+   "motif": "« R ~ G » d'une notation à nom : un seul theme, de sujet X (le générique en type sur X), d'aspect les éléments de R (R-28) ; Y suit le 4.3 littéral. Les termes d'une énumération forment une union, chacun un seul type composé (5.2 : « ne décomposez pas un terme d'union ») : lex:clearly_legendary, non trois propriétés en conjonction.",
+   "regles": [
+    "R-28"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/f065f1a9.json",
+ "regles_creees": []
+}

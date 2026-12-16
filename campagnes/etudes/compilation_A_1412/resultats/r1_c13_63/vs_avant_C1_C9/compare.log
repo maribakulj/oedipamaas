@@ -1,0 +1,10 @@
+lignes: avant 81394, apres 81394
+transition compilee -> compilee : 11249
+transition compilee -> partielle : 2329
+transition invalide -> invalide : 359
+transition non_prise_en_charge -> non_prise_en_charge : 16101
+transition partielle -> partielle : 51356
+violations: 21153
+passages compilee -> autre, par langue: [en-840,fr-1489]
+compilee -> compilee modifiees: 0
+devenues compilee: 0

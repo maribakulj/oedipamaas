@@ -1,0 +1,185 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4c8ff123",
+  "notation": "12H13(VISHNU)9",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Visnu, protecteur et conservateur du monde - descendants, compagnons, suite, etc. de divinités non-chrétiennes",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 12H13(VISHNU)9 : nom entre parenthèses suivi du suffixe 9"
+    },
+    {
+     "source": "parent",
+     "citation": "« Visnu, protecteur et conservateur du monde » : le libellé répète le nom",
+     "notation": "12H13(VISHNU)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "protecteur et conservateur",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de fonction en apposition à « Visnu »"
+    },
+    {
+     "source": "parent",
+     "citation": "« Visnu, protecteur et conservateur du monde »",
+     "notation": "12H13(VISHNU)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "descendants, compagnons, suite, etc.",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« offspring, companion(s), train, etc. » : mêmes termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« companion », « offspring », « train (retinue) » : tous les termes sont mots-clés"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des descendants, compagnons, suite etc. de Vishnou, divinité non chrétienne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "VISHNU",
+       "VISNU"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Visnu"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:protecteur",
+        "lex:conservateur"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "protecteur et conservateur"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:monde",
+      "marque": "non_distinctif",
+      "mots": "monde"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "du"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:divinité",
+      "marque": "difference",
+      "mots": "divinités"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:non_chrétien",
+      "marque": "difference",
+      "mots": "non-chrétiennes"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:descendant",
+        "lex:compagnon",
+        "lex:suite"
+       ]
+      },
+      "marque": "difference",
+      "mots": "descendants, compagnons, suite"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "descendants, compagnons, suite, etc."
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "rubrique : lien « au sujet de » entre l'image et les descendants, compagnons, suite de Vishnou"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« de divinités non-chrétiennes » reprend X (4.9) : un seul référent, pas de D4. Les noms « descendants, compagnons, suite » : je les prends comme mots de rubrique (theme), le guide ne les liste pas : doute. « etc. » : terme ouvert, sans D13. La sœur 12H13(VISHNU)4 ne dit pas « divinité non-chrétienne » : différence."
+}

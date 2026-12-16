@@ -1,0 +1,104 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bde52d5d",
+  "notation": "12H13(RAMA)61",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Rama in exile in the forest",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 12H13(RAMA)61 : un nom entre parenthèses suivi du suffixe 61"
+    },
+    {
+     "source": "parent",
+     "citation": "« suffering, misfortune of Rama »",
+     "notation": "12H13(RAMA)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12H13(RAMA)6",
+   "mots": "suffering, misfortune",
+   "description": "la rubrique des souffrances et mésaventures, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Rama en exil, dans la forêt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "RAMA",
+      "marque": "non_distinctif",
+      "mots": "Rama"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:exile",
+      "marque": "difference",
+      "mots": "exile"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Rama in exile"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:forest",
+      "marque": "difference",
+      "mots": "forest"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "in the forest"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(r), ['RAMA']), evenement(v(e), exile), role(v(e), patient, v(r)), type(v(f), forest), relation(v(r), in, v(f))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un seul déclencheur, le D8. « in exile » : un nom d'état, écrit comme un événement dont Rama subit l'état (5.6, patient). « in the forest » : une relation de Rama vers le lieu (R-3). Rama est dans le parent et les sœurs : non distinctif ; l'exil et la forêt distinguent."
+}

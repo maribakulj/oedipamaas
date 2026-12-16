@@ -1,0 +1,79 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d643ec03",
+    "notation": "71E1112",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "71E111",
+      "mots": "l'oppression du peuple juif en Égypte (Exode 1)",
+      "description": "l'oppression des Israélites en Égypte ; le libellé ne la redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le Pharaon ordonne le harcèlement du peuple juif",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHARAON",
+            "marque": "difference",
+            "mots": "Pharaon"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:ordonner",
+            "marque": "difference",
+            "mots": "ordonne"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "le Pharaon ordonne"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:harcèlement_du_peuple_juif",
+            "marque": "difference",
+            "mots": "harcèlement du peuple juif"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "harcèlement du peuple juif"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x1), ['PHARAON']), evenement(v(ev2), ordonner), role(v(ev2), agent, v(x1)), type(v(x4), 'harcèlement_du_peuple_juif'), role(v(ev2), theme, v(x4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Aucun déclencheur : « ordonne » n'a qu'une figure, et « harcèlement du peuple juif » est un nom d'action à un seul participant. L'objet de l'ordre en est le contenu, non figuré : un référent concept, rôle theme, d'un seul type, sans son événement ni ses participants (R-13, R-27, R-25). « Pharaon » écrit comme nom par les deux fiches (accord non rouvert)."
+}

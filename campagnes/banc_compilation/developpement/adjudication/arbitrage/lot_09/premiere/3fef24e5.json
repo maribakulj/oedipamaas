@@ -1,0 +1,231 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3fef24e5",
+  "notation": "11H(ALL SAINTS)69",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Tous Saints, tous les saints martyrs, confesseurs, ermites etc., qui sont au ciel - corps du saint malmené",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ALL SAINTS)69 : un nom entre parenthèses suivi du suffixe 69"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Tous Saints, … - mort, lit de mort du saint » : le même gabarit, où « du saint » tient la place du nom",
+     "notation": "11H(ALL SAINTS)68"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "martyrs, confesseurs, ermites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des noms nus, espèces de saints, que « tous les saints » réunit"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« cadavre », « maltraiter » : aucun des termes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "martyrs, confesseurs, ermites et autres saints du même genre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » à la fin d'une liste (R-23)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le corps malmené d'un saint de la Toussaint (tous les saints, martyrs, confesseurs, ermites, etc., qui sont au ciel)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": [
+       "ALL SAINTS",
+       "TOUS SAINTS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Tous Saints"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saints"
+     },
+     {
+      "id": "e3",
+      "nature": "quantification",
+      "quant": "tous",
+      "porte_sur": "e1",
+      "marque": "non_distinctif",
+      "mots": "tous"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:martyr",
+        "lex:confesseur",
+        "lex:ermite"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "martyrs, confesseurs, ermites"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "un autre saint du même genre que les termes nommés (« etc. », R-23)",
+      "porte_sur": [
+       "e1"
+      ],
+      "marque": "non_distinctif",
+      "mots": "etc."
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ciel",
+      "marque": "non_distinctif",
+      "mots": "ciel"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e6",
+      "marque": "non_distinctif",
+      "mots": "au"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:corps",
+      "marque": "difference",
+      "mots": "corps"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e9",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "du"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "predicat": "lex:malmener",
+      "marque": "difference",
+      "mots": "malmené"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "corps du saint malmené"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e4"
+       ],
+       [
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L8",
+      "description": "« tous les saints »"
+     },
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "autre",
+      "description": "« etc. » : un autre du même genre"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Groupe nommé par la notation : clés ALL SAINTS, TOUS SAINTS, sorte entite (5.3). L'apposition « tous les saints … au ciel » n'est pas un D1 (R-15) ; la liste martyrs, confesseurs, ermites en est un, avec « etc. » (R-23). « du saint » reprend X (4.9) : pas de D4 ; le corps est relié au saint par lex:de, sans distincts (le cadavre est le saint). « malmené » : événement, le corps patient. Tout vient du parent sauf le corps malmené. Le libellé anglais diffère beaucoup."
+}

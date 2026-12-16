@@ -1,0 +1,70 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31A32",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/999aa721.json",
+  "empreinte": "cb667b38781837ba43cb5146e8dcb4d854564282b247acdd046ef7358cfe7e2f"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/999aa721/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/999aa721/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« hearing, listening » : un événement (prédicat en union)",
+   "valeur_Y": "un référent de sorte individu (type en union)",
+   "valeur_premiere": "un référent individu",
+   "decision": "point de sorte : un référent individu, le sens de l'ouïe",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« hearing, listening (one of the five senses) » : la glose dit que ce qui est nommé est un sens"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking (one of the five senses) » : chaque sœur nomme un sens",
+     "notation": "31A31"
+    }
+   ],
+   "motif": "Point de sorte (O-8). La glose fait des termes les noms d'un sens, une faculté, non une action dont il faudrait figurer le déroulement ; elle porte sur une chose désignée, un référent (5.13). Point voisin de la question ouverte « nom d'action écrit comme référent » (lot 07).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "la glose : un référent concept « senses » et une relation lex:one_of de l'événement vers lui",
+   "valeur_Y": "la glose : un type oc:sens_parmi_les_cinq déclaré, sur le même référent",
+   "valeur_premiere": "un type lex:sense sur le même référent",
+   "decision": "un concept déclaré, type de plus sur le référent",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (one of the five senses) » : une glose entre parenthèses, avec un numéral, qui fixe le sens des termes"
+    }
+   ],
+   "motif": "5.4 : quand le libellé marque lui-même un sens (une glose, un numéral qui fixe le sens), on déclare un concept oc: ; 2.1 : une glose entre parenthèses n'est pas une construction mais un sens marqué. Une relation lex:one_of vers un second référent écrit la glose comme une chose de plus.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait la glose par un type lex:sense et le gérondif par lex:listen (R-16) ; la décision retient le concept déclaré de Y (5.4) et garde lex:listening, accord de X et Y antérieur à R-16 (O-10)."
+ },
+ "fiche_adjugee": "adjugees/999aa721.json",
+ "regles_creees": []
+}

@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "23F",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u030.json",
+    "empreinte": "bebc8afca807d27afde9c0fe8666ff442d2c83d1f466513366b15394b644d3d5"
+  },
+  "fiches": {
+    "X": "paquets/u030/fiche_X.json",
+    "Y": "paquets/u030/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "saisons : concept ; année : concept",
+      "valeur_Y": "saisons : entite ; année : individu",
+      "valeur_premiere": "saisons : entite ; année : individu",
+      "decision": "point de sorte : saisons entite ; année individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« saisons de l'année exprimées par des paysages »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : concept seulement avec une marque de non-figuration (aspect d'un theme, contenu d'une parole, cause ou but) ; « exprimées par des paysages » n'en est pas une. Sans marque, « saisons », pluriel, est entite ; « l'année », singulier, individu (5.13).",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujet_oeuvre : sujets les saisons",
+      "valeur_Y": "sujet_oeuvre : sujets les saisons et l'année",
+      "valeur_premiere": "sujet_oeuvre : sujets les saisons",
+      "decision": "sujet_oeuvre : sujets les saisons ; l'année reste un référent conjoint, relié par lex:de",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« saisons de l'année » : « de l'année » complète « saisons »"
+        }
+      ],
+      "motif": "Les deux Φ figurent l'année (référent conjoint, relation lex:de) et ne diffèrent que par son entrée dans les sujets : même lecture (§ 4.2). Le 4.1 range les compléments du sujet parmi les conditions de ce qui est figuré (« landscapes in the temperate zone ») : l'écriture la plus simple, les saisons seules, est retenue.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u030.json",
+  "regles_creees": []
+}

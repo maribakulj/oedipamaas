@@ -1,0 +1,86 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71P34",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/940705a5.json",
+    "empreinte": "e64510a6393b2175cce5f9c1f7f40344544c52b2d5974d1695907682108d6fee"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/940705a5/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/940705a5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "variante_alternative (synonymes)",
+      "valeur_premiere": "variante_alternative (synonymes)",
+      "decision": "variante_alternative, précision synonymes",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Même union dans les deux fiches. R-11 : la fonction est celle du départage du 3.2 ; règle 2 : les mots-clés (fr) contiennent « châtiment » seul des deux termes.",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujets du theme : Daniel",
+      "valeur_Y": "sujets du theme : Daniel et l'événement",
+      "valeur_premiere": "sujets : l'événement, Daniel, la fosse",
+      "decision": "sujets du theme : les référents avant le « ~ », Daniel et la fosse aux lions",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« le châtiment et la libération de Daniel : Daniel dans la fosse aux lions ~ le roi Darius »"
+        }
+      ],
+      "motif": "4.3 : les sujets sont les référents de X ; les deux fiches omettent la fosse aux lions (l'événement de Y est sans effet : il est conjoint).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e8",
+      "valeur_X": "theme : difference",
+      "valeur_Y": "theme : non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Daniel et le roi Darius (Daniel 6) » : coprésence, sans « ~ »",
+          "notation": "71P3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« trois présidents sont établis sur le royaume, dont Daniel » : aucune sœur ne porte « ~ le roi Darius »"
+        }
+      ],
+      "motif": "4.3 et § 6 : un « ~ Y » est non distinctif si le parent ou toutes les sœurs le portent ; ni l'un ni les autres ici.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première mettait l'événement parmi les sujets (je retiens la lettre du 4.3) et Darius en sorte concept (R-25) ; X et Y s'accordent sur individu : accord non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/940705a5.json",
+  "regles_creees": []
+}

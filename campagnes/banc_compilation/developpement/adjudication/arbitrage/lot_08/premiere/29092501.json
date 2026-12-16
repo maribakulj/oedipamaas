@@ -1,0 +1,120 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "29092501",
+    "notation": "11H(JOHN GUALBERTO)",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints (avec NOM)",
+      "description": "la classe des saints, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jean Gualbert, moine bénédictin, fondateur de la congrégation bénédictine de Valombreuse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "JOHN GUALBERTO",
+              "JEAN GUALBERT"
+            ],
+            "marque": "difference",
+            "mots": "Jean Gualbert"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:moine",
+            "marque": "difference",
+            "mots": "moine"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:bénédictin",
+            "marque": "difference",
+            "mots": "bénédictin"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:fondateur",
+            "marque": "difference",
+            "mots": "fondateur"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:congrégation",
+            "marque": "difference",
+            "mots": "congrégation"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:bénédictin",
+            "marque": "difference",
+            "mots": "bénédictine"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e5",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "VALOMBREUSE",
+            "marque": "difference",
+            "mots": "Valombreuse"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:de",
+            "vers": "e8",
+            "marque": "difference",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "livre, crucifix, foulant aux pieds le diable (ou un hérétique), tau",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['JOHN GUALBERTO', 'JEAN GUALBERT']), type(v(e1), moine), propriete(v(e1), 'bénédictin'), type(v(e1), fondateur), type(v(e5), 'congrégation'), propriete(v(e5), 'bénédictin'), relation(v(e1), de, v(e5)), nom(v(e8), ['VALOMBREUSE']), relation(v(e5), de, v(e8))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Pas de D8 : la notation n'a pas de suffixe. Chaîne d'appositions (R-15) : un seul référent, des types et des propriétés. « de la congrégation », « de Valombreuse » : « de » + chose ou lieu, des relations sans construction (3.7). La liste des attributs possibles est facultative ; son « ou » ne compte pas. Rien n'est dans le parent « saints (avec NOM) » ni dans toutes les sœurs : tout est différence."
+}

@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25FF91",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/48ab2695.json",
+  "empreinte": "f7e87c71ce3b5685e1ca0839b8efe643a4715d07239eb8faf2fdd244374a5ff5"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/48ab2695/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/48ab2695/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« larger than normal » : propriété lex:larger, référent concept « normal », relation lex:than",
+   "valeur_Y": "« larger than normal » : une seule propriété lex:larger_than_normal",
+   "valeur_premiere": "une seule propriété lex:larger_than_normal",
+   "decision": "une seule propriété lex:larger_than_normal",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« monsters larger than normal » : une comparaison à la taille ordinaire"
+    }
+   ],
+   "motif": "Règle A10-2 : un adjectif au comparatif et son terme de comparaison forment une seule propriété ; le terme de comparaison (« normal ») ne désigne rien de figuré et n'est pas un référent. Le 5.2 ne règle la décomposition que pour un groupe nominal (tête, adjectifs, compléments). Le référent « normal » de X n'aurait d'ailleurs aucune sorte tenable (ni figuré, ni marqué comme concept par R-25).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/48ab2695.json",
+ "regles_creees": []
+}

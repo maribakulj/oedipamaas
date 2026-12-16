@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "32A11",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/9349db25.json",
+  "empreinte": "9413ef6d2a7e04b13b25eafb0c839728cc30dd4ca49eb208d89e329bd330a7fd"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/9349db25/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/9349db25/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e1 individu",
+   "valeur_Y": "point de sorte : e1 concept",
+   "valeur_premiere": "e1 individu",
+   "decision": "e1 individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« 'Colerico (per il fuoco)' (Ripa) » : une personnification, figure de l'image",
+     "notation": "32A110"
+    },
+    {
+     "source": "libelle",
+     "citation": "« le tempérament colérique » : un nom au singulier"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : concept pour ce qui n'est pas figuré ; l'enfant montre le tempérament figuré par une personnification. Un nom au singulier : individu.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/9349db25.json",
+ "regles_creees": []
+}

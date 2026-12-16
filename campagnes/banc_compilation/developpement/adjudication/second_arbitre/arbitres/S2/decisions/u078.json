@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23R",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u078.json",
+  "empreinte": "d78e91d93870914d1cce2d7c7a50f99ca59364aa1c0c69a95b0daee5c2f3737c"
+ },
+ "fiches": {
+  "X": "paquets/u078/fiche_X.json",
+  "Y": "paquets/u078/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e1 sorte individu",
+   "valeur_Y": "e1 sorte concept",
+   "valeur_premiere": "e1 sorte individu",
+   "decision": "point de sorte : e1 de sorte individu",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« day and night » : le jour ou la nuit sont le sujet même de l'image, sans « ~ » ni parole"
+    },
+    {
+     "source": "enfants",
+     "citation": "« day from sunrise to sunset » : une image du jour",
+     "notation": "23R2"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Le 5.13 donne individu à une chose nommée au singulier, et réserve concept à ce qui n'est pas figuré (l'aspect d'un thème, le contenu d'une parole). Le guide ne dit rien de propre aux durées : critère manquant noté au bilan.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u078.json",
+ "regles_creees": []
+}

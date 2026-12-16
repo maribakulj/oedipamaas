@@ -1,0 +1,23 @@
+### e8930924 — 11H(LEO THE GREAT)1 (fr)
+
+- **Libellé (fr)** : Léon Ier le Grand, pape - aspects spécifiques ~ saint
+- **Libellé (en)** : pope Leo the Great - specific aspects ~ male saint
+- **Parent(s)** :
+  - 11H(LEO THE GREAT) — en : pope Leo the Great ; fr : Léon Ier le Grand, pape
+- **Sœurs** :
+  - 11H(LEO THE GREAT)0 — en : pope Leo the Great - male saint represented in a group ; fr : Léon Ier le Grand, pape - groupe de saints
+  - 11H(LEO THE GREAT)2 — en : pope Leo the Great - early life of male saint ; fr : Léon Ier le Grand, pape - jeunesse du saint
+  - 11H(LEO THE GREAT)3 — en : pope Leo the Great - personal devotion of male saint ; fr : Léon Ier le Grand, pape - dévotion personnelle du saint
+  - 11H(LEO THE GREAT)4 — en : pope Leo the Great - non-miraculous activities and events ~ male saint ; fr : Léon Ier le Grand, pape - activités et événements non-miraculeux ~ saint
+  - 11H(LEO THE GREAT)5 — en : miraculous activities and events ~ St. Leo the Great ; fr : activités et événements miraculeux ~ St Léon le Grand
+  - 11H(LEO THE GREAT)6 — en : pope Leo the Great - martyrdom, suffering, misfortune, death of male saint ; fr : Léon Ier le Grand, pape - martyre, souffrance, malheurs, mort du saint
+  - 11H(LEO THE GREAT)7 — en : pope Leo the Great - apotheosis, glory, triumph of male saint ; fr : Léon Ier le Grand, pape - apothéose, glorification, triomphe du saint
+  - 11H(LEO THE GREAT)8 — en : pope Leo the Great - post-mortem occurrences ~ male saint ; fr : Léon Ier le Grand, pape - événements ayant lieu après la mort ~ saint
+  - 11H(LEO THE GREAT)9 — en : pope Leo the Great - portrait of male saint ; fr : Léon Ier le Grand, pape - portrait du saint
+- **Enfants** :
+  - 11H(LEO THE GREAT)11 — en : pope Leo the Great - male saint as patron, protector, intercessor ; fr : Léon Ier le Grand, pape - saint en tant que patron, protecteur, intercesseur
+  - 11H(LEO THE GREAT)12 — en : pope Leo the Great - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church) ; fr : Léon Ier le Grand, pape - saint écrivant, étudiant, enseignant, dictant (p.ex. en tant que Docteur de l'Église)
+  - 11H(LEO THE GREAT)13 — en : pope Leo the Great - male saint as founder of Order ; fr : Léon Ier le Grand, pape - saint comme fondateur d'un Ordre
+- **Mots-clés (en)** : aucun
+- **Mots-clés (fr)** : aucun
+- **Notes** : non disponibles dans la base

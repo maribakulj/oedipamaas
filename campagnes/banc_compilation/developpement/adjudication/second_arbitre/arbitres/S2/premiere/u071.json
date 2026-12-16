@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fdea0909",
+  "notation": "71B23",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "story of Mahalaleel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure, après un mot de rubrique hors du préfixe entre parenthèses (R-19)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71B2",
+   "mots": "the descendants of Seth",
+   "description": "la descendance de Seth, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de Mahalaléel, sous l'aspect de son histoire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MAHALALEEL",
+      "marque": "difference",
+      "mots": "Mahalaleel"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:story",
+      "marque": "non_distinctif",
+      "mots": "story"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "story of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "« story of » : un lien « au sujet de » entre l'image et l'histoire de la figure"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un objet « histoire » figuré, qui appartient à Mahalaléel (possession littérale)",
+   "point_structurel": "forme_du_libelle",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« story of Enoch, son of Jared, who invented letters… » : la rubrique couvre des épisodes, non un objet « histoire »",
+     "notation": "71B25"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« story of » hors parenthèses : D4 relevé, et Φ en theme dont la figure est le sujet et le mot de rubrique avec la relation l'aspect (R-19). « story » est dans toutes les sœurs : non distinctif ; la figure distingue."
+}

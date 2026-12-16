@@ -1,0 +1,51 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46C131614",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u075.json",
+  "empreinte": "c12cc5a16fc6a2509ebef6d1ac008594d2ed9eb6a7ec7f1415547d398565b289"
+ },
+ "fiches": {
+  "X": "paquets/u075/fiche_X.json",
+  "Y": "paquets/u075/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "difference (R-32)",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« saddle and bridle (saddlery) » : une coordination que les enfants reprennent séparément",
+     "notation": "46C13161"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« head-stall », « bit », « reins », « stirrup »… : aucune sœur ne contient la selle"
+    }
+   ],
+   "motif": "R-32 : un parent fait d'une coordination que ses enfants reprennent séparément n'implique aucun de ses termes en particulier (3.1 : une énumération n'exige qu'un terme). La selle n'est dans aucune sœur : c'est une différence.",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u075.json",
+ "regles_creees": []
+}

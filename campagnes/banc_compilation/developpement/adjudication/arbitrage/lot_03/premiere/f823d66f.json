@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f823d66f",
+  "notation": "71F215",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "les hommes de Gédéon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Gédéon), après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Juges 7:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F21",
+   "mots": "~ le livre des Juges",
+   "description": "le domaine du livre des Juges, du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les hommes de Gédéon sont sélectionnés, dans la partie du récit qui précède l'attaque contre les Madianites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:homme",
+      "marque": "difference",
+      "mots": "hommes"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GEDEON",
+      "marque": "non_distinctif",
+      "mots": "Gédéon"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:sélectionner",
+      "marque": "difference",
+      "mots": "sélectionnés"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "sont sélectionnés"
+     },
+     {
+      "id": "e7",
+      "nature": "source_texte",
+      "reference": "avant l'attaque contre les Madianites",
+      "marque": "difference",
+      "mots": "avant l'attaque contre les Madianites"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L2",
+      "description": "une partie du récit désignée par le temps"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« avant l'attaque contre les Madianites » : une partie du récit désignée par le temps (3.10) : un source_texte, l'attaque n'est pas figurée (ni D2, ni R-14). Qui sélectionne n'est pas dit : pas de D2. Le renvoi est hors de Φ. Gédéon est dans le parent ; sa variante « Jeroubbaal » n'est pas dans le libellé : pas de clé."
+}

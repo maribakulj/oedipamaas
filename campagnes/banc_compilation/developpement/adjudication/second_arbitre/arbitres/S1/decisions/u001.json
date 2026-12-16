@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11Q7112",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u001.json",
+    "empreinte": "014ec228cef2456107eac97def6e3a36dbea166e6f3269d37aec3db35ae6df3f"
+  },
+  "fiches": {
+    "X": "paquets/u001/fiche_X.json",
+    "Y": "paquets/u001/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 « d'église (ou de chapelle) », pas de D13",
+      "valeur_Y": "D1 « église (ou de chapelle) », pas de D13",
+      "valeur_premiere": "D1 « église (ou de chapelle) », pas de D13",
+      "decision": "D1 d'étendue « église (ou de chapelle) », pas de D13",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« un modèle d'église (ou de chapelle) » : les termes coordonnés sont les noms « église » et « chapelle »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« model of church (or chapel) » : « or » coordonne les deux noms, sous un seul « of »"
+        }
+      ],
+      "motif": "§ 2.2 : l'étendue d'un D1 va du premier mot du premier terme au dernier mot du dernier terme, chaque terme avec ses déterminants et ses adjectifs ; la préposition « d' » n'est pas du terme, et l'autre langue coordonne les noms. Le « de » du second terme est dans l'étendue parce qu'il est entre les termes. Doute : une lecture en groupes prépositionnels donnerait l'étendue de X.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un référent modèle relié par lex:de à un référent église ∪ chapelle (non distinctif)",
+      "valeur_Y": "la même écriture (le référent église ∪ chapelle marqué différence)",
+      "valeur_premiere": "le référent église ∪ chapelle, relié au modèle par lex:de, est non_distinctif",
+      "decision": "le référent église ∪ chapelle est non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "notation": "11Q711",
+          "citation": "« construction d'une église »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11Q7111",
+          "citation": "« un miracle indique l'emplacement pour la construction d'une église »"
+        }
+      ],
+      "motif": "§ 6 : le parent 11Q711 exige une église, qui satisfait l'union église ∪ chapelle : il implique l'élément ; la sœur unique 11Q7111 le contient aussi. La différence est le modèle remis par le protecteur, non l'édifice.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u001.json",
+  "regles_creees": []
+}

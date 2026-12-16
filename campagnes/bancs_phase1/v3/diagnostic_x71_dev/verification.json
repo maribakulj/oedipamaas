@@ -1,0 +1,355 @@
+{
+ "fr_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_questions_identiques_a_la_consigne": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_md_questions_recopiees": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_cles_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_sens": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_disjoints_de_ceux_de_l_echantillon": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_egaux_a_ceux_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_md_ids_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_aucune_notation_dans_les_feuilles": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_aucune_valeur_ni_champ_cache_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_mot_et_phrase_alignes_sur_le_texte": {
+  "ok": true,
+  "detail": {
+   "alignes": 152,
+   "elements": 152
+  }
+ },
+ "en_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "en_questions_identiques_a_la_consigne": {
+  "ok": true,
+  "detail": null
+ },
+ "en_md_questions_recopiees": {
+  "ok": true,
+  "detail": null
+ },
+ "en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "en_cles_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_sens": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_disjoints_de_ceux_de_l_echantillon": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_egaux_a_ceux_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "en_md_ids_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "en_aucune_notation_dans_les_feuilles": {
+  "ok": true,
+  "detail": []
+ },
+ "en_aucune_valeur_ni_champ_cache_dans_les_elements": {
+  "ok": true,
+  "detail": []
+ },
+ "en_mot_et_phrase_alignes_sur_le_texte": {
+  "ok": true,
+  "detail": {
+   "alignes": 136,
+   "elements": 136
+  }
+ },
+ "ids_uniques_entre_langues": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_chaque_appui_est_un_appui_reel_de_ps": {
+  "ok": true,
+  "detail": []
+ },
+ "cle_k_trivial_identite_exactement_quand_sn_egal_s0": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_elements_dedoublonnes": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_appuis_complets_pour_tous_les_codes_et_toutes_les_preuves": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_nombre_d_appuis_egal_a_celui_de_toutes_les_preuves": {
+  "ok": true,
+  "detail": {
+   "cle": 342,
+   "ps": 342
+  }
+ },
+ "200_codes_couverts_ou_listes_a_part": {
+  "ok": true,
+  "detail": {
+   "couverts": 200,
+   "sans_appui_de_sens": []
+  }
+ },
+ "manifeste_liste_les_codes_sans_appui": {
+  "ok": true,
+  "detail": null
+ },
+ "sens_cibles_egaux_aux_sn_distincts_non_triviaux_des_appuis_chemin": {
+  "ok": true,
+  "detail": null
+ },
+ "aucune_cible_identique_au_sens_propose_sur_les_feuilles": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_lemmes_de_la_feuille_egaux_a_l_union_des_sources_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "en_aucune_source_de_lemmes_francais_dans_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "lemmes_ou_gloses_manquants_descriptif": {
+  "sens_vus": 455,
+  "manquants": [
+   [
+    "2f833aef",
+    "mot(en,of)",
+    "glose"
+   ]
+  ]
+ },
+ "fr_position_independante_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.736,
+   "n": [
+    66,
+    86
+   ]
+  }
+ },
+ "fr_id_independant_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -1.453,
+   "n": [
+    66,
+    86
+   ]
+  }
+ },
+ "fr_position_independante_de_plusieurs_codes": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.52,
+   "n": [
+    6,
+    146
+   ]
+  }
+ },
+ "fr_id_independant_de_plusieurs_codes": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.606,
+   "n": [
+    6,
+    146
+   ]
+  }
+ },
+ "fr_position_independante_de_texte_positif": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 2.036,
+   "n": [
+    63,
+    89
+   ]
+  }
+ },
+ "fr_id_independant_de_texte_positif": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.716,
+   "n": [
+    63,
+    89
+   ]
+  }
+ },
+ "fr_position_independante_de_a_un_chemin": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.077,
+   "n": [
+    117,
+    35
+   ]
+  }
+ },
+ "fr_id_independant_de_a_un_chemin": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.698,
+   "n": [
+    117,
+    35
+   ]
+  }
+ },
+ "fr_longueur_texte_selon_nb_de_codes_descriptif": {
+  "plusieurs_codes": [
+   6,
+   96.7
+  ],
+  "un_code": [
+   146,
+   124.5
+  ]
+ },
+ "en_position_independante_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 1.485,
+   "n": [
+    48,
+    88
+   ]
+  }
+ },
+ "en_id_independant_de_strate_S1": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.219,
+   "n": [
+    48,
+    88
+   ]
+  }
+ },
+ "en_independance_plusieurs_codes": {
+  "ok": true,
+  "detail": "groupe trop petit (1, 135), non testé"
+ },
+ "en_position_independante_de_texte_positif": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 1.589,
+   "n": [
+    48,
+    88
+   ]
+  }
+ },
+ "en_id_independant_de_texte_positif": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.893,
+   "n": [
+    48,
+    88
+   ]
+  }
+ },
+ "en_position_independante_de_a_un_chemin": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -1.686,
+   "n": [
+    96,
+    40
+   ]
+  }
+ },
+ "en_id_independant_de_a_un_chemin": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.864,
+   "n": [
+    96,
+    40
+   ]
+  }
+ },
+ "en_longueur_texte_selon_nb_de_codes_descriptif": {
+  "plusieurs_codes": [
+   1,
+   114
+  ],
+  "un_code": [
+   135,
+   109.0
+  ]
+ },
+ "libelles_lus_pour_toutes_les_notations_de_l_echantillon": {
+  "ok": true,
+  "detail": {
+   "notations": 184,
+   "libelles_lus": 184
+  }
+ },
+ "aucun_libelle_long_dans_les_champs_visibles_hors_texte": {
+  "ok": true,
+  "detail": []
+ },
+ "libelles_courts_recoupant_les_champs_visibles_descriptif": {
+  "nombre": 51,
+  "note": "un libellé court (« arbre », « tree ») est aussi un lemme ou une glose de WordNet ; ce n'est pas une fuite de la notation"
+ }
+}

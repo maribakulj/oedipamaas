@@ -1,0 +1,91 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41C6122",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/3399fee5.json",
+    "empreinte": "00b0d00c26641a91560f55aada8cf675687787d1b7943eb0129ca74f3b3ba8c2"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/3399fee5/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/3399fee5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 D1 enumeration ; c2 D13 ellipse (autre) sur « etc. »",
+      "valeur_Y": "c1 D1 enumeration seule",
+      "valeur_premiere": "c1 D1 enumeration ; c2 D13 ellipse (autre) sur « etc. »",
+      "decision": "un D13 sur « etc. », précision autre",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« nouilles, spaghetti, etc. »"
+        }
+      ],
+      "motif": "« etc. » en fin de liste se traite comme « and others » : un D13 (autre) ; Y l'omet.",
+      "regles": [
+        "R-23"
+      ]
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« nouilles, spaghetti, etc. »",
+      "valeur_Y": "« nouilles, spaghetti »",
+      "valeur_premiere": "« nouilles, spaghetti, etc. »",
+      "decision": "étendue du D1 : « nouilles, spaghetti, etc. »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« nouilles, spaghetti, etc. »"
+        }
+      ],
+      "motif": "2.2 : le D1 va du premier au dernier terme ; « etc. » est un terme, comme « and others » (R-23). Erreur sur l'étendue seule (4.2 bis).",
+      "regles": [
+        "R-23"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "union nouille | spaghetti | pâte_semblable (type restitué inventé), équivalente",
+      "valeur_Y": "union nouille | spaghetti, sans « etc. », équivalente",
+      "valeur_premiere": "disjonction : l'union des termes nommés, ou un élément autre ; plus forte que représentable",
+      "decision": "disjonction entre l'union nommée et un élément autre (« etc. ») ; representable_seulement_plus_forte",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« nouilles, spaghetti, etc. »"
+        }
+      ],
+      "motif": "R-23 : « etc. » s'écrit par une disjonction avec un élément autre. X invente un type que le libellé ne dit pas (5.1), Y omet « etc. » et rend Φ trop étroit.",
+      "regles": [
+        "R-23"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3399fee5.json",
+  "regles_creees": []
+}

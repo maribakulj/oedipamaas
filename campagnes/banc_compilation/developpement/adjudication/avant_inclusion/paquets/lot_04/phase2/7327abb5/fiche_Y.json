@@ -1,0 +1,171 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7327abb5",
+  "notation": "12L13(THOR)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration",
+    "autre"
+   ],
+   "etendue": "la guerre et du tonnerre",
+   "description": "coordination de deux compléments d'une même tête (« dieu de … ») : Thor est dieu des deux domaines à la fois",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« guerre » et « tonnerre » séparés : indice d'énumération, qui n'exclut pas la conjonction"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« god of war and thunder » : même structure"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12L13(...)",
+   "mots": "représentations ~ dieux, demi-dieux, héros, etc. (avec NOM) (religion germanique et scandinave)",
+   "description": "le cadre des religions germanique et scandinave et la rubrique des représentations ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thor, dieu de la guerre ou du tonnerre (l'un ou l'autre domaine suffit)",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THOR",
+      "marque": "difference",
+      "mots": "Thor"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:dieu",
+      "marque": "difference",
+      "mots": "dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:guerre",
+        "lex:tonnerre"
+       ]
+      },
+      "marque": "difference",
+      "mots": "la guerre et du tonnerre"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['THOR']), type(v(e1), dieu), ou([type(v(e3), guerre), type(v(e3), tonnerre)]), relation(v(e1), de, v(e3))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "Thor, dieu de la guerre et dieu du tonnerre (les deux domaines)",
+   "choix": {
+    "c1": {
+     "fonction": "autre"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THOR",
+      "marque": "difference",
+      "mots": "Thor"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:dieu",
+      "marque": "difference",
+      "mots": "dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:guerre",
+      "marque": "difference",
+      "mots": "guerre"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:tonnerre",
+      "marque": "difference",
+      "mots": "tonnerre"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de la guerre"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "du tonnerre"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['THOR']), type(v(e1), dieu), type(v(e3), guerre), type(v(e4), tonnerre), relation(v(e1), de, v(e3)), relation(v(e1), de, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Aucune source n'exclut l'une des lectures : les mots-clés séparés et le même libellé en anglais sont des indices d'énumération (union), compatibles avec « les deux à la fois » (autre). Les enfants répètent le libellé. Pas de D8 (aucun suffixe). « de » + chose : relation `de`, pas de D4."
+}

@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92E55",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/0475b35f.json",
+    "empreinte": "6bf8dbc52161b12f3dbd343ef61061c0bfe0024b60b3a2837a0faa2a7ef49f13"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/0475b35f/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/0475b35f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e4",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« les dieux des vents » : la figure de la notation est un dieu des vents, liée aux vents par « de »",
+          "notation": "92E5"
+        }
+      ],
+      "motif": "Le parent implique que la figure est liée aux vents par « de » : la relation est non distinctive (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/0475b35f.json",
+  "regles_creees": []
+}

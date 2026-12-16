@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92B1121",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/10bffd5a.json",
+  "empreinte": "fdc22f843c03e2a3c759456f7c80a054fcddca669ef9545c3f5020bc7bf46cb8"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/10bffd5a/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/10bffd5a/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriété lex:new_born",
+   "valeur_Y": "propriété lex:'new-born'",
+   "valeur_premiere": "propriété lex:new_born",
+   "decision": "lex:new_born",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the new-born Jupiter »"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : les espaces, apostrophes et traits d'union deviennent un souligné.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/10bffd5a.json",
+ "regles_creees": []
+}

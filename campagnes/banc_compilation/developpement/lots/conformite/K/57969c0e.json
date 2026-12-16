@@ -1,0 +1,27 @@
+{
+  "id": "57969c0e",
+  "notation": "11H(BERNARDINO)33",
+  "langue": "fr",
+  "annotateur": "K",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "renonçant aux biens terrestres, vie ascétique",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:renoncer_aux_biens_terrestres, lex:vie_ascétique) portée par e7, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:renoncer_aux_biens_terrestres",
+          "lex:vie_ascétique"
+        ],
+        "element": "e7"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 2 termes (lex:renoncer_aux_biens_terrestres, lex:vie_ascétique) portée par e7, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/K/fiches.json"
+}

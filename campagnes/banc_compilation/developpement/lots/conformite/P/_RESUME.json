@@ -1,0 +1,56 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 11,
+    "non_conforme": 2,
+    "indetermine": 3,
+    "sans_objet": 84
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 15,
+    "indetermine": 3,
+    "non_conforme": 2
+  },
+  "non_conformes": [
+    {
+      "id": "3c6b1f7d",
+      "notation": "92K11",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    },
+    {
+      "id": "b029506f",
+      "notation": "73F25211",
+      "langue": "en",
+      "constructions": [
+        "c2@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "553e4dd1",
+      "notation": "45B433",
+      "langue": "fr",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes sur e1 dont les mots « décorations, médailles et autres marques d'honneur militaire » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    },
+    {
+      "id": "9af1b315",
+      "notation": "92I7117",
+      "langue": "en",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e3 dont les mots « specific aspects, allegorical aspects » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "0c678dbf",
+      "notation": "12L13(ODIN)",
+      "langue": "fr",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e3 dont les mots « sagesse et de la magie » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

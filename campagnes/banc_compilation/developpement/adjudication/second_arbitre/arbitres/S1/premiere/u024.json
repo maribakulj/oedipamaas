@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8930924",
+  "notation": "11H(LEO THE GREAT)1",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LEO THE GREAT)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Léon Ier le Grand, pape - jeunesse du saint » : le même gabarit, où « saint » reprend X",
+     "notation": "11H(LEO THE GREAT)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« pope Leo the Great - specific aspects ~ male saint »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le pape Léon Ier le Grand, saint, traité sous ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "LEO THE GREAT",
+       "LEON IER LE GRAND"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Léon Ier le Grand"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:pape",
+      "marque": "non_distinctif",
+      "mots": "pape"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "difference",
+      "mots": "aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:spécifique",
+      "marque": "difference",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« aspects spécifiques ~ saint » : un lien « au sujet de » entre l'image et le saint"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la lettre du 4.3 : les aspects spécifiques pour sujet, et le saint (un autre que Léon) pour aspect",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« Léon Ier le Grand, pape - activités et événements non-miraculeux ~ saint » : le gabarit où « saint » reprend X",
+     "notation": "11H(LEO THE GREAT)4"
+    },
+    {
+     "source": "enfants",
+     "citation": "« Léon Ier le Grand, pape - saint en tant que patron, protecteur, intercesseur » : une image de Léon lui-même",
+     "notation": "11H(LEO THE GREAT)11"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). R-28 : « R ~ G » d'une notation à nom donne un seul theme, de sujet X (le générique « saint » comme type sur X) et d'aspect la rubrique (concept), L1. Clés : celle de la notation, puis la désignation du libellé, surnom compris (5.3) ; « Ier » fait partie du nom. Le nom, « pape » et « saint » (toutes les sœurs le portent) sont non distinctifs ; les aspects spécifiques distinguent."
+}

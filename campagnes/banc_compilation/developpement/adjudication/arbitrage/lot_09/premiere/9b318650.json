@@ -1,0 +1,104 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9b318650",
+  "notation": "71S412",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Malachie 2:1-9)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et des numéros entre parenthèses, après l'intitulé de la scène (3.10)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … (Malachie 1:6-14) » : le même gabarit",
+     "notation": "71S411"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71S41",
+   "mots": "prêchant",
+   "description": "Malachie prêchant : le cadre de la prédication, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Malachie condamnant (en paroles) la corruption des prêtres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MALACHIE",
+      "marque": "non_distinctif",
+      "mots": "Malachie"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:condamner",
+      "marque": "non_distinctif",
+      "mots": "condamnant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Malachie condamnant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:corruption_des_prêtres",
+      "marque": "difference",
+      "mots": "corruption des prêtres"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "condamnant la corruption"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(m), ['MALACHIE']), evenement(v(c), condamner), role(v(c), agent, v(m)), type(v(x), 'corruption_des_prêtres'), role(v(c), theme, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« condamnant » est ici un acte de parole (le parent : « Malachie prêchant ») : son objet est le contenu de la parole, un concept en rôle theme, sans son événement ni ses participants (R-27, 5.6). Les prêtres ne sont donc pas figurés et ne font pas de D2. Le renvoi (Malachie 2:1-9) est hors de Φ. Malachie et « condamnant » sont dans la sœur unique : non distinctifs ; le contenu distingue."
+}

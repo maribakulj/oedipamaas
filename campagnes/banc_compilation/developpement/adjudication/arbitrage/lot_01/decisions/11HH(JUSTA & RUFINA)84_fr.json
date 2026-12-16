@@ -1,0 +1,60 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(JUSTA & RUFINA)84",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/c464c93d.json",
+  "empreinte": "1de2772de60b78cc814b9072fda8332f0d7b3384e47b10cfd14d52bb1b8a8a93"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/c464c93d/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/c464c93d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "X l2 : « de Séville » vaut pour les deux sœurs ; clés [JUSTE], [RUFINE] ; lex:martyr, lex:saint",
+   "valeur_Y": "Y l1 : « de Séville » vaut pour les deux sœurs ; clés [JUSTA, JUSTE], [RUFINA, RUFINE] ; lex:martyre, lex:sainte",
+   "valeur_premiere": "l1 (seule lecture) : « de Séville » pour les deux ; clés et lemmes de Y",
+   "decision": "même lecture, écriture de Y (clés de la notation partagées, lemmes au féminin, mots de relation = la préposition)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Mêmes éléments, même portée ; écarts : clés (X : JUSTE, RUFINE ; Y : JUSTA, JUSTE et RUFINA, RUFINE), lemmes (X : lex:martyr, lex:saint ; Y : lex:martyre, lex:sainte), mots d'une relation (X : « de Séville » ; Y : « de »). Les clés et les lemmes ne changent pas la lecture : l'écriture se fixe par les § 5.2, 5.3 et 5.13 complétés par R-1 et R-2.",
+   "regles": [
+    "R-1",
+    "R-2"
+   ]
+  },
+  {
+   "point": "l2.phi",
+   "valeur_X": "X l1 : « de Séville » pour Rufine seule ; clés [JUSTE], [RUFINE] ; lex:martyr, lex:saint",
+   "valeur_Y": "Y l2 : « de Séville » pour Rufine seule ; clés [JUSTA, JUSTE], [RUFINA, RUFINE] ; lex:martyre, lex:sainte",
+   "valeur_premiere": "absente (la lecture première ne l'avait pas)",
+   "decision": "même lecture, écriture de Y",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Mêmes éléments, même portée ; écarts : clés (X : JUSTE, RUFINE ; Y : JUSTA, JUSTE et RUFINA, RUFINE), lemmes (X : lex:martyr, lex:saint ; Y : lex:martyre, lex:sainte), mots d'une relation (X : « de Séville » ; Y : « de »). Même jugement que pour l1.",
+   "regles": [
+    "R-1",
+    "R-2"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait qu'une lecture (« de Séville » pour les deux sœurs). Les deux fiches gardent aussi « de Séville » pour Rufine seule ; aucune source ne l'exclut (l'anglais a la même forme « the sisters and martyrs Justa and Rufina of Sevilla »), l'unité est intrinsèque."
+ },
+ "fiche_adjugee": "adjugees/c464c93d.json",
+ "regles_creees": [
+  "R-1",
+  "R-2"
+ ]
+}

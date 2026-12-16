@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "01697854",
+  "notation": "94L4116",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Hercules' fight with the centaurs",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« fight with » : nom d'action avec « with » régi, deux figures : Hercules, les centaures"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« centaur »"
+    },
+    {
+     "source": "parent",
+     "citation": "« Hercules in combat with heroes, etc. »",
+     "notation": "94L411"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Hercules' fight",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ' » du génitif saxon (« Hercules' ») : déclencheur D4 de la table (2.1)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hercule combat les centaures",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "HERCULES",
+      "marque": "non_distinctif",
+      "mots": "Hercules"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:fight",
+      "marque": "non_distinctif",
+      "mots": "fight"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Hercules' fight"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1",
+      "marque": "non_distinctif",
+      "mots": "'"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "marque": "difference",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "co_agent",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "with the centaurs"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "Hercules' fight with the centaurs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x1), ['HERCULES']), evenement(v(ev2), fight), role(v(ev2), agent, v(x1)), relation(v(ev2), '\\'s', v(x1)), type(v(x5), centaur), role(v(ev2), agent, v(x5)), distincts(v(x1), v(x5))])",
+    "ajout": "les centaures agents du même combat, et non seulement co-agents",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L5",
+      "description": "co_agent : le langage n'a pas ce rôle ; Q l'écrit en agent (3.5)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« fight with » : « with » régi par le nom d'action : co_agent (3.5) ; lecture plus forte. « Hercules' » : le génitif saxon, D4 par le lexical (2.1), même après un nom d'action ; relation « 's » plus rôle d'agent : doute de double écriture. Hercule et le combat sont dans le parent : non distinctifs."
+}

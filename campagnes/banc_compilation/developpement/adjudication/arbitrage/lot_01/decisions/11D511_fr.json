@@ -1,0 +1,41 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11D511",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/d47cfbec.json",
+  "empreinte": "4e5c7633db1664d6b63b789968a045a59a71dda15a5b5354f5112a8826e680f9"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/d47cfbec/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/d47cfbec/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e1 : lex:ame",
+   "valeur_Y": "e1 : lex:âme",
+   "valeur_premiere": "e1 : lex:âme",
+   "decision": "même lecture ; le lemme est lex:âme",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Seul écart : l'accent du lemme. « Ame » est écrit en capitale sans accent ; le lemme rétablit l'accent (R-6), la normalisation du § 5.2 gardant les accents.",
+   "regles": [
+    "R-6"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d47cfbec.json",
+ "regles_creees": [
+  "R-6"
+ ]
+}

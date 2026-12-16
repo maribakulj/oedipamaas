@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e26fa5fe",
+  "notation": "11Q7441",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "offices nocturnes, vigiles ou matines",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » relie les derniers termes"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« nocturnal office, vigils or matins » : même structure"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« matines » est mot-clé ; « vigiles » ne l'est pas : un seul terme (règle 2 du départage)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q744",
+   "mots": "Heures canoniales",
+   "description": "les heures canoniales, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un office nocturne, des vigiles ou des matines",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "offices nocturnes, vigiles ou matines",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:office_nocturne",
+        "lex:vigile",
+        "lex:matines"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), office_nocturne), type(v(x1), vigile), type(v(x1), matines)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Un D1 « offices nocturnes, vigiles ou matines » (alternative explicite, « ou ») : union de trois termes, le premier composé (5.2), sur un référent de sorte entite (pluriels, 5.13). Les heures canoniales du parent n'impliquent pas l'office de nuit : différence ; elles vont en contexte."
+}

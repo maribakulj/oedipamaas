@@ -1,0 +1,16 @@
+{
+  "analyses": [
+    {"cpu_prolog":0.15637452500004656,"langue":"en","mur":5.2710254192352295,"textes":300},
+    {"cpu_prolog":0.20454768700005843,"langue":"fr","mur":6.5812060832977295,"textes":300}
+  ],
+  "debut":1796647957.199241,
+  "entree":"/home/user/donnees/vertical/textes.json",
+  "fin":1796652945.6573844,
+  "k_mode": {
+    "mode":"complet",
+    "module":"connaissances_k",
+    "options": [],
+    "usage":"normal",
+    "version":"k_verticale 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(90cfde6dca8ddc17689c4cec18a33fdbda6f6acb4855594717cf48d8265e37be)"
+  }
+}

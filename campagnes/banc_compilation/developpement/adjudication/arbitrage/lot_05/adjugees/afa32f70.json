@@ -1,0 +1,115 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "afa32f70",
+    "notation": "45C17",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "projectiles, explosifs",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« projectile » et « explosif » : deux mots-clés séparés"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« projectiles, explosives, etc. » : les mêmes termes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "projectiles, explosifs, et d'autres armes de même sorte",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » : la liste continue avec des termes non dits"
+        },
+        {
+          "source": "parent",
+          "citation": "armes : le genre dont la liste donne des espèces",
+          "notation": "45C1"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "45C1",
+      "mots": "armes",
+      "description": "le genre « armes » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des projectiles ou des explosifs (la liste est ouverte)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "projectiles, explosifs",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:projectile",
+                "lex:explosif"
+              ]
+            }
+          },
+          {
+            "id": "e2",
+            "nature": "autre",
+            "marque": "difference",
+            "mots": "etc.",
+            "description": "liste ouverte : d'autres armes de même sorte que les termes cités (« etc. »)",
+            "porte_sur": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "ou([type(v(e1), projectile), type(v(e1), explosif)])",
+        "ajout": "seuls les termes cités, sans les autres armes de même sorte que « etc. » laisse ouvertes",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "autre",
+            "description": "liste ouverte (« etc. ») : des termes non dits, que le langage ne peut pas énumérer"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y (D13 sur « etc. », R-23), q_ref réécrit sur Φ."
+}

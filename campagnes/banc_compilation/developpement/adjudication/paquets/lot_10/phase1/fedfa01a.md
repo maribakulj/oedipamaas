@@ -1,0 +1,30 @@
+### fedfa01a — 43C715 (fr)
+
+- **Libellé (fr)** : jeux de doigts et de poings
+- **Libellé (en)** : finger and fist games
+- **Parent(s)** :
+  - 43C71 — en : games without play material ; fr : jeux sans objets
+- **Sœurs** :
+  - 43C711 — en : running games (children) ; fr : jeu de poursuite, jeu de course (enfants)
+  - 43C712 — en : jumping games ; fr : jeux de sauts
+  - 43C713 — en : dancing games (children's games) ; fr : danses (jeux d'enfants)
+  - 43C714 — en : throwing games ; fr : jeux de lancement
+  - 43C716 — en : trade games, imitative games, imitating adults ; fr : jeux de commerce, jeux d'imitation, imitation d'adultes
+  - 43C717 — en : guessing games (children) ; fr : jeux où l'on (essaye) de deviner (jeux d'enfants)
+  - 43C718 — en : swinging games ; fr : jeux de balancement
+  - 43C719 — en : rough-and-tumble; fighting ; fr : bagarre; se battre
+- **Enfants** :
+  - 43C7151 — en : simple hand games ; fr : simples jeux de mains
+  - 43C7152 — en : clap and slap games ; fr : jeux où l'on frappe et tape avec les mains
+  - 43C7153 — en : pointing and counting games ; fr : jeux où l'on montre du doigt ou compte sur les doigts
+  - 43C7154 — en : finger games ; fr : jeux de doigts
+  - 43C7155 — en : finger-rhymes ; fr : dire des rimes sur les doigts
+- **Mots-clés (en)** :
+  - finger
+  - fist
+  - hand
+- **Mots-clés (fr)** :
+  - doigt
+  - main
+  - poing
+- **Notes** : non disponibles dans la base

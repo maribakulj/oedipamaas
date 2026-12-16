@@ -1,0 +1,21 @@
+### b118c166 — 11P110 (fr)
+
+- **Libellé (fr)** : triomphe de l'Église (ou de la Religion)
+- **Libellé (en)** : triumph of the Church (or Religion)
+- **Parent(s)** :
+  - 11P11 — en : the Church personified, 'Ecclesia', usually with chalice and banner ; fr : l'Église personnifiée, 'Ecclesia', généralement avec calice et bannière
+- **Sœurs** :
+  - 11P111 — en : 'Ecclesia' born from Christ's side ; fr : 'Ecclesia' sortant du flanc de Jésus Christ
+  - 11P112 — en : 'Ecclesia' as bride of Christ (the Lamb), 'Ecclesia sponsa Dei', 'sponsus-sponsa' ; fr : 'Ecclesia' en épouse du Christ (de l'Agneau), 'Ecclesia sponsa Dei', 'sponsus-sponsa'
+  - 11P113 — en : 'Ecclesia ex circumcisione' ; fr : 'Ecclesia ex circumcisione'
+  - 11P114 — en : 'Ecclesia ex Gentibus' ; fr : 'Ecclesia ex Gentibus'
+  - 11P115 — en : 'Ecclesia Imperatrix', enthroned ; fr : 'Ecclesia Imperatrix', assise sur un trône
+  - 11P116 — en : 'Ecclesia' protected by ruler ; fr : 'Ecclesia' sous la protection d'un souverain
+  - 11P117 — en : 'Ecclesia lactans', maybe with Moses and Paul ; fr : 'Ecclesia lactans', éventuellement avec Moïse et Paul
+  - 11P118 — en : 'Ecclesia' and 'Synagoga', Church and Synagogue ; fr : 'Ecclesia' et 'Synagoga', l'Église et la Synagogue
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - triumph
+- **Mots-clés (fr)** :
+  - triomphe
+- **Notes** : non disponibles dans la base

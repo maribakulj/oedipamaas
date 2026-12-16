@@ -1,0 +1,31 @@
+Vérification du 2026-12-16
+Fichiers en clair : 12024 ; OK 12024 ; échecs 0
+Archives : 28 ; membres attendus 83 ; OK 83 ; échecs 0
+banc_compilation/premiere_execution_avant_amendement/strates/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+banc_compilation/strates/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/etude_hypotheses_kic/rejeu/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 4, OK 4, échecs 0, absents 0
+bancs_phase1/v3/mesure_initiale/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_3eccd53/gros_fichiers_1.tar.xz : xz -t OK ; tar OK ; membres attendus 7, OK 7, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_3eccd53/gros_fichiers_2.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_3eccd53/gros_fichiers_3.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_6f09031/gros_fichiers_1.tar.xz : xz -t OK ; tar OK ; membres attendus 7, OK 7, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_6f09031/gros_fichiers_2.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_6f09031/gros_fichiers_3.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_73f4d38/gros_fichiers_1.tar.xz : xz -t OK ; tar OK ; membres attendus 7, OK 7, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_73f4d38/gros_fichiers_2.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_c0db07c/gros_fichiers_1.tar.xz : xz -t OK ; tar OK ; membres attendus 6, OK 6, échecs 0, absents 0
+bancs_phase1/v3/mesure_noyau04_c0db07c/gros_fichiers_2.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/brut/codage_H_complet/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/brut/codage_R_complet/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_production/H/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 9, OK 9, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_production/R/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 10, OK 10, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/brut/diag_rang/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/donnees_extraites_k/gros_fichiers_1.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+bancs_phase1/v3/mesure_preference_c5f8ca7/donnees_extraites_k/gros_fichiers_2.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/precision_codage_libre/echantillon/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+bancs_phase1/v3/precision_codage_libre/rejeu_6c9eadb/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+etudes/compilation_A_1412/modalites_facultatives/resultats/effet/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+etudes/compilation_A_1412/modalites_facultatives/resultats/inventaire/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 2, OK 2, échecs 0, absents 0
+etudes/compilation_A_1412/resultats/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+etudes/compilation_A_1412/resultats/csv/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 1, OK 1, échecs 0, absents 0
+etudes/compilation_A_1412/triage_1512/travail/gros_fichiers.tar.xz : xz -t OK ; tar OK ; membres attendus 4, OK 4, échecs 0, absents 0

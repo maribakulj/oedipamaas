@@ -1,0 +1,151 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4d01cef3",
+    "notation": "49E3951",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Magnum opus: les quatre étapes originales de la transmutation",
+      "precisions": {
+        "deux_points_aspects": [
+          "contexte_restrictif"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Magnum opus: étapes supplémentaires de la transmutation » : le Magnum opus est le contexte des étapes",
+          "notation": "49E3952"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Magnum opus: the four original stages of transmutation »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "une étape n'est pas une espèce de « Magnum opus » : `categorie` exclu par le sens des mots"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "quatre étapes originales",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« quatre », « étape »"
+        },
+        {
+          "source": "enfants",
+          "citation": "« nigredo (oeuvre au noir) » : une seule étape suffit",
+          "notation": "49E39511"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les quatre étapes originales de la transmutation, dans le Magnum opus (l'ensemble connu des quatre)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Magnum opus",
+            "sorte": "concept",
+            "type": "lex:magnum_opus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "étapes",
+            "sorte": "entite",
+            "type": "lex:étape"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "originales",
+            "porte_sur": "e2",
+            "propriete": "lex:original"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "transmutation",
+            "sorte": "concept",
+            "type": "lex:transmutation"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), magnum_opus), type(v(e2), 'étape'), propriete(v(e2), original), type(v(e4), transmutation), relation(v(e2), de, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'image doit montrer quatre étapes distinctes (nombre figuré)",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« nigredo (oeuvre au noir) » : une seule étape, et relève de la notation",
+          "notation": "49E39511"
+        },
+        {
+          "source": "enfants",
+          "citation": "« albedo (oeuvre au blanc) » : de même",
+          "notation": "49E39512"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après Y. D9 contexte_restrictif (le Magnum opus, exigé dans Φ) et D12 : « les quatre étapes originales » nomme un ensemble connu ; les enfants, une étape chacun, excluent le nombre figuré (pas d'élément nombre, 4.6). Lemme de l'adjectif au masculin (lex:original). Aucune relation entre l'œuvre et les étapes n'est dite. Une seule sœur a le Magnum opus : tout distingue."
+}

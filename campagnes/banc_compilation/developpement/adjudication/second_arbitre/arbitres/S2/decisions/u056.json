@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71O952",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u056.json",
+  "empreinte": "76a73c52675da27b693380c05c0225df67131b2ab882e29e35ff7ae13b8b729f"
+ },
+ "fiches": {
+  "X": "paquets/u056/fiche_X.json",
+  "Y": "paquets/u056/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "Tyr : rôle destinataire",
+   "valeur_Y": "Tyr : relation lex:against d'Ézéchiel vers Tyr",
+   "valeur_premiere": "Tyr : rôle patient de l'événement prophesy (R-14)",
+   "decision": "Tyr : rôle patient de l'événement lex:prophesy",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Ezekiel prophesies against Tyrus » : « against » marque l'adversaire"
+    }
+   ],
+   "motif": "R-14 : l'adversaire d'une action (« against X ») est un participant de l'événement, rôle patient, non une relation (Y) ; destinataire (X) n'est pas le rôle de l'adversaire.",
+   "regles": [
+    "R-14"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u056.json",
+ "regles_creees": []
+}

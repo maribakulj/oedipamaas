@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71S412",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/a31acb45.json",
+    "empreinte": "137e0f6606dd4b8f9ff4e8eb383994b0204911b6132efa085d0bba78cdeb851e"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/a31acb45/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/a31acb45/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "la corruption : rôle theme de « condemn »",
+      "valeur_Y": "la corruption : rôle patient",
+      "valeur_premiere": "la corruption : rôle patient",
+      "decision": "rôle patient (R-7)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« condemning the corruption of the priests » : « the corruption » est l'objet direct de « condemning »"
+        }
+      ],
+      "motif": "R-7 : l'objet direct d'un verbe transitif tient le rôle patient.",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait distincts entre Malachie et les prêtres ; les deux fiches n'en écrivent pas, ce qu'aucun texte explicite du 5.8 n'exclut (ils ne sont pas les deux participants d'un même verbe) : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/a31acb45.json",
+  "regles_creees": []
+}

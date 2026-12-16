@@ -1,0 +1,27 @@
+{
+  "id": "81735781",
+  "notation": "31A35",
+  "langue": "en",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "touch, feeling",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:touch, lex:feeling) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:touch",
+          "lex:feeling"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes (lex:touch, lex:feeling) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

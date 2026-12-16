@@ -1,0 +1,9 @@
+langue,cause,n,N_langue,proportion,ic_bas,ic_haut
+en,interpretation,92,450,0.204444,0.169758,0.244134
+en,limite_langage,22,450,0.048889,0.032504,0.072910
+en,erreur_ressource,0,450,0.000000,0.000000,0.008464
+en,erreur_annotateur,336,450,0.746667,0.704511,0.784647
+fr,interpretation,92,443,0.207675,0.172493,0.247883
+fr,limite_langage,33,443,0.074492,0.053531,0.102769
+fr,erreur_ressource,0,443,0.000000,0.000000,0.008597
+fr,erreur_annotateur,318,443,0.717833,0.674189,0.757731

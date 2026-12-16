@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D431",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u104.json",
+    "empreinte": "734b16f1040d47c8a0a4df3015c6062a4673657c2bf4df7c7a1a24b3a54136fc"
+  },
+  "fiches": {
+    "X": "paquets/u104/fiche_X.json",
+    "Y": "paquets/u104/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : e3 « chemin de la croix » concept",
+      "valeur_Y": "point de sorte : e3 individu",
+      "valeur_premiere": "e3 « chemin de la croix » : sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les 14 stations franciscaines du chemin de la croix » : un nom au singulier, sans marque de non-figuré"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque du libellé (aspect, contenu de parole, cause ou but), un référent au singulier est individu. R-25 cite cette notation (73D431) parmi ses unités d'application.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u104.json",
+  "regles_creees": []
+}

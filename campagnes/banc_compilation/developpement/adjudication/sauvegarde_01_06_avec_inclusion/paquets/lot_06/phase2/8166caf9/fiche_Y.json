@@ -1,0 +1,179 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8166caf9",
+  "notation": "11H(HOMOBONUS)13",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(HOMOBONUS)13 : nom entre parenthèses puis suffixe 13 ; le libellé nomme « St Hommebon »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ~ » entre « aspects spécifiques » et « St Hommebon »"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Hommebon »",
+     "notation": "11H(HOMOBONUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "saint comme fondateur d'un Ordre",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« comme » suivi d'un nom au singulier sans « un autre » : une seule figure, dans le rôle de fondateur"
+    },
+    {
+     "source": "enfants",
+     "citation": "« saint ~ consécration d'un Ordre, approbation d'une Règle »",
+     "notation": "11H(HOMOBONUS)131"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des aspects spécifiques, traités sous l'angle de saint Hommebon, saint comme fondateur d'un Ordre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "non_distinctif",
+      "mots": "aspects"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:spécifique",
+      "marque": "non_distinctif",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "HOMOBONUS",
+       "HOMMEBON"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Hommebon"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e3",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e3",
+      "type": "lex:fondateur",
+      "marque": "difference",
+      "mots": "fondateur"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ordre",
+      "marque": "difference",
+      "mots": "Ordre"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:de",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "d'un Ordre"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « ~ » : theme avec sujets = X (« aspects spécifiques »), aspect = Y (le saint) ; ce n'est pas le theme du 4.9 (« sujets : X » = le saint), et le guide ne règle pas leur cumul : doute. « saint » (générique repris de X) = Hommebon : un seul référent, type de plus. Parent et sœur 11H(HOMOBONUS)12 portent le même « aspects spécifiques ~ St Hommebon »."
+}

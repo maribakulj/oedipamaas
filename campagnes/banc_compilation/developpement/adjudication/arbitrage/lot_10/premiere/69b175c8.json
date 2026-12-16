@@ -1,0 +1,67 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69b175c8",
+  "notation": "11P372",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11P37",
+   "mots": "institution for ecclesiastical education and training",
+   "description": "le cadre des institutions d'éducation ecclésiastique"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'instruction religieuse des laïcs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:religious_instruction",
+      "marque": "non_distinctif",
+      "mots": "religious instruction"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:laity",
+      "marque": "difference",
+      "mots": "laity"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "instruction of laity"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "Sunday School",
+     "marqueur": "e.g."
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), religious_instruction), type(v(x), laity), role(v(e), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : un nom d'action suivi de « of » et d'un seul participant (2.1). « religious instruction » : un seul type, les mots-clés le donnent entier (5.2) ; les laïcs sont instruits : patient (5.6). « e.g. Sunday School » est facultatif (5.9). L'instruction religieuse est dans la sœur unique : non distinctive ; les laïcs distinguent."
+}

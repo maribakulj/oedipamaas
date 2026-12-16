@@ -1,0 +1,253 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "66a48bee",
+  "notation": "11I62(GIDEON)5",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Gideon (not in biblical context); possible attributes: bowl (full of dew), broken pitcher, helmet and armour, fleece - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11I62(GIDEON)5 : nom entre parenthèses puis suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "« Gideon (not in biblical context); possible attributes: … »",
+     "notation": "11I62(GIDEON)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "marque entre parenthèses « not in biblical context »"
+    },
+    {
+     "source": "parent",
+     "citation": "la même marque",
+     "notation": "11I62(GIDEON)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "legendary/historical",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« légendaires/historiques »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Gédéon, hors du contexte biblique : ajout légendaire ou historique à la vie d'un personnage masculin de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GIDEON",
+      "mots": "Gideon"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "persons"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:testament",
+      "mots": "Old Testament"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:old",
+      "mots": "Old"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e4",
+      "mots": "from"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:context",
+      "mots": "biblical context"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e7",
+      "propriete": "lex:biblical",
+      "mots": "biblical"
+     },
+     {
+      "id": "e9",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "portee": [
+       "e7",
+       "e8"
+      ],
+      "description": "Gideon n'est pas figuré dans un contexte biblique",
+      "mots": "not in biblical context"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:addition",
+      "mots": "addition"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e10",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      },
+      "mots": "legendary/historical"
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:life_story",
+      "mots": "life-story"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e10",
+      "relation": "lex:to",
+      "vers": "e12",
+      "mots": "to"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ],
+      "mots": "addition to life-story"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: bowl (full of dew), broken pitcher, helmet and armour, fleece",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L4",
+      "description": "exclusion : « not in biblical context »"
+     },
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1",
+      "description": "mot de rubrique « addition to life-story »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même structure que 11I72(JUDAS ISCARIOT)5. Les attributs (« or »-« and » compris) sont dans la partie facultative : aucun D1. L'exclusion est répétée du parent : non distinctive. Le générique « male persons from the Old Testament » est le gabarit : un seul référent, sans D4."
+}

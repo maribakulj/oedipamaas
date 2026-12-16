@@ -1,0 +1,548 @@
+{
+ "consigne_v3_empreinte_actuelle": {
+  "ok": true,
+  "detail": null
+ },
+ "chaque_unite_p2a_a_une_source_D_ou_DW": {
+  "ok": true,
+  "detail": null
+ },
+ "A_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P2A.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md",
+   "lot_06.md"
+  ]
+ },
+ "A_consigne_egale_a_l_extrait_p2a_de_CONSIGNES_v3": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_egale_a_celle_du_pilote_p2a": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_sans_autre_jugement": {
+  "ok": true,
+  "detail": null
+ },
+ "A_consigne_sans_terme_interdit": {
+  "ok": true,
+  "detail": [
+   "ressource",
+   "moteur"
+  ]
+ },
+ "A_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_01_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_01_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_01_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_02_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_02_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "A_lot_03_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_03_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_04_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_04_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_05_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_05_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_06_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "A_lot_06_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "A_lot_06_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_06_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lot_06_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "A_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "A_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   115,
+   115,
+   115,
+   114,
+   114,
+   114
+  ]
+ },
+ "A_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 6 lots, 687 éléments, union égale à la feuille p2a_A.md (mêmes blocs, même ordre)"
+ },
+ "A_ids_dans_la_cle_p2a": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucun_id_de_p1_ni_de_p2b": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucun_id_de_p1_dans_le_texte": {
+  "ok": true,
+  "detail": null
+ },
+ "A_aucun_id_de_p2b_dans_le_texte": {
+  "ok": true,
+  "detail": null
+ },
+ "B_contenu_exact": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P2A.md",
+   "lot_01.md",
+   "lot_02.md",
+   "lot_03.md",
+   "lot_04.md",
+   "lot_05.md",
+   "lot_06.md"
+  ]
+ },
+ "B_consigne_egale_a_l_extrait_p2a_de_CONSIGNES_v3": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_egale_a_celle_du_pilote_p2a": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_sans_autre_jugement": {
+  "ok": true,
+  "detail": null
+ },
+ "B_consigne_sans_terme_interdit": {
+  "ok": true,
+  "detail": [
+   "ressource",
+   "moteur"
+  ]
+ },
+ "B_lot_01_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_01_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_01_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_01_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_01_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_02_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_02_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_02_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   115,
+   115
+  ]
+ },
+ "B_lot_03_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_03_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_03_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_04_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_04_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_04_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_05_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_05_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_05_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_06_effectif_annonce": {
+  "ok": true,
+  "detail": [
+   114,
+   114
+  ]
+ },
+ "B_lot_06_etiquettes_attendues": {
+  "ok": true,
+  "detail": []
+ },
+ "B_lot_06_numeros_de_la_feuille_conserves": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_06_mentionne_le_fichier_de_reponse": {
+  "ok": true,
+  "detail": null
+ },
+ "B_lot_06_aucun_identifiant_de_synset": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tetes_des_lots_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "B_en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "B_union_des_lots_egale_la_feuille_ids_et_ordre": {
+  "ok": true,
+  "detail": [
+   115,
+   115,
+   115,
+   114,
+   114,
+   114
+  ]
+ },
+ "B_reassemblage_ok": {
+  "ok": true,
+  "detail": "OK : 6 lots, 687 éléments, union égale à la feuille p2a_B.md (mêmes blocs, même ordre)"
+ },
+ "B_ids_dans_la_cle_p2a": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucun_id_de_p1_ni_de_p2b": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucune_strate_ni_poids_dans_les_dossiers": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucun_id_de_p1_dans_le_texte": {
+  "ok": true,
+  "detail": null
+ },
+ "B_aucun_id_de_p2b_dans_le_texte": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_memes_ids_ordres_differents": {
+  "ok": true,
+  "detail": null
+ },
+ "A_B_consignes_identiques": {
+  "ok": true,
+  "detail": null
+ },
+ "unites_p2a_uniques_687": {
+  "ok": true,
+  "detail": null
+ },
+ "chaque_unite_p2a_a_au_plus_3_mots_par_couple": {
+  "ok": true,
+  "detail": null
+ },
+ "ensemble_des_unites_p2a_egal_a_celles_de_p2b": {
+  "ok": true,
+  "detail": null
+ },
+ "A_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 4.47,
+   "ddl": 5,
+   "effectifs_par_lot": {
+    "0": 115,
+    "1": 115,
+    "2": 115,
+    "3": 114,
+    "4": 114,
+    "5": 114
+   }
+  }
+ },
+ "B_lots_non_lies_a_la_source_khi2": {
+  "ok": true,
+  "detail": {
+   "khi2": 14.36,
+   "ddl": 5,
+   "effectifs_par_lot": {
+    "0": 115,
+    "1": 115,
+    "2": 115,
+    "3": 114,
+    "4": 114,
+    "5": 114
+   }
+  }
+ },
+ "A_fusion_synthetique_acceptee": {
+  "ok": true,
+  "detail": "OK : 687 réponses fusionnées\n"
+ },
+ "A_fusion_refuse_identifiant_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_identifiant_inconnu": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_non_sans_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_motif_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_oui_avec_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_justification_vide": {
+  "ok": true,
+  "detail": null
+ },
+ "A_fusion_refuse_reponse_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_synthetique_acceptee": {
+  "ok": true,
+  "detail": "OK : 687 réponses fusionnées\n"
+ },
+ "B_fusion_refuse_identifiant_manquant": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_identifiant_inconnu": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_non_sans_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_motif_invalide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_oui_avec_motif": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_justification_vide": {
+  "ok": true,
+  "detail": null
+ },
+ "B_fusion_refuse_reponse_invalide": {
+  "ok": true,
+  "detail": null
+ }
+}

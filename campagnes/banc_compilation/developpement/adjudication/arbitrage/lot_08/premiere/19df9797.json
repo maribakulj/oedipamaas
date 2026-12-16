@@ -1,0 +1,113 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "19df9797",
+    "notation": "73D82(NAILS)",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "nails ~ instruments of the Passion",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« single instruments of the Passion (with NAME) » : le nom de la notation remplit le gabarit",
+          "notation": "73D82(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« lance ~ instruments of the Passion » : le même « ~ » chez toutes les sœurs",
+          "notation": "73D82(LANCE)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des clous, au sujet des instruments de la Passion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:nail",
+            "marque": "difference",
+            "mots": "nails"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:instrument",
+            "marque": "non_distinctif",
+            "mots": "instruments"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:passion",
+            "marque": "non_distinctif",
+            "mots": "Passion"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "of"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » avec les instruments de la Passion"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Pas de D8 : pas de suffixe. Règle du « ~ » (4.3) : un theme dont l'aspect, commun au parent et à toutes les sœurs, est non distinctif ; la lecture reste non représentable (7.2). Les clous distinguent. « Passion » : nom commun à majuscule, un type (5.3). Sorte entite pour le pluriel."
+}

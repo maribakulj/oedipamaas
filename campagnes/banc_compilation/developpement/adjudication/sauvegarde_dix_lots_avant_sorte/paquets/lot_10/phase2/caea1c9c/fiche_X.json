@@ -1,0 +1,167 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "caea1c9c",
+  "notation": "23R32",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 hours",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the 24 hours of day and night » : un ensemble connu d'heures",
+     "notation": "23R3"
+    },
+    {
+     "source": "enfants",
+     "citation": "« 'Hore della notte' ('Hora prima', … 'Hora duodecima') » : douze heures nommées",
+     "notation": "23R320"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les douze dernières heures du jour : douze heures figurées",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:hour",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "hours"
+     },
+     {
+      "nature": "nombre",
+      "porte_sur": "e1",
+      "valeur": 12,
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "12"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:last",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "last"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:day",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "day"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),hour), nombre(v(h),12), propriete(v(h),last), type(v(d),day), relation(v(h),of,v(d))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "« les 12 dernières heures du jour », l'ensemble connu, sans exiger douze figures",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:hour",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "hours"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:12",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "12"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:last",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "last"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:day",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "day"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),hour), propriete(v(h),'12'), propriete(v(h),last), type(v(d),day), relation(v(h),of,v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "« 12 » : ensemble connu des heures (parent, enfant) ou cardinalité figurée ? Aucune source n'en exclut une. « last » est un modificateur (ordinal), « of the day » une relation lex:of vers une chose (temps). La sœur « first 12 hours » rend le chiffre non distinctif."
+}

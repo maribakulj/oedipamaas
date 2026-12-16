@@ -1,0 +1,30 @@
+### 3c6b1f7d — 92K11 (fr)
+
+- **Libellé (fr)** : (histoire d')Achéloüs; 'Acheloo' (Ripa)
+- **Libellé (en)** : (story of) Achelous; 'Acheloo' (Ripa)
+- **Parent(s)** :
+  - 92K1 — en : river-gods ; fr : dieux des fleuves
+- **Sœurs** :
+  - 92K12 — en : Enipeus ; fr : Enipée
+  - 92K13 — en : (story of) Meles ; fr : (histoire de) Mélès
+  - 92K14 — en : (story of) Peneus ; fr : (histoire de) Pénée
+  - 92K15 — en : stories of other river-gods ; fr : histoires des dieux-fleuve
+- **Enfants** :
+  - 92K111 — en : (story of) Achelous; 'Acheloo' (Ripa) - early life, prime youth ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - première période de la vie, petite enfance
+  - 92K112 — en : love-affairs of Achelous ; fr : les amours d'Achéloüs
+  - 92K113 — en : (story of) Achelous; 'Acheloo' (Ripa) - most important deeds ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - exploits majeurs
+  - 92K114 — en : (story of) Achelous; 'Acheloo' (Ripa) - aggressive, unfriendly activities and relationships ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - activités et relations agressives, hostiles
+  - 92K115 — en : non-aggressive, friendly or neutral activities and relationships of Achelous ; fr : activités et relations non-agressives, amicales ou neutres d'Achéloüs
+  - 92K116 — en : (story of) Achelous; 'Acheloo' (Ripa) - suffering, misfortune ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - souffrance, mésaventures
+  - 92K117 — en : (story of) Achelous; 'Acheloo' (Ripa) - specific aspects, allegorical aspects, as patron of ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - aspects spécifiques, aspects allégoriques, en tant que protecteur de
+  - 92K118 — en : (story of) Achelous; 'Acheloo' (Ripa) - attributes ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - attributs
+  - 92K119 — en : (story of) Achelous; 'Acheloo' (Ripa) - offspring, companion(s), train etc. ; fr : (histoire d')Achéloüs; 'Acheloo' (Ripa) - progéniture, compagnon(s), suite etc.
+- **Mots-clés (en)** :
+  - Acheloo
+  - Achelous
+  - Ripa
+- **Mots-clés (fr)** :
+  - Acheloo
+  - Achéloüs
+  - Ripa
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,2 @@
+debut 2026-12-14T23:25:50Z charge: 2.99 2.39 2.70 3/169 30246
+code 2 (échec par « Stack limit (3.0Gb) exceeded », constaté dans lot_4.err ; la ligne « code » n'a pas été écrite : le script parent avait été arrêté par son PID pour refaire les lots 4 à 6 en sous-lots ; la sortie partielle compte 100 lignes JSON valides, sans manifeste)

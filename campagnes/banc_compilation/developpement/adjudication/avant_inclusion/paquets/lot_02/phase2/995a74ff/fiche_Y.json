@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "995a74ff",
+  "notation": "11H(LAMBERT)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "martyr évêque de Maastricht et patron de Liège",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux groupes de qualités de Lambert coordonnés par « et », en apposition"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« martyr bishop of Maastricht and patron of Liège » : même structure"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "la figure est un saint ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Lambert, martyr, évêque de Maastricht et patron de Liège",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LAMBERT",
+      "marque": "difference",
+      "mots": "Lambert"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:martyr",
+        "lex:évêque",
+        "lex:patron"
+       ]
+      },
+      "marque": "difference",
+      "mots": "martyr évêque de Maastricht et patron"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MAASTRICHT",
+      "marque": "difference",
+      "mots": "Maastricht"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de Maastricht"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LIEGE",
+      "marque": "difference",
+      "mots": "Liège"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "de Liège"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "flèche, ours, bout d'étoffe avec des flammes, lance, écrase un noble sous sa crosse, rational, épée, foulant aux pieds deux hommes armés",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['LAMBERT']), et([type(v(x), martyr), type(v(x), 'évêque'), type(v(x), patron)]), nom(v(y), ['MAASTRICHT']), relation(v(x), de, v(y)), nom(v(z), ['LIEGE']), relation(v(x), de, v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 : épithètes coordonnées (3.12) ; « martyr évêque » est une apposition double, comptée dans la conjonction. « de Maastricht », « de Liège » : lieux, relations de la figure (3.7). Dans la partie facultative, « avec », « écrase … sous sa crosse » ne donnent aucun déclencheur (5.9). Le guide ne dit pas comment lire « patron de » (type + lieu)."
+}

@@ -1,0 +1,52 @@
+lot,id_unite,notation,langue,division,sous_famille,point,type_point,constructions_point,constructions_unite,classement,erreur_de,annotateur_fautif,regles,regles_A,fonde_sur,accord_rouvert,o10_cite,dependances,dependances_heuristiques,point_sorte,point_marquage,ancrage,retenue,erratum_unite,cause,causes_candidates,cause_incertaine,raisons_incertitude
+01,25082dfd,48CC7523,fr,4,48,l1.phi,lN.phi,,,erreur_annotation,X,ann_E,R-7,,regle,non,non,,O-15,non,non,oui,Y,,erreur_annotateur,,oui,dependance_heuristique:O-15
+01,2b8695e9,31A262321,en,3,31,c1.fonctions,cN.fonctions,D1,D1,erreur_des_deux,X+Y,ann_E+ann_F,,,texte,oui,non,,,non,non,oui,premiere,,erreur_annotateur,,oui,fonction_autre
+01,61e1918e,95B(HERO & LEANDER)3,fr,9,95,constructions,constructions,D2,D1+D2+D8,erreur_annotation,X,ann_E,,,texte,non,non,,,non,non,indetermine,Y,E-4,erreur_annotateur,,oui,erratum_unite
+01,61e1918e,95B(HERO & LEANDER)3,fr,9,95,l1.phi,lN.phi,,D1+D2+D8,desaccord_de_forme,,,R-2,,regle,non,non,,,non,non,oui,Y,E-4,interpretation,interpretation,oui,erratum_unite
+01,9f0a500b,95B(HERO & LEANDER)79,en,9,95,c3.fonctions,cN.fonctions,D1,D1+D2+D8,erreur_des_deux,X+Y,ann_E+ann_F,,,texte,non,non,,,non,non,oui,premiere,E-4,erreur_annotateur,,oui,erratum_unite
+01,9f0a500b,95B(HERO & LEANDER)79,en,9,95,constructions,constructions,D2,D1+D2+D8,erreur_annotation,X,ann_E,,,texte,non,non,,,non,non,indetermine,Y,E-4,erreur_annotateur,,oui,erratum_unite
+01,9f0a500b,95B(HERO & LEANDER)79,en,9,95,l1.phi,lN.phi,,D1+D2+D8,erreur_des_deux,X+Y,ann_E+ann_F,,,texte,non,non,,,non,non,oui,premiere,E-4,erreur_annotateur,,oui,erratum_unite
+01,a7057432,92L211,fr,9,92,c1.etendue,cN.etendue,D1+D4,D4,erreur_des_deux,X+Y,ann_E+ann_F,R-15,,regle,incertain,non,,,non,non,oui,premiere,,erreur_annotateur,,oui,accord_rouvert_incertain
+01,a7057432,92L211,fr,9,92,constructions,constructions,D4,D4,erreur_des_deux,X+Y,ann_E+ann_F,R-15,,regle,incertain,non,,,non,non,oui,premiere,,erreur_annotateur,,oui,accord_rouvert_incertain
+01,a7057432,92L211,fr,9,92,l1.phi,lN.phi,,D4,erreur_des_deux,X+Y,ann_E+ann_F,R-15,,regle,incertain,non,,,non,non,oui,premiere,,erreur_annotateur,,oui,accord_rouvert_incertain
+01,c52968b2,95B(HERO & LEANDER)7,fr,9,95,l1.phi,lN.phi,,D1+D5+D8,erreur_annotation,X,ann_E,R-2,,regle,non,non,,,non,non,indetermine,Y,E-4,erreur_annotateur,,oui,erratum_unite
+02,14e5d965,71E222,fr,7,71,l1.phi,lN.phi,,,erreur_annotation,X,ann_H,R-7,,regle,non,non,,O-15,non,non,oui,Y,,erreur_annotateur,,oui,dependance_heuristique:O-15
+02,73ed61b9,71C3183,fr,7,71,c2.fonctions,cN.fonctions,D1,D1+D2+D4,erreur_annotation,Y,ann_G,,,texte,non,non,,,non,non,indetermine,X,,erreur_annotateur,,oui,fonction_autre
+02,be5937cd,71Z18,en,7,71,l1.phi,lN.phi,,D2+D6,desaccord_de_forme,,,R-7,A2-2,regle,non,non,,O-15,non,non,oui,Y,,interpretation,interpretation,oui,dependance_heuristique:O-15
+02,c25f6902,11H(ALOYSIUS GONZAGA)33,fr,1,11,l1.phi,lN.phi,,D8,desaccord_de_forme,,,R-7,A2-2,regle,non,non,,O-15,non,non,indetermine,Y,,interpretation,interpretation,oui,dependance_heuristique:O-15
+02,dcb49e8b,25F72(SQUID),en,2,25,l1.phi,lN.phi,,D9,erreur_annotation,X,ann_H,R-4,,regle,non,non,,,oui,non,oui,Y,E-4,erreur_annotateur,,oui,erratum_unite;ressource_citee_sans_effet
+03,00f6da92,98B(ALEXANDER THE GREAT)514,fr,9,98,l1.phi,lN.phi,,D2+D4+D8,erreur_annotation,X,ann_J,R-7,,regle,non,non,,O-15,non,non,oui,Y,,erreur_annotateur,,oui,dependance_heuristique:O-15
+03,99671e82,73F29221,fr,7,73,l1.phi,lN.phi,,D1+D2+D4,erreur_annotation,Y,ann_J,R-7,,regle,non,non,,O-15,non,non,indetermine,X,,erreur_annotateur,,oui,dependance_heuristique:O-15
+04,51184852,92L72168,fr,9,92,l1.phi,lN.phi,,D2+D4+D9,erreur_annotation,Y,ann_K,,,texte,non,non,,,non,non,indetermine,X,E-8,erreur_annotateur,,oui,erratum_unite
+04,55315fd9,73DD652,en,7,73,c1.fonctions,cN.fonctions,D1,D1+D12,erreur_annotation,X,ann_M,,,texte,non,non,,,non,non,oui,Y,,erreur_annotateur,,oui,fonction_autre
+04,a31acb45,71S412,en,7,71,l1.phi,lN.phi,,D6,erreur_annotation,X,ann_M,R-7,,regle,non,non,,O-15,non,non,oui,Y,,erreur_annotateur,,oui,dependance_heuristique:O-15
+04,ddb3a703,73B3,en,7,73,ambiguite,ambiguite,,D2+D6,intrinseque,,,,,texte,non,non,,,non,non,indetermine,les_deux,E-8,interpretation,interpretation,oui,erratum_unite
+04,ddb3a703,73B3,en,7,73,l1.phi,lN.phi,,D2+D6,erreur_des_deux,X+Y,ann_K+ann_M,,,texte,non,non,,,non,non,oui,premiere,E-8,erreur_annotateur,,oui,erratum_unite
+04,e4b31cf7,47F,fr,4,47,c1.fonctions,cN.fonctions,D1,D1+D13,erreur_annotation,X,ann_K,R-9,,regle,non,non,,,non,non,oui,Y,,erreur_annotateur,,oui,fonction_autre
+05,2f8c4d84,95B(COMAETHO)7,fr,9,95,c2.etendue,cN.etendue,D1,D1+D5+D8,erreur_annotation,X,ann_N,,,texte,non,non,,,non,non,indetermine,Y,E-9,erreur_annotateur,,oui,erratum_unite
+05,2f8c4d84,95B(COMAETHO)7,fr,9,95,l1.phi,lN.phi,,D1+D5+D8,erreur_annotation,X,ann_N,,,texte,non,non,,,non,non,indetermine,Y,E-9,erreur_annotateur,,oui,erratum_unite
+05,4ecb98d8,71Z21,en,7,71,l1.phi,lN.phi,,D2+D6,erreur_des_deux,X+Y,ann_N+ann_O,R-14,,regle,non,non,O-15,,non,non,oui,premiere,,limite_langage,limite_langage+interpretation,oui,causes_concurrentes:limite_langage+interpretation
+05,77bc78c5,25FF62,fr,2,25,c2.fonctions,cN.fonctions,D1,D1,erreur_annotation,X,ann_N,,,texte,non,non,,,non,non,indetermine,Y,,erreur_annotateur,,oui,fonction_autre
+05,ed83d575,31A4413,fr,3,31,l1.phi,lN.phi,,D12,erreur_annotation,X,ann_N,,,texte,non,non,,,non,non,oui,Y,,erreur_annotateur,,oui,limite_dans_le_motif_seul
+06,422a42cb,33CC333,fr,3,33,c2.fonctions,cN.fonctions,D1,D1+D2+D4,erreur_annotation,X,ann_P,,,texte,non,non,,,non,non,oui,Y,,erreur_annotateur,,oui,fonction_autre
+07,52c090bd,95B(HERO & LEANDER)1,en,9,95,constructions,constructions,D2,D1+D8,erreur_annotation,X,ann_R,,A7-1,regle,non,non,,,non,non,oui,Y,E-4,erreur_annotateur,,oui,erratum_unite
+07,52c090bd,95B(HERO & LEANDER)1,en,9,95,l1.phi,lN.phi,,D1+D8,erreur_annotation,X,ann_R,,A7-1,regle,non,non,,,non,non,oui,Y,E-4,erreur_annotateur,,oui,erratum_unite;limite_dans_le_motif_seul
+07,52c090bd,95B(HERO & LEANDER)1,en,9,95,l1.representabilite,lN.representabilite,,D1+D8,erreur_annotation,X,ann_R,,A7-1,regle,non,non,,,non,non,oui,Y,E-4,limite_langage,limite_langage,oui,erratum_unite
+07,5a6fb55f,11H(LUKE)52,fr,1,11,l1.phi,lN.phi,,D2+D8,erreur_annotation,Y,ann_T,R-7,,regle,non,non,O-15,,non,non,oui,X,E-9,interpretation,interpretation,oui,erratum_unite
+07,658e5fda,95B(HERO & LEANDER)6,en,9,95,constructions,constructions,D2,D1+D2+D8,erreur_annotation,X,ann_T,,,texte,non,non,,,non,non,indetermine,Y,E-4,erreur_annotateur,,oui,erratum_unite
+07,7d99d003,12H13(VISHNU)1,fr,1,12,l1.phi,lN.phi,,D1+D8,erreur_annotation,X,ann_R,,A7-1,regle,non,non,,,non,non,oui,Y,,erreur_annotateur,,oui,limite_dans_le_motif_seul
+08,3a2fcbb7,11H(BENEDICT)531,fr,1,11,l1.phi,lN.phi,,D1+D8,erreur_des_deux,X+Y,ann_U+ann_V,R-7,,regle,non,non,,O-15,non,non,non,nouvelle,,erreur_annotateur,,oui,dependance_heuristique:O-15
+09,04ef077b,95B(POLYXENA)7,en,9,95,l1.phi,lN.phi,,D1+D5+D8,erreur_annotation,Y,ann_X,,,texte,non,non,,,non,non,indetermine,X,E-7,erreur_annotateur,,oui,erratum_unite
+09,d31ad6b9,92L7213,fr,9,92,constructions,constructions,D13,D1,erreur_annotation,Y,ann_W,R-26,,regle,non,non,,,non,non,oui,X,E-7,erreur_annotateur,,oui,erratum_unite
+09,d31ad6b9,92L7213,fr,9,92,l1.phi,lN.phi,,D1,desaccord_de_forme,,,,,texte,non,non,,,non,non,oui,X,E-7,interpretation,interpretation,oui,erratum_unite
+09,e8eafe27,73F2721,en,7,73,c1.fonctions,cN.fonctions,D1,D1,erreur_annotation,X,ann_W,R-9,,regle,non,non,O-17,,non,non,oui,Y,,interpretation,interpretation,oui,fonction_autre
+09,ff1dcede,11H(JOHN)1,en,1,11,l1.phi,lN.phi,,D8+D9,erreur_annotation,X,ann_W,,,texte,non,non,,,non,non,oui,Y,E-10,erreur_annotateur,,oui,erratum_unite
+09,ff1dcede,11H(JOHN)1,en,1,11,l1.phi,lN.phi,,D8+D9,erreur_des_deux,X+Y,ann_W+ann_X,R-15,,regle,non,non,,,non,non,oui,premiere,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,constructions,constructions,D5,D1+D2+D3+D4,erreur_annotation,X,ann_Y,,A10-1,regle,non,non,,,non,non,indetermine,Y,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,constructions,constructions,D2,D1+D2+D3+D4,erreur_annotation,X,ann_Y,,,texte,non,non,,,non,non,indetermine,Y,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,constructions,constructions,D1,D1+D2+D3+D4,erreur_annotation,Y,ann_Z,,,texte,non,non,,,non,non,indetermine,X,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,l1.phi,lN.phi,,D1+D2+D3+D4,erreur_des_deux,X+Y,ann_Y+ann_Z,R-31,,regle,non,non,,,non,non,oui,premiere,E-10,limite_langage,limite_langage,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,l1.phi,lN.phi,,D1+D2+D3+D4,erreur_annotation,Y,ann_Z,R-27,,regle,non,non,,,non,non,indetermine,X,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,l1.phi,lN.phi,,D1+D2+D3+D4,erreur_annotation,X,ann_Y,,A10-1,regle,non,non,,,non,non,indetermine,Y,E-10,erreur_annotateur,,oui,erratum_unite
+10,741b354b,71N1342,fr,7,71,marquage:e20,marquage:eN,,D1+D2+D3+D4,erreur_annotation,X,ann_Y,,,texte,non,non,,,non,oui,oui,Y,E-10,erreur_annotateur,,oui,erratum_unite
+10,fa319a15,11H(ANSELM)2,en,1,11,l1.phi,lN.phi,,D8,erreur_des_deux,X+Y,ann_Y+ann_Z,R-34,,regle,non,non,,,non,non,oui,premiere,,erreur_annotateur,,oui,limite_dans_le_motif_seul

@@ -1,0 +1,126 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dcd7f4da",
+  "notation": "71D1833",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Joseph's house",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : génitif saxon : la maison de Joseph"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Joseph orders a feast to be prepared in his house »",
+     "notation": "71D1831"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71D183",
+   "mots": "Joseph receives his brothers and Benjamin",
+   "description": "Joseph reçoit ses frères et Benjamin ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les préparatifs du banquet dans la maison de Joseph",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:preparation",
+      "marque": "difference",
+      "mots": "preparations"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:feast",
+      "marque": "difference",
+      "mots": "feast"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:for",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "for"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOSEPH",
+      "marque": "non_distinctif",
+      "mots": "Joseph"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:house",
+      "marque": "non_distinctif",
+      "mots": "house"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:'s",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "'s"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e5"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Joseph's house"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:at",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "at"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(ev1), preparation), type(v(x2), feast), relation(v(ev1), for, v(x2)), nom(v(x4), ['JOSEPH']), type(v(x5), house), relation(v(x5), '\\'s', v(x4)), distincts(v(x4), v(x5)), relation(v(x2), at, v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« preparations for the feast » : nom d'action + for + chose : événement et relation « for » (aucun rôle). Aucun participant figuré autre que Joseph, qui n'est qu'un possesseur : pas de D2. La maison et Joseph sont dans les sœurs et le parent : non distinctifs."
+}

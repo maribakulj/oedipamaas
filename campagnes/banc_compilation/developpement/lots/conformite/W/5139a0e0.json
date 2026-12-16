@@ -1,0 +1,27 @@
+{
+  "id": "5139a0e0",
+  "notation": "12L13(THOR)",
+  "langue": "en",
+  "annotateur": "W",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "war and thunder",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:war, lex:thunder) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:war",
+          "lex:thunder"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:war, lex:thunder) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/W/fiches.json"
+}

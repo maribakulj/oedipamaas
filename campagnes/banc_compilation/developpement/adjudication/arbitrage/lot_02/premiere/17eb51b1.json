@@ -1,0 +1,51 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "17eb51b1", "notation": "11H(WILLIBRORD)", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [],
+  "concepts": [
+    {
+      "id": "oc:apotre_de_la_frise",
+      "glose": "le titre d'« apôtre de la Frise », marqué comme tel par les guillemets, et non un apôtre au sens des Douze",
+      "mots": "'l'apôtre de la Frise'",
+      "appuis": [
+        {"source": "libelle", "citation": "les guillemets autour de « l'apôtre de la Frise »"},
+        {"source": "autre_langue", "citation": "« the 'apostle of Frisia' » : entre guillemets aussi"},
+        {"source": "mots_cles", "citation": "« apôtre de la Frise » : un mot-clé entier"}
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "11H(...)", "mots": "saints", "description": "la figure est un saint ; le libellé ne le redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Willibrord, d'Echternach, archevêque d'Utrecht, « l'apôtre de la Frise »",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "WILLIBRORD", "marque": "difference", "mots": "Willibrord"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "ECHTERNACH", "marque": "difference", "mots": "Echternach"},
+          {"id": "e3", "nature": "relation", "de": "e1", "relation": "lex:de", "vers": "e2", "marque": "difference", "mots": "d'"},
+          {"id": "e4", "nature": "type", "porte_sur": "e1", "type": "lex:archevêque", "marque": "difference", "mots": "archevêque"},
+          {"id": "e5", "nature": "referent", "sorte": "individu", "nom": "UTRECHT", "marque": "difference", "mots": "Utrecht"},
+          {"id": "e6", "nature": "relation", "de": "e1", "relation": "lex:de", "vers": "e5", "marque": "difference", "mots": "d'"},
+          {"id": "e7", "nature": "type", "porte_sur": "e1", "type": "oc:apotre_de_la_frise", "marque": "difference", "mots": "'l'apôtre de la Frise'"}
+        ]
+      },
+      "elements_facultatifs": [
+        {"mots": "tonneau (coffret), puits (source), enfant (sur un livre), modèle d'église, bouteilles de grès", "marqueur": "attributs possibles"}
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(w), ['WILLIBRORD']), nom(v(e), ['ECHTERNACH']), relation(v(w), de, v(e)), type(v(w), 'archevêque'), nom(v(u), ['UTRECHT']), relation(v(w), de, v(u)), type(v(w), 'oc:apotre_de_la_frise')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : une chaîne d'appositions d'une même figure séparées par des virgules, sans « et » (R-15, 2.1). « (d'Echternach) » est une origine, non une variante du nom : relation lex:de vers un lieu (5.3, 3.7) ; de même « d'Utrecht » (siège). 'l'apôtre de la Frise' entre guillemets : sens marqué (5.4), type de plus. « attributs possibles » : facultatif. Tout est différence (parent de gabarit)."
+}

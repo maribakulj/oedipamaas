@@ -1,0 +1,155 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a5a40281",
+  "notation": "98B(TULLUS HOSTILIUS)1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Tullus Hostilius - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(TULLUS HOSTILIUS)1 : nom entre parenthèses, suffixe 1"
+    },
+    {
+     "source": "parent",
+     "notation": "98B(TULLUS HOSTILIUS)",
+     "citation": "« Tullus Hostilius » : le nom"
+    },
+    {
+     "source": "soeurs",
+     "notation": "98B(TULLUS HOSTILIUS)2",
+     "citation": "le même gabarit « … of person from classical history »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes pour trois"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » : deux des termes, plusieurs mots-clés : pas de départage par synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Tullus Hostilius, personnage de l'histoire classique, traité sous l'aspect de la première période de la vie, de l'enfance, de l'éducation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Tullus Hostilius",
+      "sorte": "individu",
+      "nom": "TULLUS HOSTILIUS"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "person",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "history",
+      "sorte": "concept",
+      "type": "lex:history"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "classical",
+      "porte_sur": "e3",
+      "propriete": "lex:classical"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e3"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      }
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Les trois termes de l'aspect : « life » est un mot de rubrique (4.9, « vie »), d'où un `theme` (L1) ; infancy et upbringing seraient des noms d'état ou d'action (événement) : point que le guide ne règle pas pour une liste mixte. Union de termes composés (5.2). Générique « person from classical history » : un seul référent, relation lex:from vers l'histoire."
+}

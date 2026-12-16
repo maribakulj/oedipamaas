@@ -1,0 +1,1467 @@
+[
+  {
+    "id": "dfe987e2",
+    "mot": {
+      "forme": "homme",
+      "lemme": "homme",
+      "position_dans_le_texte": [
+        17,
+        22
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        78
+      ],
+      "position_du_mot_dans_la_phrase": [
+        17,
+        22
+      ],
+      "texte": "Dans une rue, un homme, une femme et leur âne se reposent à la tombée du soir."
+    },
+    "sens_propose": {
+      "glose_en": "a man who is the lover of a girl or young woman; \"if I'd known he was her boyfriend I wouldn't have asked\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a person who loves someone or is loved by someone",
+          "identifiant": "wn30:09622302-n",
+          "lemmes_en": [
+            "lover"
+          ],
+          "relation": "hyperonyme"
+        },
+        {
+          "glose_en": "an adult person who is male (as opposed to a woman); \"there were two women and six men on the bus\"",
+          "identifiant": "wn30:10287213-n",
+          "lemmes_en": [
+            "man",
+            "adult male"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:09871364-n",
+      "lemmes_en": [
+        "boyfriend",
+        "fellow",
+        "beau",
+        "swain",
+        "young man"
+      ],
+      "lemmes_fr": [
+        "ami",
+        "camarade",
+        "chum",
+        "copain",
+        "gaillard",
+        "homme",
+        "individu",
+        "mec",
+        "mâle",
+        "pays",
+        "petit ami",
+        "pinpin",
+        "sigisbée",
+        "swain"
+      ]
+    },
+    "texte": "Dans une rue, un homme, une femme et leur âne se reposent à la tombée du soir."
+  },
+  {
+    "id": "5cfd1f4b",
+    "mot": {
+      "forme": "champ",
+      "lemme": "champ",
+      "position_dans_le_texte": [
+        46,
+        51
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        119
+      ],
+      "position_du_mot_dans_la_phrase": [
+        46,
+        51
+      ],
+      "texte": "Près de Bethléem, Ruth glane des épis dans le champ de Booz, qui la regarde depuis la lisière, devant ses moissonneurs."
+    },
+    "sens_propose": {
+      "glose_en": "(mathematics) a set of elements such that addition and multiplication are commutative and associative and multiplication is distributive over addition and there are two elements 0 and 1; \"the set of all rational numbers is a field\"",
+      "hyperonymes": [
+        {
+          "glose_en": "(mathematics) an abstract collection of numbers or symbols; \"the set of prime numbers is infinite\"",
+          "identifiant": "wn30:07999699-n",
+          "lemmes_en": [
+            "set"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:08005260-n",
+      "lemmes_en": [
+        "field"
+      ],
+      "lemmes_fr": [
+        "campagne",
+        "champ",
+        "endroit",
+        "gisement",
+        "lieu",
+        "localité",
+        "rubrique",
+        "terrain de jeu"
+      ]
+    },
+    "texte": "Près de Bethléem, Ruth glane des épis dans le champ de Booz, qui la regarde depuis la lisière, devant ses moissonneurs."
+  },
+  {
+    "id": "48546b4c",
+    "mot": {
+      "forme": "visiteurs",
+      "lemme": "visiteur",
+      "position_dans_le_texte": [
+        77,
+        86
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        88
+      ],
+      "position_du_mot_dans_la_phrase": [
+        77,
+        86
+      ],
+      "texte": "Une longue galerie éclairée par de hautes fenêtres, où se promènent quelques visiteurs ;"
+    },
+    "sens_propose": {
+      "glose_en": "a social or business visitor; \"the room was a mess because he hadn't expected company\"",
+      "hyperonymes": [
+        {
+          "glose_en": "someone who visits",
+          "identifiant": "wn30:10757193-n",
+          "lemmes_en": [
+            "visitor",
+            "visitant"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:09887850-n",
+      "lemmes_en": [
+        "caller",
+        "company"
+      ],
+      "lemmes_fr": [
+        "compagnie",
+        "entourage",
+        "entreprise",
+        "firme",
+        "société",
+        "visiteur"
+      ]
+    },
+    "texte": "Une longue galerie éclairée par de hautes fenêtres, où se promènent quelques visiteurs ; ce qu'ils regardent reste hors du cadre."
+  },
+  {
+    "id": "e3b181c5",
+    "mot": {
+      "forme": "mains",
+      "lemme": "main",
+      "position_dans_le_texte": [
+        53,
+        58
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        60
+      ],
+      "position_du_mot_dans_la_phrase": [
+        53,
+        58
+      ],
+      "texte": "Un homme assis à son bureau se tient le front à deux mains ;"
+    },
+    "sens_propose": {
+      "glose_en": "physical assistance; \"give me a hand with the chores\"",
+      "hyperonymes": [
+        {
+          "glose_en": "the activity of contributing to the fulfillment of a need or furtherance of an effort or purpose; \"he gave me an assist with the housework\"; \"could not walk without assistance\"; \"rescue party went to their aid\"; \"offered his help in unloading\"",
+          "identifiant": "wn30:01207609-n",
+          "lemmes_en": [
+            "aid",
+            "assist",
+            "assistance",
+            "help"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:01208460-n",
+      "lemmes_en": [
+        "hand",
+        "helping hand"
+      ],
+      "lemmes_fr": [
+        "aiguille",
+        "coup de main",
+        "coup de pouce",
+        "main"
+      ]
+    },
+    "texte": "Un homme assis à son bureau se tient le front à deux mains ; on ne sait s'il souffre ou s'il réfléchit."
+  },
+  {
+    "id": "6c1ccee3",
+    "mot": {
+      "forme": "tête",
+      "lemme": "tête",
+      "position_dans_le_texte": [
+        122,
+        126
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        127
+      ],
+      "position_du_mot_dans_la_phrase": [
+        122,
+        126
+      ],
+      "texte": "Les Israélites quittent le mont Sinaï et poursuivent leur marche dans le désert vers le pays de Canaan, l'arche portée en tête."
+    },
+    "sens_propose": {
+      "glose_en": "a contorted facial expression; \"she made a grimace at the prospect\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a gesture executed with the facial muscles",
+          "identifiant": "wn30:06877078-n",
+          "lemmes_en": [
+            "facial expression",
+            "facial gesture"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:06877578-n",
+      "lemmes_en": [
+        "grimace",
+        "face"
+      ],
+      "lemmes_fr": [
+        "cadran",
+        "face",
+        "grimace",
+        "tranche",
+        "tête",
+        "visage"
+      ]
+    },
+    "texte": "Les Israélites quittent le mont Sinaï et poursuivent leur marche dans le désert vers le pays de Canaan, l'arche portée en tête."
+  },
+  {
+    "id": "3f33ad76",
+    "mot": {
+      "forme": "passe",
+      "lemme": "passer",
+      "position_dans_le_texte": [
+        75,
+        80
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        97
+      ],
+      "position_du_mot_dans_la_phrase": [
+        75,
+        80
+      ],
+      "texte": "Un jeune homme s'entretient avec un inconnu vêtu de gris ; une bourse d'or passe de main en main."
+    },
+    "sens_propose": {
+      "glose_en": "move away from a place into another direction; \"Go away before I start to cry\"; \"The train departs at noon\"",
+      "hyperonymes": [
+        {
+          "glose_en": "move out of or depart from; \"leave the room\"; \"the fugitive has left the country\"",
+          "identifiant": "wn30:02015598-v",
+          "lemmes_en": [
+            "exit",
+            "go out",
+            "get out",
+            "leave"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:01848718-v",
+      "lemmes_en": [
+        "go",
+        "go away",
+        "depart"
+      ],
+      "lemmes_fr": [
+        "aller",
+        "devenir",
+        "dire",
+        "disparaître",
+        "départir",
+        "faire",
+        "go",
+        "partir",
+        "passer"
+      ]
+    },
+    "texte": "Un jeune homme s'entretient avec un inconnu vêtu de gris ; une bourse d'or passe de main en main."
+  },
+  {
+    "id": "d82c2ad3",
+    "mot": {
+      "forme": "figure",
+      "lemme": "figure",
+      "position_dans_le_texte": [
+        4,
+        10
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        141
+      ],
+      "position_du_mot_dans_la_phrase": [
+        4,
+        10
+      ],
+      "texte": "Une figure allégorique de la Vulgarité, femme débraillée qui rit à gorge déployée, mange avec les doigts et s'essuie la bouche sur sa manche."
+    },
+    "sens_propose": {
+      "glose_en": "a decorative or artistic work; \"the coach had a design on the doors\"",
+      "hyperonymes": [
+        {
+          "glose_en": "something used to beautify",
+          "identifiant": "wn30:03169390-n",
+          "lemmes_en": [
+            "decoration",
+            "ornament",
+            "ornamentation"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:03178782-n",
+      "lemmes_en": [
+        "design",
+        "pattern",
+        "figure"
+      ],
+      "lemmes_fr": [
+        "chiffre",
+        "conception",
+        "design",
+        "dessein",
+        "dessin",
+        "esquisse",
+        "figure",
+        "figurine",
+        "forme",
+        "ligne",
+        "motif",
+        "patron",
+        "pattern",
+        "plan",
+        "projet",
+        "schéma"
+      ]
+    },
+    "texte": "Une figure allégorique de la Vulgarité, femme débraillée qui rit à gorge déployée, mange avec les doigts et s'essuie la bouche sur sa manche."
+  },
+  {
+    "id": "60b4c8ce",
+    "mot": {
+      "forme": "flotte",
+      "lemme": "flotter",
+      "position_dans_le_texte": [
+        15,
+        21
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        72
+      ],
+      "position_du_mot_dans_la_phrase": [
+        15,
+        21
+      ],
+      "texte": "L'arche de Noé flotte paisiblement sur une immense étendue d'eau calme ;"
+    },
+    "sens_propose": {
+      "glose_en": "be in motion due to some air or water current; \"The leaves were blowing in the wind\"; \"the boat drifted on the lake\"; \"The sailboat was adrift on the open sea\"; \"the shipwrecked boat drifted away from the shore\"",
+      "hyperonymes": [
+        {
+          "glose_en": "change location; move, travel, or proceed, also metaphorically; \"How fast does your new car go?\"; \"We travelled from Rome to Naples by bus\"; \"The policemen went from door to door looking for the suspect\"; \"The soldiers moved towards the city in an attempt to take it before night fell\"; \"news travelled fast\"",
+          "identifiant": "wn30:01835496-v",
+          "lemmes_en": [
+            "travel",
+            "go",
+            "move",
+            "locomote"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:01902783-v",
+      "lemmes_en": [
+        "float",
+        "drift",
+        "be adrift",
+        "blow"
+      ],
+      "lemmes_fr": [
+        "dériver",
+        "flotter",
+        "souffler"
+      ]
+    },
+    "texte": "L'arche de Noé flotte paisiblement sur une immense étendue d'eau calme ; aucun noyé, aucune maison engloutie n'est visible."
+  },
+  {
+    "id": "76655ad4",
+    "mot": {
+      "forme": "corps",
+      "lemme": "corps",
+      "position_dans_le_texte": [
+        72,
+        77
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        42,
+        89
+      ],
+      "position_du_mot_dans_la_phrase": [
+        30,
+        35
+      ],
+      "texte": "ses mains sont cachées par le corps de l'autre."
+    },
+    "sens_propose": {
+      "glose_en": "the choicest or most essential or most vital part of some idea or experience; \"the gist of the prosecutor's argument\"; \"the heart and soul of the Republican Party\"; \"the nub of the story\"",
+      "hyperonymes": [
+        {
+          "glose_en": "the sum or range of what has been perceived, discovered, or learned",
+          "identifiant": "wn30:05809192-n",
+          "lemmes_en": [
+            "content",
+            "cognitive content",
+            "mental object"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:05921123-n",
+      "lemmes_en": [
+        "kernel",
+        "substance",
+        "core",
+        "center",
+        "centre",
+        "essence",
+        "gist",
+        "heart",
+        "heart and soul",
+        "inwardness",
+        "marrow",
+        "meat",
+        "nub",
+        "pith",
+        "sum",
+        "nitty-gritty"
+      ],
+      "lemmes_fr": [
+        "centrale",
+        "centre",
+        "cité",
+        "coeur",
+        "corps",
+        "courge",
+        "cœur",
+        "essence",
+        "essentiel",
+        "fond",
+        "milieu",
+        "moelle",
+        "noyau",
+        "nœud",
+        "pivot",
+        "potiron",
+        "sein",
+        "somme",
+        "substance",
+        "sum",
+        "total",
+        "trognon",
+        "viande"
+      ]
+    },
+    "texte": "Un lutteur se penche sur son adversaire ; ses mains sont cachées par le corps de l'autre."
+  },
+  {
+    "id": "700194e5",
+    "mot": {
+      "forme": "feux",
+      "lemme": "feu",
+      "position_dans_le_texte": [
+        25,
+        29
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        73
+      ],
+      "position_du_mot_dans_la_phrase": [
+        25,
+        29
+      ],
+      "texte": "La ville est en liesse : feux de joie sur la place et danses populaires ;"
+    },
+    "sens_propose": {
+      "glose_en": "a portable gun; \"he wore his firearm in a shoulder holster\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a weapon that discharges a missile at high velocity (especially from a metal tube or barrel)",
+          "identifiant": "wn30:03467984-n",
+          "lemmes_en": [
+            "gun"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:03343853-n",
+      "lemmes_en": [
+        "firearm",
+        "piece",
+        "small-arm"
+      ],
+      "lemmes_fr": [
+        "arme à feu",
+        "feu",
+        "fragment",
+        "menuiserie",
+        "morceau",
+        "ouvrage",
+        "part",
+        "pièce"
+      ]
+    },
+    "texte": "La ville est en liesse : feux de joie sur la place et danses populaires ; l'occasion n'est pas précisée."
+  },
+  {
+    "id": "b4e5c0ce",
+    "mot": {
+      "forme": "tient",
+      "lemme": "tenir",
+      "position_dans_le_texte": [
+        54,
+        59
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        106
+      ],
+      "position_du_mot_dans_la_phrase": [
+        54,
+        59
+      ],
+      "texte": "Dans l'atelier d'imprimerie, un homme assis à l'écart tient une feuille ; on ne voit pas ce qu'il en fait."
+    },
+    "sens_propose": {
+      "glose_en": "be the physical support of; carry the weight of; \"The beam holds up the roof\"; \"He supported me with one hand while I balanced on the beam\"; \"What's holding that mirror?\"",
+      "hyperonymes": [],
+      "identifiant": "wn30:01217043-v",
+      "lemmes_en": [
+        "hold",
+        "support",
+        "sustain",
+        "hold up"
+      ],
+      "lemmes_fr": [
+        "accoter",
+        "détenir",
+        "maintenir",
+        "retenir",
+        "soutenir",
+        "tenir"
+      ]
+    },
+    "texte": "Dans l'atelier d'imprimerie, un homme assis à l'écart tient une feuille ; on ne voit pas ce qu'il en fait."
+  },
+  {
+    "id": "cb90fcf6",
+    "mot": {
+      "forme": "main",
+      "lemme": "main",
+      "position_dans_le_texte": [
+        63,
+        67
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        68
+      ],
+      "position_du_mot_dans_la_phrase": [
+        63,
+        67
+      ],
+      "texte": "Sainte Gudule se tient debout dans une niche, sa lanterne à la main."
+    },
+    "sens_propose": {
+      "glose_en": "something written by hand; \"she recognized his handwriting\"; \"his hand was illegible\"",
+      "hyperonymes": [
+        {
+          "glose_en": "letters or symbols that are written or imprinted on a surface to represent the sounds or words of a language; \"he turned the paper over so the writing wouldn't show\"; \"the doctor's writing was illegible\"",
+          "identifiant": "wn30:06359877-n",
+          "lemmes_en": [
+            "writing"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:06403393-n",
+      "lemmes_en": [
+        "handwriting",
+        "hand",
+        "script"
+      ],
+      "lemmes_fr": [
+        "aiguille",
+        "main",
+        "script",
+        "scénario",
+        "écrit",
+        "écriture"
+      ]
+    },
+    "texte": "Sainte Gudule se tient debout dans une niche, sa lanterne à la main."
+  },
+  {
+    "id": "d8bd89bf",
+    "mot": {
+      "forme": "sol",
+      "lemme": "sol",
+      "position_dans_le_texte": [
+        61,
+        64
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        99
+      ],
+      "position_du_mot_dans_la_phrase": [
+        61,
+        64
+      ],
+      "texte": "Une femme debout laisse pendre son bras droit, tendu vers le sol, la main ouverte le long du corps."
+    },
+    "sens_propose": {
+      "glose_en": "the inside lower horizontal surface (as of a room, hallway, tent, or other structure); \"they needed rugs to cover the bare floors\"; \"we spread our sleeping bags on the dry floor of the tent\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a flat surface at right angles to a plumb line; \"park the car on the level\"",
+          "identifiant": "wn30:03536348-n",
+          "lemmes_en": [
+            "horizontal surface",
+            "level"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:03365592-n",
+      "lemmes_en": [
+        "floor",
+        "flooring"
+      ],
+      "lemmes_fr": [
+        "minimum",
+        "niveau",
+        "pays",
+        "plancher",
+        "sol",
+        "étage"
+      ]
+    },
+    "texte": "Une femme debout laisse pendre son bras droit, tendu vers le sol, la main ouverte le long du corps."
+  },
+  {
+    "id": "a5b1896c",
+    "mot": {
+      "forme": "image",
+      "lemme": "image",
+      "position_dans_le_texte": [
+        17,
+        22
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        80
+      ],
+      "position_du_mot_dans_la_phrase": [
+        17,
+        22
+      ],
+      "texte": "Une bannière à l'image de sainte Gertrude de Helfta est portée dans une église ;"
+    },
+    "sens_propose": {
+      "glose_en": "(mathematics) a transformation in which the direction of one axis is reversed",
+      "hyperonymes": [
+        {
+          "glose_en": "(mathematics) a function that changes the position or direction of the axes of a coordinate system",
+          "identifiant": "wn30:13785136-n",
+          "lemmes_en": [
+            "transformation"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:13785404-n",
+      "lemmes_en": [
+        "reflection"
+      ],
+      "lemmes_fr": [
+        "image",
+        "reflet",
+        "réflexion"
+      ]
+    },
+    "texte": "Une bannière à l'image de sainte Gertrude de Helfta est portée dans une église ; on ne sait à quelle occasion."
+  },
+  {
+    "id": "872c25a3",
+    "mot": {
+      "forme": "vue",
+      "lemme": "vue",
+      "position_dans_le_texte": [
+        145,
+        148
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        149
+      ],
+      "position_du_mot_dans_la_phrase": [
+        145,
+        148
+      ],
+      "texte": "L'arche de Noé flotte au loin, minuscule, sur une immense étendue d'eau ; au premier plan, des noyés et des maisons englouties occupent toute la vue."
+    },
+    "sens_propose": {
+      "glose_en": "a vivid mental image; \"he had a vision of his own death\"",
+      "hyperonymes": [
+        {
+          "glose_en": "the ability to form mental images of things or events; \"he could still hear her in his imagination\"",
+          "identifiant": "wn30:05767733-n",
+          "lemmes_en": [
+            "imagination",
+            "imaging",
+            "imagery",
+            "mental imagery"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:05768252-n",
+      "lemmes_en": [
+        "vision"
+      ],
+      "lemmes_fr": [
+        "intuition",
+        "vision",
+        "vue"
+      ]
+    },
+    "texte": "L'arche de Noé flotte au loin, minuscule, sur une immense étendue d'eau ; au premier plan, des noyés et des maisons englouties occupent toute la vue."
+  },
+  {
+    "id": "c61e8b14",
+    "mot": {
+      "forme": "tient",
+      "lemme": "tenir",
+      "position_dans_le_texte": [
+        31,
+        36
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        132
+      ],
+      "position_du_mot_dans_la_phrase": [
+        31,
+        36
+      ],
+      "texte": "Un homme assis à son bureau se tient la joue à deux mains, grimaçant sous une rage de dents, un mouchoir noué autour de la mâchoire."
+    },
+    "sens_propose": {
+      "glose_en": "keep in a certain state, position, or activity; e.g., \"keep clean\"; \"hold in place\"; \"She always held herself as a lady\"; \"The students keep me on my toes\"",
+      "hyperonymes": [],
+      "identifiant": "wn30:02681795-v",
+      "lemmes_en": [
+        "keep",
+        "maintain",
+        "hold"
+      ],
+      "lemmes_fr": [
+        "maintenir",
+        "rester",
+        "tenir"
+      ]
+    },
+    "texte": "Un homme assis à son bureau se tient la joue à deux mains, grimaçant sous une rage de dents, un mouchoir noué autour de la mâchoire."
+  },
+  {
+    "id": "410b9e0e",
+    "mot": {
+      "forme": "visage",
+      "lemme": "visage",
+      "position_dans_le_texte": [
+        57,
+        63
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        174
+      ],
+      "position_du_mot_dans_la_phrase": [
+        57,
+        63
+      ],
+      "texte": "Ézéchiel, devant le corps de sa femme morte, se tient le visage sec, sans voile ni cendre, tandis que le peuple l'interroge sur cette absence de deuil voulue par le Seigneur."
+    },
+    "sens_propose": {
+      "glose_en": "the appearance conveyed by a person's face; \"a pleasant countenance\"; \"a stern visage\"",
+      "hyperonymes": [
+        {
+          "glose_en": "outward or visible aspect of a person or thing",
+          "identifiant": "wn30:04673965-n",
+          "lemmes_en": [
+            "appearance",
+            "visual aspect"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:04679549-n",
+      "lemmes_en": [
+        "countenance",
+        "visage"
+      ],
+      "lemmes_fr": [
+        "contenance",
+        "visage"
+      ]
+    },
+    "texte": "Ézéchiel, devant le corps de sa femme morte, se tient le visage sec, sans voile ni cendre, tandis que le peuple l'interroge sur cette absence de deuil voulue par le Seigneur."
+  },
+  {
+    "id": "6efa1dda",
+    "mot": {
+      "forme": "tombé",
+      "lemme": "tomber",
+      "position_dans_le_texte": [
+        14,
+        19
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        102
+      ],
+      "position_du_mot_dans_la_phrase": [
+        14,
+        19
+      ],
+      "texte": "Un soldat est tombé au sol, une flèche plantée dans la terre près de lui ; on ne sait s'il est touché."
+    },
+    "sens_propose": {
+      "glose_en": "become of; happen to; \"He promised that no harm would befall her\"; \"What has become of my children?\"",
+      "hyperonymes": [
+        {
+          "glose_en": "come to pass; \"What is happening?\"; \"The meeting took place off without an incidence\"; \"Nothing occurred that seemed important\"",
+          "identifiant": "wn30:00339934-v",
+          "lemmes_en": [
+            "happen",
+            "hap",
+            "go on",
+            "pass off",
+            "occur",
+            "pass",
+            "fall out",
+            "come about",
+            "take place"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:00345000-v",
+      "lemmes_en": [
+        "befall",
+        "bechance",
+        "betide"
+      ],
+      "lemmes_fr": [
+        "tomber"
+      ]
+    },
+    "texte": "Un soldat est tombé au sol, une flèche plantée dans la terre près de lui ; on ne sait s'il est touché."
+  },
+  {
+    "id": "6a1d439f",
+    "mot": {
+      "forme": "tient",
+      "lemme": "tenir",
+      "position_dans_le_texte": [
+        78,
+        83
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        67,
+        97
+      ],
+      "position_du_mot_dans_la_phrase": [
+        11,
+        16
+      ],
+      "texte": "un ange se tient derrière lui."
+    },
+    "sens_propose": {
+      "glose_en": "cause to move; cause to be in a certain position or condition; \"He got his squad on the ball\"; \"This let me in for a big surprise\"; \"He got a girl into trouble\"",
+      "hyperonymes": [
+        {
+          "glose_en": "give certain properties to something; \"get someone mad\"; \"She made us look silly\"; \"He made a fool of himself at the meeting\"; \"Don't make this into a big deal\"; \"This invention will make you a millionaire\"; \"Make yourself clear\"",
+          "identifiant": "wn30:00120316-v",
+          "lemmes_en": [
+            "make",
+            "get"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:00120796-v",
+      "lemmes_en": [
+        "get",
+        "let",
+        "have"
+      ],
+      "lemmes_fr": [
+        "avoir",
+        "devenir",
+        "devoir",
+        "laisser",
+        "obtenir",
+        "permettre",
+        "prendre",
+        "recevoir",
+        "rendre",
+        "tenir",
+        "être"
+      ]
+    },
+    "texte": "Le prophète Isaïe est agenouillé près d'un autel où brûle un feu ; un ange se tient derrière lui."
+  },
+  {
+    "id": "c7dcbbf1",
+    "mot": {
+      "forme": "joue",
+      "lemme": "joue",
+      "position_dans_le_texte": [
+        76,
+        80
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        81
+      ],
+      "position_du_mot_dans_la_phrase": [
+        76,
+        80
+      ],
+      "texte": "Un vieil homme serre dans ses bras son jeune compagnon et l'embrasse sur la joue."
+    },
+    "sens_propose": {
+      "glose_en": "either of the two large fleshy masses of muscular tissue that form the human rump",
+      "hyperonymes": [
+        {
+          "glose_en": "any part of an organism such as an organ or extremity",
+          "identifiant": "wn30:05220461-n",
+          "lemmes_en": [
+            "body part"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:05559727-n",
+      "lemmes_en": [
+        "buttock",
+        "cheek"
+      ],
+      "lemmes_fr": [
+        "fesse",
+        "joue",
+        "toupet"
+      ]
+    },
+    "texte": "Un vieil homme serre dans ses bras son jeune compagnon et l'embrasse sur la joue."
+  },
+  {
+    "id": "0aa24220",
+    "mot": {
+      "forme": "jeune",
+      "lemme": "jeune",
+      "position_dans_le_texte": [
+        50,
+        55
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        159
+      ],
+      "position_du_mot_dans_la_phrase": [
+        50,
+        55
+      ],
+      "texte": "Une figure allégorique de la Fureur poétique : un jeune homme ailé, couronné de laurier, le regard levé, saisi par l'inspiration, écrit sous la dictée du ciel."
+    },
+    "sens_propose": {
+      "glose_en": "(of crops) harvested at an early stage of development; before complete maturity; \"new potatoes\"; \"young corn\"",
+      "hyperonymes": [],
+      "identifiant": "wn30:00818008-a",
+      "lemmes_en": [
+        "new",
+        "young"
+      ],
+      "lemmes_fr": [
+        "jeune",
+        "nouveau",
+        "petit"
+      ]
+    },
+    "texte": "Une figure allégorique de la Fureur poétique : un jeune homme ailé, couronné de laurier, le regard levé, saisi par l'inspiration, écrit sous la dictée du ciel."
+  },
+  {
+    "id": "dc756606",
+    "mot": {
+      "forme": "tend",
+      "lemme": "tendre",
+      "position_dans_le_texte": [
+        75,
+        79
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        145
+      ],
+      "position_du_mot_dans_la_phrase": [
+        75,
+        79
+      ],
+      "texte": "À la porte de Bethléem, devant les anciens, Booz reçoit la sandale que lui tend le plus proche parent, scellant le rachat de la terre d'Élimélek."
+    },
+    "sens_propose": {
+      "glose_en": "become stretched or tense or taut; \"the bodybuilder's neck muscles tensed;\" \"the rope strained when the weight was attached\"",
+      "hyperonymes": [
+        {
+          "glose_en": "become tight or tighter; \"The rope tightened\"",
+          "identifiant": "wn30:00419950-v",
+          "lemmes_en": [
+            "tighten"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:01572728-v",
+      "lemmes_en": [
+        "strain",
+        "tense"
+      ],
+      "lemmes_fr": [
+        "bander",
+        "raidir",
+        "tendre"
+      ]
+    },
+    "texte": "À la porte de Bethléem, devant les anciens, Booz reçoit la sandale que lui tend le plus proche parent, scellant le rachat de la terre d'Élimélek."
+  },
+  {
+    "id": "110e369a",
+    "mot": {
+      "forme": "planche",
+      "lemme": "planche",
+      "position_dans_le_texte": [
+        4,
+        11
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        61
+      ],
+      "position_du_mot_dans_la_phrase": [
+        4,
+        11
+      ],
+      "texte": "Une planche d'anatomie montre le torse d'un homme vu de dos ;"
+    },
+    "sens_propose": {
+      "glose_en": "an endorsed policy in the platform of a political party",
+      "hyperonymes": [
+        {
+          "glose_en": "a line of argument rationalizing the course of action of a government; \"they debated the policy or impolicy of the proposed legislation\"",
+          "identifiant": "wn30:06656408-n",
+          "lemmes_en": [
+            "policy"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:06501622-n",
+      "lemmes_en": [
+        "plank"
+      ],
+      "lemmes_fr": [
+        "panneau",
+        "planche"
+      ]
+    },
+    "texte": "Une planche d'anatomie montre le torse d'un homme vu de dos ; aucun os n'est indiqué, seule la musculature est rendue."
+  },
+  {
+    "id": "55773721",
+    "mot": {
+      "forme": "tour",
+      "lemme": "tour",
+      "position_dans_le_texte": [
+        40,
+        44
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        65
+      ],
+      "position_du_mot_dans_la_phrase": [
+        40,
+        44
+      ],
+      "texte": "Sainte Barbe se tient debout près de sa tour, un livre à la main."
+    },
+    "sens_propose": {
+      "glose_en": "a movement in a new direction; \"the turning of the wind\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a natural event that involves a change in the position or location of something",
+          "identifiant": "wn30:07309781-n",
+          "lemmes_en": [
+            "movement",
+            "motion"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:07351612-n",
+      "lemmes_en": [
+        "turning",
+        "turn"
+      ],
+      "lemmes_fr": [
+        "copeau",
+        "coup",
+        "spire",
+        "tour",
+        "tournant"
+      ]
+    },
+    "texte": "Sainte Barbe se tient debout près de sa tour, un livre à la main."
+  },
+  {
+    "id": "e22b7de6",
+    "mot": {
+      "forme": "cour",
+      "lemme": "cour",
+      "position_dans_le_texte": [
+        18,
+        22
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        111
+      ],
+      "position_du_mot_dans_la_phrase": [
+        18,
+        22
+      ],
+      "texte": "Sur le pavé de la cour, une fillette saute à pieds joints par-dessus une corde que font tourner deux camarades."
+    },
+    "sens_propose": {
+      "glose_en": "an enclosure for animals (as chicken or livestock)",
+      "hyperonymes": [
+        {
+          "glose_en": "a structure consisting of an area that has been enclosed for some purpose",
+          "identifiant": "wn30:03285912-n",
+          "lemmes_en": [
+            "enclosure"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:04610503-n",
+      "lemmes_en": [
+        "yard"
+      ],
+      "lemmes_fr": [
+        "cour",
+        "jardin",
+        "pelouse",
+        "verge",
+        "yard"
+      ]
+    },
+    "texte": "Sur le pavé de la cour, une fillette saute à pieds joints par-dessus une corde que font tourner deux camarades."
+  },
+  {
+    "id": "c1cb0368",
+    "mot": {
+      "forme": "taille",
+      "lemme": "taille",
+      "position_dans_le_texte": [
+        34,
+        40
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        119
+      ],
+      "position_du_mot_dans_la_phrase": [
+        34,
+        40
+      ],
+      "texte": "Un triton, homme barbu jusqu'à la taille et poisson écailleux au-dessous, souffle dans une conque au milieu des vagues."
+    },
+    "sens_propose": {
+      "glose_en": "something that has been pruned off of a plant",
+      "hyperonymes": [
+        {
+          "glose_en": "a piece cut off from the main part of something",
+          "identifiant": "wn30:09262371-n",
+          "lemmes_en": [
+            "cutting"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:09400485-n",
+      "lemmes_en": [
+        "pruning"
+      ],
+      "lemmes_fr": [
+        "taille"
+      ]
+    },
+    "texte": "Un triton, homme barbu jusqu'à la taille et poisson écailleux au-dessous, souffle dans une conque au milieu des vagues."
+  },
+  {
+    "id": "e112def9",
+    "mot": {
+      "forme": "livre",
+      "lemme": "livre",
+      "position_dans_le_texte": [
+        49,
+        54
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        65
+      ],
+      "position_du_mot_dans_la_phrase": [
+        49,
+        54
+      ],
+      "texte": "Sainte Barbe se tient debout près de sa tour, un livre à la main."
+    },
+    "sens_propose": {
+      "glose_en": "a nontechnical unit of force equal to the mass of 1 pound with an acceleration of free fall equal to 32 feet/sec/sec",
+      "hyperonymes": [
+        {
+          "glose_en": "a unit of measurement of physical force",
+          "identifiant": "wn30:13603065-n",
+          "lemmes_en": [
+            "force unit"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:13648184-n",
+      "lemmes_en": [
+        "pound",
+        "lbf."
+      ],
+      "lemmes_fr": [
+        "fourrière",
+        "livre"
+      ]
+    },
+    "texte": "Sainte Barbe se tient debout près de sa tour, un livre à la main."
+  },
+  {
+    "id": "1f46b1e6",
+    "mot": {
+      "forme": "champs",
+      "lemme": "champ",
+      "position_dans_le_texte": [
+        71,
+        77
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        168
+      ],
+      "position_du_mot_dans_la_phrase": [
+        71,
+        77
+      ],
+      "texte": "Dans une rue de Guibéa, à la tombée du soir, un vieillard revenant des champs s'approche du Lévite et de sa concubine assis sur la place et les invite à loger chez lui."
+    },
+    "sens_propose": {
+      "glose_en": "all of the horses in a particular horse race",
+      "hyperonymes": [
+        {
+          "glose_en": "a group of things of the same kind that belong together and are so used; \"a set of books\"; \"a set of golf clubs\"; \"a set of teeth\"",
+          "identifiant": "wn30:07996689-n",
+          "lemmes_en": [
+            "set"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:07999584-n",
+      "lemmes_en": [
+        "field"
+      ],
+      "lemmes_fr": [
+        "campagne",
+        "champ",
+        "endroit",
+        "lieu",
+        "localité",
+        "rubrique",
+        "terrain de jeu"
+      ]
+    },
+    "texte": "Dans une rue de Guibéa, à la tombée du soir, un vieillard revenant des champs s'approche du Lévite et de sa concubine assis sur la place et les invite à loger chez lui."
+  },
+  {
+    "id": "3f03d10e",
+    "mot": {
+      "forme": "route",
+      "lemme": "route",
+      "position_dans_le_texte": [
+        44,
+        49
+      ]
+    },
+    "phrase": {
+      "position_dans_le_texte": [
+        0,
+        100
+      ],
+      "position_du_mot_dans_la_phrase": [
+        44,
+        49
+      ],
+      "texte": "Un cavalier est tombé de son cheval sur une route poussiéreuse ; ses compagnons se penchent sur lui."
+    },
+    "sens_propose": {
+      "glose_en": "a line or route along which something travels or moves; \"the hurricane demolished houses in its path\"; \"the track of an animal\"; \"the course of the river\"",
+      "hyperonymes": [
+        {
+          "glose_en": "a spatial location defined by a real or imaginary unidimensional extent",
+          "identifiant": "wn30:08593262-n",
+          "lemmes_en": [
+            "line"
+          ],
+          "relation": "hyperonyme"
+        }
+      ],
+      "identifiant": "wn30:09387222-n",
+      "lemmes_en": [
+        "path",
+        "track",
+        "course"
+      ],
+      "lemmes_fr": [
+        "chemin",
+        "coulisse",
+        "cours",
+        "empreinte",
+        "impression",
+        "parcours",
+        "piste",
+        "plage",
+        "plat",
+        "route",
+        "trace",
+        "track",
+        "trajectoire",
+        "trajet",
+        "voie"
+      ]
+    },
+    "texte": "Un cavalier est tombé de son cheval sur une route poussiéreuse ; ses compagnons se penchent sur lui."
+  }
+]

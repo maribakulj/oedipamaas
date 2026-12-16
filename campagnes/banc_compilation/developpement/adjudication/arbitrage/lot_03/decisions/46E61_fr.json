@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46E61",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/329f2c76.json",
+  "empreinte": "4092b0f9e4bf970dab9feee5769eab6d3c72bfb6607aa5e3f4cd99ab35545d32"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/329f2c76/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/329f2c76/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriété lex:morse de la télégraphie",
+   "valeur_Y": "type lex:morse de plus sur la télégraphie",
+   "valeur_premiere": "union lex:télégraphie | lex:morse",
+   "decision": "union (synonyme, 2.1)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« télex » : une image du télex relève de la notation sans montrer le morse",
+     "notation": "46E611"
+    },
+    {
+     "source": "libelle",
+     "citation": "« télégraphie (morse) » : un nom entre parenthèses, sans « ou »"
+    }
+   ],
+   "motif": "§ 8.2 : une image qui relève de 46E611 ne satisfait ni X ni Y, qui exigent le morse ; la lecture qui couvre l'enfant reste admissible : l'union, que le 2.1 donne pour un nom entre parenthèses sans « ou » (propriété et type de plus n'y sont pas). 46E612 (poteaux) n'est couvert par aucune lecture : il n'exclut rien.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/329f2c76.json",
+ "regles_creees": []
+}

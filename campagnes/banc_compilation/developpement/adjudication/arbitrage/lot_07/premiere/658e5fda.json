@@ -1,0 +1,189 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "658e5fda",
+    "notation": "95B(HERO & LEANDER)6",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(story of) Hero and Leander - suffering, misfortune",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(HERO & LEANDER)6 : un nom entre parenthèses suivi du suffixe 6"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Hero and Leander - most important deeds » : le même gabarit",
+          "notation": "95B(HERO & LEANDER)3"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Hero and Leander",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus distincts"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander » : le parent est une histoire (3.3)",
+          "notation": "95B(HERO & LEANDER)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "suffering, misfortune",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« souffrance, mésaventures » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« misfortune », « suffering » : les deux termes, non un seul (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la souffrance ou le malheur de Héro, et celle ou celui de Léandre, deux figures distinctes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERO",
+            "marque": "non_distinctif",
+            "mots": "Hero"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "LEANDER",
+            "marque": "non_distinctif",
+            "mots": "Leander"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "and"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:suffering",
+                "lex:misfortune"
+              ]
+            },
+            "marque": "difference",
+            "mots": "suffering, misfortune"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "suffering, misfortune"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:suffering",
+                "lex:misfortune"
+              ]
+            },
+            "marque": "difference",
+            "mots": "suffering, misfortune"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "suffering, misfortune"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(h), ['HERO']), nom(v(l), ['LEANDER']), distincts(v(h), v(l)), ou([evenement(v(e), suffering), evenement(v(e), misfortune)]), role(v(e), patient, v(h)), ou([evenement(v(f), suffering), evenement(v(f), misfortune)]), role(v(f), patient, v(l))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Héro ou bien Léandre (un seul des deux suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus : pas deux espèces d'un genre (3.1)"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander » : l'histoire du couple",
+          "notation": "95B(HERO & LEANDER)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« suffering, misfortune » : noms d'état après le tiret, un événement dont X est le patient (4.9, 5.6). X est un couple : un événement par figure, par analogie avec R-5 (un seul événement à deux patients exigerait un malheur commun que le libellé ne dit pas). Clés partagées par R-2. Le couple vient du parent : non distinctif."
+}

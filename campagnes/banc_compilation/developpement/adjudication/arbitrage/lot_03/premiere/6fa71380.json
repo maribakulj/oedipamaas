@@ -1,0 +1,63 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6fa71380",
+  "notation": "11H(SIMON)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints",
+   "description": "un saint (homme), gabarit du parent que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'apôtre Simon le Zélote, appelé aussi Simon le Cananéen",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SIMON",
+       "SIMON ZELOTES",
+       "SIMON THE CANAANITE"
+      ],
+      "marque": "difference",
+      "mots": "Simon Zelotes"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:apostle",
+      "marque": "difference",
+      "mots": "apostle"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book, saw, scroll",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['SIMON', 'SIMON ZELOTES', 'SIMON THE CANAANITE']), type(v(x), apostle)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (or Simon the Canaanite) » est une variante du nom entre parenthèses : une clé (5.3), non un D1 ; le 2.1 exclut les variantes d'un nom sans réserver le « or », comme il le fait pour un nom commun, et un D1 de synonymes n'aurait pas d'union possible (motif de R-15). Pas de D8 : pas de suffixe. Les attributs possibles sont facultatifs. Le « male saint » du parent n'est pas redit : contexte."
+}

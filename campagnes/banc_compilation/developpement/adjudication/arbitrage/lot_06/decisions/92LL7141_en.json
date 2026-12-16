@@ -1,0 +1,95 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92LL7141",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/995aa293.json",
+    "empreinte": "04cd133a961d29759347ef38c200395b4e66d2e9cb5c5a36d8ce0efa3319ffb4"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/995aa293/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/995aa293/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "« centauromachy (in general) » (c2)",
+      "valeur_Y": "« fighting centaurs, centauromachy (in general) » (c2)",
+      "valeur_premiere": "« (in general) », une seule construction pour les deux occurrences",
+      "decision": "« (in general) »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fighting centaurs, centauromachy (in general) - LL - female centaurs (in general) » : la même marque entre parenthèses, deux fois"
+        }
+      ],
+      "motif": "Le 2.2 donne au D11 entre parenthèses l'étendue de la marque seule (« (in general) ») ; les deux fiches y joignent un groupe nominal, chacune un autre. La marque répétée ne donne qu'une construction (R-12).",
+      "regles": [
+        "R-12"
+      ]
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "second D11 c3 « female centaurs (in general) »",
+      "valeur_Y": "second D11 c3 « female centaurs (in general) »",
+      "valeur_premiere": "un seul D11 « (in general) »",
+      "decision": "pas de second D11 : la marque répétée est couverte par la construction unique",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fighting centaurs, centauromachy (in general) - LL - female centaurs (in general) » : la même marque entre parenthèses, deux fois"
+        }
+      ],
+      "motif": "Accord rouvert (O-9 : texte explicite du 2.2 et du 2.1, une étendue par déclencheur). Les deux occurrences de « (in general) » ont la même étendue, la marque seule : une seule construction (R-12).",
+      "regles": [
+        "R-12"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un événement (union fighting_centaurs, centauromachy) ; des centaures femelles, agents hérités",
+      "valeur_Y": "un référent (union fighting_centaur, centauromachy) qui porte la propriété female",
+      "valeur_premiere": "un événement (union) ; des centaures femelles, agents hérités",
+      "decision": "l'événement de combat, et des centaures femelles qui en sont les agents",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« aggressive, unfriendly activities and relationships of centaurs - LL - female centaurs (in general) » : les centaures femelles sont les auteurs des activités",
+          "notation": "92LL714"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« combat de centaures, centauromachie » : un combat, nom d'action"
+        }
+      ],
+      "motif": "Par 4.10, la qualification « female centaurs » se rattache au référent que fixe le parent qualifié : les centaures, auteurs des activités. Y en fait une propriété du combat ou des combattants pris en union, sans type centaure pour la branche centauromachie.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/995aa293.json",
+  "regles_creees": []
+}

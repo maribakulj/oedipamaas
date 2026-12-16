@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F3564",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u047.json",
+  "empreinte": "675f53e87a049266e7d1496fca5874298015d9a15116677f442ee278b7fca984"
+ },
+ "fiches": {
+  "X": "paquets/u047/fiche_X.json",
+  "Y": "paquets/u047/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "rôle lieu de l'événement vers le ciel",
+   "valeur_Y": "relation lex:à de l'âme (le patient) vers le ciel",
+   "valeur_premiere": "relation lex:à des anges (la figure, agent du déplacement) vers le ciel (R-3)",
+   "decision": "« au ciel » : relation lex:à des anges vers le ciel",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« des anges portent l'âme d'Étienne au ciel » : les anges, agents, font le déplacement"
+    }
+   ],
+   "motif": "R-3 : le but d'un déplacement s'écrit par une relation de la figure vers le lieu, jamais par le rôle lieu (X). Le 3.6, que R-3 complète, nomme figure l'agent du verbe ; l'âme, patient, n'est pas une figure au sens du 2.1 (Y). Critère manquant noté au bilan : déplacement causé (agent ou transporté).",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "pas de distincts entre les anges et l'âme",
+   "valeur_Y": "pas de distincts entre les anges et l'âme",
+   "valeur_premiere": "distincts entre les anges et l'âme (agent et patient d'un verbe non réfléchi)",
+   "decision": "distincts entre les anges et l'âme",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« des anges portent l'âme » : « portent » n'est pas réfléchi"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 5.8, qui demande distincts entre l'agent et le patient d'un verbe non réfléchi. Les anges (agent) et l'âme (patient) de « portent » sont deux référents.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u047.json",
+ "regles_creees": []
+}

@@ -1,0 +1,61 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12H13(VAMANA)11",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/c217dd8f.json",
+  "empreinte": "d03aa454bc35366bf381c45c42b85dd8a8c408a302972404b18079729b6067ce"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/c217dd8f/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/c217dd8f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "distincts entre Vamana et Vishnu ; pas de contexte",
+   "valeur_Y": "pas de distincts ; contexte 12H13(VAMANA)1",
+   "valeur_premiere": "pas de distincts ; contexte 12H13(VAMANA)1",
+   "decision": "pas de distincts (Y) ; le contexte du parent gardé",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the dwarf Vamana, 5th incarnation of Vishnu » : Vamana est une forme de Vishnu, non une autre figure"
+    }
+   ],
+   "motif": "Le 5.8 n'écrit jamais distincts entre une figure et sa propre apparence ; une incarnation est une forme de l'être incarné (R-18). Avec distincts, X exigerait Vishnu figuré à côté de Vamana. Le parent, dont « early life » n'est pas redit, va en contexte (5.1), que X omet.",
+   "regles": [
+    "R-18"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "e4 : propriété lex:5th",
+   "valeur_Y": "e4 : propriété lex:fifth",
+   "valeur_premiere": "e4 : propriété lex:5th",
+   "decision": "même lecture ; le lemme est lex:5th",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Seul écart : la graphie du lemme. Le 5.2 prend le mot du libellé au lemme et ne fixe que la casse, le nombre, l'infinitif et les soulignés : « 5th » reste lex:5th.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/c217dd8f.json",
+ "regles_creees": [
+  "R-18"
+ ]
+}

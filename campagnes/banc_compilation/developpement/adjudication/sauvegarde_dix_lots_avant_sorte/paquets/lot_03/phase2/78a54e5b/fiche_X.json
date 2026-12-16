@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "78a54e5b",
+  "notation": "25FF39(WRYNECK)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other birds",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« other birds » : classe résiduelle de la rubrique"
+    },
+    {
+     "source": "parent",
+     "citation": "« other birds (with NAME) » : le même mot",
+     "notation": "25FF39(...)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« other » ne veut pas dire « l'autre » (4.5)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "other birds: wryneck - FF - fabulous animals",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » ; le « - FF - » n'est pas une marque"
+    },
+    {
+     "source": "parent",
+     "citation": "« other birds: wryneck » : le même « : »",
+     "notation": "25F39(WRYNECK)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des oiseaux (« other birds »), le torcol, qui sont des animaux fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:bird",
+      "mots": "birds",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:wryneck",
+      "mots": "wryneck",
+      "id": "e2"
+     },
+     {
+      "nature": "residu",
+      "marque": "non_distinctif",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les oiseaux couverts par les autres rubriques d'oiseaux du parent (non visibles dans la feuille)",
+      "mots": "other",
+      "id": "e3"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:animal",
+      "mots": "animals",
+      "id": "e4"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:fabulous",
+      "mots": "fabulous",
+      "id": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "« other » : ce que ne couvrent pas les autres rubriques d'oiseaux"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (25F39(WRYNECK) et 25FF39(...)) : tout non distinctif. « other » en D11 autres : la feuille ne nomme pas les rubriques exclues (les sœurs sont d'autres espèces « other birds: X ») : le « sauf » est une description, non des notations. « fabulous animals » : qualification après « - FF - », sans construction."
+}

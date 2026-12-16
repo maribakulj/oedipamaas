@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92M136",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/e692b636.json",
+    "empreinte": "0a7c6fd36f3662937ad21e09cb081aff795d6d4848827c5171ef30cd026fc029"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/e692b636/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/e692b636/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Cérès destinataire, Aréthuse agent de lex:apprendre",
+      "valeur_Y": "Cérès agent ; relation lex:de de Cérès vers Aréthuse",
+      "valeur_premiere": "Cérès agent ; relation lex:de de l'événement vers Aréthuse",
+      "decision": "Cérès agent de lex:apprendre ; relation lex:de de l'événement vers l'informatrice",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cérès apprend de la nymphe Aréthuse » : Cérès est le sujet du verbe actif ; « de la nymphe » complète le verbe"
+        }
+      ],
+      "motif": "5.6 : le sujet d'un verbe actif est l'agent ; X donne les rôles du verbe anglais « tell ». Règle A8-6 : la source d'une information, sans rôle dans la liste, est une relation de l'événement (5.7 : de la tête vers le complément), non de la figure (Y).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/e692b636.json",
+  "regles_creees": []
+}

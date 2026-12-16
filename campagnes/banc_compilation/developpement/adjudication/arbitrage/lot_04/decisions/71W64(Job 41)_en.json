@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71W64(Job 41)",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/fd3cc35a.json",
+    "empreinte": "b0d07f3e7b3f539d0db6d6b269aa937b335c45014151209e255b0675893e4e1b"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/fd3cc35a/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/fd3cc35a/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "source_texte, référence « 'Can you draw out Leviathan' » (guillemets compris)",
+      "valeur_Y": "source_texte, référence « Can you draw out Leviathan »",
+      "valeur_premiere": "référent concept de type lex:can_you_draw_out_leviathan (parole rapportée)",
+      "decision": "référence avec ses guillemets",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« 'Can you draw out Leviathan' ~ God speaks to Job » : la citation entre guillemets"
+        }
+      ],
+      "motif": "Même lecture. Le 3.10 veut que la référence reprenne telle quelle la partie du libellé qui désigne le texte, et ses mots les mêmes : X la reprend avec ses guillemets.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Dieu, Job : sorte individu",
+      "valeur_Y": "Dieu, Job : sorte individu",
+      "valeur_premiere": "Dieu, Job : sorte individu",
+      "decision": "point de sorte : concept pour Dieu et Job, référents de l'aspect",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ God speaks to Job » : Dieu et Job sont dans l'aspect du thème"
+        }
+      ],
+      "motif": "Point de sorte, accord rouvert (O-9 : texte explicite). Le 5.13 donne la sorte concept à l'aspect d'un thème, dont les éléments ne sont pas exigés comme figurés (4.3) ; même décision qu'en 48C5155 et 12A755.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait la citation en parole rapportée (référent concept) et Dieu et Job en individus. Les deux fiches s'accordent sur un source_texte : accord gardé (O-9). La sorte de l'aspect est rouverte."
+  },
+  "fiche_adjugee": "adjugees/fd3cc35a.json",
+  "regles_creees": []
+}

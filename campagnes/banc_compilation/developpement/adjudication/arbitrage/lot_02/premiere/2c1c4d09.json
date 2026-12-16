@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "2c1c4d09", "notation": "71C3146", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "mariage de Jacob et de Rachel",
+      "indices": [
+        {"source": "libelle", "citation": "un nom d'action (« mariage ») dont deux figures, Jacob et Rachel, sont les participants (D2, 3.5)"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["coordination_entites"],
+      "etendue": "Jacob et de Rachel",
+      "precisions": {"coordination_entites": ["copresence"]},
+      "indices": [
+        {"source": "libelle", "citation": "deux noms propres d'individus coordonnés par « et »"},
+        {"source": "parent", "notation": "71C314", "citation": "« Jacob au service de Laban pour Rachel et Léa (Genèse 29:14-30) » : un épisode, non une « histoire de » ; le libellé ne porte pas de renvoi"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "71C314", "mots": "Jacob au service de Laban pour Rachel et Léa", "description": "le service de Jacob chez Laban, cadre de l'épisode, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite du mariage de Jacob et de Rachel (l'épisode), où figure au moins Rachel",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "JACOB", "marque": "non_distinctif", "mots": "Jacob"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "RACHEL", "marque": "non_distinctif", "mots": "Rachel"},
+          {"id": "e3", "nature": "evenement", "predicat": "lex:mariage", "marque": "difference", "mots": "mariage"},
+          {"id": "e4", "nature": "role", "evenement": "e3", "role": "agent", "participant": "e1", "marque": "difference", "mots": "mariage de Jacob"},
+          {"id": "e5", "nature": "role", "evenement": "e3", "role": "agent", "participant": "e2", "marque": "difference", "mots": "de Rachel"},
+          {"id": "e6", "nature": "distincts", "entre": ["e1", "e2"], "marque": "non_distinctif", "mots": "et"},
+          {"id": "e7", "nature": "autre", "description": "réciprocité : Jacob et Rachel se marient l'un à l'autre", "porte_sur": ["e3", "e1", "e2"], "marque": "difference", "mots": "mariage"},
+          {"id": "e8", "nature": "theme", "sujets": ["e2"], "aspect": ["e1", "e3", "e4", "e5", "e6", "e7"], "marque": "difference", "mots": "le mariage de Jacob et de Rachel"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e8"], "limite": "L1", "description": "le libellé désigne l'épisode : un lien « au sujet de » entre l'image et le mariage"},
+          {"elements": ["e7"], "limite": "L5", "description": "la réciprocité du mariage"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la scène du mariage : Jacob et Rachel figurés, qui se marient",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {"source": "enfants", "notation": "71C31461", "citation": "« Rachel reçoit Bilha comme servante » relève de la notation sans montrer ni le mariage ni Jacob : la scène serait plus étroite que la notation"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D2 (nom d'action à deux figures, agents d'un mariage réciproque : élément autre, L5) et D1 de coprésence (parent d'épisode sans « histoire » ni renvoi dans le libellé). L'enfant 71C31461 (Rachel reçoit Bilha) relève de la notation sans le mariage ni Jacob : la scène est trop étroite (8.2). Je lis une rubrique d'épisode : un theme dont le sujet est la figure que l'enfant garde (Rachel), le reste en aspect (critère à moi). Le 3.3 garde pourtant Φ littéral pour une désignation d'épisode : tension."
+}

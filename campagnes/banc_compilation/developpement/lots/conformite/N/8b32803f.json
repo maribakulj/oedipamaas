@@ -1,0 +1,11 @@
+{
+  "id": "8b32803f",
+  "notation": "11H(EUSTACE)",
+  "langue": "en",
+  "annotateur": "annotateur_N",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/N/fiches.json"
+}

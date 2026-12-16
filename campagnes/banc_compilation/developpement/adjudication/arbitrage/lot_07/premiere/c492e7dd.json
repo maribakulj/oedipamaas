@@ -1,0 +1,98 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c492e7dd",
+    "notation": "42A312",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "child suckled by an animal",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un participe passif à complément d'agent, avec deux figures : l'enfant et l'animal"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un enfant allaité par un animal",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:child",
+            "marque": "difference",
+            "mots": "child"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:suckle",
+            "marque": "non_distinctif",
+            "mots": "suckled"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "child suckled"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:animal",
+            "marque": "difference",
+            "mots": "animal"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "by an animal"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "by"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(c), child), evenement(v(e), suckle), role(v(e), patient, v(c)), type(v(a), animal), role(v(e), agent, v(a)), distincts(v(c), v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Passif : le complément d'agent est l'agent, le sujet le patient (5.6). L'allaitement est dans le parent (« nursing, suckling ») : non distinctif ; l'enfant, l'animal, leurs rôles et leur distinction distinguent (la sœur « wet-nurse » ne les a pas)."
+}

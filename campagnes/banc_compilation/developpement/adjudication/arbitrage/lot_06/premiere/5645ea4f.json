@@ -1,0 +1,106 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5645ea4f",
+    "notation": "43C941",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des danses en groupe, dansées par des gens de niveau social supérieur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:danse",
+            "marque": "non_distinctif",
+            "mots": "danses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:groupe",
+            "marque": "non_distinctif",
+            "mots": "groupe"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "en"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:gens",
+            "marque": "difference",
+            "mots": "gens"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "de gens"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:niveau",
+            "marque": "difference",
+            "mots": "niveau"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:social",
+            "marque": "difference",
+            "mots": "social"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:supérieur",
+            "marque": "difference",
+            "mots": "supérieur"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "de niveau"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), danse), type(v(g), groupe), relation(v(e), en, v(g)), type(v(p), gens), role(v(e), agent, v(p)), type(v(n), niveau), propriete(v(n), social), propriete(v(n), 'supérieur'), relation(v(p), de, v(n))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Aucun déclencheur : « danses de gens » est un nom d'action suivi d'un seul participant (agent, 5.6) ; « en groupe » est une manière, non un « en » de rôle (D5) ; « de niveau social » suit une chose. « danses en groupe » vient du parent : non distinctif. Aucune source ne fait de « niveau social supérieur » un seul mot (l'anglais « upper classes » en a deux ; le mot-clé « élite » n'est pas un terme du libellé) : décomposé. Doute : « de gens » peut se rattacher à « groupe » plutôt qu'à « danses »."
+}

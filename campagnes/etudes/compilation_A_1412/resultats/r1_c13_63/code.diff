@@ -1,0 +1,785 @@
+diff --git a/docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md b/docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md
+index 2006dfd..a1dd2e2 100644
+--- a/docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md
++++ b/docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md
+@@ -216,7 +216,8 @@ et relève les points suivants. Décisions :
+ ## 7. Effet mesuré après R1 à R5 et C10 à C13 (même index, copie de la base ; 81 394 compilations)
+ 
+ Procédure : celle du § 5 (`outils/requetes/compiler_tout.pl`, `charger_base`, copie de la base ; la base n'est pas modifiée). Avant : le code
+-de e9a6d73 (C1 à C9), qui redonne les comptes du § 5 (`compilee` 13 578, `partielle` 51 356, `non_prise_en_charge` 16 101, `invalide` 359).
++de e9a6d73 (C1 à C9), qui redonne les comptes du § 5 (`compilee` 13 578, `partielle` 51 356, `non_prise_en_charge` 16 101, `invalide` 359 ; fichier `index_avant_C1_C9.pl`, dont le nom
++est trompeur : c'est l'index APRÈS C1 à C9, et il n'est pas renommé).
+ Après : `compilee` 13 203, `partielle` 51 731, `non_prise_en_charge` 16 101, `invalide` 359. Aucun détecteur en erreur ou en échec (zéro
+ `detecteur_en_erreur`, zéro `detecteur_en_echec`). Résultats détaillés, hors dépôt :
+ `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13/` (avec `SHA256SUMS`).
+@@ -276,19 +277,86 @@ plus). Résultats : `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c
+ 
+ Index après § 6.2 : `compilee` 11 358, `partielle` 53 576, `non_prise_en_charge` 16 101, `invalide` 359.
+ 
+-**Critères d'acceptation, sur l'index d'avant C1 à C9.** Aucune transition vers `compilee` (les 19 lignes du § 7 redeviennent `partielle`). Les 11 358
++**Critères d'acceptation, sur l'index après C1 à C9** (le fichier `index_avant_C1_C9.pl`, dont le nom est trompeur : c'est l'index APRÈS C1 à C9, d'où ses comptes du § 5 ; il n'est pas renommé). Aucune transition vers `compilee` (les 19 lignes du § 7 redeviennent `partielle`). Les 11 358
+ `compilee` restées `compilee` ont toutes la même requête et les mêmes raisons (zéro modifiée). Les 2 220 `compilee` devenues `partielle` gardent leur
+-requête, leur type et leur famille, avec des raisons prolongées. Aucune ligne de l'index d'avant ne perd une raison `divergence_des_langues` ou `collision_de_soeurs` (zéro), ce qui rend C8 et C9 monotones.
++requête, leur type et leur famille, avec des raisons prolongées. Aucune ligne de cet index ne perd une raison `divergence_des_langues` ou `collision_de_soeurs` (zéro), ce qui rend C8 et C9 monotones.
+ 
+ **Effet du seul § 6.2** (par rapport à l'index du § 7) : 1 845 `compilee` deviennent `partielle` (en 605, fr 1 240) : 1 836 par `divergence_des_langues`
+ (en 602, fr 1 234 : la jumelle est `partielle` avec une suffisante divergente) et 9 par `collision_de_soeurs` seule (en 3, fr 6). Au total, avec R1 à C13,
+ 2 220 `compilee` deviennent `partielle` (en 784, fr 1 436). C8 touche 11 lignes `compilee` (en 5, fr 6, dont deux ont aussi la divergence).
+ 
+ **À signaler : l'extension ajoute des raisons à des lignes déjà `partielle`**, sans changer leur statut : `divergence_des_langues` figure sur 22 111
+-lignes (1 254 sur l'index d'avant C1 à C9) et `collision_de_soeurs` sur 6 708 (65 avant). La plupart des `partielle` ont une suffisante, et une suffisante qui
++lignes (1 254 sur l'index après C1 à C9) et `collision_de_soeurs` sur 6 708 (65 avant). La plupart des `partielle` ont une suffisante, et une suffisante qui
+ diffère de celle de la jumelle (union contre conjonction, relation d'un seul côté, nombre de variables) est fréquente. Ce volume de raisons ajoutées (hors
+ statuts) dépasse mille lignes ; il est conforme au § 6.2 (« une `partielle` reçoit la raison en plus »).
+ 
+ **Témoin hors ligne : 11D3279 en** (« 'Feiertagschristus', Christ with craftsman's tools ») était `compilee` ; il est maintenant `partielle` par
+ `divergence_des_langues` : sa suffisante en est une conjonction, celle du français (`partielle` par `non_lie`) une union. C'est l'effet voulu du § 6.2 ; le
+ témoin de R1 (le titre cité n'est pas exigé) reste vrai, et `non_couvert` n'y figure pas. Tous les autres témoins du § 7 sont conformes.
++
++### 7.2 Effet du § 6.3 (C10 au possesseur, R3 sur segments bruts, C11 coordonné), mesuré séparément
++
++Même procédure et même copie de la base. Résultats : `/home/user/donnees/etudes/compilation_A_1412/resultats/r1_c13_63/` (`SHA256SUMS`),
++comparés d'une part à l'index du § 7.1 (`index_apres_62.pl` : effet du seul § 6.3), d'autre part à l'index après C1 à C9 (`index_avant_C1_C9.pl` :
++effet cumulé, § 7, § 7.1 et § 7.2). Aucun détecteur en erreur ou en échec.
++
++Index après § 6.3 : `compilee` 11 249 (en 5 700, fr 5 549), `partielle` 53 685, `non_prise_en_charge` 16 101, `invalide` 359.
++
++**Interprétations retenues** (le § 6.3 est muet sur ces points ; ils sont écrits ici et dans l'en-tête de `fidelite.pl`) :
++- **C10, possesseur.** La proposition du possessif est celle du verbe (VERB) le plus proche au-dessus du nom possédé dans l'arbre de dépendances.
++  Les possesseurs sont ses mots `nsubj`, `nsubj:pass` ou `csubj` (autres que le possédé) et l'argument `agent` de l'événement que porte ce verbe,
++  chacun par sa variable (atomes qui portent son nom, lemme, forme, singulier, accents ôtés pour les noms propres). Si aucun possesseur n'a de variable autre
++  que celles du possédé (pas de verbe, pas de sujet, sujet pronominal sans atome, l'agent étant le possédé lui-même), le possesseur est le mot
++  racine du libellé s'il est un nom ou un nom propre (autre que le possédé) ; sinon le possessif n'est pas lié. Aucune fermeture par `meme`.
++  Un atome `relation` ou `role` entre la variable du possédé et celle du possesseur (dans un sens ou l'autre) lie ; rien d'autre.
++- **R3.** Seul le premier critère (préposition en tête de segment) passe aux segments bruts ; le second (complément of/de dans certains segments) reste
++  sur les segments joints, comme au § 7.
++- **C11.** Le déclencheur est la clé de subdivision de la notation (entre parenthèses) qui contient `&`, `AND` ou `ET` comme mot entier (ANDREW, AMAND
++  ne sont pas des coordinations), pour les branches individu et récit, quand la suffisante est une union de noms (nom à plusieurs clés ou `ou` de noms) ;
++  sans union, rien ne change.
++
++**Effet du seul § 6.3** (par rapport à l'index du § 7.1) : 109 `compilee` deviennent `partielle` (en 56, fr 53), toutes avec la même requête, le même
++type et la même famille, et des raisons prolongées. Par raison propre (ici la raison primaire, la première raison propre, est la seule raison nouvelle de la ligne) :
++
++| point | raison | en | fr | remarque |
++|---|---|---|---|---|
++| C10 | `possessif_non_lie` | 38 | 35 | scène 32 en / 33 fr, classe 6 en / 2 fr |
++| R3 | `coordination_non_resolue` | 0 | 1 | 45B54 fr (le jumeau anglais l'était déjà) |
++| C11 | `groupe_lu_comme_union` | 18 | 17 | récit 12 en / 12 fr, individu 6 en / 5 fr |
++| R5 | exception | | | aucun effet sur l'index (la morphologie est chargée) |
++
++L'estimation de la revue pour C10 (50 à 70) est dépassée de peu (73). Aucune de ces 109 lignes ne reçoit de raison de voisinage (C8, C9) en plus, ni n'en perd.
++
++**Invariant.** Aucune transition vers `compilee` (zéro). `compilee` restée `compilee` : 11 249, toutes inchangées (zéro modifiée). `partielle`, `non_prise_en_charge`,
++`invalide` : aucun changement de statut. 63 lignes `partielle` voient leurs raisons modifiées, requête inchangée : 18 gagnent `possessif_non_lie`
++ou `groupe_lu_comme_union` à la suite d'une raison de correction qu'elles portaient ; 45 gagnent une raison propre insérée avant celles qui existaient (les raisons de
++l'index sont triées : l'ensemble d'avant est contenu dans celui d'après, sans être un préfixe), dont 32 qui étaient `partielle` par `divergence_des_langues` ou
++`collision_de_soeurs` seule (C8, C9 se décident sur des compilations qui « seraient `compilee` », § 7) et 13 qui portaient déjà une raison propre. Aucune raison n'est perdue.
++Les raisons propres ajoutées à des lignes déjà non `compilee` : `possessif_non_lie` 56, `groupe_lu_comme_union` 9.
++
++**Effet cumulé** (par rapport à l'index après C1 à C9) : `compilee` 13 578 vers 11 249 ; 2 329 `compilee` deviennent `partielle` (en 840, fr 1 489) et aucune ne devient `compilee`.
++Par raison propre portée (lignes uniques, en / fr) : `possessif_non_lie` 142 / 171, `coordination_non_resolue` 39 / 69, `groupe_lu_comme_union` 33 / 35,
++`non_couvert` 34 / 2, `contexte_coupe` 3 / 4 ; par raison de voisinage portée : `divergence_des_langues` 617 / 1 289, `collision_de_soeurs` 5 / 6. En raison primaire
++(première raison propre ; sans raison propre : « voisinage seul ») : `possessif_non_lie` 140 / 169, `coordination_non_resolue` 39 / 69, `groupe_lu_comme_union` 33 / 35,
++`non_couvert` 34 / 2, `contexte_coupe` 3 / 4, voisinage seul 591 / 1 210 (`divergence_des_langues` 586 / 1 204 et `collision_de_soeurs` 5 / 6) ; les tableaux complets
++(par statut, raison propre, raison de voisinage, raison primaire, raison propre seule) sont dans `raisons_propres_voisinage.tsv` de chaque sous-dossier.
++Les raisons de voisinage ne sont pas une perte localisée dans la ligne (§ 6.3) : les bornes « raison seule » se lisent sur les raisons propres.
++
++**Témoins** (`temoins.tsv`). `partielle` obtenues : 94B231 en et fr, 71C1113 en et fr, 12C13(OSIRIS)681 en, 98B(NERO)52 en, 73F27221 en,
++11H(CHRISTOPHER)52 en, 45B54 fr, 11H(JOHN & PAUL) en et fr, 11H(CRISPIN & CRISPINIAN) en et fr, 11H(COSMAS & DAMIAN) en, 11H(CYRICUS & JULITTA) en,
++11H(GERVASE & PROTASE) fr. `compilee` conservées : 42B en et fr (possesseur lié), 11H(ANDREW) en et fr, 11H(AMAND) fr, 82A(ORLANDO) fr.
++Les autres témoins du § 7 et du § 7.1 sont inchangés (écart connu : 11D3279 en, `partielle` par `divergence_des_langues`, § 7.1).
++
++**À déclarer (mesuré, non corrigé).**
++- C12 se déclenche 17 fois sur le générique « one's » : sur les 29 `compilee` qui deviennent `partielle` par `non_couvert(one)` en anglais, 17 ont « one's » dans le
++  libellé (« killing one's father », « one's own… ») ; le « one » n'y est pas un numéral. Conservateur, accepté.
++- C13 se déclenche sur 71L13 par le « : » d'une référence biblique, qui est pris pour le « : » d'un contexte coupé ; hors critère, conservateur.
++- R3, second critère et C13 (complément « of ») : voir le § 7. Le pluriel d'un nom de subdivision n'est toujours pas reconnu (§ 6.2).
++- **R5, réalisé après décision de l'orchestrateur.** Les `catch(morphologie:..., _, fail)` de `definitions.pl` (l. 93, 205, 208, 316) et `sujets.pl` (l. 211, 269, 280) sont retirés :
++  un `catch(_, fail)` avale aussi toute autre erreur, morphologie chargée ou non, ce qui est un repli silencieux. Sans morphologie chargée et indexée, ces lectures lèvent l'exception
++  du § 6.1 par la garde `sujets:morphologie_exigee/0` (aussi appelée par `libelles_iconclass:verbe/1`, `gabarit_de_personnes/1`, `fidelite:possessifs_non_lies/4`,
++  `compiler/3` et `compiler_avec_voisins/3`, qui compile toujours la notation demandée, jamais d'échec silencieux) ; toute autre erreur se propage. Les 17 tests de spécification qui
++  lisaient sans morphologie (`test_compilateur` : 1 ; `test_analyse_corrigee_spec` : 16) chargent une morphologie minimale dans leur préparation, assertions inchangées. Aucun appelant hors
++  des tests ne dépendait de l'échec silencieux (`outils/` : `construire.pl` et `lire_libelles.pl` chargent la morphologie après WordNet, `compiler_definitions.pl`, `sites_c3.pl`,
++  `mesurer_moteur.pl` passent par `charger_base` ; `mesure.pl` ne lit que l'index). L'index n'est pas recompilé : sur 200 notations (une ligne sur 406 de l'index),
++  `compiler/3` avant et après le retrait rend des sorties identiques (`scripts/echantillon200.pl`, `ech_avant.txt`, `ech_apres.txt`).
+diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
+index 4dfb190..9ff2c9b 100644
+--- a/oedipamaas/socle/definitions.pl
++++ b/oedipamaas/socle/definitions.pl
+@@ -90,7 +90,10 @@ mots_de_parenthese(L, C, Us) :-
+     split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
+     findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
+                       downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
+-lemme_simple(en, P, W) :- ( catch(morphologie:lemmes(P, n, [W|_]), _, fail) -> true ; W = P ), !.
++% R5 (§ 6.3) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève l'exception du § 6.1 (sujets:morphologie_exigee/0),
++% jamais un échec silencieux ; une autre erreur se propage
++lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
++lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
+ lemme_simple(_, P, P).
+ 
+ % --- Ce que la partie propre exige, par type -------------------------------------------------------------------------
+@@ -202,10 +205,10 @@ lemme(M, L) :- ( nb_current(definitions_langue, La) -> true ; La = en ), lemme(L
+ lemme(en, mot(_, F, L0, C, _, _, _, _, _), L) :- !,
+     ( C == 'PROPN' -> L1 = F ; L1 = L0 ), downcase_atom(L1, L2),
+     downcase_atom(F, Fm),
+-    (   C == 'NOUN', catch(morphologie:lemmes(Fm, n, [L3|_]), _, fail), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
++    (   C == 'NOUN', lemmes_nom(Fm, [L3|_]), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
+     ;   C == 'NOUN', sub_atom(L2, B, 1, A, '-'), A > 0, \+ sub_atom(L2, _, _, A, '-'),    % « dice-games » → dice-game
+         sub_atom(L2, 0, B, _, Av), B1 is B + 1, sub_atom(L2, B1, A, 0, Ap),
+-        catch(morphologie:lemmes(Ap, n, [Ap1|_]), _, fail), Ap1 \== Ap
++        lemmes_nom(Ap, [Ap1|_]), Ap1 \== Ap
+     ->  atomic_list_concat([Av, Ap1], '-', L)
+     ;   L = L2
+     ).
+@@ -313,7 +316,7 @@ nom_ou_connu(M) :- M = mot(_, F, _, _, _, _, _, _, _), ( mot_ferme(F) ; \+ alpha
+ nom_ou_connu(M) :- nominal(M), !.
+ nom_ou_connu(mot(_, F, _, C, _, _, _, _, _)) :-
+     memberchk(C, ['VERB', 'ADJ', 'ADP', 'X', 'ADV', 'INTJ', 'NUM', 'SYM', 'DET', 'PRON']), downcase_atom(F, W),
+-    ( catch(morphologie:lemmes(W, n, [_|_]), _, fail) -> true ; wordnet:s(_, _, W, n, _, _) ).
++    ( lemmes_nom(W, [_|_]) -> true ; wordnet:s(_, _, W, n, _, _) ).
+ 
+ modificateurs(Avant, Apres, Ps) :-
+     findall(W, ( member(M, Avant), M = mot(_, _, _, 'ADJ', _, _, _, _, _), lemme(M, W) ), P1),
+diff --git a/oedipamaas/socle/fidelite.pl b/oedipamaas/socle/fidelite.pl
+index f890fd2..e315479 100644
+--- a/oedipamaas/socle/fidelite.pl
++++ b/oedipamaas/socle/fidelite.pl
+@@ -11,7 +11,11 @@
+       C6  marques_non_representees/3 une exclusion ou un résiduel du libellé n'est pas représenté
+       C7  reference_textuelle/2      une tête de libellé qui est un livre suivi de numéros n'est pas prise en charge
+       C8, C9  corriger_voisinage/2   (sur l'ensemble des compilations) collision de sœurs, divergence des deux langues
+-    C2 (la couverture), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où se trouvent leurs données.
++      C10     possessifs_non_lies/4  un déterminant possessif que la suffisante ne lie pas
++      C11     groupe_lu_comme_union/4 un groupe (numéral, « together »…) lu comme l'union de ses membres
++    et, après la revue ciblée du 14/12 : R3 et R4 (C1 : ellipse, autre langue), R5 (aucun repli silencieux), C13 (C5 : modificateur
++    de la tête du contexte). C2 (la couverture ; R1, R2, C12), C3 (le genre) et C4 (le gabarit) sont dans requetes_iconclass.pl, où
++    se trouvent leurs données ; leurs énoncés sont donnés ci-dessous avec les autres.
+ 
+     ----------------------------------------------------------------------------------------------------------------------
+     C1 -- CRITÈRE DE RECONNAISSANCE D'UNE UNION (énumération taxonomique ou alternative)
+@@ -36,11 +40,23 @@
+     Une union qui ne vérifie pas ces conditions n'est ni reconnue énumération ni alternative : la fonction est ambiguë (coprésence
+     « Scylla and Charybdis », composé « flint and steel », thème « Christ and prayer », possession « Mercury and his children »,
+     portée de « or » « four or six wings ») et la requête, plus faible que la lecture la plus exigeante, n'est pas exploitable.
++      (R3, ellipse) la coordination n'est PAS une union si un segment BRUT (coupé aux seuls séparateurs, avant toute jointure par
++          « / » ou « et/ou » : § 6.3, 45B54 fr « réunion de soldats et/ou d'officiers ») commence par une préposition (« de villages » :
++          le complément de « noms de villes et de villages » est partagé) ou si un complément introduit par of, de, du, des, d' figure dans
++          certains segments mais pas dans tous (« tools and implements of pharmacist » : complément partagé élidé) ;
++      (R4, autre langue) le critère (c) vaut aussi pour (e) : si le libellé de l'autre langue a un contre-indice (a) ou une paire
++          lexicalisée (e) (« cup and saucer », « cat and mouse »), la coordination n'est pas une union dans cette langue.
++      (R5) la lecture de l'autre langue ne se tait pas : seule l'absence avérée du libellé de l'autre langue vaut « absente » ; une
++          erreur de lecture est une exception, que requetes_iconclass:compiler/3 rend en detecteur_en_erreur(c1, Exception)
++          (compilation partielle).
+ 
+     C5 -- CONTEXTE AVANT « : »
+     Le libellé « contexte: terme, terme » n'abandonne le contexte que si TOUS les termes définis sont, dans K, des hyponymes (ou des
+     instances) de la tête de l'un des segments du contexte (« beasts of prey: lion » : lion est sous beast of prey). Un terme sans
+     sens dans K, ou sans lien de hyponymie, laisse le contexte exigé et non lu : raison contexte_coupe.
++    C13 -- (C5 étendue) la tête du segment de contexte qui justifie l'abandon n'a AUCUN modificateur : ni adjectif (un nom propre
++    n'est pas compté comme adjectif), ni adverbe (« together », « ensemble »), ni numéral (NUM ou nombre en lettres), ni complément
++    prépositionnel (une préposition dans le segment). Sinon le contexte est exigé et non lu (« the Olympian gods together: Jupiter… »).
+ 
+     C6 -- toute partie du libellé (partie principale ou de gabarit) qui porte la marque exclusion(_) ou residuel de
+     libelles_iconclass:pretraiter/3 : raisons exclusion_non_representee, residuel_non_represente (le langage n'a pas de négation).
+@@ -48,21 +64,51 @@
+     C7 -- le libellé tout entier est un livre de la liste fermée ci-dessous suivi de numéros (éventuellement entre
+     parenthèses ; « Exode (2ième part.) : … » n'en est pas un, il décrit) : « Judges 6-12 », « Revelation 1-3 », « Apocalypse 4-5 », « Juges (6-12) ». Raison reference_textuelle, statut non_prise_en_charge (jamais type(judge)).
+ 
+-    C8 -- collision de sœurs : deux notations de même parent, de même langue, TOUTES DEUX compilee, dont les conditions suffisantes
++    C8 -- collision de sœurs (§ 6.2 : monotone, quel que soit leur statut compilee ou partielle) : deux notations de même parent, de même
++    langue, qui ont chacune une suffisante, dont les conditions suffisantes
+     sont identiques à un renommage des variables et à l'ordre des conjoints/disjoints près, et dont les libellés ne sont pas
+     synonymes (les mêmes mots, dans un autre ordre, sont synonymes) : au moins l'une a perdu sa différence (S2). Raison
+     collision_de_soeurs(N2), une par sœur en collision. (L'identité syntaxique est une condition SUFFISANTE de l'équivalence que
+     décide le comparateur du noyau ; elle en est un sous-ensemble : on ne signale jamais plus que lui.)
+ 
+-    C9 -- divergence des deux langues : la même notation, TOUTES DEUX compilee dans les deux langues, dont les conditions
++    C9 -- divergence des deux langues (§ 6.2 : monotone, quel que soit le statut compilee ou partielle de la jumelle ; la raison va à
++    chaque côté) : la même notation, qui a une suffisante dans les deux langues, dont les conditions
+     suffisantes diffèrent par : (i) une union d'un côté et une conjonction de l'autre (racine ou / racine et) ; (ii) une relation
+     (relation, role, meme) présente d'un seul côté ; (iii) le nombre de variables. L'une au moins est infidèle : les deux sont
+     à adjuger. Raison divergence_des_langues.
+ 
++    C10 -- possessif non lié : le libellé (partie propre ou partie de gabarit) contient un déterminant possessif (trait Poss=Yes ;
++    ou his, her, its, their, son, sa, ses, leur, leurs employés comme déterminants : relation de dépendance det, det:poss ou
++    nmod:poss) et la suffisante n'a aucun atome relation ou role qui relie la variable du nom possédé à la variable de son POSSESSEUR
++    (§ 6.1 et § 6.3). Le possesseur est l'agent ou le sujet de la proposition du possessif (le verbe le plus proche au-dessus du nom
++    possédé : son sujet nsubj, nsubj:pass, csubj, ou l'argument agent de son événement) ; à défaut (aucun verbe, aucun sujet, sujet
++    sans atome), la tête nominale de la racine du libellé (le mot racine s'il est un nom ou un nom propre, autre que le possédé) ; s'il
++    ne se détermine pas, le possessif n'est pas lié. Un meme (apposition : « Eriphyle, his mother ») ne lie pas, ni un role vers l'événement
++    (« tuer son père »), ni un lien à une tierce entité (« les idoles de son père » : le père n'est lié qu'aux idoles). La variable d'un nom
++    est celle des atomes de la suffisante qui portent ce nom ; un nom sans atome n'a pas de variable : il n'est pas lié.
++    Raison possessif_non_lie(Mot), une par possessif.
++
++    C11 -- groupe lu comme une union (branches individu et récit) : la suffisante est une union de noms (un ou de nom, ou un nom à
++    plusieurs clés) et le groupe est désigné : par la clé de subdivision de la notation, qui nomme le groupe par une coordination de
++    noms (« & », AND, ET comme mots entiers : 11H(JOHN & PAUL), 11H(CRISPIN & CRISPINIAN) ; § 6.3) ; ou par un numéral du libellé (NUM, ou
++    un nombre dit en lettres) ou par together, ensemble, all, tous, toutes. Le « nom de subdivision au pluriel » n'est PAS reconnu : il
++    n'est pas déterminable avec les données (voir docs, § 7). Raison groupe_lu_comme_union. Un déclenchement sur des clés qui sont des alias d'un même individu (un nombre
++    ordinal : « Henry II », « Sixtus II ») est conservateur : accepté et déclaré (§ 6.1).
++
++    R1, R2, C12 (couverture, requetes_iconclass.pl) :
++      R1  un titre cité en tête (« 'Feiertagschristus', Christ with… ») n'est du métalangage que s'il va d'un guillemet ouvrant au
++          guillemet fermant suivant sans guillemet à l'intérieur, si une virgule le suit et si le premier mot après la virgule
++          n'est ni ADP, ni VERB, ni AUX, ni SCONJ, ni CCONJ ; sinon ses mots doivent être couverts (raison non_couvert(Mot)) ;
++      R2  un mot à trait d'union n'est couvert par ses parties que si un seul et même atome les couvre toutes ;
++      C12 les mots restrictifs (en : only, both, alone, sole, solely, single, one, two ; fr : seul, seule, seuls, seules, seulement,
++          uniquement, un, une, deux) ne sont pas de classe fermée au sens de C2 : ils doivent être couverts (en français, « un » et
++          « une » seulement si l'étiqueteur les range en NUM : l'article n'est pas visé).
++
+     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
+     ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées.
+ */
+ :- module(fidelite, [ union_non_resolue/4, contexte_coupe/3, marques_non_representees/3, reference_textuelle/2,
++                      possessifs_non_lies/4, groupe_lu_comme_union/4, mot_restrictif/2,
+                       corriger_voisinage/2, canon_requete/2, signature_requete/2, divergence/2 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+@@ -72,6 +118,8 @@
+ :- use_module(library(assoc)).
+ :- use_module(requetes, []).
+ :- use_module(definitions, []).
++:- use_module(libelles_iconclass, []).
++:- use_module(noms_propres, []).
+ :- use_module(compilation, []).
+ :- use_module(libelles_iconclass, []).
+ :- use_module(arbre, []).
+@@ -147,18 +195,19 @@ variantes_du_segment(L, S, Vs) :-
+     Ws \== [],
+     atomic_list_concat(Ws, ' ', V1), atomic_list_concat(Fs, ' ', V2), sort([V1, V2], Vs).
+ 
+-% (e) une paire lexicalisée
++% (e) une paire lexicalisée (la langue est explicite : R4 l'applique aussi aux segments de l'autre langue, que la langue
++% globale de la compilation ne lit pas)
+ paire_lexicalisee(L, Ss) :-
+-    findall(W, ( member(S, Ss), definitions:tete_segment(L, S, T, _, _), definitions:lemme_de_tete(L, S, T, W) ), Ws),
++    findall(W, ( member(S, Ss), definitions:tete_segment(L, S, T, _, _), lemme_de_tete(L, S, T, W) ), Ws),
+     member(A, Ws), member(B, Ws), A \== B,
+     ( L == en -> Et = and ; Et = et ), atomic_list_concat([A, Et, B], ' ', P),
+     sens_nom(L, P, _), !.
+ 
+ % --- l'autre langue ---------------------------------------------------------------------------------------------------------
+ 
+-avec_langue(L, Goal) :-
+-    ( nb_current(definitions_langue, Old) -> true ; Old = L ),
+-    b_setval(definitions_langue, L), once(Goal), b_setval(definitions_langue, Old).
++% le lemme d'une tête dans la langue L (definitions:lemme_de_tete/4 lit la langue globale de la compilation)
++lemme_de_tete(L, S, T, W) :-
++    (   definitions:compose(L, S, T, W) -> true ; definitions:lemme(L, T, W) ).
+ 
+ autre(en, fr). autre(fr, en).
+ 
+@@ -168,9 +217,14 @@ segments_bruts(N, L, Ss) :-
+     libelles_lus:partie(N, L, 1, _, _, _, Ph), definitions:mots(Ph, Ws0), definitions:defini(Ws0, Ws),
+     definitions:segments(Ws, Ss0), exclude(definitions:segment_exemple, Ss0, Ss).
+ 
++% R5 : seule l'ABSENCE avérée du libellé de l'autre langue vaut « absente » ; une erreur de lecture, ou une lecture qui échoue alors
++% que le libellé existe, est une exception (requetes_iconclass:compiler/3 : detecteur_en_erreur(c1, E), compilation partielle)
+ segments_de_l_autre(N, L, Autre) :-
+     autre(L, L2),
+-    (   catch(segments_bruts(N, L2, Ss2), _, fail) -> Autre = segments(Ss2) ; Autre = absente ).
++    (   \+ libelles_lus:partie(N, L2, 1, _, _, _, _) -> Autre = absente
++    ;   segments_bruts(N, L2, Ss2) -> Autre = segments(Ss2)
++    ;   throw(error(echec_de_lecture(segments_bruts(N, L2)), context(fidelite:segments_de_l_autre/3, 'le libellé existe mais sa lecture échoue')))
++    ).
+ 
+ % --- C1 --------------------------------------------------------------------------------------------------------------------
+ 
+@@ -184,12 +238,15 @@ terme_du_segment(S, T) :-
+     findall(W, ( member(mot(_, F, _, _, _, _, _, _, _), S), downcase_atom(F, W) ), Ws), atomic_list_concat(Ws, ' ', T).
+ 
+ union_reconnue(N, L, Ss) :-
++    \+ ellipse(Ss),                                                                                % R3
++    \+ preposition_en_tete_brute(N, L),                                                            % R3 (§ 6.3) : sur les segments bruts
+     \+ ( member(S, Ss), member(M, S), contre_mot(M) ),                                              % (a)
+     noms_propres(Ss, Noms),                                                                        % (b)
+     segments_de_l_autre(N, L, Autre),                                                              % (c)
+     (   Autre = absente -> true
+     ;   Autre = segments(Ss2), segments_bruts(N, L, Ss1), length(Ss1, K), length(Ss2, K),
+-        \+ ( member(S2, Ss2), member(M2, S2), contre_mot(M2) )
++        \+ ( member(S2, Ss2), member(M2, S2), contre_mot(M2) ),
++        autre(L, L2), \+ paire_lexicalisee(L2, Ss2)                                                % R4 : (e) dans l'autre langue
+     ),
+     \+ paire_lexicalisee(L, Ss),                                                                   % (e)
+     (   Noms == oui -> tetes_proches(L, Ss)                                                         % (d1) seul
+@@ -198,6 +255,25 @@ union_reconnue(N, L, Ss) :-
+     ;   mots_cles_separes(N, L, Ss)                                                                % (d2)
+     ), !.
+ 
++% R3 (§ 6.3) : la préposition en tête d'un segment se cherche sur les segments BRUTS (coupés aux seuls séparateurs, avant toute jointure par
++% joindre_sans_nom/2) : « réunion de soldats et/ou d'officiers » coupe en [réunion de soldats], [/], [d' officiers], et la jointure du
++% segment sans nom « / » au suivant cache la préposition. Sans libellé de cette langue, il n'y a rien à chercher ; un libellé qui existe mais
++% dont la lecture échoue est une exception (R5), non un repli.
++preposition_en_tete_brute(N, L) :-
++    libelles_lus:partie(N, L, 1, _, _, _, _),
++    (   segments_bruts(N, L, Raw) -> true
++    ;   throw(error(echec_de_lecture(segments_bruts(N, L)), context(fidelite:preposition_en_tete_brute/2, 'le libellé existe mais sa lecture échoue')))
++    ),
++    member([mot(_, _, _, 'ADP', _, _, _, _, _)|_], Raw), !.
++
++% R3 : une ellipse. Un segment qui commence par une préposition (« de villages »), ou un complément introduit par of, de, du, des,
++% d' dans certains segments mais pas dans tous (le complément partagé est élidé dans les autres)
++ellipse(Ss) :-
++    (   member([mot(_, _, _, 'ADP', _, _, _, _, _)|_], Ss)
++    ;   member(S1, Ss), a_complement_de(S1), member(S2, Ss), \+ a_complement_de(S2)
++    ), !.
++a_complement_de(S) :- member(mot(_, F, _, _, _, _, _, _, _), S), downcase_atom(F, W), prep_admise(W), !.
++
+ % (b) non : aucun nom propre ; oui : tous les segments ne sont que des noms propres ; échec sinon
+ noms_propres(Ss, Noms) :-
+     (   \+ ( member(S, Ss), member(M, S), nom_propre(M) ) -> Noms = non
+@@ -212,12 +288,22 @@ contexte_coupe(L, Ws0, Ss) :-
+     append(Av, [mot(_, ':', _, _, _, _, _, _, _)|D0], Ws0), \+ memberchk(mot(_, ':', _, _, _, _, _, _, _), D0), !,
+     include(mot_plein, Av, Pleins), Pleins \== [],
+     definitions:segments(Av, CSs),
+-    findall(Sens, ( member(CS, CSs), formes_de_tete(L, CS, Fs), sens_des_formes(L, Fs, Sens), Sens \== [] ), Contextes),
++    % C13 : seule une tête sans modificateur justifie l'abandon du contexte
++    findall(Sens, ( member(CS, CSs), tete_sans_modificateur(L, CS),
++                    formes_de_tete(L, CS, Fs), sens_des_formes(L, Fs, Sens), Sens \== [] ), Contextes),
+     \+ (   Ss \== [],
+            forall(member(S, Ss),
+                   (   formes_de_tete(L, S, Fs), sens_des_formes(L, Fs, Sd), Sd \== [],
+                       member(Sc, Contextes), member(A, Sc), member(B, Sd), compilation:sous_sens(B, A) ))).
+ 
++% C13 : la tête du segment n'a aucun modificateur : adjectif (un nom propre n'en est pas un), adverbe, numéral (NUM ou nombre en lettres),
++% complément prépositionnel (une préposition dans le segment)
++tete_sans_modificateur(L, CS) :-
++    definitions:tete_segment(L, CS, T, _, _),
++    \+ ( member(M, CS), M \== T, modificateur(M) ).
++modificateur(mot(_, _, _, C, _, _, _, _, _)) :- memberchk(C, ['ADJ', 'ADV', 'NUM', 'ADP']), !.
++modificateur(mot(_, F, _, _, _, _, _, _, _)) :- downcase_atom(F, W), compilation:nombre_de(W, _), !.
++
+ % --- C6 --------------------------------------------------------------------------------------------------------------------
+ 
+ marques_non_representees(N, L, Rs) :-
+@@ -255,6 +341,133 @@ reference_textuelle(N, L) :-
+         ;   member(facultatif(C), Ms), re_match("^[0-9]+(?:[-:,.][0-9]+)*$", C) )
+     ), !.
+ 
++% --- C10 ------------------------------------------------------------------------------------------------------------------
++
++% possessifs_non_lies(+N, +L, +Suffisante, -Mots) : les déterminants possessifs du libellé (partie propre et parties de gabarit) dont
++% le nom possédé n'est lié par aucun atome relation ou role de la suffisante à la variable de son possesseur (§ 6.1, § 6.3 : voir
++% lie_directement/3 et possesseurs/6 ; Mots : triés, sans doublon ; [] si aucun). La variable du nom possédé est celle des atomes type,
++% evenement, nom de la suffisante qui portent ce nom (lemme, forme, singulier) ; sans atome, le nom n'a pas de variable : il n'est pas lié.
++possessifs_non_lies(N, L, F, Ws) :-
++    libelles_iconclass:morphologie_exigee,                                  % R5 (§ 6.3) : sans morphologie, l'exception du § 6.1
++    requetes:atomes(F, As0), findall(A, member(_-A, As0), As),
++    findall(W, ( partie_lue(N, L, Ph), member(phrase(Ms), Ph), member(M, Ms), possessif(M, W),
++                 \+ nom_possede_lie(L, Ms, M, As) ), Ws0),
++    sort(Ws0, Ws).
++
++% les parties du libellé que la compilation lit : la partie propre et les parties de gabarit (aspects)
++partie_lue(N, L, Ph) :-
++    libelles_lus:partie(N, L, R, O, Net, _, Ph),
++    (   R == 1 -> true ; O == gabarit, \+ definitions:lettres_doublees(Net) ).
++
++% un déterminant possessif : le trait Poss=Yes ; ou l'un des mots de la liste, employé comme déterminant (his, her, its, their, son,
++% sa, ses, leur, leurs : « her » objet, « son » nom ou « leur » pronom n'en sont pas)
++possessif(mot(_, F, _, _, Fs, _, Dep, _, _), W) :-
++    downcase_atom(F, W),
++    (   memberchk('Poss'='Yes', Fs)
++    ;   memberchk(W, [his, her, its, their, son, sa, ses, leur, leurs]), memberchk(Dep, [det, 'det:poss', 'nmod:poss'])
++    ), !.
++
++nom_possede_lie(L, Ms, M, As) :-
++    arg(6, M, Hid), Hid > 0, member(Mh, Ms), arg(1, Mh, Hid),
++    findall(E, ( formes_du_mot(L, Mh, Fs), member(A, As), porte_le_nom(A, Fs, E) ), Es0), sort(Es0, Es), Es \== [],
++    possesseurs(L, Ms, Mh, As, Es, Ps),
++    member(E, Es), member(P, Ps), E \== P, lie_directement(As, E, P), !.
++
++formes_du_mot(L, Mh, Fs) :-
++    Mh = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Fm),
++    findall(X, ( definitions:lemme(L, Mh, W), ( X = W ; singulier(L, W, X) ) ), Xs),
++    sort([Fm|Xs], Fs).
++singulier(en, W, S) :- ( atom_concat(R, ies, W), atom_concat(R, y, S) ; atom_concat(S, es, W) ; atom_concat(S, s, W) ).
++singulier(fr, W, S) :- ( atom_concat(R, aux, W), atom_concat(R, al, S) ; atom_concat(S, s, W) ; atom_concat(S, x, W) ), S \== ''.
++
++porte_le_nom(type(E, T), Fs, E) :- atom(T), mots_du_terme(T, Ws), member(F, Fs), memberchk(F, Ws), !.
++porte_le_nom(evenement(E, T), Fs, E) :- atom(T), mots_du_terme(T, Ws), member(F, Fs), memberchk(F, Ws), !.
++porte_le_nom(nom(E, Ks), Fs, E) :- member(K, Ks), mots_du_terme(K, Ws), member(F, Fs), noms_propres:normaliser_nom(F, Fu), memberchk(Fu, Ws), !.
++mots_du_terme(X, Ms) :- split_string(X, " -'’", " -'’", Ps), exclude(==(""), Ps, Ps1), maplist(atom_string, Ms, Ps1).
++
++% § 6.1 et § 6.3 : le possédé est LIÉ seulement si un atome relation ou role relie SA variable à celle de son POSSESSEUR. Un meme
++% (apposition : « Eriphyle, his mother ») ne lie pas ; un role qui rattache le possédé à l'événement (« tuer son père » : role(e,
++% patient, père)) non plus, ni une relation qui ne va pas au possesseur (« les idoles de son père » : le père n'est lié qu'aux idoles).
++%
++% Le possesseur (§ 6.3) est l'agent ou le sujet de la proposition du possessif : la proposition est celle du verbe le plus proche au-dessus
++% du nom possédé dans l'arbre de dépendances ; son sujet est son mot nsubj, nsubj:pass ou csubj (autre que le nom possédé), son agent est
++% l'argument role(E, agent, X) de l'événement que porte ce verbe. Si cela ne désigne aucune variable autre que celles du possédé (pas de
++% verbe, pas de sujet, sujet pronominal sans atome), le possesseur est la tête nominale de la racine du libellé (le mot racine s'il est
++% un nom ou un nom propre, autre que le possédé) ; sinon il n'est pas déterminé et le possessif n'est pas lié. Aucune fermeture par meme :
++% la variable du possesseur est celle des atomes qui portent son nom (même règle que pour le possédé).
++possesseurs(L, Ms, Mh, As, Es, Ps) :-
++    (   verbe_de_la_proposition(Ms, Mh, V)
++    ->  findall(P, ( sujet_de(Ms, V, Mh, S), formes_du_mot(L, S, Fs), member(A, As), porte_le_nom(A, Fs, P) ), Ps1),
++        formes_du_mot(L, V, Fv),
++        findall(X, ( member(A, As), A = evenement(_, _), porte_le_nom(A, Fv, E0),
++                     member(role(E1, agent, X), As), E1 == E0 ), Ps2),
++        append(Ps1, Ps2, Ps3)
++    ;   Ps3 = []
++    ),
++    findall(P, ( member(P, Ps3), \+ memberchk_eq(P, Es) ), Ps4),
++    (   Ps4 \== [] -> sort(Ps4, Ps)
++    ;   racine_nominale(Ms, Mh, R)
++    ->  findall(P, ( formes_du_mot(L, R, Fr), member(A, As), porte_le_nom(A, Fr, P), \+ memberchk_eq(P, Es) ), Ps5), sort(Ps5, Ps)
++    ;   Ps = []
++    ).
++
++memberchk_eq(X, [Y|Ys]) :- ( X == Y -> true ; memberchk_eq(X, Ys) ).    % (échoue sur la liste vide)
++
++% le verbe le plus proche au-dessus d'un mot (au plus 50 niveaux : les arbres sont acycliques, la borne protège d'une donnée mal formée)
++verbe_de_la_proposition(Ms, M, V) :- verbe_au_dessus(Ms, M, V, 0).
++verbe_au_dessus(Ms, M, V, D) :-
++    D < 50, arg(6, M, H), H > 0, member(P, Ms), arg(1, P, H), !,
++    (   arg(4, P, 'VERB') -> V = P ; D1 is D + 1, verbe_au_dessus(Ms, P, V, D1) ).
++
++sujet_de(Ms, V, Mh, S) :-
++    arg(1, V, Vid), member(S, Ms), S \== Mh, arg(6, S, Vid), arg(7, S, D), memberchk(D, [nsubj, 'nsubj:pass', csubj, 'csubj:pass']).
++
++racine_nominale(Ms, Mh, R) :-
++    member(R, Ms), R \== Mh, arg(7, R, root), arg(4, R, C), memberchk(C, ['NOUN', 'PROPN']), !.
++
++lie_directement(As, E, P) :-
++    member(A, As), ( A = relation(X, _, Y) ; A = role(X, _, Y) ),
++    ( X == E, Y == P ; X == P, Y == E ), !.
++
++% --- C11 -------------------------------------------------------------------------------------------------------------------
++
++% groupe_lu_comme_union(+N, +L, +Type, +Suffisante) : branches individu et récit ; la suffisante est une union de noms (un ou de nom,
++% ou un nom à plusieurs clés) et le groupe est désigné, soit (§ 6.3) par la clé de subdivision de la notation, qui nomme le groupe par
++% une coordination de noms (« & », AND, ET comme mots entiers : 11H(JOHN & PAUL), 11H(CRISPIN & CRISPINIAN) ; ANDREW, AMAND ne sont
++% pas des coordinations), soit par le libellé, qui le désigne par un numéral (NUM, ou un nombre dit en lettres) ou par together,
++% ensemble, all, tous, toutes. (Le pluriel du nom de la subdivision n'est pas reconnu : voir l'en-tête.)
++groupe_lu_comme_union(N, L, Type, F) :-
++    memberchk(Type, [individu, recit]),
++    union_de_noms(F),
++    (   cle_de_subdivision_coordonnee(N) -> true
++    ;   libelles_lus:partie(N, L, 1, _, _, _, Ph), member(phrase(Ms), Ph), member(M, Ms), designe_le_groupe(M)
++    ), !.
++
++% une clé de subdivision (entre parenthèses dans la notation) qui contient « & », AND ou ET comme mot entier
++cle_de_subdivision_coordonnee(N) :-
++    atomic_list_concat([_|Ps], '(', N), member(P, Ps),
++    (   sub_atom(P, B, _, _, ')') -> sub_atom(P, 0, B, _, K) ; K = P ),
++    atomic_list_concat(Ws, ' ', K), member(W, Ws), memberchk(W, ['&', 'AND', 'ET']), !.
++
++union_de_noms(F) :-
++    (   union_de_noms_(F) ; F = et(Fs), member(X, Fs), union_de_noms_(X) ), !.
++union_de_noms_(nom(_, [_, _|_])).
++union_de_noms_(ou(Fs)) :- Fs = [_, _|_], forall(member(X, Fs), X = nom(_, _)).
++
++designe_le_groupe(mot(_, F, _, C, _, _, _, _, _)) :-
++    downcase_atom(F, W),
++    (   C == 'NUM' ; compilation:nombre_de(W, _) ; memberchk(W, [together, ensemble, all, tous, toutes]) ), !.
++
++% --- C12 -------------------------------------------------------------------------------------------------------------------
++
++% mot_restrictif(+L, +Mot) : les mots restrictifs que C2 ne tient plus pour de classe fermée (ils doivent être couverts). En français,
++% « un » et « une » n'en sont que si l'étiqueteur les range en NUM (l'article, DET, n'est pas visé) ; en anglais « one » l'est toujours.
++mot_restrictif(L, mot(_, F, _, C, _, _, _, _, _)) :-
++    downcase_atom(F, W),
++    (   L == en -> memberchk(W, [only, both, alone, sole, solely, single, one, two])
++    ;   L == fr -> ( memberchk(W, [seul, seule, seuls, seules, seulement, uniquement, deux]) ; memberchk(W, [un, une]), C == 'NUM' )
++    ), !.
++
+ % --- C8, C9 : sur l'ensemble des compilations -----------------------------------------------------------------------------
+ 
+ % canon_requete(+F, -Cle) : la formule à un renommage des variables et à l'ordre des conjoints/disjoints près
+@@ -294,9 +507,11 @@ non_synonymes(N1, N2, L) :-
+     (   mots_du_libelle(N1, L, W1), mots_du_libelle(N2, L, W2) -> W1 \== W2 ; true ).
+ 
+ % corriger_voisinage(+Compilations0, -Compilations) : C8 et C9 sur la liste de compilation/8. Les deux se décident sur l'état
+-% de l'ensemble avant C8 et C9 (l'ordre des deux est sans effet) ; seules les compilations compilee changent.
++% de l'ensemble avant C8 et C9 (l'ordre des deux est sans effet) ; une compilee devient partielle, une partielle reçoit la raison en plus.
+ corriger_voisinage(Cs0, Cs) :-
+-    findall((N-L)-F, member(compilation(N, L, _, requete(_, F), _, compilee, _, _), Cs0), Pleines0),
++    % § 6.2 : C8 et C9 sont monotones : toute compilation qui a une suffisante (compilee ou partielle) y prend part ; non_prise_en_charge
++    % (aucune suffisante) et invalide n'y prennent pas part
++    findall((N-L)-F, ( member(compilation(N, L, _, requete(_, F), _, St, _, _), Cs0), memberchk(St, [compilee, partielle]) ), Pleines0),
+     sort(1, @=<, Pleines0, Pleines1), remove_dups_cle(Pleines1, Pleines),       % l'index a des lignes en double (même N, même langue)
+     list_to_assoc(Pleines, Assoc),
+     % C9
+@@ -318,8 +533,9 @@ remove_dups_cle([K-V|T], [K-V|R]) :- drop_cle(K, T, T1), remove_dups_cle(T1, R).
+ drop_cle(K, [K1-_|T], R) :- K1 == K, !, drop_cle(K, T, R).
+ drop_cle(_, T, T).
+ 
+-appliquer(AjA, compilation(N, L, T, S, Ne, compilee, Rs, Fa), C) :-
++appliquer(AjA, compilation(N, L, T, S, Ne, St, Rs, Fa), C) :-
++    memberchk(St, [compilee, partielle]),
+     get_assoc(N-L, AjA, Rajoutes), !,
+-    sort(Rajoutes, Rs1), append(Rs, Rs1, Rs2),
+-    C = compilation(N, L, T, S, Ne, partielle, Rs2, Fa).
++    sort(Rajoutes, Rs1), findall(R, ( member(R, Rs1), \+ memberchk(R, Rs) ), Rs2), append(Rs, Rs2, Rs3),
++    C = compilation(N, L, T, S, Ne, partielle, Rs3, Fa).
+ appliquer(_, C, C).
+diff --git a/oedipamaas/socle/libelles_iconclass.pl b/oedipamaas/socle/libelles_iconclass.pl
+index 17abb07..bf99998 100644
+--- a/oedipamaas/socle/libelles_iconclass.pl
++++ b/oedipamaas/socle/libelles_iconclass.pl
+@@ -138,22 +138,32 @@ nom(mot(_, F, _, C, _, _, _, _, _)) :-
+     once(wordnet:s(_, _, W, n, _, _)).
+ 
+ % un verbe : rangé en verbe par l'étiqueteur, ou rangé en classe fermée alors que le mot n'en est pas (erreur de
+-% l'étiqueteur) et que la morphologie de WordNet en fait une forme verbale fléchie
++% l'étiqueteur) et que la morphologie de WordNet en fait une forme verbale fléchie. La morphologie est EXIGÉE (R5, chantier A) :
++% un mot sans lemme verbal fait échouer le prédicat (ce n'est pas un verbe), mais une morphologie absente ou en erreur lève une
++% exception (aucun repli silencieux ; requetes_iconclass:compiler/3 la contrôle avant toute lecture)
+ verbe(mot(_, _, _, 'VERB', _, _, _, _, _)) :- !.
+ verbe(mot(_, F, _, C, _, _, _, _, _)) :-
+     memberchk(C, ['ADP', 'DET', 'SCONJ', 'CCONJ', 'PRON', 'PART']), downcase_atom(F, W), \+ sujets:ferme(en, W),
+-    catch(morphologie:lemmes(W, v, Ls), _, fail), member(L, Ls), L \== W.
++    morphologie_exigee,
++    morphologie:lemmes(W, v, Ls), member(L, Ls), L \== W.
++
++% R5 (§ 6.3) : la morphologie est exigée chargée ET indexée ; sinon l'exception documentée du § 6.1 (la même que celle de
++% requetes_iconclass:compiler/3, qui la contrôle avant toute lecture ; fidelite:possessifs_non_lies/4 et les lectures ci-dessous la
++% lèvent aussi quand on les appelle hors de compiler/3). Toute autre erreur se propage : aucun repli silencieux.
++morphologie_exigee :- sujets:morphologie_exigee.    % la garde est définie dans sujets.pl (module le plus bas)
+ 
+ % le gabarit d'une notation à nom parle de personnes : la tête de son libellé (le dernier mot avant « of », « with »,
+ % une parenthèse ou une ponctuation : la tête d'un groupe nominal anglais précède ses compléments) a pour sens
+ % dominant une personne (« male saints », « historical person » ; pas « attributes of Cupid »)
+ % (chaque partie séparée par « ~ » compte : « representations ~ gods, demi-gods, heroes etc. (with NAME) »)
++% La morphologie est exigée (R5) : un mot sans lemme nominal garde sa forme, mais une morphologie absente lève une exception.
+ gabarit_de_personnes(N) :-
+     gabarit_ou_soi(N, G), iconclass:libelle(G, en, T0),
+     atomic_list_concat(Qs, ' ~ ', T0), member(T, Qs),
+     atom_string(T, St), re_replace("(,|;|:|\\(| of | with | from | in | on | at | by | for | - ).*$", "", St, Tete),
+     split_string(Tete, " ", " ", Ms), exclude(==(""), Ms, Ms1), last(Ms1, M0), atom_string(M1, M0), downcase_atom(M1, W),
+-    ( catch(morphologie:lemmes(W, n, [L|_]), _, fail) -> true ; L = W ),
++    morphologie_exigee,
++    ( morphologie:lemmes(W, n, [L|_]) -> true ; L = W ),
+     sens_dominant(L, S),
+     ( wordnet:lexfile(S, 'noun.person') -> true ; sous_personne(S) ), !.   % « person » est dans noun.Tops
+ 
+diff --git a/oedipamaas/socle/requetes_iconclass.pl b/oedipamaas/socle/requetes_iconclass.pl
+index 25773a6..d30335a 100644
+--- a/oedipamaas/socle/requetes_iconclass.pl
++++ b/oedipamaas/socle/requetes_iconclass.pl
+@@ -30,6 +30,19 @@
+     plusieurs compilations : fidelite:corriger_voisinage/2 (outils/requetes/compiler_tout.pl), ou compiler_avec_voisins/3. Les
+     raisons nouvelles ne s'ajoutent qu'à une compilation qui serait compilee : toute autre compilation est inchangée.
+ 
++    Corrections après la revue ciblée (R1 à R5, C10 à C13 ; docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6), qui ne font de même que
++    retirer : R1 (titre cité en tête), R2 (mot à trait d'union), C12 (mots restrictifs à couvrir) précisent C2 ; R3 (ellipse), R4
++    (l'autre langue) précisent C1 ; C13 précise C5 (contexte_coupe) ; C10 (possessif_non_lie(Mot)) et C11
++    (groupe_lu_comme_union) sont des raisons nouvelles (fidelite.pl).
++
++    R5 -- aucun repli silencieux. compiler/3 EXIGE la morphologie : si elle n'est pas chargée et indexée (oedipamaas:charger_base/1 ;
++    morphologie:indexer/0), il lève l'exception
++        error(existence_error(ressource, morphologie), context(compiler/3, Message))
++    avant toute lecture. compiler_avec_voisins/3 a la même garde et compile toujours la notation demandée (§ 6.3 : jamais d'échec
++    silencieux). Les catch(morphologie:..., _, fail) de definitions.pl et de sujets.pl ne sont PAS retirés (§ 6.3, point R5 : escaladé,
++    deux fichiers de test dépendent de l'échec silencieux). Un détecteur qui échoue ou lève une exception rend la compilation partielle (detecteur_en_echec(Nom),
++    detecteur_en_erreur(Nom, Exception)) ; l'absence du libellé de l'autre langue (« absente ») se distingue d'une erreur.
++
+     Une requête est partielle si son graphe n'est pas connexe (deux entités du libellé sans lien lu : « market
+     cross » lu comme deux choses) ou si un mot plein du libellé n'y a pas d'atome. Elle ne peut alors pas établir.
+ 
+@@ -41,7 +54,7 @@
+     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
+     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
+ */
+-:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3 ]).
++:- module(requetes_iconclass, [ compiler/3, compiler_avec_voisins/3, controler_morphologie/0 ]).
+ :- encoding(utf8).
+ :- use_module(library(lists)).
+ :- use_module(library(apply)).
+@@ -50,12 +63,14 @@
+ :- use_module(requetes).
+ :- use_module(analyse_corrigee, []).
+ :- use_module(definitions, []).
++:- use_module(libelles_iconclass, []).
+ :- use_module(interpretation, []).
+ :- use_module(raisonnement, []).
+ :- use_module(arbre).
+ :- use_module(fidelite, []).
+ 
+ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
++    controler_morphologie,                                  % R5 : pas de lecture sans morphologie
+     ( definitions:type_libelle(N, Type0) -> true ; Type0 = inconnu ),
+     b_setval(definitions_langue, L),
+     (   pas_pris_en_charge(N, Type0, R)
+@@ -71,7 +86,7 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+             ;   member(R, Rs0), memberchk(R, [construction_negative(_), construction_modale(_)])
+             ->  Statut = non_prise_en_charge, Raisons = Rs0, Suff = S0, Nec = N0
+             ;   exclude(analyse_corrigee:note, Rs0, [])                     % compilee jusqu'ici : les corrections conservatrices
+-            ->  corrections_conservatrices(N, L, Nv0, Nv),
++            ->  corrections_conservatrices(N, L, Type, F, Nv0, Nv),
+                 (   memberchk(nouvelle(reference_textuelle), Nv)                % C7 : non prise en charge, jamais une requête
+                 ->  Statut = non_prise_en_charge, Raisons = [reference_textuelle], Suff = aucune, Nec = aucune
+                 ;   Nv == [] -> Statut = compilee, Raisons = Rs0, Suff = S0, Nec = N0
+@@ -85,13 +100,21 @@ compiler(N, L, compilation(N, L, Type, Suff, Nec, Statut, Raisons, Famille)) :-
+     ;   Type = Type0, Suff = aucune, Nec = aucune, Statut = invalide, Raisons = [echec], Famille = Type0-aucune
+     ).
+ 
+-% les raisons des corrections conservatrices C6 et C7 (celles de C1 à C5 viennent de compiler_/7), pour une compilation qui
++% R5 : la morphologie (lemmes de WordNet, morphologie.pl) est exigée. Chargée par oedipamaas:charger_base/1 ; sans elle (module
++% absent, ou index vide) les lectures de libelles_iconclass.pl et de definitions.pl ne verraient aucune forme fléchie : on lève
++% l'exception documentée au lieu de compiler de travers.
++controler_morphologie :- libelles_iconclass:morphologie_exigee.        % une seule définition de la garde (§ 6.1, § 6.3)
++
++% les raisons des corrections conservatrices C6, C7, C10 et C11 (celles de C1 à C5 viennent de compiler_/7), pour une compilation qui
+ % serait compilee : un détecteur qui échoue ou lève une exception ne se tait pas, il rend la compilation partielle
+-corrections_conservatrices(N, L, Nv0, Nv) :-
++corrections_conservatrices(N, L, Type, F, Nv0, Nv) :-
+     detecter(c6, fidelite:marques_non_representees(N, L, Rs6), Rs6, Nv6),
+     detecter(c7, ( fidelite:reference_textuelle(N, L) -> Rs7 = [reference_textuelle] ; Rs7 = [] ), Rs7, Nv7),
++    detecter(c10, ( fidelite:possessifs_non_lies(N, L, F, Ws10), findall(possessif_non_lie(W), member(W, Ws10), Rs10) ), Rs10, Nv10),
++    detecter(c11, ( fidelite:groupe_lu_comme_union(N, L, Type, F) -> Rs11 = [groupe_lu_comme_union] ; Rs11 = [] ), Rs11, Nv11),
+     findall(nouvelle(R), member(R, Nv7), Nv7n), findall(nouvelle(R), member(R, Nv6), Nv6n),
+-    append([Nv0, Nv6n, Nv7n], Nv).
++    findall(nouvelle(R), member(R, Nv10), Nv10n), findall(nouvelle(R), member(R, Nv11), Nv11n),
++    append([Nv0, Nv6n, Nv7n, Nv10n, Nv11n], Nv).
+ 
+ % detecter(+Nom, :But, ?Raisons, -Liste) : Liste = Raisons si But réussit ; une exception donne detecteur_en_erreur(Nom, E)
+ detecter(Nom, But, Rs, Liste) :-
+@@ -186,12 +209,19 @@ compiler_(N, L, classe, classe, F, Fn, Rs) :- !,
+ 
+ % compiler_avec_voisins(+N, +L, -Compilation) : compiler/3, puis C8 (collision de sœurs) et C9 (divergence des deux langues), qui
+ % demandent les compilations des sœurs et de l'autre langue (fidelite:corriger_voisinage/2, comme outils/requetes/compiler_tout.pl)
++% R5 (§ 6.3) : la même garde que compiler/3, et aucun échec silencieux : la notation demandée est toujours compilée par compiler/3
++% (une notation sans libellé dans cette langue y a le statut qu'elle y reçoit : invalide, non_prise_en_charge), même si elle n'a pas de partie lue.
+ compiler_avec_voisins(N, L, C) :-
++    controler_morphologie,
++    must_be(oneof([en, fr]), L),
+     (   once(arbre:parent(N, P)) -> arbre:enfants(P, Es0) ; Es0 = [] ),
+     sort([N|Es0], Es),
+-    findall(C0, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _), compiler(M, Lg, C0) ), Cs0),
++    findall(M-Lg, ( member(M, Es), member(Lg, [en, fr]), libelles_lus:partie(M, Lg, 1, _, _, _, _) ), Ps0),
++    sort([N-L|Ps0], Ps),
++    findall(C0, ( member(M-Lg, Ps), compiler(M, Lg, C0) ), Cs0),
+     fidelite:corriger_voisinage(Cs0, Cs),
+-    member(C, Cs), C = compilation(N, L, _, _, _, _, _, _), !.
++    (   member(C, Cs), C = compilation(N, L, _, _, _, _, _, _) -> true
++    ;   throw(error(existence_error(compilation, N-L), context(compiler_avec_voisins/3, 'la compilation demandée manque'))) ).
+ 
+ partie(N, L, Net, Ph) :- libelles_lus:partie(N, L, 1, _, Net, _, Ph0), !, analyse_corrigee(L, Net, Ph0, Ph).
+ 
+@@ -396,8 +426,9 @@ couverture_etendue(L, Ph, PhTitre, Cs, Mode, Rs) :-
+     findall(nouvelle(non_couvert(W)),
+             ( member(phrase(Ms), Ph), ids_d_exemples(Ms, Exs),
+               member(M, Ms), M = mot(I, F, _, C, _, _, _, _, _),
+-              ( Mode == tous -> true ; \+ memberchk(C, ['NOUN', 'VERB', 'ADJ']) ),
+-              definitions:alphabetique(F), \+ definitions:mot_ferme(F), \+ metalangage_mot(F), \+ definitions:titre(F),
++              ( Mode == tous -> true ; fidelite:mot_restrictif(L, M) ; \+ memberchk(C, ['NOUN', 'VERB', 'ADJ']) ),
++              definitions:alphabetique(F), ( fidelite:mot_restrictif(L, M) ; \+ definitions:mot_ferme(F) ),      % C12
++              \+ metalangage_mot(F), \+ definitions:titre(F),
+               \+ memberchk(I, Exs), \+ memberchk(I, Tit),
+               definitions:lemme(L, M, W), \+ couvert_etendu(L, Ph, Cs, M, W) ), Rs0),
+     sort(Rs0, Rs).
+@@ -406,18 +437,35 @@ couvert_etendu(L, Ph, Cs, M, W) :-
+     ;   M = mot(_, F, _, _, _, _, _, _, _), downcase_atom(F, Wf), couvert(Cs, Wf)
+     ;   M = mot(_, F, _, _, _, _, _, _, _), raisonnement:normaliser_nom(F, Fu),                % un nom normalisé (sans accents)
+         member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Fu, Mt)
+-    ;   mots_du_terme(W, Ps0), Ps0 = [_, _|_],                                          % un mot à trait d'union (« Christ-child »)
++    ;   sub_atom(W, _, _, _, '-'), mots_du_terme(W, Ps0), Ps0 = [_, _|_],               % un mot à trait d'union (« Christ-child »)
++        un_atome_couvre_toutes(Cs, Ps0)                                                % R2 : un seul et même atome pour toutes ses parties
++    ;   \+ sub_atom(W, _, _, _, '-'), mots_du_terme(W, Ps0), Ps0 = [_, _|_],             % (une apostrophe : les parties, séparément)
+         forall(member(P, Ps0), ( couvert(Cs, P) ; raisonnement:normaliser_nom(P, Pu), member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt), memberchk(Pu, Mt) ))
+     ), !.
++% R2 : un atome (l'un des mots de son argument, ou l'un des mots d'un de ses noms, en majuscules ou sans accents) qui porte toutes les parties
++un_atome_couvre_toutes(Cs, Ps) :-
++    (   member(C, Cs), arg(_, C, X), atom(X), mots_du_terme(X, Ms), forall(member(P, Ps), memberchk(P, Ms))
++    ;   member(nom(_, Ks), Cs), member(K, Ks), mots_du_terme(K, Mt),
++        forall(member(P, Ps), ( upcase_atom(P, Pu0), memberchk(Pu0, Mt) ; raisonnement:normaliser_nom(P, Pu), memberchk(Pu, Mt) ))
++    ), !.
+ % un titre cité en tête du libellé (« 'Feiertagschristus', Christ with craftsman's tools ») : un second nom de la notion, entre
+-% guillemets et suivi d'une virgule, qui ouvre le libellé. Il nomme, il ne décrit pas : ses mots ne sont pas exigés (métalangage)
++% guillemets et suivi d'une virgule, qui ouvre le libellé. Il nomme, il ne décrit pas : ses mots ne sont pas exigés (métalangage).
++% R1 : il n'est du métalangage que s'il va d'un guillemet ouvrant au guillemet fermant SUIVANT (sans guillemet à l'intérieur), si une
++% virgule le suit et si le premier mot après la virgule n'est ni ADP, ni VERB, ni AUX, ni SCONJ, ni CCONJ (« 'De Civitate Dei', by
++% St. Augustine » : la suite décrit) ; sinon ses mots doivent être couverts. (Une virgule dans le titre n'est pas admise.)
+ ids_du_titre_cite(Ms, Ids) :-
+     (   Ms = [mot(_, Q, _, 'PUNCT', _, _, _, _, _)|Reste], memberchk(Q, ['\'', '"', '‘', '«']),
+-        append(Titre, [mot(_, Q2, _, 'PUNCT', _, _, _, _, _), mot(_, ',', _, _, _, _, _, _, _)|_], Reste),
+-        memberchk(Q2, ['\'', '"', '’', '»']), Titre \== [], \+ memberchk(mot(_, ',', _, _, _, _, _, _, _), Titre)
++        jusqu_au_guillemet(Reste, Titre, [mot(_, Q2, _, 'PUNCT', _, _, _, _, _), mot(_, ',', _, _, _, _, _, _, _)|Apres]),
++        memberchk(Q2, ['\'', '"', '’', '»']), Titre \== [], \+ memberchk(mot(_, ',', _, _, _, _, _, _, _), Titre),
++        \+ ( Apres = [mot(_, _, _, C1, _, _, _, _, _)|_], memberchk(C1, ['ADP', 'VERB', 'AUX', 'SCONJ', 'CCONJ']) )
+     ->  findall(I, member(mot(I, _, _, _, _, _, _, _, _), Titre), Ids)
+     ;   Ids = []
+     ).
++% les mots jusqu'au premier guillemet (aucun guillemet à l'intérieur)
++jusqu_au_guillemet([M|Ms], Titre, Reste) :-
++    (   M = mot(_, Q, _, 'PUNCT', _, _, _, _, _), memberchk(Q, ['\'', '"', '‘', '’', '«', '»']) -> Titre = [], Reste = [M|Ms]
++    ;   Titre = [M|T1], jusqu_au_guillemet(Ms, T1, Reste)
++    ).
+ ids_d_exemples(Ms, Ids) :-
+     definitions:segments(Ms, Ss),
+     findall(I, ( member(S, Ss), definitions:segment_exemple(S), member(mot(I, _, _, _, _, _, _, _, _), S) ), Ids).
+diff --git a/oedipamaas/socle/sujets.pl b/oedipamaas/socle/sujets.pl
+index 426bbec..5078887 100644
+--- a/oedipamaas/socle/sujets.pl
++++ b/oedipamaas/socle/sujets.pl
+@@ -51,6 +51,18 @@
+ 
+ notation_de_sujet(N) :- iconclass:n(N).
+ 
++% R5 (COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.3) : aucune lecture ne se replie en silence sur « pas de morphologie ». Elle est
++% exigée chargée ET indexée ; sinon l'exception documentée du § 6.1 est levée (la même pour toute notation, par compiler/3 en tête,
++% et par chacune des lectures ci-dessous si elles sont appelées hors de compiler/3). Toute autre erreur se propage.
++morphologie_exigee :-
++    (   current_module(morphologie), current_predicate(morphologie:forme_connue/2),
++        predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0
++    ->  true
++    ;   throw(error(existence_error(ressource, morphologie),
++                    context(compiler/3, 'la morphologie n\'est pas chargée et indexée (oedipamaas:charger_base/1)')))
++    ).
++tous_lemmes_exige(W, Ls) :- morphologie_exigee, morphologie:tous_lemmes(W, Ls).
++
+ % --- Langue : classes fermées et liens internes des noms --------------------------------------------------------------
+ 
+ ferme(en, W) :- memberchk(W, [the, a, an, this, that, these, those, his, her, its, their, our, your, my, some, any, all,
+@@ -208,7 +220,7 @@ non_vide(X) :- X \== [].
+ propre_en(F) :- wordnet:s(_, _, F, _, _, _), !.
+ propre_en(F) :-
+     downcase_atom(F, W), \+ wordnet:s(_, _, W, _, _, _),
+-    \+ ( catch(morphologie:tous_lemmes(W, Ls), _, fail), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
++    \+ ( tous_lemmes_exige(W, Ls), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
+ 
+ % le texte d'une suite : pris dans la partie lue, de son premier à son dernier mot
+ texte_de_suite(S, ctx(_, _, Texte, _), Nom) :-
+@@ -266,7 +278,7 @@ mot_plein(t(F, Le0, _, _, _, _, _), ctx(L, _, _, _), W) :-
+     atom_codes(W, Cs), forall(member(C, Cs), ( code_type(C, alpha), \+ code_type(C, digit(_)) ; C == 0'- )).
+ 
+ candidats_mot(en, Fm, Lm, Ws) :- !,
+-    (   catch(morphologie:tous_lemmes(Fm, Ls), _, fail), memberchk(Lm, Ls) -> Ws = [Lm]
++    (   tous_lemmes_exige(Fm, Ls), memberchk(Lm, Ls) -> Ws = [Lm]
+     ;   connus_de_wordnet(Fm, Ks), Ks \== [] -> Ws = Ks             % « midwives » → midwife (UDPipe : midwive)
+     ;   Fm == Lm -> Ws = [Lm]
+     ;   Ws = [Lm, Fm]
+@@ -277,7 +289,7 @@ candidats_mot(_, Fm, Lm, Ws) :-
+     ( Ws0 == [] -> Ws = [Lm] ; Ws = Ws0 ).
+ 
+ connus_de_wordnet(Fm, Ks) :-
+-    catch(morphologie:tous_lemmes(Fm, Ls), _, fail),
++    tous_lemmes_exige(Fm, Ls),
+     include([X]>>once(wordnet:s(_, _, X, _, _, _)), Ls, Ks).
+ 
+ :- dynamic lemme_vu/1, forme_vue/1.
+diff --git a/outils/requetes/compiler_tout.pl b/outils/requetes/compiler_tout.pl
+index b0b07ca..31ae68a 100644
+--- a/outils/requetes/compiler_tout.pl
++++ b/outils/requetes/compiler_tout.pl
+@@ -4,8 +4,9 @@
+     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
+     d'erreur.
+ 
+-    Les corrections conservatrices C1 à C7 sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui comparent plusieurs compilations,
+-    sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md.
++    Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
++    comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir
++    docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md. Sans morphologie la commande s'arrête (R5), elle ne produit pas d'index.
+ 
+     Écrit aussi BASE/requetes_index.code.empreinte : le sha256 de l'index, de chaque fichier source du dépôt que ce programme a chargé
+     et de chaque fichier de la base qu'il a lu (source_file/1, à la fin : socle/empreinte_code.pl). La commande refuse un index dont
+@@ -21,6 +22,7 @@ main :-
+     oedipamaas:charger_base(Base),
+     forall(member(F, ['/ressources.qlf', '/libelles_lus', '/definitions_index']), ( atom_concat(Base, F, C), load_files(C, []) )),
+     use_module(socle(requetes_iconclass)),
++    requetes_iconclass:controler_morphologie,                    % R5 : lève l'exception documentée si la morphologie manque
+     findall(N-L, ( distinct(N, libelles_lus:partie(N, _, 1, _, _, _, _)), member(L, [en, fr]),
+                    libelles_lus:partie(N, L, 1, _, _, _, _) ), Ps0),
+     ( Opt = [Lim0|_] -> atom_number(Lim0, Lim), length(Ps, Lim), append(Ps, _, Ps0) ; Ps = Ps0 ),

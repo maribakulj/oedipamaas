@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "93A111",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d28a2037.json",
+    "empreinte": "5391092cf81f090a76e13994a1a8056c12e27d399079cb4e717e34ccea9177ec"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d28a2037/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d28a2037/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:in des dieux vers l'air",
+      "valeur_Y": "relation lex:in de l'événement vers l'air",
+      "valeur_premiere": "relation lex:in des dieux vers l'air",
+      "decision": "relation lex:in de la figure (les dieux)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« banquets, feasts of the gods (in the air…) » : les dieux sont la figure que le lieu situe"
+        }
+      ],
+      "motif": "R-3 : la relation de lieu part de la figure ; elle ne part de l'événement que si le libellé ne dit pas la figure. Ici les dieux sont dits.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d28a2037.json",
+  "regles_creees": []
+}

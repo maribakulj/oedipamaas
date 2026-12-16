@@ -1,0 +1,147 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "57f69b37",
+  "notation": "98B(ALEXANDER THE GREAT)5133",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Alexander with Jaddus in the temple of Jerusalem",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ALEXANDER THE GREAT)5133 : un nom entre parenthèses suivi du suffixe 5133"
+    },
+    {
+     "source": "parent",
+     "citation": "« Alexander and Jaddus, the high priest of Jerusalem » : les mêmes figures",
+     "notation": "98B(ALEXANDER THE GREAT)513"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Alexander with Jaddus",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre deux figures (compagnon)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Alexandre et Jaddus » : coordination"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alexandre avec Jaddus, dans le temple de Jérusalem",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ALEXANDER THE GREAT",
+       "ALEXANDER"
+      ],
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Alexander"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JADDUS",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "Jaddus"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "with"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "temple"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "in"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JERUSALEM",
+      "id": "e7",
+      "marque": "non_distinctif",
+      "mots": "Jerusalem"
+     },
+     {
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:of",
+      "vers": "e7",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a),['ALEXANDER THE GREAT','ALEXANDER']), nom(v(j),['JADDUS']), relation(v(a),with,v(j)), distincts(v(a),v(j)), type(v(t),temple), relation(v(a),in,v(t)), nom(v(r),['JERUSALEM']), relation(v(t),of,v(r))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D3 : « with » entre deux figures sans verbe : compagnon, relation lex:with (3.6). Doute de portée : « in the temple » situe Alexandre (la figure), j'ai écrit la relation de lui seul ; Jaddus pourrait l'être aussi. L'autre langue coordonne (« et ») : une coprésence serait possible. Le parent nomme les deux (non distinctifs) ; la relation « with » et le temple distinguent."
+}

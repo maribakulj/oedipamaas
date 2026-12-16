@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "43C1144",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/ec9cac73.json",
+    "empreinte": "27c9af96aab62a37976b3136b5cd2f3b70975ab88b9c977fc0e16f9e96ece800"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/ec9cac73/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/ec9cac73/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "le chasseur, hérité du parent, agent de « blowing »",
+      "valeur_Y": "pas d'agent",
+      "valeur_premiere": "le chasseur hérité, agent",
+      "decision": "le chasseur hérité, agent (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« hunter »",
+          "notation": "43C114"
+        },
+        {
+          "source": "enfants",
+          "citation": "« blowing the hunting horn - CC - female hunter, huntress » : la qualification porte sur celui qui sonne, le chasseur",
+          "notation": "43CC1144"
+        }
+      ],
+      "motif": "Le 5.1 met dans Φ les référents que le libellé suppose sans les nommer : celui qui sonne, que le parent nomme. L'enfant à lettres doublées (4.10) qualifie ce chasseur : la lecture sans agent ne le rattache à rien.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Le marquage de l'agent diffère de ma lecture première (difference) : X le marque non distinctif ; ce point n'est pas relevé entre X et Y, et je garde la fiche X."
+  },
+  "fiche_adjugee": "adjugees/ec9cac73.json",
+  "regles_creees": []
+}

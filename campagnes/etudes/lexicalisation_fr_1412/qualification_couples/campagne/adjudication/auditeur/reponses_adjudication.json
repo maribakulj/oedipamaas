@@ -1,0 +1,717 @@
+[
+ {
+  "id": "6e6849d4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« ardeur » : passion (le sentiment) ; l'objet aimé se dit « passion », « amour ». Relation : cause et effet (l'objet suscite le sentiment). Doute.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "c690a0be",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« collège » : établissement secondaire (premier cycle en France ; tout le secondaire en Belgique) ; le high school, cas plus particulier, est le « lycée ». Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "d7103cc0",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« tourtereau » : jeune tourterelle, amoureux ; une colombe australienne n'en est ni cas particulier ni cas général (relation « cas plus général » de l'avis incohérente).",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "08c1e5b8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« greffier » : officier tenant les actes d'un tribunal ou d'une assemblée ; « personne chargée de registres » est plus général. Relation : cas plus général. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "a212dd47",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« câble » : cordage, fil, télégramme ; l'unité nautique (dixième de mille) se dit « encablure ». Doute : emploi ancien possible de « câble » seul.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "d0c1518a",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« point » n'est pas un infinitif ; c'est l'entrée du nom et de l'adverbe : pas de sens verbal. On ne lemmatise pas en « poindre ».",
+  "type": "forme_non_lemmatisee",
+  "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+ },
+ {
+  "id": "1341d832",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« accommodation » : adaptation (de l'œil ; d'un organisme au milieu, en biologie) ; l'acclimatation au climat est un cas plus particulier, dite « acclimatation ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "1f847803",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« puissance » : travail par unité de temps ; en mécanique, force motrice appliquée (levier) ; la force en général, plus générale, se dit « force ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "9daec0c8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« pétrin » (fam.) : situation embarrassante ; la glose (tout événement pénible, « heart trouble ») est plus générale. Relation : cas plus général. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "42a1faf8",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« légumes verts » est un pluriel ; l'entrée est « légume vert » et la précision 4 interdit de lemmatiser ; le sens existe au singulier.",
+  "type": "forme_non_lemmatisee",
+  "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+ },
+ {
+  "id": "80e12114",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« lab » (jargon) a ce sens ; « Lab » à majuscule n'est qu'un nom propre de structure : le sens ne vaut que pour une forme. Doute.",
+  "type": "double_casse",
+  "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+ },
+ {
+  "id": "5e70005b",
+  "reponse": "oui",
+  "justification": "« tenir » : faire rester dans une position ou un état (« tenir la porte ouverte ») ; la glose décide, non ses exemples. Doute.",
+  "type": "aucune",
+  "regle": "La glose décide, pas un exemple isolé (partie commune, « Que regarder ») ; un avis manque le sens « maintenir »."
+ },
+ {
+  "id": "918f8cd0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« piège » (fig.) : difficulté où l'on risque d'être pris ; l'obstacle de golf (« bunker ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "e356d751",
+  "reponse": "oui",
+  "justification": "« chevaucher » a un emploi sexuel familier attesté ; « le taureau chevauchait la vache » se comprend sans explication. Doute : « saillir » plus usuel.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "f8e4e203",
+  "reponse": "oui",
+  "justification": "« céréale » désigne aussi le grain comme aliment, même au singulier (« le riz, céréale la plus consommée ») ; le pluriel n'est pas requis.",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "83280c2a",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« drapeau » : étendard ; l'iris se dit « iris » ou « flambe » ; « flag » pour l'iris est anglais. L'avis oui ne cite aucun emploi.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "a0f0d0c1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« faible » : sans force ; médiocre (« devoir faible »). La glose (humble par la condition ou la qualité, « modeste ») est plus générale. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "e7ce33cc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« rade » (arg.) : bistrot populaire ; la boîte ou le bal minable est un cas particulier de débit de boissons. L'avis oui reconnaît que la danse manque. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "f4e6b904",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« étendre » : déployer, allonger, élargir ; broder un récit (« enjoliver ») ne prolonge ni un cas ni la même image : aucune relation de la liste.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "75beefaf",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« romani » minuscule : la langue ; le membre du peuple s'écrit avec majuscule (« Romani », plutôt « Rom »). Relation peuple-langue hors liste. Doute.",
+  "type": "test_de_la_casse",
+  "regle": "Précision 6 : autre_casse seulement si l'autre casse est un mot français portant le sens (journal)."
+ },
+ {
+  "id": "e6cdfde3",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« embargo » : interdiction d'échanges décrétée par une autorité ; le refus d'un groupe est le « boycott ». « Même effet » : relation hors liste.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "4b5e95de",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« exemple » : cas représentatif d'une classe (« bel exemple de gothique ») ; le spécimen naturel conservé en est un cas plus particulier, dit « spécimen ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "c2e45939",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« approfondir » : examiner plus à fond, développer ; fournir des détails (« détailler ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "216f03ac",
+  "reponse": "oui",
+  "justification": "« le militaire » (collectif, vieilli) : l'armée, les gens de guerre (« le militaire et le civil ») ; un sens vieilli attesté compte. Doute.",
+  "type": "aucune",
+  "regle": "Registres (partie commune) : un sens vieilli attesté compte ; un avis manque ce sens."
+ },
+ {
+  "id": "8a1ff62d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« enfant » : jeune être humain ; le petit de tout mammifère est plus général, dit « petit ». Relation : cas plus général.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "c20ef847",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Florence (Caroline du Sud) n'a qu'un nom propre étranger ; « Florence » en français désigne la ville italienne. Précision 5.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "319cac8e",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« purifier » : débarrasser des impuretés ; laver au savon et à l'eau en est un cas plus particulier, dit « laver ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "7447207e",
+  "reponse": "oui",
+  "justification": "« local » : lieu à usage déterminé ; « les locaux », « expulsés des locaux » rendent premises ; l'emploi surtout pluriel reste un sens de l'entrée. Doute.",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "e86f04ce",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« convoi » : navires ou véhicules faisant route ensemble ; l'unité tactique de bâtiments de guerre (« escadre ») n'en est ni cas particulier ni cas général.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "75159f98",
+  "reponse": "oui",
+  "justification": "« vert » (fig., surtout québécois) : qui manque d'expérience (« encore vert dans le métier ») ; sens régional attesté. Doute.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "6ce9b65c",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« angle » : point de vue (« sous cet angle ») ; « Angle » majuscule : le peuple germanique ; le sens ne vaut que pour une forme.",
+  "type": "double_casse",
+  "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+ },
+ {
+  "id": "3b9213cc",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« tâche » : travail à accomplir ; la situation difficile se dit « problème ». « Cause et effet » ne relie pas ces deux sens.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "bb318082",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« large » : étendu en largeur, ample ; « grand pour son poids » (« volumineux ») en est un cas plus particulier.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "def216c4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« merde » (fig.) : chose sans valeur ; le message sans valeur en est un cas plus particulier (« conneries », « foutaises »).",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "9811455b",
+  "reponse": "oui",
+  "justification": "« actualité », au pluriel : informations présentées à la télévision ou au cinéma, l'émission (« regarder les actualités ») ; sens de l'entrée au pluriel.",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "2b6bdd5c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« main » seul ne désigne pas le côté ; seule la locution « à main droite » le fait. Relation : propre (la main) et figuré (le côté).",
+  "type": "locution_ou_mot_seul",
+  "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+ },
+ {
+  "id": "f926b4d8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« inhiber » : freiner, empêcher de se manifester ; réprimer par la force ou l'autorité (« réprimer ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "0a916040",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« renseignement » : information donnée sur un point ; le contenu de toute communication (« teneur ») est plus général. Relation : cas plus général.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "f098860c",
+  "reponse": "oui",
+  "justification": "« won » est le nom même de l'unité monétaire nord-coréenne (comme de la sud-coréenne), pas un hyperonyme : « 5 000 wons » à Pyongyang.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "64a85e7a",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« av » n'est pas un mot : seulement l'abréviation « av. » ; les muscles se disent « abdominaux ». mot_absent passe avant autre_sens.",
+  "type": "aucune",
+  "regle": "Ordre des motifs (jugement 1) : mot_absent passe avant autre_sens."
+ },
+ {
+  "id": "8dc1e7da",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« puits » : cavité creusée pour atteindre l'eau ; cupule d'une microplaque ; la cavité ou le récipient à liquide en général est plus général. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "bfcb7bbb",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« histoire » : récit ; le compte rendu d'actualité (« sujet », « reportage ») en est un cas plus particulier.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "ebe295d3",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le nom scientifique s'écrit « Inachis io » ; la minuscule au genre est une faute, non une convention : le sens appartient à l'autre casse.",
+  "type": "forme_ecrite_avant_casse",
+  "regle": "La consigne ne tranche pas ; règle retenue : seule une casse correcte, même rare, porte le sens ; casse fautive : test de casse (journal)."
+ },
+ {
+  "id": "88e603a8",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« pride », emprunt attesté, désigne la marche des fiertés ; le sentiment de dignité se dit « fierté ». Doute entre autre_sens et mot_absent.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "fd87c49a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« enculé » : injure ; au propre, partenaire passif (cas plus particulier que la glose, tout pratiquant de la sodomie). Terme neutre : « sodomite ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "87a1f60b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« taux » : proportion, pourcentage ; la vitesse de progression se dit « rythme ». « Mesure d'un rapport » n'est pas une relation de la liste.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "d04b70d1",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« plongée » : action de plonger, activité sous-marine ; la courte baignade (« trempette », « plongeon ») n'en est ni cas particulier ni cas général.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "fd52d80f",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« ladino » : judéo-espagnol ; en Amérique centrale, métis hispanisé, cas plus particulier du métis en général (glose), dit « métis ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "ebae2152",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« culte » : religion, confession (« liberté des cultes ») ; le groupe religieux exclusif (« secte ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "db172835",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« flibustier » : pirate des Antilles, cas plus particulier du pillard en général (« pillard », « pilleur »). L'avis oui reconnaît lui-même la différence.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "7ed85605",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« brut » : non raffiné, à l'état naturel ; « grossier, indécent » en serait le figuré (même image que crude), non attesté. Relation : propre et figuré.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "1cb832ed",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« page » : feuille, jeune noble ; T. N. Page n'a qu'un nom propre étranger, donc pas de sens même avec majuscule : le test de casse échoue.",
+  "type": "test_de_la_casse",
+  "regle": "Précision 6 : autre_casse seulement si l'autre casse est un mot français portant le sens (journal)."
+ },
+ {
+  "id": "f2912aab",
+  "reponse": "oui",
+  "justification": "« sauvetage » (sports) : « sauvetage sur la ligne » ; en baseball québécois, « sauvetage » est le terme du save du releveur.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "a7b537c4",
+  "reponse": "oui",
+  "justification": "« hostilité », au pluriel : opérations de guerre (« l'ouverture des hostilités ») ; sens de l'entrée au pluriel.",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "abeb9f88",
+  "reponse": "oui",
+  "justification": "« fusée » désigne aussi le propulseur emportant son propergol (« fusées d'appoint », « rétrofusée ») ; pas seulement l'engin entier. Doute.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "667b3b2f",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« fossé » : tranchée creusée ; écart (fig.) ; le gouffre (« abîme ») n'en est ni cas particulier ni cas général.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "66d56699",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« bâton » : morceau de bois long et mince, détaché ; la petite branche (« branchette ») ne lui est que partiellement commune. Relation : cas plus général. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "46719abd",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« agitateur » : fauteur de troubles ; celui qui répand des rumeurs effrayantes (« alarmiste », « semeur de panique ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "da88d10f",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« trou » : cavité ; « situation difficile » serait son figuré (même image), non courant ; on dit « pétrin ». Relation : propre et figuré.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "75af7094",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« envoi » : ce qui est expédié ; le paquet emballé n'est un envoi que s'il est expédié. Relation : cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "9fbcef92",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« jeu » : espace laissant du mouvement entre deux pièces ; la laxité d'expression en est un figuré non courant. Relation : propre et figuré.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "5ecfdd69",
+  "reponse": "oui",
+  "justification": "« tendre » (à) : viser un but, aussi dans un discours (« à quoi tendent ces propos ? ») ; la préposition régie ne fait pas le travail. Doute.",
+  "type": "locution_ou_mot_seul",
+  "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+ },
+ {
+  "id": "d8abb5e8",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Le nom québécois « déductible » existe (franchise d'assurance) ; la somme déductible du revenu (« déduction ») n'a pas de relation de la liste avec lui. Doute.",
+  "type": "categorie",
+  "regle": "autre_categorie seulement si le mot n'existe pas dans la catégorie (journal)."
+ },
+ {
+  "id": "97cf1ee1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« large » : étendu en largeur ; ample, pour un vêtement ; « volumineux » (toute chose) est plus général. Doute : « jupe large » convient.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "c997effb",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« lurcher » est un mot anglais, non attesté en français ; le guetteur caché se dit « rôdeur », « guetteur ». Doute : nom de chien emprunté.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "2f41ece1",
+  "reponse": "oui",
+  "justification": "« subversive » est un nom singulier (« une subversive »), forme d'entrée au sens de la précision 4 ; personne qui veut renverser l'ordre établi. Doute.",
+  "type": "forme_non_lemmatisee",
+  "regle": "Précision 4 : on juge la forme écrite comme entrée ; pas d'entrée : mot_absent ; entrée d'une autre catégorie : autre_categorie (journal)."
+ },
+ {
+  "id": "55db6b79",
+  "reponse": "oui",
+  "justification": "Deux formes affichées, « physicien » et « physicienne » (nom singulier), ont chacune ce sens : scientifique spécialiste de physique. Doute : affichage sans « / ».",
+  "type": "double_casse",
+  "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+ },
+ {
+  "id": "19b1a7cc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« fléau » : outil à battre, calamité, châtiment (« fléau de Dieu ») ; le fouet de punition en est le propre non attesté. Relation : propre et figuré.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "12a538e6",
+  "reponse": "oui",
+  "justification": "« exceptionnel » (éducation, français canadien) : qui s'écarte de la norme, « enfance exceptionnelle », « élèves exceptionnels ». Doute : régional et spécialisé.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "43669d4a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« œuvre » : ouvrage, action (« l'œuvre de Dieu ») ; l'acte créateur divin (« la Création ») en est un cas plus particulier.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "87feb978",
+  "reponse": "oui",
+  "justification": "« bleuet » (Québec) : le fruit et l'arbuste qui le porte (« champ de bleuets ») ; sens régional attesté. Doute : « bleuetier » existe aussi.",
+  "type": "hesitation_ou_ignorance",
+  "regle": "Partie commune : réponse la plus probable avec « doute » ; indecidable réservé à l'ignorance (journal)."
+ },
+ {
+  "id": "6e480ce7",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« friche » : terrain laissé à l'abandon ; le terrain non bâti, plus général (un terrain à bâtir n'est pas une friche), est le « terrain vague ». Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "4f43a8fd",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« museau » (fam.) : visage, frimousse ; le nez seul n'est qu'une partie. Relation : partie et tout. Doute.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "cd45f618",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« sens » : faculté de percevoir (l'odorat) ; l'acte de sentir est l'usage de cette faculté. Relation : outil et action de son usage.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "bedaf1b2",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« refuser » : ne pas accepter, neutre (c'est l'hyperonyme) ; rejeter avec mépris (« dédaigner ») est un cas plus particulier : le mépris est un trait.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "c5477e23",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« badinage » : propos ou échange enjoués ; la saillie isolée (« bon mot », « trait d'esprit ») n'en est qu'un élément. Relation : partie et tout.",
+  "type": "aucune",
+  "regle": "Précision 2, test de la relation : relation de la liste nommable : sens_voisin, sinon autre_sens."
+ },
+ {
+  "id": "d2c93809",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« tribut » : contribution imposée, prix payé (fig.) ; le coût total d'un bien ou service, dit « coût », est plus général. Relation : cas plus général.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "4be130b2",
+  "reponse": "oui",
+  "justification": "« miche », au pluriel (pop.) : les fesses (« bouge tes miches ») ; sens de l'entrée au pluriel.",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "97974bde",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« plantation » : exploitation agricole coloniale ; la colonie nouvellement fondée en est le tout (« colonie »). Relation : partie et tout. Doute.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "8319f490",
+  "reponse": "oui",
+  "justification": "« leurre » se dit couramment d'une personne qui attire quelqu'un dans un piège (« la jeune femme n'était qu'un leurre »). Doute.",
+  "type": "propre_ou_figure",
+  "regle": "Précision 3 : figuré attesté ou courant : oui ; même image non attestée : sens_voisin (journal)."
+ },
+ {
+  "id": "f921b692",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« colle » : toute substance adhésive ; la colle de farine et d'eau (« colle de pâte ») en est un cas particulier, ce que l'avis oui reconnaît.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "a212e579",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« réfléchir » : penser mûrement ; changer d'avis (« se raviser ») en est un effet possible. Relation : cause et effet.",
+  "type": "aucune",
+  "regle": "Avis concordants sur non : réponse non ; motif par le test de la relation (précision 2)."
+ },
+ {
+  "id": "9bf39021",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« menuisier » : artisan du bois (portes, fenêtres, meubles) ; le spécialiste du meuble, cas plus particulier, est l'« ébéniste ».",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "f0297ebf",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« chaos » : désordre complet, confusion ; le manque de soin de la tenue (« débraillé », « négligé ») en est un cas plus particulier. Doute.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "c2fdc47d",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« pride », emprunt attesté, désigne la marche des fiertés ; la satisfaction de ses réussites se dit « fierté ». Doute entre autre_sens et mot_absent.",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ },
+ {
+  "id": "bf3def58",
+  "reponse": "oui",
+  "justification": "« dauphin », titre de l'héritier de France, s'emploie couramment pour l'héritier d'un trône quelconque et, plus largement, pour un successeur désigné. Doute.",
+  "type": "usage_elargi",
+  "regle": "La consigne ne tranche pas ; règle retenue : usage élargi lexicalisé : oui, sinon sens_voisin (journal)."
+ },
+ {
+  "id": "6a1ff08b",
+  "reponse": "oui",
+  "justification": "« étendre », au pronominal : se propager, s'étaler vers l'extérieur (« l'incendie s'étend ») ; sens de l'entrée. Doute : pour des soldats, « se déployer ».",
+  "type": "sens_pluriel_ou_pronominal",
+  "regle": "Un sens que l'entrée porte au pluriel ou au pronominal est un sens de l'entrée (journal, précision 4)."
+ },
+ {
+  "id": "0a52a6d1",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "Nom « junior » : sportif junior, débutant ; « Junior », suffixe anglais, n'a pas d'emploi français (on dit « fils ») : aucune forme n'a le sens.",
+  "type": "double_casse",
+  "regle": "Chaque forme affichée doit avoir le sens ; une seule : autre_casse ; aucune : motif ordinaire (journal)."
+ },
+ {
+  "id": "d1e3ebf4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« support » : ce qui soutient (l'hyperonyme) ; l'étai posé contre un objet (« étai », « étançon ») en est un cas particulier, ce que l'avis oui reconnaît.",
+  "type": "plus_precis_plus_general",
+  "regle": "Précision 2 : cas plus particulier ou plus général d'un sens du mot : non, sens_voisin ; nom de la chose elle-même : oui (journal)."
+ },
+ {
+  "id": "d3b59990",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« arête » : ligne saillante ; seul « arête du nez » désigne la glose, cas plus particulier de cette ligne saillante.",
+  "type": "locution_ou_mot_seul",
+  "regle": "Précision 1 (mot seul) ; préposition régie par le verbe non assimilée à une locution (journal)."
+ },
+ {
+  "id": "79f5b827",
+  "reponse": "oui",
+  "justification": "« faucon », nom vernaculaire des oiseaux du genre Falco, désigne ce genre en emploi générique (« le faucon compte une quarantaine d'espèces »). Doute.",
+  "type": "autre",
+  "regle": "Nom vernaculaire et taxon : extension identique au genre : oui (journal, type autre)."
+ },
+ {
+  "id": "d77d1591",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« journal » : quotidien, recueil de notes ; en mécanique, la partie d'arbre dans le palier se dit « tourillon » ou « portée ».",
+  "type": "technique_ou_etranger",
+  "regle": "Précision 5 : charge de la preuve ; réalité au nom étranger : autre_sens ; mot étranger non attesté : mot_absent (journal)."
+ }
+]

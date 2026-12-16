@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8930924",
+  "notation": "11H(LEO THE GREAT)1",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LEO THE GREAT)1 : nom entre parenthèses + suffixe 1 ; le libellé nomme « Léon Ier le Grand »"
+    },
+    {
+     "source": "parent",
+     "citation": "« Léon Ier le Grand, pape » : même personne",
+     "notation": "11H(LEO THE GREAT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Léon le Grand, pape, saint, traité sous des aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LEO THE GREAT",
+       "LEON IER"
+      ],
+      "mots": "Léon Ier le Grand"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:pape",
+      "mots": "pape"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "mots": "aspects spécifiques ~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Clés : celle de la notation (LEO THE GREAT, qui porte déjà le surnom), puis « Léon Ier » ; « le Grand » est un surnom, sans clé (5.3). « saint » est le générique de X (4.9), non distinctif (toutes les sœurs). Le « ~ » : theme avec le concept « aspects spécifiques », différence (le parent ne l'a pas)."
+}

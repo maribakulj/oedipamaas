@@ -1,0 +1,121 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bc1df206",
+  "notation": "11H(PHILIP BENIZZI)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "le personnage est un saint (gabarit de la notation à nom) ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PHILIP BENIZZI",
+       "PHILIPPE BENIZZI"
+      ],
+      "marque": "difference",
+      "mots": "Philippe Benizzi"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:prieur",
+      "marque": "difference",
+      "mots": "prieur"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:général",
+      "marque": "difference",
+      "mots": "général"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "FLORENCE",
+      "marque": "difference",
+      "mots": "Florence"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ordre",
+      "marque": "difference",
+      "mots": "ordre"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "de l'ordre"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "SERVANTS",
+      "marque": "difference",
+      "mots": "Servants"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre, croix, lis, tiare aux pieds",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['PHILIP BENIZZI', 'PHILIPPE BENIZZI']), type(v(x1), prieur), propriete(v(x1), 'général'), nom(v(x4), ['FLORENCE']), relation(v(x1), de, v(x4)), type(v(x6), ordre), relation(v(x1), de, v(x6)), nom(v(x8), ['SERVANTS']), relation(v(x6), de, v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucune construction : « prieur général … » apposition ; « de Florence », « de l'ordre » : lieu et institution, relations (3.7). Doute : « des Servants » (des figures) pourrait faire un D4 ; je lis « ordre des Servants » comme le nom de l'ordre (mot-clé « Servants ») : groupe nommé, relation sans D4. Attributs facultatifs. Le saint vient du parent."
+}

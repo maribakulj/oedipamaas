@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(JOHN GUALBERTO)",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/29092501.json",
+    "empreinte": "9ff3ea96bac7370f9a8a68ef6290c2c211682b195965ba2fac5d26a9634c1805"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/29092501/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/29092501/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « congrégation » de sorte individu",
+      "valeur_Y": "point de sorte : « congrégation » de sorte entite",
+      "valeur_premiere": "« congrégation » de sorte individu",
+      "decision": "point de sorte : « congrégation », nom collectif, de sorte entite",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la congrégation bénédictine de Valombreuse » : un corps de religieux"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the Order of Vallombrosa »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). 5.13 : un nom collectif (« army », « armée ») est de sorte entite, même au singulier.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait individu à la congrégation, contre le 5.13 (nom collectif). Elle n'avait pas de D1 (R-15) ; X et Y s'accordent sur un D1 d'épithètes, antérieur à R-15 : accord non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/29092501.json",
+  "regles_creees": []
+}

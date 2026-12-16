@@ -1,0 +1,127 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "280c787b",
+  "notation": "71Z41",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Judas Maccabeus praying for the dead",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« praying » : un participe à complément, dont deux participants sont des figures, Judas Maccabée et « the dead »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(2 Maccabees 12:43-45)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (2 Maccabees 12:43-45) » : un renvoi entre parenthèses après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Maccabees-2 12 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z4",
+   "mots": "second book of the Maccabees (part II)",
+   "description": "la seconde partie du deuxième livre des Maccabées"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Maccabée qui prie pour les morts (au bénéfice des morts)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:pray",
+      "marque": "difference",
+      "mots": "praying"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Judas Maccabeus praying"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:dead",
+      "marque": "difference",
+      "mots": "dead"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "bénéficiaire de la prière : la prière est faite pour les morts",
+      "porte_sur": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "for"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le bénéficiaire, un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Les morts sont les bénéficiaires de la prière (« for ») : un rôle absent du langage (L5), écrit par un élément autre, comme le résultat du 5.6. Sorte concept : R-25 donne cette sorte au but introduit par « for », et le libellé ne dit pas les morts figurés. Le D2 est relevé à la lettre (deux figures nommées) ; la tension entre le D2 et la sorte concept est signalée. Rien n'est dans le parent ni dans toutes les sœurs : différence."
+}

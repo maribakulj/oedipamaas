@@ -1,0 +1,126 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f9e09bee",
+  "notation": "11H(GEORGE)66",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Georges est déchiré avec des onglets de fer",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(GEORGE)66 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« martyrdom, suffering, misfortune, death of St. George » : le libellé nomme Georges",
+     "notation": "11H(GEORGE)6"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Georges est déchiré avec des onglets de fer",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "GEORGE",
+       "GEORGES"
+      ],
+      "mots": "Georges",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "St",
+      "id": "e2"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:déchirer",
+      "mots": "déchiré",
+      "id": "e3"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "St Georges est déchiré",
+      "id": "e4"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:onglet",
+      "mots": "onglets",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "instrument",
+      "participant": "e5",
+      "mots": "avec des onglets",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:fer",
+      "mots": "fer",
+      "id": "e7"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e7",
+      "mots": "de",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['GEORGE', 'GEORGES']), type(v(e1), saint), evenement(v(e3), 'déchirer'), role(v(e3), patient, v(e1)), type(v(e5), onglet), role(v(e3), instrument, v(e5)), type(v(e7), fer), relation(v(e5), de, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Une seule figure : pas de D2 ; « avec des onglets » introduit l'instrument du verbe : pas de D3 (« avec » régi par l'événement) : le guide ne distingue pas l'instrument du compagnon, doute. « de fer » : matière (chose), relation lex:de."
+}

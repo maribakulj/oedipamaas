@@ -1,0 +1,2251 @@
+{
+ "titre": "Feuille d'adjudication",
+ "question": "« Le synset visé correspond-il à un sens du mot français pour lequel le mot anglais est une traduction correcte ? »",
+ "motifs_si_non": {
+  "autre_sens_du_mot_anglais": "le synset décrit un autre sens du mot anglais, pas celui qui traduit le mot français",
+  "sens_voisin": "le synset est un sens proche (plus général ou plus précis) de celui qui est traduit",
+  "autre_categorie": "le synset est d'une autre catégorie grammaticale que le mot traduit",
+  "autre_casse": "le synset est celui d'une forme anglaise à autre casse (nom propre, sigle)",
+  "autre": "autre (préciser)"
+ },
+ "elements": [
+  {
+   "id": "848d8b9b",
+   "mot": "doric",
+   "categorie": "nom",
+   "traduction": "Doric",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "Doric",
+     "Doric dialect"
+    ],
+    "glose_en": "the dialect of Ancient Greek spoken in Doris",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "Ancient Greek"
+      ],
+      "glose_en": "the Greek language prior to the Roman Empire"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "indecidable",
+    "justification": "« Doric » français rare : dialecte grec ou scots ? Je ne sais pas ; glose grec ancien non confirmable."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Dorien : dialecte grec antique de Doride ; doute, forme française rare."
+   }
+  },
+  {
+   "id": "ca2151f3",
+   "mot": "gemme",
+   "categorie": "nom",
+   "traduction": "gem",
+   "indication_jointe_a_la_traduction": "pierre fine et précieuse",
+   "sens_vise": {
+    "lemmes_en": [
+     "jewel",
+     "gem",
+     "precious stone"
+    ],
+    "glose_en": "a precious or semiprecious stone incorporated into a piece of jewelry",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "jewelry",
+       "jewellery"
+      ],
+      "glose_en": "an adornment (as a bracelet or ring or necklace) made of precious metals and set with gems (or imitation gems)"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Gemme : pierre précieuse, « gem, jewel »."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Gemme = pierre précieuse en général ; le synset est la pierre sertie dans un bijou, cas plus particulier. Doute."
+   }
+  },
+  {
+   "id": "c0dcd6cb",
+   "mot": "répertoire",
+   "categorie": "nom",
+   "traduction": "directory",
+   "indication_jointe_a_la_traduction": "(Informatique) Liste des identificateurs",
+   "sens_vise": {
+    "lemmes_en": [
+     "directory"
+    ],
+    "glose_en": "an alphabetical list of names and addresses",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "reference book",
+       "reference",
+       "reference work",
+       "book of facts"
+      ],
+      "glose_en": "a book to which you can refer for authoritative facts; \"he contributed articles to the basic reference work on that topic\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Répertoire informatique (liste d'identificateurs) traduit directory ; le synset est la liste alphabétique de noms et adresses. Doute : répertoire d'adresses existe en français."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : l'indication vise l'informatique, mais répertoire (d'adresses, de noms) est un sens français que directory traduit."
+   }
+  },
+  {
+   "id": "071969d9",
+   "mot": "main",
+   "categorie": "nom",
+   "traduction": "hand",
+   "indication_jointe_a_la_traduction": "Partie du corps humain située au bout du bras",
+   "sens_vise": {
+    "lemmes_en": [
+     "hand"
+    ],
+    "glose_en": "a position given by its location to the side of an object; \"objections were voiced on every hand\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "side"
+      ],
+      "glose_en": "a place within a region identified relative to a center or reference location; \"they always sat on the right side of the church\"; \"he never left my side\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "« Hand » traduit main (organe) ; le synset est le côté (« on every hand ») : sens étendu ; doute, « à main droite » existe en français."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Main traduit hand, partie du corps ; le synset est la position latérale (« on every hand »). Doute : « à main droite » existe."
+   }
+  },
+  {
+   "id": "f6cfea63",
+   "mot": "carré",
+   "categorie": "nom",
+   "traduction": "square",
+   "indication_jointe_a_la_traduction": "(Algèbre) Nombre résultant de la multiplication d’un nombre par lui-même | (Géométrie) Figure géométrique plane | (Mathématiques) (Par extension) Objet mathématique résultant de la multiplication d’un objet mathématique par lui-même.",
+   "sens_vise": {
+    "lemmes_en": [
+     "square"
+    ],
+    "glose_en": "any artifact having a shape similar to a plane geometric figure with four equal sides and four right angles; \"a checkerboard has 64 squares\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "artifact",
+       "artefact"
+      ],
+      "glose_en": "a man-made object taken as a whole"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : carré = objet de forme carrée (carré de soie, case) ; glose artefact."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Carré géométrique ou algébrique traduit square ; le synset est un objet de forme carrée. Relation : figure et objet. Doute : carré désigne aussi l'objet."
+   }
+  },
+  {
+   "id": "031af758",
+   "mot": "colle",
+   "categorie": "nom",
+   "traduction": "paste",
+   "indication_jointe_a_la_traduction": "Matière adhérente qui permet de faire tenir l’un contre l’autre deux objets.",
+   "sens_vise": {
+    "lemmes_en": [
+     "paste",
+     "library paste"
+    ],
+    "glose_en": "an adhesive made from water and flour or starch; used on paper and paperboard",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "adhesive material",
+       "adhesive agent",
+       "adhesive"
+      ],
+      "glose_en": "a substance that unites or bonds surfaces together"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : colle à base d'amidon pour le papier, colle au sens général."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Colle (adhésif en général) traduit paste ; le synset est l'adhésif à base d'eau et de farine, cas plus particulier. Doute."
+   }
+  },
+  {
+   "id": "a1858b1a",
+   "mot": "méthode",
+   "categorie": "nom",
+   "traduction": "technique",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "proficiency",
+     "technique"
+    ],
+    "glose_en": "skillfulness in the command of fundamentals deriving from practice and familiarity; \"practice greatly improves proficiency\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "skillfulness"
+      ],
+      "glose_en": "the state of being cognitively skillful"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est l'habileté (maîtrise) ; la méthode (technique = procédé) est un autre sens, sans relation nette."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Méthode (procédé) ; le synset est l'habileté technique acquise, cas voisin (cause/effet)."
+   }
+  },
+  {
+   "id": "b41ddb57",
+   "mot": "heures supplémentaires",
+   "categorie": "nom",
+   "traduction": "overtime",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "overtime",
+     "extra time"
+    ],
+    "glose_en": "playing time beyond regulation, to break a tie",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "time period",
+       "period of time",
+       "period"
+      ],
+      "glose_en": "an amount of time; \"a time period of 30 years\"; \"hastened the period of time of his recovery\"; \"Picasso's blue period\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Overtime travail traduit heures supplémentaires ; le synset est le temps additionnel au-delà du temps réglementaire au jeu : sens étendu."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Heures supplémentaires de travail traduisent overtime ; le synset est la prolongation sportive, sens du mot anglais sans relation nommable."
+   }
+  },
+  {
+   "id": "62f6710c",
+   "mot": "stand",
+   "categorie": "nom",
+   "traduction": "stand",
+   "indication_jointe_a_la_traduction": "Présentoir, étalage | Tablette ou support",
+   "sens_vise": {
+    "lemmes_en": [
+     "bandstand",
+     "outdoor stage",
+     "stand"
+    ],
+    "glose_en": "a platform where a (brass) band can play in the open air",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "platform"
+      ],
+      "glose_en": "a raised horizontal surface; \"the speaker mounted the platform\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Stand (étalage, support) ; le synset est le kiosque à musique, cas plus particulier d'estrade."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est le kiosque à musique (bandstand). Stand français est étalage ou emplacement d'exposition, sens différent de stand anglais."
+   }
+  },
+  {
+   "id": "e730979b",
+   "mot": "tare",
+   "categorie": "nom",
+   "traduction": "flaw",
+   "indication_jointe_a_la_traduction": "Vice, défaut ou imperfection qui diminue la valeur d’un objet.",
+   "sens_vise": {
+    "lemmes_en": [
+     "flaw"
+    ],
+    "glose_en": "defect or weakness in a person's character; \"he had his flaws, but he was great nonetheless\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "failing",
+       "weakness"
+      ],
+      "glose_en": "a flaw or weak point; \"he was quick to point out his wife's failings\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Tare : défaut, vice (aussi moral) ; « flaw » ; doute, glose limitée au caractère."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Tare (défaut d'un objet) traduit flaw ; le synset est le défaut de caractère d'une personne. Relation : propre et figuré."
+   }
+  },
+  {
+   "id": "44d06112",
+   "mot": "enquête",
+   "categorie": "nom",
+   "traduction": "enquiry",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "question",
+     "inquiry",
+     "enquiry",
+     "query",
+     "interrogation"
+    ],
+    "glose_en": "an instance of questioning; \"there was a question about my training\"; \"we made inquiries of all those who were present\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "questioning",
+       "inquiring"
+      ],
+      "glose_en": "a request for information"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "« Enquiry » traduit enquête (investigation) ; le synset est une question, une demande de renseignements : cas plus particulier."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Enquête : recherche d'informations par questions ; enquiry, inquiry (« made inquiries »). Doute : glose centrée sur la question."
+   }
+  },
+  {
+   "id": "12f43994",
+   "mot": "gorge",
+   "categorie": "nom",
+   "traduction": "gorge",
+   "indication_jointe_a_la_traduction": "Passage étroit entre deux montagnes",
+   "sens_vise": {
+    "lemmes_en": [
+     "esophagus",
+     "oesophagus",
+     "gorge",
+     "gullet"
+    ],
+    "glose_en": "the passage between the pharynx and the stomach",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "passage",
+       "passageway"
+      ],
+      "glose_en": "a path or channel or duct through or along which something may pass; \"the nasal passages\""
+     },
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "muscular structure",
+       "musculature",
+       "muscle system"
+      ],
+      "glose_en": "the muscular system of an organism"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Gorge : œsophage, gosier ; sens attesté en français ; doute, l'indication vise le défilé."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Gorge traduit « gorge » (défilé) ; le synset est l'oesophage. Doute : gorge (gosier) en français ; deux lectures."
+   }
+  },
+  {
+   "id": "51af0849",
+   "mot": "cuneus",
+   "categorie": "nom",
+   "traduction": "cuneus",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "wedge",
+     "wedge shape",
+     "cuneus"
+    ],
+    "glose_en": "any shape that is triangular in cross section",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "triangle",
+       "trigon",
+       "trilateral"
+      ],
+      "glose_en": "a three-sided polygon"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Cuneus français : région du cerveau ou pièce d'insecte ; le synset est toute forme en coin, plus général ; doute, mot rare."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Cuneus français : terme anatomique (lobe cérébral) ; le synset est la forme en coin. Doute."
+   }
+  },
+  {
+   "id": "66571261",
+   "mot": "radiation",
+   "categorie": "nom",
+   "traduction": "radiation",
+   "indication_jointe_a_la_traduction": "Propagation d’énergie.",
+   "sens_vise": {
+    "lemmes_en": [
+     "radiation"
+    ],
+    "glose_en": "the spread of a group of organisms into new habitats",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "spread",
+       "spreading"
+      ],
+      "glose_en": "process or result of distributing or extending over a wide expanse of space"
+     },
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "natural process",
+       "natural action",
+       "action",
+       "activity"
+      ],
+      "glose_en": "a process existing in or produced by nature (rather than by the intent of human beings); \"the action of natural forces\"; \"volcanic activity\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Radiation (propagation d'énergie) traduit radiation ; le synset est la radiation adaptative (dispersion d'organismes). Sens sans rapport avec l'indication."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : sens de biologie (radiation adaptative) ; « radiation » s'emploie en paléontologie, glose spécialisée mais attestée."
+   }
+  },
+  {
+   "id": "49fc8a5f",
+   "mot": "mars",
+   "categorie": "nom",
+   "traduction": "March",
+   "indication_jointe_a_la_traduction": "Troisième mois",
+   "sens_vise": {
+    "lemmes_en": [
+     "march"
+    ],
+    "glose_en": "a steady advance; \"the march of science\"; \"the march of time\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "progress",
+       "progression",
+       "procession",
+       "advance",
+       "advancement",
+       "forward motion",
+       "onward motion"
+      ],
+      "glose_en": "the act of moving forward (as toward a goal)"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est la marche, progression ; March traduit mars (mois), autre sens du mot anglais."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Le synset est « march » minuscule (avance régulière) ; le mois est « March ». Deux lectures : casse ou autre sens."
+   }
+  },
+  {
+   "id": "9ccb4bef",
+   "mot": "consommation",
+   "categorie": "nom",
+   "traduction": "drink",
+   "indication_jointe_a_la_traduction": "Ce que l’on a bu",
+   "sens_vise": {
+    "lemmes_en": [
+     "drink",
+     "drinking",
+     "boozing",
+     "drunkenness",
+     "crapulence"
+    ],
+    "glose_en": "the act of drinking alcoholic beverages to excess; \"drink was his downfall\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "intemperance",
+       "intemperateness"
+      ],
+      "glose_en": "consumption of alcoholic drinks"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "« Drink » traduit consommation (boisson prise) ; le synset est l'ivrognerie."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Consommation (ce que l'on a bu) traduit drink ; le synset est l'abus d'alcool, cas plus particulier, ivrognerie."
+   }
+  },
+  {
+   "id": "f82fd223",
+   "mot": "échantillonnage",
+   "categorie": "nom",
+   "traduction": "sampling",
+   "indication_jointe_a_la_traduction": "Action d’échantillonner",
+   "sens_vise": {
+    "lemmes_en": [
+     "sample distribution",
+     "sample",
+     "sampling"
+    ],
+    "glose_en": "items selected at random from a population and used to test hypotheses about the population",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "distribution",
+       "statistical distribution"
+      ],
+      "glose_en": "(statistics) an arrangement of values of a variable showing their observed or theoretical frequency of occurrence"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Échantillonnage traduit sampling (action) ; le synset est l'ensemble d'éléments tirés au hasard. Relation : action et résultat. Doute : échantillonnage désigne aussi l'ensemble."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : échantillonnage désigne aussi l'ensemble d'échantillons retenus (un échantillonnage représentatif)."
+   }
+  },
+  {
+   "id": "9397119f",
+   "mot": "nom",
+   "categorie": "nom",
+   "traduction": "name",
+   "indication_jointe_a_la_traduction": "Mot ou groupe de mots permettant de nommer un être ou une chose.",
+   "sens_vise": {
+    "lemmes_en": [
+     "name"
+    ],
+    "glose_en": "a person's reputation; \"he wanted to protect his good name\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "repute",
+       "reputation"
+      ],
+      "glose_en": "the state of being held in high esteem and honor"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Nom désigne le mot qui nomme ; le synset est la réputation, sens étendu. Doute : « se faire un nom » existe en français, deux lectures (oui possible)."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : nom au sens de réputation (« se faire un nom », « salir son nom ») est courant en français."
+   }
+  },
+  {
+   "id": "f7e1d6d4",
+   "mot": "patriarcat",
+   "categorie": "nom",
+   "traduction": "patriarchate",
+   "indication_jointe_a_la_traduction": "Dignité de patriarche",
+   "sens_vise": {
+    "lemmes_en": [
+     "patriarchy",
+     "patriarchate"
+    ],
+    "glose_en": "a form of social organization in which a male is the family head and title is traced through the male line",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "social organization",
+       "social organisation",
+       "social structure",
+       "social system",
+       "structure"
+      ],
+      "glose_en": "the people in a society considered as a system organized by a characteristic pattern of relationships; \"the social organization of England and America is very different\"; \"sociologists have studied the changing structure of the family\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Patriarcat : organisation sociale dominée par le père, sens du français ; doute, « patriarchate » vise surtout la dignité."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Patriarcat traduit ici la dignité de patriarche (patriarchate) ; le synset est le système social patriarcal. Doute : patriarcat français a aussi ce sens, deux lectures."
+   }
+  },
+  {
+   "id": "0f112f2a",
+   "mot": "bois",
+   "categorie": "nom",
+   "traduction": "timber",
+   "indication_jointe_a_la_traduction": "Substance dure et fibreuse des arbres",
+   "sens_vise": {
+    "lemmes_en": [
+     "forest",
+     "woodland",
+     "timberland",
+     "timber"
+    ],
+    "glose_en": "land that is covered with trees and shrubs",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "biome"
+      ],
+      "glose_en": "a major biotic community characterized by the dominant forms of plant life and the prevailing climate"
+     },
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "land",
+       "dry land",
+       "earth",
+       "ground",
+       "solid ground",
+       "terra firma"
+      ],
+      "glose_en": "the solid part of the earth's surface; \"the plane turned away from the sea and moved back over land\"; \"the earth shook for several minutes\"; \"he dropped the logs on the ground\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Bois (matière des arbres) traduit timber ; le synset est la forêt (timberland). Doute : bois désigne aussi la forêt."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "« Timber » traduit bois (matière) ; le synset est le terrain boisé : matière et ensemble d'arbres, partie et tout."
+   }
+  },
+  {
+   "id": "a608cc29",
+   "mot": "forme",
+   "categorie": "nom",
+   "traduction": "form",
+   "indication_jointe_a_la_traduction": "Figure extérieure d’un corps, configuration d’une chose | Manière dont une chose est ou peut être faite, présentée, traitée | linguistique, morphologie | linguistique, sémantique",
+   "sens_vise": {
+    "lemmes_en": [
+     "form",
+     "variant",
+     "strain",
+     "var."
+    ],
+    "glose_en": "(biology) a group of organisms within a species that differ in trivial ways from similar groups; \"a new strain of microorganisms\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "taxonomic group",
+       "taxonomic category",
+       "taxon"
+      ],
+      "glose_en": "animal or plant group having natural relations"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Forme traduit « form » (aspect, manière) ; le synset est la variante biologique (taxon), cas plus particulier. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : forme comme rang infraspécifique en botanique et zoologie (variant) ; sens spécialisé."
+   }
+  },
+  {
+   "id": "1fc70469",
+   "mot": "tubercule",
+   "categorie": "nom",
+   "traduction": "tubercle",
+   "indication_jointe_a_la_traduction": "excroissance",
+   "sens_vise": {
+    "lemmes_en": [
+     "tubercle"
+    ],
+    "glose_en": "a swelling that is the characteristic lesion of tuberculosis",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "lesion"
+      ],
+      "glose_en": "any localized abnormal structural change in a bodily part"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Tubercule (excroissance, plante) traduit tubercle ; le synset est la lésion de tuberculose, cas plus particulier. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Tubercule pathologique, lésion de la tuberculose ; sens attesté en français ; doute, sens plus spécialisé que l'usage courant."
+   }
+  },
+  {
+   "id": "51868a95",
+   "mot": "sabbat",
+   "categorie": "nom",
+   "traduction": "sabbath",
+   "indication_jointe_a_la_traduction": "assemblée démoniaque",
+   "sens_vise": {
+    "lemmes_en": [
+     "Sabbath"
+    ],
+    "glose_en": "a day of rest and worship: Sunday for most Christians; Saturday for the Jews and a few Christians; Friday for Muslims",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "rest day",
+       "day of rest"
+      ],
+      "glose_en": "a day set aside for rest"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Sabbat traduit ici l'assemblée démoniaque ; le synset est le jour de repos. Doute : sabbat français désigne aussi le jour de repos, deux lectures."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Doute : synset à majuscule Sabbath, jour de repos juif, sens existant en français ; casse différente du mot anglais, glose ≠ sabbat des sorciers."
+   }
+  },
+  {
+   "id": "c05795c0",
+   "mot": "Angle",
+   "categorie": "nom",
+   "traduction": "Angle",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "slant",
+     "angle"
+    ],
+    "glose_en": "a biased way of looking at or presenting something",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "point of view",
+       "viewpoint",
+       "stand",
+       "standpoint"
+      ],
+      "glose_en": "a mental position from which things are viewed; \"we should consider this problem from the viewpoint of the Russians\"; \"teaching history gave him a special point of view toward current events\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Angle (peuple germanique, majuscule) ; le synset est angle, point de vue partial (lemme minuscule). Autre sens, autre casse."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Doute : « Angle » (majuscule) n'est pas « angle » ; le synset est « slant, angle » (point de vue), autre mot par la casse."
+   }
+  },
+  {
+   "id": "7dbeb9e3",
+   "mot": "cime",
+   "categorie": "nom",
+   "traduction": "peak",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "acme",
+     "height",
+     "elevation",
+     "peak",
+     "pinnacle",
+     "summit",
+     "superlative",
+     "meridian",
+     "tiptop",
+     "top"
+    ],
+    "glose_en": "the highest level or degree attainable; the highest stage of development; \"his landscapes were deemed the acme of beauty\"; \"the artist's gifts are at their acme\"; \"at the height of her career\"; \"the peak of perfection\"; \"summer was at its peak\"; \"...catapulted Einstein to the pinnacle of fame\"; \"the summit of his ambition\"; \"so many highest superlatives achieved by man\"; \"at the top of his profession\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "degree",
+       "level",
+       "stage",
+       "point"
+      ],
+      "glose_en": "a specific identifiable position in a continuum or series or especially in a process; \"a remarkable degree of frankness\"; \"at what stage are the social sciences?\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Cime au sens figuré (sommet de la gloire) : « peak ». Doute : sens propre, sommet de montagne, plus courant."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Doute : cime/peak est le sommet matériel ; le synset est le degré le plus élevé (sens figuré, « cime de la gloire », peu courant)."
+   }
+  },
+  {
+   "id": "83ea114f",
+   "mot": "sol",
+   "categorie": "nom",
+   "traduction": "sol",
+   "indication_jointe_a_la_traduction": "Note de musique",
+   "sens_vise": {
+    "lemmes_en": [
+     "sol",
+     "colloidal solution",
+     "colloidal suspension"
+    ],
+    "glose_en": "a colloid that has a continuous liquid phase in which a solid is suspended in a liquid",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "colloid"
+      ],
+      "glose_en": "a mixture with properties between those of a solution and fine suspension"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : sol, dispersion colloïdale, terme français de chimie physique."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Sol (note de musique) traduit sol ; le synset est la solution colloïdale. Doute : sol colloïdal existe en français de chimie."
+   }
+  },
+  {
+   "id": "344906df",
+   "mot": "trou",
+   "categorie": "nom",
+   "traduction": "hole",
+   "indication_jointe_a_la_traduction": "(Argot) (Langage des prisons) Cachot où sont détenus les prisonniers punis d'infractions aux règles. | (Golf) Cavité où il faut introduire la balle. | (Physique) (Électronique) Particule fictive à charge positive représentant l'absence d'un électron. | (Sens figuré) Lacune, manque, vide | Ouverture au travers d’un corps",
+   "sens_vise": {
+    "lemmes_en": [
+     "fix",
+     "hole",
+     "jam",
+     "mess",
+     "muddle",
+     "pickle",
+     "kettle of fish"
+    ],
+    "glose_en": "informal terms for a difficult situation; \"he got into a terrible fix\"; \"he made a muddle of his marriage\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "difficulty"
+      ],
+      "glose_en": "a condition or state of affairs almost beyond one's ability to deal with and requiring great effort to bear or overcome; \"grappling with financial difficulties\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Hole = trou ; le synset est la situation difficile (« in a fix »), sens figuré absent du français : propre / figuré."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Trou traduit hole (ouverture, cavité) ; le synset est la situation difficile (« in a hole »), sans relation nommable."
+   }
+  },
+  {
+   "id": "6a12ac9f",
+   "mot": "rachat",
+   "categorie": "nom",
+   "traduction": "redemption",
+   "indication_jointe_a_la_traduction": "Rédemption",
+   "sens_vise": {
+    "lemmes_en": [
+     "redemption",
+     "repurchase",
+     "buyback"
+    ],
+    "glose_en": "the act of purchasing back something previously sold",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "purchase"
+      ],
+      "glose_en": "the acquisition of something for payment; \"they closed the purchase with a handshake\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : indication religieuse (rédemption), mais rachat d'un bien est aussi un sens français que redemption traduit."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Rachat traduit ici redemption (rédemption religieuse) ; le synset est le rachat financier (repurchase). Relation : propre et figuré. Doute : rachat désigne aussi le fait de racheter."
+   }
+  },
+  {
+   "id": "6945b29b",
+   "mot": "exil",
+   "categorie": "nom",
+   "traduction": "exile",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "exile",
+     "expatriate",
+     "expat"
+    ],
+    "glose_en": "a person who is voluntarily absent from home or country; \"American expatriates\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "absentee"
+      ],
+      "glose_en": "one that is absent or not in residence"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Exil = état de bannissement ; le synset est la personne qui vit hors de son pays : relation état / personne."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Exil (état) ; le synset est la personne expatriée volontaire. Pas de relation nommable. Doute."
+   }
+  },
+  {
+   "id": "f70b4a75",
+   "mot": "transfert",
+   "categorie": "nom",
+   "traduction": "transfer",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "transfer",
+     "transferee"
+    ],
+    "glose_en": "someone who transfers or is transferred from one position to another; \"the best student was a transfer from LSU\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "person",
+       "individual",
+       "someone",
+       "somebody",
+       "mortal",
+       "soul"
+      ],
+      "glose_en": "a human being; \"there was too much for one person to do\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le sens visé désigne la personne transférée ; transfert est l'action. Doute : relation action/agent non listée."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Doute : transfer traduit l'action de transférer ; le synset désigne la personne transférée : relation action / personne concernée."
+   }
+  },
+  {
+   "id": "27b4f423",
+   "mot": "embarras",
+   "categorie": "nom",
+   "traduction": "embarrassment",
+   "indication_jointe_a_la_traduction": "(Absolument) Manque d’argent, pénurie. | Ce qui embarrasse ou résultat de l’action d’embarrasser. | Gêne, malaise que cause la nécessité d’agir ou de parler, lorsqu’on ne sait que faire ni que dire.",
+   "sens_vise": {
+    "lemmes_en": [
+     "overplus",
+     "plethora",
+     "superfluity",
+     "embarrassment"
+    ],
+    "glose_en": "extreme excess; \"an embarrassment of riches\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "excess",
+       "excessiveness",
+       "inordinateness"
+      ],
+      "glose_en": "immoderation as a consequence of going beyond sufficient or permitted limits"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Embarras (gêne) traduit « embarrassment » ; le synset est l'excès (« embarrassment of riches »)."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : « embarras de richesses » = excès ; sens du français limité à cette locution."
+   }
+  },
+  {
+   "id": "20dbffee",
+   "mot": "angle",
+   "categorie": "nom",
+   "traduction": "angle",
+   "indication_jointe_a_la_traduction": "(Géométrie) Espace entre deux lignes ou deux plans qui se croisent",
+   "sens_vise": {
+    "lemmes_en": [
+     "slant",
+     "angle"
+    ],
+    "glose_en": "a biased way of looking at or presenting something",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "point of view",
+       "viewpoint",
+       "stand",
+       "standpoint"
+      ],
+      "glose_en": "a mental position from which things are viewed; \"we should consider this problem from the viewpoint of the Russians\"; \"teaching history gave him a special point of view toward current events\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Angle géométrique traduit angle ; le synset est le point de vue orienté. Relation : propre et figuré. Doute : « sous cet angle » existe en français."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Angle : point de vue sous lequel on traite un sujet, sens figuré courant ; doute, l'indication vise la géométrie."
+   }
+  },
+  {
+   "id": "43ce4c4a",
+   "mot": "pride",
+   "categorie": "nom",
+   "traduction": "Pride",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "pride"
+    ],
+    "glose_en": "satisfaction with your (or another's) achievements; \"he takes pride in his son's success\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "satisfaction"
+      ],
+      "glose_en": "the contentment one feels when one has fulfilled a desire, need, or expectation; \"the chef tasted the sauce with great satisfaction\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Pride en majuscule désigne la marche des fiertés ; le synset est pride minuscule, fierté, autre mot et autre sens."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est le sentiment de fierté ; le « pride » français (marche des fiertés) n'a pas ce sens. Casse différente du mot anglais, doute."
+   }
+  },
+  {
+   "id": "a4c04242",
+   "mot": "contretemps",
+   "categorie": "nom",
+   "traduction": "contretemps",
+   "indication_jointe_a_la_traduction": "Accident inopiné qui nuit au succès d’une affaire",
+   "sens_vise": {
+    "lemmes_en": [
+     "contretemps"
+    ],
+    "glose_en": "an awkward clash; \"he tried to smooth over his contretemps with the policeman\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "brush",
+       "clash",
+       "encounter",
+       "skirmish"
+      ],
+      "glose_en": "a minor short-term fight"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Contretemps français = incident fâcheux ; le synset est un accrochage embarrassant (altercation), cas plus particulier. Doute."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est un accrochage ou différend ; le contretemps français est un incident fâcheux, sens sans rapport."
+   }
+  },
+  {
+   "id": "d20580bc",
+   "mot": "météo",
+   "categorie": "nom",
+   "traduction": "meteorology",
+   "indication_jointe_a_la_traduction": "Conditions météorologiques",
+   "sens_vise": {
+    "lemmes_en": [
+     "meteorology"
+    ],
+    "glose_en": "the earth science dealing with phenomena of the atmosphere (especially weather)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "earth science"
+      ],
+      "glose_en": "any of the sciences that deal with the earth or its parts"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Météo, abréviation de météorologie (science) ; doute, souvent prévision du temps."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Météo (conditions météorologiques) traduit meteorology ; le synset est la science. Relation : science et son objet. Doute : météo abrège aussi météorologie."
+   }
+  },
+  {
+   "id": "cd959d49",
+   "mot": "Alsacien / alsacien",
+   "categorie": "nom",
+   "traduction": "Alsatian",
+   "indication_jointe_a_la_traduction": "Gentilé d’Alsace | Langue régionale, dialecte d’Alsace",
+   "sens_vise": {
+    "lemmes_en": [
+     "German shepherd",
+     "German shepherd dog",
+     "German police dog",
+     "alsatian"
+    ],
+    "glose_en": "breed of large shepherd dogs used in police work and as a guide for the blind",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "shepherd dog",
+       "sheepdog",
+       "sheep dog"
+      ],
+      "glose_en": "any of various usually long-haired breeds of dog reared to herd and guard sheep"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Doute : le synset est le chien berger allemand ; « Alsatian » traduit Alsacien (gentilé, langue). Casse aussi possible (« alsatian » minuscule)."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Alsacien (gentilé) ; le synset est le berger allemand, lemme « alsatian » minuscule. Deux lectures : casse ou autre sens."
+   }
+  },
+  {
+   "id": "6238da50",
+   "mot": "gouffre",
+   "categorie": "nom",
+   "traduction": "pit",
+   "indication_jointe_a_la_traduction": "(Sens figuré) Chose qui cause des grandes pertes",
+   "sens_vise": {
+    "lemmes_en": [
+     "pit",
+     "cavity"
+    ],
+    "glose_en": "a sizeable hole (usually in the ground); \"they dug a pit to bury the body\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "hole",
+       "hollow"
+      ],
+      "glose_en": "a depression hollowed out of solid matter"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : indication figurée (gouffre financier) ; le sens littéral, trou profond, est français et pit le traduit."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Gouffre figuré (perte d'argent) traduit pit ; le synset est le trou dans le sol, sens propre. Relation : propre et figuré. Doute : gouffre propre existe."
+   }
+  },
+  {
+   "id": "e6c377f8",
+   "mot": "découpe",
+   "categorie": "nom",
+   "traduction": "cutting",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "cut",
+     "cutting"
+    ],
+    "glose_en": "the division of a deck of cards before dealing; \"he insisted that we give him the last cut before every deal\"; \"the cutting of the cards soon became a ritual\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "division"
+      ],
+      "glose_en": "the act or process of dividing"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le sens visé est la coupe du jeu de cartes ; autre sens de « cutting »."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "« Cutting » traduit découpe (action de couper) ; le synset est la coupe du jeu de cartes : cas plus particulier."
+   }
+  },
+  {
+   "id": "be9e361c",
+   "mot": "support",
+   "categorie": "nom",
+   "traduction": "base",
+   "indication_jointe_a_la_traduction": "(Sens figuré) (Vieilli) Aide, appui, soutien moral, protection.",
+   "sens_vise": {
+    "lemmes_en": [
+     "basis",
+     "base",
+     "foundation",
+     "fundament",
+     "groundwork",
+     "cornerstone"
+    ],
+    "glose_en": "the fundamental assumptions from which something is begun or developed or calculated or explained; \"the whole argument rested on a basis of conjecture\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "assumption",
+       "supposition",
+       "supposal"
+      ],
+      "glose_en": "a hypothesis that is taken for granted; \"any society is built upon certain assumptions\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Support figuré (appui moral) traduit base ; le synset est le fondement d'un raisonnement (hypothèse). Sans relation nommable."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Base traduit support (physique) ; le synset est le fondement d'un raisonnement : relation sens propre / figuré."
+   }
+  },
+  {
+   "id": "9bd148b1",
+   "mot": "rang",
+   "categorie": "nom",
+   "traduction": "ranking",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "ranking"
+    ],
+    "glose_en": "position on a scale in relation to others in a sport",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "standing"
+      ],
+      "glose_en": "social or financial or professional status or reputation; \"of equal standing\"; \"a member in good standing\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Rang est la place dans un ordre quelconque ; le synset est plus particulier : classement sportif. Relation : cas plus particulier. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : la glose limite au sport, mais « rang » désigne bien la place dans un classement sportif (rang mondial)."
+   }
+  },
+  {
+   "id": "4d29a885",
+   "mot": "noyau",
+   "categorie": "nom",
+   "traduction": "core",
+   "indication_jointe_a_la_traduction": "(Mathématiques) Algèbre linéaire",
+   "sens_vise": {
+    "lemmes_en": [
+     "core"
+    ],
+    "glose_en": "the chamber of a nuclear reactor containing the fissile material where the reaction takes place",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "chamber"
+      ],
+      "glose_en": "a natural or artificial enclosed space"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Core = noyau, partie centrale ; le synset est le cœur de réacteur, cas plus particulier, que « noyau » ne désigne pas seul."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Noyau (math) traduit « core » ; le synset est le coeur du réacteur nucléaire."
+   }
+  },
+  {
+   "id": "fc694414",
+   "mot": "actualité",
+   "categorie": "nom",
+   "traduction": "news",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "news program",
+     "news show",
+     "news"
+    ],
+    "glose_en": "a program devoted to current events, often using interviews and commentary; \"we watch the 7 o'clock news every night\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "broadcast",
+       "program",
+       "programme"
+      ],
+      "glose_en": "a radio or television show; \"did you see his program last night?\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Actualité (nouvelles) ; le synset est le journal télévisé, cas plus particulier. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Actualités : journal télévisé ou radio, « news » ; doute, sens audiovisuel d'actualité."
+   }
+  },
+  {
+   "id": "db8bf8ae",
+   "mot": "couverture",
+   "categorie": "nom",
+   "traduction": "cover",
+   "indication_jointe_a_la_traduction": "Fausse identité | Moyens militaires servant à se protéger | Partie extérieure d’un livre | Première page d’un ouvrage imprimé",
+   "sens_vise": {
+    "lemmes_en": [
+     "blanket",
+     "cover"
+    ],
+    "glose_en": "bedding that keeps a person warm in bed; \"he pulled the covers over his head and went to sleep\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "bedclothes",
+       "bed clothing",
+       "bedding"
+      ],
+      "glose_en": "coverings that are used on a bed"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Couverture de lit, cover = les couvertures ; sens courant."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Couverture (identité, livre, protection militaire) traduit cover ; le synset est la literie (blanket). Doute : couverture de lit est un sens français courant."
+   }
+  },
+  {
+   "id": "f4fb0133",
+   "mot": "piège",
+   "categorie": "nom",
+   "traduction": "trap",
+   "indication_jointe_a_la_traduction": "(Figuré) Embûche : artifice pour tromper quelqu’un ou via lequel l’on peut se tromper | Dispositif dissimulé ou d’aspect inoffensif destiné à prendre par surprise | Instrument, machine dissimulée dont on se sert pour prendre des animaux | Technique, sciences : dispositif pour retenir une substance ou des particules",
+   "sens_vise": {
+    "lemmes_en": [
+     "bunker",
+     "sand trap",
+     "trap"
+    ],
+    "glose_en": "a hazard on a golf course",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "hazard"
+      ],
+      "glose_en": "an obstacle on a golf course"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Piège traduit trap ; le synset est l'obstacle de golf (bunker), autre sens du mot anglais."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Trap (piège) ; le synset est le bunker de golf, par extension figurée d'obstacle."
+   }
+  },
+  {
+   "id": "06103a7c",
+   "mot": "simulation",
+   "categorie": "nom",
+   "traduction": "simulation",
+   "indication_jointe_a_la_traduction": "Action de simuler",
+   "sens_vise": {
+    "lemmes_en": [
+     "model",
+     "simulation"
+    ],
+    "glose_en": "representation of something (sometimes on a smaller scale)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "representation"
+      ],
+      "glose_en": "a creation that is a visual or tangible rendering of someone or something"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : simulation comme représentation d'un phénomène (simulation numérique) ; glose vague, sens autre que « action de simuler »."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Simulation (action de simuler) traduit simulation ; le synset est la représentation, le modèle. Relation : action et résultat. Doute."
+   }
+  },
+  {
+   "id": "83493467",
+   "mot": "taux",
+   "categorie": "nom",
+   "traduction": "rate",
+   "indication_jointe_a_la_traduction": "loyer de l’argent | somme à laquelle une personne est taxée | taux d’intérêt déterminé par le marché",
+   "sens_vise": {
+    "lemmes_en": [
+     "pace",
+     "rate"
+    ],
+    "glose_en": "the relative speed of progress or change; \"he lived at a fast pace\"; \"he works at a great rate\"; \"the pace of events accelerated\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "temporal property"
+      ],
+      "glose_en": "a property relating to time"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Taux (loyer de l'argent, taux d'intérêt) traduit rate ; le synset est la vitesse de progression (pace). Sens sans relation nommable."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Taux (rapport, pourcentage) ; le synset est la vitesse de progression : cas voisin de rapport par unité de temps."
+   }
+  },
+  {
+   "id": "4d7f73a5",
+   "mot": "ordonnance",
+   "categorie": "nom",
+   "traduction": "order",
+   "indication_jointe_a_la_traduction": "Disposition des choses selon l’ordre, la convenance. | Prescription d’un médecin. | Prescription, règlement fait par une ou plusieurs personnes qui ont droit et pouvoir de le faire.",
+   "sens_vise": {
+    "lemmes_en": [
+     "Holy Order",
+     "Order"
+    ],
+    "glose_en": "(usually plural) the status or rank or office of a Christian clergyman in an ecclesiastical hierarchy; \"theologians still disagree over whether `bishop' should or should not be a separate Order\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "status",
+       "position"
+      ],
+      "glose_en": "the relative position or standing of things or especially persons in a society; \"he had the status of a minor\"; \"the novel attained the status of a classic\"; \"atheists do not enjoy a favorable position in American life\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Synset de la forme à majuscule Order (ordres sacrés) ; « order » minuscule ne le désigne pas."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Ordonnance : prescription ou règlement ; le synset est l'ordre ecclésiastique (Holy Order). Sans rapport."
+   }
+  },
+  {
+   "id": "fc88eb9f",
+   "mot": "feuillage",
+   "categorie": "nom",
+   "traduction": "foliage",
+   "indication_jointe_a_la_traduction": "L’ensemble des feuilles d’un ou de plusieurs arbres. | Représentation plus ou moins fidèles de feuillage, soit en sculpture, soit en ouvrage de tapisserie, etc.",
+   "sens_vise": {
+    "lemmes_en": [
+     "leaf",
+     "leafage",
+     "foliage"
+    ],
+    "glose_en": "the main organ of photosynthesis and transpiration in higher plants",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "plant organ"
+      ],
+      "glose_en": "a functional and structural unit of a plant or fungus"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : glose décrit la feuille ; foliage est le collectif, feuillage."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Feuillage collectif ; la glose décrit la feuille comme organe unique. Voisin : partie/tout. Doute : lemmes leafage, foliage."
+   }
+  },
+  {
+   "id": "07e6ba8e",
+   "mot": "agitateur",
+   "categorie": "nom",
+   "traduction": "stirrer",
+   "indication_jointe_a_la_traduction": "Laboratoire",
+   "sens_vise": {
+    "lemmes_en": [
+     "scaremonger",
+     "stirrer"
+    ],
+    "glose_en": "a person who spreads frightening rumors and stirs up trouble",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "alarmist"
+      ],
+      "glose_en": "a person who alarms others needlessly"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Doute : agitateur désigne tout fauteur de troubles ; le synset est cas plus particulier, alarmiste propageant rumeurs."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Agitateur de laboratoire traduit stirrer (tige) ; le synset est la personne semant des rumeurs alarmistes. Doute : agitateur désigne aussi une personne."
+   }
+  },
+  {
+   "id": "8e4cf009",
+   "mot": "axe",
+   "categorie": "nom",
+   "traduction": "axis",
+   "indication_jointe_a_la_traduction": "Pièce de fer ou de bois qui passe par le centre d’un corps et qui sert à faire tourner ce corps sur lui-même",
+   "sens_vise": {
+    "lemmes_en": [
+     "axis"
+    ],
+    "glose_en": "a straight line through a body or figure that satisfies certain conditions",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "line"
+      ],
+      "glose_en": "a spatial location defined by a real or imaginary unidimensional extent"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Axe (pièce matérielle tournante) traduit axis ; le synset est la droite géométrique. Relation : objet et ligne abstraite. Doute : axe géométrique existe en français."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Axe : ligne droite servant à un corps ou une figure ; sens géométrique du français."
+   }
+  },
+  {
+   "id": "604ebebd",
+   "mot": "remarque",
+   "categorie": "nom",
+   "traduction": "comment",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "comment",
+     "commentary"
+    ],
+    "glose_en": "a written explanation or criticism or illustration that is added to a book or other textual material; \"he wrote an extended comment on the proposal\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "statement"
+      ],
+      "glose_en": "a message that is stated or declared; a communication (oral or written) setting forth particulars or facts etc; \"according to his statement he was in London on that day\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Remarque écrite ajoutée à un texte (commentaire) ; comment."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Remarque (propos) ; le synset est l'annotation écrite ajoutée à un livre, cas plus particulier."
+   }
+  },
+  {
+   "id": "c6bd889d",
+   "mot": "maintenance",
+   "categorie": "nom",
+   "traduction": "maintenance",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "sustenance",
+     "sustentation",
+     "sustainment",
+     "maintenance",
+     "upkeep"
+    ],
+    "glose_en": "the act of sustaining life by food or providing a means of subsistence; \"they were in want of sustenance\"; \"fishing was their main sustainment\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "support"
+      ],
+      "glose_en": "the activity of providing for or maintaining by supplying with money or necessities; \"his support kept the family together\"; \"they gave him emotional support during difficult times\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Maintenance = entretien technique ; le synset est la subsistance des personnes : relation entretien des choses / des personnes."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Maintenance (entretien technique) traduit maintenance ; le synset est la subsistance par la nourriture (sustenance), sans relation nommable."
+   }
+  },
+  {
+   "id": "ddadff8a",
+   "mot": "charge",
+   "categorie": "nom",
+   "traduction": "charge",
+   "indication_jointe_a_la_traduction": "ce dont on est chargé : magistrature, poste | héraldique | lourde attaque contre un ennemi",
+   "sens_vise": {
+    "lemmes_en": [
+     "accusation",
+     "charge"
+    ],
+    "glose_en": "an assertion that someone is guilty of a fault or offence; \"the newspaper published charges that Jones was guilty of drunken driving\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "assertion",
+       "averment",
+       "asseveration"
+      ],
+      "glose_en": "a declaration that is made emphatically (as if no supporting evidence were necessary)"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Charge au sens d'accusation (les charges retenues) : sens français juridique courant."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Charge (fonction, héraldique, attaque) traduit charge ; le synset est l'accusation. Doute : charge français désigne aussi l'accusation."
+   }
+  },
+  {
+   "id": "75f05965",
+   "mot": "poule",
+   "categorie": "nom",
+   "traduction": "hen",
+   "indication_jointe_a_la_traduction": "(Argot) Femme | Gallinacée",
+   "sens_vise": {
+    "lemmes_en": [
+     "hen"
+    ],
+    "glose_en": "adult female bird",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "bird"
+      ],
+      "glose_en": "warm-blooded egg-laying vertebrates characterized by feathers and forelimbs modified as wings"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Poule : femelle adulte de l'oiseau ; « hen »."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Poule traduit hen (femelle du coq) ; le synset est plus général, toute femelle adulte d'oiseau."
+   }
+  },
+  {
+   "id": "1baa2a84",
+   "mot": "abime",
+   "categorie": "nom",
+   "traduction": "gulf",
+   "indication_jointe_a_la_traduction": "Gouffre très profond",
+   "sens_vise": {
+    "lemmes_en": [
+     "gulf",
+     "disconnect",
+     "disconnection"
+    ],
+    "glose_en": "an unbridgeable disparity (as from a failure of understanding); \"he felt a gulf between himself and his former friends\"; \"there is a vast disconnect between public opinion and federal policy\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "disparity"
+      ],
+      "glose_en": "inequality or difference in some respect"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Abîme, gouffre profond, traduit gulf (gouffre) ; le synset est un fossé d'incompréhension. Relation : propre et figuré."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : abîme au sens figuré d'écart infranchissable ; indication littérale."
+   }
+  },
+  {
+   "id": "b9ea3123",
+   "mot": "pyramide",
+   "categorie": "nom",
+   "traduction": "pyramid",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "pyramid"
+    ],
+    "glose_en": "(stock market) a series of transactions in which the speculator increases his holdings by using the rising market value of those holdings as margin for further purchases",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "speculation",
+       "venture"
+      ],
+      "glose_en": "an investment that is very risky but could yield great profits; \"he knew the stock was a speculation when he bought it\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Pyramid (forme géométrique) ; le synset est la spéculation boursière « pyramidée » : sens étendu."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Pyramide (forme) traduit pyramid ; le synset est la pyramide boursière (spéculation), autre sens du mot anglais."
+   }
+  },
+  {
+   "id": "4a2ebdea",
+   "mot": "Polonais",
+   "categorie": "nom",
+   "traduction": "Pole",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "pole"
+    ],
+    "glose_en": "one of two antipodal points where the Earth's axis of rotation intersects the Earth's surface",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "geographic point",
+       "geographical point"
+      ],
+      "glose_en": "a point on the surface of the Earth"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Le synset est le pôle géographique ; « Pole » (Polonais) est un autre sens de la forme à majuscule."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Le synset est « pole » minuscule (pôle terrestre) ; le Polonais est « Pole ». Deux lectures : casse ou autre sens."
+   }
+  },
+  {
+   "id": "3da6f110",
+   "mot": "céramique",
+   "categorie": "nom",
+   "traduction": "ceramic",
+   "indication_jointe_a_la_traduction": "Matériau",
+   "sens_vise": {
+    "lemmes_en": [
+     "ceramic"
+    ],
+    "glose_en": "an artifact made of hard brittle material produced from nonmetallic minerals by firing at high temperatures",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "instrumentality",
+       "instrumentation"
+      ],
+      "glose_en": "an artifact (or system of artifacts) that is instrumental in accomplishing some end"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Céramique matériau traduit ceramic ; le synset est l'objet en céramique (artefact). Relation : matière et objet. Doute : céramique désigne aussi l'objet."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Céramique : objet en terre cuite, sens français courant."
+   }
+  },
+  {
+   "id": "d39a4524",
+   "mot": "câble",
+   "categorie": "nom",
+   "traduction": "cable",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "cable",
+     "cable length",
+     "cable's length"
+    ],
+    "glose_en": "a nautical unit of depth",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "linear unit",
+       "linear measure"
+      ],
+      "glose_en": "a unit of measurement of length"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : câble, ancienne unité de longueur marine (dixième de mille), cable length ; sens technique rare."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Câble (fil, cordage) traduit cable ; le synset est l'unité nautique (cable's length). Doute : le câble, mesure marine, existe en français."
+   }
+  },
+  {
+   "id": "6162ad4d",
+   "mot": "merde",
+   "categorie": "nom",
+   "traduction": "garbage",
+   "indication_jointe_a_la_traduction": "Chose sans valeur, objet de mauvaise qualité",
+   "sens_vise": {
+    "lemmes_en": [
+     "drivel",
+     "garbage"
+    ],
+    "glose_en": "a worthless message",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "message",
+       "content",
+       "subject matter",
+       "substance"
+      ],
+      "glose_en": "what a communication that is about something is about"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Merde, chose sans valeur ; garbage, drivel, propos sans valeur, convient. Doute : la glose vise un message."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "« Garbage » traduit merde (chose sans valeur) ; le synset est un message sans valeur : cas plus particulier."
+   }
+  },
+  {
+   "id": "b4b5fd13",
+   "mot": "pride",
+   "categorie": "nom",
+   "traduction": "Pride",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "pride",
+     "pridefulness"
+    ],
+    "glose_en": "a feeling of self-respect and personal worth",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "feeling"
+      ],
+      "glose_en": "the experiencing of affective and emotional states; \"she had a feeling of euphoria\"; \"he had terrible feelings of guilt\"; \"I disliked him and the feeling was mutual\""
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis répondent « non » avec des motifs différents",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Le synset est « pride » minuscule (fierté) ; « Pride » est un autre mot à majuscule."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "autre_sens_du_mot_anglais",
+    "justification": "Doute : le synset est le sentiment de fierté ; le « pride » français est l'emprunt (marche des fiertés)."
+   }
+  },
+  {
+   "id": "8b13a9c7",
+   "mot": "Géant",
+   "categorie": "nom",
+   "traduction": "Giant",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "giant",
+     "goliath",
+     "behemoth",
+     "monster",
+     "colossus"
+    ],
+    "glose_en": "someone or something that is abnormally large and powerful",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "anomaly",
+       "unusual person"
+      ],
+      "glose_en": "a person who is unusual"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "non",
+    "motif": "autre_casse",
+    "justification": "Géant (majuscule) traduit Giant ; le synset est le nom commun giant (minuscule), personne très grande. Doute."
+   },
+   "avis_2": {
+    "reponse": "oui",
+    "justification": "Doute : casse due au mot de tête ; sens = géant, être démesuré."
+   }
+  },
+  {
+   "id": "2524dfe9",
+   "mot": "nouvelle lune",
+   "categorie": "nom",
+   "traduction": "new moon",
+   "indication_jointe_a_la_traduction": "(aucune)",
+   "sens_vise": {
+    "lemmes_en": [
+     "new moon",
+     "new phase of the moon"
+    ],
+    "glose_en": "the time at which the Moon appears as a narrow waxing crescent",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "phase of the moon"
+      ],
+      "glose_en": "a time when the Moon presents a particular recurring appearance"
+     }
+    ]
+   },
+   "nature_du_desaccord": "les deux avis donnent des réponses différentes",
+   "avis_1": {
+    "reponse": "oui",
+    "justification": "Doute : glose décrit le croissant ; « nouvelle lune » désigne la phase lunaire, nuance de précision."
+   },
+   "avis_2": {
+    "reponse": "non",
+    "motif": "sens_voisin",
+    "justification": "Nouvelle lune désigne la lune invisible ; le synset est le fin croissant montant, cas plus particulier. Doute."
+   }
+  }
+ ]
+}

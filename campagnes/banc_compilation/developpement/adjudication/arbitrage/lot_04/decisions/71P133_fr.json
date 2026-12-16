@@ -1,0 +1,73 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71P133",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/ef818e19.json",
+    "empreinte": "8ea88caa2ecad4315d04b0e05903d71aabd53105bf1f54e9ecf3b843d072bb4b"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/ef818e19/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/ef818e19/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« sept fois plus que de coutume » : élément autre (degré de la chauffe), non représentable",
+      "valeur_Y": "« sept fois plus que de coutume » : propriété lex:sept_fois_plus_que_de_coutume de la chauffe, représentable",
+      "valeur_premiere": "élément autre (degré de la chauffe), non représentable",
+      "decision": "élément autre ; lecture non représentable",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« after the furnace has been heated seven times more » : plusieurs mots, aucun mot unique"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« sept » seul, sans le groupe « sept fois plus que de coutume »"
+        }
+      ],
+      "motif": "Le 5.2 n'écrit un groupe en un seul type que si une source le donne d'un seul mot ; sinon il se décompose, ce que ce degré ne permet pas. Il n'a pas d'expression dans le langage : élément autre, et la lecture est non représentable (7.2).",
+      "regles": []
+    },
+    {
+      "point": "l2.phi",
+      "valeur_X": "élément autre pour le degré ; clé du groupe TROIS HEBREUX",
+      "valeur_Y": "propriété composée pour le degré ; clé du groupe HEBREUX",
+      "valeur_premiere": "élément autre ; clé HEBREUX",
+      "decision": "élément autre ; clé TROIS HEBREUX",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« after the furnace has been heated seven times more » : plusieurs mots, aucun mot unique"
+        },
+        {
+          "source": "libelle",
+          "citation": "« les trois Hébreux » : dans cette lecture, le numéral nomme l'ensemble connu"
+        }
+      ],
+      "motif": "Outre le degré (comme en l1), la clé : dans la lecture epithete_d_un_ensemble, le numéral nomme le groupe (« the three Musketeers », 4.6), et la clé est le nom tel que le libellé l'écrit (5.3) : TROIS HEBREUX.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait le lieu par une relation « dans » (R-3), des distincts entre Hébreux et exécuteurs (R-17), les Hébreux par un nom dans la première lecture et la clé HEBREUX dans la seconde. Les accords des fiches sur le rôle lieu et sans distincts sont contraires à des règles nées après eux : non rouverts (O-10)."
+  },
+  "fiche_adjugee": "adjugees/ef818e19.json",
+  "regles_creees": []
+}

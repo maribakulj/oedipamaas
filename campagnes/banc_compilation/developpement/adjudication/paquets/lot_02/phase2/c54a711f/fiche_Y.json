@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c54a711f",
+  "notation": "11H(BONIFACE)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "martyr, 'apôtre de Germanie' et archevêque de Mayence",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois qualités coordonnées, apposées à « Boniface »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« apôtre de Germanie », « archevêque », « martyr » sont des mots-clés"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM) / male saints (with NAME)",
+   "description": "le personnage est un saint ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Boniface, martyr, « apôtre de Germanie » et archevêque de Mayence",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BONIFACE",
+      "marque": "difference",
+      "mots": "Boniface"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MAYENCE",
+      "marque": "difference",
+      "mots": "Mayence"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "de Mayence"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:martyr",
+        "lex:apôtre_de_germanie",
+        "lex:archevêque"
+       ]
+      },
+      "marque": "difference",
+      "mots": "martyr, 'apôtre de Germanie' et archevêque de Mayence"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "hache enfoncée dans les racines d'un arbre, livre transpercé d'une épée, fontaine (jaillissant sous sa crosse), fouet",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BONIFACE']), nom(v(e2), ['MAYENCE']), relation(v(e1), de, v(e2)), et([type(v(e1), martyr), type(v(e1), 'apôtre_de_germanie'), type(v(e1), 'archevêque')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 d'épithètes coordonnées (3.12), trois termes. « apôtre de Germanie » : un type, mot-clé entier (5.2). « de Mayence » : un lieu, relation lex:de portée par la figure (écriture plus fine impossible). Attributs facultatifs : sans « sa crosse »."
+}

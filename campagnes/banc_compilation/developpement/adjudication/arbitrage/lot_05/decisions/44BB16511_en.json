@@ -1,0 +1,67 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "44BB16511",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/ebd167c2.json",
+    "empreinte": "559a980a4ce5b9c6714bd223e6834f6dbb6503ae637449505c81b16ba6be2162"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/ebd167c2/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/ebd167c2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "procession en référent (propriété coronation), relation lex:of héritée vers la souveraine",
+      "valeur_Y": "procession en événement (propriété coronation), souveraine sans lien avec le cortège",
+      "valeur_premiere": "procession en référent, coronation en événement dont la souveraine est patiente",
+      "decision": "la souveraine est rattachée au cortège (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« ceremonial procession, parade, pageant ~ installation of a ruler - BB - female ruler » : la qualification BB porte sur la figure de la cérémonie",
+          "notation": "44BB1651"
+        }
+      ],
+      "motif": "Le 4.10 veut la conjonction de la base et de la qualification, « rattachée au référent que fixe le parent qualifié » : 44BB1651 fait de la souveraine celle de la cérémonie à laquelle appartient le cortège. Y la laisse sans lien, ce que le 4.10 exclut. L'écriture de X (relation héritée) suffit à ce rattachement ; ma lecture première (souveraine patiente d'un couronnement) dit davantage que le libellé.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« female ruler » : type lex:ruler et propriété lex:female",
+      "valeur_Y": "type lex:ruler et propriété lex:female",
+      "valeur_premiere": "un seul type lex:female_ruler",
+      "decision": "« female ruler » en un seul type composé lex:female_ruler",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« souveraine » : un seul mot"
+        }
+      ],
+      "motif": "Accord rouvert contre un texte explicite du 5.2 (O-9) : un groupe de mots s'écrit en un seul type composé quand l'autre langue le dit d'un seul mot. Le français dit « souveraine ». La décomposition des deux fiches est contraire au texte.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Je retiens l'écriture de X (relation héritée du cortège vers la souveraine) au lieu de ma lecture première (couronnement en événement, souveraine patiente) : le libellé ne dit pas le couronnement comme action, seulement le cortège qualifié par lui."
+  },
+  "fiche_adjugee": "adjugees/ebd167c2.json",
+  "regles_creees": []
+}

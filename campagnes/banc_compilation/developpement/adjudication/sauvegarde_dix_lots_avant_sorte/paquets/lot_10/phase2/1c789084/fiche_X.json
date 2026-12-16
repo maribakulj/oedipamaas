@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1c789084",
+  "notation": "71E531",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Joshua 10:28-43)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Joshua 10 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "davantage de territoire cananéen du sud est conquis par les Israélites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:territory",
+      "marque": "difference",
+      "mots": "territory"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:more",
+      "marque": "difference",
+      "mots": "more"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:south",
+      "marque": "difference",
+      "mots": "south"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:canaanite",
+      "marque": "difference",
+      "mots": "Canaanite"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:capture",
+      "marque": "difference",
+      "mots": "captured"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "territory is captured"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:israelite",
+      "marque": "difference",
+      "mots": "Israelites"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "by the Israelites"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), territory), propriete(v(x1), more), propriete(v(x1), south), propriete(v(x1), canaanite), evenement(v(e2), capture), role(v(e2), patient, v(x1)), type(v(x3), israelite), role(v(e2), agent, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D6 en renvoi. Pas de D2 : le territoire n'est pas une figure. « more south Canaanite territory » : j'ai décomposé en trois propriétés ; « more » est un doute (comparatif sans référent). Rien dans le parent ni les sœurs : différence."
+}

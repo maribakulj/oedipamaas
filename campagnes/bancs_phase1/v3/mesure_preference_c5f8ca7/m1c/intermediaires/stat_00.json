@@ -1,0 +1,59 @@
+{
+ "graine": 20261214,
+ "n_par_strate_et_par_langue": 40,
+ "textes_dans_les_deux_passes": 600,
+ "textes_mesures_dans_les_deux": 596,
+ "textes_exclus_interrompus_dans_une_passe": [
+  [
+   "fr",
+   42,
+   "indetermine"
+  ],
+  [
+   "fr",
+   70,
+   "indetermine"
+  ],
+  [
+   "fr",
+   126,
+   "negatif"
+  ],
+  [
+   "fr",
+   200,
+   "indetermine"
+  ]
+ ],
+ "elements_par_strate_et_langue": {
+  "fr": {
+   "H_seul": 1340,
+   "R_seul": 1540,
+   "commun": 17389
+  },
+  "en": {
+   "H_seul": 487,
+   "R_seul": 540,
+   "commun": 6381
+  }
+ },
+ "elements_tires": {
+  "fr": {
+   "commun": 40,
+   "H_seul": 40,
+   "R_seul": 40
+  },
+  "en": {
+   "H_seul": 40,
+   "R_seul": 40,
+   "commun": 40
+  }
+ },
+ "elements_tires_par_nature_de_lien": {
+  "chemin": 176,
+  "couverture": 38,
+  "chemin+couverture": 26
+ },
+ "commit_H": "c5f8ca710864a7be589f8b805240d61e54652508",
+ "commit_R": "c5f8ca710864a7be589f8b805240d61e54652508"
+}

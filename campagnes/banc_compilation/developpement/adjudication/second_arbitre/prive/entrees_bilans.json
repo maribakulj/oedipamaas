@@ -1,0 +1,69 @@
+{
+ "description": "Points d'accords rouverts tels que les BILAN_ARBITRE.md des dix lots les listent (transcription manuelle). 'unite' est un id d'unite ou 'NOTATION|langue' (resolu dans le lot). 'classement' et 'contient' (facultatifs) departagent plusieurs points de meme nom dans une unite : sous-chaine, sans casse, de valeur_X + valeur_Y. 'resolution' dit si le point a du etre choisi par l'ingenieur parce que le bilan ne nomme que l'unite.",
+ "entrees": [
+  {"lot":"01","unite":"31A262321|en","point":"c1.fonctions","bilan":"lot_01 §1","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"01","unite":"33C9|fr","point":"c1.fonctions","bilan":"lot_01 §1","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"01","unite":"92L211|fr","point":"constructions","bilan":"lot_01 §1 et §5.3","resolution":"point choisi (le bilan nomme l'unite ; §5.3 : le D4 omis par les deux fiches)"},
+  {"lot":"01","unite":"92L16|en","point":"c1.fonctions","bilan":"lot_01 §1","resolution":"point choisi (seul point de l'unite)"},
+
+  {"lot":"02","unite":"f7c30164","point":"constructions","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"90315b94","point":"constructions","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"92514278","point":"marquage:e1","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"abe589af","point":"l1.phi","contient":"instrument de strike","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"fb851a43","point":"l1.phi","contient":"hoofed","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"f28e52a5","point":"constructions","bilan":"lot_02 §3"},
+  {"lot":"02","unite":"170f1d7f","point":"l1.representabilite","bilan":"lot_02 §3"},
+
+  {"lot":"03","unite":"11H(SIMON)|en","point":"constructions","bilan":"lot_03 §4 (O-4)"},
+  {"lot":"03","unite":"47F|en","point":"c1.fonctions","bilan":"lot_03 §4 (O-4)"},
+  {"lot":"03","unite":"47F|en","point":"l1.representabilite","bilan":"lot_03 §4 (O-4)"},
+  {"lot":"03","unite":"11HH(PETRONILLA)82|en","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"03","unite":"11H(ZENO)32|en","point":"l1.phi","contient":"lex:saint","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"03","unite":"11H(PETER CANISIUS)13|en","point":"l1.phi","contient":"fondu avec","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"03","unite":"92C5911|fr","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"03","unite":"11P32|fr","point":"constructions","bilan":"lot_03 §4"},
+  {"lot":"03","unite":"11H(IGNATIUS)|en","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+  {"lot":"03","unite":"11H(PETER)131|fr","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_03 §4","resolution":"point choisi (le bilan nomme l'unite)"},
+
+  {"lot":"04","unite":"92N1|en","point":"constructions","bilan":"lot_04 §4"},
+  {"lot":"04","unite":"12A755|en","point":"l1.phi","contient":"duties","bilan":"lot_04 §4"},
+  {"lot":"04","unite":"48C5155|en","point":"l1.phi","contient":"implements","bilan":"lot_04 §4"},
+  {"lot":"04","unite":"71W64(Job 41)|en","point":"l1.phi","contient":"Dieu, Job","bilan":"lot_04 §4"},
+  {"lot":"04","unite":"96B71|fr","point":"l1.phi","contient":"Latium","bilan":"lot_04 §4"},
+
+  {"lot":"05","unite":"52d70331","point":"constructions","bilan":"lot_05 §4"},
+  {"lot":"05","unite":"52d70331","point":"l1.phi","bilan":"lot_05 §4"},
+  {"lot":"05","unite":"21e6b2da","point":"constructions","bilan":"lot_05 §4"},
+  {"lot":"05","unite":"587b567f","point":"l1.phi","contient":"winged horse","bilan":"lot_05 §4"},
+  {"lot":"05","unite":"c3cb405b","point":"l1.phi","contient":"disjonction","bilan":"lot_05 §4"},
+  {"lot":"05","unite":"ebd167c2","point":"l1.phi","contient":"female ruler","bilan":"lot_05 §4"},
+
+  {"lot":"06","unite":"b029506f","point":"constructions","bilan":"lot_06 §3"},
+  {"lot":"06","unite":"3c6b1f7d","point":"constructions","bilan":"lot_06 §3"},
+  {"lot":"06","unite":"613fc969","point":"l1.representabilite","bilan":"lot_06 §3"},
+  {"lot":"06","unite":"995aa293","point":"constructions","bilan":"lot_06 §3"},
+
+  {"lot":"07","unite":"73F3564|fr","point":"l1.phi","contient":"distincts","bilan":"lot_07 §2"},
+  {"lot":"07","unite":"c662b587","point":"l1.phi","classement":"erreur_des_deux","contient":"combustion","bilan":"lot_07 §2 (41B123 en)","resolution":"point choisi (le bilan nomme l'unite et le contenu)"},
+
+  {"lot":"08","unite":"b7b082f8","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_08 (Accords rouverts)"},
+  {"lot":"08","unite":"22e9d437","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_08 (Accords rouverts)"},
+  {"lot":"08","unite":"0302ac2d","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_08 (Accords rouverts)"},
+  {"lot":"08","unite":"22847b7f","point":"l1.phi","contient":"Israélites","bilan":"lot_08 (Accords rouverts)"},
+  {"lot":"08","unite":"48552508","point":"l1.phi","classement":"erreur_des_deux","bilan":"lot_08 (Accords rouverts)"},
+  {"lot":"08","unite":"0e0d2552","point":"l1.phi","bilan":"lot_08 (Accords rouverts)"},
+
+  {"lot":"09","unite":"30a13c77","point":"l1.phi","bilan":"lot_09 §3"},
+
+  {"lot":"10","unite":"2360d434","point":"constructions","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"3ef17b5c","point":"constructions","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"b118c166","point":"l1.phi","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"aa52f74b","point":"constructions","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"aa52f74b","point":"l1.phi","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"8735e83f","point":"l1.phi","contient":"personified","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"280c787b","point":"l1.phi","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"e0d0f3be","point":"constructions","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"068a3c26","point":"constructions","bilan":"lot_10 §4"},
+  {"lot":"10","unite":"068a3c26","point":"l1.phi","bilan":"lot_10 §4"}
+ ]
+}

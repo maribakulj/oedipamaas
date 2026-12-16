@@ -1,0 +1,2801 @@
+{
+ "langue_du_texte": "en",
+ "elements": [
+  {
+   "id": "2c072b92",
+   "texte": "In a meadow a group of children sit in a ring and quietly pass a ball from hand to hand.",
+   "mot": {
+    "forme": "ball",
+    "lemme": "ball",
+    "position_dans_le_texte": [
+     65,
+     69
+    ]
+   },
+   "phrase": {
+    "texte": "In a meadow a group of children sit in a ring and quietly pass a ball from hand to hand.",
+    "position_dans_le_texte": [
+     0,
+     88
+    ],
+    "position_du_mot_dans_la_phrase": [
+     65,
+     69
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:07961016-n",
+    "lemmes_en": [
+     "ball",
+     "clod",
+     "glob",
+     "lump",
+     "clump",
+     "chunk"
+    ],
+    "lemmes_fr": [
+     "bal",
+     "balle",
+     "ballon",
+     "bille",
+     "bloc",
+     "bosse",
+     "boule",
+     "buche",
+     "bûche",
+     "couille",
+     "marron",
+     "morceau",
+     "pièce",
+     "sphère",
+     "testicule",
+     "touffe"
+    ],
+    "glose_en": "a compact mass; \"a ball of mud caught him on the shoulder\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:07959269-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "agglomeration"
+      ],
+      "glose_en": "a jumbled collection or mass"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00031264-n",
+     "lemmes_en": [
+      "group",
+      "grouping"
+     ],
+     "lemmes_fr": [
+      "ensemble",
+      "groupe",
+      "groupement",
+      "équipe"
+     ],
+     "glose_en": "any number of entities (members) considered as a unit"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00031264-n": "non"
+     },
+     "justification": "Ball = masse compacte (ball of mud) ; ici balle de jeu ; une masse n'est pas un ensemble d'entités."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:00031264-n": "non"
+     },
+     "justification": "Ball = masse compacte (boule de boue) ; le texte est une balle de jeu ; une masse n'est pas un groupe d'entités."
+    }
+   ]
+  },
+  {
+   "id": "a7480bd2",
+   "texte": "Saint Dionysius the Areopagite, still a pagan judge of the Areopagus, listens to Saint Paul preaching in Athens and is converted.",
+   "mot": {
+    "forme": "judge",
+    "lemme": "judge",
+    "position_dans_le_texte": [
+     46,
+     51
+    ]
+   },
+   "phrase": {
+    "texte": "Saint Dionysius the Areopagite, still a pagan judge of the Areopagus, listens to Saint Paul preaching in Athens and is converted.",
+    "position_dans_le_texte": [
+     0,
+     129
+    ],
+    "position_du_mot_dans_la_phrase": [
+     46,
+     51
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:10066732-n",
+    "lemmes_en": [
+     "evaluator",
+     "judge"
+    ],
+    "lemmes_fr": [
+     "juge",
+     "juger",
+     "magistrat"
+    ],
+    "glose_en": "an authority who is able to estimate worth or quality",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:09824361-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "authority"
+      ],
+      "glose_en": "an expert whose views are taken as definitive; \"he is an authority on corporate law\""
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "justification": "Judge = connaisseur évaluateur (judge of wine) ; ici juge de l'Aréopage, magistrat ; sens rarement iconographique : doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "justification": "Judge = évaluateur/connaisseur ; le texte est un juge de l'Aréopage (juridique)."
+    }
+   ]
+  },
+  {
+   "id": "b440b978",
+   "texte": "A peasant family sits round a table, spooning porridge from a common bowl and passing round a jug of beer.",
+   "mot": {
+    "forme": "bowl",
+    "lemme": "bowl",
+    "position_dans_le_texte": [
+     69,
+     73
+    ]
+   },
+   "phrase": {
+    "texte": "A peasant family sits round a table, spooning porridge from a common bowl and passing round a jug of beer.",
+    "position_dans_le_texte": [
+     0,
+     106
+    ],
+    "position_du_mot_dans_la_phrase": [
+     69,
+     73
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:13893694-n",
+    "lemmes_en": [
+     "bowl",
+     "trough"
+    ],
+    "lemmes_fr": [
+     "abreuvoir",
+     "auge",
+     "bassin",
+     "boule",
+     "creux",
+     "cuvette",
+     "écuelle"
+    ],
+    "glose_en": "a concave shape with an open top",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:13864965-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "concave shape",
+       "concavity",
+       "incurvation",
+       "incurvature"
+      ],
+      "glose_en": "a shape that curves or bends inward"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "justification": "Bowl = forme concave ; ici bol-récipient."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "justification": "Bowl = forme concave ; le texte est un récipient (autre sens)."
+    }
+   ]
+  },
+  {
+   "id": "13633e1f",
+   "texte": "A single allegorical figure personifies Hearing alone: a young woman playing a lute, a stag listening at her side.",
+   "mot": {
+    "forme": "figure",
+    "lemme": "figure",
+    "position_dans_le_texte": [
+     21,
+     27
+    ]
+   },
+   "phrase": {
+    "texte": "A single allegorical figure personifies Hearing alone:",
+    "position_dans_le_texte": [
+     0,
+     54
+    ],
+    "position_du_mot_dans_la_phrase": [
+     21,
+     27
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:03178782-n",
+    "lemmes_en": [
+     "design",
+     "pattern",
+     "figure"
+    ],
+    "lemmes_fr": [
+     "chiffre",
+     "conception",
+     "design",
+     "dessein",
+     "dessin",
+     "esquisse",
+     "figure",
+     "figurine",
+     "forme",
+     "ligne",
+     "motif",
+     "patron",
+     "pattern",
+     "plan",
+     "projet",
+     "schéma"
+    ],
+    "glose_en": "a decorative or artistic work; \"the coach had a design on the doors\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03169390-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "decoration",
+       "ornament",
+       "ornamentation"
+      ],
+      "glose_en": "something used to beautify"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:03169390-n",
+     "lemmes_en": [
+      "decoration",
+      "ornament",
+      "ornamentation"
+     ],
+     "lemmes_fr": [
+      "agrément",
+      "décoration",
+      "ornement",
+      "ornementation",
+      "parure"
+     ],
+     "glose_en": "something used to beautify"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:03169390-n": "oui"
+     },
+     "justification": "Figure = motif décoratif ; ici figure allégorique, personnage ; un motif décoratif sert à orner."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:03169390-n": "oui"
+     },
+     "justification": "Figure = motif/dessin décoratif ; le texte est une figure allégorique (personne) ; un motif est une décoration."
+    }
+   ]
+  },
+  {
+   "id": "9dc8d8ab",
+   "texte": "A portrait of a young woman holding a fan before her mouth, which hides her upper lip.",
+   "mot": {
+    "forme": "mouth",
+    "lemme": "mouth",
+    "position_dans_le_texte": [
+     53,
+     58
+    ]
+   },
+   "phrase": {
+    "texte": "A portrait of a young woman holding a fan before her mouth, which hides her upper lip.",
+    "position_dans_le_texte": [
+     0,
+     86
+    ],
+    "position_du_mot_dans_la_phrase": [
+     53,
+     58
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:03794392-n",
+    "lemmes_en": [
+     "mouth"
+    ],
+    "lemmes_fr": [
+     "bouche",
+     "embouchure",
+     "gueule"
+    ],
+    "glose_en": "the opening of a jar or bottle; \"the jar had a wide mouth\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03848729-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "opening"
+      ],
+      "glose_en": "a vacant or unobstructed space that is man-made; \"they left a small opening for the cat at the bottom of the door\""
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "justification": "Mouth = goulot de bouteille ; ici bouche du portrait."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "justification": "Mouth = ouverture d'un récipient ; le texte est la bouche."
+    }
+   ]
+  },
+  {
+   "id": "11266720",
+   "texte": "Outside, in the farmyard, a cow dozes on straw by the stable and hens cackle in a cage near the coop, all kept out of the house.",
+   "mot": {
+    "forme": "straw",
+    "lemme": "straw",
+    "position_dans_le_texte": [
+     41,
+     46
+    ]
+   },
+   "phrase": {
+    "texte": "Outside, in the farmyard, a cow dozes on straw by the stable and hens cackle in a cage near the coop, all kept out of the house.",
+    "position_dans_le_texte": [
+     0,
+     128
+    ],
+    "position_du_mot_dans_la_phrase": [
+     41,
+     46
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:14805899-n",
+    "lemmes_en": [
+     "chaff",
+     "husk",
+     "shuck",
+     "stalk",
+     "straw",
+     "stubble"
+    ],
+    "lemmes_fr": [
+     "bale",
+     "balle",
+     "barbe de trois jours",
+     "chaff",
+     "chaume",
+     "paille",
+     "queue",
+     "tige",
+     "écorce"
+    ],
+    "glose_en": "material consisting of seed coverings and small pieces of stem or leaves that have been separated from the seeds",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:14991712-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "plant material",
+       "plant substance"
+      ],
+      "glose_en": "material derived from plants"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00020827-n",
+     "lemmes_en": [
+      "matter"
+     ],
+     "lemmes_fr": [
+      "affaire",
+      "cause",
+      "chose",
+      "matière",
+      "substance"
+     ],
+     "glose_en": "that which has mass and occupies space; \"physicists study both the nature of matter and the forces which govern it\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e1",
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "k": {
+      "wn30:00020827-n": "oui"
+     },
+     "justification": "Paille comme tiges séparées du grain ; sens du texte ; matière donc matter."
+    },
+    {
+     "e1": "incertain",
+     "e2": "incertain",
+     "e3": "oui",
+     "k": {
+      "wn30:00020827-n": "oui"
+     },
+     "justification": "Glose = menue paille/balle ; straw usuel = tiges sèches, recoupement partiel ; litière de vache plausible ; la paille matière a une mass."
+    }
+   ]
+  },
+  {
+   "id": "52382be7",
+   "texte": "An army moves along a road in a long column; whether it is advancing or retreating cannot be told.",
+   "mot": {
+    "forme": "army",
+    "lemme": "army",
+    "position_dans_le_texte": [
+     3,
+     7
+    ]
+   },
+   "phrase": {
+    "texte": "An army moves along a road in a long column; whether it is advancing or retreating cannot be told.",
+    "position_dans_le_texte": [
+     0,
+     98
+    ],
+    "position_du_mot_dans_la_phrase": [
+     3,
+     7
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:08183290-n",
+    "lemmes_en": [
+     "army"
+    ],
+    "lemmes_fr": [
+     "armée"
+    ],
+    "glose_en": "a large number of people united for some specific purpose",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:08182379-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "crowd"
+      ],
+      "glose_en": "a large number of things or people considered together; \"a crowd of insects assembled around the flowers\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:08182379-n",
+     "lemmes_en": [
+      "crowd"
+     ],
+     "lemmes_fr": [
+      "amas",
+      "assistance",
+      "audience",
+      "foule"
+     ],
+     "glose_en": "a large number of things or people considered together; \"a crowd of insects assembled around the flowers\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "k": {
+      "wn30:08182379-n": "oui"
+     },
+     "justification": "Army = grand nombre de personnes unies ; l'armée du texte est militaire, correspond mal au sens figuré ; une armée est une foule/multitude."
+    },
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "k": {
+      "wn30:08182379-n": "oui"
+     },
+     "justification": "Army = grand nombre de personnes unies ; une armée est une foule au sens large."
+    }
+   ]
+  },
+  {
+   "id": "d8e0d308",
+   "texte": "Two grinning boys crouch behind a wall near the schoolmaster's door; what they are up to is hidden from view.",
+   "mot": {
+    "forme": "view",
+    "lemme": "view",
+    "position_dans_le_texte": [
+     104,
+     108
+    ]
+   },
+   "phrase": {
+    "texte": "Two grinning boys crouch behind a wall near the schoolmaster's door; what they are up to is hidden from view.",
+    "position_dans_le_texte": [
+     0,
+     109
+    ],
+    "position_du_mot_dans_la_phrase": [
+     104,
+     108
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:00881649-n",
+    "lemmes_en": [
+     "view",
+     "survey",
+     "sight"
+    ],
+    "lemmes_fr": [
+     "allure",
+     "arpentage",
+     "avis",
+     "mire",
+     "opinion",
+     "recherche",
+     "vision",
+     "vue"
+    ],
+    "glose_en": "the act of looking or seeing or observing; \"he tried to get a better view of it\"; \"his survey of the battlefield was limited\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:00877127-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "look",
+       "looking",
+       "looking at"
+      ],
+      "glose_en": "the act of directing the eyes toward something and perceiving it visually; \"he went out to have a look\"; \"his look was fixed on her eyes\"; \"he gave it a good looking at\"; \"his camera does his looking for him\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00029378-n",
+     "lemmes_en": [
+      "event"
+     ],
+     "lemmes_fr": [
+      "évènement",
+      "événement"
+     ],
+     "glose_en": "something that happens at a given place and time"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3",
+    "k:wn30:00029378-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "incertain",
+     "k": {
+      "wn30:00029378-n": "incertain"
+     },
+     "justification": "View = acte de regarder ; « hidden from view » proche du champ de vision, doute ; K : acte vs événement, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "non",
+     "k": {
+      "wn30:00029378-n": "oui"
+     },
+     "justification": "View = acte de regarder ; « hidden from view » proche mais plutôt champ de vision : doute ; voir est un événement."
+    }
+   ]
+  },
+  {
+   "id": "b6860537",
+   "texte": "Two crowned women embrace and kiss: Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+   "mot": {
+    "forme": "Peace",
+    "lemme": "peace",
+    "position_dans_le_texte": [
+     36,
+     41
+    ]
+   },
+   "phrase": {
+    "texte": "Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+    "position_dans_le_texte": [
+     36,
+     108
+    ],
+    "position_du_mot_dans_la_phrase": [
+     0,
+     5
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:06773976-n",
+    "lemmes_en": [
+     "peace",
+     "peace treaty",
+     "pacification"
+    ],
+    "lemmes_fr": [
+     "pacification",
+     "paix",
+     "traité de paix"
+    ],
+    "glose_en": "a treaty to cease hostilities; \"peace came on November 11th\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:06773434-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "treaty",
+       "pact",
+       "accord"
+      ],
+      "glose_en": "a written agreement between two states or sovereigns"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00033020-n",
+     "lemmes_en": [
+      "communication"
+     ],
+     "lemmes_fr": [
+      "communication",
+      "renseignement"
+     ],
+     "glose_en": "something that is communicated by or to or between people or groups"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3",
+    "k:wn30:00033020-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:00033020-n": "incertain"
+     },
+     "justification": "Peace = traité de paix ; le texte personnifie la Paix ; K : traité vs communication, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00033020-n": "oui"
+     },
+     "justification": "Peace = traité de paix ; ici la Paix personnifiée ; un traité écrit est communiqué entre États."
+    }
+   ]
+  },
+  {
+   "id": "5d73120e",
+   "texte": "A young woman personifying Slowness creeps along leaning on a staff, a tortoise at her feet, her garment hanging still.",
+   "mot": {
+    "forme": "leaning",
+    "lemme": "lean",
+    "position_dans_le_texte": [
+     49,
+     56
+    ]
+   },
+   "phrase": {
+    "texte": "A young woman personifying Slowness creeps along leaning on a staff, a tortoise at her feet, her garment hanging still.",
+    "position_dans_le_texte": [
+     0,
+     119
+    ],
+    "position_du_mot_dans_la_phrase": [
+     49,
+     56
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:00688261-v",
+    "lemmes_en": [
+     "lean"
+    ],
+    "lemmes_fr": [],
+    "glose_en": "rely on for support; \"We can lean on this man\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:00688377-v",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "trust",
+       "swear",
+       "rely",
+       "bank"
+      ],
+      "glose_en": "have confidence or faith in; \"We can trust in God\"; \"Rely on your friends\"; \"bank on your good education\"; \"I swear by my grandmother's recipes\""
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e2",
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "incertain",
+     "justification": "Lean = s'appuyer sur (qqn) ; s'appuyer sur un bâton est littéralement prendre appui, glose plutôt figurée."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "justification": "Lean on = compter sur quelqu'un (figuré) ; ici appui physique sur un bâton."
+    }
+   ]
+  },
+  {
+   "id": "337a61db",
+   "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+   "mot": {
+    "forme": "king",
+    "lemme": "king",
+    "position_dans_le_texte": [
+     6,
+     10
+    ]
+   },
+   "phrase": {
+    "texte": "Ahab, king of Israel, receives Syrian envoys in his hall; his answer is not shown.",
+    "position_dans_le_texte": [
+     0,
+     82
+    ],
+    "position_du_mot_dans_la_phrase": [
+     6,
+     10
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:03618101-n",
+    "lemmes_en": [
+     "king"
+    ],
+    "lemmes_fr": [
+     "king",
+     "roi",
+     "roitelet"
+    ],
+    "glose_en": "(chess) the weakest but the most important piece",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03014440-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "chessman",
+       "chess piece"
+      ],
+      "glose_en": "any of 16 white and 16 black pieces used in playing the game of chess"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "justification": "King = roi aux échecs ; ici roi Achab."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "justification": "King = roi du jeu d'échecs ; le texte est un roi biblique."
+    }
+   ]
+  },
+  {
+   "id": "c6982c8b",
+   "texte": "Inside the cathedral, the long central nave runs from the west door to the crossing, lined with arcades.",
+   "mot": {
+    "forme": "crossing",
+    "lemme": "crossing",
+    "position_dans_le_texte": [
+     75,
+     83
+    ]
+   },
+   "phrase": {
+    "texte": "Inside the cathedral, the long central nave runs from the west door to the crossing, lined with arcades.",
+    "position_dans_le_texte": [
+     0,
+     104
+    ],
+    "position_du_mot_dans_la_phrase": [
+     75,
+     83
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:03581125-n",
+    "lemmes_en": [
+     "intersection",
+     "crossroad",
+     "crossway",
+     "crossing",
+     "carrefour"
+    ],
+    "lemmes_fr": [
+     "carrefour",
+     "croisement",
+     "décussation",
+     "franchissement",
+     "groupe carrefour",
+     "intersection",
+     "nœud",
+     "passage",
+     "traversée"
+    ],
+    "glose_en": "a junction where one street or road crosses another",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03605722-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "junction"
+      ],
+      "glose_en": "the place where two or more things come together"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:08664443-n",
+     "lemmes_en": [
+      "topographic point",
+      "place",
+      "spot"
+     ],
+     "lemmes_fr": [
+      "endroit",
+      "lieu",
+      "localité",
+      "message publicitaire",
+      "place",
+      "point",
+      "site",
+      "spot",
+      "tache"
+     ],
+     "glose_en": "a point located with respect to surface features of some region; \"this is a nice place for a picnic\"; \"a bright spot on a planet\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:08664443-n": "oui"
+     },
+     "justification": "Crossing = carrefour ; le texte est la croisée du transept ; un carrefour est un lieu."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:08664443-n": "oui"
+     },
+     "justification": "Crossing = carrefour routier ; ici croisée du transept ; un carrefour est un lieu."
+    }
+   ]
+  },
+  {
+   "id": "a153ac2f",
+   "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+   "mot": {
+    "forme": "head",
+    "lemme": "head",
+    "position_dans_le_texte": [
+     26,
+     30
+    ]
+   },
+   "phrase": {
+    "texte": "A woodcut monster has the head and long naked tail of a rat; the rest of its body is lost where the sheet is cropped.",
+    "position_dans_le_texte": [
+     0,
+     117
+    ],
+    "position_du_mot_dans_la_phrase": [
+     26,
+     30
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:07418822-n",
+    "lemmes_en": [
+     "pass",
+     "head",
+     "straits"
+    ],
+    "lemmes_fr": [
+     "cape",
+     "chef",
+     "directeur",
+     "détroit",
+     "en-tête",
+     "fellation",
+     "fond",
+     "passe",
+     "sep",
+     "tête",
+     "têtière"
+    ],
+    "glose_en": "a difficult juncture; \"a pretty pass\"; \"matters came to a head yesterday\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:07416714-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "juncture",
+       "occasion"
+      ],
+      "glose_en": "an event that occurs at a critical time; \"at such junctures he always had an impulse to leave\"; \"it was needed only on special occasions\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00029378-n",
+     "lemmes_en": [
+      "event"
+     ],
+     "lemmes_fr": [
+      "évènement",
+      "événement"
+     ],
+     "glose_en": "something that happens at a given place and time"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:00029378-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00029378-n": "incertain"
+     },
+     "justification": "Head = situation critique (come to a head) ; le texte est la tête de rat ; K : conjoncture vs événement, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00029378-n": "oui"
+     },
+     "justification": "Head = situation critique (come to a head) ; ici tête du monstre ; un moment critique est un événement."
+    }
+   ]
+  },
+  {
+   "id": "5332ac64",
+   "texte": "The drawing shows a flat spiral line coiling outward on the page, like the groove of a snail shell seen from above, with no depth at all.",
+   "mot": {
+    "forme": "groove",
+    "lemme": "groove",
+    "position_dans_le_texte": [
+     75,
+     81
+    ]
+   },
+   "phrase": {
+    "texte": "The drawing shows a flat spiral line coiling outward on the page, like the groove of a snail shell seen from above, with no depth at all.",
+    "position_dans_le_texte": [
+     0,
+     137
+    ],
+    "position_du_mot_dans_la_phrase": [
+     75,
+     81
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:13893786-n",
+    "lemmes_en": [
+     "groove",
+     "channel"
+    ],
+    "lemmes_fr": [
+     "bande",
+     "canal",
+     "chaîne",
+     "coulisse",
+     "détroit",
+     "rainure",
+     "sillon",
+     "voie"
+    ],
+    "glose_en": "a long narrow furrow cut either by a natural process (such as erosion) or by a tool (as e.g. a groove in a phonograph record)",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:13896369-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "depression",
+       "impression",
+       "imprint"
+      ],
+      "glose_en": "a concavity in a surface produced by pressing; \"he left the impression of his fingers in the soft mud\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00027807-n",
+     "lemmes_en": [
+      "shape",
+      "form"
+     ],
+     "lemmes_fr": [
+      "classe",
+      "forme",
+      "formulaire",
+      "plastique",
+      "shape"
+     ],
+     "glose_en": "the spatial arrangement of something as distinct from its substance; \"geometry is the mathematical science of shape\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3",
+    "k:wn30:00027807-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "incertain",
+     "k": {
+      "wn30:00027807-n": "incertain"
+     },
+     "justification": "Groove = sillon creusé ; spirale de coquille ; rarement iconographique ; un sillon est une dépression, pas clairement une forme."
+    },
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "k": {
+      "wn30:00027807-n": "oui"
+     },
+     "justification": "Groove = sillon, creux étroit ; correspond à la rainure de la spirale ; un creux est une forme."
+    }
+   ]
+  },
+  {
+   "id": "936223e7",
+   "texte": "On the kitchen table lies a round fruit tart, a slice already cut from it, beside the knife.",
+   "mot": {
+    "forme": "table",
+    "lemme": "table",
+    "position_dans_le_texte": [
+     15,
+     20
+    ]
+   },
+   "phrase": {
+    "texte": "On the kitchen table lies a round fruit tart, a slice already cut from it, beside the knife.",
+    "position_dans_le_texte": [
+     0,
+     92
+    ],
+    "position_du_mot_dans_la_phrase": [
+     15,
+     20
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:09351905-n",
+    "lemmes_en": [
+     "mesa",
+     "table"
+    ],
+    "lemmes_fr": [
+     "liste",
+     "mesa",
+     "table",
+     "tableau"
+    ],
+    "glose_en": "flat tableland with steep edges; \"the tribe was relatively safe on the mesa but they had to descend into the valley for water\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:09453008-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "tableland",
+       "plateau"
+      ],
+      "glose_en": "a relatively flat highland"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00002684-n",
+     "lemmes_en": [
+      "object",
+      "physical object"
+     ],
+     "lemmes_fr": [
+      "chose",
+      "complément",
+      "mobile",
+      "objet"
+     ],
+     "glose_en": "a tangible and visible entity; an entity that can cast a shadow; \"it was full of rackets, balls and other objects\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3",
+    "k:wn30:00002684-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00002684-n": "incertain"
+     },
+     "justification": "Table = mesa ; le texte est un meuble ; K : un relief est-il un objet physique, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:00002684-n": "oui"
+     },
+     "justification": "Table = mesa, plateau ; ici table de cuisine ; terme géographique peu employé en iconographie : doute ; un plateau est un objet physique."
+    }
+   ]
+  },
+  {
+   "id": "e46e790f",
+   "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+   "mot": {
+    "forme": "hands",
+    "lemme": "hand",
+    "position_dans_le_texte": [
+     68,
+     73
+    ]
+   },
+   "phrase": {
+    "texte": "A peasant family sits round a table set with bowls and a jug; their hands rest in their laps.",
+    "position_dans_le_texte": [
+     0,
+     93
+    ],
+    "position_du_mot_dans_la_phrase": [
+     68,
+     73
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:02440250-n",
+    "lemmes_en": [
+     "hand"
+    ],
+    "lemmes_fr": [
+     "aiguille",
+     "main"
+    ],
+    "glose_en": "terminal part of the forelimb in certain vertebrates (e.g. apes or kangaroos); \"the kangaroo's forearms seem undeveloped but the powerful five-fingered hands are skilled at feinting and clouting\"- Springfield (Mass.) Union",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:02440121-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "forepaw"
+      ],
+      "glose_en": "front paw; analogous to the human hand"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:02153445-n",
+     "lemmes_en": [
+      "animal foot",
+      "foot"
+     ],
+     "lemmes_fr": [
+      "patte",
+      "pied"
+     ],
+     "glose_en": "the pedal extremity of vertebrates other than human beings"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e2",
+    "e3",
+    "k:wn30:02153445-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:02153445-n": "non"
+     },
+     "justification": "Hand = extrémité du membre antérieur de l'animal (singe) ; ici mains humaines ; une main n'est pas un pied."
+    },
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "k": {
+      "wn30:02153445-n": "incertain"
+     },
+     "justification": "Hand = extrémité du membre antérieur, exemples d'animaux ; main humaine plausible, doute ; K : patte antérieure vs pied, doute."
+    }
+   ]
+  },
+  {
+   "id": "7f2bfe32",
+   "texte": "An owl perches on a shield in a still life of weapons.",
+   "mot": {
+    "forme": "perches",
+    "lemme": "perch",
+    "position_dans_le_texte": [
+     7,
+     14
+    ]
+   },
+   "phrase": {
+    "texte": "An owl perches on a shield in a still life of weapons.",
+    "position_dans_le_texte": [
+     0,
+     54
+    ],
+    "position_du_mot_dans_la_phrase": [
+     7,
+     14
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:07780173-n",
+    "lemmes_en": [
+     "perch"
+    ],
+    "lemmes_fr": [
+     "perche"
+    ],
+    "glose_en": "any of numerous fishes of America and Europe",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:07776545-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "freshwater fish"
+      ],
+      "glose_en": "flesh of fish from fresh water used as food"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:07776866-n",
+     "lemmes_en": [
+      "seafood"
+     ],
+     "lemmes_fr": [
+      "fruit de mer",
+      "fruits de mer"
+     ],
+     "glose_en": "edible fish (broadly including freshwater fish) or shellfish or roe etc"
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:07776866-n": "non"
+     },
+     "justification": "Perche (poisson) ; ici perches est le verbe se percher ; le poisson-animal n'est pas la chair de poisson-aliment."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:07776866-n": "non"
+     },
+     "justification": "Perche (poisson) : sens réel de perch/perches mais le texte est le verbe se percher ; K : le poisson vivant n'est pas la nourriture."
+    }
+   ]
+  },
+  {
+   "id": "a535b9cd",
+   "texte": "A physician has cured a feverish man, who now rises from his bed restored to health and thanks him, while his family rejoices.",
+   "mot": {
+    "forme": "man",
+    "lemme": "man",
+    "position_dans_le_texte": [
+     33,
+     36
+    ]
+   },
+   "phrase": {
+    "texte": "A physician has cured a feverish man, who now rises from his bed restored to health and thanks him, while his family rejoices.",
+    "position_dans_le_texte": [
+     0,
+     126
+    ],
+    "position_du_mot_dans_la_phrase": [
+     33,
+     36
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:02472293-n",
+    "lemmes_en": [
+     "homo",
+     "man",
+     "human being",
+     "human"
+    ],
+    "lemmes_fr": [
+     "homme",
+     "homo",
+     "homo sapien",
+     "homo sapiens sapiens",
+     "humain",
+     "humaine",
+     "mec",
+     "mâle",
+     "pion",
+     "vieux",
+     "être humain"
+    ],
+    "glose_en": "any living or extinct member of the family Hominidae characterized by superior intelligence, articulate speech, and erect carriage",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:02471762-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "hominid"
+      ],
+      "glose_en": "a primate of the family Hominidae"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "justification": "Man = être humain en général ; le texte vise un homme adulte, inclus mais sens plus large : doute sur E2."
+    },
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "justification": "Man = être humain/homme ; sens du texte (un homme est un être humain)."
+    }
+   ]
+  },
+  {
+   "id": "fc6e634b",
+   "texte": "A tattooist pricks a pattern of ink into the forearm of a burly sailor, who watches the design take shape.",
+   "mot": {
+    "forme": "pattern",
+    "lemme": "pattern",
+    "position_dans_le_texte": [
+     21,
+     28
+    ]
+   },
+   "phrase": {
+    "texte": "A tattooist pricks a pattern of ink into the forearm of a burly sailor, who watches the design take shape.",
+    "position_dans_le_texte": [
+     0,
+     106
+    ],
+    "position_du_mot_dans_la_phrase": [
+     21,
+     28
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:07005270-n",
+    "lemmes_en": [
+     "radiation pattern",
+     "radiation diagram",
+     "pattern"
+    ],
+    "lemmes_fr": [
+     "forme",
+     "motif",
+     "patron",
+     "pattern",
+     "schéma"
+    ],
+    "glose_en": "graphical representation (in polar or Cartesian coordinates) of the spatial distribution of radiation from an antenna as a function of angle",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:07000195-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "graph",
+       "graphical record"
+      ],
+      "glose_en": "a visual representation of the relations between certain quantities plotted with reference to a set of axes"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00033020-n",
+     "lemmes_en": [
+      "communication"
+     ],
+     "lemmes_fr": [
+      "communication",
+      "renseignement"
+     ],
+     "glose_en": "something that is communicated by or to or between people or groups"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:00033020-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00033020-n": "incertain"
+     },
+     "justification": "Pattern = diagramme de rayonnement (technique) ; le texte est un motif de tatouage ; K : représentation graphique vs communication, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00033020-n": "non"
+     },
+     "justification": "Pattern = diagramme de rayonnement d'antenne ; ici motif de tatouage ; un diagramme n'est pas une communication."
+    }
+   ]
+  },
+  {
+   "id": "05edc4ac",
+   "texte": "A woman personifying Bribery slips a purse of coins into a judge's hand behind his back.",
+   "mot": {
+    "forme": "back",
+    "lemme": "back",
+    "position_dans_le_texte": [
+     83,
+     87
+    ]
+   },
+   "phrase": {
+    "texte": "A woman personifying Bribery slips a purse of coins into a judge's hand behind his back.",
+    "position_dans_le_texte": [
+     0,
+     88
+    ],
+    "position_du_mot_dans_la_phrase": [
+     83,
+     87
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:08625846-n",
+    "lemmes_en": [
+     "back",
+     "rear"
+    ],
+    "lemmes_fr": [
+     "appui",
+     "arrière",
+     "derrière",
+     "dos",
+     "dossier",
+     "fond",
+     "postérieur"
+    ],
+    "glose_en": "the part of something that is furthest from the normal viewer; \"he stood at the back of the stage\"; \"it was hidden in the rear of the store\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:08621598-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "position",
+       "place"
+      ],
+      "glose_en": "the particular portion of space occupied by something; \"he put the lamp back in its place\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:08620061-n",
+     "lemmes_en": [
+      "point"
+     ],
+     "lemmes_fr": [
+      "aiguillage",
+      "andouiller",
+      "bec",
+      "endroit",
+      "intérêt",
+      "lieu",
+      "point",
+      "pointe",
+      "virgule"
+     ],
+     "glose_en": "the precise location of something; a spatially limited location; \"she walked to a point where she could survey the whole street\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "k": {
+      "wn30:08620061-n": "incertain"
+     },
+     "justification": "Back = arrière d'une chose ; le dos du juge relève d'un autre sens : doute ; l'arrière n'est pas un point précis."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:08620061-n": "incertain"
+     },
+     "justification": "Back = partie la plus éloignée du spectateur ; le texte est le dos du juge ; K : région vs point précis, doute."
+    }
+   ]
+  },
+  {
+   "id": "374e32a9",
+   "texte": "A woman stands with both arms spread wide, both hands open and palms turned towards us.",
+   "mot": {
+    "forme": "arms",
+    "lemme": "arm",
+    "position_dans_le_texte": [
+     25,
+     29
+    ]
+   },
+   "phrase": {
+    "texte": "A woman stands with both arms spread wide, both hands open and palms turned towards us.",
+    "position_dans_le_texte": [
+     0,
+     87
+    ],
+    "position_du_mot_dans_la_phrase": [
+     25,
+     29
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:02737833-n",
+    "lemmes_en": [
+     "arm",
+     "branch",
+     "limb"
+    ],
+    "lemmes_fr": [
+     "accoudoir",
+     "ajutage",
+     "andouiller",
+     "antenne",
+     "arme",
+     "branchage",
+     "branche",
+     "bras",
+     "embranchement",
+     "main",
+     "membre",
+     "section",
+     "service",
+     "spécialité",
+     "succursale",
+     "épaule"
+    ],
+    "glose_en": "any projection that is thought to resemble a human arm; \"the arm of the record player\"; \"an arm of the sea\"; \"a branch of the sewer\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:04008947-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "projection"
+      ],
+      "glose_en": "any structure that branches out from a central support"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00002684-n",
+     "lemmes_en": [
+      "object",
+      "physical object"
+     ],
+     "lemmes_fr": [
+      "chose",
+      "complément",
+      "mobile",
+      "objet"
+     ],
+     "glose_en": "a tangible and visible entity; an entity that can cast a shadow; \"it was full of rackets, balls and other objects\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3",
+    "k:wn30:00002684-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:00002684-n": "incertain"
+     },
+     "justification": "Projection en forme de bras (bras de fauteuil, de mer) : sens existant mais le texte parle de bras humains ; K : bras de mer pas un objet matériel."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:00002684-n": "oui"
+     },
+     "justification": "Sens « saillie en forme de bras » (bras de fauteuil, de croix) ; ici les bras du corps de la femme."
+    }
+   ]
+  },
+  {
+   "id": "40774f3b",
+   "texte": "Two crowned women embrace and kiss: Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+   "mot": {
+    "forme": "branch",
+    "lemme": "branch",
+    "position_dans_le_texte": [
+     60,
+     66
+    ]
+   },
+   "phrase": {
+    "texte": "Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+    "position_dans_le_texte": [
+     36,
+     108
+    ],
+    "position_du_mot_dans_la_phrase": [
+     24,
+     30
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:08401248-n",
+    "lemmes_en": [
+     "branch",
+     "subdivision",
+     "arm"
+    ],
+    "lemmes_fr": [
+     "accoudoir",
+     "andouiller",
+     "antenne",
+     "arme",
+     "branchage",
+     "branche",
+     "bras",
+     "embranchement",
+     "section",
+     "service",
+     "spécialité",
+     "subdivision",
+     "succursale"
+    ],
+    "glose_en": "a division of some larger or more complex organization; \"a branch of Congress\"; \"botany is a branch of biology\"; \"the Germanic branch of Indo-European languages\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:08220714-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "division"
+      ],
+      "glose_en": "an administrative unit in government or business"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:08008335-n",
+     "lemmes_en": [
+      "organization",
+      "organisation"
+     ],
+     "lemmes_fr": [
+      "organisation",
+      "organisme"
+     ],
+     "glose_en": "a group of people who work together"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:08008335-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:08008335-n": "incertain"
+     },
+     "justification": "Branch = division d'organisation ; ici rameau d'olivier ; les exemples (branche d'une science) débordent « groupe de personnes »."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:08008335-n": "non"
+     },
+     "justification": "Branch = division d'une organisation ; le texte est un rameau d'olivier ; branche de savoir n'est pas un groupe de personnes."
+    }
+   ]
+  },
+  {
+   "id": "dbff0c20",
+   "texte": "On the kitchen table lies a round fruit tart, a slice already cut from it, beside the knife.",
+   "mot": {
+    "forme": "fruit",
+    "lemme": "fruit",
+    "position_dans_le_texte": [
+     34,
+     39
+    ]
+   },
+   "phrase": {
+    "texte": "On the kitchen table lies a round fruit tart, a slice already cut from it, beside the knife.",
+    "position_dans_le_texte": [
+     0,
+     92
+    ],
+    "position_du_mot_dans_la_phrase": [
+     34,
+     39
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:04612722-n",
+    "lemmes_en": [
+     "yield",
+     "fruit"
+    ],
+    "lemmes_fr": [
+     "fruit",
+     "pédé",
+     "rendement",
+     "revenu"
+    ],
+    "glose_en": "an amount of a product",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:04007894-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "product",
+       "production"
+      ],
+      "glose_en": "an artifact that has been created by someone or some process; \"they improve their product every year\"; \"they export most of their agricultural production\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00002684-n",
+     "lemmes_en": [
+      "object",
+      "physical object"
+     ],
+     "lemmes_fr": [
+      "chose",
+      "complément",
+      "mobile",
+      "objet"
+     ],
+     "glose_en": "a tangible and visible entity; an entity that can cast a shadow; \"it was full of rackets, balls and other objects\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e1"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00002684-n": "non"
+     },
+     "justification": "Fruit = rendement/quantité de produit ; le texte est le fruit ; une quantité n'est pas un objet matériel."
+    },
+    {
+     "e1": "incertain",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00002684-n": "non"
+     },
+     "justification": "Fruit = rendement, produit (fruits of the earth) : sens douteux ; ici fruit de tarte ; une quantité de produit n'est pas un objet."
+    }
+   ]
+  },
+  {
+   "id": "d65e1614",
+   "texte": "A man raises his hand, pressing the tip of his thumb against his index finger to form a ring, the other fingers spread.",
+   "mot": {
+    "forme": "thumb",
+    "lemme": "thumb",
+    "position_dans_le_texte": [
+     47,
+     52
+    ]
+   },
+   "phrase": {
+    "texte": "A man raises his hand, pressing the tip of his thumb against his index finger to form a ring, the other fingers spread.",
+    "position_dans_le_texte": [
+     0,
+     119
+    ],
+    "position_du_mot_dans_la_phrase": [
+     47,
+     52
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:03866721-n",
+    "lemmes_en": [
+     "ovolo",
+     "thumb",
+     "quarter round"
+    ],
+    "lemmes_fr": [
+     "pouce"
+    ],
+    "glose_en": "a convex molding having a cross section in the form of a quarter of a circle or of an ellipse",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03780392-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "molding",
+       "moulding"
+      ],
+      "glose_en": "a decorative strip used for ornamentation or finishing"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e1",
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "justification": "Thumb = ovolo (moulure d'architecture) ; le texte est le pouce ; terme d'architecture rare, doute."
+    },
+    {
+     "e1": "incertain",
+     "e2": "non",
+     "e3": "oui",
+     "justification": "Thumb = ovolo (moulure) : emploi spécialisé rare ; ici pouce ; moulure d'architecture, vocabulaire d'art."
+    }
+   ]
+  },
+  {
+   "id": "aadfa352",
+   "texte": "A young woman turns away and pushes back the hand of the suitor who has just asked for her, shaking her head: she refuses to marry him.",
+   "mot": {
+    "forme": "head",
+    "lemme": "head",
+    "position_dans_le_texte": [
+     104,
+     108
+    ]
+   },
+   "phrase": {
+    "texte": "A young woman turns away and pushes back the hand of the suitor who has just asked for her, shaking her head: she refuses to marry him.",
+    "position_dans_le_texte": [
+     0,
+     135
+    ],
+    "position_du_mot_dans_la_phrase": [
+     104,
+     108
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:11495607-n",
+    "lemmes_en": [
+     "head"
+    ],
+    "lemmes_fr": [
+     "cape",
+     "chef",
+     "directeur",
+     "en-tête",
+     "fellation",
+     "fond",
+     "sep",
+     "tête",
+     "têtière"
+    ],
+    "glose_en": "the pressure exerted by a fluid; \"a head of steam\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:11495041-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "pressure",
+       "pressure level",
+       "force per unit area"
+      ],
+      "glose_en": "the force applied to a unit area of surface; measured in pascals (SI unit) or in dynes (cgs unit); \"the compressed gas exerts an increased pressure\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:11419404-n",
+     "lemmes_en": [
+      "physical phenomenon"
+     ],
+     "lemmes_fr": [],
+     "glose_en": "a natural phenomenon involving the physical properties of matter and energy"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:11419404-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:11419404-n": "incertain"
+     },
+     "justification": "Head = pression d'un fluide ; le texte est la tête ; K : pression, grandeur plutôt que phénomène, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:11419404-n": "oui"
+     },
+     "justification": "Head = pression (head of steam) ; ici tête secouée ; une pression est un phénomène physique."
+    }
+   ]
+  },
+  {
+   "id": "75246413",
+   "texte": "Two smiling boys help an old woman carry her basket across the street while a third holds the schoolmaster's door open for her.",
+   "mot": {
+    "forme": "schoolmaster",
+    "lemme": "schoolmaster",
+    "position_dans_le_texte": [
+     94,
+     106
+    ]
+   },
+   "phrase": {
+    "texte": "Two smiling boys help an old woman carry her basket across the street while a third holds the schoolmaster's door open for her.",
+    "position_dans_le_texte": [
+     0,
+     127
+    ],
+    "position_du_mot_dans_la_phrase": [
+     94,
+     106
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:10559996-n",
+    "lemmes_en": [
+     "schoolmaster"
+    ],
+    "lemmes_fr": [],
+    "glose_en": "any person (or institution) who acts as an educator",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:10045713-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "educator",
+       "pedagogue",
+       "pedagog"
+      ],
+      "glose_en": "someone who educates young people"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:09605289-n",
+     "lemmes_en": [
+      "adult",
+      "grownup"
+     ],
+     "lemmes_fr": [
+      "adulte",
+      "majeur"
+     ],
+     "glose_en": "a fully developed person from maturity onward"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:09605289-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "k": {
+      "wn30:09605289-n": "incertain"
+     },
+     "justification": "Maître d'école comme éducateur ; la glose inclut aussi une institution, donc K adulte douteux."
+    },
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "k": {
+      "wn30:09605289-n": "non"
+     },
+     "justification": "Schoolmaster au sens large d'éducateur ; ici instituteur ; la glose inclut des institutions, donc pas tous adultes."
+    }
+   ]
+  },
+  {
+   "id": "e6fcaf98",
+   "texte": "A garden pavilion is filled with blossoming orange trees and bowls of rose petals, censers send perfumed smoke through the air, and the visitors breathe in the scent with delight.",
+   "mot": {
+    "forme": "air",
+    "lemme": "air",
+    "position_dans_le_texte": [
+     123,
+     126
+    ]
+   },
+   "phrase": {
+    "texte": "A garden pavilion is filled with blossoming orange trees and bowls of rose petals, censers send perfumed smoke through the air, and the visitors breathe in the scent with delight.",
+    "position_dans_le_texte": [
+     0,
+     179
+    ],
+    "position_du_mot_dans_la_phrase": [
+     123,
+     126
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:07028373-n",
+    "lemmes_en": [
+     "tune",
+     "melody",
+     "air",
+     "strain",
+     "melodic line",
+     "line",
+     "melodic phrase"
+    ],
+    "lemmes_fr": [
+     "affèterie",
+     "air",
+     "atmosphère",
+     "corde",
+     "droite",
+     "déformation",
+     "effort",
+     "file",
+     "impression",
+     "ligne",
+     "limite",
+     "minauderie",
+     "mine",
+     "mélodie",
+     "queue",
+     "rangée",
+     "sollicitation",
+     "souche",
+     "tension",
+     "trait"
+    ],
+    "glose_en": "a succession of notes forming a distinctive sequence; \"she was humming an air from Beethoven\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:07020895-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "music"
+      ],
+      "glose_en": "an artistic form of auditory communication incorporating instrumental or vocal tones in a structured and continuous manner"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "justification": "Air = mélodie ; ici l'air ambiant."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "justification": "Air = mélodie ; le texte est l'air (parfumé)."
+    }
+   ]
+  },
+  {
+   "id": "133adf6e",
+   "texte": "Two crowned women embrace and kiss: Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+   "mot": {
+    "forme": "scales",
+    "lemme": "scale",
+    "position_dans_le_texte": [
+     101,
+     107
+    ]
+   },
+   "phrase": {
+    "texte": "Peace, holding an olive-branch, and Justice, holding a sword and scales.",
+    "position_dans_le_texte": [
+     36,
+     108
+    ],
+    "position_du_mot_dans_la_phrase": [
+     65,
+     71
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:06856568-n",
+    "lemmes_en": [
+     "scale",
+     "musical scale"
+    ],
+    "lemmes_fr": [
+     "abaque",
+     "ampleur",
+     "balance",
+     "gamme",
+     "gamme musicale",
+     "grille",
+     "écaille",
+     "échelle"
+    ],
+    "glose_en": "(music) a series of notes differing in pitch according to a specific scheme (usually within an octave)",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:06814870-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "musical notation"
+      ],
+      "glose_en": "(music) notation used by musicians"
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00033020-n",
+     "lemmes_en": [
+      "communication"
+     ],
+     "lemmes_fr": [
+      "communication",
+      "renseignement"
+     ],
+     "glose_en": "something that is communicated by or to or between people or groups"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:00033020-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00033020-n": "non"
+     },
+     "justification": "Scale = gamme musicale ; ici balance de la Justice ; une gamme n'est pas une communication."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00033020-n": "incertain"
+     },
+     "justification": "Scale = gamme musicale ; le texte est la balance ; K : une gamme n'est pas clairement une communication, doute."
+    }
+   ]
+  },
+  {
+   "id": "d6c1edfc",
+   "texte": "Twelve jurors, ordinary citizens in their everyday coats, sit on the jury benches of the town hall court.",
+   "mot": {
+    "forme": "court",
+    "lemme": "court",
+    "position_dans_le_texte": [
+     99,
+     104
+    ]
+   },
+   "phrase": {
+    "texte": "Twelve jurors, ordinary citizens in their everyday coats, sit on the jury benches of the town hall court.",
+    "position_dans_le_texte": [
+     0,
+     105
+    ],
+    "position_du_mot_dans_la_phrase": [
+     99,
+     104
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:01229223-n",
+    "lemmes_en": [
+     "court",
+     "homage"
+    ],
+    "lemmes_fr": [
+     "cour",
+     "court",
+     "hommage",
+     "parquet",
+     "tribunal"
+    ],
+    "glose_en": "respectful deference; \"pay court to the emperor\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:01228877-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "deference",
+       "respect"
+      ],
+      "glose_en": "a courteous expression (by word or deed) of esteem or regard; \"his deference to her wishes was very flattering\"; \"be sure to give my respects to the dean\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:00029378-n",
+     "lemmes_en": [
+      "event"
+     ],
+     "lemmes_fr": [
+      "évènement",
+      "événement"
+     ],
+     "glose_en": "something that happens at a given place and time"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:00029378-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00029378-n": "incertain"
+     },
+     "justification": "Court = hommage respectueux (pay court) ; ici tribunal ; l'hommage rendu est-il un événement : doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "non",
+     "k": {
+      "wn30:00029378-n": "non"
+     },
+     "justification": "Court = hommage/déférence ; le texte est un tribunal ; une déférence est une attitude, pas un événement."
+    }
+   ]
+  },
+  {
+   "id": "7e8bc79e",
+   "texte": "Mars and Venus lie embracing on a bed while young Gallus, who failed to keep watch, sprouts feathers and a comb as he turns into a cock.",
+   "mot": {
+    "forme": "bed",
+    "lemme": "bed",
+    "position_dans_le_texte": [
+     34,
+     37
+    ]
+   },
+   "phrase": {
+    "texte": "Mars and Venus lie embracing on a bed while young Gallus, who failed to keep watch, sprouts feathers and a comb as he turns into a cock.",
+    "position_dans_le_texte": [
+     0,
+     136
+    ],
+    "position_du_mot_dans_la_phrase": [
+     34,
+     37
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:02819474-n",
+    "lemmes_en": [
+     "bed"
+    ],
+    "lemmes_fr": [
+     "couche",
+     "coucher",
+     "deb",
+     "dodo",
+     "gisement",
+     "lit",
+     "parterre",
+     "planche",
+     "plate-bande",
+     "plate-forme"
+    ],
+    "glose_en": "a plot of ground in which plants are growing; \"the gardener planted a bed of roses\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:08674739-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "plot",
+       "plot of land",
+       "plot of ground",
+       "patch"
+      ],
+      "glose_en": "a small area of ground covered by specific vegetation; \"a bean plot\"; \"a cabbage patch\"; \"a briar patch\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:08674739-n",
+     "lemmes_en": [
+      "plot",
+      "plot of land",
+      "plot of ground",
+      "patch"
+     ],
+     "lemmes_fr": [
+      "cabale",
+      "complot",
+      "concession",
+      "intrigue",
+      "mèche",
+      "parcelle",
+      "patch",
+      "pie",
+      "pièce",
+      "planche",
+      "plate-bande",
+      "plate-forme"
+     ],
+     "glose_en": "a small area of ground covered by specific vegetation; \"a bean plot\"; \"a cabbage patch\"; \"a briar patch\""
+    }
+   ],
+   "questions_en_desaccord": [
+    "e3"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:08674739-n": "oui"
+     },
+     "justification": "Bed = plate-bande ; ici lit de Mars et Vénus ; plate-bande est une parcelle de terre plantée."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "incertain",
+     "k": {
+      "wn30:08674739-n": "oui"
+     },
+     "justification": "Bed = plate-bande/parterre ; le texte est un lit ; parterre dans descriptions de jardins plausible ; un parterre est une parcelle plantée."
+    }
+   ]
+  },
+  {
+   "id": "bfff9114",
+   "texte": "A woman stands with both arms spread wide, both hands open and palms turned towards us.",
+   "mot": {
+    "forme": "palms",
+    "lemme": "palm",
+    "position_dans_le_texte": [
+     63,
+     68
+    ]
+   },
+   "phrase": {
+    "texte": "A woman stands with both arms spread wide, both hands open and palms turned towards us.",
+    "position_dans_le_texte": [
+     0,
+     87
+    ],
+    "position_du_mot_dans_la_phrase": [
+     63,
+     68
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:06706676-n",
+    "lemmes_en": [
+     "decoration",
+     "laurel wreath",
+     "medal",
+     "medallion",
+     "palm",
+     "ribbon"
+    ],
+    "lemmes_fr": [
+     "cordon",
+     "décoration",
+     "image",
+     "insigne",
+     "lame",
+     "médaille",
+     "médaillon",
+     "palme",
+     "palmier",
+     "parure",
+     "paume",
+     "ruban"
+    ],
+    "glose_en": "an award for winning a championship or commemorating some other event",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:06696483-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "award",
+       "accolade",
+       "honor",
+       "honour",
+       "laurels"
+      ],
+      "glose_en": "a tangible symbol signifying approval or distinction; \"an award for bravery\""
+     }
+    ]
+   },
+   "sens_cibles": [
+    {
+     "identifiant": "wn30:06791372-n",
+     "lemmes_en": [
+      "signal",
+      "signaling",
+      "sign"
+     ],
+     "lemmes_fr": [
+      "accident",
+      "affiche",
+      "astre",
+      "enseigne",
+      "pancarte",
+      "panneau",
+      "signal",
+      "signe",
+      "thème",
+      "témoignage"
+     ],
+     "glose_en": "any nonverbal action or gesture that encodes a message; \"signals from the boat suddenly stopped\""
+    },
+    {
+     "identifiant": "wn30:06806469-n",
+     "lemmes_en": [
+      "symbol"
+     ],
+     "lemmes_fr": [
+      "attribut",
+      "symbole"
+     ],
+     "glose_en": "an arbitrary sign (written or printed) that has acquired a conventional significance"
+    }
+   ],
+   "questions_en_desaccord": [
+    "k:wn30:06806469-n"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:06791372-n": "non",
+      "wn30:06806469-n": "non"
+     },
+     "justification": "Palm = décoration, récompense ; ici paumes ; une récompense n'est ni un geste signal ni un signe écrit."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "k": {
+      "wn30:06791372-n": "non",
+      "wn30:06806469-n": "incertain"
+     },
+     "justification": "Palm = distinction (palme) ; le texte est la paume ; une récompense n'est pas un geste, mais peut être un symbole, doute."
+    }
+   ]
+  },
+  {
+   "id": "6f178181",
+   "texte": "After a long siege, the defeated garrison marches out through the open city gate, banners lowered, to surrender.",
+   "mot": {
+    "forme": "banners",
+    "lemme": "banner",
+    "position_dans_le_texte": [
+     82,
+     89
+    ]
+   },
+   "phrase": {
+    "texte": "After a long siege, the defeated garrison marches out through the open city gate, banners lowered, to surrender.",
+    "position_dans_le_texte": [
+     0,
+     112
+    ],
+    "position_du_mot_dans_la_phrase": [
+     82,
+     89
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:02788021-n",
+    "lemmes_en": [
+     "banner",
+     "streamer"
+    ],
+    "lemmes_fr": [
+     "bandeau",
+     "banderole",
+     "bannière",
+     "calicot",
+     "drapeau",
+     "flûte",
+     "lambris",
+     "panneau",
+     "streamer",
+     "étendard"
+    ],
+    "glose_en": "long strip of cloth or paper used for decoration or advertising",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:03354903-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "flag"
+      ],
+      "glose_en": "emblem usually consisting of a rectangular piece of cloth of distinctive design"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "justification": "Banner = bande de tissu décorative ou publicitaire ; ici bannières militaires, flags : proche : doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "oui",
+     "e3": "oui",
+     "justification": "Banner = bannière/long ruban d'étoffe ; sens du texte."
+    }
+   ]
+  },
+  {
+   "id": "cd1c8544",
+   "texte": "In the schoolyard boys race each other walking on their hands, legs straight up in the air, in a game of tricks.",
+   "mot": {
+    "forme": "walking",
+    "lemme": "walking",
+    "position_dans_le_texte": [
+     39,
+     46
+    ]
+   },
+   "phrase": {
+    "texte": "In the schoolyard boys race each other walking on their hands, legs straight up in the air, in a game of tricks.",
+    "position_dans_le_texte": [
+     0,
+     112
+    ],
+    "position_du_mot_dans_la_phrase": [
+     39,
+     46
+    ]
+   },
+   "sens_propose": {
+    "identifiant": "wn30:00283568-n",
+    "lemmes_en": [
+     "walk",
+     "walking"
+    ],
+    "lemmes_fr": [
+     "marche",
+     "promenade"
+    ],
+    "glose_en": "the act of traveling by foot; \"walking is a healthy form of exercise\"",
+    "hyperonymes": [
+     {
+      "identifiant": "wn30:00283127-n",
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "locomotion",
+       "travel"
+      ],
+      "glose_en": "self-propelled movement"
+     }
+    ]
+   },
+   "questions_en_desaccord": [
+    "e2"
+   ],
+   "avis": [
+    {
+     "e1": "oui",
+     "e2": "incertain",
+     "e3": "oui",
+     "justification": "Walk = marche à pied ; marcher sur les mains n'est pas aller à pied, doute."
+    },
+    {
+     "e1": "oui",
+     "e2": "non",
+     "e3": "oui",
+     "justification": "Walking nom = marche à pied ; ici participe verbal de marcher sur les mains."
+    }
+   ]
+  }
+ ]
+}

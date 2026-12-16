@@ -1,0 +1,154 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "9663ca51",
+    "notation": "98B(HYPERIDES)68",
+    "langue": "fr"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Hypéride, l'orateur - mort d'un personnage de l'antiquité classique",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98B(HYPERIDES)68 : un nom entre parenthèses suivi du suffixe 68"
+        },
+        {
+          "source": "parent",
+          "notation": "98B(HYPERIDES)6",
+          "citation": "« Hypéride, l'orateur - souffrance, mésaventures d'un personnage de l'antiquité classique » : le même gabarit, où « un personnage de l'antiquité classique » tient la place du nom"
+        },
+        {
+          "source": "soeurs",
+          "notation": "98B(HYPERIDES)69",
+          "citation": "« Hypéride, l'orateur - apothéose, déification d'un personnage de l'antiquité classique » : de même"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "98B(HYPERIDES)6",
+      "mots": "souffrance, mésaventures",
+      "description": "la rubrique des souffrances et mésaventures, dont la mort fait partie ; le libellé ne la redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la mort d'Hypéride, l'orateur, personnage de l'antiquité classique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "HYPERIDES",
+              "HYPERIDE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Hypéride"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:orateur",
+            "marque": "non_distinctif",
+            "mots": "orateur"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:personnage",
+            "marque": "non_distinctif",
+            "mots": "personnage"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:antiquité",
+            "marque": "non_distinctif",
+            "mots": "antiquité"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:classique",
+            "marque": "non_distinctif",
+            "mots": "classique"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "non_distinctif",
+            "mots": "de"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:mort",
+            "marque": "difference",
+            "mots": "mort"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "mort d'un personnage"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['HYPERIDES', 'HYPERIDE']), type(v(x), orateur), type(v(x), personnage), type(v(a), 'antiquité'), propriete(v(a), classique), relation(v(x), de, v(a)), evenement(v(e), mort), role(v(e), patient, v(x))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Hypéride, et un autre personnage de l'antiquité classique, distinct de lui, qui meurt",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "notation": "98B(HYPERIDES)6",
+          "citation": "« … souffrance, mésaventures d'un personnage de l'antiquité classique » : le gabarit de la notation à nom, où le générique désigne Hypéride"
+        },
+        {
+          "source": "soeurs",
+          "notation": "98B(HYPERIDES)69",
+          "citation": "« … apothéose, déification d'un personnage de l'antiquité classique » : le même gabarit"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le tiret et le générique sont du gabarit (4.9) : un seul référent, sans meme. Clés : celle de la notation, puis la forme du libellé (5.3). « l'orateur » est une apposition, non un déclencheur. « antiquité classique » se décompose (5.2) : aucune source n'en fait un seul mot. La mort, seule, distingue de la sœur."
+}

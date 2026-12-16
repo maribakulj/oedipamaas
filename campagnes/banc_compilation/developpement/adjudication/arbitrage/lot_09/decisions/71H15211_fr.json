@@ -1,0 +1,65 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71H15211",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/52108caf.json",
+  "empreinte": "70f66889e531d34d94639cd9df5bf4bf6c563f95aecf687e7fb1db480a60ee32"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/52108caf/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/52108caf/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c2.etendue",
+   "valeur_X": "« ne tient pas la tête de Goliath » (c2)",
+   "valeur_Y": "« David ne tient pas la tête de Goliath » (c1)",
+   "valeur_premiere": "« ne tient pas la tête de Goliath »",
+   "decision": "la marque et ce qu'elle modifie, sans le sujet",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« David ne tient pas la tête de Goliath » : « ne … pas » porte sur le groupe verbal"
+    }
+   ],
+   "motif": "2.2 : l'étendue d'un D10 est la marque et le groupe qu'elle modifie. La négation modifie « tient la tête de Goliath », non le sujet « David ». Erreur sur l'étendue seule (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "marquage:e4",
+   "valeur_X": "éléments niés (tenir, rôles, tête, Goliath, relation, distincts) : non_distinctif",
+   "valeur_Y": "les mêmes : difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif ; seule l'exclusion est la différence",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« … ; David holding the head of Goliath » : le parent dit la tenue, la tête et Goliath",
+     "notation": "71H1521"
+    }
+   ],
+   "motif": "§ 6 : un élément est non distinctif si le libellé d'un parent l'implique ; le parent dit David tenant la tête de Goliath. Être dans la portée de l'exclusion ne change pas la marque de l'élément ; la négation elle-même, que le parent ne dit pas, est la différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/52108caf.json",
+ "regles_creees": []
+}

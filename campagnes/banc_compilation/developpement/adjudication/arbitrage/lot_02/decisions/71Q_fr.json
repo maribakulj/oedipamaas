@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Q",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/3a18804c.json",
+    "empreinte": "f03c11c2c8e1e0a2d9e32689ccb0d7eb52ae0fc78e9341532acd2588a8694a72"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/3a18804c/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/3a18804c/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "aucune construction (« histoire d' » lu comme le préfixe de gabarit)",
+      "valeur_Y": "D4 possession_parente « histoire d'Esther »",
+      "valeur_premiere": "D4 possession_parente « histoire d'Esther »",
+      "decision": "Un D4 « histoire d'Esther » : « de » suivi d'une figure après un nom qui n'est pas un nom d'action.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "histoire d'Esther"
+        }
+      ],
+      "motif": "La liste fermée du 2.1 (D4) et le 3.7 donnent la construction ; le 2.1 n'en exempte que le préfixe entre parenthèses « (histoire de) » et le générique qui reprend X, et « histoire d' » n'est ici ni entre parenthèses ni un générique. X oublie un déclencheur (§ 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "le seul référent nommé ESTHER (representable_equivalente)",
+      "valeur_Y": "possession littérale : référent concept lex:histoire, relation lex:de vers Esther, distincts (representable_equivalente)",
+      "valeur_premiere": "theme (sujet Esther ; aspect : l'histoire et la relation de), L1, non_representable",
+      "decision": "Φ de la lecture première : Esther, et un theme dont elle est le sujet et dont l'histoire et la relation de sont l'aspect (L1, non_representable).",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "Esther devient reine (Esther 1 - 2:20)",
+          "notation": "71Q2"
+        },
+        {
+          "source": "enfants",
+          "citation": "Esther devant Assuérus (Esther 5:1-4)",
+          "notation": "71Q6"
+        },
+        {
+          "source": "libelle",
+          "citation": "histoire d'Esther"
+        }
+      ],
+      "motif": "Une image des enfants 71Q2 ou 71Q6 relève de la notation sans montrer un objet « histoire » distinct d'Esther : la lecture littérale de Y est trop étroite (8.2), et la lecture theme couvre ces enfants. X retire le mot « histoire », que le libellé dit (5.1) et qu'aucun texte n'exempte hors parenthèses. « histoire » est un mot de rubrique du 4.9. (règle A2-1, proposée)",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3a18804c.json"
+}

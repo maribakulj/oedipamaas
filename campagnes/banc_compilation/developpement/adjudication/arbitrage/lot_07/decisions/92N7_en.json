@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92N7",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/cc5b55f2.json",
+    "empreinte": "2888775cfbaa9ddb703d3c6335f8b8ec83dbab7906dc471edfb68c7c7acbeb6b"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/cc5b55f2/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/cc5b55f2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "résidu sauf « 92N1, 92N2, … 92N6 »",
+      "valeur_Y": "résidu sauf « 92N1 à 92N6 »",
+      "valeur_premiere": "sauf « 92N1 à 92N6 »",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« other gods of the underworld »"
+        }
+      ],
+      "motif": "Les deux Φ sont identiques hors des textes libres (mots, sauf). Même lecture (§ 4.2) ; je retiens X, qui nomme les sœurs une à une par leurs notations, comme le dit le 4.5.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/cc5b55f2.json",
+  "regles_creees": []
+}

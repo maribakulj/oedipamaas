@@ -1,0 +1,44 @@
+[
+ {
+  "id": "816d1520",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3: skin = hide or pelt of an animal is a sense of « skin ». R8 : la peau d'un nu humain relève du synset de la peau (tegument, cutis) ; les lemmes hide et pelt restreignent ce synset à la peau ou la fourrure d'un animal, ce qui donne un autre référent."
+ },
+ {
+  "id": "33b43dcc",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R3 : way = direction, route vers un lieu. R10 : doute réel ; l'idiome « on the way » vise le parcours (pendant le voyage) plus que la ligne menant au Sinaï. La glose couvre la route vers le Sinaï, mais pas nettement l'emploi aspectuel."
+ },
+ {
+  "id": "c889bd52",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : boar = verrat (porc domestique mâle non castré). R8 : le sanglier d'Adonis est un animal sauvage (wild boar, Sus scrofa), un synset distinct."
+ },
+ {
+  "id": "72f91adf",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : ring = sonner (intransitif, the bells rang). R6 : ici, l'emploi est transitif causatif (le boulanger fait sonner la cloche) ; ce sens voisin est distinct, avec une autre structure argumentale."
+ },
+ {
+  "id": "bf904914",
+  "e1": "oui",
+  "e2": "oui",
+  "justification": "R3. R11 : glose générale (a protective covering or structure) qui couvre le bouclier de Minerve ; les lemmes français (bouclier, écu) le confirment. Ce n'est pas le synset le plus fin (buckler), mais l'emploi est couvert."
+ },
+ {
+  "id": "d977ab26",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : bone = tissu osseux. R8 : « thigh-bone » désigne un os individuel (le fémur), un nom comptable, pas la matière osseuse."
+ },
+ {
+  "id": "16bf5c99",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R3. R10 : doute réel ; « spread their protection over » est figuré, entre « étendre sur, couvrir » (un manteau protecteur) et « distribuer, répandre largement » ; les bénéficiaires sont regroupés et non dispersés, ce qui affaiblit la glose sans l'exclure."
+ }
+]

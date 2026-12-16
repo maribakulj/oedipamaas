@@ -1,0 +1,11 @@
+{
+  "id": "8d0b48e9",
+  "notation": "73F3151",
+  "langue": "en",
+  "annotateur": "V",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+}

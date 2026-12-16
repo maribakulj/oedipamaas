@@ -1,0 +1,133 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9e44861d",
+  "notation": "71F21882",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek a la tête fracassée par une meule, lancée par une femme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ABIMELEK",
+      "mots": "Abimélek"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:tête",
+      "mots": "la tête"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:avoir",
+      "vers": "e2",
+      "mots": "a"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:fracasser",
+      "mots": "fracassée"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "tête fracassée"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:meule",
+      "mots": "meule"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "instrument",
+      "participant": "e6",
+      "mots": "par une meule"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:lancer",
+      "mots": "lancée"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e6",
+      "mots": "meule lancée"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "mots": "femme"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e10",
+      "mots": "par une femme"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "mots": "par"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ABIMELEK']), type(v(x2), 'tête'), relation(v(x), avoir, v(x2)), evenement(v(e1), fracasser), role(v(e1), patient, v(x2)), type(v(x3), meule), role(v(e1), instrument, v(x3)), evenement(v(e2), lancer), role(v(e2), patient, v(x3)), type(v(x4), femme), role(v(e2), agent, v(x4)), distincts(v(x), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 retenu : aucun verbe n'a deux figures comme participants (fracasser : tête et meule ; lancer : meule et femme). Si l'on comptait la chaîne, ce serait un D2 à signaler. « a la tête » : relation lex:avoir de la figure à sa tête (la possession est dite par le verbe « avoir », non par un possessif). Passif : complément d'agent = agent (instrument pour la meule inanimée)."
+}

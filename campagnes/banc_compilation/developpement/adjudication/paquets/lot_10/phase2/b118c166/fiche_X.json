@@ -1,0 +1,85 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b118c166",
+  "notation": "11P110",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "l'Église (ou de la Religion)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre deux noms de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Church (or Religion) » : la même alternative"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le triomphe de l'Église ou de la Religion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:triomphe",
+      "marque": "difference",
+      "mots": "triomphe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:église",
+        "lex:religion"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "Église (ou de la Religion)"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "triomphe de l'Église"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), triomphe), ou([type(v(x2), 'église'), type(v(x2), religion)]), role(v(e1), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 « ou » : alternative explicite, union de types sur un référent. « triomphe de l'Église » : nom d'action, une seule figure, pas de D2 ni de D4 ; le triomphateur en agent. L'union est impliquée par le parent « l'Église personnifiée » : non distinctif."
+}

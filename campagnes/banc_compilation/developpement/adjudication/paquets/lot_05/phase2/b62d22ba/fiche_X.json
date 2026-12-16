@@ -1,0 +1,184 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b62d22ba",
+  "notation": "73C815",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "les ouvriers dans la vigne ~ parabole de Jésus-Christ (Matthieu 20:1-16)",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "le semeur ~ parabole de Jésus-Christ : le même gabarit",
+     "notation": "73C811"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "parabole de Jésus-Christ",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Matthieu 20:1-16)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Matthieu 20 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C81",
+   "mots": "paraboles et proverbes de Jésus-Christ ~ agriculture",
+   "description": "le domaine de l'agriculture ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les ouvriers dans la vigne, traités comme parabole de Jésus-Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ouvriers",
+      "sorte": "entite",
+      "type": "lex:ouvrier"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vigne",
+      "sorte": "individu",
+      "type": "lex:vigne"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "dans",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "parabole",
+      "sorte": "concept",
+      "type": "lex:parabole"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "de",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "de",
+      "entre": [
+       "e4",
+       "e5"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre les ouvriers et la parabole"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D4 sur « parabole de Jésus-Christ » (« de » + figure). Les éléments de Y ne valent que dans l'aspect du theme (4.3). Le parent dit « paraboles … de Jésus-Christ » : parabole et Jésus-Christ non distinctifs ; le theme, lui, distingue (toutes les sœurs n'ont pas ce « ~ »)."
+}

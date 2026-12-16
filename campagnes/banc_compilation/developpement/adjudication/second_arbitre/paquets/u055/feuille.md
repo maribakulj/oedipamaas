@@ -1,0 +1,23 @@
+### ef94062e — 94B161 (en)
+
+- **Libellé (en)** : Creon, king of Thebes, forbids the burial of the enemies' corpses
+- **Libellé (fr)** : Créon, roi de Thèbes, interdit d'enterrer les ennemis tombés
+- **Parent(s)** :
+  - 94B16 — en : sequel to the first Theban war ; fr : suites de la première guerre thébaine
+- **Sœurs** :
+  - 94B162 — en : Theseus marches with an army against Creon ; fr : Thésée marche avec son armée contre Créon
+- **Enfants** :
+  - 94B1611 — en : Antigone buries the body of her brother Polynices by night: she secretly throws a little dust over him, but is caught in the very act ; fr : Antigone enterre la nuit le corps de son frère, Polynice : elle est prise en flagrant délit comme elle jette en secret un peu de poussière sur lui
+  - 94B1612 — en : punishment of Antigone ; fr : la punition d'Antigone
+  - 94B1613 — en : Eurydice, wife of Creon, kills herself on hearing of Haemon's death ; fr : Eurydice, femme de Créon, se suicide en apprenant la mort d'Haemon
+- **Mots-clés (en)** :
+  - Creon (King)
+  - burial
+  - forbidding
+  - king
+- **Mots-clés (fr)** :
+  - Créon (roi)
+  - enterrement
+  - interdire
+  - roi
+- **Notes** : non disponibles dans la base

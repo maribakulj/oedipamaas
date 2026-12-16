@@ -1,0 +1,72 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c662b587",
+    "notation": "41B123",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des gaz dégagés par la combustion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:gas",
+            "marque": "difference",
+            "mots": "gases"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:liberate",
+            "marque": "difference",
+            "mots": "liberated"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "gases liberated"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:combustion",
+            "marque": "non_distinctif",
+            "mots": "combustion"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "by combustion"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(g), gas), evenement(v(e), liberate), role(v(e), patient, v(g)), evenement(v(c), combustion), role(v(e), agent, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucune figure : pas de D2. Un participe passif à complément d'agent : un événement, les gaz patients, la combustion agent (5.6) ; la combustion est un nom d'action, écrit comme un événement. Elle est dans le parent (« burning as process », fr « mode de combustion ») : non distinctif ; les gaz et leur dégagement distinguent."
+}

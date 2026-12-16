@@ -1,0 +1,215 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c52968b2",
+  "notation": "95B(HERO & LEANDER)7",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire d') Héro et Léandre - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)7 : nom entre parenthèses puis suffixe 7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Héro et Léandre",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander » : le parent est une histoire",
+     "notation": "95B(HERO & LEANDER)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les amours de Héro et de Léandre »",
+     "notation": "95B(HERO & LEANDER)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aspects spécifiques, aspects allégoriques",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« specific aspects, allegorical aspects » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie » : dérivé, ne compte pas ; aucun terme seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "en tant que protecteur de",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en tant que » : X en tant que Y ; l'objet est tronqué (3.9)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« patron », « patronne »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire de Héro et Léandre : aspects spécifiques ou allégoriques, l'un au moins étant protecteur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "HERO"
+      ],
+      "mots": "Héro"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LEANDRE"
+      ],
+      "mots": "Léandre"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "et"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:aspect_spécifique",
+        "lex:aspect_allégorique"
+       ]
+      },
+      "mots": "aspects spécifiques, aspects allégoriques"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:protecteur",
+      "mots": "protecteur"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "type": "lex:protecteur",
+      "mots": "protecteur"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "mots": "aspects"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e5"
+       ],
+       [
+        "e6"
+       ],
+       [
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le parent français (« Ino ») contredit le parent anglais (« Hero and Leander ») : je prends l'anglais, qui est cohérent avec les sœurs. Doute : « protecteur » porte sur Héro, Léandre ou les deux ; écrit en disjonction (au moins l'un), sans choisir. Le complément de « protecteur de » est tronqué : rien d'autre n'est écrit. Clé « HERO & LEANDER » impossible (schéma)."
+}

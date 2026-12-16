@@ -1,0 +1,117 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47F",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/e4b31cf7.json",
+    "empreinte": "2bae46db6965c6b4dd9eea217d2ab8758d375bbde54dee45a8f8c40768b15405"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/e4b31cf7/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/e4b31cf7/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "autre",
+      "valeur_premiere": "autre",
+      "decision": "autre",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« avant et après la production » : deux prépositions de temps, le complément n'est écrit qu'après la seconde"
+        }
+      ],
+      "motif": "R-9 : l'énumération demande des termes qui sont des groupes nominaux nus ; « avant » et « après » sont des prépositions, ce qui l'exclut.",
+      "regles": [
+        "R-9"
+      ]
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« avant et après »",
+      "valeur_Y": "« avant et après la production »",
+      "valeur_premiere": "« avant et après »",
+      "decision": "« avant et après »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« avant et après la production » : deux prépositions de temps, le complément n'est écrit qu'après la seconde"
+        }
+      ],
+      "motif": "Le 2.2 prend le D1 du premier mot du premier terme au dernier mot du dernier, sans un complément commun à tous : « la production » est ce complément.",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "D1 seul",
+      "valeur_Y": "D1 et D13 (« avant », précision autre)",
+      "valeur_premiere": "D1 seul",
+      "decision": "D13 sur « avant », restitution « avant la production et après la production »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« avant et après la production » : deux prépositions de temps, le complément n'est écrit qu'après la seconde"
+        }
+      ],
+      "motif": "« avant » ne se lit pas sans son complément, élidé et repris du terme voisin (3.11 : une partie élidée se reprend d'un segment voisin). Critère général écrit en règle proposée A4-1 (le schéma de décision n'admet que des identifiants R-n dans regles).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent concept, type union lex:avant_la_production, lex:après_la_production",
+      "valeur_Y": "référent concept lex:production, propriétés lex:avant ou lex:après (disjonction)",
+      "valeur_premiere": "référent concept lex:production, éléments autre (périodes avant et après), non représentable",
+      "decision": "union des deux termes restitués sur un référent concept",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« avant et après la production » : deux prépositions de temps, le complément n'est écrit qu'après la seconde"
+        },
+        {
+          "source": "enfants",
+          "citation": "« projeter, concevoir, élaborer un plan ~ production » : avant la production",
+          "notation": "47F1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« trier, emballer les produits » : après la production",
+          "notation": "47F2"
+        }
+      ],
+      "motif": "La restitution d'une ellipse donne des termes composés dans une union (5.2, 3.11). Y fait de « avant » et « après » des propriétés de la production : une préposition et son complément ne sont pas une propriété du complément (5.2 : les compléments sont des relations).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D13 et écrivait deux éléments autre ; elle jugeait que le guide n'avait pas d'écriture pour un repère de temps. La restitution de l'ellipse (3.11) et l'union de termes composés (5.2) en donnent une, représentable."
+  },
+  "fiche_adjugee": "adjugees/e4b31cf7.json",
+  "regles_creees": []
+}

@@ -1,0 +1,148 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "50737c2e",
+  "notation": "73F2921",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the king's daughter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : le génitif lie la fille au roi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F292",
+   "mots": "miracles of Thomas",
+   "description": "les miracles de Thomas : le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire des noces de la fille du roi à Andrapolis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "wedding",
+      "predicat": "lex:wedding"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "daughter",
+      "sorte": "individu",
+      "type": "lex:daughter"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "king",
+      "sorte": "individu",
+      "type": "lex:king"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "of the king's daughter",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Andrapolis",
+      "sorte": "individu",
+      "nom": "ANDRAPOLIS"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "in",
+      "evenement": "e1",
+      "role": "lieu",
+      "participant": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "story",
+      "sorte": "concept",
+      "type": "lex:story"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "story",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e9"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D4 (« 's »). « story » est un mot de rubrique (4.9) : theme (L1). « wedding of » + une seule figure : pas de D2. Rôle de la fille : patient (choix de l'écriture, guide non explicite pour « wedding »)."
+}

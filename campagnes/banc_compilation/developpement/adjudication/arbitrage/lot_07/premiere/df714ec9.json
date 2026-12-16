@@ -1,0 +1,84 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "df714ec9",
+    "notation": "22E34",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other temperature scales",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« Fahrenheit (temperature scale) », « Réaumur … », « Celsius … » : les cas nommés",
+          "notation": "22E31"
+        },
+        {
+          "source": "enfants",
+          "citation": "« other temperature scales (with NAME) »",
+          "notation": "22E34(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une échelle de température autre que Fahrenheit, Réaumur et Celsius",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:temperature_scale",
+            "marque": "non_distinctif",
+            "mots": "temperature scales"
+          },
+          {
+            "id": "e2",
+            "nature": "residu",
+            "classe": [
+              "e1"
+            ],
+            "sauf": "les échelles des sœurs 22E31 (Fahrenheit), 22E32 (Réaumur), 22E33 (Celsius)",
+            "marque": "difference",
+            "mots": "other"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L4",
+            "description": "« other » : ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« temperature scale » : un nom composé sans coordination, que le parent et les sœurs reprennent tel quel (2.1) : un seul type. Il vient du parent : non distinctif ; le résidu distingue."
+}

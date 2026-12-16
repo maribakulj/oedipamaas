@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "45C17",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/afa32f70.json",
+    "empreinte": "af9eae6b1505b3401ac1b22665ab36dc0eec4b1493cd387a12c77ffce1811b88"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/afa32f70/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/afa32f70/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de construction pour « etc. »",
+      "valeur_Y": "D13 « etc. » (précision autre, restitution)",
+      "valeur_premiere": "D13 « etc. » (précision autre)",
+      "decision": "D13 relevé",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« projectiles, explosifs, etc. » : une liste terminée par « etc. »"
+        }
+      ],
+      "motif": "R-23 : « etc. » en fin de liste se traite comme « and others » (3.1) : un D13 sur « etc. », précision autre, avec une restitution.",
+      "regles": [
+        "R-23"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "union et élément autre (liste ouverte)",
+      "valeur_Y": "union et élément autre (d'autres armes de même sorte)",
+      "valeur_premiere": "disjonction entre l'union et un élément autre",
+      "decision": "écriture de Y",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« etc. »"
+        }
+      ],
+      "motif": "Même Φ, à la description de l'élément autre près ; je retiens celle de Y, qui suit la restitution. La disjonction que R-23 demande manque aux deux fiches : accord antérieur à la règle, non rouvert (O-10).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait la disjonction de R-23 et incluait « etc. » dans l'étendue du D1 ; ces accords de X et de Y ne sont pas rouverts (O-10)."
+  },
+  "fiche_adjugee": "adjugees/afa32f70.json",
+  "regles_creees": []
+}

@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(CECILIA)0",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/b2bc7c10.json",
+    "empreinte": "65b556d3c6899da034bcc972f63a5dea4e7d4f3886f748adc82a9c2dc3d3783d"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/b2bc7c10/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/b2bc7c10/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« groupe de saintes » : le générique saintes est Cécile (type sainte) ; un référent groupe (entite), relation lex:de du groupe vers Cécile",
+      "valeur_Y": "le générique est Cécile ; « groupe » est l'aspect d'un theme de sujet Cécile (groupe de sorte concept)",
+      "valeur_premiere": "un référent groupe et un référent saintes (entite), relation lex:de du groupe vers les saintes, sans lien avec Cécile",
+      "decision": "Φ de X : Cécile, générique sainte, et un groupe figuré relié à elle par lex:de.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "female saint represented in a group"
+        },
+        {
+          "source": "soeurs",
+          "citation": "male saints (with NAME) - male saint represented in a group",
+          "notation": "11H(...)0"
+        }
+      ],
+      "motif": "L'autre langue dit que la sainte est représentée dans un groupe : le groupe est figuré et lié à elle. Le theme de Y ne demande pas que le groupe soit figuré (aspect, 5.12) : il est trop large ; « groupe » n'est pas un mot de rubrique du 4.9. La lecture première, sans lien entre Cécile et le groupe, est trop faible au regard de l'anglais.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (theme, L1)",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "representable_equivalente : la lecture retenue n'a aucun élément hors du langage.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "female saint represented in a group"
+        },
+        {
+          "source": "soeurs",
+          "citation": "male saints (with NAME) - male saint represented in a group",
+          "notation": "11H(...)0"
+        }
+      ],
+      "motif": "La classe suit la lecture retenue (§ 4.3 de l'adjudication, 7.2) : sans theme, tous les éléments s'écrivent dans le langage ; le q_ref de X dit Φ.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première faisait des saintes un second référent sans lien avec Cécile (le libellé français ne dit pas l'appartenance) ; l'autre langue « female saint represented in a group » et la sœur 11H(...)0 de gabarit montrent que la sainte figure dans le groupe : la lecture de X, qui les relie, est retenue."
+  },
+  "fiche_adjugee": "adjugees/b2bc7c10.json"
+}

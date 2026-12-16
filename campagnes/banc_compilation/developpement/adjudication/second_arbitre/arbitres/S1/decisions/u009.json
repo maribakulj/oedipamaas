@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(AQUILIUS, M'.)1",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u009.json",
+    "empreinte": "1ef4d20ab438e0d9b550295596d77e115adf4f4a0674b45ebce697c916b392b9"
+  },
+  "fiches": {
+    "X": "paquets/u009/fiche_X.json",
+    "Y": "paquets/u009/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "q_ref illisible : la clé 'AQUILIUS M'.' contient une apostrophe non échappée",
+      "valeur_Y": "même défaut que X",
+      "valeur_premiere": "non_representable (L1) : l'aspect formé sur « life » est un theme (R-34)",
+      "decision": "representable_equivalente, q_ref bien formé, l'apostrophe de la clé échappée : et([nom(v(x), ['AQUILIUS M\\'.', 'MANIUS AQUILIUS']), type(v(x), person), type(v(y), history), propriete(v(y), classical), relation(v(x), from, v(y)), ou([evenement(v(z), early_life), evenement(v(z), infancy), evenement(v(z), upbringing)]), role(v(z), patient, v(x))])",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (story of) Manius Aquilius » ; clé de notation « AQUILIUS, M'. », qui contient une apostrophe"
+        }
+      ],
+      "motif": "§ 10 : q_ref est une requête bien formée du langage (7.1). 'AQUILIUS M'.' ferme l'apostrophe trop tôt : la requête ne s'analyse pas (erreur de syntaxe constatée). Sur le Φ commun, que R-34, née après, ne rouvre pas (O-10), la classe est representable_equivalente. Le 7.1 ne dit pas comment échapper une apostrophe : critère manquant.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.representabilite : ma lecture première appliquait R-34 (theme, non_representable) ; l'accord sur Φ, antérieur à R-34, n'est pas rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/u009.json",
+  "regles_creees": []
+}

@@ -1,0 +1,22 @@
+{
+ "commande": [
+  "python3",
+  "-B",
+  "outils/bancs/mesurer_moteur.py",
+  "--dev",
+  "/home/user/donnees/bancs_phase1/v3/cas",
+  "--reference",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_3eccd53/reference_dev_v3_2.json",
+  "--sortie",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_3eccd53/resultats_c1_historique_d30.json",
+  "--tableaux",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_3eccd53/tableaux_c1_historique_d30.md",
+  "--k-convention",
+  "d30"
+ ],
+ "code": 0,
+ "duree_s": 100.0,
+ "cpu_utilisateur_s": 136.5,
+ "cpu_systeme_s": 5.8,
+ "pic_memoire_residente_Go": 1.77
+}

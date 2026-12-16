@@ -1,0 +1,123 @@
+en unites 5756 aspects distincts 560 k50 17 k80 34 k90 104
+    219 fabulous, clearly legendary extensions ~ person from classical history
+    211 portrait of person from classical history
+    208 love-affairs of person from classical history
+    184 aggressive relationships of person from classical history
+    183 most important deeds
+    177 attributes
+    174 male saint represented in a group
+    174 portrait of male saint
+    170 triumph
+    170 veneration, honoured by
+    166 birth
+    163 early life, prime youth
+    162 early life of male saint
+    155 beatification, canonization of male saint
+    154 finding, transportation of relics of male saint
+    134 apotheosis, deification of person from classical history
+    131 suffering, misfortune of person from classical history
+    131 death of person from classical history
+    128 penitence of male saint
+    127 vocation, conversion of male saint
+    125 love-affairs
+    124 temptation of male saint
+    120 male saint protecting devotees with cloak, 'Schutzmantel'
+    117 male saint as founder of Order
+    117 male saint ~ confirmation of Order, approval of Rule(s)
+    114 non-aggressive activities of person from classical history
+    113 personal devotion of male saint
+    112 death
+    103 stigmatization of male saint
+    100 maltreatment of corpse of male saint
+    70 Jewish religion
+    34 legendary/historical addition to life-story of male persons from the Old Testament
+    34 non-Christian religions
+    33 founder, initiator ~ the Old Testament (not in biblical context)
+    33 patron, intercessor ~ the Old Testament (not in biblical context)
+    27 ornament
+    26 Roman religion
+    18 military service
+    17 architecture
+    16 Greek religion
+    15 foundress, initiatrix ~ Old Testament
+    15 legendary/historical addition to life-story of female persons from the Old Testament
+    15 building material
+    14 patroness, female intercessor ~ Old Testament
+    13 Islam, Mohammedanism
+    12 Egyptian religion
+    12 applied arts
+    10 native American religions
+    10 human activities (year divided into six seasons)
+    10 landscapes (year divided into six seasons)
+    9 traditional Chinese religions
+    8 Roman Catholic church
+    8 Jewish culture
+    8 witches' sabbath
+    8 university
+    7 Christ
+    7 one of the seven gifts of the body
+    7 Australian and Polynesian/Melanesian religions
+    7 fortified city
+    7 stereometry
+fr unites 5858 aspects distincts 665 k50 17 k80 38 k90 147
+    228 adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+    224 événements posthumes ~ personnage de l'antiquité classique
+    218 portrait d'un personnage de l'antiquité classique
+    209 les amours d'un personnage de l'antiquité classique
+    208 apothéose, déification d'un personnage de l'antiquité classique
+    188 relations agressives d'un personnage de l'antiquité classique
+    178 exploits majeurs
+    175 attributs
+    167 triomphe
+    166 culte, honoré par
+    162 portrait du saint
+    161 groupe de saints
+    161 naissance
+    156 saint en méditation, en extase
+    155 mort d'un personnage de l'antiquité classique
+    153 tentations du saint
+    153 pénitence du saint
+    152 jeunesse du saint
+    145 renonçant aux biens terrestres, vie ascétique du saint
+    135 souffrance, mésaventures d'un personnage de l'antiquité classique
+    126 saint protégeant des fidèles sous son manteau, 'Schützmantel'
+    125 mort
+    118 activités non-agressives d'un personnage de l'antiquité classique
+    116 les amours
+    110 dévotion personnelle du saint
+    109 saint comme fondateur d'un Ordre
+    96 stigmatisation du saint
+    94 corps du saint malmené
+    89 religion juive
+    37 religions non-chrétiennes
+    34 adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien 
+    29 ornement
+    26 religion de la Rome antique
+    21 service militaire
+    21 architecture
+    18 religion grecque
+    17 matériaux de construction
+    16 religion égyptienne
+    15 adjonctions légendaires/historiques à la vie de personnages féminins de l'Ancien Testament
+    14 religions des Indiens précolombiens d'Amérique
+    13 les amours d'une divinité non-chrétienne
+    13 apothéose, déification d'une divinité non-chrétienne
+    13 triomphe d'une divinité non-chrétienne
+    13 vénération, adoration d'une divinité non-chrétienne
+    13 attributs de divinités non-chrétiennes
+    12 première période de la vie, petite enfance d'une divinités non-chrétienne
+    12 naissance d'une divinité non-chrétienne
+    11 mort d'une divinité non-chrétienne
+    11 paysages (année divisée en six saisons)
+    10 Islam
+    9 souffrance, mésaventures d'une divinité non-chrétienne
+    9 Apocalypse de Jean
+    8 Église catholique
+    8 vie ascétique
+    8 culture juive
+    8 antisémitisme
+    8 exploits majeurs d'une divinité non-chrétienne
+    8 religions traditionnelles chinoises
+    8 religions australiennes et malayo-polynésiennes
+    8 université
+Counter({('fr', 'recit'): 2476, ('en', 'recit'): 2412, ('en', 'individu'): 2097, ('fr', 'individu'): 1677, ('fr', 'classe'): 871, ('fr', 'scene'): 834, ('en', 'classe'): 795, ('en', 'scene'): 452})

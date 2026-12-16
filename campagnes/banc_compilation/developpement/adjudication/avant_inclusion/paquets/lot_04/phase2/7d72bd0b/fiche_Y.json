@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7d72bd0b",
+  "notation": "48CC75611",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un joueur de vielle, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:joueur",
+      "marque": "non_distinctif",
+      "mots": "joueur"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:vielle",
+      "marque": "non_distinctif",
+      "mots": "vielle"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:plein_air",
+      "marque": "non_distinctif",
+      "mots": "plein air"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), joueur), type(v(e2), vielle), relation(v(e1), de, v(e2)), type(v(e4), plein_air), relation(v(e1), en, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : « - CC - » sans construction ; deux parents : tout est non distinctif. Aucun D5 : « en plein air » est un cadre de lieu sans verbe (2.1), écrit en relation `en` vers `plein_air` (le guide ne fixe pas la forme) ; « de vielle » : une chose, relation `de`."
+}

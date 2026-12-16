@@ -1,0 +1,133 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f3ec2395",
+    "notation": "31A26212",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "une jambe devant l'autre, un genou plié",
+      "description": "deux descriptions de posture d'une même figure, juxtaposées par une virgule : toutes deux exigées",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "une virgule entre deux groupes nominaux de même nature, qui décrivent la même posture"
+        },
+        {
+          "source": "parent",
+          "notation": "31A2621",
+          "citation": "« une jambe devant l'autre » : le premier terme est la posture du parent, le second la précise"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une jambe devant l'autre, un genou plié, en train d'allonger une botte (de se fendre)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "jambe"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jambe",
+            "marque": "non_distinctif",
+            "mots": "l'autre"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:devant",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "devant"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "l'autre"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:genou",
+            "marque": "difference",
+            "mots": "genou"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:plié",
+            "marque": "difference",
+            "mots": "plié"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:allonger_une_botte",
+            "marque": "difference",
+            "mots": "allonge une botte"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(j), jambe), type(v(k), jambe), relation(v(j), devant, v(k)), distincts(v(j), v(k)), type(v(g), genou), propriete(v(g), 'plié'), evenement(v(e), allonger_une_botte)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une jambe devant l'autre, ou bien un genou plié (un seul terme suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les deux termes décrivent la posture d'une même figure, non des espèces (R-9)"
+        },
+        {
+          "source": "parent",
+          "notation": "31A2621",
+          "citation": "« une jambe devant l'autre » : la posture du parent est exigée, le genou plié la précise"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjudication (A6). La virgule entre deux groupes nominaux fait un D1, sans fonction de la liste pour deux traits conjoints d'une posture : autre. « l'autre » : second référent jambe et distincts (5.8). « allonger une botte » est une locution verbale (5.2), que l'anglais dit d'un mot (« lunging ») : un seul prédicat. La figure, que ni le libellé ni le parent ne nomment, n'est pas écrite (5.1, 5.8). La posture du parent est non distinctive."
+}

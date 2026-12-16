@@ -1,0 +1,28 @@
+### c1b4962d — 73C7476 (en)
+
+- **Libellé (en)** : Christ brings division on earth (Matthew 10:34-36; Luke 12:51-53)
+- **Libellé (fr)** : Jésus-Christ est venu mettre la division sur terre (Matthieu 10:34-36; Luc 12:51-53)
+- **Parent(s)** :
+  - 73C747 — en : sayings of Christ ~ himself or his purpose in coming on earth (part I) ; fr : paroles de Jésus-Christ ~ lui-même ou le but de sa venue sur terre (1ière part.)
+- **Sœurs** :
+  - 73C7471 — en : 'I am the light of the world' ~ sayings of Christ (John 8:12, 9:5) ; fr : 'Je suis la lumière du monde' ~ paroles de Jésus-Christ (Jean 8:12, 9:5)
+  - 73C7472 — en : 'I am the bread of life' ~ sayings of Christ (John 6:35, 6:48) ; fr : 'Je suis le pain de vie' ~ paroles de Jésus-Christ (Jean 6:35, 6:48)
+  - 73C7473 — en : 'I am the true vine' ~ sayings of Christ (John 15:1) ; fr : 'Je suis la vraie vigne' ~ paroles de Jésus-Christ (Jean 15:1)
+  - 73C7474 — en : 'I am the way and the truth and the life' ~ sayings of Christ (John 14:6) ; fr : 'Je suis le chemin et la vérité et la vie' ~ paroles de Jésus-Christ (Jean 14:6)
+  - 73C7475 — en : 'I came to cast fire upon the earth' ~ sayings of Christ (Luke 12:49) ; fr : 'Je suis venu apporter le feu sur la terre' ~ paroles de Jésus-Christ (Luc 12:49)
+  - 73C7477 — en : Christ declaring himself to be the true judge (John 8:14-18) ; fr : Jésus-Christ se déclare être le juge véridique (Jean 8:14-18)
+  - 73C7478 — en : 'Come to me, all who labour and are heavy laden' ~ sayings of Christ (Matthew 11:28) ; fr : 'Venez à moi, vous tous qui peinez et qui êtes chargés' ~ paroles de Jésus-Christ (Matthieu 11:28)
+  - 73C7479 — en : 'If any one thirst ...' ~ sayings of Christ (John 7:37) ; fr : 'Si quelqu'un a soif ...' ~ paroles de Jésus-Christ (Jean 7:37)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Luke 12
+  - Matthew 10
+  - dividing
+  - quarrelling
+- **Mots-clés (fr)** :
+  - Luc 12
+  - Matthieu 10
+  - diviser
+  - partager
+  - querelle
+- **Notes** : non disponibles dans la base

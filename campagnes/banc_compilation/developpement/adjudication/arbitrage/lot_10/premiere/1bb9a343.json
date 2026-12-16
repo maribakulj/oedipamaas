@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1bb9a343",
+  "notation": "49H1",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "49H",
+   "mots": "social sciences",
+   "description": "le domaine des sciences sociales, dont la sociologie est une espèce"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la sociologie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:sociology",
+      "marque": "difference",
+      "mots": "sociology"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), sociology)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur. Sorte individu : le libellé ne marque pas le terme comme non figuré (R-25). Le parent « social sciences » n'implique pas la sociologie en particulier, et aucune sœur ne la contient : différence."
+}

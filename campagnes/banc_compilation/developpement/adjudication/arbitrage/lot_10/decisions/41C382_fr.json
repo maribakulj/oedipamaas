@@ -1,0 +1,88 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "41C382",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/be6345d8.json",
+  "empreinte": "7d3ea90894f118a49ae205888b71142eafc50b52d3c7d05fba0264aa515f1576"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/be6345d8/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/be6345d8/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un sujet_oeuvre seul, sans theme",
+   "valeur_Y": "un sujet_oeuvre (D7) et un theme (D9)",
+   "valeur_premiere": "un sujet_oeuvre seul",
+   "decision": "le sujet_oeuvre du D7 et le theme du D9",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« banquet ~ nature morte »"
+    }
+   ],
+   "motif": "Le 4.3 est explicite : « un « ~ » s'écrit toujours par un élément theme » (règle de la version 2), et le 4.1 donne au genre avec sujet un sujet_oeuvre. Les deux déclencheurs sont relevés par les deux fiches : chacun a son élément. X, et ma lecture première, omettaient le theme.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« banquet » : sorte individu",
+   "valeur_Y": "sorte entite",
+   "valeur_premiere": "sorte individu",
+   "decision": "sorte individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« banquet »"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). « banquet » est un nom au singulier, sans marque de non-figuration : individu (5.13, R-25).",
+   "regles": [
+    "R-25"
+   ]
+  },
+  {
+   "point": "marquage:e3",
+   "valeur_X": "sujet_oeuvre : difference",
+   "valeur_Y": "sujet_oeuvre : non_distinctif",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« table mise comme sujet de nature morte »",
+     "notation": "41C38"
+    }
+   ],
+   "motif": "Le § 6 prend un lien avec ses termes : le parent dit une table mise comme sujet de nature morte ; il n'implique pas le banquet comme sujet. Le genre seul est non distinctif.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'écrivait pas le theme du « ~ » ; le 4.3 l'exige toujours."
+ },
+ "fiche_adjugee": "adjugees/be6345d8.json",
+ "regles_creees": []
+}

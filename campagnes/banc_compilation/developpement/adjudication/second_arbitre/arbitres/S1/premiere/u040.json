@@ -1,0 +1,150 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ffb91b25",
+  "notation": "71C11443",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "is summoned before Pharaoh, and is ordered to leave Egypt with Sarah",
+   "description": "coordination de deux prédicats d'une même figure : deux événements conjoints, sans lien de succession dit",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux verbes au passif dont Abraham est le sujet"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Abraham is summoned before Pharaoh, and is ordered to leave Egypt with Sarah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with Sarah », compagnon d'un déplacement (« leave Egypt »), non régi par le verbe (3.6)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le déplacement est le contenu de l'ordre, non figuré (R-13) : ce D3 n'a pas d'élément dans Φ"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abraham est convoqué devant Pharaon, et reçoit l'ordre de quitter l'Égypte avec Sara",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABRAHAM",
+      "marque": "non_distinctif",
+      "mots": "Abraham"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:summon",
+      "marque": "difference",
+      "mots": "summoned"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Abraham is summoned"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pharaoh",
+      "marque": "non_distinctif",
+      "mots": "Pharaoh"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:before",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "before"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:order",
+      "marque": "difference",
+      "mots": "ordered"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "is ordered"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:leave_egypt_with_sarah",
+      "marque": "difference",
+      "mots": "to leave Egypt with Sarah"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "theme",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "ordered to leave"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ABRAHAM']), evenement(v(s), summon), role(v(s), patient, v(a)), type(v(p), pharaoh), relation(v(a), before, v(p)), distincts(v(a), v(p)), evenement(v(o), order), role(v(o), patient, v(a)), type(v(c), leave_egypt_with_sarah), role(v(o), theme, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "R-13 : le complément infinitif de « ordered » est un contenu non figuré (concept, rôle theme), sans son événement ni ses participants : Sara n'est pas un référent. Passif : le sujet est patient (5.6) ; l'agent n'est pas dit. « before Pharaoh » : relation de la figure vers lui (R-3). Aucun verbe n'a deux figures participantes : pas de D2. Le D3 « with Sarah » se relève à la lettre (2.1), sans élément. « Pharaoh » : un titre, un type (5.3). Abraham (sœurs) et Pharaon (parent) : non distinctifs."
+}

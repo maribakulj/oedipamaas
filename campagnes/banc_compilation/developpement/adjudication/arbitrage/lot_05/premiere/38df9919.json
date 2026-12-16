@@ -1,0 +1,176 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "38df9919",
+    "notation": "25KK1",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "landscapes in tropical and sub-tropical regions",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« landscapes » : un mot de genre (4.1), avec ce qu'ils montrent"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "tropical and sub-tropical regions",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« tropical landscape », « sub-tropical landscape » : deux mots-clés séparés"
+        },
+        {
+          "source": "enfants",
+          "citation": "« mountains (in tropical and sub-tropical regions) - KK - ideal landscapes » : la même coordination",
+          "notation": "25KK11"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "tropical",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "tropical regions and sub-tropical regions",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« tropical » n'a pas de tête : « regions » n'est écrit qu'avec le second terme (R-26)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "ideal landscapes",
+      "precisions": {
+        "genre": [
+          "genre_pur"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« landscapes in the non-temperate zone, exotic landscapes - KK - ideal landscapes »",
+          "notation": "25KK"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un paysage idéal, paysage de régions tropicales ou subtropicales",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "genre",
+            "marque": "non_distinctif",
+            "mots": "landscapes",
+            "genre": "lex:landscape"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "tropical and sub-tropical regions",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:tropical_region",
+                "lex:sub_tropical_region"
+              ]
+            }
+          },
+          {
+            "id": "e3",
+            "nature": "sujet_oeuvre",
+            "marque": "non_distinctif",
+            "mots": "in",
+            "sujets": [
+              "e2"
+            ]
+          },
+          {
+            "id": "e4",
+            "nature": "genre",
+            "marque": "non_distinctif",
+            "mots": "ideal landscapes",
+            "genre": "lex:ideal_landscape"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L3",
+            "description": "le lien entre le paysage et les régions qu'il montre"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des régions à la fois tropicales et subtropicales",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "coordination_entites"
+        }
+      },
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« paysage en régions tropicales ou subtropicales » : l'une ou l'autre"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« tropical landscape », « sub-tropical landscape » séparés"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D7 : « landscapes … » (genre et sujet) et « ideal landscapes » (qualification KK, genre pur). Un élément genre n'a pas de référent qui porterait « ideal » : je l'écris en un type composé. « tropical and sub-tropical regions » : D1 + D13 tête élidée (R-26), union de types composés. Chaque élément vient d'un des deux parents : aucune différence."
+}

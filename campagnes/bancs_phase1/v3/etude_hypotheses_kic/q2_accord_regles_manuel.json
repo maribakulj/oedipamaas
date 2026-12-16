@@ -1,0 +1,298 @@
+{
+ "fr": {
+  "n": 60,
+  "classes_manuelles": {
+   "douteux": 11,
+   "plausible": 21,
+   "absurde": 28
+  },
+  "RG1_rang_frequence": {
+   "exact_3_classes": 31,
+   "taux_exact": 0.517,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 12,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 20
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 7,
+    "faux_plausibles": 2,
+    "plausibles_manques": 14
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "absurde|plausible": 4,
+    "douteux|absurde": 5,
+    "douteux|douteux": 1,
+    "douteux|plausible": 10,
+    "plausible|douteux": 2,
+    "plausible|plausible": 7
+   }
+  },
+  "RG2_alignement": {
+   "exact_3_classes": 28,
+   "taux_exact": 0.467,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 8,
+    "faux_absurdes": 5,
+    "absurdes_manques": 20,
+    "vrais_non_absurdes": 27
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 18,
+    "faux_plausibles": 21,
+    "plausibles_manques": 3
+   },
+   "confusion": {
+    "absurde|absurde": 8,
+    "absurde|douteux": 5,
+    "douteux|absurde": 3,
+    "douteux|douteux": 2,
+    "douteux|plausible": 3,
+    "plausible|absurde": 17,
+    "plausible|douteux": 4,
+    "plausible|plausible": 18
+   }
+  },
+  "RG3_rang_traduction": {
+   "exact_3_classes": 38,
+   "taux_exact": 0.633,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 8,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 24
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 15,
+    "faux_plausibles": 3,
+    "plausibles_manques": 6
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "douteux|absurde": 5,
+    "douteux|plausible": 6,
+    "plausible|douteux": 3,
+    "plausible|plausible": 15
+   }
+  },
+  "RG4_combinee": {
+   "exact_3_classes": 35,
+   "taux_exact": 0.583,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 8,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 24
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 12,
+    "faux_plausibles": 3,
+    "plausibles_manques": 9
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "douteux|absurde": 5,
+    "douteux|plausible": 9,
+    "plausible|douteux": 3,
+    "plausible|plausible": 12
+   }
+  }
+ },
+ "en": {
+  "n": 9,
+  "classes_manuelles": {
+   "douteux": 4,
+   "plausible": 5
+  },
+  "RG1_rang_frequence": {
+   "exact_3_classes": 7,
+   "taux_exact": 0.778,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 0,
+    "faux_absurdes": 0,
+    "absurdes_manques": 0,
+    "vrais_non_absurdes": 9
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 3,
+    "faux_plausibles": 0,
+    "plausibles_manques": 2
+   },
+   "confusion": {
+    "douteux|douteux": 4,
+    "douteux|plausible": 2,
+    "plausible|plausible": 3
+   }
+  },
+  "RG2_alignement": {
+   "exact_3_classes": 5,
+   "taux_exact": 0.556,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 0,
+    "faux_absurdes": 0,
+    "absurdes_manques": 0,
+    "vrais_non_absurdes": 9
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 5,
+    "faux_plausibles": 4,
+    "plausibles_manques": 0
+   },
+   "confusion": {
+    "plausible|douteux": 4,
+    "plausible|plausible": 5
+   }
+  },
+  "RG3_rang_traduction": {
+   "exact_3_classes": 7,
+   "taux_exact": 0.778,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 0,
+    "faux_absurdes": 0,
+    "absurdes_manques": 0,
+    "vrais_non_absurdes": 9
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 3,
+    "faux_plausibles": 0,
+    "plausibles_manques": 2
+   },
+   "confusion": {
+    "douteux|douteux": 4,
+    "douteux|plausible": 2,
+    "plausible|plausible": 3
+   }
+  },
+  "RG4_combinee": {
+   "exact_3_classes": 7,
+   "taux_exact": 0.778,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 0,
+    "faux_absurdes": 0,
+    "absurdes_manques": 0,
+    "vrais_non_absurdes": 9
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 3,
+    "faux_plausibles": 0,
+    "plausibles_manques": 2
+   },
+   "confusion": {
+    "douteux|douteux": 4,
+    "douteux|plausible": 2,
+    "plausible|plausible": 3
+   }
+  }
+ },
+ "tous": {
+  "n": 69,
+  "classes_manuelles": {
+   "douteux": 15,
+   "plausible": 26,
+   "absurde": 28
+  },
+  "RG1_rang_frequence": {
+   "exact_3_classes": 38,
+   "taux_exact": 0.551,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 12,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 29
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 10,
+    "faux_plausibles": 2,
+    "plausibles_manques": 16
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "absurde|plausible": 4,
+    "douteux|absurde": 5,
+    "douteux|douteux": 5,
+    "douteux|plausible": 12,
+    "plausible|douteux": 2,
+    "plausible|plausible": 10
+   }
+  },
+  "RG2_alignement": {
+   "exact_3_classes": 33,
+   "taux_exact": 0.478,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 8,
+    "faux_absurdes": 5,
+    "absurdes_manques": 20,
+    "vrais_non_absurdes": 36
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 23,
+    "faux_plausibles": 25,
+    "plausibles_manques": 3
+   },
+   "confusion": {
+    "absurde|absurde": 8,
+    "absurde|douteux": 5,
+    "douteux|absurde": 3,
+    "douteux|douteux": 2,
+    "douteux|plausible": 3,
+    "plausible|absurde": 17,
+    "plausible|douteux": 8,
+    "plausible|plausible": 23
+   }
+  },
+  "RG3_rang_traduction": {
+   "exact_3_classes": 45,
+   "taux_exact": 0.652,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 8,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 33
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 18,
+    "faux_plausibles": 3,
+    "plausibles_manques": 8
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "douteux|absurde": 5,
+    "douteux|douteux": 4,
+    "douteux|plausible": 8,
+    "plausible|douteux": 3,
+    "plausible|plausible": 18
+   }
+  },
+  "RG4_combinee": {
+   "exact_3_classes": 42,
+   "taux_exact": 0.609,
+   "absurde_vs_reste": {
+    "vrais_absurdes": 23,
+    "faux_absurdes": 8,
+    "absurdes_manques": 5,
+    "vrais_non_absurdes": 33
+   },
+   "plausible_vs_reste": {
+    "vrais_plausibles": 15,
+    "faux_plausibles": 3,
+    "plausibles_manques": 11
+   },
+   "confusion": {
+    "absurde|absurde": 23,
+    "absurde|douteux": 8,
+    "douteux|absurde": 5,
+    "douteux|douteux": 4,
+    "douteux|plausible": 11,
+    "plausible|douteux": 3,
+    "plausible|plausible": 15
+   }
+  }
+ }
+}

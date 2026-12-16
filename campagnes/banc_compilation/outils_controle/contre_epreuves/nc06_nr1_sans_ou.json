@@ -1,0 +1,72 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "nc06",
+    "notation": "99Z3",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "monks and nuns",
+      "indices": [],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "nr1",
+        "variables": [
+          [
+            "x",
+            "entite"
+          ],
+          [
+            "y",
+            "entite"
+          ]
+        ],
+        "formule": {
+          "et": [
+            {
+              "pred": "type",
+              "args": [
+                "?x"
+              ],
+              "type": "lex:monk",
+              "marque": "difference",
+              "mots": "monks"
+            },
+            {
+              "pred": "type",
+              "args": [
+                "?y"
+              ],
+              "type": "lex:nun",
+              "marque": "difference",
+              "mots": "nuns"
+            }
+          ]
+        }
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Forme nr1 sans « ou » ni union."
+}

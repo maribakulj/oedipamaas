@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(SOPHIA)7",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/0220e8ff.json",
+    "empreinte": "b0054f179c24c83271e041f45b705bb3fa9fa4c06fe2694b9114101ec6cf8196"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/0220e8ff/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/0220e8ff/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "« Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas »",
+      "valeur_Y": "« Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité) »",
+      "valeur_premiere": "« Sophie de Rome et ses trois filles martyres »",
+      "decision": "étendue du D1 : « Sophie de Rome et ses trois filles martyres »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité) » : les noms suivent en apposition"
+        }
+      ],
+      "motif": "2.2, D1 : chaque terme avec ses déterminants et ses adjectifs ; l'apposition des noms n'en est pas (elle a son propre D1), ni leurs variantes entre parenthèses (2.1).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "type lex:saint de Sophie : non_distinctif",
+      "valeur_Y": "type lex:saint de Sophie : difference",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« groupe de saintes », « aspects spécifiques ~ sainte », « mort de Ste Sophie », « portrait de la sainte »… : toutes les sœurs disent la sainte"
+        }
+      ],
+      "motif": "§ 6 : un élément que toutes les sœurs contiennent ou impliquent est non distinctif.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait lex:sainte (R-1) et une disjonction d'aspects (triomphe en agent) ; X et Y s'accordent sur lex:saint et une union à rôle patient : accords non rouverts (O-9, O-10)."
+  },
+  "fiche_adjugee": "adjugees/0220e8ff.json",
+  "regles_creees": []
+}

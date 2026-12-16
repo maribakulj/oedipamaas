@@ -1,0 +1,275 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "48877fa4",
+  "notation": "94L4114",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Busiris, le roi d'Égypte, et ses serviteurs",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux termes coordonnés : Busiris (avec son apposition) et ses serviteurs ; le verbe passif commun fait le D2 (3.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses serviteurs",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « ses » : l'antécédent est Busiris"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Busiris, le roi d'Égypte, et ses serviteurs sont tués par Hercule",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "passif « sont tués par » avec Busiris, ses serviteurs et Hercule"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "ils avaient voulu immoler le héros",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « immoler » avec deux figures : « ils » (Busiris et ses serviteurs) et « le héros »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Busiris, roi d'Égypte, et ses serviteurs sont tués par Hercule, sur l'autel où ils avaient voulu l'immoler",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Busiris",
+      "sorte": "individu",
+      "nom": "BUSIRIS"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "roi",
+      "porte_sur": "e1",
+      "type": "lex:roi"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Égypte",
+      "sorte": "individu",
+      "nom": "EGYPTE"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'Égypte",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "serviteurs",
+      "sorte": "entite",
+      "type": "lex:serviteur"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "ses",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "ses serviteurs",
+      "entre": [
+       "e5",
+       "e1"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Hercule",
+      "sorte": "individu",
+      "nom": "HERCULE"
+     },
+     {
+      "id": "e9",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "héros",
+      "porte_sur": "e8",
+      "type": "lex:héros"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "tués",
+      "predicat": "lex:tuer"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Busiris, le roi d'Égypte, et ses serviteurs sont tués",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "ses serviteurs sont tués",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "par Hercule",
+      "evenement": "e10",
+      "role": "agent",
+      "participant": "e8"
+     },
+     {
+      "id": "e14",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "par Hercule",
+      "entre": [
+       "e1",
+       "e8"
+      ]
+     },
+     {
+      "id": "e15",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "par Hercule",
+      "entre": [
+       "e5",
+       "e8"
+      ]
+     },
+     {
+      "id": "e16",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "autel",
+      "sorte": "individu",
+      "type": "lex:autel"
+     },
+     {
+      "id": "e17",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "sur l'autel",
+      "evenement": "e10",
+      "role": "lieu",
+      "participant": "e16"
+     },
+     {
+      "id": "e18",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "voulu immoler",
+      "predicat": "lex:vouloir_immoler"
+     },
+     {
+      "id": "e19",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "ils",
+      "evenement": "e18",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e20",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "ils",
+      "evenement": "e18",
+      "role": "agent",
+      "participant": "e5"
+     },
+     {
+      "id": "e21",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "le héros",
+      "evenement": "e18",
+      "role": "patient",
+      "participant": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BUSIRIS']), type(v(x1), roi), nom(v(x2), ['EGYPTE']), relation(v(x1), de, v(x2)), type(v(x3), serviteur), relation(v(x3), de, v(x1)), distincts(v(x3), v(x1)), nom(v(x4), ['HERCULE']), type(v(x4), 'héros'), evenement(v(e1), tuer), role(v(e1), patient, v(x1)), role(v(e1), patient, v(x3)), role(v(e1), agent, v(x4)), distincts(v(x1), v(x4)), distincts(v(x3), v(x4)), type(v(x5), autel), role(v(e1), lieu, v(x5)), evenement(v(e2), vouloir_immoler), role(v(e2), agent, v(x1)), role(v(e2), agent, v(x3)), role(v(e2), patient, v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doutes : (1) « le héros » = Hercule : l'anglais dit « him » (autre langue) ; un seul référent. (2) « ils » = Busiris et ses serviteurs (le sujet de la proposition principale). (3) « avaient voulu immoler » écrit comme une locution (lex:vouloir_immoler) : la tentative n'a pas d'écriture dans le guide. (4) « sur l'autel » : rôle lieu du meurtre."
+}

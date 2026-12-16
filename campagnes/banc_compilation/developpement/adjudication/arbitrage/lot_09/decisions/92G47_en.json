@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92G47",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/c93bd9f0.json",
+  "empreinte": "a2acc5b6a917c83e9a77540d61a91a34c06bbc85091d65157adc9d03a8237751"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/c93bd9f0/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/c93bd9f0/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme : sujet Momus, aspect les rubriques et le type patron",
+   "valeur_Y": "type patron conjoint ; theme d'aspect les seules rubriques",
+   "valeur_premiere": "disjonction entre le theme des rubriques et le type patron",
+   "decision": "un seul theme, d'aspect les rubriques et « as patron of »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« (story of) Momus - triumph » : une image du triomphe relève de la notation sans montrer Momus en patron",
+     "notation": "92G478"
+    }
+   ],
+   "motif": "4.9 cite « specific aspects, allegorical aspects, as patron of » comme exemple de mot de rubrique : un theme de sujet X. Le type patron conjoint (Y) est exclu par l'enfant « triumph » (8.2). La disjonction de la lecture première s'écarte de l'exemple du guide sans source qui l'impose.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait une disjonction entre le theme des rubriques et le type patron ; le 4.9 range « as patron of » dans le mot de rubrique, ce que X écrit."
+ },
+ "fiche_adjugee": "adjugees/c93bd9f0.json",
+ "regles_creees": []
+}

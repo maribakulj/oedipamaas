@@ -1,0 +1,92 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98C(CAMMA)7",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/473e9868.json",
+  "empreinte": "315cc7b1c0def0a4981131113627710302a4ff687678506d2739d57bbfe20ef0"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/473e9868/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/473e9868/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "concept lex:occurrence et theme de rubrique (Camma ; occurrences)",
+   "valeur_Y": "événement lex:occurrence",
+   "valeur_premiere": "événement lex:occurrence",
+   "decision": "un événement",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« appearance », « post-mortem » : des événements (apparitions)"
+    },
+    {
+     "source": "libelle",
+     "citation": "« post-mortem occurrences »"
+    }
+   ],
+   "motif": "4.9 : après le tiret, un nom d'action ou d'état est un événement ; un theme ne s'écrit que pour un mot de rubrique de la liste (aspect(s), addition, life-story, story, scenes, episodes, cycle…), dont « occurrences » n'est pas.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme du « ~ » : sujets Camma ; aspect le générique (person, history, classical, from)",
+   "valeur_Y": "theme du « ~ » : sujets Camma ; aspect l'événement occurrences",
+   "valeur_premiere": "theme : sujets Camma ; aspect les événements",
+   "decision": "theme du « ~ » de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« post-mortem occurrences ~ person from classical history » : le générique suit le « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« fabulous, clearly legendary extensions ~ person from classical history »",
+     "notation": "98C(CAMMA)8"
+    }
+   ],
+   "motif": "4.3 : un « ~ » s'écrit toujours par un theme dont les sujets sont les référents de ce qui le précède et l'aspect les éléments de ce qui le suit, ici le générique (4.9 : un type de Camma). Y met dans l'aspect l'événement, qui précède le « ~ ».",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriété lex:post_mortem",
+   "valeur_Y": "propriété lex:'post-mortem'",
+   "valeur_premiere": "propriété lex:post_mortem",
+   "decision": "lex:post_mortem",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« post-mortem »"
+    }
+   ],
+   "motif": "5.2 : le trait d'union devient un souligné.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait un seul theme (Camma ; événements posthumes) ; le 4.3 donne au « ~ » l'aspect qui le suit (le générique), et l'événement, qui le précède, est figuré."
+ },
+ "fiche_adjugee": "adjugees/473e9868.json",
+ "regles_creees": []
+}

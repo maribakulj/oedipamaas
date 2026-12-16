@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "78a54e5b",
+  "notation": "25FF39(WRYNECK)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other birds",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« other birds: wryneck »",
+     "notation": "25F39(WRYNECK)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "other birds: wryneck - FF - fabulous animals",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« other birds (with NAME) - FF - fabulous animals » : « wryneck » remplit la place du nom, une espèce d'oiseau",
+     "notation": "25FF39(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un torcol, oiseau de la classe résiduelle, en tant qu'animal fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:bird",
+      "marque": "non_distinctif",
+      "mots": "birds"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:wryneck",
+      "marque": "non_distinctif",
+      "mots": "wryneck"
+     },
+     {
+      "id": "e3",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les oiseaux que couvrent les notations sœurs de 25F39(WRYNECK), qui ne sont pas sur la feuille",
+      "marque": "non_distinctif",
+      "mots": "other birds"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animals"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:fabulous",
+      "marque": "non_distinctif",
+      "mots": "fabulous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "« other » : ce que ne couvrent pas les sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 : pas de suffixe. La catégorie et l'espèce font un seul référent (4.3, 5.13), sorte de l'espèce (R-4). Lettres doublées : la qualification « fabulous animals » porte sur l'oiseau par le parent qualifié 25FF39(...) ; tout est non distinctif (§ 6). Le résidu « other birds » vient des deux parents ; ses exceptions ne sont pas sur la feuille."
+}

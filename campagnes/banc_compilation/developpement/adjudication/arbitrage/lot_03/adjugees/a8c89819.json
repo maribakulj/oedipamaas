@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a8c89819",
+  "notation": "71F21865",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Abimelech with an army",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » n'est régi par aucun verbe : l'armée accompagne Abimélek"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Abimélek avec une armée se met en embuscade »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71F2186",
+   "mots": "disagreement between the Shechemites and Abimelech",
+   "description": "le désaccord avec les gens de Sichem, du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek, avec une armée, en embuscade devant Sichem",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABIMELECH",
+      "marque": "non_distinctif",
+      "mots": "Abimelech"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:army",
+      "marque": "difference",
+      "mots": "army"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:ambush",
+      "marque": "difference",
+      "mots": "ambush"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "in ambush"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SHECHEM",
+      "marque": "difference",
+      "mots": "Shechem"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:before",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "before"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ABIMELECH']), type(v(r), army), relation(v(a), with, v(r)), distincts(v(a), v(r)), evenement(v(e), ambush), role(v(e), agent, v(a)), nom(v(s), ['SHECHEM']), relation(v(a), before, v(s))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la lecture première. « in ambush » : un nom d'action dont Abimélek est l'auteur (5.6 ; l'autre langue : « se met en embuscade »)."
+}

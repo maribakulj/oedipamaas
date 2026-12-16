@@ -1,0 +1,272 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "91ec8a64",
+  "notation": "11I62(JABAL)5",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Jabal (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(JABAL)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "Jabal (hors du contexte biblique) : le libellé répète le nom",
+     "notation": "11I62(JABAL)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "Jabal (hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (hors du contexte biblique) » après « Jabal »"
+    },
+    {
+     "source": "parent",
+     "citation": "Jabal (hors du contexte biblique) : la même marque",
+     "notation": "11I62(JABAL)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "adjonctions légendaires/historiques (hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (hors du contexte biblique) » répété après les adjonctions"
+    },
+    {
+     "source": "soeurs",
+     "citation": "Jabal (hors du contexte biblique) - événements posthumes … (hors du contexte biblique) : la marque est aussi répétée dans les sœurs",
+     "notation": "11I62(JABAL)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "légendaires/historiques",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs : l'un ou l'autre"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« legendary/historical »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jabal, hors du contexte biblique ; rubrique des adjonctions légendaires ou historiques (hors du contexte biblique) à la vie des personnages masculins de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jabal",
+      "sorte": "individu",
+      "nom": "JABAL"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "contexte biblique",
+      "sorte": "concept",
+      "type": "lex:contexte_biblique"
+     },
+     {
+      "id": "e3",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(hors du contexte biblique)",
+      "portee": [
+       "e2"
+      ],
+      "description": "Jabal hors du contexte biblique"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "adjonctions",
+      "sorte": "concept",
+      "type": "lex:adjonction"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "légendaires/historiques",
+      "porte_sur": "e4",
+      "propriete": {
+       "union": [
+        "lex:légendaire",
+        "lex:historique"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "exclusion",
+      "marque": "difference",
+      "mots": "(hors du contexte biblique) à",
+      "portee": [
+       "e2"
+      ],
+      "description": "les adjonctions hors du contexte biblique"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vie",
+      "sorte": "concept",
+      "type": "lex:vie"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "à",
+      "de": "e4",
+      "relation": "lex:à",
+      "vers": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "personnages",
+      "porte_sur": "e1",
+      "type": "lex:personnage"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "masculins",
+      "porte_sur": "e1",
+      "propriete": "lex:masculin"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ancien Testament",
+      "sorte": "concept",
+      "nom": "ANCIEN TESTAMENT"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de l'Ancien Testament",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e11"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "adjonctions",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e7",
+       "e8"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "l'exclusion « hors du contexte biblique »"
+     },
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L4",
+      "description": "la seconde exclusion, sur les adjonctions"
+     },
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1",
+      "description": "la rubrique : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La marque « (hors du contexte biblique) » apparaît deux fois en français (une fois en anglais) : deux D10, d'étendues distinctes par le groupe qu'elles modifient ; la seconde, non reprise du parent, est une différence. « des personnages masculins » reprend X (4.9). « adjonctions » : mot de rubrique, theme."
+}

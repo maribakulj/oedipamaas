@@ -1,0 +1,167 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bfe56341",
+  "notation": "11HH(LUCY)34",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin martyr Lucy (Lucia) of Syracuse; possible attributes: dagger or sword (in neck), eyes, flames at feet, lamp, ox - vision(s), mystic marriage of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11HH(LUCY)34"
+    },
+    {
+     "source": "parent",
+     "notation": "11HH(LUCY)3",
+     "citation": "même début de libellé, « of female saint »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "vision(s), mystic marriage",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« vision(s), mariage mystique » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« vision » et « mystic marriage » : deux mots-clés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(LUCY)3",
+   "mots": "personal devotion of female saint",
+   "description": "la rubrique de la dévotion personnelle, dont les visions font partie ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les visions ou le mariage mystique de Lucy, vierge martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Lucy (Lucia)",
+      "sorte": "individu",
+      "nom": [
+       "LUCY",
+       "LUCIA"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "martyr",
+      "porte_sur": "e1",
+      "type": "lex:martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "virgin",
+      "porte_sur": "e1",
+      "propriete": "lex:virgin"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Syracuse",
+      "sorte": "individu",
+      "nom": "SYRACUSE"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saint",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e1",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "vision(s), mystic marriage",
+      "predicat": {
+       "union": [
+        "lex:vision",
+        "lex:mystic_marriage"
+       ]
+      }
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "mystic marriage of female saint",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: dagger or sword (in neck), eyes, flames at feet, lamp, ox",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['LUCY', 'LUCIA']), type(v(x1), martyr), propriete(v(x1), virgin), nom(v(x4), ['SYRACUSE']), relation(v(x1), of, v(x4)), type(v(x1), saint), propriete(v(x1), female), ou([evenement(v(ev8), vision), evenement(v(ev8), mystic_marriage)]), role(v(ev8), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « or » des attributs est dans la partie facultative. « virgin martyr » : tête martyr, propriété virgin (une coordination n'existe qu'en fr). Rôle de Lucy pour « vision » et « mariage mystique » : patient (elle subit), choix que le guide ne règle pas (agent possible). Pas de D4 : « of female saint » est le générique."
+}

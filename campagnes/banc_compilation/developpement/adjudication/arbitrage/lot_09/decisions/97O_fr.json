@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "97O",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/30a13c77.json",
+  "empreinte": "90a1d56f9c56916ef6fe6683231e290bc0a7ca047c96ac2a5a7618203d8dd785"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/30a13c77/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/30a13c77/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "union sur e2, de mots « d'objets, de plantes et de fleurs » (l'étendue du D1) : R-F1 conforme",
+   "valeur_Y": "même union, de mots « objets, de plantes et de fleurs » : R-F1 indéterminé",
+   "valeur_premiere": "mots « objets, de plantes et de fleurs »",
+   "decision": "Φ conforme à R-F1 : l'union porte les trois termes du D1 ; les mots de l'élément reprennent l'étendue",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Unité venue par O-4 (R-F1 indéterminé pour Y), rouverte sur ce point (O-9, O-14). L'union de Y porte bien les trois termes : la conformité tient au fond, l'écart n'est que dans les mots. L'écriture de X, aux mots égaux à l'étendue (2.2), est retenue.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/30a13c77.json",
+ "regles_creees": []
+}

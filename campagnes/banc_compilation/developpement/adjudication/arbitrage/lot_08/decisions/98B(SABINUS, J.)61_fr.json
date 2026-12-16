@@ -1,0 +1,167 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(SABINUS, J.)61",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/21d3c13e.json",
+    "empreinte": "5a9b98ab193c3f6a86de0d3c31a27c6a76c548ff3a8e8287f0f8cdf8a348d879"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/21d3c13e/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/21d3c13e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D4 sur « la pitié de l'empereur »",
+      "valeur_Y": "c6 D4 « la pitié de l'empereur »",
+      "valeur_premiere": "pas de D4",
+      "decision": "pas de D4 : « pitié » est un nom d'état dont le complément éprouve l'état",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« exciter la pitié de l'empereur » : l'empereur est celui qui éprouve la pitié"
+        }
+      ],
+      "motif": "Règle A8-3 : un nom d'état ou de sentiment se range avec les noms d'action du 2.1 et du 5.6 (« suffering of X ») ; « de » + figure n'y fait pas de D4.",
+      "regles": []
+    },
+    {
+      "point": "c5.etendue",
+      "valeur_X": "« sa femme »",
+      "valeur_Y": "« sa femme Éponine »",
+      "valeur_premiere": "« sa femme »",
+      "decision": "étendue du D4 : « sa femme »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« sa femme Éponine » : le nom suit en apposition"
+        }
+      ],
+      "motif": "2.2, D4 : le possédé avec la marque ; le nom apposé n'en est pas (2.1 : l'apposition n'est pas un déclencheur).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés SABINUS J., JULIUS SABINUS",
+      "valeur_Y": "clé JULIUS SABINUS seule",
+      "valeur_premiere": "clés SABINUS J., JULIUS SABINUS",
+      "decision": "clés SABINUS J. (clé de notation sans virgule), puis JULIUS SABINUS",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "E-3 : le motif refuse la virgule ; la comparaison se fait modulo la clé, sans erreur. Pour la fiche adjugée, règle A8-4 : la clé de notation s'écrit sans sa virgule, en tête.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un événement lex:essayer_d_exciter, pitié patient, relation de la pitié vers l'empereur",
+      "valeur_Y": "deux événements figurés, lex:essayer et lex:exciter (Éponine agent des deux), pitié patient",
+      "valeur_premiere": "événement lex:essayer ; le contenu tenté, concept lex:exciter_la_pitié, rôle theme",
+      "decision": "l'essai figuré ; son contenu, non figuré, en concept lex:exciter_la_pitié, rôle theme",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« essaie en vain d'exciter la pitié » : l'action tentée n'a pas lieu"
+        }
+      ],
+      "motif": "Règle A8-5 (R-13 étendue aux verbes de tentative) : le complément infinitif tenté est un contenu non figuré. Y figure un événement que « en vain » nie ; X fait une locution de deux verbes (5.2 ne vise que la locution verbale).",
+      "regles": [
+        "R-13"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "jumeaux : rôle patient de « montrant »",
+      "valeur_Y": "jumeaux : rôle theme",
+      "valeur_premiere": "jumeaux : rôle patient",
+      "decision": "les jumeaux, objet direct de « montrant », tiennent le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« en lui montrant leurs jumeaux » : objet direct"
+        }
+      ],
+      "motif": "R-7 : objet direct d'un verbe transitif, patient. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "élément autre : « en lui montrant » est le moyen de l'essai",
+      "valeur_Y": "pas de lien entre l'essai et l'acte de montrer",
+      "valeur_premiere": "élément autre : le moyen",
+      "decision": "un élément autre pour le moyen, entre l'essai et l'acte de montrer",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« essaie … en lui montrant leurs jumeaux » : le gérondif dit le moyen"
+        }
+      ],
+      "motif": "R-31 : un lien que le libellé dit entre deux événements figurés, ni rôle ni lieu, s'écrit par un élément autre ; Y l'omet (5.1).",
+      "regles": [
+        "R-31"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "non_representable (L5, autre)",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "non_representable (autre)",
+      "decision": "non_representable",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« en lui montrant »"
+        }
+      ],
+      "motif": "Conséquence de l1.phi : l'élément autre rend la lecture non représentable (7.2).",
+      "regles": [
+        "R-31"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première n'avait pas le D2 de « traîné devant Vespasien » ; X et Y s'accordent sur lui : accord non rouvert (O-9), gardé dans la fiche adjugée."
+  },
+  "fiche_adjugee": "adjugees/21d3c13e.json",
+  "regles_creees": []
+}

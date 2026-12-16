@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ab5bb713",
+  "notation": "25F29(KANGAROO)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other mammals",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "25F29(...)",
+     "notation": "« other mammals (with NAME) » : la classe résiduelle des mammifères"
+    },
+    {
+     "source": "soeurs",
+     "citation": "25F29(ARMADILLO)",
+     "notation": "« other mammals: armadillo » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "other mammals: kangaroo",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "25F29(...)",
+     "notation": "« other mammals (with NAME) » : « kangaroo » remplit la place du nom, une espèce de cette classe"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un kangourou, parmi les autres mammifères (ceux que les autres notations ne couvrent pas)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:mammal",
+      "marque": "non_distinctif",
+      "mots": "mammals"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:kangaroo",
+      "marque": "difference",
+      "mots": "kangaroo"
+     },
+     {
+      "id": "e3",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "25F29(ARMADILLO), 25F29(HEDGEHOG), 25F29(MOLE), 25F29(PORCUPINE), 25F29(SLOTH), 25FF29(...)",
+      "marque": "non_distinctif",
+      "mots": "other"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "« other » : la classe résiduelle, sauf les cas des sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D11 (autres) et D9 (catégorie). « other mammals » est dans le parent et toutes les sœurs : non_distinctif. Le sauf nomme les sœurs, comme le veut 4.5, bien que celles-ci soient aussi des espèces de la même classe : le guide ne traite pas ce cas, doute."
+}

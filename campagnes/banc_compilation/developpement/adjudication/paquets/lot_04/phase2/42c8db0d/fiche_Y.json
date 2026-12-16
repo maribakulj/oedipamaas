@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "42c8db0d",
+  "notation": "83(OVID, Metamorphoses V:200-249)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses V)",
+   "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+   "description": "le livre V des Métamorphoses d'Ovide, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Phinée est changé en pierre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHINEUS",
+      "marque": "difference",
+      "mots": "Phineus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:turn",
+      "marque": "difference",
+      "mots": "turned"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Phineus is turned"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:stone",
+      "marque": "difference",
+      "mots": "stone"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "résultat de la transformation : le changement aboutit à la pierre",
+      "porte_sur": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : le « to » de résultat après « turned » n'est pas un D5 (2.1, 5.6) ; pas de D8 (aucun suffixe après la parenthèse de la notation) ; la référence est dans la notation, non dans le libellé (pas de D6). Résultat en élément `autre` (L5), comme 97I."
+}

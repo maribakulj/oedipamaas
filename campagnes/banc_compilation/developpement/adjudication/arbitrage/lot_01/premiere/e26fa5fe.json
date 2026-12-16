@@ -1,0 +1,69 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e26fa5fe",
+    "notation": "11Q7441",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "offices nocturnes, vigiles ou matines",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ou » relie les termes (3.2, critère 3)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« matines » est l'un des termes, et le seul : « matin », « nuit », « veillée » n'en sont pas (3.2, critère 2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un office nocturne : vigiles ou matines",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:office_nocturne",
+                "lex:vigile",
+                "lex:matines"
+              ]
+            },
+            "marque": "difference",
+            "mots": "offices nocturnes, vigiles ou matines"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([evenement(v(e), office_nocturne), evenement(v(e), vigile), evenement(v(e), matines)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Une seule coordination « A, B ou C » : un D1. Synonymes par « ou » et par les mots-clés (3.2) ; Φ est l'union des trois termes, le premier composé (5.2). Un office est une cérémonie : un événement (doute : un référent serait aussi défendable). « matines » ne s'emploie qu'au pluriel : forme gardée. Les heures canoniales du parent n'impliquent pas l'office de nuit : différence."
+}

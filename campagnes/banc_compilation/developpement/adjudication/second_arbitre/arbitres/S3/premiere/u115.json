@@ -1,0 +1,141 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b0c1d229",
+  "notation": "71H751",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Bathsheba bears David a son",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« bears » : trois figures participantes, Bethsabée, David, le fils"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H75",
+   "mots": "marriage",
+   "description": "le mariage de David et Bethsabée, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bethsabée donne un fils à David",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BATHSHEBA",
+      "marque": "non_distinctif",
+      "mots": "Bathsheba"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:bear",
+      "marque": "difference",
+      "mots": "bears"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Bathsheba bears"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DAVID",
+      "marque": "non_distinctif",
+      "mots": "David"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "David"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:son",
+      "marque": "difference",
+      "mots": "son"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "a son"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Bathsheba bears David"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "bears David a son"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "David a son"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(b), ['BATHSHEBA']), evenement(v(e), bear), role(v(e), agent, v(b)), nom(v(d), ['DAVID']), role(v(e), destinataire, v(d)), type(v(s), son), role(v(e), patient, v(s)), distincts(v(b), v(d)), distincts(v(b), v(s)), distincts(v(d), v(s))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 à trois figures. L'objet direct est patient (R-7) ; le complément indirect David est destinataire (le bénéficiaire n'est pas un rôle du langage). La filiation du fils envers David n'est pas dite en anglais : pas de relation (5.8). David, Bethsabée et leur distinction viennent du parent (« marriage of David and Bathsheba ») : non distinctifs."
+}

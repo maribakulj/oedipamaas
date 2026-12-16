@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df714ec9",
+  "notation": "22E34",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other temperature scales",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« other » : la classe résiduelle"
+    },
+    {
+     "source": "soeurs",
+     "citation": "Fahrenheit, Réaumur, Celsius : les cas des sœurs",
+     "notation": "22E31"
+    },
+    {
+     "source": "enfants",
+     "citation": "« other temperature scales (with NAME) »",
+     "notation": "22E34(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "22E3",
+   "mots": "temperature scales",
+   "description": "les échelles de température"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des échelles de température autres que celles des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:scale",
+      "mots": "scales"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:temperature",
+      "mots": "temperature"
+     },
+     {
+      "id": "e3",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1",
+       "e2"
+      ],
+      "sauf": "les cas des sœurs 22E31, 22E32, 22E33",
+      "mots": "other"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "classe résiduelle : « other »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lecture résiduelle (4.5) : les sœurs sont des échelles précises. « temperature scales » décomposé (tête scale, propriété temperature : aucune source ne le donne d'un mot, l'autre langue dit « échelles de grandeurs »). Les échelles de température sont dans le parent et toutes les sœurs : non distinctives."
+}

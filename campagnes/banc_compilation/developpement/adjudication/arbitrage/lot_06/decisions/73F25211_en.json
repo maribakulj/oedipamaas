@@ -1,0 +1,53 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F25211",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/b029506f.json",
+    "empreinte": "54c03f32c13704af7bf54c579fe1630b830ec555e66cf7566b1e8cd157bf182b"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/b029506f/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/b029506f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 variante_alternative (alternative_explicite) « Matthew (or Matthias) »",
+      "valeur_Y": "c2 variante_alternative (alternative_explicite) « Matthew (or Matthias) »",
+      "valeur_premiere": "pas de D1 : « (or Matthias) » donne une clé",
+      "decision": "pas de D1 sur « Matthew (or Matthias) » ; les deux noms sont des clés d'un même référent",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« Andrew rescues Matthias from the cannibals » / « André sauve Matthieu des cannibales » : une même figure sous les deux noms",
+          "notation": "73F252117"
+        },
+        {
+          "source": "libelle",
+          "citation": "« Matthew (or Matthias) » : un autre nom entre parenthèses, introduit par « or »"
+        }
+      ],
+      "motif": "Accord rouvert (O-4, non-conformité R-F1 des deux fiches ; O-14). Par R-22, un autre nom d'une même figure entre parenthèses introduit par « or » est une clé, non un D1 ; l'enfant montre que les deux noms désignent la même figure. Relevé en D1, l'alternative n'a ni union ni disjonction : les deux fiches l'écrivent déjà par des clés.",
+      "regles": [
+        "R-22"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au D2 l'étendue « Andrew heals the blind Matthew » ; X et Y s'accordent sur « Andrew heals the blind Matthew (or Matthias) », étendue qui va jusqu'au dernier participant avec sa variante (2.2), et cet accord n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/b029506f.json",
+  "regles_creees": []
+}

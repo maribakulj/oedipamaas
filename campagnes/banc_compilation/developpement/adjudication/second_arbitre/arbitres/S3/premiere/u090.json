@@ -1,0 +1,68 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6d1b78a5",
+  "notation": "92N1",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "gods of the underworld",
+   "description": "Pluton y est un dieu des Enfers ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pluton, nommé aussi Hadès, Dis Pater ou Orcus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PLUTO",
+       "HADES",
+       "DIS PATER",
+       "ORCUS"
+      ],
+      "marque": "difference",
+      "mots": "Pluto"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['PLUTO', 'HADES', 'DIS PATER', 'ORCUS'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "plusieurs dieux distincts (Pluton, Dis Pater, Orcus), ensemble ou au choix",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pluto » seul : une seule figure indexée"
+    },
+    {
+     "source": "enfants",
+     "citation": "« love-affairs of Pluto » : les enfants traitent d'une seule figure sous le libellé entier",
+     "notation": "92N12"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (story of) » : préfixe de gabarit. La variante entre parenthèses et la suite de noms séparés par des virgules désignent une même figure : des clés (5.3, R-15), sans D1 ; les enfants et les mots-clés le montrent. Le parent « gods of the underworld » n'implique pas cette figure : différence."
+}

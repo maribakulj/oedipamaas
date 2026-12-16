@@ -1,0 +1,10 @@
+Mesure du § 6.3 (C10 au possesseur, R3 sur segments bruts, C11 coordonné, R5), séparée des § 7 et § 7.1.
+index_apres_63.pl : index recompilé par outils/requetes/compiler_tout.pl sur une copie de la base (la base n'est pas modifiée) ; .code.empreinte : son empreinte de code.
+vs_apres_62   : comparaison à r1_c13_62/index_apres_62.pl (effet du seul § 6.3).
+vs_avant_C1_C9: comparaison à r1_c13/index_avant_C1_C9.pl (nom trompeur : c'est l'index APRÈS C1 à C9 ; effet cumulé).
+Dans chaque : transitions.tsv, violations.tsv (lignes non compilee dont les raisons changent), classification_changements.txt, temoins.tsv,
+raisons_propres_voisinage.tsv (statut, raisons propres, raisons de voisinage, raison primaire = première raison propre, effets).
+scripts/ : compare.pl, compare2.pl (classification, témoins), compare3.pl (raisons propres / voisinage), np.pl, np2.pl, load.pl, h2.pl, h3.pl (contre-exemples).
+tests/ : journaux t63d_* des cinq fichiers de test sur l'index final ; essai_R5_* : essai de retrait des catch de definitions.pl et sujets.pl (échoue, voir doc § 7.2).
+r5_definitions_sujets_applique.patch : le retrait des catch de definitions.pl et sujets.pl (appliqué sur décision de l orchestrateur) ; ech_avant.txt, ech_apres.txt : compiler/3 sur 200 notations avant et après (identiques).
+code.diff : git diff de oedipamaas/, outils/, docs/ depuis la tête 6c36868 (hors tests).

@@ -1,0 +1,157 @@
+{
+  "version_schema": "fiche-banc-definitions/2",
+  "version_guide": "2",
+  "unite": {
+    "id": "ex-24C216",
+    "notation": "24C216",
+    "langue": "en"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Mercury and his children",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "24C21",
+          "citation": "« planets with their 'children' » : la planète et ses enfants, ensemble"
+        },
+        {
+          "source": "soeurs",
+          "notation": "24C211",
+          "citation": "« Saturn and his children ('Planetenkinder') » : le même gabarit chez toutes les sœurs"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "his children",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« his » a pour antécédent « Mercury »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "oc:enfant_de_planete",
+      "glose": "personne née sous l'influence d'une planète, figurée dans les occupations que cette planète gouverne (« Planetenkinder »), et non un enfant au sens de l'âge ou de la filiation",
+      "mots": "children ('Planetenkinder')",
+      "appuis": [
+        {
+          "source": "libelle",
+          "citation": "« ('Planetenkinder') »"
+        },
+        {
+          "source": "parent",
+          "notation": "24C21",
+          "citation": "« their 'children', so-called 'Planetenkinder' » : les guillemets marquent un sens non littéral"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« ses 'enfants' » : les guillemets aussi en français"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "24C21",
+      "mots": "(personifications of the) planets",
+      "description": "Mercure y est la planète, ou sa personnification ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Mercure, et des personnes qui sont ses « enfants de planète », distinctes de lui",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MERCURY",
+            "marque": "difference",
+            "mots": "Mercury"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "oc:enfant_de_planete",
+            "marque": "non_distinctif",
+            "mots": "children ('Planetenkinder')"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "non_distinctif",
+            "mots": "his"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "and"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(m), ['MERCURY']), type(v(y), 'oc:enfant_de_planete'), relation(v(y), of, v(m)), distincts(v(m), v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Mercure, ou bien des enfants (chaque terme suffit seul)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« his » lie les enfants à Mercure : ce ne sont pas deux espèces d'un même genre"
+        },
+        {
+          "source": "parent",
+          "notation": "24C21",
+          "citation": "« planets with their 'children' » : les deux ensemble, non l'un ou l'autre"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Deux déclencheurs : « and » (D1, coprésence de Mercure et de ses enfants) et « his » (D4, la possession). La glose ('Planetenkinder') n'est pas un déclencheur : elle marque le sens de « children », déclaré dans concepts. Toutes les sœurs partagent « and his/her children » : seul le nom de la planète distingue."
+}

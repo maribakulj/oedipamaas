@@ -1,0 +1,48 @@
+{
+ "interrompus_exclus_des_statistiques": [
+  [
+   "fr",
+   "indetermine",
+   42,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   70,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   84,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "negatif",
+   126,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "positif",
+   156,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   200,
+   "interrompu"
+  ]
+ ],
+ "textes_mesures": {
+  "fr_positif": 99,
+  "fr_negatif": 99,
+  "fr_indetermine": 96,
+  "en_positif": 100,
+  "en_negatif": 100,
+  "en_indetermine": 100
+ }
+}

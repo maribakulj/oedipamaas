@@ -1,0 +1,74 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b7219553",
+    "notation": "25G3(INDIAN BANYAN)",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "trees: Indian banyan",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« trees (with NAME) » : « Indian banyan » remplit la place du nom, une espèce d'arbre",
+          "notation": "25G3(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« trees: acacia » : le même gabarit",
+          "notation": "25G3(ACACIA)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un arbre qui est un banian indien",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:tree",
+            "marque": "non_distinctif",
+            "mots": "trees"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:indian_banyan",
+            "marque": "difference",
+            "mots": "Indian banyan"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), tree), type(v(x), indian_banyan)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (pas de suffixe). « Indian banyan » en un seul type : les mots-clés le donnent entier (« Indian banyan tree ») et la notation le porte comme un seul nom (5.2, 4.9) ; la décomposition (banyan, propriété indian) serait l'autre écriture, moins fidèle à ces sources. Sorte individu (R-4). L'arbre vient du parent : non distinctif."
+}

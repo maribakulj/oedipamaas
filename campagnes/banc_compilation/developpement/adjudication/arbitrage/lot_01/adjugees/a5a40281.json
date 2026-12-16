@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a5a40281",
+  "notation": "98B(TULLUS HOSTILIUS)1",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Tullus Hostilius - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(TULLUS HOSTILIUS)1 : nom entre parenthèses puis suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Tullus Hostilius - love-affairs of person from classical history » : le même gabarit",
+     "notation": "98B(TULLUS HOSTILIUS)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » : deux termes présents (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Tullus Hostilius, personnage de l'histoire classique : sa jeunesse, son enfance ou son éducation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "TULLUS HOSTILIUS"
+      ],
+      "mots": "Tullus Hostilius"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      },
+      "mots": "early life, infancy, upbringing"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "of person"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "person"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:history",
+      "mots": "history"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e5",
+      "propriete": "lex:classical",
+      "mots": "classical"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e5",
+      "mots": "from"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['TULLUS HOSTILIUS']), ou([evenement(v(ev2), early_life), evenement(v(ev2), infancy), evenement(v(ev2), upbringing)]), role(v(ev2), patient, v(x1)), type(v(x1), person), type(v(x5), history), propriete(v(x5), classical), relation(v(x1), from, v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication. D8 (nom répété) et D1 (énumération). Les trois termes sont des noms d'état ou d'action (l'autre langue le confirme) : un événement dont X est patient (4.9, 5.6). Le générique « person from classical history » reprend X : un type de plus, non distinctif (toutes les sœurs)."
+}

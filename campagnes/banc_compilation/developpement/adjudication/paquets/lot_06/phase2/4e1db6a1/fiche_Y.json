@@ -1,0 +1,96 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4e1db6a1",
+  "notation": "25FF24(BISON)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "hoofed animals: bison - FF - fabulous animals",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« hoofed animals: bison » : même catégorie et même espèce",
+     "notation": "25F24(BISON)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« hoofed animals: antelope - FF - fabulous animals »",
+     "notation": "25FF24(ANTELOPE)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "25FF24(...)",
+   "mots": "fabulous animals ~ hoofed animals (with NAME)",
+   "description": "le parent qualifié met les animaux fabuleux sous l'aspect des animaux à sabots ; le libellé ne redit pas le « ~ »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un bison, animal à sabots, fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animals"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:hoofed",
+      "marque": "non_distinctif",
+      "mots": "hoofed"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:bison",
+      "marque": "non_distinctif",
+      "mots": "bison"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:fabulous",
+      "marque": "non_distinctif",
+      "mots": "fabulous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), animal), propriete(v(x1), hoofed), type(v(x1), bison), propriete(v(x1), fabulous)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux parents : tout non distinctif. Pas de D8 (notation à nom sans suffixe). Le « ~ » n'est que dans le parent 25FF24(...) : le libellé n'a qu'un « : ». « hoofed animals » décomposé (aucun mot-clé ne le donne entier). « bison » : type de plus sur le même référent."
+}

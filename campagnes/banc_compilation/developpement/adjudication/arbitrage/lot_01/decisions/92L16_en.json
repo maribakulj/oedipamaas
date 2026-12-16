@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92L16",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/d072781f.json",
+  "empreinte": "426d6e8431a53d959a40369e918e8c5d1a1b6cb5f76b6cf2ff9d6b172987984b"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/d072781f/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/d072781f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "D1 « Bacchus (Dionysus), Liber » : variante_alternative (synonymes)",
+   "valeur_Y": "D1 « Bacchus (Dionysus), Liber » : enumeration",
+   "valeur_premiere": "aucun D1 : des noms d'une même figure, des clés",
+   "decision": "aucune construction : la suite de noms d'une même figure est une chaîne d'appositions",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« early life, prime youth of Bacchus » : le gabarit nomme une seule figure, Bacchus",
+     "notation": "92L11"
+    },
+    {
+     "source": "libelle",
+     "citation": "« (story of) Bacchus (Dionysus), Liber - suffering, misfortune » : une histoire, une figure"
+    }
+   ],
+   "motif": "Par R-15, des noms d'une même figure séparés par des virgules sont des appositions (2.1), non un D1 : ce sont des clés (5.3). Les deux fiches écrivent d'ailleurs un seul référent aux trois clés, sans union, d'où la non-conformité relevée ; la fonction du D1 tombe avec lui.",
+   "regles": [
+    "R-15"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d072781f.json",
+ "regles_creees": []
+}

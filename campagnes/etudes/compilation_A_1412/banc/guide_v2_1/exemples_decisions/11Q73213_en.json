@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {"notation": "11Q73213", "langue": "en"},
+  "arbitre": "exemple",
+  "premiere": {"chemin": "premiere/11Q73213_en.json", "empreinte": "1f2d6721ac8ee70f86b541cd152bd86494a3579dc3c46c3307b43caa3c4627e4"},
+  "fiches": {"X": "anonymes/11Q73213_en_X.json", "Y": "anonymes/11Q73213_en_Y.json"},
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "coordination_entites (copresence)",
+      "valeur_premiere": "enumeration et coordination_entites (intrinsèque)",
+      "decision": "les deux fonctions sont admissibles ; les deux lectures sont gardées",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [
+        {"source": "mots_cles", "citation": "« godfather », « godmother » séparés : compatible avec les deux lectures"},
+        {"source": "parent", "notation": "11Q7321", "citation": "« baptism, christening ceremony » : compatible avec les deux lectures"}
+      ],
+      "motif": "Aucune des sept sources n'exclut l'énumération ni la paire : l'autre langue a la même structure, les sœurs ne fixent pas de gabarit, le seul enfant répète le libellé.",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune",
+      "valeur_Y": "aucune",
+      "valeur_premiere": "intrinseque",
+      "decision": "intrinseque",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Conséquence du point c1.fonctions : deux lectures admissibles, bien qu'aucune fiche n'ait marqué l'ambiguïté.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {"valeur": false},
+  "fiche_adjugee": "adjugees/11Q73213_en.json",
+  "regles_creees": []
+}

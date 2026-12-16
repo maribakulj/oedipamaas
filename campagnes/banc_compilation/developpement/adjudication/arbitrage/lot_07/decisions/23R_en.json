@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "23R",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/de31f540.json",
+    "empreinte": "e78a276128c57c99a3354578a923f8457e69a19b5d3c6520afb40a63ec145913"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/de31f540/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/de31f540/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte individu",
+      "valeur_Y": "e1 sorte concept",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« day and night » : des noms au singulier, sans marque de chose non figurée (ni « ~ », ni parole, ni « pour »)"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : concept seulement si le libellé marque le référent comme non figuré ; sinon un singulier est individu.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/de31f540.json",
+  "regles_creees": []
+}

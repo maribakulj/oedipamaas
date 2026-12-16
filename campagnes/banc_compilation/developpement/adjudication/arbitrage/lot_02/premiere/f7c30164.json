@@ -1,0 +1,69 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f7c30164",
+    "notation": "92N1",
+    "langue": "fr"
+  },
+  "annotateur": "A2-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "92N",
+      "mots": "dieux des Enfers",
+      "description": "la figure est un dieu des Enfers ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Pluton, dit aussi Hadès, Dis Pater, Orcus",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "PLUTON",
+              "HADES",
+              "DIS PATER",
+              "ORCUS"
+            ],
+            "marque": "difference",
+            "mots": "Pluton (Hadès), Dis Pater, Orcus"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(x), ['PLUTON', 'HADES', 'DIS PATER', 'ORCUS'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "plusieurs dieux distincts, Pluton, Dis Pater et Orcus, présents ensemble, ou l'un d'eux",
+      "point_structurel": "fonction",
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "92N12",
+          "citation": "« les amours de Pluton » : un seul dieu, désigné par son premier nom"
+        },
+        {
+          "source": "enfants",
+          "notation": "92N13",
+          "citation": "« (histoire de Pluton (Hadès), Dis Pater, Orcus - exploits majeurs » : les noms désignent la figure d'une même histoire"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Une chaîne de noms d'une même figure séparés par des virgules : des appositions, non un D1 ; les noms sont des clés, la variante entre parenthèses aussi (R-15, 5.3). La parenthèse de « (histoire de » n'est pas fermée dans la feuille ; l'anglais « (story of) » et les enfants montrent le préfixe de gabarit, sans construction (4.9). Pluton n'est ni dans le parent ni dans les sœurs : différence. La lecture écartée x1 est celle d'un D1 de figures distinctes, que je ne relève pas."
+}

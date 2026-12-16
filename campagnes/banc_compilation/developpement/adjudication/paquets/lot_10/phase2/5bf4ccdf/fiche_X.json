@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5bf4ccdf",
+  "notation": "11I425",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbols of the evangelists",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (les évangélistes), tête qui n'est pas un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« the four symbols of the evangelists »",
+     "notation": "11I42"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des symboles anthropomorphes des évangélistes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:symbol",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "symbols"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:anthropomorphic",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "anthropomorphic"
+     },
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:evangelist",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "evangelists"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(s),symbol), propriete(v(s),anthropomorphic), type(v(e),evangelist), relation(v(s),of,v(e)), distincts(v(s),v(e))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D4 : « symbols of the evangelists ». Doute : « symbols of » pourrait s'écrire en élément symbole (L9) ; le guide réserve ce cas à « X as symbol of Y » (3.9) : j'écris le type symbol et la relation lex:of. Pas de D12 (aucun numéral)."
+}

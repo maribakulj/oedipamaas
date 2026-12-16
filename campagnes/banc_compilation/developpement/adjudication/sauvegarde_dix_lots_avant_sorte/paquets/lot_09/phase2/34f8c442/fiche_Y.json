@@ -1,0 +1,131 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "34f8c442",
+  "notation": "47B1823",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres métiers",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« brasseur », « distillateur d'eau de vie » : deux métiers nommés",
+     "notation": "47B1821"
+    },
+    {
+     "source": "enfants",
+     "citation": "« autres métiers ~ boissons (avec NOM du métier) »",
+     "notation": "47B1823(...)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "autres métiers ~ boissons",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« métiers ~ boissons » : le « ~ » est du parent",
+     "notation": "47B182"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métiers autres que brasseur et distillateur, traités sous l'aspect des boissons",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "métiers",
+      "sorte": "entite",
+      "type": "lex:métier"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "47B1821 (brasseur) ; 47B1822 (distillateur d'eau de vie)"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "boissons",
+      "sorte": "concept",
+      "type": "lex:boisson"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "élément sans expression dans le langage des requêtes"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Classe résiduelle (4.5, autres) : sources, les deux sœurs. Le « ~ » vient du parent : non distinctif, mais la lecture reste non représentable (4.3, 7.2). L'étendue D11 est « autres métiers »."
+}

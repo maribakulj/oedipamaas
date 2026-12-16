@@ -1,0 +1,69 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(ANSELM)2",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/fa319a15.json",
+  "empreinte": "e4ab37a00b694ad546938e7e8e244315b224b25a143c0e1146b01c714d49a5d3"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/fa319a15/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/fa319a15/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« early life » : theme (sujet Anselme), aspect le concept lex:life et la propriété lex:early",
+   "valeur_Y": "« early life » : un événement lex:early_life dont Anselme est le patient",
+   "valeur_premiere": "theme, sujet Anselme, aspect le concept lex:early_life",
+   "decision": "theme, sujet Anselme, aspect le concept lex:early_life",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« jeunesse » : un seul mot pour « early life »"
+    }
+   ],
+   "motif": "L'aspect d'un gabarit formé sur « life » est un mot de rubrique du 4.9 : un theme, sujet X, aspect concept, L1 ; ce n'est pas un nom d'état dont X serait le patient (R-34) : Y se trompe. Hors d'une union, un groupe de mots est un seul type composé quand l'autre langue le dit d'un mot (5.2) : « jeunesse ». X le décompose en tête et propriété.",
+   "regles": [
+    "R-34"
+   ]
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "non_representable (L1)",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "non_representable (L1)",
+   "decision": "non_representable, L1 sur le theme",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« - early life of male saint » : l'aspect du gabarit"
+    }
+   ],
+   "motif": "Le theme est hors du langage de référence (règle fixe du 7.2, L1). La lecture de Y n'est représentable que parce qu'elle écrit la rubrique en événement, ce que R-34 écarte.",
+   "regles": [
+    "R-34"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/fa319a15.json",
+ "regles_creees": []
+}

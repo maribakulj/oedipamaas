@@ -1,0 +1,4 @@
+Counter({('fr', 'seule'): 1227, ('fr', 'avec_autres'): 1140, ('en', 'seule'): 1128, ('en', 'avec_autres'): 1009})
+Counter({('fr', 'seule'): 86, ('en', 'avec_autres'): 81, ('en', 'seule'): 79, ('fr', 'avec_autres'): 67})
+en ['12A221 Jewish laws concerning leprosy (Leviticus 13-14)', '12A222 Jewish laws concerning menstruation (Leviticus 15)', '12A223 Jewish laws concerning purification of women after childbirth (Leviticus 12)', '71C115 Abraham and Lot separating (Genesis 13)', "71C118 God's covenant with Abraham (Genesis 15)"]
+fr ['12A221 lois juives concernant la lèpre (Lévitique 13-14)', '12A222 lois juives sur la menstruation (Lévitique 15)', '12A223 lois juives sur la purification de la femme accouchée (Lévitique 12)', '71C115 Abraham et Lot se séparant (Genèse 13)', '71C118 alliance de Dieu avec Abraham (Genèse 15)']

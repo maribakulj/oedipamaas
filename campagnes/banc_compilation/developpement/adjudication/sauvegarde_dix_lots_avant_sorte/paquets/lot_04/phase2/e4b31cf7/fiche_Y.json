@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e4b31cf7",
+  "notation": "47F",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "avant et après la production",
+   "description": "coordination de deux repères temporels (avant, après) qui portent sur la même production ; chacun est une portée de la notation (un enfant relève de l'un ou de l'autre)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » entre deux prépositions de temps"
+    },
+    {
+     "source": "enfants",
+     "citation": "« projeter, concevoir, élaborer un plan ~ production » : avant la production",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« trier, emballer les produits » : après la production",
+     "notation": "47F2"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« before and after production »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "avant",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "avant la production et après la production",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avant » n'a pas de complément : « la production » est reprise du second terme"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« before and after production »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "ce qui est avant la production, ou ce qui est après la production",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "production",
+      "sorte": "concept",
+      "type": "lex:production"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "avant",
+      "porte_sur": "e1",
+      "propriete": "lex:avant"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "après",
+      "porte_sur": "e1",
+      "propriete": "lex:après"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2"
+       ],
+       [
+        "e3"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), production), ou([propriete(v(e1), avant), propriete(v(e1), 'après')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "une image qui doit montrer à la fois ce qui précède et ce qui suit la production",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« projeter, concevoir, élaborer un plan ~ production » : relève de la notation sans rien montrer d'après la production",
+     "notation": "47F1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« trier, emballer les produits » : relève de la notation sans rien montrer d'avant",
+     "notation": "47F2"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Aucune fonction ne décrit exactement ce D1 de deux prépositions : `autre`. Ellipse (D13) sur « avant », précision `autre`. Φ : choix non réglé par le guide (« avant »/« après » écrits comme propriétés du référent « production », faute de sujet nommé) ; les enfants excluent la lecture conjointe."
+}

@@ -1,0 +1,166 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fee0a866",
+    "notation": "73F3564",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "des anges portent l'âme d'Étienne",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe avec deux participants figurés : les anges et l'âme d'Étienne"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« ange », « porter », « âme »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "l'âme d'Étienne",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure, Étienne, après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F356",
+      "mots": "martyre et mort",
+      "description": "le martyre et la mort d'Étienne, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des anges portent au ciel l'âme d'Étienne",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:ange",
+            "marque": "difference",
+            "mots": "anges"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:porter",
+            "marque": "difference",
+            "mots": "portent"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "anges portent"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:âme",
+            "marque": "difference",
+            "mots": "âme"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "portent l'âme"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ETIENNE",
+            "marque": "non_distinctif",
+            "mots": "Étienne"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "d'"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e4",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "d'"
+          },
+          {
+            "id": "e9",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "portent"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:ciel",
+            "marque": "difference",
+            "mots": "ciel"
+          },
+          {
+            "id": "e11",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:à",
+            "vers": "e10",
+            "marque": "difference",
+            "mots": "au"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(a), ange), evenement(v(e), porter), role(v(e), agent, v(a)), type(v(s), 'âme'), role(v(e), patient, v(s)), nom(v(x), ['ETIENNE']), relation(v(s), de, v(x)), distincts(v(s), v(x)), distincts(v(a), v(s)), type(v(c), ciel), relation(v(a), 'à', v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Je compte l'âme comme une figure : le verbe a alors deux participants figurés (D2) ; sinon il n'y aurait pas de D2, sans effet sur Φ. Possession (D4) : relation de l'âme vers Étienne et distinction (3.7), ce qui exige Étienne parmi les figures ; R-18 (une forme d'un être) ne vise pas l'âme. « au ciel » : relation de la figure agent vers le lieu (3.6, R-3). Étienne vient du parent et des sœurs : non distinctif."
+}

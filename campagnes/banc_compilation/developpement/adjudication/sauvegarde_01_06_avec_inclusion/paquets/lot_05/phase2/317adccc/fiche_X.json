@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "317adccc",
+  "notation": "11I63(EVE)3",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(autres) aspects particuliers ~ Eve",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I63(EVE)3 : un nom entre parenthèses suivi du suffixe 3"
+    },
+    {
+     "source": "parent",
+     "citation": "« Eve (hors du contexte biblique) »",
+     "notation": "11I63(EVE)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(autres) aspects particuliers",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (autres) » : la marque entre parenthèses"
+    },
+    {
+     "source": "soeurs",
+     "citation": "les sœurs nomment les aspects précis : fondatrice, patronne, dévotion, adjonctions, événements posthumes, autres activités",
+     "notation": "11I63(EVE)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(autres) aspects particuliers ~ Eve",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « (autres) aspects particuliers » et « Eve »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … ~ personnages féminins de l'Ancien Testament » : le même « ~ »",
+     "notation": "11I63(EVE)1"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11I63(EVE)",
+   "mots": "Eve (hors du contexte biblique)",
+   "description": "Ève hors du contexte biblique : la marque d'exclusion n'est pas reprise par le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ève, traitée sous l'aspect des aspects particuliers, autres que ceux des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "EVE",
+      "mots": "Eve"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:aspect_particulier",
+      "mots": "aspects particuliers"
+     },
+     {
+      "id": "e3",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "mots": "~"
+     },
+     {
+      "id": "e4",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e2"
+      ],
+      "sauf": "les cas des sœurs : 11I63(EVE)1, 11I63(EVE)2, 11I63(EVE)4, 11I63(EVE)5, 11I63(EVE)6, 11I63(EVE)7",
+      "mots": "(autres)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre Ève et les aspects"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4",
+      "description": "« (autres) » : ce que ne couvrent pas les sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Gabarit de rubrique : theme de sujet Ève ; « (autres) » : residu (4.5), avec « sauf » les six sœurs. La marque « hors du contexte biblique » du parent n'est pas reprise : contexte des ancêtres. Pour le « ~ », même choix de sujet/aspect que pour « specific aspects ~ male saint » (lacune du guide, 4.3 contre 4.9)."
+}

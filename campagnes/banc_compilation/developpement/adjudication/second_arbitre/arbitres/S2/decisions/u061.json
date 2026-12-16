@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73B821",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u061.json",
+  "empreinte": "4b1daa3b3045dbd539d544e1f22d938a7bcf25b65773a90ea05f3d86828c82e3"
+ },
+ "fiches": {
+  "X": "paquets/u061/fiche_X.json",
+  "Y": "paquets/u061/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e5",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Holy Family with others, e.g.: Anna » : des compagnons quelconques, non Jean Baptiste",
+     "notation": "73B82"
+    }
+   ],
+   "motif": "Le § 6 vaut pour les contraintes prises avec leurs termes. Le parent implique une distinction entre la Sainte Famille et « d'autres », non avec Jean Baptiste, que seul le libellé nomme ; il n'y a pas de sœur. distincts(Sainte Famille, Jean Baptiste) est une différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u061.json",
+ "regles_creees": []
+}

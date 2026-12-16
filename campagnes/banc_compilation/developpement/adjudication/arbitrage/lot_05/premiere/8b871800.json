@@ -1,0 +1,238 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8b871800",
+    "notation": "11I62(JABAL)5",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Jabal (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I62(JABAL)5 : un nom entre parenthèses suivi du suffixe 5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Jabal (not in biblical context) - personal devotions of male persons from the Old Testament… » : « male persons from the Old Testament » tient la place du nom",
+          "notation": "11I62(JABAL)4"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(not in biblical context)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« Jabal (not in biblical context) »",
+          "notation": "11I62(JABAL)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "legendary/historical addition",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« adjonctions légendaires/historiques » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« history », « legend » : des mots dérivés, qui ne comptent pas pour le départage (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "legendary",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "legendary addition/historical addition",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« legendary » n'a pas de tête : « addition » n'est écrit qu'avec le second terme (R-26)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jabal, hors du contexte biblique, personne masculine de l'Ancien Testament, traité sous l'aspect des additions légendaires ou historiques à l'histoire de sa vie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jabal",
+            "sorte": "individu",
+            "nom": "JABAL"
+          },
+          {
+            "id": "e2",
+            "nature": "exclusion",
+            "marque": "non_distinctif",
+            "mots": "(not in biblical context)",
+            "portee": [
+              "e1"
+            ],
+            "description": "Jabal hors du contexte biblique"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "legendary/historical addition",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:legendary_addition",
+                "lex:historical_addition"
+              ]
+            }
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "life-story",
+            "sorte": "concept",
+            "type": "lex:life_story"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "to",
+            "de": "e3",
+            "relation": "lex:to",
+            "vers": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "persons",
+            "porte_sur": "e1",
+            "type": "lex:person"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "male",
+            "porte_sur": "e1",
+            "propriete": "lex:male"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Old Testament",
+            "sorte": "concept",
+            "type": "lex:old_testament"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "from",
+            "de": "e1",
+            "relation": "lex:from",
+            "vers": "e8"
+          },
+          {
+            "id": "e10",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "addition",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3",
+              "e4",
+              "e5"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e10"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « addition to life-story » : un lien « au sujet de »"
+          },
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L4",
+            "description": "« not in biblical context »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Jabal, et d'autres personnes masculines de l'Ancien Testament, distinctes de lui",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … personal devotions of male persons from the Old Testament » : le même gabarit, où le générique désigne Jabal",
+          "notation": "11I62(JABAL)4"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Gabarit (4.9) : « male persons » est Jabal (un référent) ; « addition to life-story » est un mot de rubrique (theme, L1). « legendary/historical » : D1 + D13 tête élidée (R-26), union de types composés ; énumération par le départage (R-11). L'exclusion répète le parent : non distinctive. Old Testament en concept, comme « antiquité » dans la fiche exemplaire, malgré R-25."
+}

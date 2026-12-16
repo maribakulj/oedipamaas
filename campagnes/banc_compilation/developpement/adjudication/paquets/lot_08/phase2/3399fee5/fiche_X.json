@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3399fee5",
+  "notation": "41C6122",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "nouilles, spaghetti, etc.",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« noodles, spaghetti, etc. » : mêmes termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« nouilles » et « spaghetti » : deux mots-clés séparés"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "nouilles, spaghetti et autres pâtes semblables",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » reprend les termes sous la forme « autres pâtes du même genre » (cf. 3.1, « and others »)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41C612",
+   "mots": "denrées ~ farine et céréales",
+   "description": "les denrées à base de farine et de céréales ; non redites"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des nouilles, des spaghettis ou des pâtes semblables",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x),nouille), type(v(x),spaghetti), type(v(x),'pâte_semblable')])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "nouilles, spaghetti, etc.",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:nouille",
+        "lex:spaghetti",
+        "lex:pâte_semblable"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Même doute que 43C21 : « etc. » n'est pas dans le guide ; D1 + D13 `autre` par analogie avec « and others ». Type restitué inventé (pâte_semblable)."
+}

@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "50fcee28",
+  "notation": "83(OVID, Metamorphoses V:385-424)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Calliope sings: Dis and the rape of Proserpine",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« Calliope sings ») suivi de « : » et de sa description (4.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Dis and the rape of Proserpine",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Perseus, Calliope, Proserpine… » : le parent est un livre des Métamorphoses, un recueil de récits",
+     "notation": "83(OVID, Metamorphoses V)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« the rape » est un nom d'action avec déterminant : pas une rubrique thématique (3.8)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses V)",
+   "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+   "description": "le livre V des Métamorphoses d'Ovide"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Calliope chante : Dis et l'enlèvement de Proserpine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "CALLIOPE",
+      "mots": "Calliope"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:sing",
+      "mots": "sings"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Calliope sings"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "DIS",
+      "mots": "Dis"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:rape",
+      "mots": "rape"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "PROSERPINE",
+      "mots": "Proserpine"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e6",
+      "mots": "rape of Proserpine"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e6"
+      ],
+      "mots": "and"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['CALLIOPE']), evenement(v(e1), sing), role(v(e1), agent, v(x)), nom(v(x2), ['DIS']), evenement(v(e2), rape), nom(v(x3), ['PROSERPINE']), role(v(e2), patient, v(x3)), distincts(v(x2), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute sur le « : » : catégorie (scène + description, tout figuré) retenue ; une lecture « chant, contenu non figuré » (5.6) est possible, non gardée faute de source qui la tranche. Le coordonné est un personnage et un événement : coordination_entites par défaut, aucune fonction ne convient exactement. « Dis » : nom divin sans type."
+}

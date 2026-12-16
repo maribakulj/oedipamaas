@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11F42122",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/cc7c5894.json",
+    "empreinte": "db72709f9b13e97ccb07ea15b5a05a8542f78b3578752d858a698d29d456174e"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/cc7c5894/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/cc7c5894/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Mary sitting or enthroned, the Christ-child in front of her, sitting in her lap » : Marie avec l'enfant Jésus, c'est-à-dire une Madone",
+          "notation": "11F4212"
+        }
+      ],
+      "motif": "§ 6 : le parent décrit Marie avec l'enfant Jésus dans son giron, ce que nomme « Madonna » ; il l'implique : non distinctif.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première marquait la Madone comme différence ; le parent, qui décrit Marie avec l'enfant, l'implique (§ 6). Elle écrivait aussi « throne of Solomon » en un seul type, sans D4 ; X et Y s'accordent sur le D4, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/cc7c5894.json",
+  "regles_creees": []
+}

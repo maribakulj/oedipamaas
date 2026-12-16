@@ -1,0 +1,98 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92L211",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u004.json",
+    "empreinte": "fb73b2694e8596e72274b5216f43b7ab5d8e05c859b9ed9f2bad69fc77a2a250"
+  },
+  "fiches": {
+    "X": "paquets/u004/fiche_X.json",
+    "Y": "paquets/u004/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D1 « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux » (synonymes)",
+      "valeur_Y": "D1 « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) » (synonymes)",
+      "valeur_premiere": "pas de D1 : chaîne d'appositions d'une même figure",
+      "decision": "pas de D1 sur « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) » : chaîne d'appositions ; l'étendue est sans objet",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) »"
+        },
+        {
+          "source": "parent",
+          "notation": "92L21",
+          "citation": "« (histoire de) Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) - première période de la vie, petite enfance » : une seule figure, sujet de l'histoire"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme pour les deux fiches) : rouverte, avec les règles en vigueur (O-9, O-14). R-15, née sur cette unité : une suite de noms et de titres d'une même figure séparés par des virgules est une chaîne d'appositions, non un D1 ; les deux étendues tombent.",
+      "regles": [
+        "R-15"
+      ]
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D4",
+      "valeur_Y": "pas de D4 (« Mère des Dieux » lu comme surnom)",
+      "valeur_premiere": "un D4 (possession_parente) d'étendue « Mère des Dieux »",
+      "decision": "un D4 (possession_parente) d'étendue « Mère des Dieux », et pas de D1",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Mère des Dieux » : un nom de parenté et son complément"
+        }
+      ],
+      "motif": "R-15 : « Mère des Dieux » n'est pas un surnom (seule une épithète adjectivale l'est) ; sa tête est un nom commun : un type, avec ses déclencheurs, dont le D4 d'un nom de parenté et de son complément (2.1). X omet le D4, Y lit un surnom. O-4, O-14.",
+      "regles": [
+        "R-15"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés CYBELE, RHEA CYBELE, GRANDE DEESSE, MERE DES DIEUX, BERECYNTIA ; aucun type",
+      "valeur_Y": "clés CYBELE, RHEA CYBELE, BERECYNTIA ; « Grande Déesse », « Mère des Dieux » ni clés ni éléments (surnoms)",
+      "valeur_premiere": "clés CYBELE, RHEA CYBELE, BERECYNTIA ; types lex:déesse (propriété lex:grand) et lex:mère, relation lex:de vers un référent dieux, distincts",
+      "decision": "clés CYBELE, RHEA CYBELE, BERECYNTIA ; « Grande Déesse » : type lex:déesse et propriété lex:grand ; « Mère des Dieux » : type lex:mère, relation lex:de vers un référent lex:dieu, distincts",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Grande Déesse, Mère des Dieux » : deux désignations à tête nom commun"
+        }
+      ],
+      "motif": "R-15 : les noms sont des clés (CYBELE, RHEA CYBELE, puis la variante BERECYNTIA, 5.3) ; « Grande Déesse » et « Mère des Dieux » ont pour tête un nom commun : des types (5.3 : un nom commun à majuscule est un type), non des clés (X), ni des surnoms laissés hors de Φ (Y, contre 5.1). O-4, O-14.",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u004.json",
+  "regles_creees": []
+}

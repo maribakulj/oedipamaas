@@ -1,0 +1,199 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "207485a9",
+    "notation": "11FF4322",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnage_objet"
+      ],
+      "etendue": "Marie assise à terre avec l'enfant Jésus",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« avec », non régi par un verbe, entre Marie et l'enfant qui l'accompagne"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "ses genoux",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ses » a pour antécédent Marie"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Marie assise à terre avec l'enfant Jésus assis sur ses genoux, l'enfant à la droite de Marie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Marie",
+            "sorte": "individu",
+            "nom": "MARIE"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "assise",
+            "porte_sur": "e1",
+            "propriete": "lex:assis"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "terre",
+            "sorte": "individu",
+            "type": "lex:terre"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "à",
+            "de": "e1",
+            "relation": "lex:à",
+            "vers": "e3"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jésus",
+            "sorte": "individu",
+            "nom": "JESUS"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "enfant",
+            "porte_sur": "e5",
+            "type": "lex:enfant"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "avec",
+            "de": "e1",
+            "relation": "lex:avec",
+            "vers": "e5"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "avec",
+            "entre": [
+              "e1",
+              "e5"
+            ]
+          },
+          {
+            "id": "e9",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "assis",
+            "porte_sur": "e5",
+            "propriete": "lex:assis"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "genoux",
+            "sorte": "entite",
+            "type": "lex:genou"
+          },
+          {
+            "id": "e11",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "sur",
+            "de": "e5",
+            "relation": "lex:sur",
+            "vers": "e10"
+          },
+          {
+            "id": "e12",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "ses",
+            "de": "e10",
+            "relation": "lex:de",
+            "vers": "e1"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "ses",
+            "entre": [
+              "e1",
+              "e10"
+            ]
+          },
+          {
+            "id": "e14",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "à la droite de",
+            "de": "e5",
+            "relation": "lex:à_la_droite_de",
+            "vers": "e1"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['MARIE']), propriete(v(e1), assis), type(v(e3), terre), relation(v(e1), 'à', v(e3)), nom(v(e5), ['JESUS']), type(v(e5), enfant), relation(v(e1), avec, v(e5)), distincts(v(e1), v(e5)), propriete(v(e5), assis), type(v(e10), genou), relation(v(e5), sur, v(e10)), relation(v(e10), de, v(e1)), distincts(v(e1), v(e10)), relation(v(e5), 'à_la_droite_de', v(e1))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "l'enfant à la fois à la gauche et à la droite de Marie (les deux positions conjointes)",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« à la gauche de Marie » et « à la droite de Marie » sont incompatibles pour un même enfant"
+        },
+        {
+          "source": "parent",
+          "citation": "« … (Jésus à la gauche de Marie) - FF - l'enfant Jésus à la droite de Marie » : la qualification FF remplace la position de base",
+          "notation": "11FF432"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées (4.10) : la qualification « l'enfant Jésus à la droite de Marie » remplace la position que la partie de base met entre parenthèses ; la conjonction littérale serait insatisfiable. Je n'écris donc pas « (Jésus à la gauche de Marie) » dans Φ : un conflit interne au libellé, signalé. Tout vient de l'un des deux parents : aucune différence (§ 6)."
+}

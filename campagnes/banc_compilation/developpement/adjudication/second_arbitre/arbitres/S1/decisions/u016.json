@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D351",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u016.json",
+    "empreinte": "0b16fd81e0e6ef394e79fb32e463e382a0a1c4fc74bce35ea518a0febd7f4220"
+  },
+  "fiches": {
+    "X": "paquets/u016/fiche_X.json",
+    "Y": "paquets/u016/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D2",
+      "valeur_Y": "pas de D2",
+      "valeur_premiere": "pas de D2",
+      "decision": "pas de D2 (accord confirmé)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la flagellation par des soldats, Jésus-Christ est généralement attaché à une colonne »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Christ usually tied to a column » : « usually », partie facultative (5.9)"
+        }
+      ],
+      "motif": "Accord confirmé. Un D2 demande deux figures participantes nommées dans le libellé ou héritées par le 4.9 : « la flagellation par des soldats » n'en nomme qu'une ; le Christ n'est nommé que dans une partie facultative, hors des déclencheurs (2.1, 5.9). Classé desaccord_de_forme faute d'un classement « accord » au schéma (critère manquant, BILAN).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u016.json",
+  "regles_creees": []
+}

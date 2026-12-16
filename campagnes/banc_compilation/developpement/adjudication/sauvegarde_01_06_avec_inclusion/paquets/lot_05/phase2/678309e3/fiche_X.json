@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "678309e3",
+  "notation": "11H(JOHN OF CAPESTRANO)9",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the Franciscan friar John of Capestrano; possible attributes: (monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet - portrait of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN OF CAPESTRANO)9 : un nom entre parenthèses suivi du suffixe 9"
+    },
+    {
+     "source": "parent",
+     "citation": "« the Franciscan friar John of Capestrano; … »",
+     "notation": "11H(JOHN OF CAPESTRANO)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "portrait of male saint",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« portrait » : un mot de genre (4.1), de sujet le saint"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« portrait »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un portrait de Jean de Capistran, frère franciscain, saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JOHN OF CAPESTRANO",
+      "mots": "John of Capestrano"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:friar",
+      "mots": "friar"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:franciscan",
+      "mots": "Franciscan"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e6",
+      "nature": "genre",
+      "marque": "difference",
+      "genre": "lex:portrait",
+      "mots": "portrait"
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "mots": "portrait of male saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "(monstrance with) IHS-monogram, banner with red cross, crucifix, Turk under feet",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3",
+      "description": "le lien entre le portrait (le genre) et le saint représenté"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 et D7 (« portrait » est un mot de genre, aucune source ne montre un autre sens). Les attributs, avec « with », sont facultatifs : pas de D3. Le générique « male saint » reprend X : un seul référent."
+}

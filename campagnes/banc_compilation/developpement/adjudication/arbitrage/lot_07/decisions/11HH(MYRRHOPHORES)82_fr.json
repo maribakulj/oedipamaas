@@ -1,0 +1,112 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(MYRRHOPHORES)82",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/96975e2e.json",
+    "empreinte": "b2a8fd34de2bbfeb8f467e8c0bd4d2366b5251a97b61846e0ea1681da7fa09f8"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/96975e2e/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/96975e2e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "nom [MYRRHOPHORES, MARIES], type sainte ; relation lex:pendant entre les événements",
+      "valeur_Y": "nom MYRRHOPHORES, type marie, propriété sainte ; élément autre « simultanéité »",
+      "valeur_premiere": "comme X",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« saintes Maries » : « Maries » est le nom des figures, « saintes » un titre"
+        },
+        {
+          "source": "libelle",
+          "citation": "« miracles ayant lieu pendant le maniement » : « pendant » est la préposition du libellé, qui fait une relation (5.2)"
+        }
+      ],
+      "motif": "5.3 : après la clé de notation vient le nom tel que le libellé l'écrit (MARIES), et un titre est un type, non une propriété. 5.2 : une relation prend le mot du libellé (lex:pendant) ; aucune limite du 7.3 ne vise un lien temporel entre deux événements figurés.",
+      "regles": []
+    },
+    {
+      "point": "l2.phi",
+      "valeur_X": "nom [MYRRHOPHORES, MARIES], type sainte ; relation lex:pendant entre les événements",
+      "valeur_Y": "nom MYRRHOPHORES, type marie, propriété sainte ; élément autre « simultanéité »",
+      "valeur_premiere": "comme X",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« saintes Maries » : « Maries » est le nom des figures, « saintes » un titre"
+        },
+        {
+          "source": "libelle",
+          "citation": "« miracles ayant lieu pendant le maniement » : « pendant » est la préposition du libellé, qui fait une relation (5.2)"
+        }
+      ],
+      "motif": "5.3 : après la clé de notation vient le nom tel que le libellé l'écrit (MARIES), et un titre est un type, non une propriété. 5.2 : une relation prend le mot du libellé (lex:pendant) ; aucune limite du 7.3 ne vise un lien temporel entre deux événements figurés.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "representable_equivalente",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« miracles ayant lieu pendant le maniement » : « pendant » est la préposition du libellé, qui fait une relation (5.2)"
+        }
+      ],
+      "motif": "Avec la relation lex:pendant, tout Φ s'écrit dans le langage : relation(v(m), pendant, v(n)) ; l'élément autre de Y n'a pas de raison d'être (7.2).",
+      "regles": []
+    },
+    {
+      "point": "l2.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "representable_equivalente",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« miracles ayant lieu pendant le maniement » : « pendant » est la préposition du libellé, qui fait une relation (5.2)"
+        }
+      ],
+      "motif": "Avec la relation lex:pendant, tout Φ s'écrit dans le langage : relation(v(m), pendant, v(n)) ; l'élément autre de Y n'a pas de raison d'être (7.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/96975e2e.json",
+  "regles_creees": []
+}

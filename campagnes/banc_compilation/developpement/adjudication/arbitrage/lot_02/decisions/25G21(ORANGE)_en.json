@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G21(ORANGE)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/ccf00a04.json",
+    "empreinte": "38787344a4002caacc027edb9965b888869f83e71ea7d3b6ff260317f67f76be"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/ccf00a04/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/ccf00a04/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « fruits » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « fruits » de sorte individu",
+      "valeur_premiere": "référent « fruits » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « fruits » est de sorte individu.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "fruits: orange"
+        }
+      ],
+      "motif": "Point de sorte. Catégorie de gabarit au pluriel (« fruits ») et espèce au singulier (« orange ») sur un même référent : sorte individu, celle du mot de l'espèce (R-4, née sur « fruits : figue »).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ccf00a04.json"
+}

@@ -1,0 +1,76 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "08129883",
+    "notation": "11H(PETER NOLASCO)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "male saints (with NAME)",
+      "description": "le saint : le libellé ne dit pas « saint »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Pierre Nolasque, cofondateur des Mercédaires",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PETER NOLASCO",
+            "marque": "difference",
+            "mots": "Peter Nolasco"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:co_founder",
+            "marque": "difference",
+            "mots": "co-founder"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "MERCEDARIANS",
+            "marque": "difference",
+            "mots": "Mercedarians"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "of the Mercedarians"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "badge (or banner) with the arms of Aragon, captives, broken chains, double cross, olive-branch",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['PETER NOLASCO']), type(v(e1), co_founder), nom(v(e3), ['MERCEDARIANS']), relation(v(e1), of, v(e3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjugée d'après X. Aucun déclencheur : « the co-founder …, Peter Nolasco » est une apposition (un référent, 5.13). « the Mercedarians » : un groupe écrit avec une majuscule et sans article indéfini dans les deux langues : un nom (5.3), référent entite ; « of » : relation. Attributs possibles : facultatifs (4.9). Le parent ne nomme personne : tout distingue."
+}

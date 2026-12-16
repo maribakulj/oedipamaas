@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8d489e7",
+  "notation": "46C1595",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "dans une gare, à un abri",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« in station; shelter » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« gare » et « abri » : les deux séparés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un accident dans une gare, ou à un abri de chemin de fer",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:accident",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "accident"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:gare",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "gare"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "oc:abri_de_chemin_de_fer",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "abri (chemin de fer)"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "à"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3",
+        "e4"
+       ],
+       [
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(a),accident), ou([et([type(v(g),gare), relation(v(a),dans,v(g))]), et([type(v(b),'oc:abri_de_chemin_de_fer'), relation(v(a),'à',v(b))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : D1 énumération (accord des fiches, gardé ; R-9 l'exclurait, O-17, O-10) : disjonction de deux lieux, relations de l'événement (R-3). « (chemin de fer) » marque le sens d'« abri » : concept (2.1, 5.4). L'accident vient du parent : non distinctif ; les lieux distinguent.",
+ "concepts": [
+  {
+   "id": "oc:abri_de_chemin_de_fer",
+   "glose": "un abri de voyageurs sur une ligne de chemin de fer",
+   "mots": "abri (chemin de fer)",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« (chemin de fer) » après « abri »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« shelter (railways) »"
+    },
+    {
+     "source": "parent",
+     "citation": "« accident de chemin de fer »",
+     "notation": "46C159"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11C14",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/741e2b5d.json",
+  "empreinte": "8a25b37dd02293e9d1b93cde29cbf3423e323821ad0a89c8ae78e513cf94767a"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/741e2b5d/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/741e2b5d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« (pillar of) » facultatif, hors Φ : lex:fire seul",
+   "valeur_Y": "union lex:fire | lex:pillar_of_fire",
+   "valeur_premiere": "union lex:fire | lex:pillar_of_fire",
+   "decision": "union",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« fire », « pillar of fire » : les deux termes"
+    }
+   ],
+   "motif": "2.1 : un nom entre parenthèses sans « or » est un synonyme (union) ou un sens marqué ; le facultatif (5.9) n'est ouvert que par ses marqueurs (sometimes, e.g., possible attributes…), qu'une parenthèse n'est pas.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "élément symbole (L9) dans l'aspect",
+   "valeur_Y": "concept lex:symbol, relation lex:of vers Dieu le Père, sans distincts",
+   "valeur_premiere": "relation lex:of et distincts (3.7)",
+   "decision": "relation lex:of et distincts",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« symbol of God the Father » : « of » suivi d'une figure (le D4 que X et Y relèvent)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« hand, 'Dextera Dei' ~ symbol of God the Father » : le même gabarit",
+     "notation": "11C12"
+    }
+   ],
+   "motif": "3.7 : un D4 s'écrit par le possesseur, le possédé, une relation du possédé vers le possesseur, et distincts entre eux ; l'élément symbole est pour « as symbol of » (3.9), absent ici. X n'écrit pas la relation, Y omet distincts.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/741e2b5d.json",
+ "regles_creees": []
+}

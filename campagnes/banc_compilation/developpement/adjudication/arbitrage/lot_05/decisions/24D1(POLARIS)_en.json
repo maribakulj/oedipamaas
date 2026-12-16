@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "24D1(POLARIS)",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/52d70331.json",
+    "empreinte": "9eb165a6a9eadd19f080d9bd6f8f7c8c0cd2b982dac553456a1f5dffa431664d"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/52d70331/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/52d70331/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 « Polaris, Pole star » en énumération",
+      "valeur_Y": "D1 « Polaris, Pole star » en énumération",
+      "valeur_premiere": "pas de D1 : apposition (nom puis désignation)",
+      "decision": "pas de construction pour « Polaris, Pole star »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Polaris, Pole star » : un nom propre suivi d'une désignation par un nom commun, du même astre"
+        }
+      ],
+      "motif": "Unité venue par O-4 (non-conformité R-F1 de l'accord), rouverte avec les règles en vigueur (O-14). R-15 fait d'une suite de noms et de désignations d'une même figure une chaîne d'appositions, non un D1 ; je l'étends à un astre nommé (règle A5-2). Un nom ne peut entrer dans une union : le D1 des fiches n'a pas de Φ conforme.",
+      "regles": [
+        "R-15"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un nom à deux clés ['POLARIS', 'POLE STAR']",
+      "valeur_Y": "un nom à deux clés ['POLARIS', 'POLE STAR']",
+      "valeur_premiere": "nom POLARIS, type lex:pole_star",
+      "decision": "nom POLARIS et type lex:pole_star",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Pole star » est donné entier"
+        },
+        {
+          "source": "libelle",
+          "citation": "« Pole star » : un nom commun à majuscule, non un nom propre"
+        }
+      ],
+      "motif": "Conséquence du point précédent (O-14, règle A5-2) : la désignation dont la tête est un nom commun est un type (R-15 ; 5.3, nom commun à majuscule), en un seul type composé (les mots-clés le donnent entier, 5.2). « POLE STAR » n'est pas une clé.",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/52d70331.json",
+  "regles_creees": []
+}

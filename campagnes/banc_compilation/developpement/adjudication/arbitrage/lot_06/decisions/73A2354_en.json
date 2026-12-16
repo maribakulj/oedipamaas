@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73A2354",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/ddcdde56.json",
+    "empreinte": "d846ada9f4ad63fa8f32f62110fd9f0f5d2456ffa8673db14778ebc1dd37b646"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/ddcdde56/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/ddcdde56/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "pregnancy : référent individu",
+      "valeur_Y": "pregnancy : événement",
+      "valeur_premiere": "pregnancy : événement",
+      "decision": "pregnancy écrit comme un événement",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« pregnancy » : un nom d'état"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« la grossesse d'Anne » : « de » après un nom d'état"
+        }
+      ],
+      "motif": "Le 5.6 écrit un nom d'action ou d'état par un événement de prédicat le nom (4.9 : « suffering, misfortune ») ; X en fait un référent figuré, possédé par Anne.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:'s de la grossesse vers Anne, et distincts",
+      "valeur_Y": "relation lex:'s de l'événement vers Anne, sans rôle",
+      "valeur_premiere": "Anne patient de l'événement, sans relation",
+      "decision": "Anne en rôle patient ; ni relation de possession ni distincts",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« la grossesse d'Anne » : « de » après un nom d'état"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Joachim's thank-offering for Anna's pregnancy » / « la grossesse d'Anne » : le même génitif rendu par « de »",
+          "notation": "73A2353"
+        }
+      ],
+      "motif": "L'autre langue rend le génitif par « de » après un nom d'état, pour lequel le 3.7 exclut la possession et le 5.6 donne au complément le rôle de celui qui subit l'état : patient. Le « 's » ne donne donc que ce rôle (règle A6-1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ddcdde56.json",
+  "regles_creees": []
+}

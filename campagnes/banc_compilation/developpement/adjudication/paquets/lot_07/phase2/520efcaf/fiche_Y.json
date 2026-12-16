@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "520efcaf",
+  "notation": "31A251611",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31A25161",
+   "mots": "arm or hand held in front of the chest",
+   "description": "un bras ou une main tenus devant la poitrine"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une main qui tient la poitrine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:hand",
+      "marque": "non_distinctif",
+      "mots": "hand"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:hold",
+      "marque": "difference",
+      "mots": "holding"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "hand holding"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:breast",
+      "marque": "difference",
+      "mots": "the breast"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "the breast"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "hand holding the breast"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h), hand), evenement(v(e), hold), role(v(e), agent, v(h)), type(v(b), breast), role(v(e), patient, v(b)), distincts(v(h), v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« holding » est un déclencheur D3 lexical, mais la main n'est pas une figure (personne, être divin, animal) : je ne relève pas de D3 ; Φ écrit l'événement hold. Doute sur le déclencheur. La main est dans le parent : non distinctive."
+}

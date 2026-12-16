@@ -1,0 +1,99 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F2147",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/613fc969.json",
+    "empreinte": "4936c0e8926cbe29ddb580a0d1f07fb9bf884100e4e9f00a9ef336b4da7493a4"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/613fc969/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/613fc969/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 possession_parente « Peter's escape » (D4)",
+      "valeur_Y": "aucune construction sur « Peter's escape »",
+      "valeur_premiere": "c1 possession_parente « Peter's escape » (D4)",
+      "decision": "D4 relevé sur « Peter's escape »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Peter's escape » : un « 's »"
+        }
+      ],
+      "motif": "Le 2.1 compte « 's » parmi les déclencheurs D4 sans condition ; la réserve du nom d'action ne vise que « of », « de ». La liste est fermée (si et seulement si) : le déclencheur oublié est une erreur (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "la découverte et l'évasion figurées : événements discovery, escape, relation lex:'s vers Pierre, lex:of, et la condamnation lex:after la découverte",
+      "valeur_Y": "la découverte et l'évasion figurées : escape (Pierre agent), discovery (patient : l'évasion), condamnation lex:after la découverte",
+      "valeur_premiere": "source_texte « after the discovery of Peter's escape » ; seule la condamnation figurée",
+      "decision": "source_texte de référence « after the discovery of Peter's escape » ; ni la découverte ni l'évasion ne sont des événements figurés",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« after the discovery of Peter's escape, Herod Agrippa condemns the gaolers » : « after » situe la scène dans le récit"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« quand l'évasion de Pierre est découverte, Hérode Agrippa condamne les geôliers » : une subordonnée de temps"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« the angel leads Peter past the sleeping guards », « the angel disappears: Peter is left alone in the street » : l'évasion est la scène d'autres notations",
+          "notation": "73F2144"
+        }
+      ],
+      "motif": "Le 3.10 range expressément « une partie d'un récit désignée par le temps » (« after the Flood ») en source_texte : l'événement de repère n'est pas figuré. Les deux fiches figurent la découverte et l'évasion, que les sœurs 73F2144 et 73F2145 couvrent comme scènes à part.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "non_representable (L2)",
+      "decision": "non_representable, limite L2 (source_texte)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« after the discovery of Peter's escape, Herod Agrippa condemns the gaolers » : « after » situe la scène dans le récit"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« quand l'évasion de Pierre est découverte, Hérode Agrippa condamne les geôliers » : une subordonnée de temps"
+        }
+      ],
+      "motif": "Accord rouvert (O-9, texte explicite) : la règle fixe du 7.2 rend non représentable toute lecture qui contient un source_texte. Conséquence du point l1.phi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/613fc969.json",
+  "regles_creees": []
+}

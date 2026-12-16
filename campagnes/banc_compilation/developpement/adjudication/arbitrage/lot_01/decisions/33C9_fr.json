@@ -1,0 +1,114 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "33C9",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/28dfa2c2.json",
+  "empreinte": "a524fa1565379e3382ba43dec35906dfd0bec26088bd43de3af65622ed68e2cd"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/28dfa2c2/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/28dfa2c2/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c3 : D13 ellipse « autres allégories » (restitution « autres allégories de l'Amour »), pas de D11",
+   "valeur_Y": "c3 : D11 residuel « autres allégories » (autres)",
+   "valeur_premiere": "c3 : D11 residuel « autres allégories » (autres)",
+   "decision": "un D11 residuel « autres allégories » ; pas de D13",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« autres allégories » : la marque « autres » (4.5) ; le segment est complet par lui-même"
+    }
+   ],
+   "motif": "« autres » est une marque de classe résiduelle de la liste fermée (D11, 4.5). Aucun terme n'est réduit à sa tête ni privé de sa tête : le contre-indice du 3.11 (segment complet) exclut le D13 de X ; X oublie le D11.",
+   "regles": []
+  },
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "deux_points_aspects (categorie)",
+   "valeur_Y": "deux_points_aspects (categorie)",
+   "valeur_premiere": "deux_points_aspects (contexte_restrictif)",
+   "decision": "deux_points_aspects, précision contexte_restrictif",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« le château d'Amour » : une allégorie de l'Amour qui n'est pas une figure de l'Amour",
+     "notation": "33C92"
+    },
+    {
+     "source": "enfants",
+     "citation": "« jardin d'Amour, la cour d'Amour, fêtes galantes » ; « L'île de Cythère »",
+     "notation": "33C93"
+    }
+   ],
+   "motif": "En catégorie, chaque image demanderait une figure qui est l'Amour (type de plus sur le même référent, 4.3). Les enfants couvrent des allégories qui ne sont pas des figures de l'Amour (un château, un jardin, une île) : la catégorie est trop étroite. « l'Amour » est ce que les allégories représentent : un contexte exigé.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "Amour (individu) rejoint par meme à 'Frau Minne' ou à une allégorie, en disjonction ; pas de résidu",
+   "valeur_Y": "Amour (individu) rejoint par meme à Frau Minne ou à une autre allégorie (résidu : allégories sauf Frau Minne)",
+   "valeur_premiere": "Amour (concept) symbolisé par 'Frau Minne' ou par une autre allégorie (résidu), symbole L9",
+   "decision": "lecture première : l'Amour, concept, symbolisé par 'Frau Minne' ou par une autre allégorie (résidu)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« le château d'Amour » : une allégorie de l'Amour qui n'est pas une figure de l'Amour",
+     "notation": "33C92"
+    }
+   ],
+   "motif": "X et Y identifient l'Amour à la figure allégorique (meme), ce que les enfants excluent (33C92, 33C93, 33C94 : des allégories qui ne sont pas l'Amour), et ce que le 4.3 interdit pour une catégorie. Le lien entre une allégorie et ce qu'elle représente est un symbole (L9).",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "non_representable (L4)",
+   "valeur_premiere": "non_representable (L9, L4)",
+   "decision": "non_representable (L9 et L4)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« autres allégories » : un résidu ; « allégories » : un lien de symbolisation"
+    }
+   ],
+   "motif": "La lecture retenue a un élément residu et deux éléments symbole : la règle fixe du § 7.2 la rend non représentable. X, sans résidu, la déclare représentable : contraire à la règle dès que le D11 est relevé.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait pas le contexte de 33C (« relations entre les sexes »), que le libellé ne redit pas (5.1) : les deux fiches l'ont, la fiche adjugée le garde."
+ },
+ "fiche_adjugee": "adjugees/28dfa2c2.json",
+ "regles_creees": []
+}

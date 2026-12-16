@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48AA98312",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/6759a39b.json",
+    "empreinte": "73b1b2267cadfdd345f0535681ca90bca567442fb708c06a49a649cfbc6f8ab1"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/6759a39b/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/6759a39b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "stylisé : propriété de l'ornement, dans l'aspect",
+      "valeur_Y": "stylisé : propriété des vrilles, hors de l'aspect",
+      "valeur_premiere": "stylisé : propriété de l'ornement, dans l'aspect",
+      "decision": "« stylisé » se rattache à « ornement », dans l'aspect du theme",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« vrilles ~ ornement - AA - stylisé » : « stylisé », masculin singulier, ne s'accorde pas avec « vrilles »"
+        },
+        {
+          "source": "parent",
+          "citation": "« feuillage, vrilles, branches ~ ornement - AA - stylisé » : un seul « stylisé », au singulier, pour une liste au pluriel",
+          "notation": "48AA9831"
+        }
+      ],
+      "motif": "Rattachement : l'accord, source libellé du 8.2, exclut que l'adjectif qualifie les vrilles ; le parent qualifié, qui fixe le rattachement (4.10), fait de même pour feuillage, vrilles, branches. L'anglais ne tranche pas et ne contredit rien.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/6759a39b.json",
+  "regles_creees": []
+}

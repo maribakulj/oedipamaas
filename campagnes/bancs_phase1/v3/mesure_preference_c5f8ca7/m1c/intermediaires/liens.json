@@ -1,0 +1,1810 @@
+{
+ "e_1_17|('en', 1, 'positif')": {
+  "mot_moteur": "song",
+  "jeton": "jeton (1,17)",
+  "forme": "song",
+  "lemme_analyseur": "song",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('en', 3, 'negatif')": {
+  "mot_moteur": "drive",
+  "jeton": "jeton (1,20)",
+  "forme": "drive",
+  "lemme_analyseur": "drive",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_4|('en', 3, 'negatif')": {
+  "mot_moteur": "villa",
+  "jeton": "jeton (1,4)",
+  "forme": "villa",
+  "lemme_analyseur": "villa",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_25|('en', 5, 'indetermine')": {
+  "mot_moteur": "sheet",
+  "jeton": "jeton (1,25)",
+  "forme": "sheet",
+  "lemme_analyseur": "sheet",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 5, 'positif')": {
+  "mot_moteur": "wire",
+  "jeton": "jeton (1,5)",
+  "forme": "wire",
+  "lemme_analyseur": "wire",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_23|('en', 7, 'negatif')": {
+  "mot_moteur": "carry",
+  "jeton": "jeton (1,23)",
+  "forme": "carries",
+  "lemme_analyseur": "carry",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_19|('en', 9, 'indetermine')": {
+  "mot_moteur": "question",
+  "jeton": "jeton (1,19)",
+  "forme": "question",
+  "lemme_analyseur": "question",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('en', 9, 'positif')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,8)",
+  "forme": "hand",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_6|('en', 9, 'positif')": {
+  "mot_moteur": "give",
+  "jeton": "jeton (1,6)",
+  "forme": "gives",
+  "lemme_analyseur": "give",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_12|('en', 11, 'indetermine')": {
+  "mot_moteur": "frame",
+  "jeton": "jeton (1,12)",
+  "forme": "frame",
+  "lemme_analyseur": "frame",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('en', 11, 'indetermine')": {
+  "mot_moteur": "cut",
+  "jeton": "jeton (1,13)",
+  "forme": "cuts",
+  "lemme_analyseur": "cut",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('en', 11, 'positif')": {
+  "mot_moteur": "church",
+  "jeton": "jeton (1,14)",
+  "forme": "church",
+  "lemme_analyseur": "church",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_22|('en', 11, 'positif')": {
+  "mot_moteur": "wall",
+  "jeton": "jeton (1,22)",
+  "forme": "wall",
+  "lemme_analyseur": "wall",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 11, 'positif')": {
+  "mot_moteur": "cross",
+  "jeton": "jeton (1,5)",
+  "forme": "crosses",
+  "lemme_analyseur": "cross",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('en', 15, 'indetermine')": {
+  "mot_moteur": "figure",
+  "jeton": "jeton (1,6)",
+  "forme": "figures",
+  "lemme_analyseur": "figure",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_13|('en', 15, 'indetermine')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,13)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_10|('en', 15, 'positif')": {
+  "mot_moteur": "side",
+  "jeton": "jeton (1,10)",
+  "forme": "side",
+  "lemme_analyseur": "side",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_7|('en', 17, 'indetermine')": {
+  "mot_moteur": "wall",
+  "jeton": "jeton (1,7)",
+  "forme": "wall",
+  "lemme_analyseur": "wall",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_15|('en', 21, 'negatif')": {
+  "mot_moteur": "bolt",
+  "jeton": "jeton (1,15)",
+  "forme": "bolts",
+  "lemme_analyseur": "bolt",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('en', 23, 'indetermine')": {
+  "mot_moteur": "sheet",
+  "jeton": "jeton (1,13)",
+  "forme": "sheet",
+  "lemme_analyseur": "sheet",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 23, 'negatif')": {
+  "mot_moteur": "eye",
+  "jeton": "jeton (1,5)",
+  "forme": "eye",
+  "lemme_analyseur": "eye",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 25, 'positif')": {
+  "mot_moteur": "bulb",
+  "jeton": "jeton (1,16)",
+  "forme": "bulb",
+  "lemme_analyseur": "bulb",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_3|('en', 27, 'negatif')": {
+  "mot_moteur": "edge",
+  "jeton": "jeton (1,3)",
+  "forme": "edge",
+  "lemme_analyseur": "edge",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_22|('en', 29, 'positif')": {
+  "mot_moteur": "stall",
+  "jeton": "jeton (1,22)",
+  "forme": "stalls",
+  "lemme_analyseur": "stall",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 31, 'positif')": {
+  "mot_moteur": "trap",
+  "jeton": "jeton (1,12)",
+  "forme": "traps",
+  "lemme_analyseur": "trap",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 31, 'positif')": {
+  "mot_moteur": "crab",
+  "jeton": "jeton (1,16)",
+  "forme": "crabs",
+  "lemme_analyseur": "crab",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 33, 'negatif')": {
+  "mot_moteur": "year",
+  "jeton": "jeton (1,16)",
+  "forme": "year",
+  "lemme_analyseur": "year",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 33, 'positif')": {
+  "mot_moteur": "year",
+  "jeton": "jeton (1,16)",
+  "forme": "year",
+  "lemme_analyseur": "year",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 37, 'indetermine')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,16)",
+  "forme": "hand",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('en', 41, 'positif')": {
+  "mot_moteur": "bone",
+  "jeton": "jeton (1,13)",
+  "forme": "bone",
+  "lemme_analyseur": "bone",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_18|('en', 41, 'positif')": {
+  "mot_moteur": "skin",
+  "jeton": "jeton (1,18)",
+  "forme": "skin",
+  "lemme_analyseur": "skin",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 43, 'negatif')": {
+  "mot_moteur": "head",
+  "jeton": "jeton (1,12)",
+  "forme": "head",
+  "lemme_analyseur": "head",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('en', 45, 'negatif')": {
+  "mot_moteur": "patient",
+  "jeton": "jeton (1,8)",
+  "forme": "patient",
+  "lemme_analyseur": "patient",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_21|('en', 47, 'negatif')": {
+  "mot_moteur": "shape",
+  "jeton": "jeton (1,21)",
+  "forme": "shape",
+  "lemme_analyseur": "shape",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_17|('en', 47, 'positif')": {
+  "mot_moteur": "watch",
+  "jeton": "jeton (1,17)",
+  "forme": "watches",
+  "lemme_analyseur": "watch",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_7|('en', 49, 'indetermine')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,7)",
+  "forme": "hand",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_17|('en', 51, 'negatif')": {
+  "mot_moteur": "throat",
+  "jeton": "jeton (1,17)",
+  "forme": "throat",
+  "lemme_analyseur": "throat",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('en', 59, 'positif')": {
+  "mot_moteur": "gap",
+  "jeton": "jeton (1,14)",
+  "forme": "gap",
+  "lemme_analyseur": "gap",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_3|('en', 61, 'negatif')": {
+  "mot_moteur": "yard",
+  "jeton": "jeton (1,3)",
+  "forme": "yard",
+  "lemme_analyseur": "yard",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_11|('en', 63, 'positif')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,11)",
+  "forme": "hands",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 69, 'indetermine')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,5)",
+  "forme": "hand",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_11|('en', 73, 'indetermine')": {
+  "mot_moteur": "cell",
+  "jeton": "jeton (1,11)",
+  "forme": "cell",
+  "lemme_analyseur": "cell",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('en', 73, 'positif')": {
+  "mot_moteur": "cell",
+  "jeton": "jeton (1,19)",
+  "forme": "cell",
+  "lemme_analyseur": "cell",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('en', 73, 'positif')": {
+  "mot_moteur": "habit",
+  "jeton": "jeton (1,8)",
+  "forme": "habit",
+  "lemme_analyseur": "habit",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('en', 75, 'positif')": {
+  "mot_moteur": "vision",
+  "jeton": "jeton (1,20)",
+  "forme": "vision",
+  "lemme_analyseur": "vision",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_4|('en', 79, 'indetermine')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,4)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_12|('en', 81, 'negatif')": {
+  "mot_moteur": "ring",
+  "jeton": "jeton (1,12)",
+  "forme": "ring",
+  "lemme_analyseur": "ring",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 83, 'negatif')": {
+  "mot_moteur": "sword",
+  "jeton": "jeton (1,12)",
+  "forme": "sword",
+  "lemme_analyseur": "sword",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_26|('en', 83, 'positif')": {
+  "mot_moteur": "rain",
+  "jeton": "jeton (1,26)",
+  "forme": "rain",
+  "lemme_analyseur": "rain",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_10|('en', 85, 'indetermine')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,10)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_16|('en', 87, 'negatif')": {
+  "mot_moteur": "side",
+  "jeton": "jeton (1,16)",
+  "forme": "side",
+  "lemme_analyseur": "side",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('en', 87, 'negatif')": {
+  "mot_moteur": "shepherd",
+  "jeton": "jeton (1,8)",
+  "forme": "shepherd",
+  "lemme_analyseur": "shepherd",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_14|('en', 87, 'negatif')": {
+  "mot_moteur": "lie",
+  "jeton": "jeton (1,14)",
+  "forme": "lie",
+  "lemme_analyseur": "lie",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_22|('en', 87, 'positif')": {
+  "mot_moteur": "spread",
+  "jeton": "jeton (1,22)",
+  "forme": "spread",
+  "lemme_analyseur": "spread",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_18|('en', 89, 'positif')": {
+  "mot_moteur": "count",
+  "jeton": "jeton (1,18)",
+  "forme": "counting",
+  "lemme_analyseur": "count",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_11|('en', 99, 'indetermine')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,11)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_12|('en', 101, 'positif')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,12)",
+  "forme": "hands",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_18|('en', 105, 'negatif')": {
+  "mot_moteur": "wagon",
+  "jeton": "jeton (1,18)",
+  "forme": "wagons",
+  "lemme_analyseur": "wagon",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_17|('en', 109, 'indetermine')": {
+  "mot_moteur": "rest",
+  "jeton": "jeton (1,17)",
+  "forme": "rest",
+  "lemme_analyseur": "rest",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_3|('en', 109, 'positif')": {
+  "mot_moteur": "family",
+  "jeton": "jeton (1,3)",
+  "forme": "family",
+  "lemme_analyseur": "family",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('en', 113, 'indetermine')": {
+  "mot_moteur": "bed",
+  "jeton": "jeton (1,8)",
+  "forme": "bed",
+  "lemme_analyseur": "bed",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_18|('en', 113, 'negatif')": {
+  "mot_moteur": "family",
+  "jeton": "jeton (1,18)",
+  "forme": "family",
+  "lemme_analyseur": "family",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('en', 115, 'indetermine')": {
+  "mot_moteur": "foot",
+  "jeton": "jeton (1,13)",
+  "forme": "feet",
+  "lemme_analyseur": "foot",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('en', 115, 'indetermine')": {
+  "mot_moteur": "yard",
+  "jeton": "jeton (1,6)",
+  "forme": "yard",
+  "lemme_analyseur": "yard",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_3|('en', 115, 'negatif')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,3)",
+  "forme": "holds",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_10|('en', 117, 'indetermine')": {
+  "mot_moteur": "yard",
+  "jeton": "jeton (1,10)",
+  "forme": "yard",
+  "lemme_analyseur": "yard",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_2|('en', 117, 'negatif')": {
+  "mot_moteur": "spread",
+  "jeton": "jeton (1,2)",
+  "forme": "spread",
+  "lemme_analyseur": "spread",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_17|('en', 121, 'positif')": {
+  "mot_moteur": "beard",
+  "jeton": "jeton (1,17)",
+  "forme": "beard",
+  "lemme_analyseur": "beard",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('en', 121, 'positif')": {
+  "mot_moteur": "snow",
+  "jeton": "jeton (1,9)",
+  "forme": "snow",
+  "lemme_analyseur": "snow",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('en', 123, 'indetermine')": {
+  "mot_moteur": "head",
+  "jeton": "jeton (1,10)",
+  "forme": "head",
+  "lemme_analyseur": "head",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('en', 125, 'negatif')": {
+  "mot_moteur": "wall",
+  "jeton": "jeton (1,9)",
+  "forme": "wall",
+  "lemme_analyseur": "wall",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('en', 125, 'positif')": {
+  "mot_moteur": "sideboard",
+  "jeton": "jeton (1,2)",
+  "forme": "sideboard",
+  "lemme_analyseur": "sideboard",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_21|('en', 125, 'positif')": {
+  "mot_moteur": "bowl",
+  "jeton": "jeton (1,21)",
+  "forme": "bowl",
+  "lemme_analyseur": "bowl",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('en', 129, 'negatif')": {
+  "mot_moteur": "stable",
+  "jeton": "jeton (1,14)",
+  "forme": "stable",
+  "lemme_analyseur": "stable",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_18|('en', 131, 'negatif')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,18)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_14|('en', 133, 'negatif')": {
+  "mot_moteur": "ring",
+  "jeton": "jeton (1,14)",
+  "forme": "ringing",
+  "lemme_analyseur": "ring",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_5|('en', 135, 'positif')": {
+  "mot_moteur": "city",
+  "jeton": "jeton (1,5)",
+  "forme": "city",
+  "lemme_analyseur": "city",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('en', 137, 'indetermine')": {
+  "mot_moteur": "room",
+  "jeton": "jeton (1,9)",
+  "forme": "room",
+  "lemme_analyseur": "room",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('en', 137, 'negatif')": {
+  "mot_moteur": "house",
+  "jeton": "jeton (1,10)",
+  "forme": "house",
+  "lemme_analyseur": "house",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_21|('en', 137, 'positif')": {
+  "mot_moteur": "desk",
+  "jeton": "jeton (1,21)",
+  "forme": "desk",
+  "lemme_analyseur": "desk",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_17|('en', 139, 'negatif')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (1,17)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_2_12|('en', 139, 'positif')": {
+  "mot_moteur": "hold",
+  "jeton": "jeton (2,12)",
+  "forme": "holding",
+  "lemme_analyseur": "hold",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_30|('en', 141, 'positif')": {
+  "mot_moteur": "briar",
+  "jeton": "jeton (1,30)",
+  "forme": "briars",
+  "lemme_analyseur": "briar",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 147, 'indetermine')": {
+  "mot_moteur": "side",
+  "jeton": "jeton (1,5)",
+  "forme": "side",
+  "lemme_analyseur": "side",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_7|('en', 147, 'indetermine')": {
+  "mot_moteur": "side",
+  "jeton": "jeton (1,7)",
+  "forme": "side",
+  "lemme_analyseur": "side",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_22|('en', 147, 'negatif')": {
+  "mot_moteur": "house",
+  "jeton": "jeton (1,22)",
+  "forme": "house",
+  "lemme_analyseur": "house",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_8|('en', 147, 'negatif')": {
+  "mot_moteur": "take",
+  "jeton": "jeton (1,8)",
+  "forme": "takes",
+  "lemme_analyseur": "take",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_2|('en', 149, 'indetermine')": {
+  "mot_moteur": "band",
+  "jeton": "jeton (1,2)",
+  "forme": "band",
+  "lemme_analyseur": "band",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_18|('en', 149, 'positif')": {
+  "mot_moteur": "rock",
+  "jeton": "jeton (1,18)",
+  "forme": "rock",
+  "lemme_analyseur": "rock",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_22|('en', 155, 'negatif')": {
+  "mot_moteur": "way",
+  "jeton": "jeton (1,22)",
+  "forme": "way",
+  "lemme_analyseur": "way",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_4|('en', 155, 'positif')": {
+  "mot_moteur": "camp",
+  "jeton": "jeton (1,4)",
+  "forme": "camp",
+  "lemme_analyseur": "camp",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_24|('en', 155, 'positif')": {
+  "mot_moteur": "carry",
+  "jeton": "jeton (1,24)",
+  "forme": "carried",
+  "lemme_analyseur": "carry",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_11|('en', 157, 'indetermine')": {
+  "mot_moteur": "king",
+  "jeton": "jeton (1,11)",
+  "forme": "king",
+  "lemme_analyseur": "king",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_17|('en', 157, 'negatif')": {
+  "mot_moteur": "place",
+  "jeton": "jeton (1,17)",
+  "forme": "places",
+  "lemme_analyseur": "place",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_21|('en', 161, 'negatif')": {
+  "mot_moteur": "strike",
+  "jeton": "jeton (1,21)",
+  "forme": "strikes",
+  "lemme_analyseur": "strike",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_10|('en', 165, 'negatif')": {
+  "mot_moteur": "serpent",
+  "jeton": "jeton (1,10)",
+  "forme": "serpent",
+  "lemme_analyseur": "serpent",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('en', 167, 'negatif')": {
+  "mot_moteur": "boar",
+  "jeton": "jeton (1,19)",
+  "forme": "boar",
+  "lemme_analyseur": "boar",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_11|('en', 169, 'negatif')": {
+  "mot_moteur": "temple",
+  "jeton": "jeton (1,11)",
+  "forme": "temple",
+  "lemme_analyseur": "temple",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 171, 'indetermine')": {
+  "mot_moteur": "man",
+  "jeton": "jeton (1,12)",
+  "forme": "man",
+  "lemme_analyseur": "man",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 171, 'negatif')": {
+  "mot_moteur": "judge",
+  "jeton": "jeton (1,12)",
+  "forme": "judge",
+  "lemme_analyseur": "judge",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 175, 'negatif')": {
+  "mot_moteur": "hand",
+  "jeton": "jeton (1,16)",
+  "forme": "hands",
+  "lemme_analyseur": "hand",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('en', 179, 'positif')": {
+  "mot_moteur": "rise",
+  "jeton": "jeton (1,9)",
+  "forme": "rises",
+  "lemme_analyseur": "rise",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_36|('en', 183, 'positif')": {
+  "mot_moteur": "foot",
+  "jeton": "jeton (1,36)",
+  "forme": "foot",
+  "lemme_analyseur": "foot",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('en', 185, 'negatif')": {
+  "mot_moteur": "land",
+  "jeton": "jeton (1,5)",
+  "forme": "land",
+  "lemme_analyseur": "land",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('en', 187, 'indetermine')": {
+  "mot_moteur": "part",
+  "jeton": "jeton (1,16)",
+  "forme": "part",
+  "lemme_analyseur": "part",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('en', 191, 'indetermine')": {
+  "mot_moteur": "machine",
+  "jeton": "jeton (1,12)",
+  "forme": "machine",
+  "lemme_analyseur": "machine",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('en', 191, 'negatif')": {
+  "mot_moteur": "cable",
+  "jeton": "jeton (1,20)",
+  "forme": "cable",
+  "lemme_analyseur": "cable",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_12|('en', 191, 'negatif')": {
+  "mot_moteur": "push",
+  "jeton": "jeton (1,12)",
+  "forme": "pushing",
+  "lemme_analyseur": "push",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_17|('en', 193, 'positif')": {
+  "mot_moteur": "rim",
+  "jeton": "jeton (1,17)",
+  "forme": "rim",
+  "lemme_analyseur": "rim",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('en', 193, 'positif')": {
+  "mot_moteur": "shield",
+  "jeton": "jeton (1,20)",
+  "forme": "shield",
+  "lemme_analyseur": "shield",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_11|('en', 197, 'indetermine')": {
+  "mot_moteur": "screen",
+  "jeton": "jeton (1,11)",
+  "forme": "screen",
+  "lemme_analyseur": "screen",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_5|('en', 197, 'indetermine')": {
+  "mot_moteur": "help",
+  "jeton": "jeton (1,5)",
+  "forme": "helps",
+  "lemme_analyseur": "help",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_18|('en', 199, 'negatif')": {
+  "mot_moteur": "litany",
+  "jeton": "jeton (1,18)",
+  "forme": "litany",
+  "lemme_analyseur": "litany",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_25|('en', 199, 'positif')": {
+  "mot_moteur": "bear",
+  "jeton": "jeton (1,25)",
+  "forme": "bearing",
+  "lemme_analyseur": "bear",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_2_17|('fr', 2, 'negatif')": {
+  "mot_moteur": "casquette",
+  "jeton": "jeton (2,17)",
+  "forme": "casquette",
+  "lemme_analyseur": "casquette",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('fr', 4, 'negatif')": {
+  "mot_moteur": "bec",
+  "jeton": "jeton (1,13)",
+  "forme": "bec",
+  "lemme_analyseur": "bec",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_23|('fr', 6, 'indetermine')": {
+  "mot_moteur": "lieu",
+  "jeton": "jeton (1,23)",
+  "forme": "lieu",
+  "lemme_analyseur": "lieu",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_3|('fr', 6, 'negatif')": {
+  "mot_moteur": "centre",
+  "jeton": "jeton (1,3)",
+  "forme": "centre",
+  "lemme_analyseur": "centre",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_2_15|('fr', 8, 'indetermine')": {
+  "mot_moteur": "lieu",
+  "jeton": "jeton (2,15)",
+  "forme": "lieu",
+  "lemme_analyseur": "lieu",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_4|('fr', 8, 'indetermine')": {
+  "mot_moteur": "jouer",
+  "jeton": "jeton (1,4)",
+  "forme": "jouent",
+  "lemme_analyseur": "jouer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 12, 'indetermine')": {
+  "mot_moteur": "visiteur",
+  "jeton": "jeton (1,14)",
+  "forme": "visiteurs",
+  "lemme_analyseur": "visiteur",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 14, 'negatif')": {
+  "mot_moteur": "oiseau",
+  "jeton": "jeton (1,14)",
+  "forme": "oiseau",
+  "lemme_analyseur": "oiseau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('fr', 14, 'positif')": {
+  "mot_moteur": "bras",
+  "jeton": "jeton (1,19)",
+  "forme": "bras",
+  "lemme_analyseur": "bras",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_10|('fr', 16, 'positif')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,10)",
+  "forme": "tenant",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_2_3|('fr', 18, 'indetermine')": {
+  "mot_moteur": "indiquer",
+  "jeton": "jeton (2,3)",
+  "forme": "indique",
+  "lemme_analyseur": "indiquer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_3|('fr', 20, 'negatif')": {
+  "mot_moteur": "canal",
+  "jeton": "jeton (1,3)",
+  "forme": "canal",
+  "lemme_analyseur": "canal",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_2_7|('fr', 22, 'indetermine')": {
+  "mot_moteur": "vue",
+  "jeton": "jeton (2,7)",
+  "forme": "vue",
+  "lemme_analyseur": "vue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('fr', 24, 'positif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,20)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('fr', 26, 'positif')": {
+  "mot_moteur": "frise",
+  "jeton": "jeton (1,2)",
+  "forme": "frise",
+  "lemme_analyseur": "frise",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 28, 'negatif')": {
+  "mot_moteur": "cour",
+  "jeton": "jeton (1,6)",
+  "forme": "cour",
+  "lemme_analyseur": "cour",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_13|('fr', 32, 'indetermine')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,13)",
+  "forme": "tient",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_23|('fr', 32, 'positif')": {
+  "mot_moteur": "marge",
+  "jeton": "jeton (1,23)",
+  "forme": "marge",
+  "lemme_analyseur": "marge",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('fr', 34, 'negatif')": {
+  "mot_moteur": "maquereau",
+  "jeton": "jeton (1,10)",
+  "forme": "maquereaux",
+  "lemme_analyseur": "maquereau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "r_1_13|('fr', 34, 'negatif')": {
+  "mot_moteur": "à",
+  "jeton": "enfant case du jeton (1,13)",
+  "forme": "à",
+  "lemme_analyseur": "à",
+  "cat": "ADP",
+  "candidats": 1
+ },
+ "q_2_6|('fr', 36, 'indetermine')": {
+  "mot_moteur": "petit",
+  "jeton": "jeton (2,6)",
+  "forme": "petit",
+  "lemme_analyseur": "petit",
+  "cat": "ADJ",
+  "candidats": 1
+ },
+ "e_1_3|('fr', 36, 'negatif')": {
+  "mot_moteur": "vue",
+  "jeton": "jeton (1,3)",
+  "forme": "vue",
+  "lemme_analyseur": "vue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('fr', 44, 'indetermine')": {
+  "mot_moteur": "coupe",
+  "jeton": "jeton (1,2)",
+  "forme": "coupe",
+  "lemme_analyseur": "coupe",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 44, 'positif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,6)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_13|('fr', 46, 'indetermine')": {
+  "mot_moteur": "main",
+  "jeton": "jeton (1,13)",
+  "forme": "mains",
+  "lemme_analyseur": "main",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 46, 'indetermine')": {
+  "mot_moteur": "bureau",
+  "jeton": "jeton (1,6)",
+  "forme": "bureau",
+  "lemme_analyseur": "bureau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_8|('fr', 46, 'negatif')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,8)",
+  "forme": "tient",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 46, 'positif')": {
+  "mot_moteur": "bureau",
+  "jeton": "jeton (1,6)",
+  "forme": "bureau",
+  "lemme_analyseur": "bureau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 54, 'negatif')": {
+  "mot_moteur": "jambe",
+  "jeton": "jeton (1,6)",
+  "forme": "jambe",
+  "lemme_analyseur": "jambe",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_17|('fr', 54, 'positif')": {
+  "mot_moteur": "bâton",
+  "jeton": "jeton (1,17)",
+  "forme": "bâton",
+  "lemme_analyseur": "bâton",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_2_4|('fr', 56, 'indetermine')": {
+  "mot_moteur": "lettre",
+  "jeton": "jeton (2,4)",
+  "forme": "lettres",
+  "lemme_analyseur": "lettre",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('fr', 58, 'negatif')": {
+  "mot_moteur": "langue",
+  "jeton": "jeton (1,10)",
+  "forme": "langue",
+  "lemme_analyseur": "langue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 60, 'positif')": {
+  "mot_moteur": "homme",
+  "jeton": "jeton (1,14)",
+  "forme": "homme",
+  "lemme_analyseur": "homme",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_2_5|('fr', 62, 'indetermine')": {
+  "mot_moteur": "corps",
+  "jeton": "jeton (2,5)",
+  "forme": "corps",
+  "lemme_analyseur": "corps",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_21|('fr', 62, 'positif')": {
+  "mot_moteur": "milieu",
+  "jeton": "jeton (1,21)",
+  "forme": "milieu",
+  "lemme_analyseur": "milieu",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('fr', 62, 'positif')": {
+  "mot_moteur": "taille",
+  "jeton": "jeton (1,9)",
+  "forme": "taille",
+  "lemme_analyseur": "taille",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('fr', 64, 'indetermine')": {
+  "mot_moteur": "planche",
+  "jeton": "jeton (1,2)",
+  "forme": "planche",
+  "lemme_analyseur": "planche",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "q_1_2|('fr', 66, 'positif')": {
+  "mot_moteur": "vieux",
+  "jeton": "jeton (1,2)",
+  "forme": "vieille",
+  "lemme_analyseur": "vieux",
+  "cat": "ADJ",
+  "candidats": 1
+ },
+ "e_1_16|('fr', 68, 'indetermine')": {
+  "mot_moteur": "couleur",
+  "jeton": "jeton (1,16)",
+  "forme": "couleur",
+  "lemme_analyseur": "couleur",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('fr', 68, 'negatif')": {
+  "mot_moteur": "naissance",
+  "jeton": "jeton (1,19)",
+  "forme": "naissance",
+  "lemme_analyseur": "naissance",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('fr', 72, 'indetermine')": {
+  "mot_moteur": "livre",
+  "jeton": "jeton (1,12)",
+  "forme": "livre",
+  "lemme_analyseur": "livre",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('fr', 72, 'indetermine')": {
+  "mot_moteur": "tour",
+  "jeton": "jeton (1,9)",
+  "forme": "tour",
+  "lemme_analyseur": "tour",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('fr', 72, 'negatif')": {
+  "mot_moteur": "père",
+  "jeton": "jeton (1,20)",
+  "forme": "père",
+  "lemme_analyseur": "père",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_13|('fr', 72, 'positif')": {
+  "mot_moteur": "recevoir",
+  "jeton": "jeton (1,13)",
+  "forme": "reçoit",
+  "lemme_analyseur": "recevoir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 74, 'indetermine')": {
+  "mot_moteur": "main",
+  "jeton": "jeton (1,14)",
+  "forme": "main",
+  "lemme_analyseur": "main",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_15|('fr', 76, 'indetermine')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,15)",
+  "forme": "tient",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_9|('fr', 78, 'negatif')": {
+  "mot_moteur": "saint",
+  "jeton": "jeton (1,9)",
+  "forme": "saint",
+  "lemme_analyseur": "saint",
+  "cat": "PROPN",
+  "candidats": 1
+ },
+ "e_1_24|('fr', 82, 'indetermine')": {
+  "mot_moteur": "cellule",
+  "jeton": "jeton (1,24)",
+  "forme": "cellule",
+  "lemme_analyseur": "cellule",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_7|('fr', 84, 'indetermine')": {
+  "mot_moteur": "habit",
+  "jeton": "jeton (1,7)",
+  "forme": "habit",
+  "lemme_analyseur": "habit",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 84, 'negatif')": {
+  "mot_moteur": "coup",
+  "jeton": "jeton (1,14)",
+  "forme": "coups",
+  "lemme_analyseur": "coup",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_12|('fr', 86, 'indetermine')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,12)",
+  "forme": "tient",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_19|('fr', 90, 'indetermine')": {
+  "mot_moteur": "fond",
+  "jeton": "jeton (1,19)",
+  "forme": "fond",
+  "lemme_analyseur": "fond",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('fr', 90, 'negatif')": {
+  "mot_moteur": "table",
+  "jeton": "jeton (1,20)",
+  "forme": "table",
+  "lemme_analyseur": "table",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('fr', 92, 'indetermine')": {
+  "mot_moteur": "image",
+  "jeton": "jeton (1,5)",
+  "forme": "image",
+  "lemme_analyseur": "image",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_17|('fr', 92, 'negatif')": {
+  "mot_moteur": "reposer",
+  "jeton": "jeton (1,17)",
+  "forme": "repose",
+  "lemme_analyseur": "reposer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 92, 'positif')": {
+  "mot_moteur": "image",
+  "jeton": "jeton (1,14)",
+  "forme": "image",
+  "lemme_analyseur": "image",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_16|('fr', 100, 'negatif')": {
+  "mot_moteur": "étendre",
+  "jeton": "jeton (1,16)",
+  "forme": "étendue",
+  "lemme_analyseur": "étendre",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_3|('fr', 102, 'negatif')": {
+  "mot_moteur": "cavalier",
+  "jeton": "jeton (1,3)",
+  "forme": "cavaliers",
+  "lemme_analyseur": "cavalier",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_3|('fr', 102, 'positif')": {
+  "mot_moteur": "cavalier",
+  "jeton": "jeton (1,3)",
+  "forme": "cavaliers",
+  "lemme_analyseur": "cavalier",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_12|('fr', 106, 'positif')": {
+  "mot_moteur": "tirer",
+  "jeton": "jeton (1,12)",
+  "forme": "tire",
+  "lemme_analyseur": "tirer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_4|('fr', 108, 'indetermine')": {
+  "mot_moteur": "tomber",
+  "jeton": "jeton (1,4)",
+  "forme": "tombé",
+  "lemme_analyseur": "tomber",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_13|('fr', 116, 'positif')": {
+  "mot_moteur": "sol",
+  "jeton": "jeton (1,13)",
+  "forme": "sol",
+  "lemme_analyseur": "sol",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "q_1_2|('fr', 118, 'indetermine')": {
+  "mot_moteur": "jeune",
+  "jeton": "jeton (1,2)",
+  "forme": "jeune",
+  "lemme_analyseur": "jeune",
+  "cat": "ADJ",
+  "candidats": 1
+ },
+ "v_1_17|('fr', 118, 'indetermine')": {
+  "mot_moteur": "passer",
+  "jeton": "jeton (1,17)",
+  "forme": "passe",
+  "lemme_analyseur": "passer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 118, 'positif')": {
+  "mot_moteur": "bourse",
+  "jeton": "jeton (1,6)",
+  "forme": "bourse",
+  "lemme_analyseur": "bourse",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_17|('fr', 120, 'positif')": {
+  "mot_moteur": "salve",
+  "jeton": "jeton (1,17)",
+  "forme": "salve",
+  "lemme_analyseur": "salve",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_7|('fr', 122, 'indetermine')": {
+  "mot_moteur": "feu",
+  "jeton": "jeton (1,7)",
+  "forme": "feux",
+  "lemme_analyseur": "feu",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('fr', 124, 'indetermine')": {
+  "mot_moteur": "terrain",
+  "jeton": "jeton (1,10)",
+  "forme": "terrain",
+  "lemme_analyseur": "terrain",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_9|('fr', 126, 'indetermine')": {
+  "mot_moteur": "tonneau",
+  "jeton": "jeton (1,9)",
+  "forme": "tonneau",
+  "lemme_analyseur": "tonneau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_10|('fr', 128, 'negatif')": {
+  "mot_moteur": "faire",
+  "jeton": "jeton (1,10)",
+  "forme": "fait",
+  "lemme_analyseur": "faire",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_10|('fr', 128, 'positif')": {
+  "mot_moteur": "faire",
+  "jeton": "jeton (1,10)",
+  "forme": "fait",
+  "lemme_analyseur": "faire",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 130, 'positif')": {
+  "mot_moteur": "porte",
+  "jeton": "jeton (1,6)",
+  "forme": "porte",
+  "lemme_analyseur": "porte",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('fr', 132, 'negatif')": {
+  "mot_moteur": "joue",
+  "jeton": "jeton (1,16)",
+  "forme": "joue",
+  "lemme_analyseur": "joue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_2_7|('fr', 134, 'indetermine')": {
+  "mot_moteur": "corps",
+  "jeton": "jeton (2,7)",
+  "forme": "corps",
+  "lemme_analyseur": "corps",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('fr', 134, 'positif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,8)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_20|('fr', 136, 'indetermine')": {
+  "mot_moteur": "reposer",
+  "jeton": "jeton (1,20)",
+  "forme": "repose",
+  "lemme_analyseur": "reposer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_16|('fr', 136, 'negatif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,16)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('fr', 136, 'positif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,16)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('fr', 136, 'positif')": {
+  "mot_moteur": "femme",
+  "jeton": "jeton (1,2)",
+  "forme": "femme",
+  "lemme_analyseur": "femme",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_10|('fr', 142, 'indetermine')": {
+  "mot_moteur": "route",
+  "jeton": "jeton (1,10)",
+  "forme": "route",
+  "lemme_analyseur": "route",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_2_4|('fr', 144, 'indetermine')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (2,4)",
+  "forme": "tient",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "v_1_4|('fr', 144, 'positif')": {
+  "mot_moteur": "tenir",
+  "jeton": "jeton (1,4)",
+  "forme": "tenant",
+  "lemme_analyseur": "tenir",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_22|('fr', 146, 'negatif')": {
+  "mot_moteur": "plan",
+  "jeton": "jeton (1,22)",
+  "forme": "plan",
+  "lemme_analyseur": "plan",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_35|('fr', 146, 'negatif')": {
+  "mot_moteur": "vue",
+  "jeton": "jeton (1,35)",
+  "forme": "vue",
+  "lemme_analyseur": "vue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_5|('fr', 146, 'positif')": {
+  "mot_moteur": "flotter",
+  "jeton": "jeton (1,5)",
+  "forme": "flotte",
+  "lemme_analyseur": "flotter",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 154, 'negatif')": {
+  "mot_moteur": "arbre",
+  "jeton": "jeton (1,14)",
+  "forme": "arbres",
+  "lemme_analyseur": "arbre",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_5|('fr', 156, 'negatif')": {
+  "mot_moteur": "peuple",
+  "jeton": "jeton (1,5)",
+  "forme": "peuple",
+  "lemme_analyseur": "peuple",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_10|('fr', 156, 'negatif')": {
+  "mot_moteur": "couper",
+  "jeton": "jeton (1,10)",
+  "forme": "coupe",
+  "lemme_analyseur": "couper",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 156, 'positif')": {
+  "mot_moteur": "visage",
+  "jeton": "jeton (1,14)",
+  "forme": "visage",
+  "lemme_analyseur": "visage",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_6|('fr', 160, 'indetermine')": {
+  "mot_moteur": "homme",
+  "jeton": "jeton (1,6)",
+  "forme": "homme",
+  "lemme_analyseur": "homme",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('fr', 160, 'positif')": {
+  "mot_moteur": "champ",
+  "jeton": "jeton (1,19)",
+  "forme": "champs",
+  "lemme_analyseur": "champ",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('fr', 164, 'indetermine')": {
+  "mot_moteur": "troupeau",
+  "jeton": "jeton (1,8)",
+  "forme": "troupeaux",
+  "lemme_analyseur": "troupeau",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_16|('fr', 164, 'negatif')": {
+  "mot_moteur": "pays",
+  "jeton": "jeton (1,16)",
+  "forme": "pays",
+  "lemme_analyseur": "pays",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_24|('fr', 164, 'negatif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,24)",
+  "forme": "tête",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_12|('fr', 168, 'negatif')": {
+  "mot_moteur": "champ",
+  "jeton": "jeton (1,12)",
+  "forme": "champ",
+  "lemme_analyseur": "champ",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_17|('fr', 168, 'positif')": {
+  "mot_moteur": "tendre",
+  "jeton": "jeton (1,17)",
+  "forme": "tend",
+  "lemme_analyseur": "tendre",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "q_1_10|('fr', 172, 'positif')": {
+  "mot_moteur": "jeune",
+  "jeton": "jeton (1,10)",
+  "forme": "jeune",
+  "lemme_analyseur": "jeune",
+  "cat": "ADJ",
+  "candidats": 1
+ },
+ "e_1_21|('fr', 176, 'positif')": {
+  "mot_moteur": "chaîne",
+  "jeton": "jeton (1,21)",
+  "forme": "chaîne",
+  "lemme_analyseur": "chaîne",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_26|('fr', 176, 'positif')": {
+  "mot_moteur": "couple",
+  "jeton": "jeton (1,26)",
+  "forme": "couple",
+  "lemme_analyseur": "couple",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_20|('fr', 178, 'positif')": {
+  "mot_moteur": "sceptre",
+  "jeton": "jeton (1,20)",
+  "forme": "sceptre",
+  "lemme_analyseur": "sceptre",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_2|('fr', 180, 'positif')": {
+  "mot_moteur": "figure",
+  "jeton": "jeton (1,2)",
+  "forme": "figure",
+  "lemme_analyseur": "figure",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_27|('fr', 180, 'positif')": {
+  "mot_moteur": "manche",
+  "jeton": "jeton (1,27)",
+  "forme": "manche",
+  "lemme_analyseur": "manche",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_4|('fr', 184, 'indetermine')": {
+  "mot_moteur": "montrer",
+  "jeton": "jeton (1,4)",
+  "forme": "montre",
+  "lemme_analyseur": "montrer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_14|('fr', 192, 'negatif')": {
+  "mot_moteur": "lame",
+  "jeton": "jeton (1,14)",
+  "forme": "lame",
+  "lemme_analyseur": "lame",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_23|('fr', 192, 'negatif')": {
+  "mot_moteur": "plan",
+  "jeton": "jeton (1,23)",
+  "forme": "plan",
+  "lemme_analyseur": "plan",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "v_1_12|('fr', 192, 'negatif')": {
+  "mot_moteur": "séparer",
+  "jeton": "jeton (1,12)",
+  "forme": "séparent",
+  "lemme_analyseur": "séparer",
+  "cat": "VERB",
+  "candidats": 1
+ },
+ "e_1_24|('fr', 194, 'indetermine')": {
+  "mot_moteur": "vue",
+  "jeton": "jeton (1,24)",
+  "forme": "vue",
+  "lemme_analyseur": "vue",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_26|('fr', 194, 'positif')": {
+  "mot_moteur": "coque",
+  "jeton": "jeton (1,26)",
+  "forme": "coques",
+  "lemme_analyseur": "coque",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_22|('fr', 196, 'indetermine')": {
+  "mot_moteur": "image",
+  "jeton": "jeton (1,22)",
+  "forme": "image",
+  "lemme_analyseur": "image",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_27|('fr', 196, 'positif')": {
+  "mot_moteur": "tête",
+  "jeton": "jeton (1,27)",
+  "forme": "têtes",
+  "lemme_analyseur": "tête",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_8|('fr', 198, 'negatif')": {
+  "mot_moteur": "campagne",
+  "jeton": "jeton (1,8)",
+  "forme": "campagne",
+  "lemme_analyseur": "campagne",
+  "cat": "NOUN",
+  "candidats": 1
+ },
+ "e_1_19|('fr', 198, 'positif')": {
+  "mot_moteur": "jugement",
+  "jeton": "jeton (1,19)",
+  "forme": "Jugement",
+  "lemme_analyseur": "jugement",
+  "cat": "NOUN",
+  "candidats": 1
+ }
+}

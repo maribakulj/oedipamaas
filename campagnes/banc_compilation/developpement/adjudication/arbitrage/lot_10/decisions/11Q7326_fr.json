@@ -1,0 +1,127 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11Q7326",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/0ff294c1.json",
+  "empreinte": "fc05aeed1dc6e19dd85fc4e4c96fe6b5628a805deb16388c7d559291ab389a13"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/0ff294c1/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/0ff294c1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« mariage » : un référent",
+   "valeur_Y": "« mariage » : un événement",
+   "valeur_premiere": "un événement",
+   "decision": "un événement lex:mariage",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« mariage à l'église »"
+    }
+   ],
+   "motif": "Un nom d'action (« mort », « creation », « béatification ») est un événement de prédicat le nom (5.6). « mariage » est le nom de l'action de se marier.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sujets du theme : le mariage, l'église et la relation lex:à",
+   "valeur_Y": "sujets : l'événement mariage et l'église",
+   "valeur_premiere": "sujets : l'événement mariage et l'église",
+   "decision": "sujets : l'événement mariage et l'église",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« mariage à l'église ~ … » : X est un nom d'action et son lieu"
+    }
+   ],
+   "motif": "Les sujets d'un theme sont les référents de X (4.3) : une relation n'en est pas un. Règle A10-3 : quand la tête de X est un nom d'action sans participant nommé, l'événement est aussi sujet ; sinon le theme ne porterait que sur un complément (« l'église »), et non sur ce que X désigne.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« le sixième » : un référent concept lex:sixième",
+   "valeur_Y": "un référent sacrement, de propriété lex:sixième",
+   "valeur_premiere": "un référent concept lex:sixième",
+   "decision": "un référent sacrement, de propriété lex:sixième, relié à l'ensemble par lex:de",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« le sixième des sept sacrements »"
+    }
+   ],
+   "motif": "Le 4.6 est explicite : « un ordinal est un modificateur ». « le sixième des sept sacrements » désigne un sacrement, le sixième : le nom est repris de l'ensemble, l'ordinal en est une propriété. X, et ma lecture première, en faisaient la tête.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« sacrements » : sorte entite",
+   "valeur_Y": "sorte concept",
+   "valeur_premiere": "sorte concept",
+   "decision": "sorte concept (point de sorte)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« ~ le sixième des sept sacrements »"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). Les sacrements sont dans l'aspect du theme (« ~ ») : le libellé les marque comme non figurés, sorte concept (R-25).",
+   "regles": [
+    "R-25"
+   ]
+  },
+  {
+   "point": "marquage:e9",
+   "valeur_X": "theme : non_distinctif",
+   "valeur_Y": "theme : difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« les sept Sacrements de l'Église catholique »",
+     "notation": "11Q732"
+    }
+   ],
+   "motif": "Un « ~ Y » n'est non distinctif que si le parent ou toutes les sœurs le portent (4.3, § 6). Les sœurs portent d'autres rangs (« le premier… », etc.) et le parent ne dit pas « le sixième » : ce theme, pris avec son aspect, distingue.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/0ff294c1.json",
+ "regles_creees": []
+}

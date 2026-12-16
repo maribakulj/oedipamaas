@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A22232",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/ba9216d2.json",
+    "empreinte": "21ff5467fb1650020bc17c5caab48226670f76c1f23bb8320e53b9a3a8594349"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/ba9216d2/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/ba9216d2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e4 « milk » de sorte individu",
+      "valeur_Y": "point de sorte : référent e2 « milk » de sorte entite",
+      "valeur_premiere": "référent « milk » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « milk » est de sorte individu.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "breasts giving milk"
+        }
+      ],
+      "motif": "Point de sorte. « milk » est un nom au singulier, ni pluriel ni collectif : le 5.13 donne la sorte individu à une chose nommée au singulier ; entite est réservée au pluriel, au collectif et au groupe nommé.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ba9216d2.json"
+}

@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8d489e7",
+  "notation": "46C1595",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "dans une gare, à un abri",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« in station; shelter » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« gare » et « abri » : les deux termes, séparés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un accident de chemin de fer dans une gare ou à un abri",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:accident",
+      "marque": "non_distinctif",
+      "mots": "accident"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:gare",
+        "lex:abri"
+       ]
+      },
+      "marque": "difference",
+      "mots": "une gare, à un abri"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "lieu",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:chemin_de_fer",
+      "marque": "non_distinctif",
+      "mots": "chemin de fer"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), accident), ou([type(v(x2), gare), type(v(x2), abri)]), role(v(e1), lieu, v(x2)), propriete(v(x2), chemin_de_fer)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 énumération de deux lieux. « (chemin de fer) » : glose entre parenthèses sans « ou » : pas de construction ; propriété du lieu (mot-clé absent, l'anglais dit « railways » d'un seul mot : un seul type). « accident » et « chemin de fer » viennent du parent : non distinctifs ; le lieu distingue."
+}

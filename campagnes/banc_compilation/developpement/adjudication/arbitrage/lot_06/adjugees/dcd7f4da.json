@@ -1,0 +1,197 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "dcd7f4da",
+    "notation": "71D1833",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Joseph's house",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : génitif saxon d'une figure"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les préparatifs du banquet, banquet qui a lieu dans la maison de Joseph",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "JOSEPH",
+            "mots": "Joseph"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:house",
+            "mots": "house"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "mots": "'s"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "mots": "'s"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:preparation",
+            "mots": "preparations"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:feast",
+            "mots": "feast"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e5",
+            "relation": "lex:for",
+            "vers": "e6",
+            "mots": "for"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e6",
+            "relation": "lex:at",
+            "vers": "e2",
+            "mots": "at"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['JOSEPH']), type(v(x2), house), relation(v(x2), '\\'s', v(x)), distincts(v(x), v(x2)), evenement(v(e1), preparation), type(v(x3), feast), relation(v(e1), for, v(x3)), relation(v(x3), at, v(x2))])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "les préparatifs, qui se font dans la maison de Joseph, du banquet",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "JOSEPH",
+            "mots": "Joseph"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:house",
+            "mots": "house"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "mots": "'s"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "mots": "'s"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:preparation",
+            "mots": "preparations"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:feast",
+            "mots": "feast"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e5",
+            "relation": "lex:for",
+            "vers": "e6",
+            "mots": "for"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e5",
+            "relation": "lex:at",
+            "vers": "e2",
+            "mots": "at"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['JOSEPH']), type(v(x2), house), relation(v(x2), '\\'s', v(x)), distincts(v(x), v(x2)), evenement(v(e1), preparation), type(v(x3), feast), relation(v(e1), for, v(x3)), relation(v(e1), at, v(x2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Rattachement de « at Joseph's house » : au banquet (l1) ou aux préparatifs (l2). Aucune source n'exclut l'un : l'autre langue garde la même construction, la sœur 71D1831 (« fait préparer dans sa maison un banquet ») est compatible avec les deux, l'enfant ne départage pas. Deux lectures (8.3). « 's » : D4, possession de la maison. Le festin écrit en individu par les deux fiches (accord non rouvert, O-10 : R-25 en ferait un concept, but de « for »)."
+}

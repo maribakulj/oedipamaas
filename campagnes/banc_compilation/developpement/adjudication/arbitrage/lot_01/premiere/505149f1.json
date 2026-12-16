@@ -1,0 +1,87 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "505149f1",
+    "notation": "25G3(AVOCADO)",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "arbres : avocatier",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« arbres (avec NOM) » : « avocatier » remplit la place du nom, une espèce d'arbre",
+          "notation": "25G3(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« arbres : acacia » : le même gabarit",
+          "notation": "25G3(ACACIA)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un avocatier, un arbre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:arbre",
+            "marque": "non_distinctif",
+            "mots": "arbres"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:avocatier",
+            "marque": "difference",
+            "mots": "avocatier"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), arbre), type(v(x), avocatier)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des arbres, et un avocatier distinct d'eux (deux référents)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« arbres (avec NOM) » : le nom de la notation est l'espèce de l'arbre, non un objet de plus",
+          "notation": "25G3(...)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« : » de catégorie (4.3) : l'avocatier est un type de plus sur le même référent. « arbres » est dans le parent et toutes les sœurs : non distinctif. Pas de D8 : la notation n'a pas de suffixe."
+}

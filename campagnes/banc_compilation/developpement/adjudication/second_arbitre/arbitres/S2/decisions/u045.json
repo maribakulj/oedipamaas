@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25G21(GOURD)",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u045.json",
+  "empreinte": "f4bc16521cdb69a180f3515635947c712b5de236106860fcc96b35e96dbf0f5d"
+ },
+ "fiches": {
+  "X": "paquets/u045/fiche_X.json",
+  "Y": "paquets/u045/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : référent e1 « fruits » de sorte entite",
+   "valeur_Y": "point de sorte : référent e1 « fruits » de sorte individu",
+   "valeur_premiere": "point de sorte : référent e1 « fruits » de sorte individu (R-4)",
+   "decision": "point de sorte : le référent « fruits » / « gourd » est de sorte individu",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fruits: gourd » : l'espèce « gourd » est au singulier"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte que donne le mot de l'espèce, individu au singulier.",
+   "regles": [
+    "R-4"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u045.json",
+ "regles_creees": []
+}

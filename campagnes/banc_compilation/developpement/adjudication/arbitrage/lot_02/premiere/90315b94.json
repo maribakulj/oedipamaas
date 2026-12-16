@@ -1,0 +1,44 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "90315b94", "notation": "92E51", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["reference_texte"],
+      "etendue": "(Ripa)",
+      "precisions": {"reference_texte": ["renvoi_entre_parentheses"]},
+      "indices": [
+        {"source": "libelle", "citation": "un auteur entre parenthèses après un nom cité (« 'Boreo overo Aquilone' (Ripa) ») : un renvoi (3.10)"},
+        {"source": "mots_cles", "citation": "« Ripa »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "92E5", "mots": "les dieux des vents", "description": "la figure est un dieu des vents ; le libellé ne dit que « le vent du nord »"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Borée, ou Aquilo, le vent du nord, appelé chez Ripa « Boreo overo Aquilone »",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": ["BOREE", "AQUILO", "BOREO OVERO AQUILONE"], "marque": "difference", "mots": "Borée"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:vent_du_nord", "marque": "difference", "mots": "vent du nord"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['BOREE', 'AQUILO', 'BOREO OVERO AQUILONE']), type(v(x), vent_du_nord)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« (histoire de) » : gabarit. « Borée (Aquilo) » : un nom et sa variante (5.3). « le vent du nord » : apposition, un type ; un seul type composé, que les mots-clés donnent entier (5.2). Le « ; » sépare deux désignations de la même figure : je n'en fais pas un D1 (appositions, R-15 étendue au point-virgule) ; le nom cité chez Ripa est une clé de plus (5.3, nom entre guillemets), et « overo », dans un titre cité, n'est pas un « or ». (Ripa) : D6 renvoi, hors de Φ. Tout est différence."
+}

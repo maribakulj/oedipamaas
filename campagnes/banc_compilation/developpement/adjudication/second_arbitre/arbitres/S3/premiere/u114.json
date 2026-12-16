@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7d72bd0b",
+  "notation": "48CC75611",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48CC7561",
+   "mots": "musique instrumentale populaire",
+   "description": "la musique populaire du parent qualifié, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un joueur de vielle, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:joueur",
+      "marque": "non_distinctif",
+      "mots": "joueur"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:vielle",
+      "marque": "non_distinctif",
+      "mots": "vielle"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:air",
+      "marque": "non_distinctif",
+      "mots": "air"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:plein",
+      "marque": "non_distinctif",
+      "mots": "plein"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "en plein air"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(j), joueur), type(v(v), vielle), relation(v(j), de, v(v)), type(v(a), air), propriete(v(a), plein), relation(v(j), en, v(a))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées : pas de construction pour « - CC - » ; « en plein air » n'est pas un D5 (R-46) : un cadre de lieu, relation de la figure vers le lieu (5.6, R-3). « joueur de vielle », « plein air » se décomposent faute de source (5.2), ce qui sépare une locution figée. La base vient de 48C75611, le plein air de 48CC7561, qui situe la musique, donc son joueur : aucune différence (6)."
+}

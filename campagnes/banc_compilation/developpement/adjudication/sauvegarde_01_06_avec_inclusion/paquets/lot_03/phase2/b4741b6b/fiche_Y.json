@@ -1,0 +1,253 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b4741b6b",
+  "notation": "95A(ANCHISES)4",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Anchises - aggressive, unfriendly activities and relationships",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95A(ANCHISES)4 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Anchises » : le préfixe est du gabarit (4.9)",
+     "notation": "95A(ANCHISES)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aggressive, unfriendly",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux adjectifs coordonnés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« agressives, hostiles » : deux termes pour deux"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« aggression », « unfriendliness » : mots dérivés, ils ne comptent pas (3.2)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activities and relationships",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms communs nus coordonnés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "relationships",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "(story of) Anchises - aggressive, unfriendly activities and aggressive, unfriendly relationships",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« relationships » réduit à sa tête : les adjectifs précédents peuvent porter sur les deux noms"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le segment est complet par lui-même : la reprise n'est qu'une lecture possible (3.11)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "95A(ANCHISES)",
+   "mots": "(story of) Anchises",
+   "description": "la rubrique est l'histoire d'Anchise ; reprise par le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les activités et les relations d'Anchise, agressives ou hostiles (adjectifs portant sur les deux noms)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ANCHISES",
+      "mots": "Anchises",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:activity",
+        "lex:relationship"
+       ]
+      },
+      "mots": "activities and relationships",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Anchises",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:aggressive",
+        "lex:unfriendly"
+       ]
+      },
+      "mots": "aggressive, unfriendly",
+      "id": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANCHISES']), ou([evenement(v(e2), activity), evenement(v(e2), relationship)]), role(v(e2), agent, v(e1)), ou([propriete(v(e2), aggressive), propriete(v(e2), unfriendly)])])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les activités agressives ou hostiles d'Anchise, ou ses relations (sans condition) : l'adjectif ne porte que sur « activities »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ANCHISES",
+      "mots": "Anchises",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:activity",
+      "mots": "activities",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Anchises",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:aggressive",
+        "lex:unfriendly"
+       ]
+      },
+      "mots": "aggressive, unfriendly",
+      "id": "e4"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:relationship",
+      "mots": "relationships",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Anchises",
+      "id": "e6"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2",
+        "e3",
+        "e4"
+       ],
+       [
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANCHISES']), ou([et([evenement(v(e2), activity), role(v(e2), agent, v(e1)), ou([propriete(v(e2), aggressive), propriete(v(e2), unfriendly)])]), et([evenement(v(e5), relationship), role(v(e5), agent, v(e1))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Portée des adjectifs (D13 tete_seule, 3.11) : sur « activities » seulement, ou sur les deux noms. Aucune source n'exclut la seconde (la sœur 95A(ANCHISES)5 a la même structure). Activités et relations d'Anchise écrites comme événements dont il est l'agent (« activities » = nom d'action) : choix non réglé. Le tiret n'est pas une construction."
+}

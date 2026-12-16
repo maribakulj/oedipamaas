@@ -1,0 +1,153 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b3e65947",
+  "notation": "83(OVID, Metamorphoses II:496-507)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Arcas and Callisto",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Phaethon’s fall, Callisto, Coronis, Aglauros, Europa » : un recueil de récits (un livre d'Ovide)",
+     "notation": "83(OVID, Metamorphoses II)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Arcas and Callisto become",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe commun aux deux figures, qui en sont les participants (3.4 : un verbe commun fait un D2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Arcas et Callisto, deux figures distinctes, deviennent des constellations",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ARCAS",
+      "marque": "difference",
+      "mots": "Arcas"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CALLISTO",
+      "marque": "non_distinctif",
+      "mots": "Callisto"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:become",
+      "marque": "difference",
+      "mots": "become"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Arcas"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:become",
+      "marque": "difference",
+      "mots": "become"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Callisto"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:constellation",
+      "marque": "difference",
+      "mots": "constellations"
+     },
+     {
+      "id": "e9",
+      "nature": "autre",
+      "description": "résultat de la transformation : Arcas et Callisto deviennent des constellations",
+      "porte_sur": [
+       "e4",
+       "e6",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "become"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 ni de D6 : la notation n'a pas de suffixe et le libellé ne cite pas le texte. « become » est un verbe de transformation : le résultat s'écrit par un élément autre (5.6, L5). Un événement par figure, par analogie avec R-5 : ni l'un ni l'autre n'exige une transformation commune. Les transformés subissent le changement : patients. Callisto est dans le parent."
+}

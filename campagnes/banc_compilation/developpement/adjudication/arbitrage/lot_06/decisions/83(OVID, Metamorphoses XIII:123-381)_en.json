@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses XIII:123-381)",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/fbf7c1f1.json",
+    "empreinte": "18c02a3a762461bee1143440fdcef8c70a5f181197702212e06191f10105810f"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/fbf7c1f1/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/fbf7c1f1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e4",
+      "valeur_X": "Ulysse (e4) : difference",
+      "valeur_Y": "Ulysse (e5) : non_distinctif",
+      "valeur_premiere": "Ulysse : non_distinctif",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus » : la liste des personnages du livre",
+          "notation": "83(OVID, Metamorphoses XIII)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« The death of Ajax », « The fall of Troy » : Ulysse n'est pas dans toutes les sœurs",
+          "notation": "83(OVID, Metamorphoses XIII:382-398)"
+        }
+      ],
+      "motif": "Le parent énumère les personnages du livre XIII, que les sœurs reprennent séparément ; comme liste, il n'implique aucun nom en particulier (règle A6-3). Ulysse n'est pas dans toutes les sœurs : c'est une différence (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première marquait Ulysse non distinctif (« dans le parent ») ; un parent fait d'une liste de personnages n'implique aucun d'eux en particulier (règle A6-3). La lecture première écrivait aussi l'objet du débat par un rôle theme ; X et Y s'accordent sur une relation lex:over, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/fbf7c1f1.json",
+  "regles_creees": []
+}

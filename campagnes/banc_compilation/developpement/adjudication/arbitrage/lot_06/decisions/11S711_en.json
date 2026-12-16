@@ -1,0 +1,71 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11S711",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/06771660.json",
+    "empreinte": "d52a1d0f86cf359c0f82b832f320f76ca4891756298c049f31da113ac1358619"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/06771660/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/06771660/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "union de types [lex:beauty, lex:pulchritudo] sur un référent",
+      "valeur_Y": "disjonction : un référent beauty, ou un référent nommé PULCHRITUDO",
+      "valeur_premiere": "un référent nommé PULCHRITUDO, de type beauty (appositions)",
+      "decision": "'Pulchritudo' écrit par un nom ; disjonction entre le nom et le type beauty",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« 'Pulchritudo' » : entre guillemets, à majuscule"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pulchritudo », dans les deux langues"
+        }
+      ],
+      "motif": "Le 5.3 est explicite : un nom propre entre guillemets est un nom, non un type lex:. Le D1 énumération étant commun aux deux fiches, l'alternative entre un nom et un type s'écrit par une disjonction, comme le fait Y (cf. 26F22).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "beauty : sorte individu",
+      "valeur_Y": "beauty et Pulchritudo : sorte concept",
+      "valeur_premiere": "Pulchritudo : sorte individu",
+      "decision": "sorte individu pour les sujets du theme (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« beauty, 'Pulchritudo' ~ one of the seven gifts of the body »"
+        }
+      ],
+      "motif": "Point de sorte. La sorte concept marque ce qui n'est pas figuré : l'aspect d'un « ~ », non ses sujets (5.13, 4.3). La beauté est le sujet, que rien ne marque comme non figuré : individu (R-25).",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D1 (chaîne d'appositions, R-15) et écrivait un seul référent nommé PULCHRITUDO de type beauty. X et Y s'accordent sur un D1 énumération ; l'accord, contraire à R-15 mais non à un texte explicite du guide, n'est pas rouvert (O-9, O-10), et la décision suit l'écriture par disjonction de Y."
+  },
+  "fiche_adjugee": "adjugees/06771660.json",
+  "regles_creees": []
+}

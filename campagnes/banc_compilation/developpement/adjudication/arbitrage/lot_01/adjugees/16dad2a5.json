@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16dad2a5",
+  "notation": "46C57",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« accès à un autre monde » est le seul terme présent tel quel (« voyage » et « fiction » ne sont que des mots de termes) : règle 2 du 3.2"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« fictitious journey; journey to the other world, 'accès à un autre monde' » : trois termes, comme en français"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46C5",
+   "mots": "voyager; tourisme",
+   "description": "le domaine du voyage et du tourisme, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un voyage imaginaire, un voyage vers un autre monde, ou l'accès à un autre monde",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:voyage_imaginaire",
+        "lex:voyage_vers_un_autre_monde",
+        "lex:accès_à_un_autre_monde"
+       ]
+      },
+      "mots": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(ev1), voyage_imaginaire), evenement(v(ev1), voyage_vers_un_autre_monde), evenement(v(ev1), 'accès_à_un_autre_monde')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Un D1 sur la liste (synonymes : seul « accès à un autre monde » est mot-clé entier, 3.2) ; une union de trois termes composés (5.2) sur un événement (noms d'action, 5.6), sans participant dit. Le parent (« voyager ; tourisme ») : contexte."
+}

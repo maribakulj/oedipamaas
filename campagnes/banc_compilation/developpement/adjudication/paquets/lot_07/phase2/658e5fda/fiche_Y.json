@@ -1,0 +1,181 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "658e5fda",
+  "notation": "95B(HERO & LEANDER)6",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Hero and Leander - suffering, misfortune",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)6 : nom entre parenthèses puis suffixe 6; le libellé nomme Hero et Leander"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander » : même gabarit",
+     "notation": "95B(HERO & LEANDER)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Hero and Leander",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander » : le parent est une histoire (3.3)",
+     "notation": "95B(HERO & LEANDER)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« love-affair of Hero and Leander » : même couple, sous un aspect",
+     "notation": "95B(HERO & LEANDER)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Hero and Leander - suffering, misfortune",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action (« suffering, misfortune ») dont deux figures nommées sont les participants (gabarit 4.9)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "aucune relation entre eux : ce sont deux patients de l'événement, non un événement entre personnages"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "suffering, misfortune",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« souffrance, mésaventures » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune » et « suffering » : les deux termes sont mots-clés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "95B(HERO & LEANDER)",
+   "mots": "(story of) Hero and Leander",
+   "description": "l'histoire du couple; le libellé en reprend les figures"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Héro et Léandre, deux figures distinctes, subissent souffrance ou mésaventure",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HERO",
+      "mots": "Hero"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "LEANDER",
+      "mots": "Leander"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:suffering",
+        "lex:misfortune"
+       ]
+      },
+      "mots": "suffering, misfortune"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "suffering, misfortune"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "suffering, misfortune"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(h),['HERO']), nom(v(l),['LEANDER']), distincts(v(h),v(l)), ou([evenement(v(e),suffering), evenement(v(e),misfortune)]), role(v(e),patient,v(h)), role(v(e),patient,v(l))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : le D2 (nom d'action à deux participants figures, 4.9) est relevé au sens littéral, bien que les deux figures soient co-patients et non en relation. Clé de la notation « HERO & LEANDER » refusée par le motif cle_nom (« & ») : écrit HERO et LEANDER. Rôle patient pour les deux (5.6)."
+}

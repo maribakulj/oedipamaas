@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G3(INDIAN BANYAN)",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u116.json",
+    "empreinte": "aa63675f5bc5d3c06d419724fca6a4a556dd6bf6125f58c3c997497e1c1bc323"
+  },
+  "fiches": {
+    "X": "paquets/u116/fiche_X.json",
+    "Y": "paquets/u116/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte individu",
+      "valeur_Y": "e1 sorte entite",
+      "valeur_premiere": "référent e1 de sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« trees: Indian banyan » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : la sorte suit le mot de l'espèce, individu au singulier (R-4 cite « arbres : avocatier »).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u116.json",
+  "regles_creees": []
+}

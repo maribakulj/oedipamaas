@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6fa71380",
+  "notation": "11H(SIMON)",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints",
+   "description": "la classe des saints, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'apôtre Simon le Zélote, dit aussi Simon le Cananéen",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SIMON",
+       "SIMON ZELOTES",
+       "SIMON THE CANAANITE"
+      ],
+      "marque": "difference",
+      "mots": "Simon Zelotes"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:apostle",
+      "marque": "difference",
+      "mots": "apostle"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book, saw, scroll",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(s), ['SIMON', 'SIMON ZELOTES', 'SIMON THE CANAANITE']), type(v(s), apostle)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Simon le Zélote, ou bien un autre personnage, Simon le Cananéen (une alternative entre deux figures)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Simon le Zélote (dit le Cananéen) » : un surnom de la même figure, sans « ou »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Simon Zelotes (St.) » : une seule figure"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "R-22 : « (or Simon the Canaanite) » est une variante du nom de la même figure (une clé), non un D1 ; l'autre langue le rend par un surnom sans « ou ». Clés : celle de la notation, le nom du libellé, la variante (5.3). « the apostle » : un type. Les attributs possibles sont facultatifs. Le parent (saints) n'est pas repris : contexte. Aucun élément n'est commun à toutes les sœurs : différence."
+}

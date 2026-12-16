@@ -1,0 +1,174 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "940705a5",
+  "notation": "71P34",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "le châtiment et la libération",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'action coordonnés, avec un complément commun « de Daniel »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Daniel's punishment and liberation »"
+    },
+    {
+     "source": "enfants",
+     "citation": "« Daniel est jeté dans la fosse aux lions… » (châtiment seul) et « Daniel est libéré… » (libération seule)",
+     "notation": "71P341"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "le châtiment et la libération de Daniel : Daniel dans la fosse aux lions ~ le roi Darius",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie",
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » puis un « ~ », dans cet ordre"
+    },
+    {
+     "source": "parent",
+     "citation": "« Daniel et le roi Darius (Daniel 6) »",
+     "notation": "71P3"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71P3",
+   "mots": "(Daniel 6)",
+   "description": "le renvoi au livre de Daniel du parent ; non redit"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le châtiment ou la libération de Daniel : Daniel dans la fosse aux lions, traité sous l'aspect du roi Darius",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'image et le roi Darius"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Daniel",
+      "sorte": "individu",
+      "nom": [
+       "DANIEL"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "châtiment et la libération",
+      "predicat": {
+       "union": [
+        "lex:châtiment",
+        "lex:libération"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de Daniel",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "fosse aux lions",
+      "sorte": "individu",
+      "type": "lex:fosse_aux_lions"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "dans",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Darius",
+      "sorte": "individu",
+      "nom": [
+       "DARIUS"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "roi",
+      "porte_sur": "e6",
+      "type": "lex:roi"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« : » = catégorie (nom de scène + description) ; « ~ » = aspect ; l'ordre des marques est « : » puis « ~ ». Énumération confirmée par les enfants (châtiment seul, libération seule). « fosse aux lions » en un type (mots-clés). Daniel et Darius sont dans le parent : non distinctifs ; le « ~ » n'est pas dans toutes les sœurs."
+}

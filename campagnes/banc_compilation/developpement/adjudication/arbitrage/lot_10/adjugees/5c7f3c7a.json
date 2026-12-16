@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5c7f3c7a",
+  "notation": "46C131614",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "46C13161",
+   "mots": "saddle and bridle (saddlery)",
+   "description": "la sellerie : selle et bride"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une selle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:saddle",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "saddle"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x),saddle)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication : aucun déclencheur. Le parent, une coordination dont les enfants reprennent les pièces une à une, n'implique pas la selle (R-32) : différence."
+}

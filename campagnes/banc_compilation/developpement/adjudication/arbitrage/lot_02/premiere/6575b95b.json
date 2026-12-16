@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "6575b95b", "notation": "73F25214", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Andrew chases seven dog-shaped demons",
+      "indices": [{"source": "libelle", "citation": "« chases » : un verbe dont deux participants sont des figures (André, les démons) (D2)"}],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["numeral"],
+      "etendue": "seven dog-shaped demons",
+      "precisions": {"numeral": ["cardinalite_figuree"]},
+      "indices": [
+        {"source": "libelle", "citation": "« seven » sans article défini : un nombre de démons, non le nom d'un ensemble connu (4.6)"},
+        {"source": "autre_langue", "citation": "« sept démons, qui avaient pris la forme de chiens »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "73F2521", "mots": "healings", "description": "la rubrique des guérisons d'André, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite d'André sous l'aspect de l'épisode où il chasse de Nicée sept démons en forme de chiens",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "ANDREW", "marque": "non_distinctif", "mots": "Andrew"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:chase_away", "marque": "difference", "mots": "chases"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Andrew chases"},
+          {"id": "e4", "nature": "referent", "sorte": "collection", "type": "lex:demon", "marque": "difference", "mots": "demons"},
+          {"id": "e5", "nature": "nombre", "porte_sur": "e4", "valeur": 7, "marque": "difference", "mots": "seven"},
+          {"id": "e6", "nature": "propriete", "porte_sur": "e4", "propriete": "lex:dog_shaped", "marque": "difference", "mots": "dog-shaped"},
+          {"id": "e7", "nature": "role", "evenement": "e2", "role": "patient", "participant": "e4", "marque": "difference", "mots": "chases seven dog-shaped demons"},
+          {"id": "e8", "nature": "distincts", "entre": ["e1", "e4"], "marque": "difference", "mots": "chases"},
+          {"id": "e9", "nature": "referent", "sorte": "individu", "nom": "NICEA", "marque": "difference", "mots": "Nicea"},
+          {"id": "e10", "nature": "relation", "de": "e4", "relation": "lex:from", "vers": "e9", "marque": "difference", "mots": "from"},
+          {"id": "e11", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3", "e4", "e5", "e6", "e7", "e8", "e9", "e10"], "marque": "difference", "mots": "Andrew chases seven dog-shaped demons away from Nicea"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e11"], "limite": "L1", "description": "le libellé désigne l'épisode : un lien « au sujet de » entre l'image, André, et l'expulsion des démons"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la scène de l'expulsion : André chassant de Nicée sept démons en forme de chien, figurés",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {"source": "enfants", "notation": "73F252141", "citation": "« a young man, killed by the demons, is restored to life by Andrew » relève de la notation sans montrer l'expulsion : la scène serait plus étroite que la notation"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D2 (André, les démons) et D12 en cardinalité figurée (sept, sans article : pas un ensemble connu). « chases … away » : une locution verbale (lex:chase_away) ; « from Nicea » : relation des démons, figure déplacée, vers le lieu (R-3). L'enfant 73F252141 (résurrection d'un jeune homme) relève de la notation sans l'expulsion : la scène est trop étroite (8.2). Rubrique d'épisode : theme, sujet André (que l'enfant garde), le reste en aspect, L1 (critère à moi). André est dans le parent."
+}

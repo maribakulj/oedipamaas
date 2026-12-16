@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "26c7a46d",
+  "notation": "31AA3332",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA333",
+   "mots": "notions olfactives",
+   "description": "les notions olfactives, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des porteurs d'odeurs, sous la forme d'une figure féminine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:porteur",
+      "marque": "difference",
+      "mots": "porteurs"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:odeur",
+      "marque": "difference",
+      "mots": "odeurs"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:figure",
+      "marque": "non_distinctif",
+      "mots": "figure"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin",
+      "marque": "non_distinctif",
+      "mots": "féminine"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(p), porteur), type(v(o), odeur), relation(v(p), de, v(o)), type(v(p), figure), propriete(v(p), 'féminin')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des porteurs d'odeurs, et une figure féminine distincte d'eux",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« notions olfactives - AA - figure féminine » : le parent qualifié fait de la notion elle-même la figure féminine (4.10)",
+     "notation": "31AA333"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sources d'odeurs - AA - figure féminine » : le même gabarit",
+     "notation": "31AA3331"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées sans construction pour « - AA - ». La feuille ne donne qu'un parent, le parent qualifié (cas E-6) : la base n'a pas de parent dans la feuille, et « porteurs d'odeurs » n'est ni dans le parent ni dans toutes les sœurs : différence. La qualification se rattache au référent de la base (4.10). « d'odeurs » : de + chose, une relation."
+}

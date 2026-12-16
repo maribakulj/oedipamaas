@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2360d434",
+  "notation": "53A22",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Stabilité, Fermeté",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Stability, Firmness » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« stabilité » et « fermeté » : les deux termes, la règle 2 du 3.2 ne s'applique pas"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après les noms cités (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "53A2",
+   "mots": "Persévérance, Résolution, Détermination",
+   "description": "la classe de la persévérance"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure de la Stabilité ou de la Fermeté, que Ripa nomme 'Fermezza', 'Stabilimento' ou 'Stabilità'",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FERMEZZA",
+       "STABILIMENTO",
+       "STABILITA"
+      ],
+      "marque": "difference",
+      "mots": "'Fermezza', 'Stabilimento', 'Stabilità'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:stabilité",
+        "lex:fermeté"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Stabilité, Fermeté"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['FERMEZZA', 'STABILIMENTO', 'STABILITA']), ou([type(v(x), 'stabilité'), type(v(x), 'fermeté')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« Stabilité, Fermeté » : D1, énumération par la règle du 3.2 (Φ identique aux synonymes) ; des noms communs à majuscule, donc des types (5.3). Le « ; » sépare deux désignations d'une même figure : pas de D1 (R-21 ; les mots-clés donnent les deux désignations) ; les noms de Ripa entre guillemets sont des clés (5.3, R-15). Le renvoi « (Ripa) » est hors de Φ. Rien n'est dans le parent ni la sœur : différence."
+}

@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(JUBELLIUS TAUREA, T.)68",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u044.json",
+  "empreinte": "88672f2a8e36f8cdcc4552e50104d32dbdf51b21c11f7c16c1af577b2947a616"
+ },
+ "fiches": {
+  "X": "paquets/u044/fiche_X.json",
+  "Y": "paquets/u044/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« devant le tribunal » : relation lex:devant de l'événement porter vers le tribunal",
+   "valeur_Y": "« devant le tribunal » : rôle lieu de l'événement porter",
+   "valeur_premiere": "relation lex:devant de la figure (T. Jubellius Taurea) vers le tribunal",
+   "decision": "« devant le tribunal » : relation lex:devant de T. Jubellius Taurea vers le tribunal",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« porté devant le tribunal de Fulvius Flaccus, il tue » : la figure est dite (« il », T. Jubellius Taurea)"
+    }
+   ],
+   "motif": "R-3 : le lieu d'une position ou le but d'un déplacement s'écrit par une relation lex:<préposition> de la figure vers le lieu ; de l'événement seulement si le libellé ne dit pas la figure ; jamais par le rôle lieu. La figure est dite : X part à tort de l'événement, Y emploie le rôle lieu.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u044.json",
+ "regles_creees": []
+}

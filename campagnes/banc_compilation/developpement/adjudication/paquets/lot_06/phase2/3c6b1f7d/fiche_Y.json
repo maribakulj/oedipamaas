@@ -1,0 +1,96 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3c6b1f7d",
+  "notation": "92K11",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Achéloüs; 'Acheloo'",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Acheloo » et « Achéloüs » : les deux termes sont des mots-clés séparés (3.2 : pas de synonymes)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Achelous; 'Acheloo' » : les deux termes aussi"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de la même figure, probablement ; aucune source du 3.2 ne l'établit"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité (4.? / 3.10)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Ripa »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92K1",
+   "mots": "dieux des fleuves",
+   "description": "le personnage est un dieu-fleuve ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Achéloüs, ou la figure que Ripa nomme « Acheloo »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ACHELOUS",
+       "ACHELOO"
+      ],
+      "marque": "difference",
+      "mots": "Achéloüs; 'Acheloo'"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x1), ['ACHELOUS', 'ACHELOO'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« ; » entre deux noms : D1, énumération par le départage 3.2 (les mots-clés gardent les deux termes). Φ : un référent dont le nom a deux clés (alias), ce qui dit la disjonction des deux noms. Doute : le guide ne dit pas comment écrire deux noms coordonnés par « ; ». « (histoire d') » : gabarit, ni élément ni construction. Le renvoi (Ripa) est hors de Φ."
+}

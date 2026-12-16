@@ -1,0 +1,243 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "469b7b8e",
+  "notation": "11I62(ISH-BOSHETH)5",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Ish-bosheth (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11I62(ISH-BOSHETH)5 : nom entre parenthèses puis suffixe 5"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Ish-bosheth (not in biblical context) - … of male persons from the Old Testament » : le même gabarit",
+     "notation": "11I62(ISH-BOSHETH)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Ish-bosheth (not in biblical context) » : la même marque",
+     "notation": "11I62(ISH-BOSHETH)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "legendary/historical",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs de même niveau, lu comme « ou »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« légendaires/historiques » : la même barre oblique"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« et/ou » possible : la barre ne dit pas si les deux sont exigés ; lue comme une alternative"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ish-bosheth, personne masculine de l'Ancien Testament, hors contexte biblique : une adjonction légendaire ou historique à sa vie (rubrique)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "ISH-BOSHETH"
+      ],
+      "mots": "Ish-bosheth"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "persons"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "nom": [
+       "OLD TESTAMENT"
+      ],
+      "mots": "Old Testament"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e4",
+      "mots": "from the Old Testament"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:context",
+      "mots": "context"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e6",
+      "propriete": "lex:biblical",
+      "mots": "biblical"
+     },
+     {
+      "id": "e8",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "portee": [
+       "e6",
+       "e7"
+      ],
+      "description": "le contexte biblique : Ish-bosheth est figuré hors de ce contexte",
+      "mots": "not in biblical context"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:addition",
+      "mots": "addition"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e9",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      },
+      "mots": "legendary/historical"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:life_story",
+      "mots": "life-story"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:to",
+      "vers": "e11",
+      "mots": "to"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e9",
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "mots": "life-story"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L4"
+     },
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D10 (même exclusion que le parent : non distinctive), D1. « addition to life-story » : mots de rubrique, donc `theme` (4.9) ; le générique « male persons from the Old Testament » reprend Ish-bosheth (un référent). Il est marqué différence car les sœurs 1 et 2 ne le contiennent pas (§ 6 strict). Doute : « / » lu comme « ou »."
+}

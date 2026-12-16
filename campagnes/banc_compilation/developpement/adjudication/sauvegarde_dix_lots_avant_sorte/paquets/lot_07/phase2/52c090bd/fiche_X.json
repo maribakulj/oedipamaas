@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52c090bd",
+  "notation": "95B(HERO & LEANDER)1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Hero and Leander - early life, prime youth",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 95B(HERO & LEANDER)1 : nom entre parenthèses puis suffixe 1"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander »",
+     "notation": "95B(HERO & LEANDER)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Hero and Leander",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« (story of) Hero and Leander » : le parent est une histoire (3.3)",
+     "notation": "95B(HERO & LEANDER)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Hero and Leander - early life, prime youth",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action dont deux figures nommées sont les participants (gabarit 4.9)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "aucune relation entre eux : deux patients d'un même état"
+    }
+   ]
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, prime youth",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« première période de la vie, petite enfance » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« child », « youth » : aucun des deux termes tel quel (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Héro et Léandre, deux figures distinctes, dans leur première période de vie ou leur jeunesse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HERO",
+      "mots": "Hero"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "LEANDER",
+      "mots": "Leander"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:early_life",
+        "lex:prime_youth"
+       ]
+      },
+      "mots": "early life, prime youth"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "early life, prime youth"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "early life, prime youth"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(h),['HERO']), nom(v(l),['LEANDER']), distincts(v(h),v(l)), ou([evenement(v(e),early_life), evenement(v(e),prime_youth)]), role(v(e),patient,v(h)), role(v(e),patient,v(l))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même doute que 95B(HERO & LEANDER)6 : le D2 est relevé au sens littéral (2.1). Clé « HERO & LEANDER » refusée par cle_nom (« & ») : HERO et LEANDER écrits séparément. « early life » et « prime youth » : termes de plusieurs mots dans une union (5.2). Le mot-clé « youth » n'est pas un terme tel quel : énumération."
+}

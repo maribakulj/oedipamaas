@@ -1,0 +1,11 @@
+{
+  "id": "67a93ab6",
+  "notation": "23R31",
+  "langue": "en",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

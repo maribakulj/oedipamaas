@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7a403d0c",
+  "notation": "11H(RAYMUND)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "the Dominican friar and founder of the Mercedarians",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« friar » et « founder » : deux qualités d'un seul individu, en apposition à « Raymund of Pennafort »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "founder of the Mercedarians",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » + un groupe de figures après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure est un saint ; le libellé ne le dit pas, le parent le fixe"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Raymond de Peñafort, frère dominicain et fondateur des Mercédaires",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Raymund",
+      "sorte": "individu",
+      "nom": "RAYMUND"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "friar and founder",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:friar",
+        "lex:founder"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "Dominican",
+      "porte_sur": "e1",
+      "propriete": "lex:dominican"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Mercedarians",
+      "sorte": "entite",
+      "type": "lex:mercedarian"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of the Mercedarians",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Pennafort",
+      "sorte": "individu",
+      "nom": "PENNAFORT"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of Pennafort",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: crucifix, key, lily",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['RAYMUND']), et([type(v(x), friar), type(v(x), founder)]), propriete(v(x), dominican), type(v(y), mercedarian), relation(v(x), of, v(y)), distincts(v(x), v(y)), nom(v(z), ['PENNAFORT']), relation(v(x), of, v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche Y. D1 d'épithètes coordonnées (conjonction de types) ; D4 « founder of the Mercedarians » (of + un groupe de personnes, après un nom qui n'est pas un nom d'action), avec distincts (3.7). « Mercedarians » en type : accord de X et Y (l'autre langue le rend par « l'ordre de … »), non rouvert. « of Pennafort » : origine. Attributs facultatifs."
+}

@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3860801",
+  "notation": "11H(IGNATIUS)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure nommée est un saint (gabarit du parent) ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ignace de Loyola, fondateur de l'Ordre jésuite",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "IGNATIUS",
+       "IGNATIUS OF LOYOLA"
+      ],
+      "mots": "Ignatius of Loyola",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "mots": "founder",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:order",
+      "mots": "Order",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": "lex:jesuit",
+      "mots": "Jesuit",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of",
+      "id": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book (with 'ad majorem Dei gloriam'), demon, dragon under feet, flames, flaming heart, globe, IHS monogram, skull (with crown), tears in eyes, torch",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['IGNATIUS', 'IGNATIUS OF LOYOLA']), type(v(e1), founder), type(v(e3), order), propriete(v(e3), jesuit), relation(v(e1), of, v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« the founder of the Jesuit Order » n'est pas un D5 (pas de « as ») : apposition au nom ; « of » + chose : relation lex:of, sans D4. « Ignatius of Loyola » : nom (clés IGNATIUS, puis le libellé). Attributs facultatifs, avec leurs « with » : hors de Φ, sans construction."
+}

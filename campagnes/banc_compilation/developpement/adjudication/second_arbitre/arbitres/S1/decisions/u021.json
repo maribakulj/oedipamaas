@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(PETRONILLA)82",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u021.json",
+    "empreinte": "111d3854ec564beec1c8f0d3d2f80e1d2eb88a832b6d7153318a50498373f7ff"
+  },
+  "fiches": {
+    "X": "paquets/u021/fiche_X.json",
+    "Y": "paquets/u021/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "type lex:saint et propriété lex:female",
+      "valeur_Y": "type lex:saint et propriété lex:female",
+      "valeur_premiere": "type lex:saint et propriété lex:female",
+      "decision": "« female saint » : un seul élément type lex:female_saint sur Pétronille ; pas de propriété lex:female",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« des reliques de la sainte » : « female saint » dit d'un seul mot"
+        }
+      ],
+      "motif": "5.2, texte explicite : hors d'une union, un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot (« sainte ») ; 4.9 : le générique qui reprend X est un type de plus, dans un élément type. L'accord, qui le décompose, contredit ce texte : rouvert (O-9). Ma lecture première décomposait aussi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première décomposait « female saint » ; le 5.2 en fait un seul type composé (l'autre langue dit « sainte »)."
+  },
+  "fiche_adjugee": "adjugees/u021.json",
+  "regles_creees": []
+}

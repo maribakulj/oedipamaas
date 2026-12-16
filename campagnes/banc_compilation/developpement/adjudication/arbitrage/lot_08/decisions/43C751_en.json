@@ -1,0 +1,81 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "43C751",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/0302ac2d.json",
+    "empreinte": "bfdf2d4ba5d26236b8646b825b8f5a97ecbcd5f3da2bba44bcc00e48d2e9b6d7"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/0302ac2d/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/0302ac2d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : e2, e3 (la relation 's hors de l'aspect)",
+      "valeur_Y": "aspect du theme : e2, e3, e4",
+      "valeur_premiere": "aspect : tous les éléments de « children's mischief »",
+      "decision": "la relation 's de « children's mischief » est dans l'aspect du theme",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ children's mischief » : le « 's » est dans la partie qui suit le « ~ »"
+        }
+      ],
+      "motif": "4.3 : l'aspect du theme est fait des éléments de Y. Hors de l'aspect, la relation de X serait conjointe et exigerait figurés des référents qui ne valent que dans l'aspect (5.12).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "lex:call_names, lex:hoot",
+      "valeur_Y": "lex:calling_names, lex:hooting",
+      "valeur_premiere": "lex:call_names, lex:hoot",
+      "decision": "lemmes à l'infinitif : lex:call_names, lex:hoot",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Même lecture ; les gérondifs se lemmatisent à l'infinitif.",
+      "regles": [
+        "R-16"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts e5 hors de l'aspect",
+      "valeur_Y": "distincts e5 hors de l'aspect",
+      "valeur_premiere": "pas de distincts (rôle agent, R-30)",
+      "decision": "le distincts entre « mischief » et « children » entre dans l'aspect",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ children's mischief » : le possessif qui fonde le distincts suit le « ~ »"
+        }
+      ],
+      "motif": "Accord rouvert (O-9) contre la lettre du 4.3 (aspect : les éléments de Y) et du 5.12 : un distincts conjoint entre deux référents qui ne valent que dans l'aspect les exige figurés.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « mischief » comme un événement à agent (R-30) et le marquage de l'aspect non distinctif. X et Y s'accordent sur un référent « mischief » relié par 's, et sur le marquage : accords non rouverts (O-9, O-10), R-30 étant née après l'annotation."
+  },
+  "fiche_adjugee": "adjugees/0302ac2d.json",
+  "regles_creees": []
+}

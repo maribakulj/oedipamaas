@@ -1,0 +1,96 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3e88ceea",
+    "notation": "71I232",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "71I23",
+      "mots": "Salomon et Joab : la mort de Joab",
+      "description": "Joab et sa mort, que le libellé ne présente pas comme figurés"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Salomon donne l'ordre d'abattre Joab",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SALOMON",
+            "marque": "non_distinctif",
+            "mots": "Salomon"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:ordonner",
+            "marque": "difference",
+            "mots": "ordonne"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Salomon ordonne"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:abattre_joab",
+            "marque": "difference",
+            "mots": "abattre Joab"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "d'abattre Joab"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(s), ['SALOMON']), evenement(v(e), ordonner), role(v(e), agent, v(s)), type(v(c), abattre_joab), role(v(e), theme, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Salomon donne un ordre à Joab, présent (deux figures)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« d'abattre Joab » : Joab est l'objet de l'infinitive, contenu de l'ordre, non le destinataire de l'ordre"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Joab tué par Benaya » : la mise à mort est une autre notation",
+          "notation": "71I234"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Un ordre est un discours rapporté (5.6) : l'événement de parole, son agent, et son contenu en concept, rôle theme, non figuré ; Joab n'est donc pas un participant de l'image, et il n'y a pas de D2. Salomon est dans le parent : non distinctif. Joab et sa mort, dans le parent, restent hors de Φ : contexte."
+}

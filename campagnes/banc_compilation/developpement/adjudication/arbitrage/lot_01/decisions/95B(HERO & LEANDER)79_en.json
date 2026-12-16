@@ -1,0 +1,87 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "95B(HERO & LEANDER)79",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/9f0a500b.json",
+  "empreinte": "22ded369de9de9b8ee2de978932b08b323128c4147c35f38cbfea8b6495f6c66"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/9f0a500b/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/9f0a500b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "D1 « veneration, honoured by » : variante_alternative (synonymes)",
+   "valeur_Y": "D1 « veneration, honoured by » : enumeration",
+   "valeur_premiere": "aucune construction (pas de D1)",
+   "decision": "aucune construction : la virgule ne fait pas de D1",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« veneration, honoured by » : un nom et un participe, deux termes qui ne sont pas de même nature"
+    }
+   ],
+   "motif": "Le D1 (2.1) demande une virgule entre des termes de même nature : deux noms, deux verbes, deux adjectifs. « veneration » est un nom, « honoured by » un participe : il n'y a pas de déclencheur, et une construction relevée sans déclencheur est une erreur (4.2 bis), quelle que soit sa fonction.",
+   "regles": []
+  },
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D2",
+   "valeur_Y": "c4 : D2 relation_personnages « Hero and Leander - veneration, honoured by »",
+   "valeur_premiere": "pas de D2",
+   "decision": "un D2 relation_personnages, étendue « Hero and Leander - veneration, honoured by »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Hero and Leander - veneration, honoured by » : un nom d'action dont les deux figures, lues par le tiret (4.9), sont participants"
+    }
+   ],
+   "motif": "Le D2 (2.1) : un nom d'action dont au moins deux participants sont des figures nommées ou reprises par le gabarit (4.9). Hero et Leander sont tous deux patients de « veneration » : X oublie le déclencheur.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un événement union (lex:veneration, lex:honoured_by), Hero et Leander patients",
+   "valeur_Y": "un événement union (lex:veneration, lex:honour), Hero et Leander patients",
+   "valeur_premiere": "deux événements en conjonction, lex:veneration et lex:honour, Hero et Leander patients de chacun",
+   "decision": "lecture première : les deux événements en conjonction (les variables peuvent se confondre)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« veneration, honoured by » : un nom et un participe, deux termes qui ne sont pas de même nature"
+    }
+   ],
+   "motif": "Sans D1, aucune union : Φ dit tout ce que dit le libellé (5.1), en conjonction. Les deux événements ne sont pas distincts : une seule scène de culte qui est aussi un honneur rendu suffit. « honoured by » est tronqué : on n'ajoute pas d'agent ; le lemme est le verbe, lex:honour (5.2).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait pas le D2 (nom d'action à deux figures reprises par le gabarit), que Y relève à bon droit."
+ },
+ "fiche_adjugee": "adjugees/9f0a500b.json",
+ "regles_creees": []
+}

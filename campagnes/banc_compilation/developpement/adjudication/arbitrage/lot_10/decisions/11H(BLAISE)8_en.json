@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(BLAISE)8",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/438efd64.json",
+  "empreinte": "edf61faaf8a71a2d3aea44ace2c86ecdf7e0626ad171e2c08724b3101940703e"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/438efd64/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/438efd64/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme de sujet Blaise, d'aspect « post-mortem occurrences »",
+   "valeur_Y": "un theme de sujet « occurrences », d'aspect Blaise, ses types et le lieu",
+   "valeur_premiere": "l'écriture de X",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« - post-mortem occurrences ~ male saint »"
+    }
+   ],
+   "motif": "« R ~ G », où G est le générique qui reprend X (« male saint ») : un seul theme, de sujet X (le générique en type sur X), d'aspect les éléments de R ; le 4.3 littéral ne s'applique pas (R-28). Même décision en da56f995.",
+   "regles": [
+    "R-28"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« occurrences » : sorte concept",
+   "valeur_Y": "sorte entite",
+   "valeur_premiere": "sorte concept",
+   "decision": "sorte concept (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« post-mortem occurrences ~ … »"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). La rubrique est l'aspect du theme : le libellé la marque comme non figurée, concept (R-25).",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/438efd64.json",
+ "regles_creees": []
+}

@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(SIMON)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u020.json",
+    "empreinte": "8546f9b276bd5a98a9c142e3636aa2b8116964ff8de76020e2d4f1e49b3d118f"
+  },
+  "fiches": {
+    "X": "paquets/u020/fiche_X.json",
+    "Y": "paquets/u020/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 D1 variante_alternative (alternative_explicite) sur « Simon Zelotes (or Simon the Canaanite) »",
+      "valeur_Y": "c1 D1 variante_alternative (alternative_explicite), même étendue",
+      "valeur_premiere": "pas de D1 : « (or Simon the Canaanite) » est une variante du nom (clé)",
+      "decision": "pas de D1 ; « Simon the Canaanite » est une clé du nom",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Simon Zelotes (or Simon the Canaanite) »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Simon le Zélote (dit le Cananéen) » : un surnom, sans « ou »"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme pour les deux fiches) : rouverte (O-9, O-14). R-22, née sur cette unité : un autre nom d'une même figure entre parenthèses, introduit par « or », est une variante du nom, une clé (5.3), non un D1, quand l'autre langue le rend sans « ou ».",
+      "regles": [
+        "R-22"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u020.json",
+  "regles_creees": []
+}

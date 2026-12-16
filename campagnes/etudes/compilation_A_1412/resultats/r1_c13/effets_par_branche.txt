@@ -1,0 +1,5 @@
+C10 compilee->partielle par type et langue: [classe-fr-4,gabarit-en-37,gabarit-fr-12,individu-en-1,individu-fr-3,recit-en-1,recit-fr-1,scene-en-58,scene-fr-101]
+C10 seule raison: [classe-fr-4,gabarit-en-37,gabarit-fr-12,individu-fr-2,recit-en-1,recit-fr-1,scene-en-58,scene-fr-101]
+C10 ajoutee a lignes deja non compilee: [classe-en-partielle-33,classe-fr-partielle-47,gabarit-en-partielle-164,gabarit-fr-partielle-20,genre-en-partielle-4,genre-fr-partielle-6,scene-en-partielle-24,scene-fr-partielle-10]
+flips: jumeau: [partielle-[coordination_non_resolue]-10,partielle-[non_couvert]-4,partielle-[possessif_non_lie]-5]
+C11 par type: [individu-en-13,individu-fr-11,recit-en-2,recit-fr-4]

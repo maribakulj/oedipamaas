@@ -1,0 +1,150 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f9545584",
+  "notation": "11H(ATHANASIUS)83",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Athanase le Grand, évêque d'Alexandrie; attributs possibles : livre, des hérétiques foulés aux pieds, rouleau - actions posthumes, apparitions du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ATHANASIUS)83 : un nom entre parenthèses suivi du suffixe 83"
+    },
+    {
+     "source": "parent",
+     "citation": "« Athanase le Grand, évêque d'Alexandrie; … - événements ayant lieu après la mort ~ saint » : repris en tête",
+     "notation": "11H(ATHANASIUS)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "actions posthumes, apparitions",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« apparition » : un seul des deux termes, au lemme (3.2, source 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« posthumous deeds, appearances » : deux termes pour deux"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les actions posthumes ou les apparitions d'Athanase, évêque d'Alexandrie, saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ATHANASIUS",
+       "ATHANASE"
+      ],
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Athanase le Grand"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:évêque",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "évêque"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ALEXANDRIE",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "Alexandrie"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "d'"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:action_posthume",
+        "lex:apparition"
+       ]
+      },
+      "id": "e6",
+      "marque": "difference",
+      "mots": "actions posthumes, apparitions"
+     },
+     {
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "apparitions du saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : livre, des hérétiques foulés aux pieds, rouleau",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['ATHANASIUS','ATHANASE']), type(v(x),'évêque'), nom(v(a),['ALEXANDRIE']), relation(v(x),de,v(a)), type(v(x),saint), ou([et([evenement(v(e),action_posthume), role(v(e),agent,v(x))]), et([evenement(v(e),apparition), role(v(e),agent,v(x))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D1 (synonymes par les mots-clés, « apparition »). Dans l'union, « actions posthumes » est un seul type composé (5.2). « du saint » = générique d'Athanase : un référent. « le Grand » est un surnom : pas de clé. Les attributs sont facultatifs."
+}

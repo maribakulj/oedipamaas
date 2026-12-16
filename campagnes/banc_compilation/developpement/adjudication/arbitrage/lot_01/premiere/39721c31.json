@@ -1,0 +1,176 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "39721c31",
+    "notation": "83(OVID, Metamorphoses III:165-205)",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Actaeon sees Diana",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « sees », et deux figures, Actéon et Diane"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "sees Diana naked and is turned into a stag",
+      "description": "coordination de deux groupes verbaux qui ont le même sujet : les deux événements sont dits, en conjonction",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« and » coordonne deux groupes verbaux du même sujet"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Actéon voit Diane nue, et il est changé en cerf",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ACTAEON",
+            "marque": "difference",
+            "mots": "Actaeon"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "DIANA",
+            "marque": "difference",
+            "mots": "Diana"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "sees"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:see",
+            "marque": "difference",
+            "mots": "sees"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Actaeon sees"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "sees Diana"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:naked",
+            "marque": "difference",
+            "mots": "naked"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "predicat": "lex:turn",
+            "marque": "difference",
+            "mots": "turned"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e8",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "is turned"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:stag",
+            "marque": "difference",
+            "mots": "stag"
+          },
+          {
+            "id": "e11",
+            "nature": "autre",
+            "description": "résultat de la transformation : Actéon devient un cerf",
+            "porte_sur": [
+              "e8",
+              "e10"
+            ],
+            "marque": "difference",
+            "mots": "into"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e11"
+            ],
+            "limite": "L5",
+            "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Actéon, nu, voit Diane",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Actéon voit Diane nue » : l'adjectif s'accorde avec Diane"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« into » après « turned » : le résultat d'une transformation, pas de D5 (2.1) ; un élément autre (5.6, L5), comme 97I. Actéon, que le libellé nomme, est le patient de la transformation. Le parent énumère des personnages (l'un ou l'autre) : il n'implique pas Actéon. La référence à Ovide est dans la notation : pas de source_texte."
+}

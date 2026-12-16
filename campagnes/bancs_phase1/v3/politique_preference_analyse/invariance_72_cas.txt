@@ -1,0 +1,5 @@
+cas : 72
+inverse : statuts et projections identiques 72/72 ; rejets 0 ; cas où le total d'hypothèses change 0 (en hausse 0)
+hache(1) : statuts et projections identiques 72/72 ; rejets 0 ; cas où le total d'hypothèses change 0 (en hausse 0)
+hache(2) : statuts et projections identiques 72/72 ; rejets 0 ; cas où le total d'hypothèses change 0 (en hausse 0)
+hache(3) : statuts et projections identiques 72/72 ; rejets 0 ; cas où le total d'hypothèses change 0 (en hausse 0)

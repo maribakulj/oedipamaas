@@ -1,0 +1,208 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "aaddae0a",
+  "notation": "94I84",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Ulysse et des rebelles d'Ithaque",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« suites de la mort des prétendants (Homère, Odyssée XXIV) » : le parent est un épisode d'un récit, avec renvoi au passage",
+     "notation": "94I8"
+    },
+    {
+     "source": "libelle",
+     "citation": "« d'Ulysse et des rebelles » : deux termes, chacun avec son déterminant"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« d'Ithaque » suit seulement le second terme (le « des » répété délimite les deux termes) : pas un complément commun"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "réconciliation d'Ulysse et des rebelles d'Ithaque",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « réconciliation » dont les participants sont deux figures, Ulysse et les rebelles"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94I8",
+   "mots": "suites de la mort des prétendants (Homère, Odyssée XXIV)",
+   "description": "l'épisode du récit d'Homère, que le libellé ne redit pas ; son renvoi n'est pas dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Minerve intervient, et Ulysse et les rebelles d'Ithaque se réconcilient",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Minerve",
+      "sorte": "individu",
+      "nom": "MINERVE"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "intervient",
+      "predicat": "lex:intervenir"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Minerve intervient",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "réconciliation",
+      "predicat": "lex:réconciliation"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ulysse",
+      "sorte": "individu",
+      "nom": "ULYSSE"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "rebelles",
+      "sorte": "entite",
+      "type": "lex:rebelle"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ithaque",
+      "sorte": "individu",
+      "nom": "ITHAQUE"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'Ithaque",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "d'Ulysse",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e5"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "des rebelles",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e6"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "et",
+      "entre": [
+       "e5",
+       "e6"
+      ]
+     },
+     {
+      "id": "e12",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "réconciliation",
+      "description": "réciprocité : Ulysse et les rebelles se réconcilient l'un avec l'autre",
+      "porte_sur": [
+       "e4",
+       "e5",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x), ['MINERVE']), evenement(v(e1), intervenir), role(v(e1), agent, v(x)), evenement(v(e2), 'réconciliation'), nom(v(y), ['ULYSSE']), type(v(z), rebelle), nom(v(w), ['ITHAQUE']), relation(v(z), de, v(w)), role(v(e2), agent, v(y)), role(v(e2), agent, v(z)), role(v(e2), patient, v(y)), role(v(e2), patient, v(z)), distincts(v(y), v(z))])",
+    "ajout": "chacun d'Ulysse et des rebelles est aussi patient de la réconciliation (réciprocité exprimée par agent et patient pour chacun)",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité de la réconciliation"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« d'Ithaque » porte sur Ulysse aussi (portée du complément sur les deux termes)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« d'Ulysse et des rebelles d'Ithaque » : le « des » répété ouvre un second terme, que « d'Ithaque » complète"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« ; » sépare une proposition verbale et un nom d'action : pas de même nature, donc pas de D1 (doute). D1 « et » : coordination_entites, désignation d'épisode (parent = récit avec renvoi). D2 sur la réconciliation (réciproque : deux agents + élément autre L5). Pas de D2 pour « Minerve intervient » (une figure)."
+}

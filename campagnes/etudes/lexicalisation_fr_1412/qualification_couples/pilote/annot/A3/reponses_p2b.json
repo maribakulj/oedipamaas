@@ -1,0 +1,67 @@
+[
+ {
+  "id": "7de19a57",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le code postal (ZIP code) ; la fermeture Éclair est un autre sens de « zip »."
+ },
+ {
+  "id": "dad4dca1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : le synset vise la vivacité d'esprit (intelligence), alors que « rapidité » traduit la vitesse ; sens proche mais non traduit. « Rapidité d'esprit » exige un complément."
+ },
+ {
+  "id": "6b279bee",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'occasion favorable (« avoir son jour »), non couvert par « jour » (durée, date, lumière du jour)."
+ },
+ {
+  "id": "089e0043",
+  "reponse": "oui",
+  "justification": "Calotte glaciaire : masse de glace recouvrant en permanence une zone, traduite par « ice cap »."
+ },
+ {
+  "id": "36c025d1",
+  "reponse": "oui",
+  "justification": "Doute : la glose précise (droit d'aînesse) est plus étroite, mais « patrimoine » désigne bien les biens hérités de la famille, traduits par « patrimony »."
+ },
+ {
+  "id": "3b0ee30c",
+  "reponse": "oui",
+  "justification": "La porte comme ouverture dans un mur pour entrer ou sortir : sens du mot français, traduit par « door »."
+ },
+ {
+  "id": "b6440c79",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le coup donné avec un fouet, non l'objet cravache ; sens lié mais distinct (ambiguïté : autre_sens ou sens_voisin)."
+ },
+ {
+  "id": "3a2d6998",
+  "reponse": "oui",
+  "justification": "Vaticinateur : celui qui prophétise, devin ; « vaticinator » (prophet, seer) le traduit. Mot rare mais connu."
+ },
+ {
+  "id": "7d46cc1a",
+  "reponse": "oui",
+  "justification": "Le chardonneret est un petit passereau européen (Carduelis carduelis), traduit par « goldfinch »."
+ },
+ {
+  "id": "fa9e1533",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la course d'une came (terme de mécanique), sans rapport avec le jet comme action de jeter."
+ },
+ {
+  "id": "9b90ada9",
+  "reponse": "oui",
+  "justification": "Pignouf : rustre, personne grossière et balourde ; « oaf » (lout, clod) le traduit. Doute : nuance de grossièreté, sans effet sur le sens."
+ },
+ {
+  "id": "6be59166",
+  "reponse": "oui",
+  "justification": "Antipathie : forte aversion pour quelqu'un ou quelque chose ; « repugnance » (intense aversion) peut désigner la même chose. Nuance d'intensité seulement."
+ }
+]

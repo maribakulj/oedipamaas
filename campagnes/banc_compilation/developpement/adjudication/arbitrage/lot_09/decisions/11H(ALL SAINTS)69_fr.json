@@ -1,0 +1,94 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(ALL SAINTS)69",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/3fef24e5.json",
+  "empreinte": "8966c2530f3534a3e99065e8902becfe03ddf836d47902d5a4309d2e962a309e"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/3fef24e5/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/3fef24e5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "D13 « etc. », précision autre, restitution",
+   "valeur_Y": "pas de construction pour « etc. »",
+   "valeur_premiere": "D13 « etc. », précision autre",
+   "decision": "D13 relevé sur « etc. »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« martyrs, confesseurs, ermites etc. » : « etc. » à la fin d'une liste"
+    }
+   ],
+   "motif": "R-23 : « etc. » à la fin d'une liste se traite comme « and others » (3.1) : un D13 sur « etc. », précision autre, avec une restitution. Y l'omet.",
+   "regles": [
+    "R-23"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« etc. » absent de Φ (union des trois termes seule)",
+   "valeur_Y": "« etc. » absent de Φ",
+   "valeur_premiere": "disjonction entre l'union des termes et un élément autre",
+   "decision": "disjonction entre l'union nommée et un élément autre « un autre du même genre »",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Tous Saints, tous les saints martyrs, confesseurs, ermites etc. … - martyre, souffrance, malheurs, mort du saint » : la liste ouverte est celle du groupe",
+     "notation": "11H(ALL SAINTS)6"
+    }
+   ],
+   "motif": "R-23 : dans Φ, « etc. » donne une disjonction entre ce que disent les termes nommés et un élément autre. Les deux fiches réduisent la liste aux trois termes, ce qui la ferme contre le libellé (5.1).",
+   "regles": [
+    "R-23"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« malmené » : événement lex:malmener, le corps patient",
+   "valeur_Y": "« malmené » : propriété lex:malmené du corps",
+   "valeur_premiere": "événement, le corps patient",
+   "decision": "un événement lex:malmener dont le corps est patient",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« maltreatment of corpse of male saint » : un nom d'action"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« maltraiter » : un verbe d'action"
+    }
+   ],
+   "motif": "5.6 : un participe n'est une propriété que s'il décrit un état de la figure ; l'autre langue dit une action (« maltreatment »), que le 5.6 écrit par un événement dont le complément est patient.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/3fef24e5.json",
+ "regles_creees": []
+}

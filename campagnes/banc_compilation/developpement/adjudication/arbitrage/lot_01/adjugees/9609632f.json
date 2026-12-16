@@ -1,0 +1,204 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9609632f",
+  "notation": "73F26121",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "ressuscite des morts et guérit des malades",
+   "description": "coordination de deux prédicats d'un même sujet : les deux événements sont exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux verbes coordonnés par « et », même sujet « Philippe »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "chaque terme porte un verbe et un complément : pas des groupes nominaux nus (3.1)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Philippe ressuscite des morts",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « ressuscite » avec deux figures : Philippe et les morts"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "guérit des malades",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « guérit » : le sujet Philippe est repris par la coordination ; les malades sont l'autre figure"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe ressuscite des morts et guérit des malades (les deux actions)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "PHILIPPE"
+      ],
+      "mots": "Philippe"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:ressusciter",
+      "mots": "ressuscite"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Philippe ressuscite"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:mort",
+      "mots": "morts"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "des morts"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:guérir",
+      "mots": "guérit"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "guérit"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:malade",
+      "mots": "malades"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "des malades"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "ressuscite des morts"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e8"
+      ],
+      "mots": "guérit des malades"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e8"
+      ],
+      "mots": "et"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['PHILIPPE']), evenement(v(ev2), ressusciter), role(v(ev2), agent, v(x1)), type(v(x4), mort), role(v(ev2), patient, v(x4)), evenement(v(ev6), 'guérir'), role(v(ev6), agent, v(x1)), type(v(x8), malade), role(v(ev6), patient, v(x8)), distincts(v(x1), v(x4)), distincts(v(x1), v(x8)), distincts(v(x4), v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'un ou l'autre des deux actes suffirait (énumération)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "chaque terme est un verbe avec son complément, non un groupe nominal nu ; « et » lie deux événements d'un même sujet"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Deux D2 (un par verbe) et un D1 « et » entre deux groupes verbaux (autre) : conjonction des deux actes. Philippe est dans le parent : non distinctif. Les morts et les malades sont deux groupes distincts (R-17)."
+}

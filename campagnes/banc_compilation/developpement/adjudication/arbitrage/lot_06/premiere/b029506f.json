@@ -1,0 +1,126 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b029506f",
+    "notation": "73F25211",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Andrew heals the blind Matthew",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« heals » : un verbe dont l'agent (André) et le patient (Matthieu) sont des figures"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "André guérit l'aveugle Matthieu (ou Matthias)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ANDREW",
+            "marque": "non_distinctif",
+            "mots": "Andrew"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:heal",
+            "marque": "non_distinctif",
+            "mots": "heals"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "non_distinctif",
+            "mots": "Andrew heals"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "MATTHEW",
+              "MATTHIAS"
+            ],
+            "marque": "difference",
+            "mots": "Matthew"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:blind",
+            "marque": "difference",
+            "mots": "blind"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "heals the blind Matthew"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "heals"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ANDREW']), evenement(v(e), heal), role(v(e), agent, v(a)), nom(v(m), ['MATTHEW', 'MATTHIAS']), propriete(v(m), blind), role(v(e), patient, v(m)), distincts(v(a), v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une alternative entre deux figures distinctes, Matthieu ou bien Matthias (D1 « or »)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "enfants",
+          "notation": "73F252117",
+          "citation": "« Andrew rescues Matthias from the cannibals », en français « André sauve Matthieu des cannibales » : les deux noms désignent la même figure"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Matthieu (ou Matthias) » : une variante entre parenthèses du même nom"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« (or Matthias) » est un autre nom de la même figure : des clés, non un D1 (R-22 ; l'enfant 73F252117 donne Matthias en anglais et Matthieu en français). Le parent « healings of Andrew » implique André et l'acte de guérir : non distinctifs. Les mots-clés séparent deux saints ; Φ par alias (5.3) couvre l'un ou l'autre nom."
+}

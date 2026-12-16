@@ -1,0 +1,27 @@
+{
+  "id": "634a20f8",
+  "notation": "11H(SIMON STOCK)81",
+  "langue": "en",
+  "annotateur": "Q",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "finding, transportation",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:finding, lex:transportation) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:finding",
+          "lex:transportation"
+        ],
+        "element": "e5"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (variante_alternative, lecture l1) : union de 2 termes (lex:finding, lex:transportation) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+}

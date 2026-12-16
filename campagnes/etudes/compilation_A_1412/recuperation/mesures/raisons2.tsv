@@ -1,0 +1,260 @@
+combi	partielle	aspect_non_lie_a_la_personne	en	5756
+combi	partielle	aspect_non_lie_a_la_personne	fr	5859
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant	en	41
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant	fr	35
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+metalangage	en	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+metalangage+non_lie	en	8
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+metalangage+non_lie	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+metalangage+non_lie+personne_heritee_non_liee	en	42
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+metalangage+non_lie+personne_heritee_non_liee	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_couvert	en	6
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_couvert	fr	3
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_couvert+non_lie	en	26
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_couvert+non_lie	fr	4
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_couvert+non_lie+personne_heritee_non_liee	en	4
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie	en	401
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie	fr	106
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+parenthese_non_lue	en	3
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+parenthese_non_lue	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	2
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+personne_heritee_non_liee	en	129
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+non_lie+personne_heritee_non_liee	fr	14
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+parenthese_non_lue	en	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+parenthese_non_lue	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+evenement_sans_participant+parenthese_non_lue+personne_heritee_non_liee	en	2
+combi	partielle	aspect_non_lie_a_la_personne+gerondif_reecrit	en	126
+combi	partielle	aspect_non_lie_a_la_personne+gerondif_reecrit+non_lie	en	6
+combi	partielle	aspect_non_lie_a_la_personne+gerondif_reecrit+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	1
+combi	partielle	aspect_non_lie_a_la_personne+gerondif_reecrit+non_lie+personne_heritee_non_liee	en	42
+combi	partielle	aspect_non_lie_a_la_personne+gerondif_reecrit+personne_heritee_non_liee	en	3
+combi	partielle	aspect_non_lie_a_la_personne+metalangage	en	213
+combi	partielle	aspect_non_lie_a_la_personne+metalangage	fr	232
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert	en	2
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert	fr	6
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert+non_lie	en	3
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert+non_lie	fr	9
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert+non_lie+personne_heritee_non_liee	fr	126
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_couvert+personne_heritee_non_liee	fr	161
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie	en	329
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie	fr	279
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+parenthese_non_lue	en	4
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+parenthese_non_lue	fr	4
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	1
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	3
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+personne_heritee_non_liee	en	172
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+non_lie+personne_heritee_non_liee	fr	8
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+parenthese_non_lue	fr	2
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+personne_heritee_non_liee	en	89
+combi	partielle	aspect_non_lie_a_la_personne+metalangage+personne_heritee_non_liee	fr	3
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert	en	101
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert	fr	51
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie	en	86
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie	fr	28
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+parenthese_non_lue	en	5
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+parenthese_non_lue	fr	5
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	1
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+personne_heritee_non_liee	en	147
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+non_lie+personne_heritee_non_liee	fr	90
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+parenthese_non_lue	en	2
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+parenthese_non_lue	fr	1
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+personne_heritee_non_liee	en	32
+combi	partielle	aspect_non_lie_a_la_personne+non_couvert+personne_heritee_non_liee	fr	11
+combi	partielle	aspect_non_lie_a_la_personne+non_lie	en	3504
+combi	partielle	aspect_non_lie_a_la_personne+non_lie	fr	4179
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+parenthese_non_lue	en	30
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+parenthese_non_lue	fr	77
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	29
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	53
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+personne_heritee_non_liee	en	596
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+personne_heritee_non_liee	fr	566
+combi	partielle	aspect_non_lie_a_la_personne+non_lie+pluralite	fr	3
+combi	partielle	aspect_non_lie_a_la_personne+parenthese_non_lue	en	76
+combi	partielle	aspect_non_lie_a_la_personne+parenthese_non_lue	fr	91
+combi	partielle	aspect_non_lie_a_la_personne+parenthese_non_lue+personne_heritee_non_liee	en	4
+combi	partielle	aspect_non_lie_a_la_personne+parenthese_non_lue+personne_heritee_non_liee	fr	28
+combi	partielle	aspect_non_lie_a_la_personne+personne_heritee_non_liee	en	138
+combi	partielle	aspect_non_lie_a_la_personne+personne_heritee_non_liee	fr	187
+combi	partielle	aspect_non_lie_a_la_personne+pluralite	en	3
+combi	partielle	aspect_non_lie_a_la_personne+pluralite	fr	1
+combi	partielle	aspect_non_lu	en	2
+combi	partielle	aspect_non_lu	fr	2
+combi	partielle	evenement_sans_participant	en	96
+combi	partielle	evenement_sans_participant	fr	80
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie	en	1
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie	fr	3
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie+personne_heritee_non_liee	en	1
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie+personne_heritee_non_liee	fr	1
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	evenement_sans_participant+metalangage+non_couvert+non_lie+pluralite	fr	1
+combi	partielle	evenement_sans_participant+metalangage+non_lie	en	10
+combi	partielle	evenement_sans_participant+metalangage+non_lie	fr	11
+combi	partielle	evenement_sans_participant+metalangage+non_lie+parenthese_non_lue	fr	3
+combi	partielle	evenement_sans_participant+metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	1
+combi	partielle	evenement_sans_participant+metalangage+non_lie+personne_heritee_non_liee	en	1
+combi	partielle	evenement_sans_participant+metalangage+non_lie+personne_heritee_non_liee	fr	3
+combi	partielle	evenement_sans_participant+metalangage+non_lie+pluralite	en	1
+combi	partielle	evenement_sans_participant+non_couvert	en	5
+combi	partielle	evenement_sans_participant+non_couvert	fr	8
+combi	partielle	evenement_sans_participant+non_couvert+non_lie	en	117
+combi	partielle	evenement_sans_participant+non_couvert+non_lie	fr	75
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+parenthese_non_lue	en	6
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+parenthese_non_lue	fr	11
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	6
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	2
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+personne_heritee_non_liee	en	65
+combi	partielle	evenement_sans_participant+non_couvert+non_lie+personne_heritee_non_liee	fr	45
+combi	partielle	evenement_sans_participant+non_couvert+parenthese_non_lue	en	1
+combi	partielle	evenement_sans_participant+non_couvert+parenthese_non_lue	fr	4
+combi	partielle	evenement_sans_participant+non_lie	en	685
+combi	partielle	evenement_sans_participant+non_lie	fr	695
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue	en	85
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue	fr	99
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	17
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	23
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue+personne_heritee_non_liee+pluralite	en	1
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue+pluralite	en	1
+combi	partielle	evenement_sans_participant+non_lie+parenthese_non_lue+pluralite	fr	1
+combi	partielle	evenement_sans_participant+non_lie+personne_heritee_non_liee	en	371
+combi	partielle	evenement_sans_participant+non_lie+personne_heritee_non_liee	fr	285
+combi	partielle	evenement_sans_participant+non_lie+personne_heritee_non_liee+pluralite	en	2
+combi	partielle	evenement_sans_participant+non_lie+personne_heritee_non_liee+pluralite	fr	2
+combi	partielle	evenement_sans_participant+non_lie+pluralite	en	2
+combi	partielle	evenement_sans_participant+non_lie+pluralite	fr	4
+combi	partielle	evenement_sans_participant+parenthese_non_lue	en	66
+combi	partielle	evenement_sans_participant+parenthese_non_lue	fr	88
+combi	partielle	evenement_sans_participant+parenthese_non_lue+personne_heritee_non_liee	fr	1
+combi	partielle	genre_du_gabarit_incompatible	en	381
+combi	partielle	genre_du_gabarit_incompatible	fr	293
+combi	partielle	genre_du_gabarit_incompatible+nom_sans_traduction	fr	67
+combi	partielle	gerondif_reecrit	en	2
+combi	partielle	gerondif_reecrit+non_couvert+non_lie+personne_heritee_non_liee	en	1
+combi	partielle	metalangage	en	151
+combi	partielle	metalangage	fr	166
+combi	partielle	metalangage+non_couvert	en	20
+combi	partielle	metalangage+non_couvert	fr	8
+combi	partielle	metalangage+non_couvert+non_lie	en	19
+combi	partielle	metalangage+non_couvert+non_lie	fr	12
+combi	partielle	metalangage+non_couvert+non_lie+parenthese_non_lue	en	1
+combi	partielle	metalangage+non_couvert+non_lie+parenthese_non_lue	fr	1
+combi	partielle	metalangage+non_couvert+non_lie+personne_heritee_non_liee	en	2
+combi	partielle	metalangage+non_couvert+non_lie+personne_heritee_non_liee+pluralite	en	1
+combi	partielle	metalangage+non_couvert+non_lie+pluralite	fr	1
+combi	partielle	metalangage+non_couvert+parenthese_non_lue	en	2
+combi	partielle	metalangage+non_couvert+personne_heritee_non_liee	en	1
+combi	partielle	metalangage+non_couvert+personne_heritee_non_liee	fr	27
+combi	partielle	metalangage+non_couvert+pluralite	en	1
+combi	partielle	metalangage+non_couvert+pluralite	fr	1
+combi	partielle	metalangage+non_lie	en	51
+combi	partielle	metalangage+non_lie	fr	68
+combi	partielle	metalangage+non_lie+parenthese_non_lue	en	3
+combi	partielle	metalangage+non_lie+parenthese_non_lue	fr	8
+combi	partielle	metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	1
+combi	partielle	metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	2
+combi	partielle	metalangage+non_lie+parenthese_non_lue+personne_heritee_non_liee+pluralite	en	1
+combi	partielle	metalangage+non_lie+parenthese_non_lue+pluralite	en	1
+combi	partielle	metalangage+non_lie+personne_heritee_non_liee	en	12
+combi	partielle	metalangage+non_lie+personne_heritee_non_liee	fr	15
+combi	partielle	metalangage+non_lie+personne_heritee_non_liee+pluralite	en	4
+combi	partielle	metalangage+non_lie+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	metalangage+non_lie+pluralite	en	2
+combi	partielle	metalangage+parenthese_non_lue	en	12
+combi	partielle	metalangage+parenthese_non_lue	fr	13
+combi	partielle	metalangage+personne_heritee_non_liee	en	31
+combi	partielle	metalangage+personne_heritee_non_liee	fr	6
+combi	partielle	metalangage+personne_heritee_non_liee+pluralite	en	1
+combi	partielle	metalangage+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	metalangage+pluralite	en	10
+combi	partielle	metalangage+pluralite	fr	1
+combi	partielle	nom_sans_traduction	fr	1494
+combi	partielle	non_couvert	en	1037
+combi	partielle	non_couvert	fr	387
+combi	partielle	non_couvert+non_lie	en	402
+combi	partielle	non_couvert+non_lie	fr	199
+combi	partielle	non_couvert+non_lie+parenthese_non_lue	en	35
+combi	partielle	non_couvert+non_lie+parenthese_non_lue	fr	20
+combi	partielle	non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	en	15
+combi	partielle	non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	16
+combi	partielle	non_couvert+non_lie+parenthese_non_lue+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	non_couvert+non_lie+parenthese_non_lue+pluralite	fr	1
+combi	partielle	non_couvert+non_lie+personne_heritee_non_liee	en	223
+combi	partielle	non_couvert+non_lie+personne_heritee_non_liee	fr	123
+combi	partielle	non_couvert+non_lie+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	non_couvert+non_lie+pluralite	en	1
+combi	partielle	non_couvert+non_lie+pluralite	fr	2
+combi	partielle	non_couvert+parenthese_non_lue	en	95
+combi	partielle	non_couvert+parenthese_non_lue	fr	74
+combi	partielle	non_couvert+parenthese_non_lue+personne_heritee_non_liee	en	1
+combi	partielle	non_couvert+personne_heritee_non_liee	en	40
+combi	partielle	non_couvert+personne_heritee_non_liee	fr	13
+combi	partielle	non_couvert+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	non_lie	en	3143
+combi	partielle	non_lie	fr	3136
+combi	partielle	non_lie+parenthese_non_lue	en	364
+combi	partielle	non_lie+parenthese_non_lue	fr	351
+combi	partielle	non_lie+parenthese_non_lue+personne_heritee_non_liee	en	81
+combi	partielle	non_lie+parenthese_non_lue+personne_heritee_non_liee	fr	101
+combi	partielle	non_lie+parenthese_non_lue+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	non_lie+parenthese_non_lue+pluralite	en	1
+combi	partielle	non_lie+parenthese_non_lue+pluralite	fr	4
+combi	partielle	non_lie+personne_heritee_non_liee	en	1652
+combi	partielle	non_lie+personne_heritee_non_liee	fr	1311
+combi	partielle	non_lie+personne_heritee_non_liee+pluralite	en	2
+combi	partielle	non_lie+personne_heritee_non_liee+pluralite	fr	1
+combi	partielle	non_lie+pluralite	en	2
+combi	partielle	non_lie+pluralite	fr	10
+combi	partielle	parenthese_non_lue	en	1128
+combi	partielle	parenthese_non_lue	fr	1227
+combi	partielle	parenthese_non_lue+personne_heritee_non_liee	en	51
+combi	partielle	parenthese_non_lue+personne_heritee_non_liee	fr	43
+combi	partielle	parenthese_non_lue+pluralite	en	1
+combi	partielle	parenthese_non_lue+pluralite	fr	3
+combi	partielle	personne_heritee_non_liee	en	547
+combi	partielle	personne_heritee_non_liee	fr	542
+combi	partielle	pluralite	en	3
+combi	partielle	pluralite	fr	18
+seuletype	partielle	en	aspect_non_lie_a_la_personne	classe	795
+seuletype	partielle	en	aspect_non_lie_a_la_personne	individu	2097
+seuletype	partielle	en	aspect_non_lie_a_la_personne	recit	2412
+seuletype	partielle	en	aspect_non_lie_a_la_personne	scene	452
+seuletype	partielle	en	aspect_non_lu	classe	1
+seuletype	partielle	en	aspect_non_lu	scene	1
+seuletype	partielle	en	evenement_sans_participant	scene	96
+seuletype	partielle	en	genre_du_gabarit_incompatible	gabarit	381
+seuletype	partielle	en	gerondif_reecrit	classe	1
+seuletype	partielle	en	gerondif_reecrit	scene	1
+seuletype	partielle	en	metalangage	classe	111
+seuletype	partielle	en	metalangage	scene	40
+seuletype	partielle	en	non_couvert	classe	741
+seuletype	partielle	en	non_couvert	scene	296
+seuletype	partielle	en	non_lie	classe	622
+seuletype	partielle	en	non_lie	scene	2521
+seuletype	partielle	en	parenthese_non_lue	classe	777
+seuletype	partielle	en	parenthese_non_lue	scene	351
+seuletype	partielle	en	personne_heritee_non_liee	classe	248
+seuletype	partielle	en	personne_heritee_non_liee	scene	299
+seuletype	partielle	en	pluralite	classe	3
+seuletype	partielle	fr	aspect_non_lie_a_la_personne	classe	872
+seuletype	partielle	fr	aspect_non_lie_a_la_personne	individu	1677
+seuletype	partielle	fr	aspect_non_lie_a_la_personne	recit	2476
+seuletype	partielle	fr	aspect_non_lie_a_la_personne	scene	834
+seuletype	partielle	fr	aspect_non_lu	classe	2
+seuletype	partielle	fr	evenement_sans_participant	classe	22
+seuletype	partielle	fr	evenement_sans_participant	scene	58
+seuletype	partielle	fr	genre_du_gabarit_incompatible	gabarit	293
+seuletype	partielle	fr	metalangage	classe	118
+seuletype	partielle	fr	metalangage	scene	48
+seuletype	partielle	fr	nom_sans_traduction	gabarit	1494
+seuletype	partielle	fr	non_couvert	classe	292
+seuletype	partielle	fr	non_couvert	scene	95
+seuletype	partielle	fr	non_lie	classe	401
+seuletype	partielle	fr	non_lie	scene	2735
+seuletype	partielle	fr	parenthese_non_lue	classe	841
+seuletype	partielle	fr	parenthese_non_lue	scene	386
+seuletype	partielle	fr	personne_heritee_non_liee	classe	213
+seuletype	partielle	fr	personne_heritee_non_liee	scene	329
+seuletype	partielle	fr	pluralite	classe	6
+seuletype	partielle	fr	pluralite	scene	12
+compilee_avec_notes	en	69
+compilee_avec_notes	fr	0

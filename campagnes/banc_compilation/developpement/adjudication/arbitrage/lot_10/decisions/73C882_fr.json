@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73C882",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/9577164e.json",
+  "empreinte": "b10cf6400eda3f468e0ece5ee6c92b68164f97cee8a5c0fe7db4217467208ede"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/9577164e/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/9577164e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "ambiguite",
+   "valeur_X": "intrinseque : « avec » compagnon (D3) ou participant de « prier avec » (D2, co_agent) ; deux lectures",
+   "valeur_Y": "aucune : D3, compagnon",
+   "valeur_premiere": "aucune : D3, compagnon",
+   "decision": "aucune ambiguïté : D3, une lecture",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "l'anglais coordonne le Pharisien priant et le collecteur d'impôts repentant"
+    }
+   ],
+   "motif": "Une ambiguïté n'est intrinsèque que si aucune source ne tranche (§ 8). L'autre langue en est une : elle coordonne les deux figures et ne fait prier que le Pharisien. « avec » n'est donc pas régi par « priant » : compagnon (3.6), relation lex:avec, jamais un second agent (5.6). La fonction double de c1 et la lecture l2 de X tombent avec l'ambiguïté.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/9577164e.json",
+ "regles_creees": []
+}

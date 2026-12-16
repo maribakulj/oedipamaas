@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df714ec9",
+  "notation": "22E34",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other temperature scales",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "22E31 Fahrenheit, 22E32 Réaumur, 22E33 Celsius : trois échelles nommées ; celle-ci couvre les autres",
+     "notation": "22E31"
+    },
+    {
+     "source": "enfants",
+     "citation": "« other temperature scales (with NAME) »",
+     "notation": "22E34(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des échelles de température autres que Fahrenheit, Réaumur et Celsius",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:scale",
+      "marque": "non_distinctif",
+      "mots": "scales"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:temperature",
+      "marque": "non_distinctif",
+      "mots": "temperature"
+     },
+     {
+      "id": "e3",
+      "nature": "residu",
+      "classe": [
+       "e1",
+       "e2"
+      ],
+      "sauf": "les cas des sœurs 22E31, 22E32 et 22E33",
+      "marque": "difference",
+      "mots": "other"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "classe résiduelle : ce que ne couvrent pas les sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D11 « other temperature scales » : classe résiduelle (4.5). Les échelles sont dans le parent : non distinctives ; seul le résidu distingue. « temperature » écrit en propriété : choix non réglé pour un complément nominal."
+}

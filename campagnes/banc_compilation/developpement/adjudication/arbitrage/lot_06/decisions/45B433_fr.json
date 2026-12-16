@@ -1,0 +1,85 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "45B433",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/553e4dd1.json",
+    "empreinte": "bd0b526ee1f93275ad8a4278287dfb8f5df6d15572027f521fcdc53eda45201c"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/553e4dd1/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/553e4dd1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "deux D1 : c1 « décorations, médailles » (synonymes) et c2 « décorations, médailles et autres marques d'honneur militaire »",
+      "valeur_Y": "un D1 « décorations, médailles et autres marques d'honneur militaire »",
+      "valeur_premiere": "un D1 « décorations, médailles et autres marques d'honneur militaire »",
+      "decision": "un seul D1, d'étendue la liste entière",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« décorations, médailles et autres marques d'honneur militaire » : une seule liste de trois termes"
+        }
+      ],
+      "motif": "La virgule et « et » coordonnent les termes d'une même liste : le 2.2 donne au D1 l'étendue du premier terme au dernier, et un déclencheur donne une construction (2.1). Le D1 interne sur « décorations, médailles » découpe la liste et n'a pas d'union propre (R-F1 indéterminé).",
+      "regles": []
+    },
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "enumeration (X c2)",
+      "valeur_Y": "variante_alternative (synonymes) (Y c1)",
+      "valeur_premiere": "variante_alternative (synonymes)",
+      "decision": "variante_alternative, précision synonymes",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« medals and other marks of military honour » : deux termes pour trois"
+        }
+      ],
+      "motif": "Le Φ est la même union (3, préambule) : désaccord de forme (R-11). La règle de départage du 3.2 (point 1) donne synonymes, l'autre langue ayant moins de termes.",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 de sorte individu",
+      "valeur_Y": "référent e1 de sorte entite",
+      "valeur_premiere": "référent e1 de sorte entite",
+      "decision": "sorte entite (point de sorte)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« décorations, médailles et autres marques d'honneur militaire » : une seule liste de trois termes"
+        }
+      ],
+      "motif": "Point de sorte. Les termes sont au pluriel (« décorations, médailles et autres marques ») : le 5.13 donne entite pour un pluriel.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première lisait « autres » par rapport aux seuls termes coordonnés et n'écrivait pas d'élément residu (lecture représentable équivalente). Le 4.5 est explicite : la précision autres donne un residu « sauf » les cas des sœurs ; X et Y s'accordent sur ce residu et sur la non-représentabilité (L4). Question de principe tranchée par le texte du guide, sans règle nouvelle."
+  },
+  "fiche_adjugee": "adjugees/553e4dd1.json",
+  "regles_creees": []
+}

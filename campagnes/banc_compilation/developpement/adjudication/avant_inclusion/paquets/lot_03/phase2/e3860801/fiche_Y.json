@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3860801",
+  "notation": "11H(IGNATIUS)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le saint masculin du gabarit : le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ignace de Loyola, fondateur de la Compagnie de Jésus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "IGNATIUS",
+       "IGNATIUS OF LOYOLA"
+      ],
+      "mots": "Ignatius of Loyola"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "mots": "founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "JESUIT ORDER",
+      "mots": "Jesuit Order"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book (with 'ad majorem Dei gloriam'), demon, dragon under feet, flames, flaming heart, globe, IHS monogram, skull (with crown), tears in eyes, torch",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['IGNATIUS', 'IGNATIUS OF LOYOLA']), type(v(e1), founder), nom(v(e3), ['JESUIT ORDER']), relation(v(e1), of, v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucune construction : apposition « the founder of the Jesuit Order, Ignatius of Loyola » ; « of … Order » : relation lex:of. « the Jesuit Order » : nom de groupe (5.3 : capitales dans les deux langues, sans article indéfini) ; doute, l'anglais porte « the ». La liste d'attributs (« with », « or ») est facultative : hors Φ."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "fbf7c1f1",
+  "notation": "83(OVID, Metamorphoses XIII:123-381)",
+  "langue": "en",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

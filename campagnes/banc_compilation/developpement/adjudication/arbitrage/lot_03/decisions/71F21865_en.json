@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71F21865",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/a8c89819.json",
+  "empreinte": "6195a7045a3f7498ae2f787b14d1911a358608058bcf847b196d4293c9978193"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/a8c89819/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/a8c89819/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "propriété lex:in_ambush d'Abimélek",
+   "valeur_Y": "concept lex:ambush, relation lex:in",
+   "valeur_premiere": "événement lex:ambush, Abimélek agent",
+   "decision": "événement, Abimélek agent",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Abimélek avec une armée se met en embuscade devant Sichem » : un verbe dont Abimélek est le sujet"
+    }
+   ],
+   "motif": "5.6 : un nom d'action est un événement, son auteur l'agent ; l'autre langue fait de l'embuscade l'action d'Abimélek. Ce n'est ni un participe d'état (propriété), ni un lieu (relation).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/a8c89819.json",
+ "regles_creees": []
+}

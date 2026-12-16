@@ -1,0 +1,399 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "573b5ce4",
+    "notation": "11HH(MARY MAGDALENE)41",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "composition_scene"
+      ],
+      "etendue": "Mary Magdalene, Martha and Lazarus",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "trois noms propres d'individus coordonnés, suivis de compléments communs : « with other companions », « in a boat »"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Mary Magdalene, Martha and Lazarus land at Marseilles » : les trois ensemble",
+          "notation": "11HH(MARY MAGDALENE)411"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnage_objet"
+      ],
+      "etendue": "Mary Magdalene, Martha and Lazarus, with other companions",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« with », non régi par le verbe, entre les figures et leurs compagnons"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« companion »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Mary Magdalene, Martha and Lazarus, with other companions, are set",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe au passif dont trois figures sont les participants"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "without sails, oars or rudder",
+      "precisions": {
+        "exclusion": [
+          "negation"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« without » : des objets niés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "sails, oars or rudder",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« or » entre des noms de même niveau, sous la négation"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(MARY MAGDALENE)4",
+      "mots": "non-miraculous activities and events ~",
+      "description": "la rubrique des activités non miraculeuses, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Marie-Madeleine, Marthe et Lazare, avec d'autres compagnons, mis dans un bateau sans voiles, ni rames, ni gouvernail (l'expulsion de Judée)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MARY MAGDALENE",
+            "marque": "non_distinctif",
+            "mots": "Mary Magdalene"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MARTHA",
+            "marque": "difference",
+            "mots": "Martha"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "LAZARUS",
+            "marque": "difference",
+            "mots": "Lazarus"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:companion",
+            "marque": "difference",
+            "mots": "companions"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:with",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:with",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e3",
+            "relation": "lex:with",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e11",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "other"
+          },
+          {
+            "id": "e12",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "other"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "entre": [
+              "e3",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "other"
+          },
+          {
+            "id": "e14",
+            "nature": "evenement",
+            "predicat": "lex:set",
+            "marque": "difference",
+            "mots": "set"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "evenement": "e14",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "are set"
+          },
+          {
+            "id": "e16",
+            "nature": "role",
+            "evenement": "e14",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "are set"
+          },
+          {
+            "id": "e17",
+            "nature": "role",
+            "evenement": "e14",
+            "role": "patient",
+            "participant": "e3",
+            "marque": "difference",
+            "mots": "are set"
+          },
+          {
+            "id": "e18",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:boat",
+            "marque": "difference",
+            "mots": "boat"
+          },
+          {
+            "id": "e19",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e18",
+            "marque": "difference",
+            "mots": "in"
+          },
+          {
+            "id": "e20",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:in",
+            "vers": "e18",
+            "marque": "difference",
+            "mots": "in"
+          },
+          {
+            "id": "e21",
+            "nature": "relation",
+            "de": "e3",
+            "relation": "lex:in",
+            "vers": "e18",
+            "marque": "difference",
+            "mots": "in"
+          },
+          {
+            "id": "e22",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:sail",
+                "lex:oar",
+                "lex:rudder"
+              ]
+            },
+            "marque": "difference",
+            "mots": "sails, oars or rudder"
+          },
+          {
+            "id": "e23",
+            "nature": "relation",
+            "de": "e18",
+            "relation": "lex:with",
+            "vers": "e22",
+            "marque": "difference",
+            "mots": "without"
+          },
+          {
+            "id": "e24",
+            "nature": "exclusion",
+            "portee": [
+              "e22",
+              "e23"
+            ],
+            "description": "le bateau n'a ni voiles, ni rames, ni gouvernail",
+            "marque": "difference",
+            "mots": "without"
+          },
+          {
+            "id": "e25",
+            "nature": "evenement",
+            "predicat": "lex:expulsion",
+            "marque": "difference",
+            "mots": "expulsion"
+          },
+          {
+            "id": "e26",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JUDEA",
+            "marque": "difference",
+            "mots": "Judea"
+          },
+          {
+            "id": "e27",
+            "nature": "relation",
+            "de": "e25",
+            "relation": "lex:from",
+            "vers": "e26",
+            "marque": "difference",
+            "mots": "from"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e24"
+            ],
+            "limite": "L4",
+            "description": "« without » : une négation"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Marie-Madeleine, ou Marthe, ou Lazare (un seul suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "des noms propres d'individus distincts, sujets d'un même verbe au pluriel (« are set ») : pas des espèces d'un genre (3.1)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le D1 a un verbe commun et deux compléments communs (« with », « in ») : composition_scene (3.4), relations pour chaque terme ; le verbe fait un D2. « other » veut dire « d'autres » : pas de D11, distinction des compagnons (5.8). La glose « (expulsion from Judea) » nomme la scène : un événement sans rôle (comme un nom de scène, 4.3). Sous « without », l'union des objets niés. Seule Marie-Madeleine vient du parent et de la sœur unique."
+}

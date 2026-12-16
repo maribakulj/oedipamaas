@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "30a13c77",
+  "notation": "97O",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "d'objets, de plantes et de fleurs",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« objects, plants and flowers » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fleur », « plante » : deux termes séparés (3.2 ne donne pas de synonymes)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses dont les êtres transformés sont des objets, des plantes ou des fleurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses",
+      "predicat": "lex:métamorphose"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "objets, de plantes et de fleurs",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:objet",
+        "lex:plante",
+        "lex:fleur"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "métamorphoses d'objets",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), 'métamorphose'), ou([type(v(x1), objet), type(v(x1), plante), type(v(x1), fleur)]), role(v(e1), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération (aucune source de 3.2). Pas de D2 : objets, plantes, fleurs ne sont pas des figures. Le complément d'un nom d'action intransitif subit le changement : patient (5.6). Étendue du D1 : les trois termes avec leur « de » répété."
+}

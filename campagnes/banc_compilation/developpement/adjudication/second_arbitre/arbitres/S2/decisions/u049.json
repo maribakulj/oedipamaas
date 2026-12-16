@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94L4114",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u049.json",
+  "empreinte": "1423d3f3747924231bdcf4d3f53e24d3f6d0d7c2fa871e23e2e53cb5e05c7827"
+ },
+ "fiches": {
+  "X": "paquets/u049/fiche_X.json",
+  "Y": "paquets/u049/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« le héros » : un élément type lex:héros sur Hercule",
+   "valeur_Y": "« le héros » : Hercule, sans type",
+   "valeur_premiere": "« le héros » dans un contenu concept lex:immoler_le_héros, rôle theme de « vouloir » (R-41 étendu par l'autre langue), sans type sur Hercule",
+   "decision": "« le héros » : un élément type lex:héros sur le référent d'Hercule",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« où ils avaient voulu immoler le héros » : « le héros » reprend Hercule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« attempted to sacrifice him » : « him » est Hercule"
+    }
+   ],
+   "motif": "Le 5.13 : deux mentions d'une même figure font un seul référent avec plusieurs types, chaque type de plus étant un élément type. X et Y écrivent Hercule patient de l'immolation : « héros » y est un type de plus sur Hercule, et Y retire un mot du libellé (5.1).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sur le point posé (X et Y écrivent l'immolation comme un événement dont Hercule est patient), le 5.13 demande le type. La lecture première mettait « le héros » dans un contenu non figuré, par une extension de R-41 à « vouloir » que le journal ne dit pas."
+ },
+ "fiche_adjugee": "adjugees/u049.json",
+ "regles_creees": []
+}

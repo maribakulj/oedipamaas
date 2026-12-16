@@ -1,0 +1,169 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0c4e699b",
+  "notation": "71E133",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "l'alliance de Dieu avec Moïse",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « alliance » dont les participants sont deux figures, Dieu et Moïse ; « avec » régi par ce nom"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« alliance » peut se lire comme un nom de relation (D4 « de Dieu ») : je l'ai pris comme nom d'action (D2)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exode 24:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Exode 24 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'alliance entre Dieu et Moïse est confirmée par un sacrifice",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "DIEU"
+      ],
+      "marque": "difference",
+      "mots": "Dieu"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "MOISE"
+      ],
+      "marque": "difference",
+      "mots": "Moïse"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:alliance",
+      "marque": "difference",
+      "mots": "alliance"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "de Dieu"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "co_agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "avec Moïse"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:sacrifice",
+      "marque": "difference",
+      "mots": "sacrifice"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:confirmer",
+      "marque": "difference",
+      "mots": "confirmé"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "alliance"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "par un sacrifice"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x1), ['DIEU']), nom(v(x2), ['MOISE']), evenement(v(e3), alliance), role(v(e3), agent, v(x1)), role(v(e3), agent, v(x2)), type(v(x6), sacrifice), evenement(v(e7), confirmer), role(v(e7), patient, v(e3)), role(v(e7), agent, v(x6)), distincts(v(x1), v(x2))])",
+    "ajout": "Moïse agent de l'alliance, et non seulement co-agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "co_agent : le « avec » régi par le nom d'action « alliance »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute sur la nature de « alliance » (nom d'action D2, ou nom de relation D4) ; j'ai choisi D2, avec Moïse co_agent (3.5), donc plus forte (L5). L'événement « confirmer » a pour patient l'événement « alliance » : écriture limite (participant = événement). Le passif donne le sacrifice comme agent."
+}

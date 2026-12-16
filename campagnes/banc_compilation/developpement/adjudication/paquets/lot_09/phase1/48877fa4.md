@@ -1,0 +1,31 @@
+### 48877fa4 — 94L4114 (fr)
+
+- **Libellé (fr)** : Busiris, le roi d'Égypte, et ses serviteurs sont tués par Hercule sur l'autel où ils avaient voulu immoler le héros
+- **Libellé (en)** : King Busiris of Egypt and his servants are slain by Hercules on the altar where they had attempted to sacrifice him
+- **Parent(s)** :
+  - 94L411 — en : Hercules in combat with heroes, etc.: first series ; fr : Hercule en combat avec des héros, etc. : première série
+- **Sœurs** :
+  - 94L4111 — en : while fighting with Hercules the river-god Achelous changes himself into a bull, or a bull-headed man ; fr : Hercule combat Achéloüs, le dieu-fleuve, qui se change en taureau ou en homme à tête de taureau
+  - 94L4112 — en : the giant Alcyoneus is killed by Hercules with the stone the former had thrown to him ; fr : Hercule tue le géant Alcyonée d'une pierre que celui-ci lui avait lancée
+  - 94L4113 — en : the giant Antaeus is lifted in the air and crushed to death by Hercules ; fr : le géant Antée est maintenu en l'air et étouffé par Hercule
+  - 94L4115 — en : Cacus, the fire-breathing monster is killed in his cave by Hercules ; fr : Cacus, le monstre crachant du feu, est tué dans son antre par Hercule
+  - 94L4116 — en : Hercules' fight with the centaurs ; fr : combat d'Hercule et des centaures
+  - 94L4117 — en : Cercopes (monkey-like beings) are slung upside down on a pole and carried away by Hercules, because they had tried to steal his weapons ; fr : les Cercopes (des êtres simiesques) sont suspendus la tête en bas à une perche et emmenés par Hercule, en punition d'avoir voulu voler ses armes
+  - 94L4118 — en : Cycnus, the son of Mars, fights a chariot-combat with Hercules; Cycnus is assisted by Mars, Hercules by Iolaus and Minerva ; fr : Cycnus, fils de Mars, en combat de char avec Hercule; Cycnus est assisté par Mars, Hercule par Iolaüs et Minerve
+  - 94L4119 — en : Eryx challenges Hercules on his return from the Geryon labour, first to a boxing contest, then to a wrestling match, in which Eryx is killed ; fr : Eryx provoque Hercule, revenant de son exploit avec Géryon, d'abord à un combat de boxe, ensuite à un combat de lutte dans lequel Eryx est tué
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Busiris (King)
+  - Egypt
+  - altar
+  - human sacrifice
+  - killing
+  - king
+- **Mots-clés (fr)** :
+  - Busiris (roi)
+  - autel
+  - roi
+  - sacrifice humain
+  - tuer
+  - Égypte
+- **Notes** : non disponibles dans la base

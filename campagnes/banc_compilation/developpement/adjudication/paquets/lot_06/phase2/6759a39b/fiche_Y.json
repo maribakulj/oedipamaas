@@ -1,0 +1,102 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6759a39b",
+  "notation": "48AA98312",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "vrilles ~ ornement - AA - stylisé",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« vrilles ~ ornement » : le même « ~ »",
+     "notation": "48A98312"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« feuillage ~ ornement - AA - stylisé »",
+     "notation": "48AA98311"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des vrilles stylisées, traitées sous l'aspect de l'ornement",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:vrille",
+      "mots": "vrilles"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:stylisé",
+      "mots": "stylisé"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:ornement",
+      "mots": "ornement"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien « au sujet de » entre les vrilles et l'ornement"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux parents (4.10) : 48A98312 donne vrilles ~ ornement, 48AA9831 le « stylisé » : tout non distinctif (cas permis). Le « ~ » rend la lecture non représentable, même non distinctif (7.2)."
+}

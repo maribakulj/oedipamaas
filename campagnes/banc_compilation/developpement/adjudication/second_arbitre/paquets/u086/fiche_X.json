@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8393cca2",
+  "notation": "54EE1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "54EE",
+   "mots": "Reciprocal Action (opposing concepts)",
+   "description": "la catégorie des actions réciproques opposées"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'absence de coopération",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:non_co_operation",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Non co-operation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x),non_co_operation)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « Non » est le préfixe d'un nom (4.4), non une exclusion ; un seul type, les mots-clés donnent « non co-operation » entier. Le parent « Reciprocal Action (opposing concepts) » reste hors Φ."
+}

@@ -1,0 +1,104 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "459c9758",
+    "notation": "11H(JUDOC)",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints",
+      "description": "la figure est un saint : condition du parent « saints (avec NOM) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Josse (Judocus) de Ponthieu, à la fois ermite, pèlerin et prince breton (la couronne est un attribut possible, non exigé)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "JUDOC",
+              "JOSSE",
+              "JUDOCUS"
+            ],
+            "marque": "difference",
+            "mots": "Josse (Judocus)"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PONTHIEU",
+            "marque": "difference",
+            "mots": "Ponthieu"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:ermite",
+            "marque": "difference",
+            "mots": "ermite"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:pèlerin",
+            "marque": "difference",
+            "mots": "pèlerin"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:prince",
+            "marque": "difference",
+            "mots": "prince"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:breton",
+            "marque": "difference",
+            "mots": "breton"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "couronne en main ou aux pieds",
+          "marqueur": "attribut possible"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['JUDOC', 'JOSSE', 'JUDOCUS']), nom(v(p), ['PONTHIEU']), relation(v(x), de, v(p)), type(v(x), ermite), type(v(x), 'pèlerin'), type(v(x), prince), propriete(v(x), breton)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« ermite, pèlerin, prince breton » : une suite de titres d'une même figure séparés par des virgules, une chaîne d'appositions et non un D1 (R-15) ; trois éléments type. Relevé en D1 épithètes coordonnées (3.12), le Φ serait le même (une conjonction). « de Ponthieu » : origine, relation vers un lieu (5.3). La liste « attribut possible » est facultative, son « ou » ne fait pas de construction. Pas de D8."
+}

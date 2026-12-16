@@ -1,0 +1,55 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "cfc5ee14", "notation": "42B122", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnage_objet"],
+      "etendue": "mère avec sa (ses) fille(s)",
+      "indices": [
+        {"source": "libelle", "citation": "« avec », non régi par un verbe, entre une figure (« mère ») et la figure qui l'accompagne (« fille(s) ») : D3 (3.6)"},
+        {"source": "soeurs", "notation": "42B121", "citation": "« mère avec son (ses) fils (amour maternel) » : le même gabarit"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["possession_parente"],
+      "etendue": "sa (ses) fille(s)",
+      "indices": [
+        {"source": "libelle", "citation": "le possessif « sa (ses) » a pour antécédent « mère » ; « fille » est un nom de parenté"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une mère avec sa fille (ou ses filles), sous l'aspect de l'amour maternel",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:mère", "marque": "non_distinctif", "mots": "mère"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "type": "lex:fille", "marque": "difference", "mots": "fille(s)"},
+          {"id": "e3", "nature": "relation", "de": "e1", "relation": "lex:avec", "vers": "e2", "marque": "difference", "mots": "avec"},
+          {"id": "e4", "nature": "relation", "de": "e2", "relation": "lex:de", "vers": "e1", "marque": "difference", "mots": "sa (ses)"},
+          {"id": "e5", "nature": "distincts", "entre": ["e1", "e2"], "marque": "difference", "mots": "avec"},
+          {"id": "e6", "nature": "evenement", "predicat": "lex:amour", "marque": "non_distinctif", "mots": "amour"},
+          {"id": "e7", "nature": "propriete", "porte_sur": "e6", "propriete": "lex:maternel", "marque": "non_distinctif", "mots": "maternel"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(m), 'mère'), type(v(f), fille), relation(v(m), avec, v(f)), relation(v(f), de, v(m)), distincts(v(m), v(f)), evenement(v(a), amour), propriete(v(a), maternel)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D3 « mère avec sa (ses) fille(s) » (relation avec, distincts, la fille sans rôle) et D4 « sa (ses) fille(s) ». « (ses) », « (s) » : le nombre, sorte du singulier (R-8). « (amour maternel) » répète le parent 42B12 et toutes les sœurs : dans Φ, non distinctif (5.10), sans construction (glose entre parenthèses). Je l'écris comme le nom d'action amour, qualifié par maternel, sans le rattacher par un rôle à la mère, que le libellé ne dit pas ; le guide ne dit pas comment écrire une telle glose de rubrique (theme L1 possible)."
+}

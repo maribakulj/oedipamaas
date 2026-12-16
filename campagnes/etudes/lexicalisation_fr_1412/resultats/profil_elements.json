@@ -1,0 +1,80 @@
+{
+ "non|D seul": {
+  "elements": 49,
+  "nsyn_min(mediane,moyenne)": [
+   9,
+   10.08
+  ],
+  "part_nsyn_min>=2": 0.98,
+  "sn_min(mediane)": 4,
+  "part_sn_min==1": 0.122,
+  "traductions_distinctes(moyenne)": 1,
+  "sens_sources_distincts(moyenne)": 1.31,
+  "sens_de_l_entree_fr(mediane)": 11
+ },
+ "non|D et W": {
+  "elements": 17,
+  "nsyn_min(mediane,moyenne)": [
+   4,
+   6
+  ],
+  "part_nsyn_min>=2": 1.0,
+  "sn_min(mediane)": 3,
+  "part_sn_min==1": 0.059,
+  "traductions_distinctes(moyenne)": 1,
+  "sens_sources_distincts(moyenne)": 1.59,
+  "sens_de_l_entree_fr(mediane)": 12
+ },
+ "incertain|D seul": {
+  "elements": 11,
+  "nsyn_min(mediane,moyenne)": [
+   7,
+   7.64
+  ],
+  "part_nsyn_min>=2": 1.0,
+  "sn_min(mediane)": 2,
+  "part_sn_min==1": 0.091,
+  "traductions_distinctes(moyenne)": 1.09,
+  "sens_sources_distincts(moyenne)": 1.36,
+  "sens_de_l_entree_fr(mediane)": 18
+ },
+ "incertain|D et W": {
+  "elements": 6,
+  "nsyn_min(mediane,moyenne)": [
+   6.0,
+   6
+  ],
+  "part_nsyn_min>=2": 1.0,
+  "sn_min(mediane)": 4.0,
+  "part_sn_min==1": 0.0,
+  "traductions_distinctes(moyenne)": 1,
+  "sens_sources_distincts(moyenne)": 2.83,
+  "sens_de_l_entree_fr(mediane)": 15.0
+ },
+ "oui|D seul": {
+  "elements": 6,
+  "nsyn_min(mediane,moyenne)": [
+   5.0,
+   6.83
+  ],
+  "part_nsyn_min>=2": 0.833,
+  "sn_min(mediane)": 1.5,
+  "part_sn_min==1": 0.5,
+  "traductions_distinctes(moyenne)": 1,
+  "sens_sources_distincts(moyenne)": 1.33,
+  "sens_de_l_entree_fr(mediane)": 14.0
+ },
+ "oui|D et W": {
+  "elements": 30,
+  "nsyn_min(mediane,moyenne)": [
+   4.0,
+   6.17
+  ],
+  "part_nsyn_min>=2": 0.833,
+  "sn_min(mediane)": 2.0,
+  "part_sn_min==1": 0.367,
+  "traductions_distinctes(moyenne)": 1.1,
+  "sens_sources_distincts(moyenne)": 1.8,
+  "sens_de_l_entree_fr(mediane)": 8.0
+ }
+}

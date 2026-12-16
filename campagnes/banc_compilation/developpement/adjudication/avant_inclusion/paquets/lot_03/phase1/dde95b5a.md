@@ -1,0 +1,26 @@
+### dde95b5a — 11P32 (fr)
+
+- **Libellé (fr)** : structure ~ Églises orthodoxes d'Orient, de Grèce et de Russie
+- **Libellé (en)** : organizational aspects ~ Eastern, Greek and Russian orthodox churches
+- **Parent(s)** :
+  - 11P3 — en : organization, functionaries and dignitaries in churches and in related institutions ; fr : structure, dignitaires, religieux et autres préposés du culte des Églises et institutions apparentées
+- **Sœurs** :
+  - 11P31 — en : organization, functionaries and dignitaries in Roman Catholic church; clergy in general ; fr : structure, dignitaires, religieux et autres préposés du culte de l'Église catholique (apostolique et romaine); le clergé en général
+  - 11P33 — en : organizational aspects ~ episcopal Protestant churches, e.g. Anglicans ; fr : structure ~ Églises protestantes épiscopales, p.ex. l'Église anglicane
+  - 11P34 — en : organizational aspects ~ Protestant churches ; fr : structure ~ Églises protestantes
+  - 11P35 — en : organizational aspects ~ movements related with or derived from Protestant churches, e.g.: Christian Science, Mormons ; fr : structure ~ mouvements dérivés de l'Église protestante, p.ex. : Science Chrétienne, Mormons
+  - 11P36 — en : organizational aspects ~ para-ecclesiastical movements and organizations ; fr : structure ~ mouvements en marge de l'Église
+  - 11P37 — en : institution for ecclesiastical education and training, e.g. seminary ; fr : institutions pour l'éducation et la formation ecclésiastique, p.ex. le séminaire
+- **Enfants** :
+  - 11P321 — en : hierarchy of jurisdiction ~ Eastern, Greek and Russian orthodox churches ; fr : hiérarchie de juridiction ~ Églises orthodoxes d'Orient, de Grèce et de Russie
+  - 11P322 — en : major or sacred orders ~ Eastern, Greek and Russian orthodox churches ; fr : hiérarchie d'ordre ~ Églises orthodoxes d'Orient, de Grèce et de Russie
+  - 11P325 — en : monastic orders, monastic life ~ Eastern, Greek and Russian orthodox churches ; fr : ordres monastiques, vie monacale ~ Églises orthodoxes d'Orient, de Grèce et de Russie
+- **Mots-clés (en)** :
+  - Greek Orthodox Church
+  - Orthodox Church
+  - Russian Orthodox Church
+- **Mots-clés (fr)** :
+  - Église orthodoxe
+  - Église orthodoxe grecque
+  - Église orthodoxe russe
+- **Notes** : non disponibles dans la base

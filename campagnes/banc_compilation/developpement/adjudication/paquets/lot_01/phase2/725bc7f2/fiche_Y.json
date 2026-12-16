@@ -1,0 +1,175 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "725bc7f2",
+  "notation": "98B(JASON)1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Jason, tyrant of Pherae - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(JASON)1"
+    },
+    {
+     "source": "parent",
+     "notation": "98B(JASON)",
+     "citation": "« (story of) Jason, tyrant of Pherae »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes pour trois"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » : deux des termes : pas un seul"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jason, tyran de Phères, personnage de l'histoire classique, traité sous l'aspect de la première période de la vie, de l'enfance, de l'éducation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jason",
+      "sorte": "individu",
+      "nom": "JASON"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "tyrant",
+      "porte_sur": "e1",
+      "type": "lex:tyrant"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Pherae",
+      "sorte": "individu",
+      "nom": "PHERAE"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "person",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "history",
+      "sorte": "concept",
+      "type": "lex:history"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "classical",
+      "porte_sur": "e6",
+      "propriete": "lex:classical"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e6"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      }
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e9"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même lecture que 98B(TULLUS HOSTILIUS)1 pour les aspects (mot de rubrique « life », thème, L1 : doute noté). Le générique « person from classical history » est une différence ici, car la sœur 98B(JASON)6 ne le reprend pas. « of Pherae » : origine, relation vers un lieu (3.7), pas de D4."
+}

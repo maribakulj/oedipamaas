@@ -1,0 +1,269 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6575b95b",
+  "notation": "73F25214",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Andrew chases seven dog-shaped demons",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe, « chases », et deux figures : Andrew et les démons"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven dog-shaped demons",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« sept démons, qui avaient pris la forme de chiens » : le nombre fait partie du récit"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« demon » au singulier : ne dit pas si le nombre est figuré"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "enfants",
+     "citation": "« the demons » (73F252141) : reprise sans nombre, qui ne tranche pas",
+     "notation": "73F252141"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F2521",
+   "mots": "healings of Andrew",
+   "description": "les guérisons d'André ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "André chasse de Nicée exactement sept démons en forme de chiens (le nombre est figuré)",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:demon",
+      "marque": "difference",
+      "mots": "demons"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:dog_shaped",
+      "marque": "difference",
+      "mots": "dog-shaped"
+     },
+     {
+      "id": "e4",
+      "nature": "nombre",
+      "porte_sur": "e2",
+      "valeur": 7,
+      "marque": "difference",
+      "mots": "seven"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NICEA",
+      "marque": "difference",
+      "mots": "Nicea"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:chase",
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Andrew chases"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "chases seven dog-shaped demons"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:away_from",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "away from"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ANDREW']), type(v(y), demon), propriete(v(y), dog_shaped), nombre(v(y), 7), nom(v(z), ['NICEA']), evenement(v(u), chase), role(v(u), agent, v(x)), role(v(u), patient, v(y)), distincts(v(x), v(y)), relation(v(y), away_from, v(z))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "André chasse de Nicée des démons en forme de chiens ; « sept » dit l'ensemble du récit, sans exiger le nombre",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:demon",
+      "marque": "difference",
+      "mots": "demons"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:dog_shaped",
+      "marque": "difference",
+      "mots": "dog-shaped"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NICEA",
+      "marque": "difference",
+      "mots": "Nicea"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:chase",
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Andrew chases"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "chases seven dog-shaped demons"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:away_from",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "away from"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ANDREW']), type(v(y), demon), propriete(v(y), dog_shaped), nom(v(z), ['NICEA']), evenement(v(u), chase), role(v(u), agent, v(x)), role(v(u), patient, v(y)), distincts(v(x), v(y)), relation(v(y), away_from, v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Aucune source de la feuille ne tranche entre un nombre figuré et un nombre du récit (4.6) : deux lectures. « away from Nicea » : relation des démons vers Nicée, sans construction. L'adjectif « dog-shaped » est une propriété (trait d'union devenu souligné)."
+}

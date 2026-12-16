@@ -1,0 +1,24 @@
+### 613fc969 — 73F2147 (en)
+
+- **Libellé (en)** : after the discovery of Peter's escape, Herod Agrippa condemns the gaolers
+- **Libellé (fr)** : quand l'évasion de Pierre est découverte, Hérode Agrippa condamne les geôliers
+- **Parent(s)** :
+  - 73F214 — en : Peter persecuted in Jerusalem (Acts 12:1-23) ; fr : Pierre persécuté à Jérusalem (Actes 12:1-23)
+- **Sœurs** :
+  - 73F2141 — en : King Herod Agrippa has Peter arrested and imprisoned ; fr : le roi Hérode fait arrêter et emprisonner Pierre
+  - 73F2142 — en : Peter sleeping between two soldiers ; fr : Pierre dormant entre deux soldats
+  - 73F2143 — en : an angel appears, summoning Peter to wake up ~ Peter in prison ; fr : un ange apparaît invitant Pierre à se réveiller ~ Pierre en prison
+  - 73F2144 — en : the angel leads Peter past the sleeping guards ; fr : l'ange fait passer Pierre par les gardes endormis
+  - 73F2145 — en : the angel disappears: Peter is left alone in the street ; fr : l'ange disparaît laissant Pierre seul dans la rue
+  - 73F2146 — en : Peter goes to 'the house of Mary the mother of John', where many disciples are gathered (and knocks at the door) ; fr : Pierre va à la maison de 'Marie, mère de Jean', où de nombreux disciples sont assemblés, et frappe à la porte
+  - 73F2148 — en : King Herod Agrippa speaks to the people; he is smitten by an angel and dies ; fr : le roi Hérode Agrippa s'adresse au peuple; il est frappé par l'ange et meurt
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Herod Agrippa
+  - gaoler
+  - verdict
+- **Mots-clés (fr)** :
+  - Hérode Agrippa
+  - geôlier
+  - verdict
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,42 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "dcb49e8b", "notation": "25F72(SQUID)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["deux_points_aspects"],
+      "etendue": "molluscs: squid",
+      "precisions": {"deux_points_aspects": ["categorie"]},
+      "indices": [
+        {"source": "parent", "notation": "25F72(...)", "citation": "« molluscs (with NAME) » : « squid » remplit la place du nom, une espèce de mollusque"},
+        {"source": "soeurs", "notation": "25F72(OCTOPUS)", "citation": "« molluscs: octopus » : le même gabarit"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un calmar, mollusque",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:mollusc", "marque": "non_distinctif", "mots": "molluscs"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:squid", "marque": "difference", "mots": "squid"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), mollusc), type(v(x), squid)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D9 de catégorie : la catégorie est un type de plus sur le même référent, non distinctive (parent, toutes les sœurs) ; « squid » distingue. Sorte individu (R-4). Le libellé et les mots-clés français de la feuille appartiennent à une autre notation (« Persès … ») : défaut de la ressource (erratum E-4), non retenu comme source. Pas de D8."
+}

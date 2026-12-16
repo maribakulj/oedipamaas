@@ -1,0 +1,90 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73C7476",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/c1b4962d.json",
+    "empreinte": "94978034df936d4aa1cb207674de06d62c7570ed1111876e6f834739382ccdbc"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/c1b4962d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/c1b4962d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « division » de sorte concept",
+      "valeur_Y": "« division » de sorte individu",
+      "valeur_premiere": "« division » de sorte individu",
+      "decision": "individu (écriture de Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Christ brings division on earth » : aucun « ~ », ni parole rapportée, ni « pour »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : sans marque de non-figuré, un référent nommé au singulier est individu.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« division » en rôle theme",
+      "valeur_Y": "« division » en rôle patient",
+      "valeur_premiere": "rôle patient",
+      "decision": "rôle patient",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« brings division » : objet direct d'un verbe transitif"
+        }
+      ],
+      "motif": "Point de rôle (O-15). R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; le theme est réservé au contenu d'une parole (R-20, R-27), et le libellé ne rapporte pas de parole.",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« on earth » : relation lex:on de la division vers la terre",
+      "valeur_Y": "« on earth » : rôle lieu",
+      "valeur_premiere": "relation lex:on de la division vers la terre",
+      "decision": "relation lex:on (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« brings division on earth » : le lieu où la division est apportée"
+        }
+      ],
+      "motif": "R-3 : le lieu ou le but d'un déplacement introduit par une préposition s'écrit par une relation, non par le rôle lieu ; ce qui est apporté sur la terre est la division.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c1b4962d.json",
+  "regles_creees": []
+}

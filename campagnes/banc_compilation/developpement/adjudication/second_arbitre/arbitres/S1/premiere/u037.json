@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3ef17b5c",
+  "notation": "57A7",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Benevolence, Beneficence",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Bienfaisance, Bienveillance » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« beneficence » et « benevolence » : les deux termes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après des noms cités (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la Bienveillance ou la Bienfaisance, que Ripa nomme « Beneficio », « Benevolenza o Affettione »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BENEFICIO",
+       "BENEVOLENZA O AFFETTIONE"
+      ],
+      "marque": "difference",
+      "mots": "'Beneficio', 'Benevolenza o Affettione'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:benevolence",
+        "lex:beneficence"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Benevolence, Beneficence"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BENEFICIO', 'BENEVOLENZA O AFFETTIONE']), ou([type(v(x), benevolence), type(v(x), beneficence)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "R-21 : le « ; » sépare deux désignations d'une même figure (les mots-clés donnent les deux) : pas de D1 ; les noms de Ripa sont des clés, et la virgule entre eux sépare des appositions (R-15), le « o » interne d'un nom cité ne compte pas. « Benevolence, Beneficence » : un D1, énumération (les deux termes en mots-clés), écrit en type de plus sur le référent nommé (5.13). « (Ripa) » : renvoi hors de Φ. Doute : les clés exigent une personnification ainsi nommée, ce que les enfants (Magnanimité, Tolérance…) ne nomment pas."
+}

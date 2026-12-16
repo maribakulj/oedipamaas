@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "09e564f7",
+  "notation": "41A3914",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "toilettes, cabinets",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« toilettes » est le seul terme présent tel quel (« WC » n'est pas un terme du libellé) : règle 2 du 3.2"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lavatory, water-closet » : deux termes, comme en français"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "41A391",
+   "mots": "alimentation en eau et système d'écoulement, conduites (d'une maison ou d'un édifice)",
+   "description": "l'installation d'eau et d'écoulement d'un bâtiment, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des toilettes (cabinets)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:toilettes",
+        "lex:cabinets"
+       ]
+      },
+      "mots": "toilettes, cabinets"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), toilettes), type(v(x1), cabinets)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Synonymes par la règle 2 du 3.2 (mots-clés « toilettes » et « WC »), appliquée à la lettre ; l'autre langue garde deux termes mais ne contredit pas. Φ : l'union des deux termes sur un référent (le pluriel de « toilettes » est un mot lexicalisé : lex:toilettes)."
+}

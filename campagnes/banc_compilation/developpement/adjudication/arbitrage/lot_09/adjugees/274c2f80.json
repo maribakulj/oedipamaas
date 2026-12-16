@@ -1,0 +1,253 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "274c2f80",
+  "notation": "11I72(JUDAS ISCARIOT)5",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Judas Iscariote (hors du contexte biblique) - adjonctions légendaires/historiques à la vie de personnages masculins du Nouveau Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I72(JUDAS ISCARIOT)5 : nom entre parenthèses puis suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "« Judas Iscariote (hors du contexte biblique) » : le libellé commence par le parent",
+     "notation": "11I72(JUDAS ISCARIOT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Judas Iscariote (hors du contexte biblique) » : l'exclusion est répétée du parent",
+     "notation": "11I72(JUDAS ISCARIOT)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Judas Iscariote (hors du contexte biblique) - … » : toutes les sœurs la portent",
+     "notation": "11I72(JUDAS ISCARIOT)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "légendaires/historiques",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« legendary/historical » : deux termes aussi en anglais"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« histoire », « légende » : dérivés des termes, ils ne comptent pas pour la règle 3.2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11I72(JUDAS ISCARIOT)",
+   "mots": "Judas Iscariote (hors du contexte biblique)",
+   "description": "le parent est repris en tête du libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Iscariote, hors du contexte biblique, du point de vue des adjonctions légendaires ou historiques à la vie de personnages masculins du Nouveau Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Judas Iscariote",
+      "sorte": "individu",
+      "nom": [
+       "JUDAS ISCARIOT",
+       "JUDAS ISCARIOTE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "contexte biblique",
+      "sorte": "concept",
+      "type": "lex:contexte"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "biblique",
+      "porte_sur": "e2",
+      "propriete": "lex:biblique"
+     },
+     {
+      "id": "e4",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(hors du contexte biblique)",
+      "portee": [
+       "e2",
+       "e3"
+      ],
+      "description": "l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "personnages",
+      "porte_sur": "e1",
+      "type": "lex:personnage"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "masculins",
+      "porte_sur": "e1",
+      "propriete": "lex:masculin"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Nouveau Testament",
+      "sorte": "concept",
+      "type": "lex:testament"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Nouveau",
+      "porte_sur": "e7",
+      "propriete": "lex:nouveau"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e7"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "adjonctions",
+      "sorte": "concept",
+      "type": "lex:adjonction"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "légendaires/historiques",
+      "porte_sur": "e10",
+      "propriete": {
+       "union": [
+        "lex:légendaire",
+        "lex:historique"
+       ]
+      }
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vie",
+      "sorte": "concept",
+      "type": "lex:vie"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "à",
+      "de": "e10",
+      "relation": "lex:à",
+      "vers": "e12"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "adjonctions légendaires/historiques à la vie",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e10",
+       "e11",
+       "e12",
+       "e13"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4",
+      "description": "l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche Y, le Nouveau Testament marqué non_distinctif (toutes les sœurs le disent). Gabarit du 4.9 : un theme de sujet la figure (L1), le générique en types sur elle. « / » : D1, énumération (3.2, R-11). L'exclusion porte sur le contexte biblique, non sur la figure (4.4). « Nouveau Testament » décomposé (5.2) ; sorte concept (F5)."
+}

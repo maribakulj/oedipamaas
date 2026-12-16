@@ -1,0 +1,152 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f9545584",
+  "notation": "11H(ATHANASIUS)83",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Athanase le Grand, évêque d'Alexandrie; attributs possibles : livre, des hérétiques foulés aux pieds, rouleau - actions posthumes, apparitions du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ATHANASIUS)83 : un nom entre parenthèses suivi du suffixe 83"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - béatification, canonisation du saint » : le gabarit, où « du saint » reprend le nom",
+     "notation": "11H(ATHANASIUS)84"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "actions posthumes, apparitions",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« apparition », « exploit » : un seul des termes coordonnés (« apparitions ») au lemme près, et aucun autre : synonymes par la règle 2 du 3.2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ATHANASIUS)8",
+   "mots": "événements ayant lieu après la mort",
+   "description": "la rubrique des événements posthumes"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des actions posthumes ou des apparitions de saint Athanase le Grand, évêque d'Alexandrie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ATHANASIUS",
+       "ATHANASE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Athanase"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:évêque",
+      "marque": "non_distinctif",
+      "mots": "évêque"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ALEXANDRIE",
+      "marque": "non_distinctif",
+      "mots": "Alexandrie"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "d'"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:action_posthume",
+        "lex:apparition"
+       ]
+      },
+      "marque": "difference",
+      "mots": "actions posthumes, apparitions"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "apparitions du saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "livre, des hérétiques foulés aux pieds, rouleau",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ATHANASIUS', 'ATHANASE']), type(v(x), 'évêque'), nom(v(a), ['ALEXANDRIE']), relation(v(x), de, v(a)), type(v(x), saint), ou([evenement(v(e), action_posthume), evenement(v(e), apparition)]), role(v(e), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). Les attributs possibles sont facultatifs (4.9). « du saint » : le générique qui reprend X, pas de D4, un type sur Athanase. L'aspect est fait de noms d'action : un événement dont le saint est l'agent (4.9, 5.6) ; le D1 est un cas de synonymes (mot-clé « apparition » seul des termes), Φ une union de prédicats. « le Grand » est un surnom, sans clé (5.3)."
+}

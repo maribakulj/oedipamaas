@@ -1,0 +1,70 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "48ab2695",
+  "notation": "25FF91",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "25FF9",
+   "mots": "still other fabulous animals which cannot be classified under 25 FF 2 - 25 FF 7",
+   "description": "la classe résiduelle des animaux fabuleux non classés ailleurs"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des monstres plus grands que la normale, qui sont des animaux fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:monster",
+      "marque": "non_distinctif",
+      "mots": "monsters"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:larger_than_normal",
+      "marque": "non_distinctif",
+      "mots": "larger than normal"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animals"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:fabulous",
+      "marque": "non_distinctif",
+      "mots": "fabulous"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), monster), propriete(v(x), larger_than_normal), type(v(x), animal), propriete(v(x), fabulous)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : pas de construction pour « - FF - » ; Φ est la conjonction de la base (25F91) et de la qualification (25FF9), sur un même référent, que fixe le parent qualifié « fabulous animals ». Tout est non distinctif (§ 6, deux parents). « larger than normal » est un seul modificateur ; « fabulous animals » se décompose (l'autre langue a deux mots, 5.2)."
+}

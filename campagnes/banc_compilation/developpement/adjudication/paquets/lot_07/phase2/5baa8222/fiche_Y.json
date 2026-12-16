@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5baa8222",
+  "notation": "31A4629(ERGOTISM)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "empoisonnement : ergotisme",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« empoisonnement (avec NOM) » : « ergotisme » remplit la place du nom",
+     "notation": "31A4629(...)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« poisoning: ergotism »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un empoisonnement, qui est un ergotisme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "processus",
+      "type": "lex:empoisonnement",
+      "mots": "empoisonnement"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:ergotisme",
+      "mots": "ergotisme"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x),empoisonnement), type(v(x),ergotisme)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Catégorie : un type de plus sur le même référent (4.3). « empoisonnement » est un nom d'action, mais la règle de la catégorie impose un seul référent : sorte `processus`, sans événement. Pas de D8 : aucun suffixe."
+}

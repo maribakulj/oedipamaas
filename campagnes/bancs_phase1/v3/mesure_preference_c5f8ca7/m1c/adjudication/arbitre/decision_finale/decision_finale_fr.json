@@ -1,0 +1,199 @@
+[
+ {
+  "id": "dfe987e2",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « son homme » (fam.) = l'amant, le compagnon, est attesté. R7 : ici « un homme » est l'homme adulte générique ; le couple est suggéré par « leur âne », mais le sens employé n'est pas « amant ». Avis lus : la question de savoir si « mon homme » vaut « petit ami » ou « compagnon » ne change pas E1 : la glose dit « lover », et l'emploi familier y entre.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "5cfd1f4b",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R2bis : l'avis qui donne « champ » pour le corps algébrique rappelle un emploi possible de « champ » comme calque régional (francophonie canadienne), alors que le français standard dit « corps ». Je ne peux pas vérifier cette attestation dans le périmètre autorisé : le doute porte sur l'existence de ce calque, d'où E1 incertain. E2 non : ici, une terre cultivée.",
+  "origine": "revisee_apres_avis"
+ },
+ {
+  "id": "48546b4c",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « visiteur » = personne qui vient voir quelqu'un (recevoir un visiteur). R8 : ici, ce sont des visiteurs d'un lieu (une galerie), pas des visiteurs reçus par une personne ; c'est le sens général de l'hyperonyme (visitor), pas celui-ci. Avis lu : l'E2 oui repose sur le sens général (une personne en visite), qui est celui de l'hyperonyme et non celui de ce synset.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "e3b181c5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « main » = aide, assistance, attesté dans « prêter la main, donner la main à qqn » (TLF, sens symbolique). R7 : ici, partie du corps. Avis lu : l'objection « douteux seul » relève de R3 : dans « prêter la main », c'est le mot qui porte le sens d'aide.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "6c1ccee3",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « faire une tête, une drôle de tête » (fam.) = mine, grimace. R9 : « en tête » = à l'avant de la colonne, locution sans rapport avec l'expression du visage. Avis lu : un E1 non sans argument ; « faire une drôle de tête » reste attesté.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "3f33ad76",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R4 : doute réel ; « passer » = aller d'un lieu à un autre est attesté, mais le noyau de la glose (s'en aller, partir) ne se rend par « passer » que dans « passer son chemin ». R8 : « passer de main en main » = être transmis d'un détenteur à l'autre (transfert), pas s'éloigner d'un lieu.",
+  "origine": "incertain_persistant"
+ },
+ {
+  "id": "d82c2ad3",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « figure » = dessin, motif décoratif (tapis à figures, figures géométriques d'un décor). R8 : une « figure allégorique » est une personnification, un personnage représenté, pas un ornement ou un motif. Avis lus : « tapis à figures » et « figures » d'un décor sont attestés (R3).",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "60b4c8ce",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R10, à la suite de l'avis qui juge la dérive plausible pour une arche. Le synset comprend « be adrift » et un exemple statique (« adrift on the open sea ») : il couvre donc un bateau livré aux eaux, sans mouvement exprès, ce qu'est l'arche. Mais « paisiblement » et « eau calme » orientent vers le simple fait d'être à flot.",
+  "origine": "revisee_apres_avis"
+ },
+ {
+  "id": "76655ad4",
+  "e1": "non",
+  "justification": "R2 : « corps » n'a pas en français le sens de fond essentiel d'une idée (gist, cœur du sujet) ; « corps du texte » (partie principale) et « ce vin a du corps » sont d'autres sens. Rattachement par body/substance. Avis lu : « corps du texte » désigne l'étendue principale d'un texte, pas son cœur essentiel ; R4 ne s'applique pas.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "700194e5",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « feu » = arme à poing, pistolet (argot : « sortir son feu ») est attesté. R7 : ici, « feux de joie », c'est-à-dire des brasiers. Avis lus : jugé douteux sans argument. « Feu » au sens de revolver est un argot attesté dans les dictionnaires.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "b4e5c0ce",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tenir » = soutenir, porter le poids (ce clou tient le miroir). R8 : « tient une feuille » = l'a dans la main (avoir en main, en prise), un synset voisin mais distinct ; le poids porté n'est pas ce qu'on dit. Avis lu : l'E2 incertain (« maintien simple ») ne me convainc pas, car la glose vise le fait de porter un poids comme un support, et le texte dit seulement que l'homme a la feuille en main.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "cb90fcf6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « main » = écriture d'un scripteur (paléographie, codicologie : « manuscrit copié par deux mains »), un sens technique attesté. R7 : « à la main » = dans la main (partie du corps). Avis lu : « vieilli » ne retire pas l'attestation (R3) ; l'emploi technique en paléographie est vivant.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "d8bd89bf",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R3 : « le sol de la pièce » = plancher. R10 : la glose est plus étroite que l'emploi ; « vers le sol » vise la surface au-dessous sans préciser intérieur ni extérieur, et le texte ne dit pas si la scène est en intérieur.",
+  "origine": "incertain_persistant"
+ },
+ {
+  "id": "a5b1896c",
+  "e1": "non",
+  "justification": "R2 : la transformation géométrique se dit « réflexion » ou « symétrie » ; en mathématiques, « image » désigne l'image d'un point par une application, une autre notion. Le reflet dans un miroir relève d'un autre synset. Avis lu : il ne donne aucune attestation d'« image » pour la transformation.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "872c25a3",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R4 : doute réel ; « vue de l'esprit », « vues » = représentation mentale, conception, mais pas l'« image mentale vive » (apparition) qui se dit « vision ». R7 : « occupent toute la vue » = le champ visuel.",
+  "origine": "incertain_persistant"
+ },
+ {
+  "id": "c61e8b14",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tenir » = maintenir dans un état ou une position (tenir la porte ouverte). R8 : « se tient la joue à deux mains » = la serre, l'enserre de ses mains (avoir en main), sans la maintenir dans un état. Avis lus : les deux mettent E2 incertain. L'exemple « hold in place » demande que l'objet soit tenu dans une position ; ici la joue est serrée, pas placée. Je maintiens non.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "410b9e0e",
+  "e1": "oui",
+  "e2": "incertain",
+  "justification": "R10, à la suite de l'avis qui lit « visage sec » comme l'air du visage. « Sec », dit d'un visage, signifie aussi « dur, sans émotion », et l'absence de deuil est justement l'apparence que donne Ézéchiel. Mais « sans voile ni cendre » soutient aussi la lecture physique (sans larmes). Les deux lectures restent ouvertes.",
+  "origine": "revisee_apres_avis"
+ },
+ {
+  "id": "6efa1dda",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « tomber sur qqn » = échoir, arriver à (le sort, le malheur tombe sur lui). R7 : ici, chute physique au sol. Avis lus : les deux jugent « tomber sur » douteux, sans argument précis. « Un malheur lui tombe dessus » et « le sort tombe sur lui » expriment bien « arriver à, échoir ».",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "6a1d439f",
+  "e1": "non",
+  "justification": "R2 : la glose est causative (faire passer dans un état ou une position, « get someone into trouble ») ; « tenir » exprime le maintien, pas le changement causé. « se tient derrière » = se trouve debout. Avis lus : « tenir qqn éveillé » exprime un maintien, qui relève du synset keep, pas la causation que décrit la glose.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "c7dcbbf1",
+  "e1": "non",
+  "justification": "R2 : « joue » ne désigne pas la fesse en français ; c'est l'anglais « cheek » qui a ce sens. Rattachement par l'alignement. Avis lu : « joues » pour fesses n'a pas d'attestation, seul le dérivé argotique « joufflu » existe. Je maintiens non.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "0aa24220",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « jeune » se dit des légumes récoltés avant maturité (jeunes carottes, jeunes pousses). R7 : ici, l'âge d'une personne. Avis lu : « jeunes carottes », « jeunes pousses » sont courants.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "dc756606",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « (se) tendre » = devenir tendu (la corde se tend, les muscles se tendent). R7 : ici, « tendre qqch à qqn » = présenter, avancer vers lui. Avis lu : le pronominal « se tendre » appartient au lemme tendre (R3).",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "110e369a",
+  "e1": "non",
+  "justification": "R2 : « planche » n'a pas le sens politique de « plank » (point d'un programme) ; on dit « point, volet du programme ». Rattachement par l'alignement anglais. Avis lu : « calque rare », sans attestation. Je ne connais pas d'emploi politique de « planche », donc R2bis ne s'applique pas.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "55773721",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 + R5 : « tour » (masc.) = mouvement circulaire, tournure, changement de direction (prendre un autre tour) est attesté. R7 : ici, « sa tour » (fém.), l'édifice, homonyme. Avis lu : « prendre un mauvais tour » est attesté (R3, R5).",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "e22b7de6",
+  "e1": "incertain",
+  "e2": "non",
+  "justification": "R4 appliquée de façon cohérente, à la suite de l'avis sur la « cour de ferme ». « Cour » désigne l'espace clos d'une ferme où vivent les volailles, un emploi voisin de l'enclos à bêtes, alors que le terme propre est « basse-cour ». Même traitement que passer et vue. E2 non : ici, une cour pavée où l'on joue.",
+  "origine": "revisee_apres_avis"
+ },
+ {
+  "id": "c1cb0368",
+  "e1": "non",
+  "justification": "R2 : « taille » désigne l'action ou la saison de tailler (la taille des rosiers), ou le taillis ; les rameaux coupés sont des « bois de taille », des « sarments », pas « une taille ». Avis lus : ils confirment que « taille » désigne l'action. Je ne trouve aucun emploi voisin attesté pour les rameaux coupés, donc R4 ne s'applique pas.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "e112def9",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « livre » s'emploie pour la livre-force en technique (pression en « livres par pouce carré »). R7 : ici, un livre (ouvrage). Avis lu : rare ne veut pas dire non attesté (R3).",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "1f46b1e6",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : le « champ » des chevaux au départ d'une course (turf : « jouer le champ ») est attesté. R7 : ici, les terres cultivées. Avis lu : un non sans argument ; « jouer le champ » est du vocabulaire du turf.",
+  "origine": "lecture_premiere_maintenue"
+ },
+ {
+  "id": "3f03d10e",
+  "e1": "oui",
+  "e2": "non",
+  "justification": "R3 : « route » = trajectoire, cap suivi (la route d'un navire, des oiseaux migrateurs). R8 : « une route poussiéreuse » = voie aménagée, un objet concret (road), pas la ligne abstraite d'un déplacement. Avis lu : le rapprochement entre la route et le parcours reste général ; la route poussiéreuse est une voie matérielle.",
+  "origine": "lecture_premiere_maintenue"
+ }
+]

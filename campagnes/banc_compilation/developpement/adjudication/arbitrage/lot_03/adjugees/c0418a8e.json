@@ -1,0 +1,210 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c0418a8e",
+  "notation": "98B(PYTHAGORAS)8",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Pythagoras, the philosopher - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(PYTHAGORAS)8 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« Pythagoras, the philosopher » : le libellé nomme la personne",
+     "notation": "98B(PYTHAGORAS)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux adjectifs coordonnés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« fabuleuses, manifestement légendaires » : deux termes"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« fable », « legend » : mots dérivés, ils ne comptent pas (3.2)"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Pythagoras, the philosopher - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » ; le tiret n'est pas une marque"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« post-mortem occurrences ~ person from classical history » : le même « ~ »",
+     "notation": "98B(PYTHAGORAS)7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pythagore, le philosophe : les adjonctions fabuleuses, légendaires, sous l'aspect du personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PYTHAGORAS",
+      "mots": "Pythagoras",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:philosopher",
+      "mots": "philosopher",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:extension",
+      "mots": "extensions",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": {
+       "union": [
+        "lex:fabulous",
+        "lex:clearly_legendary"
+       ]
+      },
+      "mots": "fabulous, clearly legendary",
+      "id": "e4"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "mots": "extensions",
+      "id": "e5"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "person",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:history",
+      "mots": "history",
+      "id": "e7"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e7",
+      "propriete": "lex:classical",
+      "mots": "classical",
+      "id": "e8"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e7",
+      "mots": "from",
+      "id": "e9"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "mots": "~",
+      "id": "e10"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5",
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "mot de rubrique « extensions » et « ~ person from classical history » : liens « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y : le theme de rubrique (4.9) et le theme du « ~ » (4.3, aspect le générique, type de Pythagore)."
+}

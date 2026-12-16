@@ -1,0 +1,154 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8309b918",
+    "notation": "73D82(FOOTPRINTS OF CHRIST)",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "footprints of Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (« Christ ») après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "footprints of Christ ~ instruments of the Passion",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« single instruments of the Passion (with NAME) » : le nom de la notation remplit le gabarit",
+          "notation": "73D82(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« nails ~ instruments of the Passion » : le même « ~ » chez toutes les sœurs",
+          "notation": "73D82(NAILS)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les empreintes des pieds du Christ, au sujet des instruments de la Passion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:footprint",
+            "marque": "difference",
+            "mots": "footprints"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "difference",
+            "mots": "Christ"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:instrument",
+            "marque": "non_distinctif",
+            "mots": "instruments"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:passion",
+            "marque": "non_distinctif",
+            "mots": "Passion"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:of",
+            "vers": "e6",
+            "marque": "non_distinctif",
+            "mots": "of"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » avec les instruments de la Passion"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 : pas de suffixe. « footprints of Christ » : D4 (of + figure), d'où le Christ comme référent, distinct (3.7) ; aucune source ne fait du groupe un seul type (mot-clé « footprint » seul). Règle du « ~ » (4.3) : un theme ; l'aspect, commun au parent et à toutes les sœurs, est non distinctif, et la lecture reste non représentable. « Passion » : nom commun à majuscule, un type (5.3)."
+}

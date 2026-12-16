@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses V:200-249)",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/42c8db0d.json",
+    "empreinte": "a8687be5ccf51555cc69c1e894ecfb1ae2c57dabb69eca8a74420379464f4536"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/42c8db0d/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/42c8db0d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "autre e5 : « résultat de la transformation »",
+      "valeur_Y": "autre e5 : « résultat de la transformation : le changement aboutit à la pierre »",
+      "valeur_premiere": "autre e5 : « résultat de la transformation : Phinée devient pierre »",
+      "decision": "élément autre de description « résultat de la transformation »",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Phineus is turned to stone » : « to » de résultat après un verbe de transformation"
+        }
+      ],
+      "motif": "Seule la description de l'élément autre diffère : même lecture. Le 5.6 fixe la description « résultat de la transformation » ; X la reprend telle quelle.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/42c8db0d.json",
+  "regles_creees": []
+}

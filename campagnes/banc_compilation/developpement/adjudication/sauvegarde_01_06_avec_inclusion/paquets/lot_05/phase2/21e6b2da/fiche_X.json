@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21e6b2da",
+  "notation": "73D351",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Matthieu 27:26; Marc 15:15; Jean 19:1)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (Matthieu 27:26; Marc 15:15; Jean 19:1) » : des livres suivis de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Matthieu 27 », « Marc 15 », « Jean 19 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D35",
+   "mots": "le supplice de Jésus-Christ",
+   "description": "la rubrique des supplices du Christ, dont la flagellation fait partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la flagellation du Christ par des soldats",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:flagellation",
+      "mots": "flagellation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:soldat",
+      "mots": "soldats"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "mots": "par des soldats"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e2",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attaché à une colonne",
+     "marqueur": "généralement"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), flagellation), type(v(e2), soldat), role(v(e1), agent, v(e2)), nom(v(e4), ['JESUS-CHRIST']), role(v(e1), patient, v(e4)), distincts(v(e2), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : « par des soldats » est le seul participant figuré du nom d'action ; le Christ est nommé dans la seconde proposition (patient du supplice, lu avec le parent). « généralement attaché à une colonne » est facultatif (5.9). Le point-virgule des références n'est pas un D1 (renvoi, partie exclue)."
+}

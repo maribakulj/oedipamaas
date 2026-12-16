@@ -1,0 +1,5 @@
+variante,fiches,fiches_entierement_justes,taux,ic_bas,ic_haut
+toute faute,940,379,0.403191,0.372288,0.434883
+hors fautes de marquage,940,433,0.460638,0.428999,0.492598
+fautes fondées sur le texte du guide seul (O-11),940,554,0.589362,0.557611,0.620385
+hors accords rouverts,940,429,0.456383,0.424783,0.488338

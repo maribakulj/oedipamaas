@@ -1,0 +1,11 @@
+{
+  "id": "204ecde7",
+  "notation": "98B(ALEXANDER THE GREAT)511",
+  "langue": "en",
+  "annotateur": "T",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/T/fiches.json"
+}

@@ -1,0 +1,134 @@
+{
+ "fr": {
+  "codes": 100,
+  "justes": 19,
+  "precision_ensemble": [
+   19,
+   100,
+   [
+    0.125,
+    0.278
+   ]
+  ],
+  "codes_E3_propres": 47,
+  "precision_des_E3_propres": [
+   12,
+   47,
+   [
+    0.153,
+    0.395
+   ]
+  ],
+  "rappel_des_justes_E3_propres": [
+   12,
+   19,
+   [
+    0.41,
+    0.809
+   ]
+  ],
+  "part_des_faux_E3_propres": [
+   35,
+   81,
+   [
+    0.33,
+    0.541
+   ]
+  ],
+  "RV+_code": 1.46,
+  "preference_entre_preuves": {
+   "codes_a_>=2_preuves": 30,
+   "dont_preuves_saines_et_non_saines": 6,
+   "preuve_saine_choisie_par_E3_(espérance)": 5.17,
+   "preuve_saine_au_hasard_(espérance)": 2.2
+  }
+ },
+ "en": {
+  "codes": 100,
+  "justes": 21,
+  "precision_ensemble": [
+   21,
+   100,
+   [
+    0.142,
+    0.3
+   ]
+  ],
+  "codes_E3_propres": 53,
+  "precision_des_E3_propres": [
+   17,
+   53,
+   [
+    0.211,
+    0.455
+   ]
+  ],
+  "rappel_des_justes_E3_propres": [
+   17,
+   21,
+   [
+    0.6,
+    0.923
+   ]
+  ],
+  "part_des_faux_E3_propres": [
+   36,
+   79,
+   [
+    0.35,
+    0.565
+   ]
+  ],
+  "RV+_code": 1.78,
+  "preference_entre_preuves": {
+   "codes_a_>=2_preuves": 26,
+   "dont_preuves_saines_et_non_saines": 7,
+   "preuve_saine_choisie_par_E3_(espérance)": 5.17,
+   "preuve_saine_au_hasard_(espérance)": 2.89
+  }
+ },
+ "tous": {
+  "codes": 200,
+  "justes": 40,
+  "precision_ensemble": [
+   40,
+   200,
+   [
+    0.15,
+    0.261
+   ]
+  ],
+  "codes_E3_propres": 100,
+  "precision_des_E3_propres": [
+   29,
+   100,
+   [
+    0.21,
+    0.385
+   ]
+  ],
+  "rappel_des_justes_E3_propres": [
+   29,
+   40,
+   [
+    0.572,
+    0.839
+   ]
+  ],
+  "part_des_faux_E3_propres": [
+   71,
+   160,
+   [
+    0.369,
+    0.521
+   ]
+  ],
+  "RV+_code": 1.63,
+  "preference_entre_preuves": {
+   "codes_a_>=2_preuves": 56,
+   "dont_preuves_saines_et_non_saines": 13,
+   "preuve_saine_choisie_par_E3_(espérance)": 10.33,
+   "preuve_saine_au_hasard_(espérance)": 5.09
+  }
+ }
+}

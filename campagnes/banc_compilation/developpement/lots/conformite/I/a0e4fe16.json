@@ -1,0 +1,27 @@
+{
+  "id": "a0e4fe16",
+  "notation": "47C5",
+  "langue": "en",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "smoothing, polishing",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:smoothing, lex:polishing) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:smoothing",
+          "lex:polishing"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:smoothing, lex:polishing) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

@@ -1,0 +1,119 @@
+{
+ "par_strate": {
+  "fr|S1": {
+   "codes_dans_echantillon": 40,
+   "population_codes": 2096,
+   "appuis": 90,
+   "ok": 7,
+   "part_ok": 0.078,
+   "E3_oui_parmi_ok": [
+    7,
+    7
+   ],
+   "E3_oui_parmi_erreurs": [
+    33,
+    83
+   ]
+  },
+  "fr|S2": {
+   "codes_dans_echantillon": 60,
+   "population_codes": 67445,
+   "appuis": 93,
+   "ok": 9,
+   "part_ok": 0.097,
+   "E3_oui_parmi_ok": [
+    9,
+    9
+   ],
+   "E3_oui_parmi_erreurs": [
+    28,
+    84
+   ]
+  },
+  "en|S1": {
+   "codes_dans_echantillon": 40,
+   "population_codes": 1900,
+   "appuis": 52,
+   "ok": 22,
+   "part_ok": 0.423,
+   "E3_oui_parmi_ok": [
+    21,
+    22
+   ],
+   "E3_oui_parmi_erreurs": [
+    10,
+    30
+   ]
+  },
+  "en|S2": {
+   "codes_dans_echantillon": 60,
+   "population_codes": 16814,
+   "appuis": 107,
+   "ok": 16,
+   "part_ok": 0.15,
+   "E3_oui_parmi_ok": [
+    16,
+    16
+   ],
+   "E3_oui_parmi_erreurs": [
+    26,
+    91
+   ]
+  }
+ },
+ "population_ponderee": {
+  "fr": {
+   "prevalence_appuis_corrects": 0.096,
+   "sensibilite": 1.0,
+   "taux_E3_oui_parmi_erreurs": 0.335,
+   "VPP_E3_oui": 0.241,
+   "VPN_E3_non": 1.0,
+   "note": "pondération par la population de codes de la strate ; hypothèse non vérifiée : même nombre d'appuis par code dans les deux strates"
+  },
+  "en": {
+   "prevalence_appuis_corrects": 0.178,
+   "sensibilite": 0.989,
+   "taux_E3_oui_parmi_erreurs": 0.289,
+   "VPP_E3_oui": 0.425,
+   "VPN_E3_non": 0.9967,
+   "note": "pondération par la population de codes de la strate ; hypothèse non vérifiée : même nombre d'appuis par code dans les deux strates"
+  }
+ },
+ "intervalles_exacts_E3_oui_parmi_ok": {
+  "appuis": {
+   "n": 54,
+   "k": 53,
+   "CP": [
+    0.901,
+    1.0
+   ]
+  },
+  "elements": {
+   "n": 46,
+   "E3_oui_(au_moins_un)": 45,
+   "E3_oui_(tous)": 45,
+   "CP_tous": [
+    0.885,
+    0.999
+   ]
+  },
+  "sens": {
+   "n": 40,
+   "E3_oui_(au_moins_un)": 39,
+   "E3_oui_(tous)": 39,
+   "CP_tous": [
+    0.868,
+    0.999
+   ]
+  },
+  "fiches": {
+   "n": 34,
+   "E3_oui_(au_moins_un)": 33,
+   "E3_oui_(tous)": 33,
+   "CP_tous": [
+    0.847,
+    0.999
+   ]
+  }
+ }
+}

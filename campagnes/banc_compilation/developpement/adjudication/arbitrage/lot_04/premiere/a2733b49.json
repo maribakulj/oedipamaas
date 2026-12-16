@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a2733b49",
+    "notation": "46C285",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "46C28",
+      "mots": "navigation, trafic et manoeuvre maritime",
+      "description": "le cadre maritime de la navigation, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la manœuvre d'un navire",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:manoeuvrer",
+            "marque": "non_distinctif",
+            "mots": "manoeuvrer"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:navire",
+            "marque": "difference",
+            "mots": "navire"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "manoeuvrer un navire"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), manoeuvrer), type(v(n), navire), role(v(e), patient, v(n))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un verbe dont le seul participant est un objet (pas de D2). L'objet direct est patient (R-7). L'agent (le marin des mots-clés) n'est pas dit : il n'est pas écrit. La manœuvre est dans le parent (« manoeuvre maritime ») : non distinctif ; le navire n'est ni dans le parent français ni dans toutes les sœurs : différence (l'anglais du parent dit « ~ ship », dans l'aspect)."
+}

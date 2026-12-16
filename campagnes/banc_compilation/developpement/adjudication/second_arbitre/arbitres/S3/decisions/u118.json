@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11P110",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u118.json",
+    "empreinte": "a02d9a469774e01e54f90c7346a34eb8f103550e489efc8ad5ed5d48f13cf9b5"
+  },
+  "fiches": {
+    "X": "paquets/u118/fiche_X.json",
+    "Y": "paquets/u118/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "union lex:church | lex:religion sur un référent, mots « Church (or Religion) » (R-F1 conforme)",
+      "valeur_Y": "même Φ et mêmes mots ; avec l'étendue « the Church (or Religion) », R-F1 indéterminé",
+      "valeur_premiere": "union lex:church | lex:religion sur un référent, mots « the Church (or Religion) », étendue du D1 « the Church (or Religion) »",
+      "decision": "Φ commun aux deux fiches ; étendue du D1 « the Church (or Religion) » (2.2, avec le déterminant) ; les mots de l'union sont une affaire de forme",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« triumph of the Church (or Religion) »"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 indéterminé pour Y). Φ et mots sont identiques ; l'écart vient de l'étendue. Le 2.2 met dans l'étendue d'un D1 chaque terme avec ses déterminants : celle de Y est juste. L'indétermination R-F1 tient aux seuls mots, que le 5.13 ne fixe pas à la lettre : l'union porte bien les deux termes. Désaccord de forme.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Forme seulement : la lecture première donnait à l'union les mots « the Church (or Religion) », égaux à l'étendue ; la décision retient Y, dont les mots n'ont pas l'article."
+  },
+  "fiche_adjugee": "adjugees/u118.json",
+  "regles_creees": []
+}

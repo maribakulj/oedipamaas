@@ -1,0 +1,230 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "05eb695f",
+  "notation": "98B(BRUTUS, L.J.)68",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "mort de Brutus : Brutus et Arruns se tuent mutuellement dans un combat singulier",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(BRUTUS, L.J.)68 : un nom entre parenthèses suivi du suffixe 68"
+    },
+    {
+     "source": "parent",
+     "citation": "« souffrance, mésaventures de L. Junius Brutus »",
+     "notation": "98B(BRUTUS, L.J.)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mort de Brutus : Brutus et Arruns se tuent mutuellement dans un combat singulier",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« mort de Brutus ») suivi de « : » et de sa description (4.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Brutus et Arruns",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres d'individus, sujets d'un même verbe (3.4 : le verbe fait un D2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Brutus et Arruns se tuent mutuellement",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« se tuent mutuellement » : un verbe réciproque dont Brutus et Arruns sont les participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(BRUTUS, L.J.)6",
+   "mots": "souffrance, mésaventures",
+   "description": "la rubrique des souffrances et mésaventures, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la mort de Brutus : Brutus et Arruns se tuent l'un l'autre au cours d'un combat singulier",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "difference",
+      "mots": "mort"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BRUTUS L.J.",
+       "BRUTUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Brutus"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "mort de Brutus"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ARRUNS",
+      "marque": "difference",
+      "mots": "Arruns"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "et"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:tuer",
+      "marque": "difference",
+      "mots": "tuent"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Brutus et Arruns se tuent"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "Brutus et Arruns se tuent"
+     },
+     {
+      "id": "e9",
+      "nature": "autre",
+      "description": "réciprocité : chacun tue l'autre",
+      "porte_sur": [
+       "e6",
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "mutuellement"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "predicat": "lex:combat_singulier",
+      "marque": "difference",
+      "mots": "combat singulier"
+     },
+     {
+      "id": "e11",
+      "nature": "autre",
+      "description": "le meurtre réciproque a lieu au cours du combat singulier (lien entre deux événements, R-31)",
+      "porte_sur": [
+       "e6",
+       "e10"
+      ],
+      "marque": "difference",
+      "mots": "dans"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité « mutuellement »"
+     },
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "autre",
+      "description": "le lien entre le meurtre et le combat, deux événements figurés (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Clé : le motif cle_nom refuse la virgule (E-3) ; « BRUTUS, L.J. » est écrit « BRUTUS L.J. », puis la forme du libellé. « mort de Brutus : … » : nom de scène et description (categorie), la mort a Brutus pour patient. Réciprocité : deux agents et un élément autre (3.5, L5). « combat singulier » en un type (mots-clés). Le lien « dans » entre deux événements suit R-31 : non représentable. Brutus vient du parent ; le reste distingue."
+}

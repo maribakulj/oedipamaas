@@ -1,0 +1,127 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "685d0db9",
+  "notation": "71E127",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exodus 17:8-16)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Exodus 17 »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "the Amalekites come to war against the Israelites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« come to war against » : deux groupes de figures participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E12",
+   "mots": "Exodus (part II): journey of Israel to Mount Sinai",
+   "description": "le parent donne la marche d'Israël ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Amalécites viennent faire la guerre aux Israélites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Amalekites",
+      "sorte": "entite",
+      "nom": "AMALEKITES"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Israelites",
+      "sorte": "entite",
+      "nom": "ISRAELITES"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "come to war",
+      "predicat": "lex:come_to_war"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the Amalekites come",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "against",
+      "de": "e1",
+      "relation": "lex:against",
+      "vers": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "against",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['AMALEKITES']), nom(v(x2), ['ISRAELITES']), evenement(v(ev3), come_to_war), role(v(ev3), agent, v(x1)), relation(v(x1), against, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Noms de peuples écrits avec une majuscule et sans article indéfini dans les deux langues : noms de groupes, clés AMALEKITES, ISRAELITES (5.3). « against » : relation lex:against faute de rôle (le guide n'a pas de rôle d'adversaire). Le renvoi est exclu de Φ."
+}

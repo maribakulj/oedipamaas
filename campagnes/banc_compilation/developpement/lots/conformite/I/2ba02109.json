@@ -1,0 +1,27 @@
+{
+  "id": "2ba02109",
+  "notation": "11H(KILIAN)68",
+  "langue": "en",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "death, deathbed",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2
+        ]
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

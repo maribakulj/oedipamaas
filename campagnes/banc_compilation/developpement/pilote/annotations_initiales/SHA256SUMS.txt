@@ -1,0 +1,5 @@
+add8e58155fea99f94df524732d1ccec9a0663793eb8679938ab5bf309ea823f  ./A/correspondance_A.json
+c0f03caf850670f3b37eebd3f78bd1859efee57ae5f1c27761b7c2995a45d7f2  ./A/fiches_A.json
+244b04f668a8c70f3b7b6242c914e428e0c5940c9f1fdf92963e3db76e3c8b7f  ./B/fiches_B.json
+e1de3a84629a762144c4d5c2edaf10184d07b1e1a78ba73ee3719a1fbf5ecdee  ./B/fiches_B_ids.json
+678ce9bf8d60df49ed60ce4a3393f9b9c42fa7895dce2f84bf772e8fc183acf2  ./SHA256SUMS.txt

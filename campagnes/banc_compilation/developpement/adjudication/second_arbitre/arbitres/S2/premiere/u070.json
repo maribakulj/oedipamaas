@@ -1,0 +1,151 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "685d0db9",
+  "notation": "71E127",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exodus 17:8-16)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et des numéros entre parenthèses, après l'énoncé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "the Amalekites come to war against the Israelites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« war against » : deux groupes de figures, l'agent et l'adversaire"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Amalécites viennent faire la guerre aux Israélites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "AMALEKITES",
+      "marque": "difference",
+      "mots": "Amalekites"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:come",
+      "marque": "difference",
+      "mots": "come"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Amalekites come"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:war",
+      "marque": "difference",
+      "mots": "war"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Amalekites"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "marque": "non_distinctif",
+      "mots": "Israelites"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "against the Israelites"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e9",
+      "nature": "autre",
+      "description": "but : ils viennent pour faire la guerre (lien entre deux événements figurés, R-31)",
+      "porte_sur": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "autre",
+      "description": "le but d'une action, lien entre deux événements figurés (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le renvoi est hors de Φ. L'adversaire (« against ») est patient (R-14). « come to war » : deux verbes, non une locution (R-41) ; le but est un lien entre deux événements figurés (R-31). Peuples : noms, écrits avec majuscule sans article indéfini dans les deux langues (5.3). Les Israélites sont dans le parent (« journey of Israel ») : non distinctifs. Doute : « to war » comme contenu non figuré (R-25)."
+}

@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a0e4fe16",
+  "notation": "47C5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "smoothing, polishing",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'action coordonnés par une virgule"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« lisser, polir » : deux termes"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé : pas de synonymes (3.2)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "smoothing, polishing and other similar processes",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » : liste ouverte, assimilée à « and others » (3.1)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » n'a pas de matériau élidé précis : la précision « autre » est un pis-aller"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un lissage ou un polissage (procédés industriels)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:smoothing",
+        "lex:polishing"
+       ]
+      },
+      "mots": "smoothing, polishing",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:industrial_process",
+      "mots": "industrial processes",
+      "id": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e1), smoothing), evenement(v(e1), polishing)]), propriete(v(e1), industrial_process)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (industrial processes) » : glose en nom commun, sans « or » : pas de construction ; propriété de l'événement, non distinctive (parent « industrial processes »). « etc. » relevé en D13 (comme « and others », 3.1) ; sa restitution n'est pas exprimable dans Φ : doute. Union de deux noms d'action."
+}

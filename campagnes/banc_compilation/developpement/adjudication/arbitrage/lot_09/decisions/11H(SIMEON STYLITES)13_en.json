@@ -1,0 +1,112 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(SIMEON STYLITES)13",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/4dd133b5.json",
+  "empreinte": "9ee54894c0768d9fd509b4ba8e578fae7c0ea7bb4a708e6c9165f8c393d77ac1"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/4dd133b5/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/4dd133b5/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« specific aspects » : un type composé lex:specific_aspect",
+   "valeur_Y": "type lex:aspect et propriété lex:specific",
+   "valeur_premiere": "type lex:aspect et propriété lex:specific",
+   "decision": "décomposé",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques ~ St Siméon Stylite » : deux mots aussi en français"
+    }
+   ],
+   "motif": "5.2 : hors d'une union, un groupe de mots ne fait un seul type que si une source le montre (autre langue d'un seul mot, mots-clés, mot de genre). Aucune ne le fait ; la tête est le type, l'adjectif une propriété.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e5",
+   "valeur_X": "« male saint » : non_distinctif",
+   "valeur_Y": "« male saint » : difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : pas de générique",
+     "notation": "11H(SIMEON STYLITES)1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the hermit Simeon Stylites either the Elder or the Younger, standing or seated on top of a pillar … » : sans « male saint »",
+     "notation": "11H(SIMEON STYLITES)11"
+    }
+   ],
+   "motif": "§ 6 : le générique n'est ni dans le parent ni dans toutes les sœurs ; il est une différence.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« Order » : référent de sorte concept",
+   "valeur_Y": "« Order » : référent de sorte individu",
+   "valeur_premiere": "individu (référent conjoint, lecture R-33)",
+   "decision": "point de sorte : concept, le référent étant dans l'aspect du theme",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« specific aspects ~ St. Simeon Stylites - male saint as founder of Order » : dans la lecture commune aux fiches, « Order » est dans ce qui suit le « ~ »"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Les deux fiches placent « founder of Order » dans l'aspect du theme ; le 5.13 donne la sorte concept à l'aspect d'un thème, ce que Y fait d'ailleurs pour la rubrique. La lecture première, qui suivait R-33, le gardait conjoint et individu.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e9",
+   "valeur_X": "theme : non_distinctif",
+   "valeur_Y": "theme : difference",
+   "valeur_premiere": "non_distinctif (theme de la seule rubrique, comme le parent)",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : un theme dont l'aspect ne contient que le saint",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "motif": "§ 6 : un élément se juge avec ses termes. Dans la lecture commune aux fiches, l'aspect du theme contient « male saint as founder of Order », que ni le parent ni toutes les sœurs ne disent : ce theme n'est pas impliqué par le parent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première suivait R-33 (un theme de sujet le saint, d'aspect la rubrique ; le rôle de fondateur conjoint) ; X et Y s'accordent sur la lecture littérale du 4.3, antérieure à R-33 : accord non rouvert (O-10). La sorte et le marquage du theme suivent la structure commune aux fiches."
+ },
+ "fiche_adjugee": "adjugees/4dd133b5.json",
+ "regles_creees": []
+}

@@ -1,0 +1,172 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3fef24e5",
+  "notation": "11H(ALL SAINTS)69",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Tous Saints, tous les saints martyrs, confesseurs, ermites etc., qui sont au ciel - corps du saint malmené",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ALL SAINTS)69 : nom entre parenthèses puis suffixe 69"
+    },
+    {
+     "source": "parent",
+     "citation": "« Tous Saints, … - martyre, souffrance, malheurs, mort du saint » : même gabarit",
+     "notation": "11H(ALL SAINTS)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "martyrs, confesseurs, ermites",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« All Saints, 'all who are redeemed and now in Heaven' » : l'autre langue ne détaille pas les trois espèces ; aucun mot-clé ne les isole"
+    },
+    {
+     "source": "libelle",
+     "citation": "trois noms nus, espèces de saints"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ALL SAINTS)6",
+   "mots": "martyre, souffrance, malheurs, mort du saint",
+   "description": "la rubrique du martyre, de la souffrance et de la mort ; le libellé en retient le corps malmené"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "tous les saints du ciel (martyrs, confesseurs, ermites), le corps du saint malmené",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Tous Saints",
+      "sorte": "entite",
+      "nom": [
+       "ALL SAINTS",
+       "TOUS SAINTS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saints",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "martyrs, confesseurs, ermites",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:martyr",
+        "lex:confesseur",
+        "lex:ermite"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "quantification",
+      "marque": "non_distinctif",
+      "mots": "tous les",
+      "quant": "tous",
+      "porte_sur": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "ciel",
+      "sorte": "individu",
+      "type": "lex:ciel"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "au ciel",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "corps",
+      "sorte": "individu",
+      "type": "lex:corps"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du",
+      "de": "e7",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "malmené",
+      "porte_sur": "e7",
+      "propriete": "lex:malmené"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L8",
+      "description": "élément quantification sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D1 (martyrs, confesseurs, ermites). « etc. » : aucune fonction du guide (omis de Φ, signalé). « tous » : quantification (L8). « corps du saint » : « du saint » reprend le groupe (générique) ; « de » écrit en relation lex:de. Le groupe nommé : clés de la notation et du libellé (5.3)."
+}

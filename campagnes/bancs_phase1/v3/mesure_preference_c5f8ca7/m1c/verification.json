@@ -1,0 +1,272 @@
+{
+ "un_seul_mot_par_element": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_chaque_element_est_un_element_reel_des_deux_passes": {
+  "ok": true,
+  "detail": []
+ },
+ "cle_strate_recalculee_depuis_les_sources": {
+  "ok": true,
+  "detail": []
+ },
+ "cle_aucun_texte_interrompu": {
+  "ok": true,
+  "detail": null
+ },
+ "cle_aucun_doublon_d_element": {
+  "ok": true,
+  "detail": null
+ },
+ "tirage_reproduit_par_la_graine": {
+  "ok": true,
+  "detail": {
+   "graine": 20261214,
+   "n_par_strate": 40,
+   "attendus": 240,
+   "dans_la_cle": 240
+  }
+ },
+ "effectifs_par_strate_et_langue_au_plus_n": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_questions_identiques_a_la_consigne": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_cles_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_cles_sens": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_ids_egaux_a_ceux_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_md_ids_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_aucune_notation_dans_les_feuilles": {
+  "ok": true,
+  "detail": []
+ },
+ "fr_texte_mot_phrase_alignes_sur_les_sources": {
+  "ok": true,
+  "detail": {
+   "alignes": 120,
+   "elements": 120
+  }
+ },
+ "fr_aucun_champ_de_la_cle_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_lemmes_de_la_feuille_egaux_a_l_union_des_sources_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_de_tete_attendues": {
+  "ok": true,
+  "detail": null
+ },
+ "en_questions_identiques_a_la_consigne": {
+  "ok": true,
+  "detail": null
+ },
+ "en_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "en_cles_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "en_cles_sens": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_hex8_uniques": {
+  "ok": true,
+  "detail": null
+ },
+ "en_ids_egaux_a_ceux_de_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "en_md_ids_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "en_aucune_notation_dans_les_feuilles": {
+  "ok": true,
+  "detail": []
+ },
+ "en_texte_mot_phrase_alignes_sur_les_sources": {
+  "ok": true,
+  "detail": {
+   "alignes": 120,
+   "elements": 120
+  }
+ },
+ "en_aucun_champ_de_la_cle_dans_les_elements": {
+  "ok": true,
+  "detail": null
+ },
+ "ids_uniques_entre_langues": {
+  "ok": true,
+  "detail": null
+ },
+ "fr_position_independante_de_la_strate_H_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 1.943,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "fr_id_independant_de_la_strate_H_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.69,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "fr_position_independante_de_la_strate_R_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -1.459,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "fr_id_independant_de_la_strate_R_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.685,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "fr_position_independante_de_la_strate_commun": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.484,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "fr_id_independant_de_la_strate_commun": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.006,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_position_independante_de_la_strate_H_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -1.369,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_id_independant_de_la_strate_H_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 2.422,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_position_independante_de_la_strate_R_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 1.136,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_id_independant_de_la_strate_R_seul": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -2.249,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_position_independante_de_la_strate_commun": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": 0.234,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "en_id_independant_de_la_strate_commun": {
+  "ok": true,
+  "detail": {
+   "z_mann_whitney": -0.173,
+   "n": [
+    40,
+    80
+   ]
+  }
+ },
+ "_effectifs": {
+  "ok": true,
+  "detail": {
+   "fr": {
+    "commun": 40,
+    "R_seul": 40,
+    "H_seul": 40
+   },
+   "en": {
+    "H_seul": 40,
+    "commun": 40,
+    "R_seul": 40
+   }
+  }
+ }
+}

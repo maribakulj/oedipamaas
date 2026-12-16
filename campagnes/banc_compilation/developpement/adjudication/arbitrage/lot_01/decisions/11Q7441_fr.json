@@ -1,0 +1,38 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11Q7441",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/e26fa5fe.json",
+  "empreinte": "70adbf6dea58816bfa11d053a304dd81b1ea8f0c3a30013cf36d77dc9d940b7a"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/e26fa5fe/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/e26fa5fe/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e1 (union des trois termes) : individu ; contexte 11Q744",
+   "valeur_Y": "sorte de e1 : entite ; pas de contexte",
+   "valeur_premiere": "un événement (sorte sans objet) ; pas de contexte",
+   "decision": "sorte de e1 : entite (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma) ; le contexte du parent gardé",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent que par la sorte, qui ne passe pas dans q_ref. Les trois termes sont au pluriel (« offices nocturnes, vigiles ou matines ») : le 5.13 donne entite. Le parent, non redit, va en contexte (5.1), que Y omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait l'office comme un événement ; les deux fiches l'écrivent comme un référent, point sur lequel elles s'accordent. Elle mettait aussi la précision synonymes, les deux fiches alternative_explicite (« ou »), sans effet sur Φ."
+ },
+ "fiche_adjugee": "adjugees/e26fa5fe.json",
+ "regles_creees": []
+}

@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(PETER)131",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u082.json",
+  "empreinte": "16d10a2108708ee08371eb3257fa74df5b60669f5468aa9f9c5700fbf8ce2e04"
+ },
+ "fiches": {
+  "X": "paquets/u082/fiche_X.json",
+  "Y": "paquets/u082/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction de deux groupes (événement et patient)",
+   "valeur_Y": "disjonction de deux groupes (événement et patient)",
+   "valeur_premiere": "un événement de prédicat l'union lex:consécration_d_un_ordre / lex:approbation_d_une_règle, sans disjonction",
+   "decision": "un seul événement, de prédicat l'union des deux termes, chacun un seul type composé ; pas de disjonction de groupes",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« consécration d'un Ordre, approbation d'une Règle » : deux termes d'une énumération"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 3.1 (un seul référent, de type l'union des termes) et le 5.2 (« Ne décomposez pas un terme d'union », chaque terme est un seul type composé). La disjonction de groupes est réservée à une alternative entre structures (3.2). Les termes sont des noms d'action : un événement (5.6).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u082.json",
+ "regles_creees": []
+}

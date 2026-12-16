@@ -1,0 +1,91 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71B23",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/fdea0909.json",
+    "empreinte": "721698058df31bfcf40701ff6d69b88bc1bc3a35859471a74c28af3fd41f9e9e"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/fdea0909/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/fdea0909/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 D4 « story of Mahalaleel »",
+      "valeur_Y": "aucune construction",
+      "valeur_premiere": "c1 D4 « story of Mahalaleel »",
+      "decision": "un D4 sur « story of Mahalaleel »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« story of Mahalaleel » : mot de rubrique suivi de « of » et d'une figure, hors préfixe entre parenthèses"
+        }
+      ],
+      "motif": "R-19 : le D4 se relève selon la lettre du 2.1 ; Y l'omet.",
+      "regles": [
+        "R-19"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "possession littérale : un référent « story », relation lex:of, distincts",
+      "valeur_Y": "theme de sujet Mahalaleel, d'aspect « story », sans la relation lex:of",
+      "valeur_premiere": "theme de sujet Mahalaleel, d'aspect « story » et la relation lex:of",
+      "decision": "un theme de sujet la figure, d'aspect le mot de rubrique et la relation lex:of",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« story of Mahalaleel »"
+        }
+      ],
+      "motif": "R-19 : Φ s'écrit comme le mot de rubrique du 4.9, theme dont la figure est le sujet et dont le mot et la relation lex:of forment l'aspect ; X écrit la possession littérale, que R-19 écarte, Y omet la relation.",
+      "regles": [
+        "R-19"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (L1)",
+      "valeur_premiere": "non_representable (L1)",
+      "decision": "non_representable, limite L1",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« story of Mahalaleel »"
+        }
+      ],
+      "motif": "Conséquence de l1.phi : un theme rend la lecture non représentable (règle fixe du 7.2).",
+      "regles": [
+        "R-19"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/fdea0909.json",
+  "regles_creees": []
+}

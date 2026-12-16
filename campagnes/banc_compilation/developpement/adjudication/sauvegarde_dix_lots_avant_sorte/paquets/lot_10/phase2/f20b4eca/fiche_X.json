@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f20b4eca",
+  "notation": "94M25",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Thésée amoureux de Phèdre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« amoureux de » : un prédicat à deux figures, Thésée et Phèdre"
+    },
+    {
+     "source": "parent",
+     "citation": "« les amours de Thésée »",
+     "notation": "94M2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la fille de Minos",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté avec son complément, une figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Minos' daughter »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thésée amoureux de Phèdre, qui est la fille de Minos",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THESEE",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Thésée"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHEDRE",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "Phèdre"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:amoureux_de",
+      "vers": "e2",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "amoureux de"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "id": "e4",
+      "marque": "difference",
+      "mots": "amoureux de"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:fille",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "la fille"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MINOS",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "Minos"
+     },
+     {
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e6",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e6"
+      ],
+      "id": "e8",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(t),['THESEE']), nom(v(p),['PHEDRE']), relation(v(t),amoureux_de,v(p)), distincts(v(t),v(p)), type(v(p),fille), nom(v(m),['MINOS']), relation(v(p),de,v(m)), distincts(v(p),v(m))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : « amoureux de » est un état à deux figures ; je l'écris en relation lex:amoureux_de (participe + préposition, 5.2), non en événement avec porteur (L5). D4 : « la fille de Minos », apposition à Phèdre : un seul référent, type fille, relation lex:de vers Minos (du possédé vers le possesseur). Parent : Thésée est son sujet, mais le libellé le répète : non distinctif."
+}

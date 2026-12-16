@@ -1,0 +1,199 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "da56f995",
+  "notation": "11HH(GENEVIEVE)81",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "post-mortem occurrences ~ St. Genevieve - finding, transportation of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(GENEVIEVE)81 : un nom entre parenthèses suivi du suffixe 81"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - beatification, canonization of female saint » : « female saint » tient la place du nom",
+     "notation": "11HH(GENEVIEVE)84"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "post-mortem occurrences ~ St. Genevieve - finding, transportation of relics of female saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« post-mortem occurrences ~ St. Genevieve » : le « ~ » répété du parent",
+     "notation": "11HH(GENEVIEVE)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "finding, transportation",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« finding » est un terme entier ; « transporting » n'est qu'un mot dérivé de « transportation » et ne compte pas : un seul terme, synonymes par la règle 2 du 3.2 (Φ identique à l'énumération)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de sainte Geneviève sous l'aspect des événements posthumes : la découverte ou la translation de ses reliques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GENEVIEVE",
+      "marque": "non_distinctif",
+      "mots": "Genevieve"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:post_mortem_occurrence",
+      "marque": "non_distinctif",
+      "mots": "post-mortem occurrences"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:find",
+        "lex:transportation"
+       ]
+      },
+      "marque": "difference",
+      "mots": "finding, transportation"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "marque": "difference",
+      "mots": "relics"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "transportation of relics"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "of female saint"
+     },
+     {
+      "id": "e9",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:female_saint",
+      "marque": "non_distinctif",
+      "mots": "female saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "« post-mortem occurrences ~ St. Genevieve » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "littéralement (4.3) : la rubrique « post-mortem occurrences » pour sujet, et Geneviève seulement dans l'aspect",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« post-mortem occurrences ~ St. Genevieve » : le gabarit « R ~ X » d'une notation à nom, où X est le sujet (R-28)",
+     "notation": "11HH(GENEVIEVE)8"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« R ~ X » : un seul theme, de sujet Geneviève (R-28), non distinctif (parent). Après le tiret, des noms d'action : un événement, les reliques patientes (5.6). « of female saint » est le générique qui reprend X : pas de D4 ; la relation lex:of des reliques vers la sainte est écrite, sans distincts. « female saint » : un type composé (l'autre langue dit « la sainte »), non distinctif (le parent fr dit « Ste Geneviève »). « post-mortem occurrences » : un seul type (mot-clé « post-mortem »)."
+}

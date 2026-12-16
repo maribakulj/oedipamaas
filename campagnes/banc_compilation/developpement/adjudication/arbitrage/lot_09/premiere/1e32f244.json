@@ -1,0 +1,72 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1e32f244",
+  "notation": "31E23334",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mort violente causée par des objets empoisonnés",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "non_distinctif",
+      "mots": "mort"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:violent",
+      "marque": "non_distinctif",
+      "mots": "violente"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:objet",
+      "marque": "difference",
+      "mots": "objets"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:empoisonné",
+      "marque": "difference",
+      "mots": "empoisonnés"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:causé_par",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "causée par"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(m), mort), propriete(v(m), violent), type(v(o), objet), propriete(v(o), 'empoisonné'), relation(v(m), 'causé_par', v(o))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur (aucune figure). « causée par » : un participe et sa préposition, type de la relation de l'événement vers les objets (5.2). « mort violente causée par » vient du parent ; les objets empoisonnés distinguent (relation prise avec ses termes). L'enfant 31EE23334 (mort incertaine, personne blessée) contredit le libellé ; il n'exclut rien (pratique E-8)."
+}

@@ -1,0 +1,67 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25F29(KANGAROO)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/ab5bb713.json",
+    "empreinte": "38b7e4550ee873cc38218e923cba210fb84c47931a03e3d563a0fd1b8e87df39"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/ab5bb713/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/ab5bb713/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « mammals » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « mammals » de sorte individu",
+      "valeur_premiere": "référent « mammals » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « mammals » est de sorte individu.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "other mammals: kangaroo"
+        }
+      ],
+      "motif": "Point de sorte. Catégorie de gabarit au pluriel (« mammals ») et espèce au singulier (« kangaroo ») sur un même référent : sorte individu, celle du mot de l'espèce (R-4). Le relevé ne l'a pas listé (lectures non appariées par inclusion).",
+      "regles": [
+        "R-4"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "residu : « sauf » = « les mammifères que les sœurs … ne couvrent pas »",
+      "valeur_Y": "residu : « sauf » = les notations des sœurs (25F29(ARMADILLO) … 25FF29(...))",
+      "valeur_premiere": "residu : sauf les mammifères des classes sœurs du parent (non visibles sur la feuille)",
+      "decision": "Sous-point residu : la classe résiduelle sauf les cas des sœurs, nommés par leurs notations (écriture de Y).",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "other mammals: armadillo",
+          "notation": "25F29(ARMADILLO)"
+        }
+      ],
+      "motif": "Le 4.5 écrit le residu par la classe et, « sauf », les cas des sœurs nommés par leurs notations. Le « sauf » de X dit l'inverse (les mammifères que les sœurs ne couvrent pas) : il retirerait de la classe ce qu'elle doit garder.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Le « sauf » : la lecture première le rapportait aux classes sœurs du parent, que « other » vise et que la feuille ne montre pas ; le 4.5 nomme les sœurs de la feuille, ce que fait Y : la décision suit le texte du guide."
+  },
+  "fiche_adjugee": "adjugees/ab5bb713.json"
+}

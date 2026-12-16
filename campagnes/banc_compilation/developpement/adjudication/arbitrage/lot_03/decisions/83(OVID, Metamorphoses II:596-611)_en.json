@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses II:596-611)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/0a615356.json",
+  "empreinte": "ea124914642654ff9ae17db8e6b178a3b962f0d0edd67b6655a3f0978c44e098"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/0a615356/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/0a615356/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Phaethon’s fall, Callisto, Coronis, Aglauros, Europa »",
+     "notation": "83(OVID, Metamorphoses II)"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/0a615356.json",
+ "regles_creees": []
+}

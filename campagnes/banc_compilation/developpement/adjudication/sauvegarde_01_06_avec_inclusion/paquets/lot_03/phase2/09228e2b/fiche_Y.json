@@ -1,0 +1,69 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "09228e2b",
+  "notation": "41C642",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "oeufs, plats d'oeufs",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« oeuf » seul, au lemme près de « oeufs » (3.2 règle 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« eggs, egg-dishes » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des oeufs, ou des plats d'oeufs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:oeuf",
+        "lex:plat_d_oeufs"
+       ]
+      },
+      "mots": "oeufs, plats d'oeufs",
+      "id": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), oeuf), type(v(e1), plat_d_oeufs)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Synonymes par les mots-clés (« oeuf » seul parmi les termes), bien que « plats d'oeufs » soit plus spécifique : le guide ne regarde que la source. « plats d'oeufs » : terme d'union de plusieurs mots (5.2). L'union n'est pas impliquée par le parent « produits laitiers et oeufs » : différence."
+}

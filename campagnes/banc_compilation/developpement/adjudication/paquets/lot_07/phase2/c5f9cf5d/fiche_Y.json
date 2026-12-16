@@ -1,0 +1,78 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c5f9cf5d",
+  "notation": "25G3(APPLE-TREE)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "arbres : pommier",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« arbres (avec NOM) » : « pommier » remplit la place du nom, une espèce d'arbre",
+     "notation": "25G3(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« arbres : acacia », « arbres: érable » : même gabarit",
+     "notation": "25G3(ACACIA)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« pommier »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des arbres qui sont des pommiers",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:arbre",
+      "marque": "non_distinctif",
+      "mots": "arbres"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:pommier",
+      "marque": "difference",
+      "mots": "pommier"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), arbre), type(v(x), pommier)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Notation à nom commun sans suffixe : pas de D8. Catégorie : un type de plus sur le même référent (4.3). Toutes les sœurs disent « arbres » : non distinctif ; « pommier » distingue. Le pluriel ne compte pas."
+}

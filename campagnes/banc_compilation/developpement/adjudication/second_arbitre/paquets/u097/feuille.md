@@ -1,0 +1,35 @@
+### e16abbfb — 25G41(ORCHID) (fr)
+
+- **Libellé (fr)** : fleurs : orchidée
+- **Libellé (en)** : flowers: orchid
+- **Parent(s)** :
+  - 25G41(...) — en : flowers (with NAME) ; fr : fleurs (avec NOM)
+- **Sœurs** :
+  - 25G41(ALMOND-BLOSSOM) — en : flowers: almond-blossom ; fr : fleurs : fleur d'amandier
+  - 25G41(ANEMONE) — en : flowers: anemone ; fr : fleurs : anémone
+  - 25G41(BUTTERCUP) — en : flowers: buttercup ; fr : fleurs : bouton d'or (renoncule)
+  - 25G41(CARNATION) — en : flowers: carnation ; fr : fleurs : oeillet
+  - 25G41(COLUMBINE) — en : flowers: columbine ; fr : fleurs : ancolie
+  - 25G41(CORNFLOWER) — en : flowers: cornflower ; fr : fleurs: bleuet
+  - 25G41(CROCUS) — en : flowers: crocus ; fr : fleurs : crocus
+  - 25G41(HELIOTROPE) — en : flowers: heliotrope ; fr : fleurs : héliotrope
+  - 25G41(HYACINTH) — en : flowers: hyacinth ; fr : fleurs : jacinthe
+  - 25G41(IMMORTELLE) — en : flowers: immortelle ; fr : fleurs : immortelle
+  - 25G41(LILY) — en : flowers: lily ; fr : fleurs : lis
+  - 25G41(LOTUS) — en : flowers: lotus ; fr : fleurs : lotus
+  - 25G41(NARCISSUS) — en : flowers: narcissus ; fr : fleurs : narcisse
+  - 25G41(PETUNIA) — en : flowers: petunia ; fr : fleurs : pétunia
+  - 25G41(POPPY) — en : flowers: poppy ; fr : fleurs : pavot
+  - 25G41(ROSE) — en : flowers: rose ; fr : fleurs : rose
+  - 25G41(SUNFLOWER) — en : flowers: sunflower ; fr : fleurs : tournesol
+  - 25G41(TULIP) — en : flowers: tulip ; fr : fleurs : tulipe
+  - 25G41(VIOLET) — en : flowers: violet ; fr : fleurs : violette
+  - 25G41(WATER-LILY) — en : flowers: water-lily ; fr : fleurs : nénuphar
+  - 25GG41(...) — en : fabulous flowers (with NAME) ; fr : fleurs fantastiques (avec NOM)
+- **Enfants** :
+  - 25GG41(ORCHID) — en : flowers: orchid - GG - fantastic plants, fabulous vegetation ; fr : fleurs : orchidée - GG - plantes fantastiques, végétation fictive
+- **Mots-clés (en)** :
+  - orchid
+- **Mots-clés (fr)** :
+  - orchidée
+- **Notes** : non disponibles dans la base

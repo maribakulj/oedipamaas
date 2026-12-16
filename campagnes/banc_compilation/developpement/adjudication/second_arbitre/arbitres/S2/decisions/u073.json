@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25G3(POPLAR)",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u073.json",
+  "empreinte": "52d3fbcc4fef31444740d8d9b4bc60337b6b6d055ad5acfff278acd05281f6c1"
+ },
+ "fiches": {
+  "X": "paquets/u073/fiche_X.json",
+  "Y": "paquets/u073/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : l'arbre de sorte individu",
+   "valeur_Y": "point de sorte : l'arbre de sorte entite",
+   "valeur_premiere": "point de sorte : l'arbre de sorte individu (R-4)",
+   "decision": "point de sorte : le référent de l'arbre est de sorte individu",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« trees: poplar » : l'espèce « poplar » est au singulier"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte que donne le mot de l'espèce, individu au singulier.",
+   "regles": [
+    "R-4"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u073.json",
+ "regles_creees": []
+}

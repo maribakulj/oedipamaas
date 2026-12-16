@@ -1,0 +1,165 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "50fcee28",
+  "notation": "83(OVID, Metamorphoses V:385-424)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Calliope sings: Dis and the rape of Proserpine",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« Calliope sings » précède « : » et n'est pas un genre dont la suite est une espèce"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Calliope sings: Cupid makes Dis fall in love » : même gabarit : contexte « Calliope sings » puis scène",
+     "notation": "83(OVID, Metamorphoses V:332-384)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« Dis and the rape of Proserpine » n'est pas une espèce de « Calliope sings » : pas categorie"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Dis and the rape of Proserpine",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« Dis » (figure) et un événement dont Proserpine est le patient, présents ensemble"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« the rape of Proserpine » a un déterminant et un complément : pas un nom d'action nu (3.8)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses V)",
+   "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+   "description": "le livre V des Métamorphoses d'Ovide : la notation porte la référence, le libellé non"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Calliope chante : l'image montre Calliope qui chante, Dis, et l'enlèvement de Proserpine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CALLIOPE",
+      "marque": "non_distinctif",
+      "mots": "Calliope"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:sing",
+      "marque": "difference",
+      "mots": "sings"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Calliope sings"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIS",
+      "marque": "difference",
+      "mots": "Dis"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:rape",
+      "marque": "difference",
+      "mots": "rape"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PROSERPINE",
+      "marque": "non_distinctif",
+      "mots": "Proserpine"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "rape of Proserpine"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['CALLIOPE']), evenement(v(ev2), sing), role(v(ev2), agent, v(x1)), nom(v(x4), ['DIS']), evenement(v(ev5), rape), nom(v(x6), ['PROSERPINE']), role(v(ev5), patient, v(x6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Dis traité sous l'aspect de l'enlèvement (rubrique thématique)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c2": {
+     "fonction": "rubrique_thematique"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the rape of Proserpine » : déterminant et complément, contre-indice de 3.8"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : « Calliope sings: » peut aussi se lire comme discours rapporté (contenu non figuré, 5.6) ; aucune source de la feuille ne l'exclut, mais le guide ne le règle pas : je garde le contexte exigé (4.3). « Dis and the rape » : D1 de fonction incertaine (coprésence d'une figure et d'un événement). Dis n'est pas dans le parent."
+}

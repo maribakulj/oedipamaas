@@ -1,0 +1,1228 @@
+[
+ {
+  "id": "f76fcd61",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Coquille ne désigne pas un blindage métallique (bouclier de pièce d'artillerie) ; lemmes bruités."
+ },
+ {
+  "id": "1f22154e",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:13265011-n": "oui"
+  },
+  "justification": "Partie n'a pas le sens de dot ; la dot est un don de mariage, donc hyponyme du don."
+ },
+ {
+  "id": "fe585e83",
+  "e1": "non",
+  "e3": "incertain",
+  "k": {
+   "wn30:02512053-n": "oui"
+  },
+  "justification": "Port ne désigne pas un poisson (carangue) ; la carangue est un poisson."
+ },
+ {
+  "id": "cb46032f",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Sceau (cachet) distinct de phoque (homophonie sceau/seau et lemmes bruités) ; le phoque est un animal représentable."
+ },
+ {
+  "id": "b7f242cb",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Main seule ne signifie pas aide (seulement dans coup de main) ; sens abstrait."
+ },
+ {
+  "id": "3c60661d",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:14580897-n": "non"
+  },
+  "justification": "Roi désigne bien la carte à jouer ; ici c'est le souverain ; une carte n'est pas une matière."
+ },
+ {
+  "id": "fc797195",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Plume n'a pas le sens technique de rame à plat dans l'usage courant ; acte nautique abstrait."
+ },
+ {
+  "id": "4bcf8054",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Feuille ne désigne pas un jeune élégant ; un jeune fringant est une personne."
+ },
+ {
+  "id": "5f14b721",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Flûte n'est pas une banderole (lemmes bruités) ; banderole/bannière relève du vocabulaire iconographique."
+ },
+ {
+  "id": "81f5a483",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Main seule ne signifie pas assistance ; sens abstrait."
+ },
+ {
+  "id": "4ca43711",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Femme = personne de sexe féminin, sens du texte ; une femme est une personne."
+ },
+ {
+  "id": "97102636",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Servante = domestique, sens du texte ; une servante est une personne."
+ },
+ {
+  "id": "e139c6a8",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Bout n'est pas le joueur de football (end) ; un joueur est une personne."
+ },
+ {
+  "id": "00167d27",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Mendiant = pauvre qui vit de la mendicité, sens du texte ; une personne."
+ },
+ {
+  "id": "5c82b24b",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:01207609-n": "non"
+  },
+  "justification": "Gorge n'a pas le sens d'étreinte/acceptation affectueuse ; sens abstrait ; une étreinte n'est pas une aide."
+ },
+ {
+  "id": "3b82a6ca",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Route n'est pas l'épreuve d'athlétisme sur piste ; sens sportif abstrait."
+ },
+ {
+  "id": "78d3bd62",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Main n'a pas le sens de bras/saillie (arm of a record player) en français."
+ },
+ {
+  "id": "bf0148a4",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Navire n'est pas une saucière (lemmes bruités) ; la saucière est un objet de vaisselle de nature morte."
+ },
+ {
+  "id": "eafdb293",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:15113229-n": "oui"
+  },
+  "justification": "Homme n'est pas la jeunesse comme période de vie ; la jeunesse est une période."
+ },
+ {
+  "id": "754b285d",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Croix n'a pas le sens d'hybridation (croisement) en français courant ; terme de génétique."
+ },
+ {
+  "id": "e9e6e206",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:05225602-n": "oui"
+  },
+  "justification": "Feuille n'est pas une partie plate du corps (blade) ; une telle partie est une structure anatomique."
+ },
+ {
+  "id": "253e611e",
+  "e1": "non",
+  "e3": "incertain",
+  "k": {
+   "wn30:09385911-n": "oui"
+  },
+  "justification": "Temple (édifice) n'est pas la tempe en français ; la tempe est une partie du corps, rarement citée."
+ },
+ {
+  "id": "67374147",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Cintre n'est pas l'ouvrier qui accroche ; un ouvrier est une personne."
+ },
+ {
+  "id": "7a8dfb05",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:03178782-n": "non"
+  },
+  "justification": "Groupe n'est pas une bande/rayure ; une rayure n'est pas forcément une oeuvre décorative."
+ },
+ {
+  "id": "a41c0b34",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Corde n'a pas le sens de cours/série d'événements ; sens abstrait."
+ },
+ {
+  "id": "37a5f551",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06263369-n": "oui"
+  },
+  "justification": "Feuille = journal (feuille de chou) possible mais le tabloïd précis est douteux ; ici c'est la feuille imprimée ; un tabloïd relève de la presse."
+ },
+ {
+  "id": "9f51141e",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Titre = intitulé placé en tête d'un texte ; c'est le sens ici (titre de la planche) ; titres et légendes courants."
+ },
+ {
+  "id": "fe342794",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00027167-n": "non"
+  },
+  "justification": "Figure n'est pas un scénario/cadre d'oeuvre ; un cadre (contexte) n'est pas un point de l'espace."
+ },
+ {
+  "id": "9a3dba3f",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Maison n'est pas la plaque de départ du baseball."
+ },
+ {
+  "id": "3fed75c8",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Image n'a pas le sens d'expression sans mots/manifestation ; abstrait."
+ },
+ {
+  "id": "887cebcb",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:03051540-n": "oui"
+  },
+  "justification": "Habit = vêtement ; ici l'habit dominicain ; un vêtement est un article d'habillement."
+ },
+ {
+  "id": "ece005a0",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Croix n'est pas un hybride biologique ; terme de génétique."
+ },
+ {
+  "id": "9ce48c76",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Trait n'est pas une profession (lemmes bruités) ; sens abstrait."
+ },
+ {
+  "id": "233455dc",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:03895293-n": "oui"
+  },
+  "justification": "Canal = conduit d'eau, sens ici ; un canal est un passage pour l'eau."
+ },
+ {
+  "id": "e9e56ae5",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03248958-n": "non"
+  },
+  "justification": "Le vin rosé s'écrit rosé ; rose seul pour le vin est familier ; ici la fleur ; un vin n'est pas une drogue."
+ },
+ {
+  "id": "d2778a6a",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Atelier désigne le lieu, pas un acteur/travailleur."
+ },
+ {
+  "id": "d6dfc669",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Assiette n'est pas un blindage métallique ; c'est un plat."
+ },
+ {
+  "id": "d0ecd5de",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Gravure n'est pas le texte imprimé ; un texte est une communication."
+ },
+ {
+  "id": "f763835a",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Tomber peut signifier passer à un état (tomber malade) mais ici chute physique de l'eau ; abstrait."
+ },
+ {
+  "id": "0fbef8ce",
+  "e1": "non",
+  "e3": "incertain",
+  "k": {
+   "wn30:04297476-n": "incertain"
+  },
+  "justification": "Paysage n'est pas le décor de théâtre ; décors de scène parfois décrits ; décor partie ou tout du plateau, doute."
+ },
+ {
+  "id": "7d6ae1a9",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:04341686-n": "oui"
+  },
+  "justification": "Livre n'est pas la fourrière ; une fourrière est une enceinte construite."
+ },
+ {
+  "id": "9e2803bd",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:07951464-n": "oui"
+  },
+  "justification": "Corps de textes possible mais rare (corps de lois) ; ici le cadavre du Christ ; un corpus est une collection."
+ },
+ {
+  "id": "b18c3257",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:03309808-n": "oui"
+  },
+  "justification": "Reste de tissu (coupon) possible par spécialisation du sens général ; ici les restes saints ; un reste d'étoffe est du tissu."
+ },
+ {
+  "id": "0cf9017c",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Test = épreuve/examen, sens abstrait ; ici le test est l'objet tenu en main."
+ },
+ {
+  "id": "e6a134d8",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Presse n'est pas courant pour l'acte de presser (pression) ; ici machine d'imprimerie."
+ },
+ {
+  "id": "26dfd165",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Livre n'est pas l'action de marteler ; confusion de lemmes."
+ },
+ {
+  "id": "08ade89a",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Feuille n'est pas un certificat ; un document est une communication."
+ },
+ {
+  "id": "9f17e9cf",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:08648322-n": "non"
+  },
+  "justification": "Paysage = aspect d'un lieu, sens du texte ; un aspect n'est pas une région."
+ },
+ {
+  "id": "c3ef0a49",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00015388-n": "oui"
+  },
+  "justification": "Tête = tête de bétail ; ici la tête de la femme ; un animal domestique est un animal."
+ },
+ {
+  "id": "f60160a4",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:03294048-n": "oui"
+  },
+  "justification": "Cheval = cheval d'arçons de gymnastique ; ici l'animal ; un agrès est un équipement."
+ },
+ {
+  "id": "dcab42bc",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Tête = individu (par tête) existe ; ici la tête du corps ; personne est un sujet courant."
+ },
+ {
+  "id": "95594d40",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:07974025-n": "non"
+  },
+  "justification": "La femme (collectif, womanhood) est un emploi générique possible ; ici une femme individuelle ; le sexe n'est pas un statut social."
+ },
+ {
+  "id": "a7ff4437",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:07965085-n": "oui"
+  },
+  "justification": "Église = communauté des fidèles, sens admis ; ici l'édifice ; une communauté est un corps de personnes."
+ },
+ {
+  "id": "b95d2e63",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Pèlerinage n'est pas un Pères pèlerins du Mayflower ; sens historique précis."
+ },
+ {
+  "id": "fa5d08a2",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Trait n'a pas le sens de cours/série d'événements ; abstrait."
+ },
+ {
+  "id": "2c39c5ac",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Porte n'est pas une série du football américain."
+ },
+ {
+  "id": "6962357d",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Mèche n'est pas un fusible électrique."
+ },
+ {
+  "id": "7ee953b2",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Bras de fauteuil = accoudoir, sens existant ; ici le bras de l'homme."
+ },
+ {
+  "id": "52afaf7a",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Livre n'est pas l'action de marteler ; confusion de lemmes."
+ },
+ {
+  "id": "c57a204f",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:02834778-n": "oui"
+  },
+  "justification": "Pièce n'est pas un grand-bi ; un grand-bi est un vélo."
+ },
+ {
+  "id": "4e5c84eb",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Test = essai/épreuve (acte) existe ; ici objet tenu en main ; acte abstrait."
+ },
+ {
+  "id": "4a4f6f05",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Compas n'a pas le sens d'étendue/portée en français courant."
+ },
+ {
+  "id": "1084c0a5",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Main n'est pas une saillie ressemblant à un bras ; sens étranger."
+ },
+ {
+  "id": "bc461c03",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Vallée = longue dépression du terrain ; sens du texte ; élément de paysage."
+ },
+ {
+  "id": "af4288ce",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Coin = cale en bois existe ; ici l'angle de l'atelier ; objet technique peu iconographique."
+ },
+ {
+  "id": "fcf75238",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:05750657-n": "non"
+  },
+  "justification": "Coupe d'un vêtement existe ; ici coupe anatomique ; une coupe n'est pas forcément la mode du moment."
+ },
+ {
+  "id": "c4bc963e",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Tombeau = lieu de sépulture, sens du texte."
+ },
+ {
+  "id": "a360c6c7",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "non",
+  "justification": "Entasser = accumuler, ici des malades entassés, extension du sens ; verbe générique."
+ },
+ {
+  "id": "7fdf81f0",
+  "e1": "oui",
+  "e2": "incertain",
+  "e3": "oui",
+  "justification": "Galerie = couloir à pièces sur le côté possible ; ici plutôt salle d'exposition longue."
+ },
+ {
+  "id": "72900a6c",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Sceau = cachet gravé pour authentifier, sens du texte."
+ },
+ {
+  "id": "d6228096",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Image = image de télévision existe ; ici image de gravure ; une image est une communication visuelle."
+ },
+ {
+  "id": "274774af",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00024720-n": "non"
+  },
+  "justification": "Occasion = opportunité existe ; ici circonstance de la cérémonie ; une opportunité n'est pas un état."
+ },
+ {
+  "id": "569845eb",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00015388-n": "oui"
+  },
+  "justification": "Enfant n'est pas un jeune animal ; un jeune animal est un animal."
+ },
+ {
+  "id": "9b7e95ac",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00024720-n": "oui"
+  },
+  "justification": "Image n'est pas une situation (picture politique) en français courant ; situation = état des choses."
+ },
+ {
+  "id": "5de96dcd",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06343971-n": "oui"
+  },
+  "justification": "Étendard n'est pas un titre pleine page de journal ; un manchette est un titre."
+ },
+ {
+  "id": "7d692c03",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06598915-n": "incertain"
+  },
+  "justification": "Filet n'est pas la règle d'un ordre religieux ; une règle n'est pas clairement un contenu."
+ },
+ {
+  "id": "7390739b",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00030358-n": "incertain"
+  },
+  "justification": "Le noir désigne le centre d'une cible (faire mouche) mais le sens glosé est un succès exact ; ici la couleur ; un succès n'est pas toujours un acte."
+ },
+ {
+  "id": "1aa8de43",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Jeune ne se dit pas spécifiquement des cultures cueillies précocement."
+ },
+ {
+  "id": "1acd3957",
+  "e1": "oui",
+  "e2": "incertain",
+  "e3": "oui",
+  "justification": "Registre = livre de comptes possible ; ici registres calligraphiés non précisés."
+ },
+ {
+  "id": "53553b03",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Table = meuble à plateau, sens du texte."
+ },
+ {
+  "id": "8cdaf6d9",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:10241300-n": "oui"
+  },
+  "justification": "Main n'est pas un ouvrier agricole en français courant ; un manoeuvre est un ouvrier."
+ },
+ {
+  "id": "27fe2dd4",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00947128-n": "oui"
+  },
+  "justification": "Habit n'est pas l'abus de drogues ; l'abus est un usage."
+ },
+ {
+  "id": "29f8db88",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:13893786-n": "oui"
+  },
+  "justification": "Trace n'est pas le sillon d'un disque ; un sillon de disque est un sillon."
+ },
+ {
+  "id": "db858f81",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:01861778-n": "oui"
+  },
+  "justification": "Sirène n'est pas une renarde ; la renarde est un animal de fables et de scènes de chasse, un mammifère."
+ },
+ {
+  "id": "7b017b94",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:08510666-n": "oui"
+  },
+  "justification": "Couvercle n'est pas synonyme du dessus d'un objet ; le dessus est une face."
+ },
+ {
+  "id": "fe21a130",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "incertain",
+  "justification": "Pierre d'angle existe mais le sens glosé de pierre de fondation datée est spécialisé ; ici matériau ; sens rare en iconographie."
+ },
+ {
+  "id": "d4865ba3",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Titre au singulier n'est pas le générique de film ; un texte écrit est une communication."
+ },
+ {
+  "id": "cb58426f",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Église n'est pas la célébration d'un office ; l'office relève des scènes religieuses."
+ },
+ {
+  "id": "8620e0de",
+  "e1": "oui",
+  "e2": "incertain",
+  "e3": "non",
+  "k": {
+   "wn30:13809207-n": "oui"
+  },
+  "justification": "Reste = ce qui demeure ; ici restes mortels des saints, proche ; un reste est une partie d'un tout."
+ },
+ {
+  "id": "fc6252a6",
+  "e1": "non",
+  "e3": "incertain",
+  "justification": "Évêque n'est pas le fou aux échecs en français ; pièces d'échecs possibles dans les scènes de jeu."
+ },
+ {
+  "id": "9e0b8482",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:05125377-n": "oui"
+  },
+  "justification": "Vue au sens d'horizon d'intérêt (vues, perspectives) possible ; ici vue topographique ; un horizon est une portée."
+ },
+ {
+  "id": "7f883308",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:13809207-n": "non"
+  },
+  "justification": "Rocher peut désigner la matière rocheuse mais c'est ici un bloc ; la matière n'est pas une partie."
+ },
+ {
+  "id": "7b400f73",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Ombre en dessin = ombrage mais le sens glosé de dégradé est précis ; ici ombres portées."
+ },
+ {
+  "id": "7b72b6ec",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Ange n'est pas une chute d'eau (Angel Falls) ; nom propre."
+ },
+ {
+  "id": "b9544aad",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Homme = être humain, ici un jeune homme."
+ },
+ {
+  "id": "a33b2e5a",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Église n'est pas l'office religieux ; l'édifice est visé ici."
+ },
+ {
+  "id": "0fe83bce",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00030358-n": "oui"
+  },
+  "justification": "Couleur n'est pas un lancer de baseball ; un lancer est un acte."
+ },
+ {
+  "id": "93822ff3",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Fond n'est pas le sexe oral ; lemmes bruités."
+ },
+ {
+  "id": "85a5f949",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Image au sens de sosie (elle est l'image de sa mère) douteux ; ici image de gravure ; un sosie est une personne."
+ },
+ {
+  "id": "282dbbb1",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:07352190-n": "oui"
+  },
+  "justification": "Tonneau n'est pas un rouleau de mer ; un rouleau est une vague."
+ },
+ {
+  "id": "c56187ec",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00027167-n": "oui"
+  },
+  "justification": "Cou n'est pas un col de montagne (col) ; un col est un lieu."
+ },
+ {
+  "id": "233f893b",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Noix familier pour nigaud possible, rare ; ici le fruit ; un excentrique est une personne."
+ },
+ {
+  "id": "58e8a017",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Dessiner n'est pas étirer le métal (tirer) ; sens technique."
+ },
+ {
+  "id": "1fc7992b",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:07956887-n": "oui"
+  },
+  "justification": "Couleur = flush au poker existe ; ici couleur de peau ; une couleur est une main de cartes."
+ },
+ {
+  "id": "6eff9526",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Genou animal parfois dit mais le grasset est le terme propre ; ici genou humain ; articulation oui."
+ },
+ {
+  "id": "7cf99376",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Chemin au sens de ligne de conduite figuré possible ; ici chemin de halage."
+ },
+ {
+  "id": "05d2f49b",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Doigt de gant existe ; ici les doigts de la main ; sens technique d'habillement."
+ },
+ {
+  "id": "e20a85e8",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Fond n'est pas le chapiteau d'une colonne ; le chapiteau est un élément d'architecture."
+ },
+ {
+  "id": "8d952c1e",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Île au sens figuré de zone isolée (île de verdure) possible ; ici une île réelle."
+ },
+ {
+  "id": "f0eb7e8c",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Frère = frère de sang, sens existant ; ici frères religieux (confrères)."
+ },
+ {
+  "id": "524b55eb",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:01051331-n": "oui"
+  },
+  "justification": "Manche n'est pas l'acte de mettre en place ; le set est un placement."
+ },
+ {
+  "id": "485550d5",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Figure n'est pas un chiffre en français courant."
+ },
+ {
+  "id": "7e3f6ca6",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:04564698-n": "incertain"
+  },
+  "justification": "Canal = voie d'eau navigable, sens du texte ; un canal est une voie de passage mais la glose du but vise route ou chemin terrestre."
+ },
+ {
+  "id": "6391c58d",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:03899328-n": "oui"
+  },
+  "justification": "Chemin de halage = sentier le long d'un canal, sens du texte ; c'est un chemin."
+ },
+ {
+  "id": "73d430e7",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:08630039-n": "oui"
+  },
+  "justification": "Le bas = partie inférieure existe ; ici locution en bas (tête en bas) ; une partie inférieure est une région."
+ },
+ {
+  "id": "c8409bf1",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:05074774-n": "non"
+  },
+  "justification": "Bec n'est pas un point cardinal ; une direction n'est pas une position."
+ },
+ {
+  "id": "212da32a",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00027167-n": "oui"
+  },
+  "justification": "Linge n'est pas la blanchisserie ; un lieu de travail est un lieu."
+ },
+ {
+  "id": "42e863d9",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00620752-n": "non"
+  },
+  "justification": "Eau n'est pas un effort ; un effort n'est pas un travail rémunéré."
+ },
+ {
+  "id": "3bd64e36",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Bâton n'est pas un Polonais ; un Polonais est une personne."
+ },
+ {
+  "id": "e7ef0b89",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "La femme comme classe (collectif) possible ; ici une vieille femme individuelle."
+ },
+ {
+  "id": "9ffaa2c1",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06392001-n": "oui"
+  },
+  "justification": "Tête n'est pas un chapitre ; un chapitre est une section."
+ },
+ {
+  "id": "2db03036",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:00022903-n": "oui"
+  },
+  "justification": "Bonnet n'est pas une tasse ; une tasse est un artefact de table."
+ },
+ {
+  "id": "7e5dd4a6",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:09812338-n": "non"
+  },
+  "justification": "Peintre en bâtiment/décorateur possible ; ici artiste ; un décorateur n'est pas toujours un artiste."
+ },
+ {
+  "id": "79fe62e8",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "incertain",
+  "justification": "Croix = marque de deux lignes croisées existe ; ici la croix du supplice ; sens de signe graphique, rare comme sujet."
+ },
+ {
+  "id": "045110ef",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00027167-n": "incertain"
+  },
+  "justification": "Avant = partie antérieure, sens du texte (avant du vaisseau) ; une face n'est pas clairement un point de l'espace."
+ },
+ {
+  "id": "047821a6",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:06817782-n": "oui"
+  },
+  "justification": "Tête de flèche existe ; ici la tête de l'apôtre ; un signe fléché est une marque."
+ },
+ {
+  "id": "f53a4c61",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:07970406-n": "incertain"
+  },
+  "justification": "Homme n'est pas le couple marié (lemmes bruités) ; couple relève du mariage, mais pas forcément avec enfants."
+ },
+ {
+  "id": "f2f143e1",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:05216365-n": "oui"
+  },
+  "justification": "Figure comme corps (belle figure, figure humaine) possible en art ; ici personnage allégorique ; un corps humain est un corps."
+ },
+ {
+  "id": "1979f1ea",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Charbon n'est pas un contact avec un danger (brush)."
+ },
+ {
+  "id": "a16d1dcb",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Homme n'est pas un jeune ; sens d'âge visible en art."
+ },
+ {
+  "id": "ce4028ab",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Porte n'est pas une série du football américain."
+ },
+ {
+  "id": "7876dba8",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Habit n'est pas une habitude psychologique en français courant."
+ },
+ {
+  "id": "69f30067",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:09632518-n": "oui"
+  },
+  "justification": "Servante = domestique, sens du texte ; un domestique est un travailleur."
+ },
+ {
+  "id": "5aee0de8",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:13741022-n": "non"
+  },
+  "justification": "Manche n'est pas une paire ; une paire n'est pas un chiffre."
+ },
+ {
+  "id": "be2800e0",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Habit n'est pas une habitude psychologique."
+ },
+ {
+  "id": "d3c4f2be",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00031264-n": "oui"
+  },
+  "justification": "Coeur au sens de noyau d'un groupe (le coeur de l'équipe) possible ; ici coeur enflammé ; un noyau est un groupe."
+ },
+ {
+  "id": "718928b7",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:04916342-n": "oui"
+  },
+  "justification": "Siècle n'est pas l'âge d'une chose ; l'âge est une propriété."
+ },
+ {
+  "id": "c560be04",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00007846-n": "oui"
+  },
+  "justification": "Coin n'est pas un Angle (peuple germanique) ; un Angle est une personne."
+ },
+ {
+  "id": "8889abe7",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:07942152-n": "oui"
+  },
+  "justification": "Malades = les gens malades, sens du texte ; ce sont des gens."
+ },
+ {
+  "id": "3afd9d28",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:00033020-n": "oui"
+  },
+  "justification": "Coquille = faute d'impression existe ; ici coquille de noix ; erreur dans un texte est communication."
+ },
+ {
+  "id": "20446815",
+  "e1": "non",
+  "e3": "oui",
+  "justification": "Imprimerie désigne l'atelier ou l'art, non la machine (presse) ; presse d'imprimerie fréquente en iconographie."
+ },
+ {
+  "id": "d6696ea8",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00031264-n": "oui"
+  },
+  "justification": "Assemblée = personnes réunies dans un but commun, sens du texte."
+ },
+ {
+  "id": "c36f7c0e",
+  "e1": "non",
+  "e3": "non",
+  "k": {
+   "wn30:01017987-n": "non"
+  },
+  "justification": "Habit n'est pas habitude psychologique ; une habitude n'est pas l'acte de continuer."
+ },
+ {
+  "id": "ae0fdeb9",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "k": {
+   "wn30:00017222-n": "oui"
+  },
+  "justification": "Arbre = plante ligneuse, sens du texte."
+ },
+ {
+  "id": "79192681",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Homme = individu masculin ; registre familier du gloss mais homme couvre ce sens."
+ },
+ {
+  "id": "15aea70f",
+  "e1": "oui",
+  "e2": "oui",
+  "e3": "oui",
+  "justification": "Lit = meuble pour dormir, sens du texte."
+ },
+ {
+  "id": "64ba8ccd",
+  "e1": "non",
+  "e3": "non",
+  "justification": "Croix n'a pas le sens d'hybridation (croisement) en français courant."
+ },
+ {
+  "id": "1d65c771",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "non",
+  "k": {
+   "wn30:10162991-n": "oui"
+  },
+  "justification": "Cadre = cadre administratif/dirigeant possible mais la glose vise un responsable d'administration publique ; ici cadre du tableau ; un gestionnaire est un responsable."
+ },
+ {
+  "id": "bdc19bf6",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "oui",
+  "justification": "Porter = être vêtu de, sens existant ; ici transporter le reliquaire."
+ },
+ {
+  "id": "b99794a0",
+  "e1": "oui",
+  "e2": "non",
+  "e3": "non",
+  "justification": "Soldat = fourmi/termite soldat existe en zoologie ; ici militaire."
+ },
+ {
+  "id": "7dd2d4db",
+  "e1": "non",
+  "e3": "oui",
+  "k": {
+   "wn30:03953416-n": "non"
+  },
+  "justification": "Reliquaire est une châsse, pas un lieu de culte (sanctuaire) ; un lieu sacré n'est pas forcément un édifice de culte collectif."
+ },
+ {
+  "id": "832bebc8",
+  "e1": "incertain",
+  "e2": "non",
+  "e3": "incertain",
+  "k": {
+   "wn30:09632518-n": "oui"
+  },
+  "justification": "Femme pour femme de ménage (j'ai une femme qui vient) familier ; ici une vieille dame ; une employée est une travailleuse."
+ }
+]

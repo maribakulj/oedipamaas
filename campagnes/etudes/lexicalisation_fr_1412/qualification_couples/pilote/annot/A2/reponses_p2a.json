@@ -1,0 +1,17 @@
+[
+ {"id":"7684cad9","reponse":"oui","justification":"Équivalent usuel : jour = day (période de 24 h, lumière du jour, date)."},
+ {"id":"180ff9a7","reponse":"oui","justification":"Rapidité = quickness, équivalent courant (aussi speed, swiftness)."},
+ {"id":"f0f9046d","reponse":"non","motif":"sans_rapport","justification":"Requête = request/petition/query ; « effort » (peine, force dépensée) n'a aucun sens commun avec requête."},
+ {"id":"3f18f399","reponse":"non","motif":"sans_rapport","justification":"« exertion » (effort physique) n'est pas un équivalent de requête (demande, request)."},
+ {"id":"0442091a","reponse":"oui","justification":"Pignouf (familier, rustre, malotru) = oaf, lout, boor ; doute léger sur l'intensité du registre seulement."},
+ {"id":"adfbc46c","reponse":"oui","justification":"Antipathie = antipathy, aversion ; « repugnance » désigne la même aversion, emploi réel possible ; doute : nuance d'intensité."},
+ {"id":"ce595e25","reponse":"oui","justification":"Calotte glaciaire = ice cap, équivalent usuel (aussi ice sheet)."},
+ {"id":"22416764","reponse":"oui","justification":"Fermeture Éclair = zip (britannique) / zipper (américain) ; équivalent courant."},
+ {"id":"69fdd1ac","reponse":"oui","justification":"Porte = door, équivalent usuel."},
+ {"id":"c8095f90","reponse":"oui","justification":"Cravache = riding crop ; « whip » est donné par les dictionnaires bilingues ; doute léger : whip plus général."},
+ {"id":"f6763061","reponse":"oui","justification":"Vaticinateur (celui qui prophétise) = vaticinator, mot anglais rare mais existant et calque exact ; doute : rareté des deux termes."},
+ {"id":"baf46aaf","reponse":"oui","justification":"Jet (action de jeter, lancer) = throw, par exemple un jet de pierre, a throw."},
+ {"id":"8536c032","reponse":"oui","justification":"Chardonneret = goldfinch (Carduelis carduelis), équivalent exact."},
+ {"id":"36d35e44","reponse":"oui","justification":"Patrimoine (biens hérités) = patrimony ; équivalent attesté, à côté de heritage/estate."},
+ {"id":"0c189d49","reponse":"non","motif":"sens_voisin","justification":"Génie (esprit, bon ou mauvais génie) = genie, spirit, genius ; « angel » seulement apparenté (guardian angel). Doute : bon génie ~ guardian angel."}
+]

@@ -1,0 +1,5 @@
+valeur,unites,points,points_erreur,taux_erreur_points,ic_bas,ic_haut,n_interpretation,p_interpretation,ic_bas_interpretation,ic_haut_interpretation,n_limite_langage,p_limite_langage,ic_bas_limite_langage,ic_haut_limite_langage,n_erreur_ressource,p_erreur_ressource,ic_bas_erreur_ressource,ic_haut_erreur_ressource,n_erreur_annotateur,p_erreur_annotateur,ic_bas_erreur_annotateur,ic_haut_erreur_annotateur,n_cause_incertaine
+desaccord_de_forme,,135,0,0.000000,0.000000,0.027668,135,1.000000,0.972332,1.000000,0,0.000000,0.000000,0.027668,0,0.000000,0.000000,0.027668,0,0.000000,0.000000,0.027668,4
+erreur_annotation,,623,623,1.000000,0.993872,1.000000,38,0.060995,0.044758,0.082613,33,0.052970,0.037963,0.073455,0,0.000000,0.000000,0.006128,552,0.886035,0.858681,0.908658,34
+erreur_des_deux,,126,126,1.000000,0.970414,1.000000,2,0.015873,0.004364,0.056029,22,0.174603,0.118227,0.250234,0,0.000000,0.000000,0.029586,102,0.809524,0.732206,0.868527,12
+intrinseque,,9,0,0.000000,0.000000,0.299145,9,1.000000,0.700855,1.000000,0,0.000000,0.000000,0.299145,0,0.000000,0.000000,0.299145,0,0.000000,0.000000,0.299145,1

@@ -1,0 +1,34 @@
+### 90315b94 — 92E51 (fr)
+
+- **Libellé (fr)** : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa)
+- **Libellé (en)** : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa)
+- **Parent(s)** :
+  - 92E5 — en : gods of the winds ; fr : les dieux des vents
+- **Sœurs** :
+  - 92E52 — en : Notus (Auster), the south wind; 'Austro' (Ripa) ; fr : Notus (Auster), le vent du sud; 'Austro' (Ripa)
+  - 92E53 — en : Eurus (Argestes), the (south-)east wind ; fr : Eurus (Argestes), le vent du (sud-)est
+  - 92E54 — en : (story of) Zephyrus (Favonius), the west wind; 'Favonio o Zeffiro' (Ripa) ; fr : (histoire de) Zéphyr (Favonius), le vent d'ouest; 'Favonio o Zeffiro' (Ripa)
+  - 92E55 — en : (story of) Aeolus, guardian of the winds; 'Eolo' (Ripa) ; fr : (histoire d') Éole, maître des vents; 'Eolo' (Ripa)
+  - 92E56 — en : other gods of the winds ; fr : autres dieux des vents
+- **Enfants** :
+  - 92E511 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - early life, prime youth ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - première période de la vie, petite enfance
+  - 92E512 — en : love-affairs of Boreas ; fr : les amours de Borée
+  - 92E513 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - most important deeds ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - exploits majeurs
+  - 92E514 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - aggressive, unfriendly activities and relationships ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - activités et relations agressives, hostiles
+  - 92E515 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - non-aggressive, friendly or neutral activities and relationships ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - activités et relations non-agressives, amicales ou neutres
+  - 92E516 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - suffering, misfortune ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - souffrance, mésaventures
+  - 92E517 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - specific aspects, allegorical aspects, as patron of ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - aspects spécifiques, aspects allégoriques, en tant que protecteur de
+  - 92E518 — en : (story of) Boreas (Aquilo), the north wind; 'Borea overo Aquilone' (Ripa) - attributes ; fr : (histoire de) Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa) - attributs
+  - 92E519 — en : offspring, companion(s), train etc. of Boreas ; fr : progéniture, compagnon(s), suite etc. de Borée
+- **Mots-clés (en)** :
+  - Borea overo Aquilone
+  - Boreas
+  - Ripa
+  - north wind
+- **Mots-clés (fr)** :
+  - Borea overo Aquilone
+  - Boreas
+  - Borée
+  - Ripa
+  - vent du nord
+- **Notes** : non disponibles dans la base

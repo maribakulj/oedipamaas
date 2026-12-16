@@ -1,0 +1,40 @@
+rang;code;nom;E;gain_paquet_lignes
+1;A1;Aspect « - » d'une personne : événement, rôle, portrait, groupe;0;12792
+2;L1b;Coordination dans une scène (participants, événements);0;4980
+3;A3;Personne héritée non liée;0;4867
+4;P3;Parenthèse : précision lexicale, domaine, glose;0;2608
+5;R2;Lecture : complément prépositionnel non rattaché;0;2865
+6;R3;Lecture : relative, participiale, gérondif, subordonnée;0;1835
+7;L11;Rôles : événement sans participant lu;0;1706
+8;L1;Coordination de termes de classe (énumération, paire, ellipse);0;995
+9;W1h;Mot non couvert : composé à trait d'union (lexique);K;1507
+10;R1;Lecture : composé nominal, modification nominale;0;1509
+11;S1;Sections à lettres doublées (AA, FF, HH…);0;2012
+12;S8;Genre du gabarit sans lien dans K;K;741
+13;W1a;Mot non couvert : adjectif non lu;0;863
+14;S7;Nom de gabarit sans traduction française;K;1561
+15;S2;Gabarit à remplir « (...) » et notations à nom hors index;0;454
+16;L2;Possession, parenté (possessif);0;631
+17;P2;Parenthèse : complément prépositionnel;0;539
+18;S6;Subdivision d'une notation à nom (différence non lue);0;1180
+19;R4;Lecture : apposition, prédicat-arguments, autre;0;637
+20;L3;Nombres, quantité, pluralité, groupe;0;389
+21;X1;Lecture en échec (composé à traits d'union, titre cité);0;359
+22;P1;Parenthèse : renvoi (livre, source, numéro);0;329
+23;W1o;Mot non couvert : nom ou verbe (hors composé);0;246
+24;W2;Mot non couvert : nom propre, étiquette douteuse;0;166
+25;W4;Mot non couvert : autre;0;143
+26;R6;Lecture : nom propre composé;0;97
+27;A2;Contexte ou thème : queue « ~ », « (~ …) », contexte avant « : »;1;6330
+28;R5;Lecture : récit à plusieurs événements;1;4325
+29;A1d;Aspect « - » d'une personne : thème ou période;1;4518
+30;L5;Exclusion, classe résiduelle, « specific aspects »;1;1200
+31;L13;Sujet du genre (« portraits of X »);1;395
+32;L9;Modalité facultative (« sometimes », « avec ou sans », parenthèses);1;151
+33;W3;Mot non couvert : adverbe;1;140
+34;L4;Négation propositionnelle;1;67
+35;S5;Attributs (« attributes of X: … »);1;51
+36;L7;Modalité : antériorité, non affirmé, traditionnel, ancien;1;66
+37;L14;Référence textuelle (livre + numéros);1;14
+38;M;Convention documentaire (« may be attached », « specific aspects »);2;1383
+39;S3;Notions abstraites (famille 5, personnifications);2;860

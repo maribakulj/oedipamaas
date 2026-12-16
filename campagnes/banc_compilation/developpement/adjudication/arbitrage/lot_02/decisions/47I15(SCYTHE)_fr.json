@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47I15(SCYTHE)",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/563b719d.json",
+    "empreinte": "201efc2667b10c088c225e044d7fd77fc85f6aa14f3fb50690460c4349e3e209"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/563b719d/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/563b719d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « matériel » de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 « matériel » de sorte individu",
+      "valeur_premiere": "référent « matériel » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « matériel » est de sorte individu.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "matériel agricole : faux"
+        }
+      ],
+      "motif": "Point de sorte. Le référent porte la catégorie de gabarit (« matériel agricole », nom collectif, au pluriel dans l'autre langue : « agricultural implements ») et l'espèce au singulier (« faux ») : la sorte est celle du mot de l'espèce, individu (R-4, appliquée à une catégorie collective).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/563b719d.json"
+}

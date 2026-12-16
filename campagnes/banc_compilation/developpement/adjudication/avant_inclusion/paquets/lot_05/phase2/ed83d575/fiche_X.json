@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ed83d575",
+  "notation": "31A4413",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "un seul oeil",
+   "precisions": {
+    "numeral": [
+     "cardinalite_figuree"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« un seul » : un nombre figuré, un œil"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« êtres à une seule jambe », « êtres sans tête » : le nombre des parties distingue",
+     "notation": "31A4412"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "aucun nom d'ensemble connu : pas d'épithète d'un ensemble"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des êtres qui ont un seul œil",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:être",
+      "mots": "êtres"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "collection",
+      "type": "lex:oeil",
+      "mots": "un seul oeil"
+     },
+     {
+      "id": "e3",
+      "nature": "nombre",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "valeur": 1,
+      "mots": "un seul"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:avoir",
+      "vers": "e2",
+      "mots": "ayant"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), 'être'), type(v(e2), oeil), nombre(v(e2), 1), relation(v(e1), avoir, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« n'ayant qu'un seul » : je lis « seul » comme l'intensif du numéral (nombre exact 1), non comme une quantification L8 : doute, le guide classe « seul » en quantification. « ayant » : relation lex:avoir de l'être vers l'œil. « êtres » et « ayant » sont dans le parent : non distinctifs."
+}

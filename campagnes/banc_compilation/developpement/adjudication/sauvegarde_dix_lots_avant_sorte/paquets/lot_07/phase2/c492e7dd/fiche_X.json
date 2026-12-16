@@ -1,0 +1,109 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c492e7dd",
+  "notation": "42A312",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "child suckled by an animal",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un participe passif « suckled by » à deux figures : l'enfant et l'animal"
+    },
+    {
+     "source": "parent",
+     "citation": "« nursing, suckling »",
+     "notation": "42A31"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "42A31",
+   "mots": "nursing, suckling",
+   "description": "l'allaitement"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un enfant allaité par un animal",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:child",
+      "mots": "child"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:suckle",
+      "mots": "suckled"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "child suckled"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:animal",
+      "mots": "animal"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "by an animal"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "suckled by"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(c),child), evenement(v(e),suckle), role(v(e),patient,v(c)), type(v(a),animal), role(v(e),agent,v(a)), distincts(v(c),v(a))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Passif : l'enfant est patient, l'animal agent (5.6). L'allaitement est dans le parent : l'événement est non distinctif; l'enfant et l'animal distinguent de la sœur « wet-nurse »."
+}

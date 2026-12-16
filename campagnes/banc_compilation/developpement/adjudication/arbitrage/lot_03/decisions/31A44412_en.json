@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31A44412",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/af2b15c8.json",
+  "empreinte": "4b134b62f244736448daebafaef7dd3a99d34f8f5a491c1234e17b7a27cdb3e1"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/af2b15c8/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/af2b15c8/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« excessive hairiness - AA - female » : une femelle velue, non une personne",
+     "notation": "31AA4441"
+    },
+    {
+     "source": "parent",
+     "citation": "« excessive hairiness »",
+     "notation": "31A4441"
+    }
+   ],
+   "motif": "§ 6 : non distinctif si un parent l'implique ou si toutes les sœurs le contiennent ou l'impliquent ; la sœur 31AA4441 ne dit que « female » (4.10 : la qualification n'a pas d'autre sens), le parent pas davantage.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/af2b15c8.json",
+ "regles_creees": []
+}

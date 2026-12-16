@@ -1,0 +1,224 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2f3282c9",
+    "notation": "23G2",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "year divided into two seasons ~ still lifes of flowers and/or fruits",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« year divided into three seasons ~ still lifes of flowers and/or fruits » : le même aspect chez toutes les sœurs",
+          "notation": "23G3"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "two seasons",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "enfants",
+          "citation": "« winter half-year ~ still lifes of flowers and/or fruits (year divided into two seasons) » : une seule des deux saisons suffit",
+          "notation": "23G21"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "flowers and/or fruits",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« and/or » entre deux noms de même niveau"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "still lifes of flowers and/or fruits",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« still lifes » est un mot de genre (4.1), avec son sujet"
+        },
+        {
+          "source": "parent",
+          "citation": "« seasons of the year represented by still lifes of flowers and/or fruits » : l'œuvre est une nature morte",
+          "notation": "23G"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'année divisée en deux saisons, sous l'aspect des natures mortes de fleurs ou de fruits",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:year",
+            "marque": "non_distinctif",
+            "mots": "year"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:season",
+            "marque": "non_distinctif",
+            "mots": "seasons"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:divided_into",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "divided into"
+          },
+          {
+            "id": "e4",
+            "nature": "genre",
+            "genre": "lex:still_life",
+            "marque": "non_distinctif",
+            "mots": "still lifes"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:flower",
+                "lex:fruit"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "flowers and/or fruits"
+          },
+          {
+            "id": "e6",
+            "nature": "sujet_oeuvre",
+            "sujets": [
+              "e5"
+            ],
+            "marque": "non_distinctif",
+            "mots": "still lifes of"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : le lien avec les natures mortes"
+          },
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L3",
+            "description": "le lien entre la nature morte et les fleurs ou fruits qu'elle représente"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une image qui montre l'année et ses deux saisons",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« winter half-year ~ … (year divided into two seasons) » relève de la notation et ne montre qu'une saison",
+          "notation": "23G21"
+        },
+        {
+          "source": "enfants",
+          "citation": "« summer half-year ~ … » : de même",
+          "notation": "23G22"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Le numéral compte les parties d'une division, non des figures : les enfants excluent la cardinalité figurée, et l'épithète d'ensemble laisse « two » hors de Φ, qui ne se distingue plus de 23G3 ; lacune du guide. « divided into » : participe et préposition, une relation (5.2). Le genre et son sujet sont dans l'aspect. Tout vient du parent ou de toutes les sœurs, sauf la division."
+}

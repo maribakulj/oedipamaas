@@ -1,0 +1,68 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12H13(VISHNU)1",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/7d99d003.json",
+    "empreinte": "e7a3fd2ad84d6090df4b7ae13dd20055aa1d2d3450a79c7240c01d8f9b1b83c0"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/7d99d003/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/7d99d003/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement ∪(première_période_de_la_vie, petite_enfance), Visnu patient",
+      "valeur_Y": "theme (sujet Visnu ; aspect concept ∪(première_période_de_la_vie, petite_enfance))",
+      "valeur_premiere": "theme, comme Y",
+      "decision": "Φ de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« première période de la vie, petite enfance » : l'aspect est formé sur « vie », mot de rubrique de la liste du 4.9"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« early life, prime youth » : formé sur « life »"
+        }
+      ],
+      "motif": "Règle A7-1 : un aspect de gabarit formé sur « vie » / « life » est un mot de rubrique du 4.9 (theme, L1), non un nom d'état ou d'action. L'événement de X ferait de la période de vie une action subie par Visnu (patient).",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable",
+      "valeur_premiere": "non_representable",
+      "decision": "non_representable",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« première période de la vie, petite enfance » : l'aspect est formé sur « vie », mot de rubrique de la liste du 4.9"
+        }
+      ],
+      "motif": "Conséquence de l1.phi, décidé par la règle A7-1 : un theme rend la lecture non représentable (règle fixe du 7.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7d99d003.json",
+  "regles_creees": []
+}

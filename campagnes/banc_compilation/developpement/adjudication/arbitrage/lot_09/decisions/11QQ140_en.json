@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11QQ140",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/b723c871.json",
+  "empreinte": "c570f3638917da1400d459a0d127838508d43e883fbadaedee4a4189bea830d4"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/b723c871/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/b723c871/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un type composé lex:female_martyr sur Martirio",
+   "valeur_Y": "type lex:martyr et propriété lex:female sur Martirio",
+   "valeur_premiere": "un type composé lex:female_martyr",
+   "decision": "un seul type composé lex:female_martyr",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« 'Martirio' (Ripa) - QQ - martyre » : un seul mot"
+    }
+   ],
+   "motif": "5.2 : hors d'une union, un groupe de mots s'écrit en un seul type composé quand l'autre langue le dit d'un seul mot ; « martyre » le fait. La décomposition en type et propriété est exclue par cette source.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/b723c871.json",
+ "regles_creees": []
+}

@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94L5",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/c8733ae7.json",
+    "empreinte": "421e73598c9d475475dc337c6b01742f29b723c0345fe2236e6350d5b0deac52"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/c8733ae7/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/c8733ae7/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "propriété union(non_aggressive, friendly, neutral)",
+      "valeur_Y": "trois propriétés en disjonction",
+      "valeur_premiere": "union, comme X",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« non-aggressive, friendly or neutral activities and relationships » : une alternative d'adjectifs sur le même nom"
+        }
+      ],
+      "motif": "Une union de propriétés et la disjonction de trois propriétés sur le même événement disent la même chose (§ 4.2) ; je retiens l'écriture la plus simple, l'union (X).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c8733ae7.json",
+  "regles_creees": []
+}

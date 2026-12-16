@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E1134",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/cd163eb0.json",
+    "empreinte": "ed6c21b4f147b7bfa6520d37f49ca0d059f7461198b93952063d7e8ceb8ca5d9"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/cd163eb0/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/cd163eb0/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "mariage : Moïse agent, Séphorah co_agent, distincts ; pas de réciprocité",
+      "valeur_Y": "les mêmes éléments, plus un élément autre de réciprocité (L5) et, dans Q, les deux en patient",
+      "valeur_premiere": "Moïse agent, Séphorah co_agent, distincts, sans réciprocité (dans l'aspect d'un theme, critère C1)",
+      "decision": "Φ de X : le participant de « with » régi par le nom d'action est co_agent (plus forte, L5) ; pas d'élément de réciprocité.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Moses' marriage with Zipporah"
+        }
+      ],
+      "motif": "Le 3.5 écrit le participant d'un « with » régi en co_agent ; il n'ajoute un élément de réciprocité que pour une relation que le libellé dit réciproque (« embracing », « dispute between »). Ici rien ne la marque : la tirer du sens de « marriage », c'est choisir un sens, que le 8.1 laisse ouvert.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait un theme de sujet Moïse, la scène étant écartée par l'enfant 71E11341 « birth of Gershom, son of Moses » (critère C1). X et Y s'accordent sur la scène ; l'unité n'est pas venue par O-4 et l'accord ne contredit aucun texte explicite : non rouvert (O-9). C1 n'est pas appliqué."
+  },
+  "fiche_adjugee": "adjugees/cd163eb0.json"
+}

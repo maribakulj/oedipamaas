@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A35",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/81735781.json",
+    "empreinte": "9f8272838f8ccd8e8e221dec048188d964bb61cfd9cffcacb889c42ffd8b2da8"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/81735781/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/81735781/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un second référent « senses » (propriété lex:five), relié par lex:one_of",
+      "valeur_Y": "un type lex:sense de plus sur le référent",
+      "valeur_premiere": "un type de plus oc:sens_un_des_cinq (sens marqué par la glose)",
+      "decision": "un type de plus, concept oc:sens_un_des_cinq, sur le référent ; pas de référent « senses »",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (one of the five senses) » : glose entre parenthèses qui fixe le sens de « touch, feeling »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« le toucher (un des cinq sens) »"
+        }
+      ],
+      "motif": "5.4 et 4.3 de l'adjudication : un sens que le libellé marque par une glose est un concept oc:. X fait des cinq sens un ensemble figuré relié (contre 4.6, épithète d'un ensemble) ; Y écrit un lex: qui perd la glose.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première donnait la sorte individu ; X et Y s'accordent sur concept, accord non rouvert (O-9 ; R-25 est postérieure, O-10)."
+  },
+  "fiche_adjugee": "adjugees/81735781.json",
+  "regles_creees": []
+}

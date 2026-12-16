@@ -1,0 +1,91 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(PETER)131",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/e6f8a751.json",
+  "empreinte": "12d7a971704dcad2564f4a6887abeca71d9a627c0f587c22bcf773f59be0782f"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/e6f8a751/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/e6f8a751/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 D8 subdivision",
+   "valeur_Y": "pas de D8",
+   "valeur_premiere": "c1 D8 subdivision",
+   "decision": "D8",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« aspects spécifiques ~ St Pierre - saint ~ consécration d'un Ordre, approbation d'une Règle » (notation 11H(PETER)131, à suffixe)"
+    }
+   ],
+   "motif": "2.1 : D8 quand la notation a la forme Racine(NOM)Suffixe. Un déclencheur oublié est une erreur (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "premier « ~ » : sujets les aspects spécifiques ; aspect Pierre",
+   "valeur_Y": "premier « ~ » : sujets Pierre ; aspect les aspects spécifiques",
+   "valeur_premiere": "sujets Pierre",
+   "decision": "theme de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« aspects spécifiques ~ St Pierre »"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter - male saint as founder of Order »",
+     "notation": "11H(PETER)13"
+    }
+   ],
+   "motif": "4.3 : un « ~ » s'écrit toujours par un theme, sujets ce qui le précède, aspect ce qui le suit ; le 4.9 ne vise que le mot de rubrique après le tiret « X - aspect ».",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction de deux groupes (événement et patient)",
+   "valeur_Y": "disjonction de deux groupes (événement et patient)",
+   "valeur_premiere": "un événement, union de deux types composés",
+   "decision": "union de types composés",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« consécration d'un Ordre, approbation d'une Règle »"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : 3.1, une énumération est l'union des termes sur un seul référent ; 5.2, chaque terme d'union est un seul type composé, sans décomposition. Le désaccord de sorte de « Ordre » (O-5) tombe avec cette écriture.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Orientation du premier theme : la lecture première prenait Pierre pour sujet ; le 4.3 donne pour sujets ce qui précède le « ~ »."
+ },
+ "fiche_adjugee": "adjugees/e6f8a751.json",
+ "regles_creees": []
+}

@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(JOHN OF CAPESTRANO)9",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/678309e3.json",
+    "empreinte": "66e65f104142f0be14f85bb8cbe2f8b39c916e6b83b199d58005d924fbaea930"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/678309e3/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/678309e3/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : type lex:saint et propriété lex:male",
+      "valeur_Y": "un seul type lex:male_saint",
+      "valeur_premiere": "un seul type lex:male_saint",
+      "decision": "lex:male_saint (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« portrait du saint » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première faisait de « of Capestrano » une origine (critère G-4, abandonné : cf. 04a926ae) ; X et Y s'accordent sur le nom JOHN OF CAPESTRANO, non rouvert."
+  },
+  "fiche_adjugee": "adjugees/678309e3.json",
+  "regles_creees": []
+}

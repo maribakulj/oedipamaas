@@ -1,0 +1,19 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "outils/vertical/coder.pl",
+  "/home/user/donnees/base",
+  "/home/user/donnees/vertical/textes.json",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_3eccd53/selectivite/codage_c4_vertical_complet_pas1.json",
+  "1",
+  "--k",
+  "/home/user/donnees/k/verticale_04_complet",
+  "--k-essai"
+ ],
+ "code": 0,
+ "duree_s": 132.3,
+ "cpu_utilisateur_s": 132.0,
+ "cpu_systeme_s": 2.7,
+ "pic_memoire_residente_Go": 0.97
+}

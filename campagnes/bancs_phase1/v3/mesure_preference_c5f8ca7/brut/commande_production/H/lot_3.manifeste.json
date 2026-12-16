@@ -1,0 +1,73 @@
+{
+  "codes": {"candidat":32,"conditionnel":5341,"etablissable":40,"non_certifie":11},
+  "couts_ms": {
+    "chargement":14615.219,
+    "compilation": {
+      "documents":100,
+      "max":4.747,
+      "mediane":1.638,
+      "moyenne":1.746,
+      "somme":174.568
+    },
+    "indexation": {
+      "documents":100,
+      "max":589.947,
+      "mediane":187.092,
+      "moyenne":201.434,
+      "somme":20143.412
+    },
+    "lecture": {
+      "documents":100,
+      "max":22.579,
+      "mediane":20.467,
+      "moyenne":20.504,
+      "somme":2050.363
+    },
+    "raisonnement": {
+      "documents":100,
+      "max":943.795,
+      "mediane":287.156,
+      "moyenne":332.336,
+      "somme":33233.608
+    },
+    "verification": {
+      "documents":100,
+      "max":262.559,
+      "mediane":27.525,
+      "moyenne":38.336,
+      "somme":3833.58
+    }
+  },
+  "documents":100,
+  "duree_s":83.57813286781311,
+  "entree":"/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/commande_production/entrees/lot_3.jsonl",
+  "erreurs":0,
+  "incomplets":0,
+  "lignes_vides":0,
+  "protocole":"1.1",
+  "raisonneur":"noyau-0.4",
+  "sha256_sortie":"7d0c087a7d709201ffa4a627fa03b9bf9b5c5d36ceb94ec4b16bbf7baaf83984",
+  "versions": {
+    "analyseur":"udpipe ; english-ewt-ud-2.5-191206.udpipe 784bd0fa85e3d831fd02a55290d0acfd05c953159dc38cc33d52e1b28add9957 ; french-gsd-ud-2.5-191206.udpipe 3b10b4c87e7667ac4cf5b301fa075720303c6a1d101cd11a62abde670bebea30",
+    "base":"iconclass 0595358b0e6e1635f254124ca37db49091102614 ; wordnet 3.0 ; requetes sha256:01456cd0359be4efd4b57815838bc84d04149436082869b5891717936f8f7902",
+    "k":"k_iconclass_0_4 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(7ac9188be56525eeb1a6009af490772c70396df024ca3529a87c5e5b5fef8512)",
+    "k_mode": {"mode":"complet","options": [],"usage":"normal"},
+    "langues": {"requete": ["en" ],"texte": ["en" ]},
+    "moteur":"1.0.0-j1",
+    "noyau":"noyau 0.4",
+    "preference": {"index":null,"politique":"historique","version":1},
+    "reglages": {
+      "ancrage":"defaut",
+      "budget":300000,
+      "delai_doux":"noyau",
+      "delai_ms":30000,
+      "garde_ms":65000,
+      "genre_par_defaut":"inconnu",
+      "refonte":false,
+      "sans_sens":false,
+      "sens_en":"tous",
+      "surete": []
+    },
+    "regles":"sha256:e873895431afb914d7a28c04b2afad8f149e943fa6c77dc8a6c44eff0d8062e8"
+  }
+}

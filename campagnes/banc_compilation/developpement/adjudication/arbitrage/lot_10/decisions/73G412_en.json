@@ -1,0 +1,108 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73G412",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/92670c1b.json",
+  "empreinte": "58cb837a61675efafe05877b2086b2cf76aa66a9ff4a7b80dcb7c078e3113717"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/92670c1b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/92670c1b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D1 sur le « ; »",
+   "valeur_Y": "un D1 `autre` : le « ; » entre deux propositions",
+   "valeur_premiere": "le D1 `autre`",
+   "decision": "un D1, fonction `autre`",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … fighting against the dragon and his followers; the dragon (Devil, Satan) is cast out of heaven »"
+    }
+   ],
+   "motif": "Le 2.1 compte parmi les D1 le point-virgule « entre deux termes ou plus de même nature (… deux verbes) ». Le « ; » coordonne ici deux propositions verbales (le combat, l'expulsion) ; aucune fonction du 3 ne décrit cette coordination : `autre` (même décision en 741b354b).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« against » : le dragon et ses partisans patients de « fight »",
+   "valeur_Y": "relations lex:against de l'événement vers eux",
+   "valeur_premiere": "rôles patient",
+   "decision": "rôles patient",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fighting against the dragon and his followers »"
+    }
+   ],
+   "motif": "L'adversaire d'une action (« against X ») est un participant de l'événement : rôle patient, non une relation (R-14).",
+   "regles": [
+    "R-14"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« out of heaven » : relation lex:out_of du dragon vers le ciel",
+   "valeur_Y": "relation de l'événement vers le ciel",
+   "valeur_premiere": "relation du dragon",
+   "decision": "relation du dragon vers le ciel",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the dragon … is cast out of heaven »"
+    }
+   ],
+   "motif": "L'origine d'un déplacement s'écrit par une relation de la figure vers le lieu ; elle ne part de l'événement que si le libellé ne dit pas la figure (R-3). Le dragon est dit.",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "distincts : Michel/anges, dragon/partisans, Michel/dragon",
+   "valeur_Y": "distincts : aussi Michel/partisans, anges/dragon, anges/partisans",
+   "valeur_premiere": "les distincts de Y",
+   "decision": "les distincts de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Michael and his angels fighting against the dragon and his followers »"
+    }
+   ],
+   "motif": "Le 5.8 pose distincts entre l'agent et le patient d'un verbe non réfléchi : Michel et ses anges sont agents, le dragon et ses partisans patients ; les quatre paires sont dues. X n'en écrit qu'une.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/92670c1b.json",
+ "regles_creees": []
+}

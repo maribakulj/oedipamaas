@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "563b719d",
+  "notation": "47I15(SCYTHE)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "matériel agricole : faux",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "47I15(...)",
+     "notation": "« matériel agricole (avec NOM) » : « faux » remplit la place du nom, une espèce de matériel agricole"
+    },
+    {
+     "source": "soeurs",
+     "citation": "47I15(FLAIL)",
+     "notation": "« matériel agricole : fléau » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une faux, qui est du matériel agricole",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:matériel",
+      "marque": "non_distinctif",
+      "mots": "matériel"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:agricole",
+      "marque": "non_distinctif",
+      "mots": "agricole"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:faux",
+      "marque": "difference",
+      "mots": "faux"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), 'matériel'), propriete(v(x), agricole), type(v(x), faux)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un seul « : » (D9), catégorie (4.3) : la faux est une espèce de matériel agricole, un type de plus sur le même référent. « matériel agricole » est décomposé (aucune source ne le donne en un mot). Le sens de « faux » reste ouvert (5.2)."
+}

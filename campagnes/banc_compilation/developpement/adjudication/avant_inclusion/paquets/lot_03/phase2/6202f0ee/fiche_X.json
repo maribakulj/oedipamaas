@@ -1,0 +1,189 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6202f0ee",
+  "notation": "31AA2363",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees",
+    "enumeration"
+   ],
+   "etendue": "couché sur un flanc, étendu",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lying on one side, stretched out » : deux termes aussi ; aucun mot-clé ne donne un seul terme (3.2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« couché sur un flanc, étendu » (31A2363) : même formule, sans autre indice",
+     "notation": "31A2363"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure féminine couchée sur un flanc et étendue (les deux états à la fois)",
+   "choix": {
+    "c1": {
+     "fonction": "epithetes_coordonnees"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "mots": "figure"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin",
+      "mots": "féminine"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "mots": "couché"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "mots": "flanc"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e4",
+      "mots": "sur"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "mots": "étendu"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), figure), propriete(v(e1), 'féminin'), propriete(v(e1), 'couché'), type(v(e4), flanc), relation(v(e1), sur, v(e4)), propriete(v(e1), 'étendu')])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "une figure féminine couchée sur un flanc, ou bien étendue",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "mots": "figure"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin",
+      "mots": "féminine"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "mots": "couché"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "mots": "flanc"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e4",
+      "mots": "sur"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "mots": "étendu"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3",
+        "e4",
+        "e5"
+       ],
+       [
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), figure), propriete(v(e1), 'féminin'), ou([et([propriete(v(e1), 'couché'), type(v(e4), flanc), relation(v(e1), sur, v(e4))]), propriete(v(e1), 'étendu')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Deux états coordonnés d'une figure : qualités conjointes (3.12) ou postures alternatives (3.1) ? Aucune source n'exclut l'une : pas d'enfant ; les sœurs (31AA2364 « couché sur le flanc … partie supérieure surélevée ») n'ont pas « étendu » seul. Les deux parents (31A2363, 31AA236) donnent tout : rien n'est une différence. « - AA - » n'est pas une construction (4.10)."
+}

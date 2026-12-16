@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7b160a44",
+  "notation": "48C3535",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "damascening, niello-ing",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« damascening » et « niello-ing » : les deux termes, séparés (3.2, critère 2 non rempli)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« damasquinage, niellure, orner de nielles » : pas moins de termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "damascening, niello-ing ~ applied arts",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« flat decoration ~ applied arts »",
+     "notation": "48C353"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un damasquinage ou un niellage, traité sous l'aspect des arts appliqués",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:damascene",
+        "lex:niello"
+       ]
+      },
+      "marque": "difference",
+      "mots": "damascening, niello-ing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:art",
+      "marque": "non_distinctif",
+      "mots": "arts"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:applied",
+      "marque": "non_distinctif",
+      "mots": "applied"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec le domaine des arts appliqués"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération : ni l'autre langue ni les mots-clés ne montrent des synonymes (3.2). Noms d'action sans participant : un événement, sujet du theme (R-48) ; gérondifs à l'infinitif (R-16). « applied arts » se décompose (5.2 : l'autre langue a deux mots). Le « ~ applied arts » est dans le parent et toutes les sœurs : non distinctif."
+}

@@ -1,0 +1,42 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71W64(Job 41)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u035.json",
+    "empreinte": "52443d1d805720e8b5113348e813d00b93b9bb747ee8d4dcde5e6037a8698e92"
+  },
+  "fiches": {
+    "X": "paquets/u035/fiche_X.json",
+    "Y": "paquets/u035/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Dieu, Job : sorte individu",
+      "valeur_Y": "Dieu, Job : sorte individu",
+      "valeur_premiere": "Dieu, Job : sorte individu",
+      "decision": "Dieu, Job : sorte individu (accord maintenu)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ God speaks to Job » : deux figures nommées au singulier"
+        }
+      ],
+      "motif": "Accord maintenu (pas d'O-4). 5.13 donne individu à une figure nommée au singulier ; que les référents nommés de l'aspect d'un theme soient concept, seule R-25, née après l'annotation, le dit : pas de réouverture (O-10), à lister pour la v2.2. Classé desaccord_de_forme faute d'un classement « accord » au schéma (critère manquant, BILAN).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u035.json",
+  "regles_creees": []
+}

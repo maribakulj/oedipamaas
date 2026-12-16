@@ -1,0 +1,43 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cc7083bf",
+  "notation": "92E41",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hespérus, aussi nommé Vesper",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Hespérus (Vesper)",
+      "sorte": "individu",
+      "nom": [
+       "HESPERUS",
+       "VESPER"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x1), ['HESPERUS', 'VESPER'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : une variante entre parenthèses est une clé de nom (5.3), non un D1. Le nom est dans le parent (« Hespérus et Phosphorus ») : non distinctif."
+}

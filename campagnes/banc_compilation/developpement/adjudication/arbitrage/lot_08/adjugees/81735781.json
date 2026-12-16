@@ -1,0 +1,120 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "81735781",
+    "notation": "31A35",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "touch, feeling",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« le toucher » : un seul mot pour deux termes (3.2, règle 1)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« feeling » seul (3.2, règle 2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "five senses",
+      "precisions": {
+        "numeral": [
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« the (five) senses » : le numéral nomme l'ensemble connu des sens, sans exiger qu'ils soient figurés",
+          "notation": "31A3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« sight, looking (one of the five senses) » : le même gabarit",
+          "notation": "31A31"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "oc:sens_un_des_cinq",
+      "glose": "le sens corporel, l'une des cinq facultés sensorielles, et non le geste de toucher un objet",
+      "mots": "one of the five senses",
+      "appuis": [
+        {
+          "source": "libelle",
+          "citation": "« (one of the five senses) » : une glose entre parenthèses qui fixe le sens"
+        },
+        {
+          "source": "parent",
+          "citation": "« the (five) senses »",
+          "notation": "31A3"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le toucher, au sens de l'un des cinq sens",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:touch",
+                "lex:feeling"
+              ]
+            },
+            "marque": "difference",
+            "mots": "touch, feeling"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "oc:sens_un_des_cinq",
+            "marque": "non_distinctif",
+            "mots": "one of the five senses"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([type(v(e1), touch), type(v(e1), feeling)]), type(v(e1), 'oc:sens_un_des_cinq')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Synonymes (l'autre langue a un mot) : une union. La glose entre parenthèses n'est pas un déclencheur ; elle marque le sens (5.4) : un concept, en type de plus. « five » : D12, épithète d'un ensemble, sans élément nombre. La glose est commune au parent et aux sœurs : non distinctive. Sorte concept : accord de X et Y, non rouvert."
+}

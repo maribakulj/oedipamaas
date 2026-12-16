@@ -1,0 +1,175 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d31ad6b9",
+  "notation": "92L7213",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : les mêmes deux termes",
+     "notation": "92L7212"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre des adjectifs de même niveau"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "activités",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "activités non-agressives, amicales ou neutres et relations non-agressives, amicales ou neutres",
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : l'opposé agressif des mêmes « activités et relations » ; si « activités » n'était pas qualifié, il recouvrirait cette sœur",
+     "notation": "92L7212"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92L721",
+   "mots": "(histoire de) Chiron",
+   "description": "le parent : l'histoire de Chiron ; le libellé nomme Chiron"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les activités ou relations de Chiron, non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Chiron",
+      "sorte": "individu",
+      "nom": "CHIRON"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "activités et relations",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "non-agressives",
+      "porte_sur": "e2",
+      "propriete": "lex:non_agressif"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "amicales",
+      "porte_sur": "e2",
+      "propriete": "lex:amical"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "neutres",
+      "porte_sur": "e2",
+      "propriete": "lex:neutre"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de Chiron",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3"
+       ],
+       [
+        "e4"
+       ],
+       [
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['CHIRON']), ou([evenement(v(e1), 'activité'), evenement(v(e1), relation)]), role(v(e1), agent, v(x1)), ou([propriete(v(e1), non_agressif), propriete(v(e1), amical), propriete(v(e1), neutre)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "seules les relations sont non agressives, amicales ou neutres ; les activités sont quelconques",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » : les activités agressives sont déjà celles de cette sœur ; une portée étroite recouvrirait la sœur",
+     "notation": "92L7212"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "L'anglais de la feuille (« most important deeds ») ne correspond pas au français (feuille incohérente) : je lis le français. Portée des adjectifs sur les deux termes, par la sœur 92L7212. « non- » : préfixe, non une exclusion (4.4). Rôle de Chiron : agent (activités de X), non réglé."
+}

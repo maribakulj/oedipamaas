@@ -1,0 +1,110 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3009ec1",
+  "notation": "11G25",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "ange(s) en adoration",
+   "precisions": {
+    "role_apparence": [
+     "autre_entite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom, hors résultat de transformation : D5 par le déclencheur lexical (2.1)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« angels in adoration » : « in », une manière d'être, non un « as »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11G2",
+   "mots": "(au ciel)",
+   "description": "le lieu céleste des activités, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des anges qui sont en adoration",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "ange(s)"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:adoration",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "adoration"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e2",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(a),ange), evenement(v(e),adoration), relation(v(a),en,v(e))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les anges sont une apparence de l'adoration : un seul référent, de type ange et adoration",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c1": {
+     "fonction": "role_apparence",
+     "precision": "meme_figure"
+    }
+   },
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« activités des anges (au ciel) » : l'adoration est une activité des anges, non un type d'ange",
+     "notation": "11G2"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ange(s) chantant, jouant de la musique », « ange(s) tenant un rideau » : des activités, non des types d'ange",
+     "notation": "11G21"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : le « en » déclenche D5 (2.1), mais le sens est une activité, non une apparence (3.9). Précision autre_entite : le parent et les sœurs font de l'adoration une activité, non un type d'ange (meme_figure écartée). Φ : relation lex:en des anges vers un événement d'adoration."
+}

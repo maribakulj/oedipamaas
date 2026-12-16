@@ -1,0 +1,402 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0220e8ff",
+    "notation": "11HH(SOPHIA)7",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité); attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles) - apothéose, glorification, triomphe de la sainte",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(SOPHIA)7 : un nom entre parenthèses suivi d'un suffixe"
+        },
+        {
+          "source": "parent",
+          "citation": "« Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité); attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles) » : la description de la notation, répétée avec la rubrique en plus",
+          "notation": "11HH(SOPHIA)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Sophie de Rome et ses trois filles martyres",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« et » entre une figure et ses filles : coprésence, la possession fait son propre D4"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the martyr Sophia of Rome, and her three daughters Fides, Spes and Caritas »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Fides, Spes et Caritas",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "trois noms propres de personnes distinctes, apposés aux filles"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "ses trois filles martyres",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ses » a pour antécédent « Sophie de Rome » ; nom de parenté (« filles »)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "trois filles martyres",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« trois » suivi de « Fides, Spes et Caritas » : trois filles nommées"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« her three daughters Fides, Spes and Caritas »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "les trois filles étant nommées, « trois » ne change pas Φ : trois référents distincts (4.6, « au moins k »)"
+        }
+      ]
+    },
+    {
+      "id": "c6",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "apothéose, glorification, triomphe",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "trois noms d'action coordonnés par des virgules"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« apotheosis, glory, triumph » : trois termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« apothéose », « gloire », « triomphe » : trois mots-clés séparés"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(SOPHIA)",
+      "mots": "attributs possibles",
+      "description": "la description de la notation est reprise intégralement par le libellé ; rien d'autre"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'apothéose, la glorification ou le triomphe de sainte Sophie de Rome, mère de trois filles martyres nommées Fides, Spes et Caritas",
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['SOPHIA', 'SOPHIE']), nom(v(e2), ['ROME']), relation(v(e1), de, v(e2)), type(v(e1), saint), nom(v(e5), ['FIDES', 'FOI']), nom(v(e6), ['SPES', 'ESPERANCE']), nom(v(e7), ['CARITAS', 'CHARITE']), type(v(e5), fille), type(v(e5), martyre), relation(v(e5), de, v(e1)), type(v(e6), fille), type(v(e6), martyre), relation(v(e6), de, v(e1)), type(v(e7), fille), type(v(e7), martyre), relation(v(e7), de, v(e1)), ou([evenement(v(e23), 'apothéose'), evenement(v(e23), glorification), evenement(v(e23), triomphe)]), role(v(e23), patient, v(e1)), distincts(v(e1), v(e5)), distincts(v(e1), v(e6)), distincts(v(e1), v(e7)), distincts(v(e5), v(e6)), distincts(v(e5), v(e7)), distincts(v(e6), v(e7))])"
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Sophie",
+            "sorte": "individu",
+            "nom": [
+              "SOPHIA",
+              "SOPHIE"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Rome",
+            "sorte": "individu",
+            "nom": [
+              "ROME"
+            ]
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "de Rome",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "sainte",
+            "porte_sur": "e1",
+            "type": "lex:saint"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Fides",
+            "sorte": "individu",
+            "nom": [
+              "FIDES",
+              "FOI"
+            ]
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Spes",
+            "sorte": "individu",
+            "nom": [
+              "SPES",
+              "ESPERANCE"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Caritas",
+            "sorte": "individu",
+            "nom": [
+              "CARITAS",
+              "CHARITE"
+            ]
+          },
+          {
+            "id": "e8",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "filles",
+            "porte_sur": "e5",
+            "type": "lex:fille"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "martyres",
+            "porte_sur": "e5",
+            "type": "lex:martyre"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "ses",
+            "de": "e5",
+            "relation": "lex:de",
+            "vers": "e1"
+          },
+          {
+            "id": "e11",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "filles",
+            "porte_sur": "e6",
+            "type": "lex:fille"
+          },
+          {
+            "id": "e12",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "martyres",
+            "porte_sur": "e6",
+            "type": "lex:martyre"
+          },
+          {
+            "id": "e13",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "ses",
+            "de": "e6",
+            "relation": "lex:de",
+            "vers": "e1"
+          },
+          {
+            "id": "e14",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "filles",
+            "porte_sur": "e7",
+            "type": "lex:fille"
+          },
+          {
+            "id": "e15",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "martyres",
+            "porte_sur": "e7",
+            "type": "lex:martyre"
+          },
+          {
+            "id": "e16",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "ses",
+            "de": "e7",
+            "relation": "lex:de",
+            "vers": "e1"
+          },
+          {
+            "id": "e17",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "et ses",
+            "entre": [
+              "e1",
+              "e5"
+            ]
+          },
+          {
+            "id": "e18",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "et ses",
+            "entre": [
+              "e1",
+              "e6"
+            ]
+          },
+          {
+            "id": "e19",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "et ses",
+            "entre": [
+              "e1",
+              "e7"
+            ]
+          },
+          {
+            "id": "e20",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Fides, Spes",
+            "entre": [
+              "e5",
+              "e6"
+            ]
+          },
+          {
+            "id": "e21",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Fides, Spes et Caritas",
+            "entre": [
+              "e5",
+              "e7"
+            ]
+          },
+          {
+            "id": "e22",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "Spes et Caritas",
+            "entre": [
+              "e6",
+              "e7"
+            ]
+          },
+          {
+            "id": "e23",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "apothéose, glorification, triomphe",
+            "predicat": {
+              "union": [
+                "lex:apothéose",
+                "lex:glorification",
+                "lex:triomphe"
+              ]
+            }
+          },
+          {
+            "id": "e24",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "de la sainte",
+            "evenement": "e23",
+            "role": "patient",
+            "participant": "e1"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles)",
+          "marqueur": "attributs possibles"
+        }
+      ]
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Gros gabarit. Les noms entre parenthèses (Foi, Espérance, Charité) sont des variantes de clés, non un D1. « trois » redondant avec les trois noms : Φ par trois référents distincts. Rôle patient pour le triomphe aussi (choix unique pour l'union). « de Rome » : origine, relation."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "725bc7f2",
+  "notation": "98B(JASON)1",
+  "langue": "en",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "early life, infancy, upbringing",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:early_life, lex:infancy, lex:upbringing) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:early_life",
+          "lex:infancy",
+          "lex:upbringing"
+        ],
+        "element": "e5"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 3 termes (lex:early_life, lex:infancy, lex:upbringing) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

@@ -1,0 +1,49 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4c3aa075",
+  "notation": "92E41",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92E4",
+   "mots": "Hesperus and Phosphorus, evening and morning star",
+   "description": "le parent nomme les deux astres, Hesperus étant l'étoile du soir ; le libellé ne redit pas le rôle d'étoile"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hesperus, aussi appelé Vesper",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "HESPERUS",
+       "VESPER"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Hesperus (Vesper)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x1), ['HESPERUS', 'VESPER'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Variante entre parenthèses : deux clés d'un même nom, pas de construction (2.1, 5.3). « Hesperus » est dans le libellé du parent : non distinctif ; la sœur 92E42 porte Phosphorus."
+}

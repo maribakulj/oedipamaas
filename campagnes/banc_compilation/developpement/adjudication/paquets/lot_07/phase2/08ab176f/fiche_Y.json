@@ -1,0 +1,139 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "08ab176f",
+  "notation": "47D8(GRINDSTONE)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "instruments et accessoires",
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« instruments, accessoires » : deux termes",
+     "notation": "47D8(...)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« tools, aids, implements » : trois termes, non moins (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "métiers et industries",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« crafts and industries » : deux termes"
+    },
+    {
+     "source": "parent",
+     "citation": "« métiers et industries »",
+     "notation": "47D8(...)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "instruments et accessoires des métiers et industries : meule à aiguiser",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« … (avec NOM) » : « meule à aiguiser » remplit la place du nom",
+     "notation": "47D8(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … : enclume » : même gabarit",
+     "notation": "47D8(ANVIL)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une meule à aiguiser, instrument ou accessoire des métiers ou des industries",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:instrument",
+        "lex:accessoire"
+       ]
+      },
+      "mots": "instruments et accessoires"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:meule_à_aiguiser",
+      "mots": "meule à aiguiser"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:métier",
+        "lex:industrie"
+       ]
+      },
+      "mots": "métiers et industries"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x),instrument), type(v(x),accessoire)]), type(v(x),'meule_à_aiguiser'), ou([type(v(y),'métier'), type(v(y),industrie)]), relation(v(x),de,v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le libellé français n'a pas de « ~ » (l'anglais, si) : « des » + chose, relation lex:de, sans theme (je juge le libellé de la langue). « instruments et accessoires » : énumération (l'anglais a trois termes, non moins : 3.2); « meule à aiguiser » en un type (mot-clé entier, anglais « grindstone »)."
+}

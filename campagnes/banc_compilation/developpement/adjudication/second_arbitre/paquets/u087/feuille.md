@@ -1,0 +1,24 @@
+### fa319a15 — 11H(ANSELM)2 (en)
+
+- **Libellé (en)** : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - early life of male saint
+- **Libellé (fr)** : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - jeunesse du saint
+- **Parent(s)** :
+  - 11H(ANSELM) — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau
+- **Sœurs** :
+  - 11H(ANSELM)0 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - male saint represented in a group ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - groupe de saints
+  - 11H(ANSELM)1 — en : specific aspects ~ St. Anselm ; fr : aspects spécifiques ~ St Anselme
+  - 11H(ANSELM)3 — en : personal devotion of St. Anselm ; fr : dévotion personnelle de St Anselme
+  - 11H(ANSELM)4 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - non-miraculous activities and events ~ male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - activités et événements non-miraculeux ~ saint
+  - 11H(ANSELM)5 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - miraculous activities and events ~ male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - activités et événement miraculeux ~ saint
+  - 11H(ANSELM)6 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - martyrdom, suffering, misfortune, death of male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - martyre, souffrance, malheurs, mort du saint
+  - 11H(ANSELM)7 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - apotheosis, glory, triumph of male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - apothéose, glorification, triomphe du saint
+  - 11H(ANSELM)8 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - post-mortem occurrences ~ male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - événements ayant lieu après la mort ~ saint
+  - 11H(ANSELM)9 — en : the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - portrait of male saint ; fr : Anselme, moine bénédictin et évêque de Cantorbéry (Canterbery); attributs possibles : livre, plume, vaisseau - portrait du saint
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - infancy
+  - youth
+- **Mots-clés (fr)** :
+  - jeunesse
+  - petite enfance
+- **Notes** : non disponibles dans la base

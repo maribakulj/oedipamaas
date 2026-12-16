@@ -1,0 +1,4 @@
+11L61 en [non_couvert(civitate),non_couvert(dei)]
+11P118 fr [non_couvert(ecclesia),non_couvert(synagoga)]
+11P1184 fr [non_couvert(ecclesia),non_couvert(triomphant)]
+12A2333 en [non_couvert(halaf)]

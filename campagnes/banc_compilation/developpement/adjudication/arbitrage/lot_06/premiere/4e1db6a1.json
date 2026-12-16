@@ -1,0 +1,93 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4e1db6a1",
+    "notation": "25FF24(BISON)",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "hoofed animals: bison - FF - fabulous animals",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "25F24(BISON)",
+          "citation": "« hoofed animals: bison » : le bison, espèce d'animal à sabots"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un bison, animal à sabots, en animal fabuleux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "animals"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:hoofed",
+            "marque": "non_distinctif",
+            "mots": "hoofed"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:bison",
+            "marque": "non_distinctif",
+            "mots": "bison"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "fabulous animals"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:fabulous",
+            "marque": "non_distinctif",
+            "mots": "fabulous"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), animal), propriete(v(x), hoofed), type(v(x), bison), type(v(x), animal), propriete(v(x), fabulous)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Lettres doublées (4.10) : 25F24(BISON) donne l'animal à sabots et le bison, 25FF24(...) l'animal fabuleux, sur le même référent ; tout est non distinctif (§ 6). Pas de D8. D9 categorie (4.3). « hoofed animals », « fabulous animals » : aucune source n'en fait un seul mot (5.2) ; décomposés. Le « ~ » du parent qualifié n'est pas dans le libellé : il n'entre pas dans Φ."
+}

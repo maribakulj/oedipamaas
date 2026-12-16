@@ -1,0 +1,154 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fcf1dbaf",
+    "notation": "71Z16",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "purified and re-dedicated",
+      "description": "deux participes coordonnés, de même objet (le temple) : les deux sont exigés, non des alternatives",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« and » entre deux participes passifs du même objet"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« purification », « dedication » : deux notions"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(1 Maccabees 4:36-58)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros entre parenthèses, après un intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Maccabees-1 04 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71Z1",
+      "mots": "first book of the Maccabees (part I)",
+      "description": "le premier livre des Maccabées ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Judas Maccabée fait purifier le temple et le fait consacrer de nouveau",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Judas Maccabeus",
+            "sorte": "individu",
+            "nom": "JUDAS MACCABEUS"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "has",
+            "predicat": "lex:have"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "Judas Maccabeus has",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "temple",
+            "sorte": "individu",
+            "type": "lex:temple"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "the temple",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "purified",
+            "predicat": "lex:purify"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "purified",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "re-dedicated",
+            "predicat": "lex:re_dedicate"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "re-dedicated",
+            "evenement": "e8",
+            "role": "patient",
+            "participant": "e4"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['JUDAS MACCABEUS']), evenement(v(e2), have), role(v(e2), agent, v(e1)), type(v(e4), temple), role(v(e2), theme, v(e4)), evenement(v(e6), purify), role(v(e6), patient, v(e4)), evenement(v(e8), re_dedicate), role(v(e8), patient, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y, q_ref réécrit sur les identifiants de Φ."
+}

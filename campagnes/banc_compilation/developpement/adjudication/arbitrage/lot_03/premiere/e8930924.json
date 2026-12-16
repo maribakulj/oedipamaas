@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8930924",
+  "notation": "11H(LEO THE GREAT)1",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LEO THE GREAT)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Léon Ier le Grand, pape - jeunesse du saint » : le même gabarit, où « saint » tient la place du nom",
+     "notation": "11H(LEO THE GREAT)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Léon Ier le Grand, pape et saint, traité sous l'aspect de ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "LEO THE GREAT",
+       "LEON IER LE GRAND"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Léon Ier le Grand"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:pape",
+      "marque": "non_distinctif",
+      "mots": "pape"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "difference",
+      "mots": "aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:spécifique",
+      "marque": "difference",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le mot de rubrique et le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« saint » reprend X (4.9) : un type de plus, non un second référent. Un seul theme pour la rubrique et le « ~ » : sujets Léon (4.9, « theme (sujets : X) »), aspect les aspects spécifiques. « le Grand » appartient à la désignation (5.3) ; « Ier » fait partie du nom (4.6). Clés : celle de la notation, puis la forme du libellé. « saint » est dans toutes les sœurs : non distinctif."
+}

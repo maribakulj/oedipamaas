@@ -1,0 +1,461 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "95978174",
+  "notation": "98B(JUBELLIUS TAUREA, T.)68",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(JUBELLIUS TAUREA, T.)68 : un nom entre parenthèses, puis le suffixe 68"
+    },
+    {
+     "source": "parent",
+     "citation": "« souffrance, mésaventures de Jubellius Taurea »",
+     "notation": "98B(JUBELLIUS TAUREA, T.)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« mort de T. Jubellius Taurea ») suivi de « : » et de sa description (4.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "le tribunal de Fulvius Flaccus",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure, après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "il tue sa femme, ses enfants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« tue » : un verbe dont l'agent et les patients sont des figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "sa femme",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « sa »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c6",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses enfants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « ses »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c7",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "sa femme, ses enfants",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux patients d'un même verbe ; un verbe commun n'est pas un complément commun (3.4)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« his wife and children »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c8",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "tue sa femme, ses enfants et puis se tue lui-même",
+   "description": "succession de deux actions de la même figure (« et puis »)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et puis » coordonne deux verbes et dit leur ordre"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« and finally himself »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c9",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la clémence du Sénat",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'un groupe de figures (le Sénat) après un nom de qualité (R-39 : il garde le D4)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(JUBELLIUS TAUREA, T.)6",
+   "mots": "souffrance, mésaventures",
+   "description": "la rubrique des souffrances et mésaventures, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la mort de T. Jubellius Taurea : amené devant le tribunal de Fulvius Flaccus, il tue sa femme et ses enfants, puis se tue, pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "JUBELLIUS TAUREA T.",
+       "T. JUBELLIUS TAUREA"
+      ],
+      "marque": "non_distinctif",
+      "mots": "T. Jubellius Taurea"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "difference",
+      "mots": "mort"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "mort de T. Jubellius Taurea"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:porter",
+      "marque": "difference",
+      "mots": "porté"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "porté"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tribunal",
+      "marque": "difference",
+      "mots": "tribunal"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:devant",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "devant"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "FULVIUS FLACCUS",
+      "marque": "difference",
+      "mots": "Fulvius Flaccus"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e6",
+       "e8"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "predicat": "lex:tuer",
+      "marque": "difference",
+      "mots": "tue"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "il tue"
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "marque": "difference",
+      "mots": "femme"
+     },
+     {
+      "id": "e14",
+      "nature": "relation",
+      "de": "e13",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "sa"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e13",
+      "marque": "difference",
+      "mots": "tue sa femme"
+     },
+     {
+      "id": "e16",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:enfant",
+      "marque": "difference",
+      "mots": "enfants"
+     },
+     {
+      "id": "e17",
+      "nature": "relation",
+      "de": "e16",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "ses"
+     },
+     {
+      "id": "e18",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e16",
+      "marque": "difference",
+      "mots": "ses enfants"
+     },
+     {
+      "id": "e19",
+      "nature": "distincts",
+      "entre": [
+       "e13",
+       "e16"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e20",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e13"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e16"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e22",
+      "nature": "evenement",
+      "predicat": "lex:se_tuer",
+      "marque": "difference",
+      "mots": "se tue"
+     },
+     {
+      "id": "e23",
+      "nature": "role",
+      "evenement": "e22",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "se tue lui-même"
+     },
+     {
+      "id": "e24",
+      "nature": "autre",
+      "description": "succession : le meurtre de la femme et des enfants, puis le suicide (R-31)",
+      "porte_sur": [
+       "e11",
+       "e22"
+      ],
+      "marque": "difference",
+      "mots": "et puis"
+     },
+     {
+      "id": "e25",
+      "nature": "evenement",
+      "predicat": "lex:montrer",
+      "marque": "difference",
+      "mots": "montrer"
+     },
+     {
+      "id": "e26",
+      "nature": "role",
+      "evenement": "e25",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "montrer"
+     },
+     {
+      "id": "e27",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:préférer_mourir_plutôt_que_de_bénéficier_de_la_clémence_du_sénat",
+      "marque": "difference",
+      "mots": "il préfère mourir plutôt que de bénéficier de la clémence du Sénat"
+     },
+     {
+      "id": "e28",
+      "nature": "role",
+      "evenement": "e25",
+      "role": "theme",
+      "participant": "e27",
+      "marque": "difference",
+      "mots": "montrer qu'il préfère"
+     },
+     {
+      "id": "e29",
+      "nature": "autre",
+      "description": "but : il se tue pour montrer ce qu'il préfère (R-31)",
+      "porte_sur": [
+       "e22",
+       "e25"
+      ],
+      "marque": "difference",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e24"
+      ],
+      "limite": "autre",
+      "description": "la succession de deux événements figurés (R-31)"
+     },
+     {
+      "elements": [
+       "e29"
+      ],
+      "limite": "autre",
+      "description": "le but d'une action, écrit entre deux événements figurés (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Clé de notation sans virgule (R-40). « et puis » : D1 autre et élément autre (R-31) ; le but « pour montrer » aussi (R-31). Le contenu montré est un concept, rôle theme (5.6, R-25) ; ses mots ne sont pas figurés. D4 « la clémence du Sénat » relevé à la lettre du 2.1 (le Sénat, groupe de figures), mais il est dans ce contenu : aucun élément propre. La mort (nom de scène) est un événement à part. Doutes : D2 seul pour « tue » ; le Sénat comme figure."
+}

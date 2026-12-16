@@ -1,0 +1,144 @@
+{
+ "pilote2_15_couples": {
+  "ok": true,
+  "detail": null
+ },
+ "pilote2_dans_K_strate_recalculee": {
+  "ok": true,
+  "detail": null
+ },
+ "pilote2_un_couple_par_lemme": {
+  "ok": true,
+  "detail": null
+ },
+ "pilote2_allocation_declaree": {
+  "ok": true,
+  "detail": {
+   "D|n1": 1,
+   "D|n2-3": 1,
+   "D|n4+": 2,
+   "DW|n1": 1,
+   "DW|n2-3": 1,
+   "DW|n4+": 2,
+   "W|n": 2,
+   "W|v": 2,
+   "W|a": 1,
+   "D|casse_repliee": 1,
+   "DW|casse_repliee": 1
+  }
+ },
+ "pilote2_disjoint_campagne_et_pilote1_par_couple": {
+  "ok": true,
+  "detail": null
+ },
+ "pilote2_disjoint_campagne_et_pilote1_par_lemme": {
+  "ok": true,
+  "detail": null
+ },
+ "pilote2_sans_lemme_de_la_consigne": {
+  "ok": true,
+  "detail": []
+ },
+ "p1_A_exemple_de_format_valide": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_A_cles": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_A_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "p1_A_ids_hex8_uniques_disjoints": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_A_md_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_A_ids_egaux_a_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_B_exemple_de_format_valide": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_B_cles": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_B_tete_sans_terme_interdit": {
+  "ok": true,
+  "detail": []
+ },
+ "p1_B_ids_hex8_uniques_disjoints": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_B_md_meme_ordre": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_B_ids_egaux_a_la_cle": {
+  "ok": true,
+  "detail": null
+ },
+ "p1_A_B_memes_elements_ordres_differents": {
+  "ok": true,
+  "detail": null
+ },
+ "pas_de_feuille_p2_dans_pilote2": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_A_seulement_consigne_et_feuille": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P1.md",
+   "feuille.md"
+  ]
+ },
+ "annot_A_feuille_identique_a_p1_A": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_A_consigne_p1_v2_sans_jugement_2": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_A_consigne_sans_terme_de_campagne": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_B_seulement_consigne_et_feuille": {
+  "ok": true,
+  "detail": [
+   "CONSIGNES_P1.md",
+   "feuille.md"
+  ]
+ },
+ "annot_B_feuille_identique_a_p1_B": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_B_consigne_p1_v2_sans_jugement_2": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_B_consigne_sans_terme_de_campagne": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_A_B_memes_consignes": {
+  "ok": true,
+  "detail": null
+ },
+ "annot_pas_de_cle_ni_de_reponses": {
+  "ok": true,
+  "detail": null
+ }
+}

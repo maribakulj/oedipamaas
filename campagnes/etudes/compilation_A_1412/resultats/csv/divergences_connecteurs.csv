@@ -1,0 +1,10 @@
+connecteur_en;connecteur_fr;n
+ou;ou;610
+ou;et;31
+ou;atome;49
+et;ou;43
+et;et;3315
+et;atome;65
+atome;ou;75
+atome;et;247
+atome;atome;2054

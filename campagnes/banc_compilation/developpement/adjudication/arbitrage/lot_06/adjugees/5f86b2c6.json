@@ -1,0 +1,135 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5f86b2c6",
+    "notation": "97O8",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "objets, de plantes et de fleurs",
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« métamorphoses d'objets, de plantes et de fleurs »",
+          "notation": "97O"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« objects, plants or flowers » : trois termes aussi"
+        },
+        {
+          "source": "soeurs",
+          "citation": "97O1 (héron), 97O2 (lance → saule), 97O3 (mûres) : des espèces distinctes",
+          "notation": "97O1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres métamorphoses d'objets, de plantes et de fleurs",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« autres » + groupe nominal"
+        },
+        {
+          "source": "soeurs",
+          "citation": "97O1 à 97O7 : les cas particuliers, que la notation ne couvre pas",
+          "notation": "97O1"
+        },
+        {
+          "source": "enfants",
+          "citation": "97O8(...) : « autres métamorphoses … (avec NOM) »",
+          "notation": "97O8(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des métamorphoses d'objets, de plantes ou de fleurs, autres que celles des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:métamorphose",
+            "marque": "non_distinctif",
+            "mots": "métamorphoses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:objet",
+                "lex:plante",
+                "lex:fleur"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "objets, de plantes et de fleurs"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "métamorphoses d'objets"
+          },
+          {
+            "id": "e4",
+            "nature": "residu",
+            "classe": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "sauf": "les cas des sœurs : 97O1 à 97O7 (héron des cendres d'Ardée, lance de Romulus, mûres, objets en céréales, statue, pierres en hommes, objets en or)",
+            "marque": "difference",
+            "mots": "autres"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L4"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). D11 « autres » (4.5) : un residu, sauf les cas des sœurs 97O1 à 97O7 ; non représentable (L4). D1 énumération des trois termes (aucune source de synonymes, 3.2). « métamorphoses d'objets » : le complément qui subit le changement est patient (5.6). Le parent est répété par le libellé : dans Φ, non distinctif (5.10), et non au contexte ; seul le residu distingue."
+}

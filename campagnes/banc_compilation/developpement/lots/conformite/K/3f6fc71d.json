@@ -1,0 +1,29 @@
+{
+  "id": "3f6fc71d",
+  "notation": "11HH(BRIDGET)6",
+  "langue": "en",
+  "annotateur": "K",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "martyrdom, suffering, misfortune, death",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 4 termes (lex:martyrdom, lex:suffering, lex:misfortune, lex:death) portée par e11, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:martyrdom",
+          "lex:suffering",
+          "lex:misfortune",
+          "lex:death"
+        ],
+        "element": "e11"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 4 termes (lex:martyrdom, lex:suffering, lex:misfortune, lex:death) portée par e11, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/K/fiches.json"
+}

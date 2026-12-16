@@ -1,0 +1,49 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "bace1f9b",
+    "notation": "92N4",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "92N",
+      "mots": "gods of the underworld",
+      "description": "les dieux des Enfers ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une ou des Kères",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": [
+              "KER",
+              "KERES"
+            ],
+            "marque": "difference",
+            "mots": "Ker(es)"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(k), ['KER', 'KERES'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur. Un groupe de figures écrit avec une majuscule et sans article dans les deux langues : un nom (5.3) ; les lettres entre parenthèses donnent deux clés (« Mithra(s) »). Sorte entite : un groupe nommé (doute : « (es) » marque aussi le nombre). Les dieux des Enfers du parent ne sont pas redits : contexte."
+}

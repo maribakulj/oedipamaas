@@ -1,0 +1,45 @@
+### 53ea3afc — 25F711(BUTTERFLY) (en)
+
+- **Libellé (en)** : insects: butterfly
+- **Libellé (fr)** : insectes : papillon
+- **Parent(s)** :
+  - 25F711(...) — en : insects (with NAME) ; fr : insectes (avec NOM)
+- **Sœurs** :
+  - 25F711(ANT) — en : insects: ant ; fr : insectes : fourmi
+  - 25F711(BEE) — en : insects: bee ; fr : insectes : abeille
+  - 25F711(BEETLE) — en : insects: beetle ; fr : insectes : scarabée
+  - 25F711(CATERPILLAR) — en : insects: caterpillar ; fr : insectes : chenille
+  - 25F711(CICADA) — en : insects: cicada ; fr : insectes : cigale
+  - 25F711(CRICKET) — en : insects: cricket ; fr : insectes : grillon
+  - 25F711(DAY-FLY) — en : insects: day-fly ; fr : insectes : mouche éphémère
+  - 25F711(DRAGON-FLY) — en : insects: dragon-fly ; fr : insectes: libellule
+  - 25F711(DUNG-BEETLE) — en : insects: dung-beetle ; fr : insectes : bousier
+  - 25F711(FLEA) — en : insects: flea ; fr : insectes: puces
+  - 25F711(FLY) — en : insects: fly ; fr : insectes : mouche
+  - 25F711(GLOW-WORM) — en : insects: glow-worm ; fr : insectes : ver luisant
+  - 25F711(GNAT) — en : insects: gnat ; fr : insectes : moucheron
+  - 25F711(GRASS-HOPPER) — en : insects: grass-hopper ; fr : insectes : sauterelle
+  - 25F711(HORNET) — en : insects: hornet ; fr : insectes: taon
+  - 25F711(ICHNEUMON-FLY) — en : insects: ichneumon-fly ; fr : insectes : ichneumon
+  - 25F711(LADYBIRD) — en : insects: ladybird ; fr : insectes : coccinelle
+  - 25F711(LOUSE) — en : insects: louse ; fr : insectes: pou
+  - 25F711(MANTIS) — en : insects: mantis ; fr : insectes : mante (religieuse)
+  - 25F711(MOTH) — en : insects: moth ; fr : insectes : papillon de nuit
+  - 25F711(MOSQUITO) — en : insects: mosquito ; fr : insectes: moustique
+  - 25F711(PRAYING-MANTIS) — en : insects: praying-mantis ; fr : insectes : mante (religieuse)
+  - 25F711(SCARABAEUS) — en : insects: scarabaeus ; fr : insectes : cerf-volant
+  - 25F711(WASP) — en : insects: wasp ; fr : insectes : guêpe
+  - 25FF711(...) — en : insects (with NAME) - FF - fabulous animals ; fr : insectes (avec NOM) - FF - animaux fabuleux
+- **Enfants** :
+  - 25FF711(BUTTERFLY) — en : insects: butterfly - FF - fabulous animals ; fr : insectes : papillon - FF - animaux fabuleux
+- **Mots-clés (en)** :
+  - butterfly
+  - dragon-fly
+  - flea
+  - louse
+- **Mots-clés (fr)** :
+  - libellule
+  - papillon
+  - poux
+  - puce
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,23 @@
+### 9610e15d — 98B(VESPASIAN)7 (fr)
+
+- **Libellé (fr)** : (histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique
+- **Libellé (en)** : (story of) the emperor Vespasian - post-mortem occurrences ~ person from classical history
+- **Parent(s)** :
+  - 98B(VESPASIAN) — en : (story of) the emperor Vespasian ; fr : (histoire de) l'empereur Vespasien
+- **Sœurs** :
+  - 98B(VESPASIAN)1 — en : (story of) the emperor Vespasian - early life, infancy, upbringing of person from classical history ; fr : (histoire de) l'empereur Vespasien - petite enfance, enfance, éducation d'un personnage de l'antiquité classique
+  - 98B(VESPASIAN)2 — en : (story of) the emperor Vespasian - love-affairs of person from classical history ; fr : (histoire de) l'empereur Vespasien - les amours d'un personnage de l'antiquité classique
+  - 98B(VESPASIAN)3 — en : (story of) the emperor Vespasian - representations to which the NAME of a person from classical history may be attached ; fr : (histoire de) l'empereur Vespasien - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique
+  - 98B(VESPASIAN)4 — en : (story of) the emperor Vespasian - aggressive relationships of person from classical history ; fr : (histoire de) l'empereur Vespasien - relations agressives d'un personnage de l'antiquité classique
+  - 98B(VESPASIAN)5 — en : non-aggressive activities of Emperor Vespasian ; fr : activités non agressives de l'empereur Vespasien
+  - 98B(VESPASIAN)6 — en : (story of) the emperor Vespasian - suffering, misfortune of person from classical history ; fr : (histoire de) l'empereur Vespasien - souffrance, mésaventures d'un personnage de l'antiquité classique
+  - 98B(VESPASIAN)8 — en : (story of) the emperor Vespasian - fabulous, clearly legendary extensions ~ person from classical history ; fr : (histoire de) l'empereur Vespasien - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique
+  - 98B(VESPASIAN)9 — en : portrait of Vespasian ; fr : portrait of Vespasian
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - appearance
+  - post-mortem
+- **Mots-clés (fr)** :
+  - apparition
+  - après la mort
+- **Notes** : non disponibles dans la base

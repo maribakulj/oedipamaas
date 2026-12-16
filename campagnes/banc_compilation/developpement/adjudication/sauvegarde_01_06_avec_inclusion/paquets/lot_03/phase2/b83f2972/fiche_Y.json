@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b83f2972",
+  "notation": "91B1119",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "progéniture, compagnon(s), suite",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois noms communs coordonnés par des virgules"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« offspring, companion(s), train » : les mêmes trois termes"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« compagnon » et « suite » : deux termes sur trois : pas de synonymes (3.2)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "progéniture, compagnon(s), suite et autres semblables",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » : liste ouverte, assimilée à « and others » (3.1)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » n'a pas de matériau élidé précis : la précision « autre » est un pis-aller"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "91B111",
+   "mots": "(histoire de) Saturne (Cronos)",
+   "description": "la rubrique est l'histoire de Saturne ; reprise par le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Saturne (Cronos) : sa progéniture, ses compagnons ou sa suite (et semblables), en rubrique de son histoire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "SATURNE",
+       "CRONOS"
+      ],
+      "mots": "Saturne",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:progéniture",
+        "lex:compagnon",
+        "lex:suite"
+       ]
+      },
+      "mots": "progéniture, compagnon(s), suite",
+      "id": "e2"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "mots": "progéniture, compagnon(s), suite etc.",
+      "id": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L1",
+      "description": "la rubrique : un lien « au sujet de » entre l'image et Saturne ; la relation du possédé n'est pas dite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) « progéniture, compagnon(s), suite » lu comme mot de rubrique (theme), faute de relation dite (5.8) ; (2) « etc. » relevé comme D13 d'après « and others » (3.1) avec la précision autre, sans restitution exprimable dans Φ ; (3) le tiret n'est pas une construction. Clés : SATURNE puis CRONOS (variante entre parenthèses)."
+}

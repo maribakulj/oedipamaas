@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "90315b94",
+  "notation": "92E51",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Boreas (Aquilo), the north wind; 'Borea overo Aquilone' » : les mêmes termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Borée » et « Borea overo Aquilone » sont mots-clés tous deux : pas de synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité entre guillemets"
+    },
+    {
+     "source": "soeurs",
+     "notation": "92E52",
+     "citation": "« 'Austro' (Ripa) » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92E5",
+   "mots": "les dieux des vents",
+   "description": "Borée est un dieu des vents ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Borée (Aquilo), le vent du nord, aussi nommé « Boreo overo Aquilone » par Ripa",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BOREE",
+       "AQUILO",
+       "BOREO OVERO AQUILONE"
+      ],
+      "marque": "difference",
+      "mots": "Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:vent_du_nord",
+      "marque": "difference",
+      "mots": "vent du nord"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BOREE', 'AQUILO', 'BOREO OVERO AQUILONE']), type(v(e1), vent_du_nord)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 par point-virgule entre deux noms de la même figure ; D6 pour le renvoi (Ripa), hors de Φ. « overo » (italien, « ou ») est dans un nom cité : pas de D1. « vent du nord » : un type, les mots-clés le donnent entier (5.2). Doute : la fonction D1 (énumération par défaut, même Φ que des synonymes)."
+}

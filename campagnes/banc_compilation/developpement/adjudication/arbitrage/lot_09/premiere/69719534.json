@@ -1,0 +1,98 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69719534",
+  "notation": "31E23331",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mort violente, causée par l'absorption d'une nourriture empoisonnée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "non_distinctif",
+      "mots": "mort"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:violent",
+      "marque": "non_distinctif",
+      "mots": "violente"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:absorption",
+      "marque": "difference",
+      "mots": "absorption"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:nourriture",
+      "marque": "difference",
+      "mots": "nourriture"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "absorption de nourriture"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:empoisonné",
+      "marque": "difference",
+      "mots": "empoisonnée"
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "description": "cause : la mort est causée par l'absorption (lien entre deux événements, R-31)",
+      "porte_sur": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "causée par"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "autre",
+      "description": "un lien de cause entre deux événements figurés : ni rôle ni relation du langage (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : pas de figure nommée, donc pas de D2. « mort violente » et la cause viennent du parent ; l'absorption de nourriture distingue (la sœur dit « boisson »). Le lien de cause entre la mort et l'absorption s'écrit par un élément autre (R-31 étendu à la cause ; R-25 en ferait un concept si l'absorption n'était pas figurée). L'enfant 31EE23331 (mort incertaine) contredit le libellé ; il n'exclut rien (pratique E-8)."
+}

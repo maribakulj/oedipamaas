@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(GENEVIEVE)81",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u059.json",
+  "empreinte": "d7ea4790d3a4839521d4502241e1e3a3d62c5b09a21afa4bfb41c25d44e37717"
+ },
+ "fiches": {
+  "X": "paquets/u059/fiche_X.json",
+  "Y": "paquets/u059/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« occurrences » : sorte concept",
+   "valeur_Y": "« occurrences » : sorte entite",
+   "valeur_premiere": "point de sorte : « occurrences » de sorte concept, dans l'aspect d'un theme de sujet Geneviève (R-28, R-33)",
+   "decision": "point de sorte : « occurrences » de sorte concept",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« post-mortem occurrences ~ St. Genevieve » : la rubrique avant le « ~ », la figure après"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-28 : « R ~ X » d'une notation à nom donne un seul theme, de sujet la figure, d'aspect la rubrique. « occurrences » est donc dans l'aspect, sorte concept (5.13). Y garde l'ordre littéral du 4.3, que R-28 écarte, et donne la sorte entite.",
+   "regles": [
+    "R-28"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u059.json",
+ "regles_creees": []
+}

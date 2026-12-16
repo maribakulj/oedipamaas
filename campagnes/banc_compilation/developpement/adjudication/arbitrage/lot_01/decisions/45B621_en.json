@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "45B621",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/53acb21d.json",
+  "empreinte": "7ba587c0fdebe764ace8d7597dbd1363543e2c6b56f7d65215ebdfe759353ad5"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/53acb21d/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/53acb21d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e2 (« company ») : individu",
+   "valeur_Y": "sorte de e2 : entite",
+   "valeur_premiere": "sorte de e2 : entite",
+   "decision": "sorte de e2 : entite (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent que par la sorte de e2, qui ne passe pas dans q_ref. « company » est un nom collectif : le 5.13 lui donne la sorte entite, comme à « army ».",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/53acb21d.json",
+ "regles_creees": []
+}

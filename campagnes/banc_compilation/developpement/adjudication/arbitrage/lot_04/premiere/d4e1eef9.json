@@ -1,0 +1,89 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d4e1eef9",
+    "notation": "97D",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "97",
+      "mots": "~ mythologie de l'antiquité classique",
+      "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des métamorphoses d'hommes, dont le résultat est des oiseaux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:métamorphose",
+            "marque": "non_distinctif",
+            "mots": "métamorphoses"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:homme",
+            "marque": "difference",
+            "mots": "hommes"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "métamorphoses d'hommes"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:oiseau",
+            "marque": "difference",
+            "mots": "oiseaux"
+          },
+          {
+            "id": "e5",
+            "nature": "autre",
+            "description": "résultat de la transformation : les hommes deviennent des oiseaux",
+            "porte_sur": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "en"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L5",
+            "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur. « d'hommes » suit un nom d'action et n'est pas une seconde figure : ni D4 ni D2 (2.1, 3.7) ; les hommes subissent le changement : patient (5.6). « en » de résultat : pas de D5, élément autre (97I, L5). « métamorphoses » vient du parent ; les hommes et les oiseaux ne sont pas dans toutes les sœurs : différence. Le sens de « hommes » (en : male persons) reste ouvert."
+}

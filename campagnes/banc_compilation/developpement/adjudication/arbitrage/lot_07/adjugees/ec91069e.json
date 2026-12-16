@@ -1,0 +1,265 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ec91069e",
+    "notation": "11I72(MALEFACTORS)7",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "les Malfaiteurs (hors du contexte biblique) - autres activités, relations, etc. de personnages masculins du Nouveau Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "notation 11I72(MALEFACTORS)7 : nom entre parenthèses puis suffixe 7"
+        },
+        {
+          "source": "parent",
+          "citation": "« les Malfaiteurs (hors du contexte biblique) »",
+          "notation": "11I72(MALEFACTORS)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(hors du contexte biblique)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "marque entre parenthèses « hors du contexte biblique »"
+        },
+        {
+          "source": "parent",
+          "citation": "« (hors du contexte biblique) » : la même marque",
+          "notation": "11I72(MALEFACTORS)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres activités, relations, etc.",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« autres » : la classe résiduelle"
+        },
+        {
+          "source": "soeurs",
+          "citation": "les sœurs 1 à 6 sont des cas particuliers (fondateur, patron, dévotion, adjonctions, événements posthumes)",
+          "notation": "11I72(MALEFACTORS)6"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "activités, relations",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« activities, relationships, etc. » : deux termes"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "aucun mot-clé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les Malfaiteurs, hors du contexte biblique : autres activités ou relations que celles des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "entite",
+            "nom": [
+              "MALEFACTORS",
+              "MALFAITEURS"
+            ],
+            "mots": "Malfaiteurs"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:personnage",
+            "mots": "personnages"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "propriete": "lex:masculin",
+            "mots": "masculins"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:testament",
+            "mots": "Nouveau Testament"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e4",
+            "propriete": "lex:nouveau",
+            "mots": "Nouveau"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "mots": "du"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "concept",
+            "type": "lex:contexte",
+            "mots": "contexte biblique"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e7",
+            "propriete": "lex:biblique",
+            "mots": "biblique"
+          },
+          {
+            "id": "e9",
+            "nature": "exclusion",
+            "marque": "non_distinctif",
+            "portee": [
+              "e7",
+              "e8"
+            ],
+            "description": "les Malfaiteurs ne sont pas dans un contexte biblique",
+            "mots": "hors du contexte biblique"
+          },
+          {
+            "id": "e10",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": {
+              "union": [
+                "lex:activité",
+                "lex:relation"
+              ]
+            },
+            "mots": "activités, relations"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e10",
+            "role": "agent",
+            "participant": "e1",
+            "mots": "activités, relations, etc. de personnages"
+          },
+          {
+            "id": "e12",
+            "nature": "residu",
+            "marque": "difference",
+            "classe": [
+              "e10"
+            ],
+            "sauf": "les cas des sœurs 11I72(MALEFACTORS)1 à 6",
+            "mots": "autres"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e9"
+            ],
+            "limite": "L4",
+            "description": "exclusion : « hors du contexte biblique »"
+          },
+          {
+            "elements": [
+              "e12"
+            ],
+            "limite": "L4",
+            "description": "classe résiduelle : « autres », ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "« autres » au sens d'« en général » (la classe générale)",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« autres activités, relations, etc. » : « autres » dit le résiduel"
+        },
+        {
+          "source": "soeurs",
+          "citation": "des sœurs précises (fondateur, patron…) : le résiduel est ce qu'elles ne couvrent pas",
+          "notation": "11I72(MALEFACTORS)1"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« personnages masculins du Nouveau Testament » : générique du gabarit (4.9), même référent que les Malfaiteurs, sans D4. « etc. » : pas de D13 relevé (le guide ne le cite pas), doute. Marquage de « du Nouveau Testament » : les sœurs 1 et 2 disent « ~ le Nouveau Testament », non « de personnages masculins » : le référent est non distinctif, « masculins » et « personnages » sont des différences."
+}

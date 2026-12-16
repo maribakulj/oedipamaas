@@ -1,0 +1,148 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0251b6af",
+  "notation": "12A751",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "going to the synagogue ~ personal duties in Jewish life",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« personal duties ~ Jewish life »",
+     "notation": "12A75"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« giving hospitality ~ personal duties in Jewish life »",
+     "notation": "12A752"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "aller à la synagogue, sous l'aspect des devoirs personnels de la vie juive",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:go",
+      "marque": "difference",
+      "mots": "going"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:synagogue",
+      "marque": "difference",
+      "mots": "synagogue"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:to",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:duty",
+      "marque": "non_distinctif",
+      "mots": "duties"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:personal",
+      "marque": "non_distinctif",
+      "mots": "personal"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:life",
+      "marque": "non_distinctif",
+      "mots": "life"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:jewish",
+      "marque": "non_distinctif",
+      "mots": "Jewish"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:in",
+      "vers": "e6",
+      "marque": "non_distinctif",
+      "mots": "in"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec les devoirs de la vie juive"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Gérondif à l'infinitif (R-16). La figure n'est pas dite : la relation de but part de l'événement (R-3). Nom d'action sans participant : l'événement est sujet du theme, avec le lieu (R-48). L'aspect est dans le parent et toutes les sœurs : non distinctif, la lecture reste non représentable (4.3)."
+}

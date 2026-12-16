@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d1b6a619",
+  "notation": "48C5155",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "implements of painter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (painter) après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« tools, implements of painter » : le même complément",
+     "notation": "48C515"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "model-books ~ implements of painter",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « model-books » et « implements of painter »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« brushes ~ implements of painter » : le même gabarit",
+     "notation": "48C5153"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« livres de modèles ~ accessoires du peintre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des livres de modèles, traités sous l'aspect des accessoires du peintre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "model-books",
+      "sorte": "entite",
+      "type": "lex:model_book"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "implements",
+      "sorte": "entite",
+      "type": "lex:implement"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "painter",
+      "sorte": "individu",
+      "type": "lex:painter"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux déclencheurs : D4 (« implements of painter ») et D9 (« ~ » : un theme, règle de la version 2). « model-books » est donné entier par le mot-clé (« model-book ») : un seul type (5.2). Y est dans le parent ; le « ~ » lui-même n'est pas dans toutes les sœurs (« easel », « palette »…) : différence."
+}

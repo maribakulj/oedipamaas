@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ba1b80f",
+  "notation": "48C5255",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48C525",
+   "mots": "outils, accessoires du dessinateur",
+   "description": "les instruments sont ceux d'un dessinateur ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des instruments destinés à un dessin en perspective",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:instrument",
+      "marque": "difference",
+      "mots": "instruments"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:dessin",
+      "marque": "difference",
+      "mots": "dessin"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:pour",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "pour"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:en_perspective",
+      "marque": "difference",
+      "mots": "en perspective"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), instrument), type(v(x2), dessin), relation(v(x1), pour, v(x2)), propriete(v(x2), en_perspective)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : aucun déclencheur ; « en perspective » est un « en » de manière (A10-1, proposée), une propriété du dessin. Le dessin, but de « pour » : sorte individu, accord des fiches gardé (O-10 ; R-25 donnerait concept). Le parent n'implique ni les instruments ni le dessin : différence."
+}

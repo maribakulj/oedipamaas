@@ -1,0 +1,43 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71L2113",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u058.json",
+  "empreinte": "a232ec4af64d3a14b11cf44e069f487099f7518c722ed38233976d6e95a7b95c"
+ },
+ "fiches": {
+  "X": "paquets/u058/fiche_X.json",
+  "Y": "paquets/u058/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« sur pied de guerre » : propriété lex:sur_pied_de_guerre de l'armée",
+   "valeur_Y": "relation lex:sur de l'armée vers un référent concept lex:pied_de_guerre",
+   "valeur_premiere": "« tenir … sur pied de guerre » : une locution verbale, événement lex:tenir_sur_pied_de_guerre",
+   "decision": "« sur pied de guerre » : une propriété lex:sur_pied_de_guerre de l'armée",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« King Uzziah has a large army ready for battle » : un état de l'armée, sans lieu ni objet"
+    }
+   ],
+   "motif": "X et Y disent la même lecture, l'armée prête au combat. L'autre langue en fait un attribut de l'armée : une propriété (X) le dit ; le référent concept lex:pied_de_guerre relié par lex:sur (Y) ajoute une chose que le libellé ne désigne pas, et ne décompose pas plus que X (5.2). Critère manquant (locution adverbiale ou adjectivale) noté au bilan.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "L'autre langue (« has a large army ready for battle ») fait de « sur pied de guerre » un état de l'armée, non une partie du verbe : la locution verbale de la lecture première n'est pas retenue."
+ },
+ "fiche_adjugee": "adjugees/u058.json",
+ "regles_creees": []
+}

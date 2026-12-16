@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(CHRISTOPHER)2",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/12b8e4bf.json",
+  "empreinte": "c852f1ee83d7ea1bba70fda476b97896027fa72384ef1c88852c287aeac9785d"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/12b8e4bf/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/12b8e4bf/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un concept lex:early_life, aspect d'un theme dont Christophe est le sujet",
+   "valeur_Y": "un événement lex:early_life dont Christophe est patient",
+   "valeur_premiere": "comme Y",
+   "decision": "l'événement lex:early_life et le rôle patient de Christophe (4.9, 5.6)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« jeunesse de St Christophe » : un nom d'état, non un mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "Le 4.9 réserve le theme aux mots de rubrique de sa liste ; « early life » n'en est pas un (la liste a « life-story », non « life »), et l'autre langue le rend par « jeunesse », un nom d'état : un événement dont X est patient (5.6). La lecture en theme de X est exclue.",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "non_representable (L1)",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "representable_equivalente",
+   "decision": "representable_equivalente",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« jeunesse de St Christophe » : un nom d'état, non un mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "Conséquence du point l1.phi : sans theme, la lecture s'écrit exactement (q_ref de Y).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/12b8e4bf.json",
+ "regles_creees": []
+}

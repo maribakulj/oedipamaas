@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e66c901f",
+  "notation": "44BB195",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un sceau, insigne de souveraineté, d'une souveraine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "sceau",
+      "sorte": "individu",
+      "type": "lex:sceau"
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "insigne",
+      "porte_sur": "e1",
+      "type": "lex:insigne"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "souveraineté",
+      "sorte": "concept",
+      "type": "lex:souveraineté"
+     },
+     {
+      "nature": "relation",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "de souveraineté",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3"
+     },
+     {
+      "nature": "referent",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "souveraine",
+      "sorte": "individu",
+      "type": "lex:souveraine"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), sceau), type(v(x1), insigne), type(v(x2), 'souveraineté'), relation(v(x1), de, v(x2)), type(v(x3), souveraine)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : 44B195 donne « sceau (insigne de souveraineté) », 44BB19 la qualification « souveraine » ; tout est non distinctif. La glose « (insigne de souveraineté) » n'est pas un déclencheur : écrite comme type de plus + relation (le guide traite les gloses synonymes par une union, ici un hyperonyme : choix). Pas de lien dit entre le sceau et la souveraine (5.8)."
+}

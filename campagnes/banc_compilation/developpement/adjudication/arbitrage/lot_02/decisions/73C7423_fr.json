@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73C7423",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/97266c6d.json",
+    "empreinte": "86e1f2fbde7c6c03688f99d352b972bcf5278c2139eeda37bd2d3aa87d6d029f"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/97266c6d/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/97266c6d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D9 deux_points_aspects (contexte_restrictif) sur le libellé entier, plus le D6",
+      "valeur_Y": "seulement le D6 « (Luc 12:15) »",
+      "valeur_premiere": "seulement le D6 « (Luc 12:15) »",
+      "decision": "Pas de D9 : le « : » de « dit : » introduit un discours rapporté ; seul le D6 du renvoi est relevé.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "dit : '... gardez-vous de toute espèce de convoitise ...'"
+        }
+      ],
+      "motif": "Le 2.1 range le discours rapporté (§ 5.6) parmi ce qui n'est jamais un déclencheur ; le 5.6 et le 4.4 traitent « A voice says: … » comme un discours rapporté, deux-points compris. Le « : » de « 12:15 » est celui d'une référence, exclu du D9. La construction D9 de X est relevée sans déclencheur (§ 4.2 bis).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/97266c6d.json"
+}

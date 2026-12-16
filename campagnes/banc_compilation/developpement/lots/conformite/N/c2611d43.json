@@ -1,0 +1,11 @@
+{
+  "id": "c2611d43",
+  "notation": "71I3321",
+  "langue": "en",
+  "annotateur": "annotateur_N",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/N/fiches.json"
+}

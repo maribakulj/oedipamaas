@@ -1,0 +1,135 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ab15a4a3",
+  "notation": "71E5284",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "the trick of the Gibeonites is found out; Joshua decrees that thenceforth they must be the servants of the Israelites, they must cut wood and carry water",
+   "description": "coordination par « ; » de deux propositions (la ruse découverte ; la décision de Josué) : deux événements de la même scène, sans autre relation dite",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un point-virgule entre deux propositions à verbe conjugué"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E528",
+   "mots": "(Joshua 9)",
+   "description": "le renvoi au livre de Josué 9, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la ruse des Gabaonites est découverte ; Josué décrète (contenu non figuré : être serviteurs des Israélites, couper le bois, porter l'eau)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:trick",
+      "marque": "non_distinctif",
+      "mots": "trick"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "GIBEONITES",
+      "marque": "non_distinctif",
+      "mots": "Gibeonites"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "non_distinctif",
+      "mots": "of the Gibeonites"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:find_out",
+      "marque": "difference",
+      "mots": "is found out"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "the trick"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOSHUA",
+      "marque": "difference",
+      "mots": "Joshua"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:decree",
+      "marque": "difference",
+      "mots": "decrees"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "Joshua decrees"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:servants_of_the_israelites_cut_wood_and_carry_water",
+      "marque": "difference",
+      "mots": "they must be the servants of the Israelites, they must cut wood and carry water"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "theme",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "decrees that"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), trick), nom(v(e2), ['GIBEONITES']), role(v(e1), agent, v(e2)), evenement(v(e4), find_out), role(v(e4), patient, v(e1)), nom(v(e6), ['JOSHUA']), evenement(v(e7), decree), role(v(e7), agent, v(e6)), type(v(e9), servants_of_the_israelites_cut_wood_and_carry_water), role(v(e7), theme, v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) « decrees that … » traité en discours rapporté (5.6) : contenu en un référent concept, sans D4 ni D1 internes ; si le contenu était figuré, « servants of the Israelites » (D4) et « cut wood and carry water » (D1) seraient des constructions. (2) « ; » relevé en D1 `autre`. (3) type du contenu : un seul lex composé, faute de règle."
+}

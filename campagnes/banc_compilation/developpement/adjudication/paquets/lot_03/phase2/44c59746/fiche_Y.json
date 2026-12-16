@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "44c59746",
+  "notation": "47F",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "before and after",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "47F1 « planning, designing ~ production » (avant) et 47F2 « sorting, packing of products » (après) : un enfant par terme, aucun ne porte sur les deux",
+     "notation": "47F1"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« avant et après la production » : même coordination"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "deux prépositions de temps coordonnées : le guide n'a pas de fonction pour elles"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une étape avant ou après la production",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:before_production",
+        "lex:after_production"
+       ]
+      },
+      "mots": "before and after production"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), before_production), type(v(e1), after_production)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'avant et l'après de la production, ensemble dans l'image",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "47F1 (avant seulement) et 47F2 (après seulement) : une image de l'un des deux relève de la notation",
+     "notation": "47F1"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D1 entre deux prépositions de temps (« before and after »), complément « production » commun, hors étendue (2.2). Fonction : énumération par les enfants, faute de mieux : lacune du guide. Φ : un référent de sorte concept dont le type est une union de deux composés (« before_production », « after_production ») : aucun référent figuré n'est dit."
+}

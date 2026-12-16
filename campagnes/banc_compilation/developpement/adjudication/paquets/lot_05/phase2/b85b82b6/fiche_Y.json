@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b85b82b6",
+  "notation": "83(OVID, Metamorphoses V:294-331)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "contest between the Pierides and the Muses",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« between X and Y » : un nom d'action avec deux groupes de figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "the Pierides and the Muses",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux groupes nommés, distincts, liés par « between … and »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses V)",
+   "mots": "Perseus, Calliope, Proserpine, Arethusa, The Pierides",
+   "description": "le chant V des Métamorphoses d'Ovide : un contexte de récit ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le concours entre les Piérides et les Muses",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "contest",
+      "predicat": "lex:contest"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Pierides",
+      "sorte": "entite",
+      "nom": "PIERIDES"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Muses",
+      "sorte": "entite",
+      "nom": "MUSES"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "between the Pierides",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "the Muses",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e3"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "between the Pierides and the Muses",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "between",
+      "description": "réciprocité : chacun est aussi la cible de l'autre dans le concours",
+      "porte_sur": [
+       "e1",
+       "e2",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([evenement(v(ev1), contest), nom(v(x2), ['PIERIDES']), nom(v(x3), ['MUSES']), role(v(ev1), agent, v(x2)), role(v(ev1), agent, v(x3)), role(v(ev1), patient, v(x2)), role(v(ev1), patient, v(x3)), distincts(v(x2), v(x3))])",
+    "ajout": "chaque camp est aussi patient de l'événement, ce qui implique la réciprocité",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5",
+      "description": "réciprocité (« between ») : un lien « l'un l'autre » que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le texte source (Ovide, V:294-331) est dans la notation, non dans le libellé : pas de D6. Groupes nommés : majuscule dans les deux langues sans article indéfini (5.3). « between » : réciprocité, les deux agents + un élément autre (3.5)."
+}

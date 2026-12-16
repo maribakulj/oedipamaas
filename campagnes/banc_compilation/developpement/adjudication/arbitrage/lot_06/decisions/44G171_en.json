@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "44G171",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/3438ac5b.json",
+    "empreinte": "ef43fcbc8773f15582ab8cf74541d3e38ffe06c6f4dc394e260bdaaf424e5891"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/3438ac5b/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/3438ac5b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "ordeal : événement ; feu ou chaleur en rôle instrument",
+      "valeur_Y": "ordeal : référent individu ; relation lex:by vers le feu ou la chaleur",
+      "valeur_premiere": "ordeal : événement ; feu ou chaleur en rôle instrument",
+      "decision": "un événement ordeal, et le feu ou la chaleur en rôle instrument",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ordeal by fire or heat » : « by » donne le moyen de l'épreuve"
+        },
+        {
+          "source": "parent",
+          "citation": "« ordalie, épreuve judiciaire » : une procédure, non un objet",
+          "notation": "44G17"
+        }
+      ],
+      "motif": "Les deux écritures disent la même chose : une ordalie dont le moyen est le feu ou la chaleur. Le 5.6 écrit un nom d'action par un événement et donne un rôle à chaque participant ; le moyen a le rôle instrument, la relation étant réservée à ce qui n'a pas de rôle.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3438ac5b.json",
+  "regles_creees": []
+}

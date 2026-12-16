@@ -1,0 +1,1042 @@
+notation	langue	strate_tirage	strates	famille	partition	statut	raison_propre_primaire	raisons_voisinage	quota
+12A6363	en	S0	-	1	developpement	partielle	non_lie	-	strate
+96B431	en	S0	-	96	developpement	partielle	non_lie	divergence_des_langues	strate
+42A31	en	S0	-	4	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+48A7	en	S0	-	4	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+71M54	en	S0	-	71	developpement	partielle	non_lie	divergence_des_langues	strate
+73F2148	en	S0	-	73	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+48A96	en	S0	-	4	developpement	partielle	non_couvert	divergence_des_langues	strate
+41C6261	en	S0	-	4	developpement	partielle	non_lie	-	strate
+48C8543	en	S0	-	4	developpement	invalide	echec	-	strate
+43C1461	en	S0	-	4	developpement	invalide	echec	-	strate
+73F2632	en	S0	-	73	developpement	compilee	aucune	-	strate
+71C2151	en	S0	-	71	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:301-328)	en	S0	-	8	developpement	compilee	aucune	-	strate
+71I33221	en	S0	-	71	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:165-205)	en	S0	-	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:402-436)	en	S0	-	8	developpement	compilee	aucune	-	strate
+94D211	en	S0	-	94	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:253-272)	en	S0	-	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:572-596)	en	S0	-	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:596-611)	en	S0	-	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:612-632)	en	S0	-	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:178-200)	en	S0	-	8	developpement	compilee	aucune	-	strate
+47F	en	S0	-	4	developpement	compilee	aucune	-	strate
+71I3322	en	S0	-	71	developpement	compilee	aucune	-	strate
+94F41	en	S0	-	94	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:90-110)	en	S0	-	8	developpement	compilee	aucune	-	strate
+71E222	en	S0	-	71	developpement	compilee	aucune	-	strate
+11P372	en	S0	-	11	developpement	compilee	aucune	-	strate
+71F21882	en	S0	-	71	developpement	partielle	aucune	divergence_des_langues	F11
+12L13(THOR)	en	S0	-	1	developpement	compilee	aucune	-	strate
+47I144	fr	S0	-	4	developpement	partielle	evenement_sans_participant	-	strate
+71C2151	fr	S0	-	71	developpement	compilee	aucune	-	strate
+71R14231	fr	S0	-	71	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+71I232	fr	S0	-	71	developpement	partielle	non_lie	-	strate
+71C3123	fr	S0	-	71	developpement	partielle	non_lie	divergence_des_langues	strate
+26A22	fr	S0	-	2	developpement	invalide	echec	-	strate
+73F26121	fr	S0	-	73	developpement	partielle	non_lie	-	strate
+71L14211	fr	S0	-	71	developpement	partielle	non_lie	-	strate
+33B12	fr	S0	-	3	developpement	partielle	evenement_sans_participant	-	strate
+41C642	fr	S0	-	4	developpement	partielle	non_couvert	divergence_des_langues	strate
+47F	fr	S0	-	4	developpement	compilee	aucune	-	strate
+73F212331	fr	S0	-	73	developpement	non_prise_en_charge	construction_modale	-	strate
+12L13(THOR)	fr	S0	-	1	developpement	compilee	aucune	-	strate
+94F41	fr	S0	-	94	developpement	compilee	aucune	-	strate
+31E23334	fr	S0	-	3	developpement	partielle	aucune	divergence_des_langues	F11
+94L3322	fr	S0	-	94	developpement	compilee	aucune	-	strate
+49G359	fr	S0	-	4	developpement	compilee	aucune	-	strate
+96B431	fr	S0	-	96	developpement	partielle	aucune	divergence_des_langues	F11
+31E23331	fr	S0	-	3	developpement	partielle	aucune	divergence_des_langues	F11
+71F21882	fr	S0	-	71	developpement	partielle	aucune	divergence_des_langues	F11
+45C17	fr	S0	-	4	developpement	partielle	aucune	divergence_des_langues	F11
+41C6122	fr	S0	-	4	developpement	partielle	aucune	divergence_des_langues	F11
+71E222	fr	S0	-	71	developpement	compilee	aucune	-	strate
+42D119	fr	S0	-	4	developpement	compilee	aucune	-	strate
+31A2361	fr	S0	-	3	developpement	compilee	aucune	-	strate
+71C1225	fr	S0	-	71	developpement	partielle	aucune	divergence_des_langues	F11
+43C21	fr	S0	-	4	developpement	partielle	aucune	divergence_des_langues	F11
+73B631	fr	S0	-	73	developpement	compilee	aucune	-	strate
+71C11822	fr	S0	-	71	developpement	compilee	aucune	-	strate
+71H1531	fr	S0	-	71	developpement	compilee	aucune	-	strate
+31E23332	fr	S0	-	3	developpement	partielle	aucune	divergence_des_langues	F11
+12L13(ODIN)	fr	S0	-	1	developpement	compilee	aucune	-	strate
+31A2363	fr	S0	-	3	developpement	partielle	aucune	divergence_des_langues	F11
+48C5113	en	S1	S1,S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(STEPHEN)	en	S1	S1,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+48CC75614	en	S1	S1,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+47C5	en	S1	S1,S21	4	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(JOHN OF THE CROSS)	en	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(ANSELM)2	en	S1	S1,S7,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+12U(THEOSOPHY)10	en	S1	S1,S2,S5,S13,S14	1	developpement	partielle	genre_du_gabarit_incompatible	collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+11H(STEPHEN)9	en	S1	S1,S8,S12,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(PETER CANISIUS)36	en	S1	S1,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95B(JOCASTA)12	en	S1	S1,S7,S13	95	developpement	partielle	difference_non_lue	collision_de_soeurs	strate
+95A(ANCHISES)4	en	S1	S1,S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+48CC73512	en	S1	S1,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11H(THOMAS OF VILLANUEVA)	en	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(PETER)	en	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+23R	en	S1	S1	2	developpement	compilee	aucune	-	strate
+46A614	en	S1	S1	4	developpement	partielle	aucune	divergence_des_langues	F11
+46C11	en	S1	S1	4	developpement	compilee	aucune	-	strate
+11H(JULIAN)	en	S1	S1,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(MATTHEW)	en	S1	S1,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+24D1(POLARIS)	en	S1	S1,S14	2	developpement	compilee	aucune	-	strate
+45M2	en	S1	S1	4	developpement	compilee	aucune	-	strate
+46C1512	en	S1	S1	4	developpement	compilee	aucune	-	strate
+47D8(PLANE)	en	S1	S1,S14,S23	4	developpement	compilee	aucune	-	strate
+11H(ADRIAN)	en	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+47D8(PICKAXE)	en	S1	S1,S14,S23	4	developpement	compilee	aucune	-	strate
+11H(ULRICH)	en	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(FRANCIS)	en	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+47D8(AXE)	en	S1	S1,S14,S23	4	developpement	compilee	aucune	-	strate
+11H(DONATUS)	en	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+47D8(DRILL)	en	S1	S1,S14,S23	4	developpement	compilee	aucune	-	strate
+11H(NICHOLAS OF TOLENTINO)	en	S1	S1,S2,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:531-565)	fr	S1	S1	8	developpement	partielle	nom_sans_traduction	-	strate
+11H(SIMEON)4	fr	S1	S1,S7,S13,S14,S19,S21,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11HH(CECILIA)0	fr	S1	S1,S7,S11,S13,S14,S19,S20,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+95B(IPHIGENIA)12	fr	S1	S1,S13,S20,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(LIVINUS)13	fr	S1	S1,S7,S9,S13,S14,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(DIDACUS)3	fr	S1	S1,S7,S13,S14,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95A(CEPHALUS)12	fr	S1	S1,S13,S20,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+25GG4(MANDRAKE)	fr	S1	S1,S14,S20,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+29	fr	S1	S1,S12	2	developpement	non_prise_en_charge	type	-	strate
+11H(JOACHIM)	fr	S1	S1,S7,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(MARTIAL)59	fr	S1	S1,S13,S19,S23	11	developpement	partielle	non_lie	divergence_des_langues	strate
+41A722	fr	S1	S1	4	developpement	compilee	aucune	-	strate
+25F37(TROCHILUS)	fr	S1	S1,S14	2	developpement	compilee	aucune	-	strate
+11H(JUDOC)	fr	S1	S1,S2,S7,S9,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(PAUL)	fr	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(THOMAS)	fr	S1	S1,S14	11	developpement	compilee	aucune	-	strate
+11H(DONATUS)	fr	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+31A14	fr	S1	S1	3	developpement	compilee	aucune	-	strate
+47D8(DRILL)	fr	S1	S1,S14	4	developpement	compilee	aucune	-	strate
+11H(VINCENT)	fr	S1	S1,S2,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(LIVINUS)	fr	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(BERNARD)	fr	S1	S1,S5,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(BAVO)	fr	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+47D8(SAW)	fr	S1	S1,S14	4	developpement	compilee	aucune	-	strate
+46C11	fr	S1	S1	4	developpement	compilee	aucune	-	strate
+41A3914	fr	S1	S1	4	developpement	compilee	aucune	-	strate
+11H(ANDREW CORSINI)	fr	S1	S1,S7,S14	11	developpement	compilee	aucune	-	strate
+25F37(GULL)	fr	S1	S1,S14	2	developpement	compilee	aucune	-	strate
+11H(MATTHIAS)	fr	S1	S1,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(IVO)	fr	S1	S1,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+92L7213	fr	S1	S1,S2,S7	92	developpement	partielle	aucune	divergence_des_langues,collision_de_soeurs	F11
+41A195	fr	S1	S1	4	developpement	partielle	aucune	divergence_des_langues	F11
+11H(ZENO)32	en	S2	S2,S4,S5,S7,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+44G171	en	S2	S2	4	developpement	partielle	non_lie	divergence_des_langues	strate
+94L5	en	S2	S2,S7	94	developpement	partielle	non_lie	-	strate
+11HH(MARY MAGDALENE)41	en	S2	S2,S4,S5,S6,S13,S15,S19,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11HH(LUCY)34	en	S2	S2,S4,S7,S13,S14,S19,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+12H13(VAMANA)11	en	S2	S2,S7,S13	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(ALEXIS)9	en	S2	S2,S7,S12,S13,S14,S19,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(ZENO)9	en	S2	S2,S4,S5,S7,S12,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+23G2	en	S2	S2,S12,S16,S23	2	developpement	partielle	evenement_sans_participant	divergence_des_langues,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+11H(ZENO)	en	S2	S2,S4,S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(VINCENT FERRER)	en	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+12H13(VISHNU)6	en	S2	S2,S8,S13	1	developpement	partielle	non_lie	divergence_des_langues	strate
+11F42122	en	S2	S2,S7	11	developpement	compilee	aucune	-	strate
+11H(BENEDICT)	en	S2	S2,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(PETER NOLASCO)	en	S2	S2,S7,S8,S14	11	developpement	compilee	aucune	-	strate
+11H(OSWALD)	en	S2	S2,S7,S8,S14	11	developpement	compilee	aucune	-	strate
+11P110	en	S2	S2,S7	11	developpement	compilee	aucune	-	strate
+11H(CYRIACUS)	en	S2	S2,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(SEBALD)	en	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(NICHOLAS)	en	S2	S2,S4,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(PETER MARTYR)	en	S2	S2,S4,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(ONUPHRIUS)	en	S2	S2,S4,S7,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(VINCENT)	en	S2	S2,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(SIMON)	en	S2	S2,S14	11	developpement	compilee	aucune	-	strate
+11H(BARTHOLOMEW)	en	S2	S2,S4,S14	11	developpement	compilee	aucune	-	strate
+11H(JUDOC)	en	S2	S2,S5,S7,S11,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(GILES)	en	S2	S2,S4,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(JOSEPH)	en	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(HYACINTH)	en	S2	S2,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(MARTYRS OF MAROC)	en	S2	S2,S4,S7,S14	11	developpement	compilee	aucune	-	strate
+73F25211	en	S2	S2	73	developpement	partielle	aucune	divergence_des_langues	F11
+11Q611	en	S2	S2	11	developpement	partielle	aucune	divergence_des_langues	F11
+23G5	fr	S2	S2,S9,S11,S12,S16,S23	2	developpement	partielle	non_lie	divergence_des_langues,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+11H(ANTONY OF PADUA)342	fr	S2	S2,S13,S19,S20	11	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+92C35	fr	S2	S2,S7	92	developpement	partielle	non_lie	-	strate
+94L4114	fr	S2	S2,S4,S5,S7	94	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(CHRISTOPHER)	fr	S2	S2,S14	11	developpement	compilee	aucune	-	strate
+11H(ZENO)35	fr	S2	S2,S7,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(BARTHOLOMEW)84	fr	S2	S2,S5,S7,S13,S14,S19,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(GILES)1	fr	S2	S2,S7,S8,S13,S14,S19,S20,S21,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+73E74	fr	S2	S2,S7,S14	73	developpement	partielle	parenthese_non_lue	-	strate
+11HH(VERONICA)82	fr	S2	S2,S3,S13,S14,S19,S20,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+31AA25433	fr	S2	S2,S5,S15,S16,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11Q7441	fr	S2	S2	11	developpement	compilee	aucune	-	strate
+11H(BARTHOLOMEW)	fr	S2	S2,S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11P110	fr	S2	S2	11	developpement	compilee	aucune	-	strate
+11H(ROCH)	fr	S2	S2,S5,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(NICHOLAS OF TOLENTINO)	fr	S2	S2,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(JOHN GUALBERTO)	fr	S2	S2,S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(ALEXIS)	fr	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+92M136	fr	S2	S2	92	developpement	compilee	aucune	-	strate
+11H(PETER MARTYR)	fr	S2	S2,S4,S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(VITUS)	fr	S2	S2,S14	11	developpement	compilee	aucune	-	strate
+11H(JOHN NEPOMUK)	fr	S2	S2,S5,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(BENEDICT)	fr	S2	S2,S4,S5,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(PANTALEON)	fr	S2	S2,S5,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(HYACINTH)	fr	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(CONSTANTINE)	fr	S2	S2,S5,S14,S21	11	developpement	compilee	aucune	-	strate
+11Q7112	fr	S2	S2	11	developpement	compilee	aucune	-	strate
+11H(ZENO)	fr	S2	S2,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(FRANCIS)	fr	S2	S2,S3,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(OSWALD)	fr	S2	S2,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11HH(JUSTINA & CYPRIAN)81	en	S3	S3,S7,S13,S14,S19,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+95A(LAIUS)22	en	S3	S3,S13	95	developpement	partielle	difference_non_lue	collision_de_soeurs	strate
+11H(SERVATIUS)12	en	S3	S3,S7,S8,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(FOURTEEN HOLY HELPERS)13	en	S3	S3,S9,S13,S14,S16,S19,S20,S21	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11I62(GOG & MAGOG)5	en	S3	S3,S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+57A7	en	S3	S3,S21	5	developpement	non_prise_en_charge	type	-	strate
+11H(COSMAS & DAMIAN)35	en	S3	S3,S8,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(LAZARUS)35	en	S3	S3,S7,S13,S14,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(GERVASE & PROTASE)36	en	S3	S3,S7,S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+92B223	en	S3	S3	92	developpement	partielle	personne_heritee_non_liee	-	strate
+11H(LAZARUS)	en	S3	S3,S7,S14	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses V:107-148)	en	S3	S3,S8,S14,S15	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses V:294-331)	en	S3	S3,S5	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses XIII:738-788)	en	S3	S3	8	developpement	compilee	aucune	-	strate
+11H(VINCENT DE PAUL)	en	S3	S3,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(SERVATIUS)	en	S3	S3,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+12F92(SAECULARES LUDI)	en	S3	S3,S7	1	developpement	compilee	aucune	-	strate
+11H(BONAVENTURA)	en	S3	S3,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses XIII:429-480)	en	S3	S3,S7	8	developpement	compilee	aucune	-	strate
+11H(FRANCIS OF SALES)	en	S3	S3,S7,S14	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:633-675)	en	S3	S3,S7	8	developpement	compilee	aucune	-	strate
+98B(ALEXANDER THE GREAT)513	en	S3	S3,S7,S13,S20	98	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses V:74-106)	en	S3	S3,S7,S8,S14,S15	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses XIII:576-622)	en	S3	S3	8	developpement	compilee	aucune	-	strate
+12L13(BALDER)	en	S3	S3,S7	1	developpement	compilee	aucune	-	strate
+11H(HUBERT)	en	S3	S3,S4,S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:531-565)	en	S3	S3	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:676-707)	en	S3	S3	8	developpement	compilee	aucune	-	strate
+11HH(SOPHIA)7	fr	S3	S3,S7,S13,S14,S16,S19,S20,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+92L211	fr	S3	S3,S8,S21	92	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+83(OVID, Metamorphoses XIII:576-622)	fr	S3	S3	8	developpement	partielle	nom_sans_traduction	-	strate
+71C3146	fr	S3	S3,S7,S11	71	developpement	partielle	non_lie	-	strate
+92D19219	fr	S3	S3,S7,S11,S15	92	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+53A22	fr	S3	S3,S8,S21	5	developpement	non_prise_en_charge	type	-	strate
+11Q111	fr	S3	S3,S5	11	developpement	partielle	coordination_non_resolue	divergence_des_langues	strate
+71F217	fr	S3	S3,S7,S10,S21	71	developpement	partielle	non_lie	-	strate
+11P32	fr	S3	S3,S7,S11,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+71L232	fr	S3	S3,S6,S7,S11,S23	71	developpement	partielle	non_lie	-	strate
+12L13(BALDER)	fr	S3	S3,S7	1	developpement	compilee	aucune	-	strate
+11H(LAZARUS)	fr	S3	S3,S7,S14	11	developpement	compilee	aucune	-	strate
+92N1	fr	S3	S3,S7	92	developpement	compilee	aucune	-	strate
+11H(HUBERT)	fr	S3	S3,S7,S11,S14,S21	11	developpement	compilee	aucune	-	strate
+84(THE BEAUTY AND THE BEAST)	fr	S3	S3,S14	8	developpement	compilee	aucune	-	strate
+98B(ALEXANDER THE GREAT)513	fr	S3	S3,S7,S13,S20	98	developpement	compilee	aucune	-	strate
+11H(HUGH OF LINCOLN)	fr	S3	S3,S7,S8,S14	11	developpement	compilee	aucune	-	strate
+71M53	en	S4	S4,S5,S7	71	developpement	partielle	non_lie	divergence_des_langues	strate
+73G412	en	S4	S4,S5,S7,S21	73	developpement	partielle	non_lie	-	strate
+11HH(PERPETUA & FELICITAS)61	en	S4	S4,S5,S13,S19,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+71F271	en	S4	S4,S5,S7,S16	71	developpement	partielle	non_lie	divergence_des_langues	strate
+98B(JASON)1	en	S4	S4,S7,S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(TULLUS HOSTILIUS)1	en	S4	S4,S13	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(AQUILIUS, M'.)1	en	S4	S4,S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(JOHN OF CAPESTRANO)9	en	S4	S4,S7,S12,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98C(SOPHONISBE)1	en	S4	S4,S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71H711	en	S4	S4,S5,S7,S23	71	developpement	partielle	evenement_sans_participant	-	strate
+71Y2(Eccles. 3:3)	en	S4	S4,S5	71	developpement	compilee	aucune	-	strate
+84(PUSS IN BOOTS)	en	S4	S4,S14	8	developpement	compilee	aucune	-	strate
+11H(EUSTACE)	en	S4	S4,S7,S8,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(LAMBERT)	en	S4	S4,S7,S8,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(FLORIAN)	en	S4	S4,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(PHILIP)	en	S4	S4,S14	11	developpement	compilee	aucune	-	strate
+11H(IGNATIUS)	en	S4	S4,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(JOHN)	en	S4	S4,S14	11	developpement	compilee	aucune	-	strate
+11H(LOUIS IX)	en	S4	S4,S7,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(PHILIP BENIZZI)	en	S4	S4,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(JOHN OF CAPESTRANO)	en	S4	S4,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(ERASMUS)	en	S4	S4,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(BERNARD)	en	S4	S4,S7,S8,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+11H(WENCESLAS)	fr	S4	S4,S7,S8,S14	11	developpement	compilee	aucune	-	strate
+73F29221	fr	S4	S4,S5,S7	73	developpement	partielle	non_lie	divergence_des_langues	strate
+94I421	fr	S4	S4,S5,S7	94	developpement	partielle	non_lie	-	strate
+98B(BRUTUS, L.J.)68	fr	S4	S4,S5,S7,S13,S14	98	developpement	partielle	non_lie	-	strate
+71P34	fr	S4	S4,S7,S14,S23	71	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(BLAISE)1	fr	S4	S4,S5,S7,S8,S13,S14,S16,S19,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(BLAISE)	fr	S4	S4,S5,S7,S8,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(WENCESLAS)9	fr	S4	S4,S7,S8,S12,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71C1112	fr	S4	S4,S5,S6,S7,S21	71	developpement	partielle	non_lie	-	strate
+73D322	fr	S4	S4,S5,S10,S21	73	developpement	non_prise_en_charge	construction_modale	-	strate
+11H(BERNARDINO)33	fr	S4	S4,S7,S13,S14,S16,S19,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71L3234	fr	S4	S4,S5,S9	71	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+84(SLEEPING BEAUTY)	fr	S4	S4,S14	8	developpement	compilee	aucune	-	strate
+47D8(GRINDSTONE)	fr	S4	S4,S5,S14	4	developpement	compilee	aucune	-	strate
+11H(SEVERUS)	fr	S4	S4,S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(LAMBERT)	fr	S4	S4,S5,S7,S8,S14,S16	11	developpement	compilee	aucune	-	strate
+11H(PHILIP BENIZZI)	fr	S4	S4,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(BERNARDINO)	fr	S4	S4,S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+71C1291	en	S5	S5,S7,S21	71	developpement	partielle	non_lie	divergence_des_langues	strate
+43C716	en	S5	S5	4	developpement	partielle	non_lie	divergence_des_langues	strate
+73D682	en	S5	S5,S7,S23	73	developpement	partielle	non_lie	divergence_des_langues	strate
+71E335	en	S5	S5,S7,S9,S10,S21	71	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(JOHN)7	en	S5	S5,S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(JANUARIUS)84	en	S5	S5,S7,S13,S14,S16,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(AUGUSTINE)	en	S5	S5,S6,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(BLAISE)8	en	S5	S5,S7,S13,S14,S19,S21,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+94G6	en	S5	S5	94	developpement	partielle	evenement_sans_participant	-	strate
+11H(BLAISE)	en	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11HH(BRIDGET)6	en	S5	S5,S7,S13,S14,S16,S19,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98C(CORNELIA)51	en	S5	S5,S6,S7,S13,S16	98	developpement	non_prise_en_charge	construction_modale	-	strate
+83(OVID, Metamorphoses V:385-424)	en	S5	S5,S7,S14	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:508-530)	en	S5	S5	8	developpement	compilee	aucune	-	strate
+11H(BONIFACE)	en	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(JANUARIUS)	en	S5	S5,S7,S14,S16	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses II:496-507)	en	S5	S5	8	developpement	compilee	aucune	-	strate
+11H(REMIGIUS)	en	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:638-691)	en	S5	S5,S7	8	developpement	compilee	aucune	-	strate
+11H(JUDE THADDAEUS)	en	S5	S5,S14	11	developpement	compilee	aucune	-	strate
+11H(IVO)	en	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(MARK)	en	S5	S5,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(ATHANASIUS)83	fr	S5	S5,S7,S13,S14,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(ANTONY OF PADUA)81	fr	S5	S5,S13,S14,S19,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+73B8	fr	S5	S5,S8,S12	73	developpement	partielle	non_lie	divergence_des_langues	strate
+71C3183	fr	S5	S5,S7	71	developpement	partielle	non_lie	-	strate
+71A62	fr	S5	S5,S7	71	developpement	partielle	non_lie	divergence_des_langues	strate
+71N1342	fr	S5	S5,S6,S7,S9	71	developpement	partielle	non_lie	divergence_des_langues	strate
+94I84	fr	S5	S5,S7	94	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(WILLIAM OF MALEVAL)	fr	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(IGNATIUS)	fr	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+98B(JUBELLIUS TAUREA, T.)68	fr	S5	S5,S6,S7,S13,S14	98	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+33CC333	fr	S5	S5,S7,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11HH(JUSTA & RUFINA)84	fr	S5	S5,S7,S13,S14,S19,S20,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+33C3211	fr	S5	S5	3	developpement	compilee	aucune	-	strate
+11H(ERASMUS)	fr	S5	S5,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+84(PUSS IN BOOTS)	fr	S5	S5,S14	8	developpement	compilee	aucune	-	strate
+11H(ANTONY OF PADUA)	fr	S5	S5,S14,S21	11	developpement	compilee	aucune	-	strate
+73C85211	fr	S5	S5,S7	73	developpement	compilee	aucune	-	strate
+11H(BONIFACE)	fr	S5	S5,S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(REMIGIUS)	fr	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(PHILIP)	fr	S5	S5,S14	11	developpement	compilee	aucune	-	strate
+11H(ATHANASIUS)	fr	S5	S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(NORBERT)	fr	S5	S5,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(FRANCIS BORGIA)	fr	S5	S5,S7,S14	11	developpement	compilee	aucune	-	strate
+11H(AUGUSTINE)	fr	S5	S5,S6,S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(GEORGE)	fr	S5	S5,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(LIVINUS)119	en	S6	S6,S7,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+42AA361	en	S6	S6,S15,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+71C11443	en	S6	S6	71	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+73D642	en	S6	S6	73	developpement	partielle	non_lie	-	strate
+98B(CROESUS)51	en	S6	S6,S7,S13	98	developpement	partielle	non_lie	-	strate
+11H(KILIAN)43	en	S6	S6,S13,S19	11	developpement	compilee	aucune	-	strate
+73C4121	en	S6	S6,S7	73	developpement	partielle	non_lie	-	strate
+11G24	en	S6	S6	11	developpement	compilee	aucune	-	strate
+71E5284	en	S6	S6,S7	71	developpement	partielle	non_lie	-	strate
+71C3184	en	S6	S6,S7	71	developpement	partielle	personne_heritee_non_liee	-	strate
+94P34	en	S6	S6,S7	94	developpement	compilee	aucune	-	strate
+94I82	en	S6	S6,S7	94	developpement	partielle	aucune	divergence_des_langues	F11
+42B122	en	S6	S6,S21	4	developpement	partielle	parenthese_non_lue	-	strate
+71E133	en	S6	S6,S7,S10,S21	71	developpement	compilee	aucune	-	strate
+98B(ALEXANDER THE GREAT)5133	en	S6	S6,S7,S13,S20	98	developpement	compilee	aucune	-	strate
+73C463	en	S6	S6,S10,S21	73	developpement	partielle	aucune	divergence_des_langues	F11
+95A(LAIUS)21	en	S6	S6,S7,S13	95	developpement	partielle	difference_non_lue	collision_de_soeurs	strate
+91E12	en	S6	S6	9	developpement	compilee	aucune	-	strate
+31G361	en	S6	S6	3	developpement	compilee	aucune	-	strate
+31A44412	en	S6	S6	3	developpement	compilee	aucune	-	strate
+94L5122	en	S6	S6	94	developpement	compilee	aucune	-	strate
+96A3431	en	S6	S6,S21	96	developpement	compilee	aucune	-	strate
+96B652	en	S6	S6	96	developpement	compilee	aucune	-	strate
+94I32	en	S6	S6	94	developpement	compilee	aucune	-	strate
+94B162	en	S6	S6	94	developpement	compilee	aucune	-	strate
+73D3512	en	S6	S6	73	developpement	compilee	aucune	-	strate
+71C317	en	S6	S6,S15	71	developpement	compilee	aucune	-	strate
+71F21865	en	S6	S6	71	developpement	partielle	aucune	divergence_des_langues	F11
+71H751	en	S6	S6	71	developpement	compilee	aucune	-	strate
+71E1134	en	S6	S6	71	developpement	partielle	aucune	divergence_des_langues	F11
+73E232	en	S6	S6,S7	73	developpement	compilee	aucune	-	strate
+73C462	en	S6	S6,S10,S21	73	developpement	compilee	aucune	-	strate
+94L4116	en	S6	S6	94	developpement	compilee	aucune	-	strate
+98B(SABINUS, J.)61	fr	S6	S6,S7,S13	98	developpement	partielle	non_lie	-	strate
+11FF4322	fr	S6	S6,S7,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+94A11	fr	S6	S6,S9	94	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+71U432	fr	S6	S6,S7	71	developpement	partielle	non_lie	-	strate
+71H15211	fr	S6	S6,S7	71	developpement	non_prise_en_charge	construction_modale	-	strate
+92L72168	fr	S6	S6,S7,S14	92	developpement	partielle	non_lie	-	strate
+42B122	fr	S6	S6,S7,S21	4	developpement	partielle	parenthese_non_lue	-	strate
+73A111	fr	S6	S6	73	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+11B3231	fr	S6	S6,S7	11	developpement	partielle	aucune	divergence_des_langues	F11
+11H(KILIAN)43	fr	S6	S6,S13,S19	11	developpement	compilee	aucune	-	strate
+71F21865	fr	S6	S6,S9	71	developpement	partielle	non_lie	divergence_des_langues	strate
+73E78	fr	S6	S6,S7	73	developpement	partielle	non_lie	divergence_des_langues	strate
+71G11431	fr	S6	S6	71	developpement	compilee	aucune	-	strate
+11H(LUKE)52	fr	S6	S6,S12,S13,S19,S20	11	developpement	partielle	aucune	divergence_des_langues	F11
+11G24	fr	S6	S6,S21	11	developpement	compilee	aucune	-	strate
+11H(GEORGE)66	fr	S6	S6,S13,S19	11	developpement	compilee	aucune	-	strate
+91E6113	fr	S6	S6	9	developpement	compilee	aucune	-	strate
+73B821	fr	S6	S6,S21	73	developpement	partielle	aucune	divergence_des_langues	F11
+71E134	fr	S6	S6,S10,S21	71	developpement	compilee	aucune	-	strate
+73F3564	fr	S6	S6,S7	73	developpement	compilee	aucune	-	strate
+71E133	fr	S6	S6,S7,S10,S21	71	developpement	compilee	aucune	-	strate
+94I32	fr	S6	S6,S9	94	developpement	compilee	aucune	-	strate
+71C317	fr	S6	S6,S15	71	developpement	compilee	aucune	-	strate
+94P34	fr	S6	S6,S7	94	developpement	compilee	aucune	-	strate
+94F743	fr	S6	S6,S7	94	developpement	compilee	aucune	-	strate
+73C882	fr	S6	S6,S10,S21	73	developpement	partielle	aucune	divergence_des_langues	F11
+11H(JOHN NEPOMUK)62	fr	S6	S6,S13,S19,S20	11	developpement	partielle	aucune	divergence_des_langues	F11
+71L2113	fr	S6	S6	71	developpement	partielle	aucune	divergence_des_langues	F11
+71C1321	fr	S6	S6	71	developpement	compilee	aucune	-	strate
+73F2147	en	S7	S7	73	developpement	partielle	non_lie	divergence_des_langues	strate
+48A9842	en	S7	S7,S23	4	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+94I171	en	S7	S7	94	developpement	partielle	aucune	divergence_des_langues	F11
+98B(PAETUS)8	en	S7	S7,S13,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+43C751	en	S7	S7,S23	4	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+11HH(THERESA)34	en	S7	S7,S13,S19,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98B(HANNIBAL)1	en	S7	S7,S13	98	developpement	partielle	non_lie	-	strate
+11C14	en	S7	S7,S21,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+73E75	en	S7	S7	73	developpement	partielle	aucune	divergence_des_langues	F11
+95B(ORION'S DAUGHTERS)6	en	S7	S7,S13	95	developpement	partielle	difference_non_lue	-	strate
+71Z21	en	S7	S7,S10,S21	71	developpement	compilee	aucune	-	strate
+11H(ACHATIUS)6	en	S7	S7,S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+73A2354	en	S7	S7	73	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+71I3321	en	S7	S7	71	developpement	compilee	aucune	-	strate
+71B23	en	S7	S7	71	developpement	compilee	aucune	-	strate
+11H(RAYMUND)	en	S7	S7,S14	11	developpement	compilee	aucune	-	strate
+94M8	en	S7	S7	94	developpement	compilee	aucune	-	strate
+11H(THOMAS BECKET)	en	S7	S7,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(JEROME)	en	S7	S7,S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(JEROME)34	en	S7	S7,S13,S19	11	developpement	partielle	aucune	divergence_des_langues	F11
+71U	en	S7	S7	71	developpement	compilee	aucune	-	strate
+11H(HUGH)	en	S7	S7,S14,S16,S21	11	developpement	compilee	aucune	-	strate
+92C38	en	S7	S7	92	developpement	compilee	aucune	-	strate
+73D82(FOOTPRINTS OF CHRIST)	en	S7	S7,S23	73	developpement	compilee	aucune	-	strate
+11H(JOHN OF GOD)	en	S7	S7,S14,S21	11	developpement	compilee	aucune	-	strate
+84(SAVAGERY OF THE BULL)	en	S7	S7,S14	8	developpement	compilee	aucune	-	strate
+71E325	en	S7	S7,S10,S21	71	developpement	compilee	aucune	-	strate
+11H(AMAND)	en	S7	S7,S14,S21	11	developpement	compilee	aucune	-	strate
+73F2921	en	S7	S7	73	developpement	compilee	aucune	-	strate
+73B3	en	S7	S7,S10,S21	73	developpement	partielle	aucune	divergence_des_langues	F11
+73F2434	en	S7	S7	73	developpement	compilee	aucune	-	strate
+71D1833	en	S7	S7	71	developpement	compilee	aucune	-	strate
+71L122	en	S7	S7	71	developpement	compilee	aucune	-	strate
+71G	en	S7	S7	71	developpement	compilee	aucune	-	strate
+11K4	en	S7	S7,S21	11	developpement	partielle	aucune	divergence_des_langues	F11
+71Z141	en	S7	S7	71	developpement	partielle	aucune	divergence_des_langues	F11
+11H(WENCESLAS)2	en	S7	S7,S13,S19	11	developpement	partielle	aucune	divergence_des_langues	F11
+98C(SPARTAN WOMEN)4	en	S7	S7,S13,S20	98	developpement	partielle	aucune	divergence_des_langues	F11
+98B(CAESAR)52	en	S7	S7,S13	98	developpement	partielle	aucune	divergence_des_langues	F11
+73B21	en	S7	S7	73	developpement	partielle	aucune	divergence_des_langues	F11
+11H(CHRISTOPHER)2	en	S7	S7,S13,S19	11	developpement	partielle	aucune	divergence_des_langues	F11
+98B(ALEXANDER THE GREAT)5341	en	S7	S7,S13,S20	98	developpement	partielle	aucune	divergence_des_langues	F11
+94B161	en	S7	S7	94	developpement	partielle	aucune	divergence_des_langues	F11
+93E5	en	S7	S7	93	developpement	partielle	aucune	divergence_des_langues	F11
+13B22	en	S7	S7	1	developpement	partielle	aucune	divergence_des_langues	F11
+11P51	fr	S7	S7	11	developpement	partielle	evenement_sans_participant	-	strate
+71T	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+12H13(RAMA)69	fr	S7	S7,S13	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+73C815	fr	S7	S7,S10,S21,S23	73	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(MACARIUS)84	fr	S7	S7,S13,S14,S19,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71F215	fr	S7	S7,S10,S21	71	developpement	partielle	non_lie	-	strate
+71F814	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+94M25	fr	S7	S7	94	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+73D682	fr	S7	S7,S23	73	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(MARTIAL)51	fr	S7	S7,S13,S19	11	developpement	partielle	aucune	divergence_des_langues	F11
+11H(FIDELIS)	fr	S7	S7,S14	11	developpement	compilee	aucune	-	strate
+11HH(GERTRUDE OF NIVELLES)51	fr	S7	S7,S13,S19,S20,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98B(ALEXANDER THE GREAT)514	fr	S7	S7,S13,S20	98	developpement	partielle	non_lie	-	strate
+98B(SCIPIO AFRICANUS MINOR)4	fr	S7	S7,S13,S20	98	developpement	compilee	aucune	-	strate
+12F92(LUDI MEGALENSES)	fr	S7	S7,S9	1	developpement	partielle	nom_sans_traduction	-	strate
+71E121	fr	S7	S7,S10,S21	71	developpement	compilee	aucune	-	strate
+11H(PETER OF ALCANTARA)	fr	S7	S7,S14	11	developpement	compilee	aucune	-	strate
+11H(WILLIBRORD)	fr	S7	S7,S14,S21	11	developpement	compilee	aucune	-	strate
+98C(DION'S WIFE)6	fr	S7	S7,S13,S20	98	developpement	compilee	aucune	-	strate
+11H(RUMBOLD)52	fr	S7	S7,S13,S19,S20	11	developpement	compilee	aucune	-	strate
+92B28	fr	S7	S7	92	developpement	compilee	aucune	-	strate
+11H(SIMEON)	fr	S7	S7,S14,S21	11	developpement	compilee	aucune	-	strate
+71F311	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+71Q	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+73F223812	fr	S7	S7	73	developpement	compilee	aucune	-	strate
+71F21433	fr	S7	S7,S21	71	developpement	compilee	aucune	-	strate
+71I43	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+71E334	fr	S7	S7,S10,S21	71	developpement	compilee	aucune	-	strate
+91B1366	fr	S7	S7	9	developpement	compilee	aucune	-	strate
+71Q24	fr	S7	S7	71	developpement	compilee	aucune	-	strate
+98B(SERTORIUS, Q.)5	fr	S7	S7,S13	98	developpement	compilee	aucune	-	strate
+95B(HERO & LEANDER)79	en	S8	S8,S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11HH(PETRONILLA)13	en	S8	S8,S9,S13,S19,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11HH(PETRONILLA)81	en	S8	S8,S13,S19,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11H(GALL)12	en	S8	S8,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+95B(HERO & LEANDER)1	en	S8	S8,S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(HIPPOLYTUS)84	en	S8	S8,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(GALL)11	en	S8	S8,S9,S13,S14,S19,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11HH(PETRONILLA)82	en	S8	S8,S13,S19,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+95B(HERO & LEANDER)6	en	S8	S8,S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(GALL)	en	S8	S8,S14,S21	11	developpement	compilee	aucune	-	strate
+11H(HIPPOLYTUS)	en	S8	S8,S14	11	developpement	compilee	aucune	-	strate
+43C7123	en	S8	S8	4	developpement	partielle	coordination_non_resolue	divergence_des_langues	strate
+12H13(VISHNU)1	fr	S8	S8,S13,S20	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+95B(HERO & LEANDER)7	fr	S8	S8,S13,S20,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95B(HERO & LEANDER)3	fr	S8	S8,S13,S20,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(GALL)13	fr	S8	S8,S9,S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+12H13(VISHNU)9	fr	S8	S8,S13,S20	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(HIPPOLYTUS)83	fr	S8	S8,S13,S14,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+54DD311	fr	S8	S8,S22	5	developpement	non_prise_en_charge	type	-	strate
+11HH(PETRONILLA)13	fr	S8	S8,S9,S13,S19,S20,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11HH(PETRONILLA)84	fr	S8	S8,S13,S19,S20,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11H(HIPPOLYTUS)	fr	S8	S8,S14	11	developpement	compilee	aucune	-	strate
+11H(GALL)	fr	S8	S8,S14	11	developpement	compilee	aucune	-	strate
+33C9	fr	S8	S8,S14,S15	3	developpement	partielle	metalangage	-	strate
+11H(JEROME)	fr	S8	S8,S14	11	developpement	compilee	aucune	-	strate
+11H(SIMEON STYLITES)13	en	S9	S9,S13,S19,S23	11	developpement	partielle	metalangage	divergence_des_langues	strate
+92H171	en	S9	S9	92	developpement	compilee	aucune	-	strate
+96A347	en	S9	S9,S21	96	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(PETER CANISIUS)13	en	S9	S9,S13,S19,S23	11	developpement	partielle	metalangage	divergence_des_langues	strate
+95B(POLYXENA)7	en	S9	S9,S13	95	developpement	partielle	difference_non_lue	collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+11T42	en	S9	S9	11	developpement	partielle	aucune	divergence_des_langues	strate
+11H(JEROME)361	en	S9	S9,S12,S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+95A(PRIAM)7	en	S9	S9,S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+92I7117	en	S9	S9,S21	92	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+31AA8	en	S9	S9,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+92G47	en	S9	S9,S21	92	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(ABRAHAM)11	en	S9	S9,S13	11	developpement	compilee	aucune	-	strate
+11I62(AARON)2	en	S9	S9,S13	11	developpement	compilee	aucune	-	strate
+71H116	en	S9	S9	71	developpement	compilee	aucune	-	strate
+11Q112	en	S9	S9	11	developpement	compilee	aucune	-	strate
+26C6	en	S9	S9	2	developpement	compilee	aucune	-	strate
+92L72151	en	S9	S9	92	developpement	compilee	aucune	-	strate
+11I62(ADAM)1	en	S9	S9,S13	11	developpement	compilee	aucune	-	strate
+11TT12	fr	S9	S9,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+43C941	fr	S9	S9	4	developpement	partielle	aucune	divergence_des_langues	strate
+48CC73513	fr	S9	S9,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+73F2911	fr	S9	S9	73	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+48CC7523	fr	S9	S9,S21,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+44G3191	fr	S9	S9	4	developpement	compilee	aucune	-	strate
+48CC75611	fr	S9	S9,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+71K422	fr	S9	S9,S16	71	developpement	partielle	non_lie	divergence_des_langues	strate
+73C8524	fr	S9	S9,S21	73	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(ANDREW)35	fr	S9	S9,S13,S14,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11G25	fr	S9	S9,S21	11	developpement	compilee	aucune	-	strate
+11H(ANDREW)	fr	S9	S9,S14	11	developpement	compilee	aucune	-	strate
+45B621	fr	S9	S9	4	developpement	compilee	aucune	-	strate
+11H(HOMOBONUS)13	fr	S9	S9,S13,S19,S20,S23	11	developpement	partielle	metalangage	divergence_des_langues	strate
+97F	fr	S9	S9	97	developpement	compilee	aucune	-	strate
+97I	fr	S9	S9	97	developpement	compilee	aucune	-	strate
+71H116	fr	S9	S9	71	developpement	compilee	aucune	-	strate
+26C6	fr	S9	S9	2	developpement	compilee	aucune	-	strate
+11I62(ADAM)1	fr	S9	S9,S13	11	developpement	compilee	aucune	-	strate
+97C	fr	S9	S9	97	developpement	compilee	aucune	-	strate
+11Q21	fr	S9	S9	11	developpement	compilee	aucune	-	strate
+48C5255	fr	S9	S9	4	developpement	compilee	aucune	-	strate
+97A	fr	S9	S9	97	developpement	compilee	aucune	-	strate
+73D733	fr	S9	S9,S15	73	developpement	compilee	aucune	-	strate
+97D	fr	S9	S9	97	developpement	compilee	aucune	-	strate
+73B691	fr	S9	S9	73	developpement	compilee	aucune	-	strate
+71E325	fr	S9	S9,S10,S21	71	developpement	compilee	aucune	-	strate
+11I62(AARON)2	fr	S9	S9,S13	11	developpement	compilee	aucune	-	strate
+42A23	fr	S9	S9	4	developpement	compilee	aucune	-	strate
+11D511	fr	S9	S9	11	developpement	compilee	aucune	-	strate
+73C861	en	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+71E323	en	S10	S10,S21	71	developpement	partielle	aucune	divergence_des_langues	strate
+71E127	en	S10	S10,S21	71	developpement	partielle	non_lie	-	strate
+71Z16	en	S10	S10,S21	71	developpement	partielle	evenement_sans_participant	-	strate
+73D351	en	S10	S10,S21	73	developpement	partielle	non_lie	-	strate
+71E337	en	S10	S10,S21	71	developpement	partielle	parenthese_non_lue	-	strate
+71E522	en	S10	S10,S21	71	developpement	partielle	non_lie	-	strate
+73C881	en	S10	S10,S21	73	developpement	partielle	non_lie	-	strate
+71O952	en	S10	S10,S21	71	developpement	partielle	non_lie	-	strate
+73F2236	en	S10	S10,S16,S21	73	developpement	compilee	aucune	-	strate
+71Z41	en	S10	S10,S21	71	developpement	partielle	non_couvert	divergence_des_langues	strate
+71E527	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+73G1	en	S10	S10,S16	73	developpement	non_prise_en_charge	reference_textuelle	-	strate
+71C312	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E531	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71Z32	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71C319	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+73C435	en	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+73C864	en	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+73C7476	en	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+71Z18	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71S412	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71O76629	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71Z38	en	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E337	fr	S10	S10,S21	71	developpement	partielle	parenthese_non_lue	-	strate
+71E13852	fr	S10	S10,S21	71	developpement	partielle	non_lie	divergence_des_langues	strate
+73C7477	fr	S10	S10,S21	73	developpement	partielle	non_lie	divergence_des_langues	strate
+71C318	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+73C7423	fr	S10	S10,S14,S21	73	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+73C432	fr	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+73C462	fr	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+73D351	fr	S10	S10,S21	73	developpement	partielle	non_lie	-	strate
+73G1	fr	S10	S10,S16	73	developpement	non_prise_en_charge	reference_textuelle	-	strate
+71R31	fr	S10	S10,S16,S21	71	developpement	partielle	non_lie	-	strate
+12A23	fr	S10	S10,S21	1	developpement	partielle	aucune	divergence_des_langues	strate
+73C435	fr	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+73C861	fr	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+71S412	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71Z38	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+73C465	fr	S10	S10,S16,S21	73	developpement	partielle	non_couvert	divergence_des_langues	strate
+71Z32	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E527	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71Z18	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E13851	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E135	fr	S10	S10,S21,S23	71	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+73C864	fr	S10	S10,S21	73	developpement	compilee	aucune	-	strate
+71O76629	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71C312	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+71E126	fr	S10	S10,S21	71	developpement	compilee	aucune	-	strate
+11I62(JABAL)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(JOSEPH)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(ADAM)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+12S72	en	S11	S11,S23	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11I63(EVE)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(JESUS SIRACH)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I72(JUDAS ISCARIOT)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(GIDEON)5	en	S11	S11,S13,S14,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(ISH-BOSHETH)5	en	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I72(MALEFACTORS)5	en	S11	S11,S13,S21	11	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+11I62(JESUS SIRACH)5	fr	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+97O8	fr	S11	S11,S15	97	developpement	partielle	metalangage	-	strate
+46C5134	fr	S11	S11,S21	4	developpement	partielle	non_lie	divergence_des_langues	strate
+11I62(ISH-BOSHETH)5	fr	S11	S11,S13,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I72(JUDAS ISCARIOT)5	fr	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I62(JABAL)5	fr	S11	S11,S13,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+25FF62	fr	S11	S11,S21,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+97O	fr	S11	S11	97	developpement	partielle	coordination_non_resolue	-	strate
+43C715	fr	S11	S11	4	developpement	partielle	non_lie	divergence_des_langues	strate
+45C14(LANCE)	fr	S11	S11,S14	4	developpement	partielle	nom_sans_traduction	-	strate
+45C14(HALBERD)	fr	S11	S11,S14	4	developpement	compilee	aucune	-	strate
+45C14(PIKE)	fr	S11	S11,S14	4	developpement	compilee	aucune	-	strate
+45C14(JAVELIN)	fr	S11	S11,S14	4	developpement	compilee	aucune	-	strate
+98C(LIVIA)3	en	S12	S12,S13,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+98B(COMMODUS)3	en	S12	S12,S13,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+98C(AGRIPPINA THE ELDER)9	en	S12	S12,S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(TRAJAN)3	en	S12	S12,S13,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+98B(ANACREON)9	en	S12	S12,S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(GRACCHUS, TIB. S.)3	en	S12	S12,S13,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+25KK1	en	S12	S12,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25KK13	en	S12	S12,S21,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+42D1421	en	S12	S12	4	developpement	partielle	non_lie	-	strate
+44B51	en	S12	S12,S23	4	developpement	partielle	sujet_du_genre_non_representable	-	strate
+23F	en	S12	S12	2	developpement	compilee	aucune	-	strate
+98B(TARQUIN THE ELDER)9	fr	S12	S12,S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+41C382	fr	S12	S12,S23	4	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+61BB11	fr	S12	S12,S22	6	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98B(POMPEY)9	fr	S12	S12,S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+25KK18	fr	S12	S12,S21,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98C(LIVIA)3	fr	S12	S12,S13,S20,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+98C(CORNELIA)9	fr	S12	S12,S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98C(MESSALINA)3	fr	S12	S12,S13,S20,S21	98	developpement	non_prise_en_charge	aspect_non_lie_a_la_personne	-	strate
+61B112	fr	S12	S12	6	developpement	partielle	non_lie	-	strate
+11H(LUKE)	fr	S12	S12,S14,S21	11	developpement	compilee	aucune	-	strate
+31A140	fr	S12	S12	3	developpement	partielle	sujet_du_genre_non_representable	-	strate
+98B(COMMODUS)9	fr	S12	S12,S13,S20	98	developpement	compilee	aucune	-	strate
+23F	fr	S12	S12	2	developpement	compilee	aucune	-	strate
+98C(SULPICIA)8	en	S13	S13,S21,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(PYTHAGORAS)4	en	S13	S13	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(NAVIUS)4	en	S13	S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(AQUILIUS, M'.)4	en	S13	S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95A(GERYON)8	en	S13	S13	95	developpement	partielle	difference_non_lue	collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+98B(PYTHAGORAS)8	en	S13	S13,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95B(DANAIDS)6	en	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95A(PHAON)6	en	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98C(CAMMA)7	en	S13	S13,S21,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+95A(CEPHALUS)1	en	S13	S13,S21	95	developpement	partielle	personne_heritee_non_liee	-	strate
+12H13(RAMA)61	en	S13	S13	1	developpement	compilee	aucune	-	strate
+98B(AQUILIUS, M'.)8	fr	S13	S13,S21,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98C(SULPICIA)2	fr	S13	S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95B(COMAETHO)7	fr	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95A(PHRIXUS)68	fr	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95A(PARIS)1212	fr	S13	S13	95	developpement	partielle	nom_sans_traduction	collision_de_soeurs	strate
+98B(TORQUATUS, T.M.)2	fr	S13	S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+95B(NIOBE)2	fr	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(ANACREON)4	fr	S13	S13,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11I63(EVE)3	fr	S13	S13,S15,S23	11	developpement	partielle	personne_heritee_non_liee	-	strate
+95B(COMAETHO)2	fr	S13	S13,S21	95	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(CYRUS)12	fr	S13	S13	98	developpement	compilee	aucune	-	strate
+12H13(RAMA)61	fr	S13	S13	1	developpement	compilee	aucune	-	strate
+98B(TRAJAN)5	fr	S13	S13	98	developpement	compilee	aucune	-	strate
+25F29(KANGAROO)	en	S14	S14,S15	2	developpement	compilee	aucune	-	strate
+25F72(SQUID)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+41AA193	en	S14	S14,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+73G325	en	S14	S14,S16	73	developpement	partielle	non_lie	divergence_des_langues	strate
+83(OVID, Metamorphoses XIII:123-381)	en	S14	S14	8	developpement	compilee	aucune	-	strate
+25G3(YEW)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25FF24(WINGED HORSE)	en	S14	S14,S22,S23	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+49E3952(PROJECTION)	en	S14	S14	4	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+49D352(8)	en	S14	S14	4	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+25G3(PINE)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25F711(BUTTERFLY)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G2111(PEA)	en	S14	S14	2	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+25G31(BUCKTHORN)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G3(FIG-TREE)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G21(POMEGRANATE)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+47I15(HOE)	en	S14	S14	4	developpement	compilee	aucune	-	strate
+25FF24(BISON)	en	S14	S14,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25FF39(WRYNECK)	en	S14	S14,S15,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25G3(POPLAR)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25F711(DRAGON-FLY)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G21(GOURD)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25FF3(AVALERION)	en	S14	S14,S22,S23	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25G21(CHERRY)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G3(DATE-PALM)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G2111(THISTLE-SEED)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G3(ALDER)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+11H(GEORGE)	en	S14	S14,S21	11	developpement	compilee	aucune	-	strate
+25G3(INDIAN BANYAN)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+25G21(ORANGE)	en	S14	S14	2	developpement	compilee	aucune	-	strate
+11Q7131(GALLERY)	en	S14	S14	11	developpement	non_prise_en_charge	type	-	strate
+25G21(BILBERRY)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+47I15(SCYTHE)	fr	S14	S14	4	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+84(LITTLE RED RIDING-HOOD)	fr	S14	S14	8	developpement	compilee	aucune	-	strate
+25G31(BUCKTHORN)	fr	S14	S14,S21	2	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+11Q7131(DOME)	fr	S14	S14	11	developpement	non_prise_en_charge	type	-	strate
+25F72(MUREX)	fr	S14	S14	2	developpement	partielle	nom_sans_traduction	-	strate
+25G3(AVOCADO)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+11H(GREGORY)	fr	S14	S14	11	developpement	compilee	aucune	-	strate
+49E3952(PUTREFACTION)	fr	S14	S14,S21	4	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+25F38(BUSTARD)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+25G21(HAZELNUT)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+25G21(APPLE)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+31A4629(ERGOTISM)	fr	S14	S14	3	developpement	compilee	aucune	-	strate
+25G3(APPLE-TREE)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+41AA196	fr	S14	S14,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+41C27(SKIMMER)	fr	S14	S14	4	developpement	compilee	aucune	-	strate
+25FF26(WOMBAT)	fr	S14	S14,S21,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25G3(LINDEN)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+25G41(ORCHID)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+84(BLUEBEARD)	fr	S14	S14	8	developpement	compilee	aucune	-	strate
+25G31(JUNIPER)	fr	S14	S14	2	developpement	partielle	genre_du_gabarit_incompatible	-	strate
+47I15(COULTER)	fr	S14	S14	4	developpement	compilee	aucune	-	strate
+25G21(FIG)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+11H(QUINTIN)	fr	S14	S14,S21	11	developpement	compilee	aucune	-	strate
+25F711(FLEA)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+25G3(PINE)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses XIII:1-122)	fr	S14	S14	8	developpement	compilee	aucune	-	strate
+25G21(MEDLAR)	fr	S14	S14	2	developpement	compilee	aucune	-	strate
+49E3951	fr	S14	S14,S16	4	developpement	partielle	contexte_coupe	-	strate
+71H26662	fr	S14	S14	71	developpement	partielle	non_lie	-	strate
+31A262321	en	S15	S15	3	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+23H321	en	S15	S15,S16,S21,S23	2	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+92N7	en	S15	S15	92	developpement	partielle	metalangage	divergence_des_langues	strate
+97I4	en	S15	S15	97	developpement	partielle	metalangage	-	strate
+12A943	en	S15	S15,S23	1	developpement	partielle	metalangage	divergence_des_langues	strate
+22E34	en	S15	S15	2	developpement	partielle	metalangage	divergence_des_langues	strate
+97D3	en	S15	S15	97	developpement	partielle	metalangage	-	strate
+92LL7141	en	S15	S15,S22	92	developpement	non_prise_en_charge	lettres_doublees	-	strate
+92LL714112	en	S15	S15,S22	92	developpement	non_prise_en_charge	lettres_doublees	-	strate
+12B64	en	S15	S15,S23	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+92L71	en	S15	S15	92	developpement	compilee	aucune	-	strate
+31AA2623	fr	S15	S15,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+47B1823	fr	S15	S15,S23	4	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+31AA2628	fr	S15	S15,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11P341	fr	S15	S15,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+92L314	fr	S15	S15,S21	92	developpement	partielle	metalangage	-	strate
+46C57	fr	S15	S15	4	developpement	partielle	metalangage	divergence_des_langues	strate
+48C8548	fr	S15	S15	4	developpement	partielle	metalangage	divergence_des_langues	strate
+45B433	fr	S15	S15	4	developpement	partielle	metalangage	divergence_des_langues	strate
+73D325	fr	S15	S15	73	developpement	partielle	non_lie	-	strate
+31A26252	fr	S15	S15	3	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+31A26212	fr	S15	S15	3	developpement	compilee	aucune	-	strate
+92L71	fr	S15	S15	92	developpement	compilee	aucune	-	strate
+73F25214	en	S16	S16	73	developpement	partielle	non_lie	-	strate
+71F53221	en	S16	S16	71	developpement	partielle	non_couvert	collision_de_soeurs	strate
+46C14923	en	S16	S16	4	developpement	partielle	non_couvert	collision_de_soeurs,collision_de_soeurs,collision_de_soeurs	strate
+31A35	en	S16	S16,S21	3	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+31A32	en	S16	S16,S21	3	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+11S714	en	S16	S16,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+31A45111	en	S16	S16	3	developpement	partielle	non_lie	-	strate
+73DD652	en	S16	S16,S22	73	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11S711	en	S16	S16,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+26C114	en	S16	S16,S21	2	developpement	partielle	parenthese_non_lue	divergence_des_langues	strate
+23R32	en	S16	S16	2	developpement	compilee	aucune	-	strate
+23R31	en	S16	S16	2	developpement	compilee	aucune	-	strate
+71Y2(Eccles. 1:4)	en	S16	S16,S23	71	developpement	compilee	aucune	-	strate
+31A33	fr	S16	S16,S21	3	developpement	partielle	parenthese_non_lue	divergence_des_langues	strate
+11Q7326	fr	S16	S16,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+73G3261	fr	S16	S16,S23	73	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71E11141	fr	S16	S16	71	developpement	partielle	non_couvert	-	strate
+71P31	fr	S16	S16	71	developpement	partielle	non_lie	-	strate
+71P133	fr	S16	S16	71	developpement	non_prise_en_charge	construction_modale	-	strate
+25II155	fr	S16	S16,S22,S23	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+91B3	fr	S16	S16,S21	9	developpement	partielle	non_couvert	divergence_des_langues	strate
+23R32	fr	S16	S16	2	developpement	compilee	aucune	-	strate
+46C14922	fr	S16	S16	4	developpement	partielle	non_lie	collision_de_soeurs,collision_de_soeurs	strate
+73D431	fr	S16	S16	73	developpement	compilee	aucune	-	strate
+71E31211	fr	S16	S16,S23	71	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+31A58	en	S17	S17	3	developpement	partielle	non_couvert	divergence_des_langues	strate
+31D172	en	S17	S17	3	developpement	partielle	non_couvert	divergence_des_langues	strate
+46B222	en	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+42D3421	en	S17	S17	4	developpement	partielle	non_couvert	divergence_des_langues	strate
+47A	en	S17	S17	4	developpement	compilee	aucune	-	strate
+51F52	en	S17	S17	5	developpement	non_prise_en_charge	type	-	strate
+23U24	en	S17	S17	2	developpement	compilee	aucune	-	strate
+41B2142	en	S17	S17	4	developpement	partielle	non_lie	divergence_des_langues	strate
+45K1441	en	S17	S17	4	developpement	compilee	aucune	-	strate
+12A634	en	S17	S17	1	developpement	partielle	coordination_non_resolue	divergence_des_langues	strate
+26F22	en	S17	S17	2	developpement	partielle	non_lie	divergence_des_langues	strate
+41A67	en	S17	S17	4	developpement	compilee	aucune	-	strate
+45B621	en	S17	S17	4	developpement	compilee	aucune	-	strate
+31A46341	en	S17	S17	3	developpement	compilee	aucune	-	strate
+46C131614	en	S17	S17	4	developpement	compilee	aucune	-	strate
+31A62	en	S17	S17	3	developpement	compilee	aucune	-	strate
+42D1712	en	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+44G5111	en	S17	S17	4	developpement	compilee	aucune	-	strate
+11Q7153	en	S17	S17	11	developpement	compilee	aucune	-	strate
+43C3963	en	S17	S17	4	developpement	compilee	aucune	-	strate
+41A191	en	S17	S17	4	developpement	compilee	aucune	-	strate
+49G621	en	S17	S17	4	developpement	compilee	aucune	-	strate
+48C822	en	S17	S17	4	developpement	compilee	aucune	-	strate
+49H1	en	S17	S17	4	developpement	compilee	aucune	-	strate
+11Q71443	en	S17	S17	11	developpement	compilee	aucune	-	strate
+46C1112	en	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+47G3361	en	S17	S17	4	developpement	compilee	aucune	-	strate
+11I425	en	S17	S17	11	developpement	compilee	aucune	-	strate
+49D541	en	S17	S17	4	developpement	compilee	aucune	-	strate
+49N3	en	S17	S17	4	developpement	compilee	aucune	-	strate
+32A11	fr	S17	S17	3	developpement	compilee	aucune	-	strate
+33B13	fr	S17	S17	3	developpement	compilee	aucune	-	strate
+45E32	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+91B114	fr	S17	S17	9	developpement	compilee	aucune	-	strate
+26F22	fr	S17	S17	2	developpement	partielle	coordination_non_resolue	divergence_des_langues	strate
+48C514	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+45C9	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+42E19	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+31A22211	fr	S17	S17	3	developpement	compilee	aucune	-	strate
+11Q73112	fr	S17	S17	11	developpement	compilee	aucune	-	strate
+49E2111	fr	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+45C19	fr	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+44B23	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+46B51	fr	S17	S17	4	developpement	partielle	non_lie	divergence_des_langues	strate
+41A1912	fr	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+41A66	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+91B137	fr	S17	S17	9	developpement	compilee	aucune	-	strate
+46A511	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+43A3725	fr	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+49D341	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+34B21	fr	S17	S17	3	developpement	partielle	non_couvert	divergence_des_langues	strate
+46B55	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+49G712	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+33A71	fr	S17	S17	3	developpement	compilee	aucune	-	strate
+47H521	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+47H41	fr	S17	S17	4	developpement	partielle	aucune	divergence_des_langues	strate
+43C321	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+41C721	fr	S17	S17	4	developpement	compilee	aucune	-	strate
+53D1	fr	S17	S17	5	developpement	non_prise_en_charge	type	-	strate
+51B	fr	S17	S17	5	developpement	non_prise_en_charge	type	-	strate
+71E431	en	S18	S18	71	developpement	partielle	non_lie	-	strate
+73A352	en	S18	S18	73	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+71D1251	en	S18	S18	71	developpement	partielle	non_lie	-	strate
+46A631	en	S18	S18	4	developpement	compilee	aucune	-	strate
+73C72232	en	S18	S18	73	developpement	partielle	non_lie	-	strate
+73F2237422	en	S18	S18	73	developpement	partielle	aucune	divergence_des_langues	strate
+94A332	en	S18	S18	94	developpement	partielle	non_lie	divergence_des_langues	strate
+73F3562	en	S18	S18	73	developpement	partielle	non_lie	divergence_des_langues	strate
+92B1121	en	S18	S18	92	developpement	partielle	non_couvert	divergence_des_langues	strate
+71H5322	en	S18	S18	71	developpement	partielle	personne_heritee_non_liee	-	strate
+43C1144	en	S18	S18	4	developpement	partielle	aucune	divergence_des_langues	strate
+83(OVID, Metamorphoses III:115-137)	en	S18	S18	8	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses III:50-94)	en	S18	S18	8	developpement	compilee	aucune	-	strate
+41B123	en	S18	S18	4	developpement	compilee	aucune	-	strate
+71U3332	en	S18	S18	71	developpement	compilee	aucune	-	strate
+73F3151	en	S18	S18	73	developpement	compilee	aucune	-	strate
+83(OVID, Metamorphoses V:200-249)	en	S18	S18	8	developpement	compilee	aucune	-	strate
+94B155	en	S18	S18	94	developpement	compilee	aucune	-	strate
+44G3152	en	S18	S18	4	developpement	compilee	aucune	-	strate
+31A2352	en	S18	S18	3	developpement	compilee	aucune	-	strate
+71B3322	en	S18	S18	71	developpement	compilee	aucune	-	strate
+71H72	en	S18	S18	71	developpement	compilee	aucune	-	strate
+71H9242	en	S18	S18	71	developpement	compilee	aucune	-	strate
+46C1113	en	S18	S18	4	developpement	compilee	aucune	-	strate
+31A2351	en	S18	S18	3	developpement	compilee	aucune	-	strate
+42A312	en	S18	S18	4	developpement	compilee	aucune	-	strate
+48C5211	en	S18	S18	4	developpement	compilee	aucune	-	strate
+31A251611	en	S18	S18	3	developpement	compilee	aucune	-	strate
+11Q7591	en	S18	S18	11	developpement	compilee	aucune	-	strate
+31A22232	en	S18	S18	3	developpement	compilee	aucune	-	strate
+92N63	fr	S18	S18	92	developpement	compilee	aucune	-	strate
+42A351	fr	S18	S18	4	developpement	partielle	aucune	divergence_des_langues	strate
+71T531	fr	S18	S18	71	developpement	partielle	non_lie	-	strate
+92C5911	fr	S18	S18	92	developpement	partielle	non_lie	divergence_des_langues	strate
+92B29121	fr	S18	S18	92	developpement	partielle	non_lie	-	strate
+71L24361	fr	S18	S18	71	developpement	partielle	non_lie	divergence_des_langues	strate
+31A4413	fr	S18	S18	3	developpement	partielle	non_couvert	divergence_des_langues	strate
+71C1222	fr	S18	S18	71	developpement	compilee	aucune	-	strate
+41C317	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+31G361	fr	S18	S18	3	developpement	compilee	aucune	-	strate
+31B6261	fr	S18	S18	3	developpement	partielle	aucune	divergence_des_langues	strate
+71C3241	fr	S18	S18	71	developpement	partielle	personne_heritee_non_liee	-	strate
+43C11	fr	S18	S18	4	developpement	partielle	aucune	divergence_des_langues	strate
+92C473(VERTICORDIA)	fr	S18	S18	92	developpement	partielle	nom_sans_traduction	-	strate
+43B144	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+46C2941	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+46C5131	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+45L4	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+94L5121	fr	S18	S18	94	developpement	compilee	aucune	-	strate
+71E1112	fr	S18	S18	71	developpement	compilee	aucune	-	strate
+31A2391	fr	S18	S18	3	developpement	compilee	aucune	-	strate
+46C11211	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+46C285	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+71O76622	fr	S18	S18	71	developpement	compilee	aucune	-	strate
+41D4413	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+33C3231	fr	S18	S18	3	developpement	compilee	aucune	-	strate
+92L72421	fr	S18	S18	92	developpement	compilee	aucune	-	strate
+41B123	fr	S18	S18	4	developpement	compilee	aucune	-	strate
+31A2365	fr	S18	S18	3	developpement	compilee	aucune	-	strate
+71H781	fr	S18	S18	71	developpement	compilee	aucune	-	strate
+11H(BARNABAS)61	en	S19	S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(ANDREW)35	en	S19	S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(JOHN)1	en	S19	S13,S19,S23	11	developpement	partielle	metalangage	-	strate
+11H(BARLAAM & JOSAPHAT)8	en	S19	S13,S19,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(CHARLEMAGNE)59	en	S19	S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(SIMON STOCK)81	en	S19	S13,S14,S19	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(JEROME)51	en	S19	S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11HH(MYRRHOPHORES)83	en	S19	S13,S14,S16,S19,S20,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11HH(GENEVIEVE)81	en	S19	S13,S19,S22,S23	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11H(GEORGE)62	en	S19	S13,S19	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(KILIAN)44	en	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(KILIAN)68	en	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(PETER CANISIUS)12	en	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(KILIAN)45	en	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(LEO THE GREAT)1	fr	S19	S13,S19,S20,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11HH(MYRRHOPHORES)82	fr	S19	S13,S14,S16,S19,S20,S21,S22	11	developpement	non_prise_en_charge	lettres_doublees	-	strate
+11H(ALL SAINTS)69	fr	S19	S13,S19,S20	11	developpement	partielle	non_lie	divergence_des_langues	strate
+11H(DIONYSIUS THE AREOPAGITE)0	fr	S19	S13,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11H(JOHN THE BAPTIST)1	fr	S19	S13,S14,S19,S20,S23	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(DIONYSIUS THE AREOPAGITE)3	fr	S19	S13,S19,S20	11	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11H(PETER)131	fr	S19	S13,S19,S20,S23	11	developpement	partielle	metalangage	divergence_des_langues	strate
+11H(JANUARIUS)62	fr	S19	S13,S19,S20	11	developpement	compilee	aucune	-	strate
+11H(BENEDICT)531	fr	S19	S13,S19,S20	11	developpement	partielle	non_lie	-	strate
+11H(QUINTIN)35	fr	S19	S13,S14,S19,S20,S21	11	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+11H(ALOYSIUS GONZAGA)33	fr	S19	S13,S19,S20	11	developpement	partielle	aucune	divergence_des_langues	strate
+11H(KILIAN)44	fr	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(HOMOBONUS)411	fr	S19	S13,S19,S20	11	developpement	compilee	aucune	-	strate
+11H(KILIAN)45	fr	S19	S13,S19	11	developpement	compilee	aucune	-	strate
+11H(PETER CANISIUS)12	fr	S19	S13,S19,S20	11	developpement	compilee	aucune	-	strate
+98B(PTOLEMY II)51	en	S20	S13,S20	98	developpement	partielle	non_lie	divergence_des_langues	strate
+98B(CATILINE)69	en	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(CATILINE)68	en	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(POMPEY)51	en	S20	S13,S20	98	developpement	partielle	non_lie	divergence_des_langues	strate
+98B(ALEXANDER THE GREAT)511	en	S20	S13,S20	98	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+98B(ALEXANDER THE GREAT)5111	en	S20	S13,S20	98	developpement	partielle	non_lie	-	strate
+98B(PAULUS, L.A.)68	en	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(PAULUS, L.A.)69	en	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(SOCRATES)7	fr	S20	S13,S20,S21,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+98B(SOCRATES)1	fr	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(VESPASIAN)7	fr	S20	S13,S20,S21,S23	98	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+95A(SISYPHUS)681	fr	S20	S13,S20,S21	95	developpement	partielle	nom_sans_traduction	collision_de_soeurs	strate
+25FF24(MUSK-DEER)	fr	S20	S14,S20,S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+98B(EPICURUS)4	fr	S20	S13,S20	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(TARQUIN THE ELDER)4	fr	S20	S13,S20,S21	98	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+98B(HYPERIDES)68	fr	S20	S13,S20	98	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+11I72(MALEFACTORS)7	fr	S20	S13,S15,S20,S21	11	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+95A(DAEDALUS)3	fr	S20	S13,S20,S21	95	developpement	partielle	personne_heritee_non_liee	divergence_des_langues	strate
+98B(MARCUS AURELIUS)51	fr	S20	S13,S20	98	developpement	compilee	aucune	-	strate
+98B(VESPASIAN)5	fr	S20	S13,S20	98	developpement	compilee	aucune	-	strate
+23T22	en	S21	S21	2	developpement	partielle	parenthese_non_lue	-	strate
+49D35	en	S21	S21,S23	4	developpement	partielle	parenthese_non_lue	-	strate
+96A342	en	S21	S21	96	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+92L16	en	S21	S21	92	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+94F1	en	S21	S21	94	developpement	partielle	parenthese_non_lue	divergence_des_langues	strate
+11QQ140	en	S21	S21,S22	11	developpement	non_prise_en_charge	type	-	strate
+51D3	en	S21	S21	5	developpement	non_prise_en_charge	type	-	strate
+92E41	en	S21	S21	92	developpement	compilee	aucune	-	strate
+93A111	en	S21	S21	93	developpement	partielle	non_lie	collision_de_soeurs	strate
+73F2721	en	S21	S21	73	developpement	partielle	evenement_sans_participant	divergence_des_langues	strate
+31AA237	en	S21	S21,S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+94I341	en	S21	S21	94	developpement	compilee	aucune	-	strate
+91B136	en	S21	S21	9	developpement	compilee	aucune	-	strate
+96A18	en	S21	S21	96	developpement	compilee	aucune	-	strate
+24C19	en	S21	S21	2	developpement	compilee	aucune	-	strate
+92K13	en	S21	S21	92	developpement	compilee	aucune	-	strate
+24C12	en	S21	S21	2	developpement	compilee	aucune	-	strate
+24C17	en	S21	S21	2	developpement	compilee	aucune	-	strate
+24C15	en	S21	S21	2	developpement	compilee	aucune	-	strate
+24C14	en	S21	S21	2	developpement	compilee	aucune	-	strate
+92N4	en	S21	S21	92	developpement	compilee	aucune	-	strate
+96A14	en	S21	S21	96	developpement	compilee	aucune	-	strate
+25G3(PEAR-TREE)	en	S21	S21	2	developpement	compilee	aucune	-	strate
+92K14	en	S21	S21	92	developpement	compilee	aucune	-	strate
+92E55	en	S21	S21	92	developpement	compilee	aucune	-	strate
+49E39541	en	S21	S21	4	developpement	compilee	aucune	-	strate
+24C16	en	S21	S21	2	developpement	compilee	aucune	-	strate
+24C18	en	S21	S21	2	developpement	compilee	aucune	-	strate
+92N1	en	S21	S21	92	developpement	compilee	aucune	-	strate
+91B112	en	S21	S21	9	developpement	compilee	aucune	-	strate
+47C2	fr	S21	S21	4	developpement	partielle	evenement_sans_participant	-	strate
+46C1595	fr	S21	S21	4	developpement	partielle	parenthese_non_lue	-	strate
+91B1119	fr	S21	S21	9	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+46E61	fr	S21	S21	4	developpement	partielle	parenthese_non_lue	-	strate
+92L72468	fr	S21	S21	92	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+11Q652	fr	S21	S21	11	developpement	partielle	parenthese_non_lue	-	strate
+96B71	fr	S21	S21,S23	96	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+92E51	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+44F630	fr	S21	S21	4	developpement	non_prise_en_charge	type	-	strate
+44BB195	fr	S21	S21,S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+41CC520	fr	S21	S21,S22	4	developpement	non_prise_en_charge	type	-	strate
+92E55	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+92K11	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+24C18	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+11G22	fr	S21	S21	11	developpement	compilee	aucune	-	strate
+96A15	fr	S21	S21	96	developpement	compilee	aucune	-	strate
+24C19	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+92E41	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+24C15	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+92D1913	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+96A14	fr	S21	S21	96	developpement	compilee	aucune	-	strate
+96A17	fr	S21	S21	96	developpement	compilee	aucune	-	strate
+91B132	fr	S21	S21	9	developpement	compilee	aucune	-	strate
+91B112	fr	S21	S21	9	developpement	compilee	aucune	-	strate
+91B135	fr	S21	S21	9	developpement	compilee	aucune	-	strate
+96A13	fr	S21	S21	96	developpement	compilee	aucune	-	strate
+24C14	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+24C16	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+24C17	fr	S21	S21	2	developpement	compilee	aucune	-	strate
+92K14	fr	S21	S21	92	developpement	compilee	aucune	-	strate
+48CC7332	en	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+46AA63	en	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25GG211	en	S22	S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+31AA4512	en	S22	S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+54EE1	en	S22	S22	5	developpement	non_prise_en_charge	type	-	strate
+44BB16511	en	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25FF91	en	S22	S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+57AA61	en	S22	S22	5	developpement	non_prise_en_charge	type	-	strate
+25FF94	en	S22	S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+42AA511	en	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+57BB1	fr	S22	S22	5	developpement	non_prise_en_charge	type	-	strate
+54BB1	fr	S22	S22	5	developpement	non_prise_en_charge	type	-	strate
+31AA2363	fr	S22	S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+44GG522	fr	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+31AA3332	fr	S22	S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+31AA2721	fr	S22	S22	3	developpement	non_prise_en_charge	lettres_doublees	-	strate
+25FF81	fr	S22	S22	2	developpement	non_prise_en_charge	lettres_doublees	-	strate
+48AA9833	fr	S22	S22,S23	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+44BB1271	fr	S22	S22	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+48AA98312	fr	S22	S22,S23	4	developpement	non_prise_en_charge	lettres_doublees	-	strate
+12C5	en	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+48C3535	en	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+91A21	en	S23	S23	9	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+48C5155	en	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+45B13	en	S23	S23	4	developpement	partielle	non_lie	-	strate
+12A52112	en	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+31A5144	en	S23	S23	3	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+48A9823	en	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+12A755	en	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+73D82(COCK ON COLUMN)	en	S23	S23	73	developpement	compilee	aucune	-	strate
+12A751	en	S23	S23	1	developpement	partielle	evenement_sans_participant	-	strate
+12F2123(SUOVETAURILIA)	en	S23	S23	1	developpement	compilee	aucune	-	strate
+73D82(REED)	en	S23	S23	73	developpement	compilee	aucune	-	strate
+71W64(Job 38:7)	en	S23	S23	71	developpement	compilee	aucune	-	strate
+71W64(Job 41)	en	S23	S23	71	developpement	compilee	aucune	-	strate
+71W64(Job 40:15-24)	en	S23	S23	71	developpement	compilee	aucune	-	strate
+73D82(NAILS)	en	S23	S23	73	developpement	compilee	aucune	-	strate
+73D82(LANCE)	en	S23	S23	73	developpement	compilee	aucune	-	strate
+12F2123(TAUROBOLIA)	en	S23	S23	1	developpement	compilee	aucune	-	strate
+71Y2(Eccles. 12:11)	en	S23	S23	71	developpement	compilee	aucune	-	strate
+12A52111	fr	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+45C8	fr	S23	S23	4	developpement	partielle	non_lie	divergence_des_langues	strate
+49L6453	fr	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+12A43492	fr	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+48C3532	fr	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+48A98333	fr	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+12A5211	fr	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+44G372	fr	S23	S23	4	developpement	partielle	aspect_non_lie_a_la_personne	divergence_des_langues	strate
+12A913	fr	S23	S23	1	developpement	partielle	aspect_non_lie_a_la_personne	-	strate
+71W64(Job 41)	fr	S23	S23	71	developpement	partielle	nom_sans_traduction	-	strate
+73D82(LANCE)	fr	S23	S23	73	developpement	compilee	aucune	-	strate
+73D82(REED)	fr	S23	S23	73	developpement	compilee	aucune	-	strate

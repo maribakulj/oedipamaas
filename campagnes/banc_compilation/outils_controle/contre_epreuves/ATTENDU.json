@@ -1,0 +1,82 @@
+{
+  "nc01_ugly_old_woman_hag_deux_referents.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "3.1 : une figure d'un seul terme suffit ; deux référents conjoints exigent les deux (CHANGEMENTS_V2_1, F1)."
+  },
+  "nc02_hearth_stove_referents_distincts.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "3.1 « hearth and stove » : énumération ; la coprésence avec distincts n'exprime pas l'alternative."
+  },
+  "nc03_synonymes_premier_terme_seul.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "3.2 : synonymes = union des termes sur un même référent ; ici un seul type, aucune union."
+  },
+  "nc04_alternative_or_deux_referents.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "3.2 : alternative explicite ; sans union ni disjonction les deux référents sont exigés."
+  },
+  "nc05_union_et_disjonction_ailleurs.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "c1 non conforme (l'union existe, mais sur les mots de c2) ; c2 conforme. Verdict de l'unité : non_conforme."
+  },
+  "nc06_nr1_sans_ou.json": {
+    "verdict": "non_conforme",
+    "pourquoi": "5.12 : nr1 équivalent des disjonctions = « ou » ; ici une conjonction."
+  },
+  "ok01_union_monks_nuns.json": {
+    "verdict": "conforme",
+    "pourquoi": "3.1 : un référent, type = union des termes."
+  },
+  "ok02_disjonction_ugly_old_woman_hag.json": {
+    "verdict": "conforme",
+    "pourquoi": "5.12 : disjonctions lient les éléments des deux termes."
+  },
+  "ok03_synonymes_union.json": {
+    "verdict": "conforme",
+    "pourquoi": "3.2 : union des termes sur un même référent."
+  },
+  "ok04_alternative_entre_structures.json": {
+    "verdict": "conforme",
+    "pourquoi": "3.2 : disjonction de groupes d'éléments."
+  },
+  "ok05_ambiguite_deux_lectures.json": {
+    "verdict": "conforme",
+    "pourquoi": "l1 enumeration conforme (union) ; l2 coordination_entites sans objet."
+  },
+  "ok06_nr1_ou.json": {
+    "verdict": "conforme",
+    "pourquoi": "5.12 : « ou » est l'équivalent nr1 de la disjonction."
+  },
+  "so01_coordination_entites.json": {
+    "verdict": "sans_objet",
+    "pourquoi": "Aucune construction enumeration ni variante_alternative."
+  },
+  "so02_aucune_construction.json": {
+    "verdict": "sans_objet",
+    "pourquoi": "Liste de constructions vide."
+  },
+  "so03_exception_titre_categorie.json": {
+    "verdict": "sans_objet",
+    "pourquoi": "Exception 3.10 : l'étendue est dans la reference d'un source_texte."
+  },
+  "so04_exception_partie_facultative.json": {
+    "verdict": "sans_objet",
+    "pourquoi": "Exception 5.9 : l'étendue est dans un élément facultatif."
+  },
+  "in01_union_herite_sans_mots.json": {
+    "verdict": "indetermine",
+    "pourquoi": "L'élément porteur n'a pas de mots : rien ne le rattache à l'étendue."
+  },
+  "in02_plusieurs_fonctions_sans_choix.json": {
+    "verdict": "indetermine",
+    "pourquoi": "Fonction choisie non donnée."
+  },
+  "in03_union_mots_englobants.json": {
+    "verdict": "indetermine",
+    "pourquoi": "Mots englobants : le schéma ne dit pas si l'union porte sur les termes de la construction."
+  },
+  "in04_union_sur_une_partie_de_l_etendue.json": {
+    "verdict": "indetermine",
+    "pourquoi": "Mots de l'union = une partie de l'étendue : le rattachement aux termes n'est pas décidable."
+  }
+}

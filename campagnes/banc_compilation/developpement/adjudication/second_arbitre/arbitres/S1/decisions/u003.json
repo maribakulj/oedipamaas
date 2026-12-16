@@ -1,0 +1,68 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12F2123(SUOVETAURILIA)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u003.json",
+    "empreinte": "72f634e5c31c54e2c527180ba09b40867b7acfd519aace2c7148c0c4d3611564"
+  },
+  "fiches": {
+    "X": "paquets/u003/fiche_X.json",
+    "Y": "paquets/u003/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "coordination_entites (copresence)",
+      "valeur_Y": "enumeration ou coordination_entites (copresence), au choix",
+      "valeur_premiere": "coordination_entites (copresence)",
+      "decision": "coordination_entites (copresence)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a boar, a ram and a bull » : chaque terme porte un article"
+        }
+      ],
+      "motif": "R-9 (née sur cette unité) : des termes qui portent chacun un article excluent l'énumération, et le libellé est la source qui l'écarte. Restent trois animaux présents ensemble sans prédicat qui les lie : coordination_entites, copresence (3.3).",
+      "regles": [
+        "R-9"
+      ]
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune",
+      "valeur_Y": "intrinseque",
+      "valeur_premiere": "aucune",
+      "decision": "aucune",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a boar, a ram and a bull » : chaque terme porte un article"
+        }
+      ],
+      "motif": "Conséquence de c1.fonctions : la lecture énumérative est exclue par le libellé (R-9) ; une seule lecture reste (8.3).",
+      "regles": [
+        "R-9"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u003.json",
+  "regles_creees": []
+}

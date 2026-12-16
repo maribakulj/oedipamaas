@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "69f27e80",
+    "notation": "25KK13",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "tropical and sub-tropical",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« tropicales et subtropicales » : les deux mêmes termes"
+        },
+        {
+          "source": "libelle",
+          "citation": "deux adjectifs coordonnés sur un même nom : chaque région suffit (une région tropicale, ou subtropicale)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "ideal landscapes",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« landscapes » est un mot de genre (4.1) ; le libellé dit aussi ce qui est figuré, la côte"
+        },
+        {
+          "source": "parent",
+          "citation": "« landscapes in tropical and sub-tropical regions - KK - ideal landscapes » : le genre de l'œuvre",
+          "notation": "25KK1"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un paysage idéal dont le sujet est une côte de région tropicale ou subtropicale",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:coast",
+            "marque": "non_distinctif",
+            "mots": "coast"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:region",
+            "marque": "non_distinctif",
+            "mots": "regions"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": {
+              "union": [
+                "lex:tropical",
+                "lex:sub_tropical"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "tropical and sub-tropical"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "in"
+          },
+          {
+            "id": "e5",
+            "nature": "genre",
+            "genre": "lex:ideal_landscape",
+            "marque": "non_distinctif",
+            "mots": "ideal landscapes"
+          },
+          {
+            "id": "e6",
+            "nature": "sujet_oeuvre",
+            "sujets": [
+              "e1"
+            ],
+            "marque": "non_distinctif",
+            "mots": "landscapes"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L3",
+            "description": "le lien entre le paysage idéal (l'œuvre) et la côte qu'il représente"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents (4.10) : la côte vient de 25K13, le paysage idéal de 25KK1 ; aucun élément n'est une différence (§ 6). Le sujet_oeuvre est non distinctif : 25KK1 fixe que le paysage idéal a pour sujet un paysage de ces régions. « ideal landscapes » en un seul genre : genre(T) n'a pas de variable, un adjectif ne peut pas s'y attacher (choix que le guide ne règle pas). La parenthèse est une restriction de lieu, sans déclencheur."
+}

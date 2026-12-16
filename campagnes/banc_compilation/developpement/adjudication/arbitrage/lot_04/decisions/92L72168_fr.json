@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92L72168",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/51184852.json",
+    "empreinte": "4476c6b83d6e1d324f9b49b5b1a7d321b9eb46f91ab648712c4e8916b3a737a5"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/51184852/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/51184852/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "la flèche : rôle agent de « blesser »",
+      "valeur_Y": "la flèche : rôle instrument",
+      "valeur_premiere": "la flèche : rôle agent",
+      "decision": "rôle agent (complément d'agent du passif)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« il est blessé mortellement au genoux par une flèche d'Hercule » : « par une flèche » est le complément d'agent du passif"
+        }
+      ],
+      "motif": "Le 5.6 : au passif, le complément d'agent est l'agent, le sujet le patient.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Sur le point jugé, la décision est celle de la lecture première. La lecture première écrivait « au genoux » par une relation lex:à (R-3) ; les deux fiches l'écrivent par le rôle lieu, accord contraire à R-3, née après lui : non rouvert (O-10). Le parent français fautif est un défaut de la ressource, non une erreur d'annotation."
+  },
+  "fiche_adjugee": "adjugees/51184852.json",
+  "regles_creees": []
+}

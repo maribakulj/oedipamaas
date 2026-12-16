@@ -1,0 +1,213 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fe62868f",
+    "notation": "11HH(GERTRUDE OF NIVELLES)51",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Ste Gertrude de Nivelles sauve des marins menacés par un monstre marin",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(GERTRUDE OF NIVELLES)51 : un nom entre parenthèses suivi du suffixe 51"
+        },
+        {
+          "source": "parent",
+          "citation": "« activités et événements miraculeux ~ Ste Gertrude de Nivelles »",
+          "notation": "11HH(GERTRUDE OF NIVELLES)5"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Ste Gertrude de Nivelles sauve des marins",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« sauve » : un verbe dont la sainte et les marins sont les participants"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "marins menacés par un monstre marin",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« menacés par » : un participe passif dont les marins et le monstre (un animal) sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(GERTRUDE OF NIVELLES)5",
+      "mots": "activités et événements miraculeux ~",
+      "description": "les activités et événements miraculeux de la sainte, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "sainte Gertrude de Nivelles sauve des marins que menace un monstre marin",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "GERTRUDE OF NIVELLES",
+              "GERTRUDE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Gertrude"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:sainte",
+            "marque": "non_distinctif",
+            "mots": "Ste"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "NIVELLES",
+            "marque": "non_distinctif",
+            "mots": "Nivelles"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "de"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:sauver",
+            "marque": "difference",
+            "mots": "sauve"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Gertrude de Nivelles sauve"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:marin",
+            "marque": "difference",
+            "mots": "marins"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "sauve des marins"
+          },
+          {
+            "id": "e9",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "sauve"
+          },
+          {
+            "id": "e10",
+            "nature": "evenement",
+            "predicat": "lex:menacer",
+            "marque": "difference",
+            "mots": "menacés"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:monstre_marin",
+            "marque": "difference",
+            "mots": "monstre marin"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "evenement": "e10",
+            "role": "agent",
+            "participant": "e11",
+            "marque": "difference",
+            "mots": "par un monstre marin"
+          },
+          {
+            "id": "e13",
+            "nature": "role",
+            "evenement": "e10",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "marins menacés"
+          },
+          {
+            "id": "e14",
+            "nature": "distincts",
+            "entre": [
+              "e7",
+              "e11"
+            ],
+            "marque": "difference",
+            "mots": "menacés par"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(g), ['GERTRUDE OF NIVELLES', 'GERTRUDE']), type(v(g), sainte), nom(v(n), ['NIVELLES']), relation(v(g), de, v(n)), evenement(v(s), sauver), role(v(s), agent, v(g)), type(v(m), marin), role(v(s), patient, v(m)), distincts(v(g), v(m)), evenement(v(t), menacer), type(v(o), monstre_marin), role(v(t), agent, v(o)), role(v(t), patient, v(m)), distincts(v(m), v(o))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D8 (suffixe 51), deux D2. Clés : celle de la notation, puis le nom du libellé ; « de Nivelles » est une origine, relation vers un lieu, non une clé (5.3). « Ste » : type lex:sainte (R-1). « monstre marin » : un seul type, que les mots-clés donnent entier (5.2). Passif : le monstre agent, les marins patients (5.6). La sainte vient du parent ; le miracle même distingue. Le « ~ » du parent (activités miraculeuses) n'est pas repris : contexte."
+}

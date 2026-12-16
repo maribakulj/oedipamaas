@@ -1,0 +1,63 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23G2",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/2f3282c9.json",
+  "empreinte": "55441ab20726cf62b080f353894b90ae65986e0770273932698ebbfc3d4fdb80"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/2f3282c9/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/2f3282c9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e3",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« the four seasons of the year ~ still lifes of flowers and/or fruits » : pas de division dite",
+     "notation": "23G4"
+    },
+    {
+     "source": "parent",
+     "citation": "« seasons of the year represented by still lifes of flowers and/or fruits » : « of », non « divided into »",
+     "notation": "23G"
+    }
+   ],
+   "motif": "La relation lex:divided_into, prise avec ses termes (§ 6), n'est ni dans la sœur 23G4 ni impliquée par le parent : c'est une différence, la seule de la lecture.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e1 (« year ») : individu",
+   "valeur_Y": "sorte de e1 : concept",
+   "valeur_premiere": "sorte de e1 : individu",
+   "decision": "sorte de e1 : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent ici que par la sorte, qui ne passe pas dans q_ref. L'année est un sujet du theme, non son aspect ; le 5.13 réserve concept à ce qui n'est pas figuré (l'aspect, le contenu d'une parole) : individu.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/2f3282c9.json",
+ "regles_creees": []
+}

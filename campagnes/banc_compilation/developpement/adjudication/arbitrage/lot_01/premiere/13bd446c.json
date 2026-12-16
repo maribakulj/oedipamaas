@@ -1,0 +1,186 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "13bd446c",
+    "notation": "73F2911",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Jésus-Christ apparaît à Thomas",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « apparaît », et deux figures, Jésus-Christ et Thomas"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "l'encourage",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « encourage », dont le sujet (Jésus-Christ) et l'objet « l' » (Thomas) sont des figures"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "apparaît à Thomas et l'encourage à aller en mission en Inde",
+      "description": "coordination de deux groupes verbaux qui ont le même sujet : les deux événements sont dits, en conjonction",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« et » coordonne deux groupes verbaux du même sujet"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jésus-Christ apparaît à Thomas et l'encourage à partir en mission en Inde",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST",
+            "marque": "difference",
+            "mots": "Jésus-Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "THOMAS",
+            "marque": "non_distinctif",
+            "mots": "Thomas"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "à Thomas"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:apparaître",
+            "marque": "difference",
+            "mots": "apparaît"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Jésus-Christ apparaît"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "destinataire",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "à Thomas"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:encourager",
+            "marque": "difference",
+            "mots": "encourage"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "encourage"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "l'"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:aller_en_mission_en_inde",
+            "marque": "difference",
+            "mots": "aller en mission en Inde"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "theme",
+            "participant": "e10",
+            "marque": "difference",
+            "mots": "à aller"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['JESUS-CHRIST']), nom(v(t), ['THOMAS']), distincts(v(c), v(t)), evenement(v(a), 'apparaître'), role(v(a), agent, v(c)), role(v(a), destinataire, v(t)), evenement(v(e), encourager), role(v(e), agent, v(c)), role(v(e), patient, v(t)), type(v(m), aller_en_mission_en_inde), role(v(e), theme, v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le départ de Thomas en mission en Inde figuré, avec son voyage",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« à aller » : l'infinitive est le contenu de l'encouragement, non un événement dit de l'image"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Thomas se rend en bateau en Inde » : le voyage lui-même est une autre notation",
+          "notation": "73F2913"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux D2 (deux verbes, deux figures) et un D1 « et » entre deux groupes verbaux, que nulle fonction ne décrit (autre ; fréquent dans ce lot). Le contenu de l'encouragement s'écrit comme un discours rapporté (5.6, par analogie) : un concept en theme, non figuré. « en mission », « en Inde » : « en » de manière et de lieu, non un D5. Thomas est dans le parent : non distinctif."
+}

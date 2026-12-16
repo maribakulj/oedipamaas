@@ -1,0 +1,2983 @@
+[
+ {
+  "id": "mn-001",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« aged » et « kneeling before a crucifix » sont dits ; « hermit » n'est que possible ('C'est peut-être un ermite')."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Vieillard agenouillé devant un crucifix : dit. « Ermite » : l'auteur ne l'affirme pas (« peut-être »), il en fait une possibilité ouverte. Une modalité épistémique de l'auteur n'est pas une assertion : N, ni V ni F. Le silence sur l'identité n'est pas une réfutation.",
+  "doute": "La peau de bête et le paysage rocheux feraient d'un ermite une connaissance typique ; on ne l'a pas retenue comme hypothèse, parce que l'auteur laisse expressément la question ouverte (un V sous hypothèse ajouterait une information que la notice refuse de donner).",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« He is perhaps a hermit » : même modalité."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle : « perhaps » rend « peut-être », même portée sur l'identité. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« un vieil ermite ... agenouillé devant un crucifix » : tout est asserté."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "« vieil » = aged, « ermite » asserté sans réserve, agenouillé devant un crucifix. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« en qui l'on peut voir un ermite » : possibilité d'interprétation, non assertion."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« On peut voir » ouvre la possibilité de la lecture sans l'affirmer. Même raisonnement que le cas de base : N.",
+    "doute": "« On peut voir » peut se lire comme un renvoi à une identification faite par d'autres (cite) ; la valeur reste N dans les deux lectures, puisque personne n'affirme.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "coreference",
+      "porte_sur": "« C'est » (« C'est peut-être un ermite »)",
+      "valeurs": [
+       "le_vieillard",
+       "le_berger"
+      ]
+     }
+    ],
+    "profil": [
+     {
+      "classe": {
+       "p1": [
+        "le_vieillard",
+        "le_berger"
+       ]
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« peut-être » : possibilité seulement."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'antécédent de « C'est » est le vieillard (thème) ou le berger (dernier nommé) ; dans les deux lectures la valeur est N : soit la possibilité porte sur le vieillard (non asserté), soit sur le berger (rien n'est dit de l'ermite). Le berger lointain ne change pas le reste.",
+    "doute": "Le point de coréférence est faible (le vieillard est le thème évident) ; il est noté parce que la phrase est ambiguë en surface. Résultat identique.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« fut peut-être ermite » dit du graveur, non du vieillard."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La modalité porte sur le graveur : rien n'est dit du vieillard (silence, N). Le silence n'est pas une preuve négative.",
+    "doute": "Une connaissance typique (peau de bête, rocher, crucifix → ermite) donnerait V sous hypothèse ; non retenue ici, la notice de base montrant que son auteur ne tient pas ces indices pour décisifs.",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-002",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« seems to be weeping » : apparence, non assertion ; le reste (jeune femme assise, lettre sur les genoux) est dit."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Le pleur n'est pas affirmé (« seems »). Les autres composants sont dits. N.",
+  "doute": "« seems » pourrait être lu comme simple atténuation de style qui laisse le pleur admis ; on suit la lettre : modalité d'apparence = non asserté.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Elle semble pleurer » : même modalité."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle (« semble » / « seems »). N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« She is weeping » : asserté, avec jeune femme assise et lettre sur les genoux."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Tous les composants sont assertés. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« She is not weeping » : réfutation locale de la jeune femme décrite.",
+      "refutations_locales": [
+       {
+        "sigma": "la jeune femme assise près de la fenêtre",
+        "fondement": "négation explicite de l'auteur « She is not weeping », visage calme"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La négation porte sur la seule jeune femme mentionnée. Aucune quantification (« aucune jeune femme ») ni fermeture du domaine (« seule ») : réfutation locale, qui n'est pas un F de la définition en monde ouvert (guide, 29/11). Valeur N, réfutation locale notée.",
+    "doute": "Le jugement intuitif d'un lecteur serait « écartée » ; la règle du 29/11 impose N. À signaler : la servante ne remplit pas la définition (rien n'est dit d'elle) et le texte ne dit pas qu'elle est la seule jeune femme.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« appears to weep » : apparence."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« appears to weep » est une apparence, non une assertion. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« seems to be weeping » : apparence ; le chien endormi est sans effet."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même modalité que la base ; l'ajout du chien ne touche pas la définition. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-003",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "cite",
+    "hypotheses": [],
+    "note": "femme ailée debout sur un globe, couronne de laurier dans la main droite ; l'identité « la Victoire » ne vient que de « traditionnellement identifiée ».",
+    "source": "la tradition d'identification"
+   }
+  ],
+  "statut_synthetique": "non_certifiee",
+  "justification": "Le descriptif (femme ailée tenant une couronne de laurier) est dit par l'auteur ; la personnification de la Victoire ne repose que sur l'identification traditionnelle rapportée, non assumée par l'auteur. Valeur V d'un énonciateur cité : non_certifiee.",
+  "doute": "Un lecteur peut faire sa propre identification iconographique (femme ailée, globe, couronne, palme = Victoire) : ce serait une hypothèse de nature identification_iconographique, donnant etablie_sous_hypotheses. On ne la retient pas : le texte lui-même range l'identification sous « traditionnellement ».",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "« traditionally identified as Victory » : identification d'un énonciateur cité.",
+      "source": "la tradition"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Traduction fidèle. Même profil.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« personnification de la Victoire » asserté par l'auteur."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'auteur affirme la personnification ; femme ailée, couronne de laurier dans la main droite. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "« la tradition y reconnaît la Victoire » : énonciateur cité.",
+      "source": "la tradition"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "La valeur ne vient que de la tradition citée. non_certifiee.",
+    "doute": "Même alternative que la base (identification iconographique propre).",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« maison de la Victoire » nomme la façade, non la figure ; contexte hors figuration."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le nom traditionnel de la façade n'est ni une figuration ni une identification du relief : il ne satisfait rien. Le relief décrit n'est pas identifié. N.",
+    "doute": "Une identification iconographique propre (V sous hypothèse identification_iconographique) resterait possible à partir des attributs ; non retenue : la notice de base montre que l'auteur ne tient pas les seuls attributs pour une identification, et rien ici ne la dit.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "même identification traditionnelle ; le captif est un ajout neutre.",
+      "source": "la tradition"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Même raisonnement que la base ; le captif aux mains liées ne contredit rien.",
+    "doute": "Un captif sous les pieds est lui-même un indice iconographique de victoire ; l'hypothèse propre n'est toujours pas retenue (voir la base).",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-004",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« No angels appear in the composition » : proposition négative qui couvre le domaine des anges."
+   }
+  ],
+  "statut_synthetique": "ecartee",
+  "justification": "La Vierge est assise avec l'Enfant (V pour cette partie), mais « attended by angels » est réfuté par la négation de l'auteur « No angels », qui couvre tout le domaine de la variable ange (cas (a) de D1). F.",
+  "doute": "« The upper part of the gold ground is lost » : on lit la négation comme valant pour la composition figurée ; si elle ne valait que pour la partie conservée, l'état d'origine resterait N (le silence n'est pas une preuve). Une négation dite de la composition entière est suivie.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Aucun ange ne figure dans la composition » : négation couvrante."
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Traduction fidèle (« aucun ange »). F.",
+    "doute": "Même remarque sur la partie perdue.",
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "Vierge en majesté avec l'Enfant ; « Two angels kneel at the foot of the throne »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Deux anges agenouillés au pied du trône assistent la Vierge. V.",
+    "doute": "« attended by » est pris au sens large (présents auprès du trône).",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "le contrat de 1398 est un contexte documentaire, non une figuration."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Ce que le contrat prescrivait n'est pas ce que la fresque montre (histoire de l'œuvre, hors figuration) : il ne satisfait ni ne réfute. Rien n'est dit des anges de la composition (silence). N.",
+    "doute": "Une prescription de contrat rend improbable la présence d'anges, mais l'improbabilité n'est pas une réfutation.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« there is not a single angel in the composition » : négation couvrante."
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Négation universelle (« not a single angel ») : F.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« No angels appear » : négation couvrante ; le donateur est neutre."
+     }
+    ],
+    "statut_synthetique": "ecartee",
+    "justification": "Même négation que la base. F.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-005",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« Le Christ ne couronne pas la Vierge » : réfutation locale ; l'événement est accompli (couronne déjà posée).",
+    "refutations_locales": [
+     {
+      "sigma": "Christ du panneau / Vierge du panneau",
+      "fondement": "négation explicite « ne couronne pas » (la couronne est déjà posée) pour le Christ et la Vierge du panneau"
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Même trône : dit. Couronnement : explicitement nié pour ces deux figures, avec ancrage accompli. La négation ne quantifie pas le domaine (pas de « aucun couronnement ») ni ne le ferme : réfutation locale, valeur N, réfutation notée.",
+  "doute": "Le Christ et la Vierge sont deux individus uniques ; un lecteur dirait « écartée ». Le guide du 29/11 n'a pas de règle pour les individus nommés : on applique la règle générale (une négation qui ne porte que sur des référents n'est pas un F). Lacune du guide à trancher.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« is not crowning the Virgin » : réfutation locale.",
+      "refutations_locales": [
+       {
+        "sigma": "Christ / Vierge du panneau",
+        "fondement": "négation explicite « ne couronne pas » (la couronne est déjà posée) pour le Christ et la Vierge du panneau"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. Même profil.",
+    "doute": "Même lacune.",
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Le Christ couronne la Vierge, sa mère » ; même trône."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Tous les composants sont assertés (présent : en cours). V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "la négation porte sur l'inverse (la Vierge ne couronne pas son fils) ; le couronnement par le Christ n'est ni dit ni nié."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« La Vierge ne couronne pas son fils » ne dit rien du Christ couronnant la Vierge. Silence : N. « Il porte déjà la couronne » est compatible avec les deux.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« n'est pas couronnée par lui » : même réfutation locale, à la voix passive.",
+      "refutations_locales": [
+       {
+        "sigma": "Christ / Vierge du panneau",
+        "fondement": "négation explicite passive"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même contenu que la base, à la voix passive. N avec réfutation locale.",
+    "doute": "Même lacune (individus nommés).",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même réfutation locale ; les anges musiciens sont neutres.",
+      "refutations_locales": [
+       {
+        "sigma": "Christ / Vierge du panneau",
+        "fondement": "négation explicite « ne couronne pas » (la couronne est déjà posée) pour le Christ et la Vierge du panneau"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": "Même lacune.",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-006",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "Abraham ne sacrifie pas Isaac ; le bélier est seulement pris dans un buisson : le sacrifice du bélier est non commencé (événement projeté)."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Le sacrifice du bélier n'est ni dit ni nié : le bélier est dans un buisson, Abraham est interrompu. Un événement non commencé (projeté) face à une définition qui demande l'événement en cours est N, jamais F (D3). La négation « ne sacrifie pas Isaac » porte sur Isaac, non sur le bélier.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même scène : bélier pris, sacrifice non commencé."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Abraham does not sacrifice the ram » : réfutation locale sur le bélier mentionné.",
+      "refutations_locales": [
+       {
+        "sigma": "Abraham / le bélier du buisson",
+        "fondement": "négation explicite de l'auteur"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La négation porte sur le bélier mentionné : référent unique de la scène mais domaine non clos (ni « aucun bélier », ni « seul »). Réfutation locale : N, réfutation notée.",
+    "doute": "Un lecteur dirait « écartée » ; la règle du 29/11 (la réfutation locale n'est pas un F) donne N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Abraham sacrifices the ram on the altar in place of Isaac, whom an angel has released »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Sacrifice du bélier en cours, Isaac libéré (à la place de). V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil que la base (Isaac n'est pas sacrifié ; le bélier n'est pas sacrifié)."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Reformulation passive de la base, sans le bélier sacrifié. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "Genèse : source qui raconte (« then sacrificed ») ; hors figuration, événement ultérieur."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Ce que dit la Genèse n'est pas ce que le tableau montre (source qui raconte). Le « then » est de plus postérieur à la scène : événement projeté. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-007",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« un apôtre barbu ... debout ... un grand livre fermé » : asserté ; l'alternative Paul / Matthieu ne porte que sur l'identité.",
+    "branches": [
+     {
+      "branche": "saint Paul",
+      "valeur": "V"
+     },
+     {
+      "branche": "saint Matthieu",
+      "valeur": "V"
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "La définition est vraie dans les deux branches de l'alternative de l'auteur (Paul, Matthieu, tous deux apôtres) ; de plus la notice dit « un apôtre barbu ». Une alternative de l'auteur n'est pas un point d'ambiguïté (§ 7.3). V. La main droite refaite ne touche pas au livre tenu.",
+  "doute": "Le livre est-il tenu dans la main refaite ? Le texte dit que l'attribut était dans la main droite refaite, mais affirme que l'apôtre tient le livre : on suit l'assertion.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu.",
+      "branches": [
+       {
+        "branche": "saint Paul",
+        "valeur": "V"
+       },
+       {
+        "branche": "saint Matthieu",
+        "valeur": "V"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« un évêque barbu » ; soit Martin, soit Nicolas : l'apôtre n'est dit dans aucune branche.",
+      "branches": [
+       {
+        "branche": "saint Martin",
+        "valeur": "N"
+       },
+       {
+        "branche": "saint Nicolas",
+        "valeur": "N"
+       }
+      ],
+      "refutations_locales": [
+       {
+        "sigma": "la figure du vitrail",
+        "fondement": "évêque, ni Martin ni Nicolas n'étant apôtre (connaissance documentaire)"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La figure est un évêque, identifié soit à Martin soit à Nicolas : non-apôtre dans les deux branches. C'est une réfutation locale (cette figure), non une négation du domaine : N dans chaque branche, donc N.",
+    "doute": "Le jugement intuitif est « écartée » ; la règle du 29/11 la limite à N. Savoir que Martin et Nicolas ne sont pas apôtres est une connaissance documentaire, non un postulat de signification.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "alternative apôtre / prophète : V dans la branche apôtre, non dit dans l'autre.",
+      "branches": [
+       {
+        "branche": "apôtre",
+        "valeur": "V"
+       },
+       {
+        "branche": "prophète",
+        "valeur": "N"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Alternative de l'auteur, traitée par cas : vraie seulement dans la branche « apôtre » ; N, branches rapportées (§ 7.3).",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Un apôtre barbu » asserté ; « on hésite » ne porte que sur le nom."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'hésitation ne concerne que Paul ou Matthieu. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; le donateur voisin est neutre.",
+      "branches": [
+       {
+        "branche": "saint Paul",
+        "valeur": "V"
+       },
+       {
+        "branche": "saint Matthieu",
+        "valeur": "V"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-008",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "gisant en armure ; la mort au combat ne vient que de l'inscription, qui raconte et ne décrit pas l'image."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Le chevalier est représenté couché, mains jointes (gisant). Être « tué au siège de Calais » n'est dit que par l'inscription, source qui raconte l'histoire du défunt : un contexte hors figuration ne satisfait rien. L'image ne montre pas de mise à mort. N.",
+  "doute": "Autre lecture possible : l'inscription, citée, rapporte la mort et nomme le chevalier ; elle donnerait V d'un énonciateur cité (non_certifiee), sous l'identité non dite effigie = Gautier. Non retenue, l'inscription ne décrivant pas la figure. À trancher par la propriétaire (inscription figurée ou non).",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "inscription de la bordure (« slain at the siege of Calais ») : source qui raconte la mort, non image"
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. Même profil.",
+    "doute": "Même alternative (non_certifiee).",
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« the same knight is slain in battle by an enemy soldier's lance » dans une petite scène de la dalle."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La petite scène gravée montre le même chevalier tué au combat. V (identité dite : « the same knight »).",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'inscription nomme le chevalier et rapporte sa mort ; hors figuration."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base : la mort est rapportée par l'inscription, non figurée.",
+    "doute": "Même alternative (non_certifiee).",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "figure féminine ; la mort vient de l'inscription seulement.",
+      "refutations_locales": [
+       {
+        "sigma": "la figure de la dalle",
+        "fondement": "« A lady in a long gown », non chevalier"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La figure est une dame, non un chevalier (réfutation locale) ; la mort n'est dite que par l'inscription. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "inscription de la bordure (« slain at the siege of Calais ») : source qui raconte la mort, non image"
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base ; les anges sont neutres.",
+    "doute": "Même alternative (non_certifiee).",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-009",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "Hérode ordonne la décapitation ; le soldat a l'épée au fourreau : événement projeté, non commencé."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "L'ordre est donné, l'exécution n'a pas commencé (épée au fourreau). La définition demande l'exécutant coupant la tête : événement projeté face à un en cours : N, jamais F (D3).",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même ancrage projeté."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« un bourreau tranche d'un coup d'épée la tête de Jean-Baptiste »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Exécution en cours, bourreau, épée. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« donne l'ordre de décapiter » : même ancrage projeté."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Reformulation de la base : ordre donné, exécution non commencée. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« lève son épée, prêt à frapper » : action préparatoire, événement non commencé."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Lever l'épée est une action préparatoire ; trancher est l'événement projeté, non commencé. N (D3), jamais F.",
+    "doute": "Avec la convention « l'imminent compte comme en cours » (§ 7.2), on obtiendrait V sous hypothèse convention. Non retenue : la précision du 29/11 distingue préparation et événement commencé et donne N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même ancrage projeté ; le page et le lévrier sont neutres."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-010",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "scène d'annonce aux bergers : l'Enfant dans la crèche n'est pas figuré."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "La figuration montre l'ange et les bergers. La naissance est annoncée (contenu du message), l'Enfant couché dans la crèche n'est pas dit : silence, N. L'annonce est une autre scène (une autre éventualité).",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même scène d'annonce."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« the new-born Child lies in the manger between Mary and Joseph » à l'arrière-plan."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La Nativité est figurée à l'arrière-plan : l'Enfant nouveau-né couché dans la crèche. V.",
+    "doute": "« the Child » entre Marie et Joseph est lu comme l'Enfant Jésus (convention de la notice, « the Saviour » étant l'enjeu de la scène) ; sinon une identité non dite à supposer.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'annonce de la naissance, sans l'Enfant figuré."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "annonce d'une naissance à venir (projetée) par un prophète ; aucun Enfant."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Naissance seulement annoncée et à venir : événement projeté, non figuré. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même scène d'annonce ; second ange neutre."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-011",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal > rêve de Jacob",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "Jacob dort la tête sur une pierre ; son rêve figuré : échelle jusqu'au ciel, anges qui montent et descendent."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "La scène du rêve est figurée dans la nuée (« se déploie son rêve ») : la définition est satisfaite dans son contexte, avec son chemin. Jacob endormi est dans la figuration principale.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Jacob",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "échelle dressée contre un arbre, au réel ; ni rêve ni ciel dits."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'échelle est à côté de Jacob, contre un arbre : ni un songe, ni une échelle qui atteint le ciel. Rien ne dit que ce soit son rêve. N.",
+    "doute": "Un lecteur familier de l'iconographie (Jacob, pierre, anges sur une échelle) y verrait le songe : V sous hypothèse identification_iconographique ; non retenue, l'échelle contre un arbre contrariant « jusqu'au ciel ».",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Jacob",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« il voit en songe une échelle dressée jusqu'au ciel, que des anges montent et descendent »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le songe est décrit comme contenu de la figuration. V.",
+    "doute": "Le songe est asserté par l'auteur, sans dire s'il est figuré à part : même résultat dans les deux cas.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Jacob",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "le dormeur à la pierre qui rêve d'une échelle peuplée d'anges est Jacob"
+       }
+      ],
+      "note": "« Un jeune berger » endormi sur une pierre, rêve d'échelle et d'anges : Jacob non nommé."
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Tous les composants sont dits, sauf le nom. L'identification du dormeur à Jacob est iconographique, jamais analytique : hypothèse avec sa nature.",
+    "doute": "Sans l'hypothèse, N. Aucune négation n'exclut Jacob (un berger peut l'être). La notice ne nomme pas le dormeur, ce qui peut être voulu.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Jacob",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; les moutons sont neutres."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-012",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "cite",
+    "hypotheses": [],
+    "note": "la dame remet une bague au chevalier ; valeur seulement par l'inventaire de 1536.",
+    "source": "inventaire de 1536"
+   }
+  ],
+  "statut_synthetique": "non_certifiee",
+  "justification": "Ce que la tenture montre est visible en partie (le chevalier tend la main) ; la remise de la bague n'est affirmée que par l'inventaire, source qui décrit l'objet (donc figuration, mais d'énonciateur cité). Partie lacunaire : l'auteur n'assume pas. non_certifiee.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "même valeur d'énonciateur cité.",
+      "source": "inventaire de 1536"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Traduction fidèle. Même profil.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« la dame lui remet une bague » asserté par l'auteur."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'auteur affirme la remise (malgré la lacune, qu'il mentionne). V.",
+    "doute": "Le lacunaire pourrait faire douter d'une restitution ; on suit l'assertion.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« la dame lui remet une bague » par l'auteur ; l'inventaire cité dit le contraire.",
+      "lignes": [
+       {
+        "valeur": "V",
+        "enonciateur": "auteur"
+       },
+       {
+        "valeur": "F",
+        "enonciateur": "cite",
+        "source": "inventaire de 1536"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'auteur affirme la remise. L'inventaire, source citée, la nie : cette négation n'est pas de l'auteur et ne fonde pas un F (guide § 3 : valeur sur ce que l'auteur affirme). La ligne citée est gardée.",
+    "doute": "Lecture alternative : contradiction documentaire (B, contradictoire) entre l'auteur et la source. Non retenue, B étant une contradiction interne à l'interprétation.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "le roman raconte une remise antérieure (« la veille ») : source qui raconte, hors figuration."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Source qui raconte une action passée (accomplie), non qui décrit l'image. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'inventaire cité dit l'inverse (le chevalier remet la bague à la dame)."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'inventaire attribue la remise au chevalier : ce n'est pas la définition (dame → chevalier). Rien n'est dit de la dame remettant. N.",
+    "doute": "Le sens inverse exclurait peut-être la remise de la dame (une seule bague), mais aucune incompatibilité n'est dite, et la source est citée.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "« il reçoit d'elle une bague » : équivalent de la remise par la dame, d'énonciateur cité.",
+      "source": "inventaire de 1536"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "Recevoir de la dame une bague équivaut à ce qu'elle la lui remette (postulat de signification). Valeur d'énonciateur cité : non_certifiee.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-013",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« A man ... kneels in prayer before the Virgin and Child, his hands joined » ; « perhaps the donor » est une apposition qui ne porte que sur l'identité du donateur."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Le « perhaps » est un incident sur « the donor » (apposition) : il ne touche ni « man », ni « kneels in prayer », ni « before the Virgin and Child ». V.",
+  "doute": "Si « perhaps » portait sur toute la proposition, N ; la construction (incise entre virgules) ne le permet pas à un lecteur compétent.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même incise « peut-être le donateur »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "agenouillé devant la Vierge et l'Enfant ; la prière est seulement possible (« perhaps praying », mains perdues)."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'agenouillement est dit, la prière est hypothétique (« perhaps ») : la définition demande la prière. N.",
+    "doute": "Agenouillé devant la Vierge et l'Enfant évoque la prière (connaissance typique) ; l'auteur laisse expressément la question ouverte : on ne la prend pas comme hypothèse.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« who may be the donor » : incise sur l'identité ; « he prays with joined hands » asserté."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La modalité ne porte que sur le donateur. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "la figure est une femme, non un homme : réfutation locale.",
+      "refutations_locales": [
+       {
+        "sigma": "la figure agenouillée",
+        "fondement": "« A woman », incompatible avec « man »"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La figure décrite est une femme ; l'incompatibilité femme / homme est analytique mais ne porte que sur cette figure : réfutation locale, non un F. Rien n'est dit d'un autre homme. N.",
+    "doute": "Le jugement intuitif est « écartée » ; la règle du 29/11 donne N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; le chien est neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« perhaps commissioned by a guild » ne touche pas la figuration."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La modalité porte sur la commande du panneau, hors figuration, et non sur la figure. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-014",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« La Vierge, assise sur un banc, allaite l'Enfant » ; « elle semble lasse » ne porte que sur l'air de la Vierge."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "« semble lasse » est une apparence qui ne touche pas la définition (assise, allaitant). V.",
+  "doute": "« l'Enfant », avec « la Vierge », est lu comme l'Enfant Jésus (usage de la notice).",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« semble allaiter l'Enfant » : l'allaitement est seulement apparent."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« semble » porte sur l'allaitement lui-même (la tête de l'Enfant est brisée) : non asserté. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« qui paraît lasse et baisse les yeux, allaite l'Enfant » : l'incise ne porte que sur la Vierge."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Allaitement asserté. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Une paysanne ... allaite son enfant » : ni la Vierge, ni l'Enfant divin dits."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La figure est présentée comme une paysanne avec son enfant : la Vierge et l'Enfant ne sont pas dits. Aucune incompatibilité analytique (une paysanne peut être la Vierge). N.",
+    "doute": "Un ange tenant une couronne au-dessus de la tête évoque la Vierge (identification iconographique) ; non retenue, l'auteur qualifiant lui-même la figure de « paysanne ».",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; saint Joseph neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-015",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "deux hommes descendent le Christ mort ; l'homme barbu sur l'échelle soutient le corps sous les bras ; « traditionnellement identifié comme Joseph d'Arimathie » ne sert pas la définition."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "La définition demande « un homme » sur une échelle qui soutient le corps : dit par l'auteur. L'identification traditionnelle (cite) n'entre pas dans ce qui est demandé. V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« perhaps shows » : toute la scène est seulement possible (toile noircie)."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« The darkened canvas perhaps shows » porte sur toute la scène : non asserté. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'homme barbu sur l'échelle tient le corps sous les bras ; « whom tradition names » : incise."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La définition est assertée ; la tradition ne porte que sur le nom. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'Évangile raconte la descente ; le Christ gît déjà sur la pierre : ancrage accompli."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'Évangile est une source qui raconte (hors figuration). Le Christ « gît déjà » sur la pierre : la descente est accomplie. Un ancrage accompli ne réfute l'en cours que par une négation explicite ou une incompatibilité attestée (D3) ; rien de tel n'est dit. N.",
+    "doute": "Un lecteur dirait « écartée » (le corps est déjà déposé). Selon D3, N ; l'incompatibilité du corps déposé et du corps descendu n'est pas indexée par moment, la scène pouvant être une narration continue.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; les murs de Jérusalem sont neutres."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-016",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "Vierge nimbée présentant l'Enfant nu ; « L'Enfant ne porte aucune auréole » asserté : le composant « sans auréole » est satisfait."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Chaque composant est dit, y compris l'absence d'auréole, que l'auteur nie expressément (la négation de l'auteur satisfait le composant négatif). V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'Enfant porte une auréole cruciforme : réfutation locale du composant « sans auréole ».",
+      "refutations_locales": [
+       {
+        "sigma": "l'Enfant de la gravure",
+        "fondement": "« porte une auréole cruciforme », contraire du composant « sans auréole »"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'Enfant est dit nimbé : le composant « sans auréole » est contredit pour cette figure. La contradiction ne porte que sur l'Enfant mentionné, sans quantification ni fermeture : réfutation locale, N.",
+    "doute": "Lecture intuitive : écartée. Règle du 29/11 : N. Même lacune que mn-005 sur les individus nommés (l'Enfant est unique).",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "la feuille usée ne permet pas de voir l'auréole de l'Enfant : le composant négatif n'est pas établi."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'état de la feuille laisse l'auréole indéterminée : ni V ni F. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« dont la tête est dépourvue d'auréole » ; la Vierge est nimbée ; elle lui présente l'Enfant (« à qui elle le présente »)."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Composants dits dans une construction différente. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'absence d'auréole est dite d'un dessin préparatoire, non de la gravure."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le dessin préparatoire de Berlin est un autre objet : ce qu'il montre ne dit pas ce que montre la gravure (histoire de l'œuvre). N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; la servante et les colombes sont neutres."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-017",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« He does not bless » : réfutation locale pour le Christ de la mosaïque.",
+    "refutations_locales": [
+     {
+      "sigma": "le Christ de l'abside",
+      "fondement": "négation explicite « ne bénit pas » (main droite sur le genou)"
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Christ trônant : dit. Bénir : explicitement nié pour cette figure, la main droite étant sur le genou. La négation ne couvre pas le domaine (ni « aucun Christ », ni fermeture) : réfutation locale, N, notée.",
+  "doute": "Lecture intuitive : écartée. Règle du 29/11 : N. Même lacune que mn-005 (individus nommés). La mosaïque est très restaurée : la négation vaut pour l'état décrit ; l'état d'origine n'est pas dit.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même réfutation locale.",
+      "refutations_locales": [
+       {
+        "sigma": "le Christ de l'abside",
+        "fondement": "négation explicite « ne bénit pas » (main droite sur le genou)"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. Même profil.",
+    "doute": "Même lacune.",
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« blesses with his right hand » ; trône sur un globe."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Christ trônant et bénissant : dits. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "la négation porte sur un ange, non sur le Christ ; la bénédiction du Christ n'est pas dite."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "« The angel at his right does not bless » ne dit rien du Christ. Silence : N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« is not shown blessing » : même négation locale.",
+      "refutations_locales": [
+       {
+        "sigma": "le Christ de l'abside",
+        "fondement": "négation explicite « is not shown blessing »"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même contenu que la base. N avec réfutation locale.",
+    "doute": "Même lacune.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "état actuel : bénédiction non dite ; dessin d'avant la restauration : le Christ ne bénit pas (réfutation locale).",
+      "refutations_locales": [
+       {
+        "sigma": "le Christ du dessin antérieur",
+        "fondement": "« he does not bless » dans un dessin d'avant la restauration"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La mosaïque actuelle n'est pas décrite sur ce point. Le dessin d'avant la restauration, témoin de l'état antérieur, montre le Christ ne bénissant pas : négation locale dans un contexte antérieur, non un F. N.",
+    "doute": "Deux lectures : le dessin est un témoin de l'état d'origine de la mosaïque (contexte « état antérieur », dont la valeur serait locale et sous l'hypothèse que le dessin est fidèle) ou un autre objet. Dans les deux, N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même réfutation locale ; les agneaux sont neutres.",
+      "refutations_locales": [
+       {
+        "sigma": "le Christ de l'abside",
+        "fondement": "négation explicite « ne bénit pas » (main droite sur le genou)"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": "Même lacune.",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-018",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "saint Georges ne pourfend pas le dragon, que la princesse mène en laisse : « mourant » n'est ni dit ni nié."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "La négation porte sur la mise à mort par saint Georges, non sur l'agonie du dragon : « dying » n'est pas nié. Le dragon conduit à la ceinture n'est pas dit mourant. N.",
+  "doute": "Le dragon mené en laisse paraît vivant et docile, ce qui rend la mort improbable ; improbable n'est pas réfuté.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« la bête, mourante, se tord au pied du cheval »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Dragon mourant, dit. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« le dragon ne meurt pas » : réfutation locale sur le dragon mentionné.",
+      "refutations_locales": [
+       {
+        "sigma": "le dragon de la scène",
+        "fondement": "négation explicite « le dragon ne meurt pas »"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La négation porte sur le dragon mentionné ; le domaine (les dragons) n'est pas clos. Réfutation locale : N, notée.",
+    "doute": "Lecture intuitive : écartée. Règle du 29/11 : N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil que la base (le dragon n'est pas pourfendu)."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Reformulation passive. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil que la base ; l'ermite est neutre."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-019",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "alternative de l'auteur : Persée (V) ou David (non Persée) ; la définition n'est vraie que dans une branche.",
+    "branches": [
+     {
+      "branche": "Persée",
+      "valeur": "V"
+     },
+     {
+      "branche": "David",
+      "valeur": "N",
+      "note": "la figure n'est pas Persée : réfutation locale"
+     }
+    ]
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Alternative de l'auteur (« soit Persée, soit David »), traitée par cas : vraie dans la branche Persée, non dans la branche David. N, branches rapportées (§ 7.3).",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même alternative.",
+      "branches": [
+       {
+        "branche": "Persée",
+        "valeur": "V"
+       },
+       {
+        "branche": "David",
+        "valeur": "N",
+        "note": "la figure n'est pas Persée : réfutation locale"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Perseus, a naked youth, stands holding a sword ... and a severed head »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "L'identité est dite. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« cannot be decided » : l'indécision est dite, ce n'est pas une assertion de Persée.",
+      "branches": [
+       {
+        "branche": "Persée",
+        "valeur": "V"
+       },
+       {
+        "branche": "David",
+        "valeur": "N",
+        "note": "la figure n'est pas Persée : réfutation locale"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'auteur déclare l'indécision : même traitement que l'alternative. N.",
+    "doute": "Cette formule n'est pas une disjonction affirmée mais une indécision ; même résultat.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "une femme : Judith ou Tomyris ; aucune branche n'est Persée.",
+      "branches": [
+       {
+        "branche": "Judith",
+        "valeur": "N"
+       },
+       {
+        "branche": "Tomyris",
+        "valeur": "N"
+       }
+      ],
+      "refutations_locales": [
+       {
+        "sigma": "la figure de la statuette",
+        "fondement": "femme, incompatible avec Persée (homme), dans les deux branches"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La figure est une femme, dans les deux branches : Persée n'est dit nulle part. Réfutation locale (cette figure), non un F. N.",
+    "doute": "Lecture intuitive : écartée. Règle du 29/11 : N.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "l'inscription d'une base postérieure ne dit rien de la figure d'origine ; David reste possible."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La base est un ajout postérieur (histoire de l'œuvre) : son inscription n'identifie pas la figure et le texte ajoute que David conviendrait aussi. N.",
+    "doute": "L'inscription peut refléter une tradition d'identification ; elle n'est pas dite comme telle, ni attribuée à la figuration.",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-020",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "prophète barbu tenant un phylactère déroulé inscrit « Ecce virgo concipiet »."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Prophète (dit), rouleau déroulé et inscrit. V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "le rouleau est dit déroulé ; l'inscription est dite de la bordure, non du rouleau."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'inscription n'est pas attribuée au rouleau : composant « inscribed » non établi, non nié (silence sur le rouleau). N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« phylactère déroulé portant l'inscription gothique »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même contenu que la base. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "c'est un ange qui tient le phylactère : réfutation locale pour cette figure.",
+      "refutations_locales": [
+       {
+        "sigma": "la figure au phylactère",
+        "fondement": "« Un ange », non un prophète"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le porteur du phylactère inscrit est un ange ; rien n'est dit d'un prophète. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; l'ange voisin est neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-021",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« the king orders his soldiers to cast the saint into a fiery furnace »."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Le roi (souverain) ordonne que le saint soit jeté dans la fournaise : dit. V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "les soldats jettent le saint devant le roi ; aucun ordre n'est dit."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le roi est présent ; l'ordre n'est pas dit. N.",
+    "doute": "Un roi présent à une exécution l'a probablement ordonnée (abduction, connaissance typique) : V sous hypothèse possible ; non retenue, car l'hypothèse inventerait un événement (l'ordre) que la notice ne décrit pas.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« At the command of the king ... the saint is to be cast into a fiery furnace » ; événement projeté, objet de l'ordre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Ordre du roi : dit ; la définition demande l'ordre, non le jet accompli. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "c'est le saint qui ordonne de jeter l'idole du roi : rôles inversés.",
+      "refutations_locales": [
+       {
+        "sigma": "la figure qui ordonne",
+        "fondement": "le saint ordonne, l'idole est jetée : non un souverain ordonnant le saint"
+       }
+      ]
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Le saint ordonne et l'idole est jetée ; le roi n'est pas décrit comme ordonnant. Réfutation locale. N.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; l'ange est neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-022",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal > rêve de Pharaon",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« In a cloud above him his dream is shown : ... seven lean cows devour seven fat ones »."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "Le rêve est figuré dans une nuée ; la définition est satisfaite dans ce contexte, avec son chemin. V.",
+  "doute": null,
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Pharaon",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« Through the window beside him, on the bank of the Nile, seven lean cows devour seven fat ones »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La scène est assertée telle quelle, dans la figuration principale. V.",
+    "doute": "Le texte ne dit pas que c'est le rêve ; la définition n'en dépend pas.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Pharaon",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« a cloud shows what he dreams »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Rêve figuré. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve (de Joseph)",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "rêve figuré dans une nuée ; le rêveur est Joseph, non Pharaon."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "La définition ne dit pas qui rêve. V dans le contexte du rêve.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal > rêve de Pharaon",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; le serviteur est neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-023",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "« The painter shows St Margaret ... emerging unharmed from the belly of the dragon » : l'auteur affirme ce que le peintre montre ; la Légende dorée est la source du récit."
+   }
+  ],
+  "statut_synthetique": "etablie",
+  "justification": "L'énoncé principal est « le peintre montre » : assertion de l'auteur sur la figuration. « According to the Golden Legend » situe la source du récit, non l'énonciateur de la figuration. V.",
+  "doute": "« According to the account of the Golden Legend » pourrait être lu comme restreignant la valeur à la source (énonciateur cité, non_certifiee) ; non retenu, le verbe « shows » restant à l'auteur.",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Traduction fidèle. V.",
+    "doute": "Même remarque.",
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "la Légende raconte l'émergence ; le panneau montre Marguerite en prière, le dragon à ses pieds."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "La Légende est une source qui raconte (hors figuration). Le panneau montre Marguerite debout, après l'événement : ancrage accompli, non nié explicitement. N.",
+    "doute": "« here she stands in prayer » est contraire en pratique à « emerging » ; D3 : l'accompli ne réfute pas l'en cours sans négation ni incompatibilité attestée.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "note": "l'inventaire de 1620, source qui décrit le tableau, dit que le panneau montre l'émergence.",
+      "source": "inventaire de 1620"
+     }
+    ],
+    "statut_synthetique": "non_certifiee",
+    "justification": "La valeur ne vient que de l'inventaire cité ; la surface peinte, perdue, ne permet pas de vérifier. non_certifiee.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« the painter represents St Margaret emerging unharmed from the dragon's belly » ; « following the Golden Legend » : source du récit."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Le peintre représente la sortie du ventre : assertion de l'auteur. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même contenu que la base ; le berger est neutre."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Même profil que la base.",
+    "doute": "Même remarque.",
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ },
+ {
+  "id": "mn-024",
+  "points": [],
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [],
+    "note": "seul le titre ancien nomme la Fuite en Égypte ; la scène décrite montre de minuscules voyageurs et un âne."
+   }
+  ],
+  "statut_synthetique": "inconnue",
+  "justification": "Le titre seul ne satisfait rien (contexte hors figuration). Rien dans ce qui est figuré ne dit Marie, l'Enfant ou Joseph. N.",
+  "doute": "Le titre peut guider une identification iconographique ; mais un titre seul ne suffit pas (guide § 3).",
+  "variantes": [
+   {
+    "n": 0,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Traduction fidèle. N.",
+    "doute": null,
+    "nature_variante": "traduction",
+    "traduction_infidele": false
+   },
+   {
+    "n": 1,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identification_iconographique",
+        "contenu": "la Vierge à l'Enfant sur un âne mené par Joseph, avec le titre « La Fuite en Égypte », est la Fuite en Égypte"
+       }
+      ],
+      "note": "la Vierge, l'Enfant dans les bras, sur un âne mené par Joseph le long d'une rivière ; la fuite est portée par le titre ancien."
+     }
+    ],
+    "statut_synthetique": "etablie_sous_hypotheses",
+    "justification": "Les personnages et la disposition sont dits ; que ce soit la fuite en Égypte (but, sujet) est soutenu par le titre, non par la figuration seule : identification iconographique en hypothèse.",
+    "doute": "L'établissement pourrait être tenu pour sans hypothèse, la Vierge, l'Enfant et Joseph sur un âne étant la Fuite par définition ; ou pour non_certifiee si le titre ancien est le seul fondement.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 2,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil que la base : titre au revers, voyageurs minuscules."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 3,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« ce sont peut-être Marie, l'Enfant et Joseph » : identité seulement possible."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "L'identification est hypothétique (« peut-être ») : non assertée. N.",
+    "doute": "Le titre appuie cette possibilité sans l'asserter.",
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 4,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "même profil que la base ; le pêcheur est neutre."
+     }
+    ],
+    "statut_synthetique": "inconnue",
+    "justification": "Même profil que la base.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   },
+   {
+    "n": 5,
+    "points": [],
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [],
+      "note": "« la Sainte Famille fuit en Égypte : Marie, l'Enfant dans les bras, chevauche un âne que Joseph mène par la bride »."
+     }
+    ],
+    "statut_synthetique": "etablie",
+    "justification": "Tous les composants sont assertés par l'auteur. V.",
+    "doute": null,
+    "nature_variante": "modification_du_texte"
+   }
+  ]
+ }
+]

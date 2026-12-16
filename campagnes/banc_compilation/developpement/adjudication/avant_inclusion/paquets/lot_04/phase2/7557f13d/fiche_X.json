@@ -1,0 +1,78 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7557f13d",
+  "notation": "41C27(SKIMMER)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "ustensiles de cuisine: écumoire",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« ustensiles de cuisine (avec NOM) » : « écumoire » remplit la place du nom, une espèce de ces ustensiles",
+     "notation": "41C27(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ustensiles de cuisine: chaudron » : le même gabarit",
+     "notation": "41C27(CAULDRON)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« kitchen-utensils: skimmer »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une écumoire, ustensile de cuisine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "ustensiles de cuisine",
+      "sorte": "entite",
+      "type": "lex:ustensile_de_cuisine"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "écumoire",
+      "porte_sur": "e1",
+      "type": "lex:écumoire"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), ustensile_de_cuisine), type(v(e1), 'écumoire')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Le « : » est une catégorie (D9) ; notation à nom sans suffixe : pas de D8. « ustensiles de cuisine » est donné entier par les mots-clés (« ustensiles de cuisine ») et par l'anglais (« kitchen-utensils ») : un seul type (5.2)."
+}

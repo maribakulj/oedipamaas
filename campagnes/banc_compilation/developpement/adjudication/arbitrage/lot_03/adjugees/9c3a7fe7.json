@@ -1,0 +1,107 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9c3a7fe7",
+  "notation": "73E78",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son Couronnement",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « son », antécédent Marie"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« Couronnement » est un nom d'action : Φ l'écrit comme événement à patient (5.6), non comme possession (écart signalé)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73E7",
+   "mots": "(parfois en présence de quelques-unes des 'filles des Hébreux')",
+   "description": "une présence facultative du parent, non reprise"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Assomption de Marie combinée avec son Couronnement",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "MARIE",
+      "mots": "Marie",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:assomption",
+      "mots": "Assomption",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Assomption de Marie",
+      "id": "e3"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:couronnement",
+      "mots": "Couronnement",
+      "id": "e4"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "son",
+      "id": "e5"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:combiné_avec",
+      "vers": "e4",
+      "mots": "combinée avec",
+      "id": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['MARIE']), evenement(v(e2), assomption), role(v(e2), patient, v(e1)), evenement(v(e4), couronnement), role(v(e4), patient, v(e1)), relation(v(e2), 'combiné_avec', v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y. L'assomption, le couronnement et leurs rôles viennent du parent 73E7 (§ 6) ; la combinaison est la différence."
+}

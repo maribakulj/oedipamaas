@@ -1,0 +1,159 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6ac35733",
+  "notation": "11H(SIMEON)4",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(SIMEON)4 : nom entre parenthèses puis suffixe 4 ; le libellé nomme la personne"
+    },
+    {
+     "source": "parent",
+     "notation": "11H(SIMEON)",
+     "citation": "« Siméon Christophore (le Juste, le Vieillard); … » : même nom"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "notation": "11H(SIMEON)1",
+     "citation": "« … - aspects spécifiques ~ saint » : même « ~ » dans le gabarit"
+    },
+    {
+     "source": "libelle",
+     "citation": "le « : » de « attribut possible : » est hors du compte (2.1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et événements",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« non-miraculous activities and events » : la même coordination de deux noms"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les activités et événements non miraculeux de Siméon Christophore, saint, sous l'aspect du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SIMEON",
+       "SIMEON CHRISTOPHORE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Siméon Christophore"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "processus",
+      "type": {
+       "union": [
+        "lex:activité",
+        "lex:événement"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activités et événements"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:non_miraculeux",
+      "marque": "difference",
+      "mots": "non-miraculeux"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e3"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "l'enfant Jésus dans ses bras",
+     "marqueur": "attribut possible"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D9 (« ~ » : theme, sujets = terme de gauche, règle 4.3 appliquée mécaniquement), D1 (énumération). « saint » reprend X (4.9) : type de plus sur le même référent, placé dans l'aspect. Doute : « (le Juste, le Vieillard) » : deux surnoms coordonnés, sans clé ni D1 (surnoms, 2.1). « non- » : lex:non_miraculeux (4.4)."
+}

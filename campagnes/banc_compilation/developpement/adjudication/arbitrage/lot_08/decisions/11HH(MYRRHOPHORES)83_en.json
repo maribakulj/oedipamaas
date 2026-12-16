@@ -1,0 +1,110 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(MYRRHOPHORES)83",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/22e9d437.json",
+    "empreinte": "acbff93677d1b6e3b4b5ca43644255c5f68f384b1b7734202c3594e2056c3b34"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/22e9d437/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/22e9d437/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) générique : un type lex:female_saint",
+      "valeur_Y": "(l1 et l2) générique : type lex:saint et propriété lex:female",
+      "valeur_premiere": "un type lex:female_saint",
+      "decision": "un seul type composé lex:female_saint",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« apparitions de la sainte » : l'autre langue dit le générique d'un seul mot"
+        }
+      ],
+      "motif": "5.2 : un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) union lex:posthumous_deed | lex:appearance",
+      "valeur_Y": "(l1 et l2) union lex:deed | lex:appearance et propriété lex:posthumous sur l'événement",
+      "valeur_premiere": "union lex:posthumous_deed | lex:appearance",
+      "decision": "union de termes composés : lex:posthumous_deed | lex:appearance",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« posthumous deeds, appearances »"
+        }
+      ],
+      "motif": "5.2 : dans une union, chaque terme est un seul type, composé s'il a plusieurs mots ; ne décomposez pas un terme d'union en type et propriétés.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) « together » non écrit",
+      "valeur_Y": "(l1 et l2) propriété lex:together",
+      "valeur_premiere": "propriété lex:together",
+      "decision": "une propriété lex:together sur le groupe",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three (sometimes four) Maries together »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« représentées ensemble »"
+        }
+      ],
+      "motif": "5.1 : Φ dit tout ce que dit le libellé ; X omet « together ».",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "(l1 et l2) type lex:mary, sans nom",
+      "valeur_Y": "(l1 et l2) type lex:mary, sans nom",
+      "valeur_premiere": "nom, clés MYRRHOPHORES, MARIES",
+      "decision": "un référent nommé, clés MYRRHOPHORES puis MARIES",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three … Maries », sous la notation 11HH(MYRRHOPHORES)83 qui nomme le groupe"
+        }
+      ],
+      "motif": "Accord rouvert (O-9) contre la lettre du 5.3 : un groupe nommé par la notation entre parenthèses est un nom, avec la clé de la notation d'abord.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écartait l'épithète d'un ensemble (une seule lecture) ; X et Y s'accordent sur l'ambiguïté du 4.6, qu'aucun texte explicite n'exclut : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/22e9d437.json",
+  "regles_creees": []
+}

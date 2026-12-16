@@ -1,0 +1,168 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4df475d9",
+  "notation": "26C6",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "wind as a human face",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as a human face » : une apparence au singulier d'un seul vent"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« vent comme un visage humain »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "wind as a human face, blowing with rounded cheeks",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with rounded cheeks » : « with » non régi par le verbe « blowing », entre la figure (le vent personnifié) et des joues"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "un « with » de manière pourrait ne pas être un compagnon : lu ici comme relation figure-partie"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "26C",
+   "mots": "winds",
+   "description": "les vents"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un vent figuré en visage humain, qui souffle, avec des joues arrondies",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:wind",
+      "mots": "wind"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:face",
+      "mots": "face"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:human",
+      "mots": "human"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:blow",
+      "mots": "blowing"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "blowing"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:cheek",
+      "mots": "cheeks"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "propriete": "lex:rounded",
+      "mots": "rounded"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e6",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(w),wind), type(v(w),face), propriete(v(w),human), evenement(v(e),blow), role(v(e),agent,v(w)), type(v(c),cheek), propriete(v(c),rounded), relation(v(w),with,v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le vent et un visage humain distincts",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c1": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« as a human face » au singulier, avec article : l'apparence d'une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« vent comme un visage humain »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le vent est ici une personnification : je le tiens pour une figure (D3). Le « with » de « blowing with rounded cheeks » est de manière; relevé D3 au sens littéral du déclencheur, doute. Pas de distincts avec les joues (une partie, 3.6). « human face » : visage = type du même référent, human = propriété."
+}

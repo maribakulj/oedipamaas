@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "175bb6ee",
+  "notation": "71H1531",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "David, jouant de la harpe, évite la lance que Saül jette contre lui",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« jette contre lui » : deux figures, Saül (agent) et David (cible) ; « évite » : David agit sur la lance"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "David, jouant de la harpe, évite la lance que Saül lui jette",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "DAVID",
+      "mots": "David"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:jouer",
+      "mots": "jouant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "David, jouant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:harpe",
+      "mots": "harpe"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "instrument",
+      "participant": "e4",
+      "mots": "de la harpe"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:éviter",
+      "mots": "évite"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "évite"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:lance",
+      "mots": "lance"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "évite la lance"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:jeter",
+      "mots": "jette"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "SAUL",
+      "mots": "Saül"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e10",
+      "role": "agent",
+      "participant": "e11",
+      "mots": "Saül jette"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "que"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e10",
+      "role": "destinataire",
+      "participant": "e1",
+      "mots": "contre lui"
+     },
+     {
+      "id": "e15",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e11"
+      ],
+      "mots": "David"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['DAVID']), evenement(v(e2), jouer), role(v(e2), agent, v(e1)), type(v(e4), harpe), role(v(e2), instrument, v(e4)), evenement(v(e6), 'éviter'), role(v(e6), agent, v(e1)), type(v(e8), lance), role(v(e6), patient, v(e8)), evenement(v(e10), jeter), nom(v(e11), ['SAUL']), role(v(e10), agent, v(e11)), role(v(e10), patient, v(e8)), role(v(e10), destinataire, v(e1)), distincts(v(e1), v(e11))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 pour « Saül jette … contre lui » (Saül, David). « lui » = David (antécédent dans le libellé) ; « que » = la lance (même référent pour « évite » et « jette »). Tout vient du parent (jet de lance, harpe) sauf « évite » : seule différence. Rôle de David dans « jette contre lui » : destinataire, choix du guide faute de rôle « cible » ; « jouant de la harpe » : instrument."
+}

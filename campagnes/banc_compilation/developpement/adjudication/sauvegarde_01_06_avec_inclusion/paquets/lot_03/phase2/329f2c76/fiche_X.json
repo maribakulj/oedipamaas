@@ -1,0 +1,48 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "329f2c76",
+  "notation": "46E61",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la télégraphie, au sens du morse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:télégraphie",
+      "mots": "télégraphie",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:morse",
+      "mots": "morse",
+      "id": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), 'télégraphie'), propriete(v(e1), morse)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « (morse) » est un nom commun entre parenthèses sans « or » : synonyme (union) ou sens marqué (5.2) ; l'anglais « (morse) telegraph » en fait un qualificatif : écrit en propriété, non en union : doute. Le parent (moyens de télécommunication) ne dit pas la télégraphie."
+}

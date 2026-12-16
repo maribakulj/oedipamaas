@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71F215",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/f823d66f.json",
+  "empreinte": "bf931a02bb4537cc397928e041b1ca6029a5fdf7ebaa76dbc622d8596882c458"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/f823d66f/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/f823d66f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "rôle patient des Madianites",
+   "valeur_Y": "relation lex:contre",
+   "valeur_premiere": "« avant l'attaque… » en source_texte",
+   "decision": "rôle patient",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« l'attaque contre les Madianites »"
+    }
+   ],
+   "motif": "R-14 : l'adversaire d'une action (« contre X ») est un participant, rôle patient, non une relation.",
+   "regles": [
+    "R-14"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait « avant l'attaque contre les Madianites » en source_texte ; X et Y s'accordent sur deux événements reliés par lex:avant, accord non rouvert."
+ },
+ "fiche_adjugee": "adjugees/f823d66f.json",
+ "regles_creees": []
+}

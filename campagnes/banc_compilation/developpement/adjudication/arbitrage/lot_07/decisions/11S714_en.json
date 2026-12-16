@@ -1,0 +1,87 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11S714",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/6df6ea08.json",
+    "empreinte": "70a55d75384ccf0e5f18e318d36fba360c747fd9016a584d44f1d3672a5ac446"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/6df6ea08/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/6df6ea08/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« gifts » sorte concept",
+      "valeur_Y": "« gifts » sorte entite",
+      "valeur_premiere": "concept",
+      "decision": "concept (point de sorte, « gifts »)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ one of the seven gifts of the body » : les dons et le corps sont dans l'aspect du « ~ »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 (et 5.13 : « concept pour ce qui n'est pas figuré (l'aspect d'un thème) ») : un référent de l'aspect d'un « ~ » est concept.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« body » sorte concept",
+      "valeur_Y": "« body » sorte individu",
+      "valeur_premiere": "concept",
+      "decision": "concept (point de sorte, « body »)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ one of the seven gifts of the body » : les dons et le corps sont dans l'aspect du « ~ »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 et 5.13 : l'aspect d'un « ~ » est concept.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "pas de relation pour « one of »",
+      "valeur_Y": "relation lex:one_of de la liberté vers les dons, dans l'aspect",
+      "valeur_premiere": "pas de relation, comme X",
+      "decision": "Φ de X (même lecture)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ one of the seven gifts of the body » : les dons et le corps sont dans l'aspect du « ~ »"
+        }
+      ],
+      "motif": "Le theme lie déjà la liberté aux dons du corps ; la relation one_of de Y ne vaut que dans l'aspect, qui n'est pas exigé comme figuré (4.3). Les deux Φ disent la même chose (§ 4.2) ; je retiens l'écriture la plus simple, celle de X.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première lisait « freedom, 'Libertas' » comme des appositions (nom LIBERTAS, type freedom, R-15) ; X et Y s'accordent sur un D1 d'énumération et une union, accord non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/6df6ea08.json",
+  "regles_creees": []
+}

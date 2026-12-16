@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Y2(Eccles. 12:11)",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/3899a4f3.json",
+    "empreinte": "7485c07142cdf313ddac376fbc75b0b734ddbbb546398db5a3e2d19f150ccde4"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/3899a4f3/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/3899a4f3/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« the Preacher » : type lex:preacher",
+      "valeur_Y": "« the Preacher » : nom PREACHER",
+      "valeur_premiere": "type lex:preacher (et la citation en source_texte)",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« God whipping the Preacher » : « Preacher » est un nom commun écrit avec une majuscule"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« le Prêcheur » : le même nom commun"
+        }
+      ],
+      "motif": "5.3 : « Un nom commun à majuscule (« the Seven Deadly Sins », « the Archangels ») est un type. » « Preacher » / « Prêcheur » est un nom commun ; la règle des groupes (majuscule dans les deux langues) ne vaut que pour un groupe de figures. Le reste des deux Φ est identique (mots mis à part).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait la citation par un source_texte (L2) ; X et Y s'accordent sur un référent concept, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/3899a4f3.json",
+  "regles_creees": []
+}

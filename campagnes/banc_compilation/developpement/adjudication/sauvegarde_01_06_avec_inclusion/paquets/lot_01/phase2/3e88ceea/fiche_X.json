@@ -1,0 +1,81 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3e88ceea",
+  "notation": "71I232",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71I23",
+   "mots": "Salomon et Joab : la mort de Joab",
+   "description": "l'épisode de Salomon et Joab, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Salomon ordonne l'exécution de Joab (contenu de l'ordre non figuré)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "SALOMON"
+      ],
+      "mots": "Salomon"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:ordonner",
+      "mots": "ordonne"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Salomon ordonne"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:abattre_joab",
+      "mots": "abattre Joab"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "d'abattre Joab"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SALOMON']), evenement(v(ev2), ordonner), role(v(ev2), agent, v(x1)), type(v(x4), abattre_joab), role(v(ev2), theme, v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « ordonne d'abattre Joab » est une parole rapportée (5.6) ; Joab n'est pas participant de « ordonner », son nom reste dans le contenu, concept non figuré. Une lecture où Joab est figuré (patient d'« abattre ») est écartée par l'analogie avec Gamaliel, non par une source de la feuille : doute. Salomon est dans le parent."
+}

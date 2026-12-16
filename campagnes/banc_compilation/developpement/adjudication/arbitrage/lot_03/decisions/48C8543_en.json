@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48C8543",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/85464687.json",
+  "empreinte": "6a5438b38504c4167369f9822d14afb2d65f5f406f34e3cfd0d1b9113b596103"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/85464687/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/85464687/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e1 concept",
+   "valeur_Y": "point de sorte : e1 entite",
+   "valeur_premiere": "e1 individu (type lex:commedia_dell_arte)",
+   "decision": "e1 individu (point de sorte)",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'commedia dell'arte' » : un nom au singulier, ni pluriel, ni nom collectif, ni groupe de figures"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier ; entite pour un pluriel, un nom collectif ou un groupe nommé ; concept pour ce qui n'est pas figuré. Rien dans le libellé ne marque un contenu non figuré (ni aspect d'un thème, ni parole, ni cause). [règles : A3-4]",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente ; q_ref illisible (apostrophe de DELL'ARTE non échappée)",
+   "valeur_Y": "representable_equivalente ; q_ref lisible",
+   "valeur_premiere": "representable_equivalente",
+   "decision": "representable_equivalente, q_ref de Y",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'commedia dell'arte' » : l'apostrophe intérieure doit s'échapper dans la clé"
+    }
+   ],
+   "motif": "Même classe et même requête ; la requête de X n'est pas un terme lisible (7.1 : une clé entre apostrophes).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait un type (lex:commedia_dell_arte) ; X et Y s'accordent sur un nom, que le 5.3 donne pour un nom propre de type iconographique entre guillemets : accord retenu."
+ },
+ "fiche_adjugee": "adjugees/85464687.json",
+ "regles_creees": []
+}

@@ -1,0 +1,106 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6202f0ee",
+  "notation": "31AA2363",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "couché sur un flanc, étendu",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux états coordonnés prédiqués d'une même figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« lying on one side, stretched out » : la même coordination"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« figure couchée - AA - figure féminine » : une seule figure, une posture",
+     "notation": "31AA236"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure féminine couchée sur un flanc, étendue",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "mots": "figure",
+      "id": "e1"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin",
+      "mots": "féminine",
+      "id": "e2"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "mots": "couché",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "mots": "flanc",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e4",
+      "mots": "sur",
+      "id": "e5"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "mots": "étendu",
+      "id": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), figure), propriete(v(e1), 'féminin'), propriete(v(e1), 'couché'), type(v(e4), flanc), relation(v(e1), sur, v(e4)), propriete(v(e1), 'étendu')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y. R-9 exclut l'énumération : une seule lecture (épithètes d'une même figure)."
+}

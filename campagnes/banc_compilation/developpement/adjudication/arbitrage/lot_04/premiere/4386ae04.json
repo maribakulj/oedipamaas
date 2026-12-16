@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4386ae04",
+    "notation": "46C5131",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "46C513",
+      "mots": "en route, voyageur en cours de route",
+      "description": "un voyageur en route, que le libellé ne dit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "quelqu'un demande son chemin (le chemin, objet de la demande, n'est pas forcément figuré)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:demander",
+            "marque": "difference",
+            "mots": "demander"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:chemin",
+            "marque": "difference",
+            "mots": "chemin"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "theme",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "demander le chemin"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(d), demander), type(v(c), chemin), role(v(d), theme, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : aucune figure n'est nommée. « demander » est un verbe de parole : son objet est un contenu, référent concept, rôle theme (5.6, R-13), plutôt qu'un patient (R-7). Le voyageur du parent n'est pas dit : il n'est pas écrit ; il va au contexte. Rien du parent ni de toutes les sœurs : différence."
+}

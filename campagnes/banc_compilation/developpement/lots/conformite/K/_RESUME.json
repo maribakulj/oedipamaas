@@ -1,0 +1,42 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/K/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 12,
+    "non_conforme": 1,
+    "indetermine": 2,
+    "sans_objet": 85
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 13,
+    "non_conforme": 1,
+    "indetermine": 2
+  },
+  "non_conformes": [
+    {
+      "id": "6d1b78a5",
+      "notation": "92N1",
+      "langue": "en",
+      "constructions": [
+        "c1@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "83de8c34",
+      "notation": "45C8",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e2 dont les mots « la religion et au bien-être physique » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "e4b31cf7",
+      "notation": "47F",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « avant et après la production » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    }
+  ]
+}

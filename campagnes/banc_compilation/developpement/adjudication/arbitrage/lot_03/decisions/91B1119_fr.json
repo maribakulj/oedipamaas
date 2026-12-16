@@ -1,0 +1,96 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "91B1119",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/b83f2972.json",
+  "empreinte": "930f885a641e6184e2bee488c2f877bf5e0c77707277f0a801f36c635519369e"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/b83f2972/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/b83f2972/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 seul ; « etc. » non relevé",
+   "valeur_Y": "c1 et c2 D13 « etc. » (autre)",
+   "valeur_premiere": "c1 et c2 D13 « etc. » (autre)",
+   "decision": "D13 sur « etc. »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« progéniture, compagnon(s), suite etc. »"
+    }
+   ],
+   "motif": "« etc. » clôt une liste ouverte, comme « and others », que le 3.1 relève en D1 plus D13. Règle A3-2. [règles : A3-2]",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "union des trois termes, sans lien avec Saturne",
+   "valeur_Y": "union, et theme (Saturne ; union)",
+   "valeur_premiere": "union reliée à Saturne (lex:de, distincts) ; « etc. » en élément autre, en disjonction",
+   "decision": "lecture première",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« les amours de Saturne »",
+     "notation": "91B1112"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« souffrance, mésaventures de Saturne »",
+     "notation": "91B1116"
+    },
+    {
+     "source": "libelle",
+     "citation": "« etc. » : la liste est ouverte"
+    }
+   ],
+   "motif": "4.9 : après le tiret, l'aspect se lit avec X pour participant ; les sœurs qui l'écrivent en toutes lettres le rattachent à Saturne par « de ». Le theme est réservé aux mots de rubrique, dont « progéniture » n'est pas. « etc. » ajoute un élément autre. [règles : A3-2, A3-3]",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "non_representable",
+   "valeur_premiere": "representable_seulement_plus_forte",
+   "decision": "representable_seulement_plus_forte",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« etc. »"
+    }
+   ],
+   "motif": "Conséquence du point l1.phi : sans theme, pas de règle fixe ; l'élément autre n'a pas d'expression, et Q (un des termes nommés, relié à Saturne) implique Φ. [règles : A3-2]",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/b83f2972.json",
+ "regles_creees": []
+}

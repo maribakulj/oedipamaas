@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ddcdde56",
+  "notation": "73A2354",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Anna's pregnancy",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : génitif saxon, déclencheur D4"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« pregnancy » est un nom d'état : une lecture événement + porteur (L5) est possible (5.6)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la grossesse d'Anna (une chose qui est à Anna)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ANNA",
+      "mots": "Anna"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:pregnancy",
+      "mots": "pregnancy"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1",
+      "mots": "'s"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "'s"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ANNA']), type(v(x2), pregnancy), relation(v(x2), '\\'s', v(x)), distincts(v(x), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : D4 par « 's » (liste fermée, sans l'exception du nom d'action qui ne vise que « of ») ; mais « pregnancy » est un état, qui pourrait s'écrire événement + porteur d'Anna. Je garde la possession, par le déclencheur littéral. Anna vient du parent : non distinctive."
+}

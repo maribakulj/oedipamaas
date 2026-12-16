@@ -1,0 +1,57 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92L71",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/69988e27.json",
+  "empreinte": "6495f3db66a4da7529121679ed5df336c4a50e01bd17fa56b7455ffd4a9eb64c"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/69988e27/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/69988e27/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« (en général) »",
+   "valeur_Y": "« centaures (en général) »",
+   "valeur_premiere": "« (en général) »",
+   "decision": "« (en général) »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« centaures (en général) » : une marque entre parenthèses"
+    }
+   ],
+   "motif": "Le 2.2 donne pour étendue d'une marque D10 ou D11 entre parenthèses la marque seule, avec l'exemple même « (in general) » ; le nom qui la précède n'en fait pas partie.",
+   "regles": []
+  },
+  {
+   "point": "l2.phi",
+   "valeur_X": "résidu : les centaures, sauf « 92L72 : centaures qui peuvent être identifiés »",
+   "valeur_Y": "résidu : les centaures, sauf « 92L72 (centaures qui peuvent être identifiés) »",
+   "valeur_premiere": "comme X et Y",
+   "decision": "même lecture, écriture de X",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux lectures l2 ont le même Φ : seule la rédaction du « sauf » diffère, et toutes deux nomment la sœur par sa notation (4.5).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/69988e27.json",
+ "regles_creees": []
+}

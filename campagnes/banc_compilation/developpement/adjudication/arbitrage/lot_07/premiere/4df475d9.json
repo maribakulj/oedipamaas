@@ -1,0 +1,150 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4df475d9",
+    "notation": "26C6",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "wind as a human face",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« as » suivi d'un nom au singulier : l'apparence du vent"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« vent comme un visage humain »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le vent figuré en visage humain, qui souffle avec des joues arrondies",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:wind",
+            "marque": "non_distinctif",
+            "mots": "wind"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:face",
+            "marque": "difference",
+            "mots": "face"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:human",
+            "marque": "difference",
+            "mots": "human"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:blow",
+            "marque": "difference",
+            "mots": "blowing"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "blowing"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:cheek",
+            "marque": "difference",
+            "mots": "cheeks"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:rounded",
+            "marque": "difference",
+            "mots": "rounded"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "instrument",
+            "participant": "e6",
+            "marque": "difference",
+            "mots": "with"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(w), wind), type(v(w), face), propriete(v(w), human), evenement(v(e), blow), role(v(e), agent, v(w)), type(v(c), cheek), propriete(v(c), rounded), role(v(e), instrument, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le vent, et un visage humain distinct de lui",
+      "point_structurel": "rattachement",
+      "choix": {
+        "c1": {
+          "fonction": "role_apparence",
+          "precision": "autre_entite"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« as a human face » au singulier, puis « blowing » : le visage est le vent lui-même qui souffle"
+        }
+      ]
+    },
+    {
+      "id": "x2",
+      "paraphrase": "un visage accompagné de joues (« with » de D3, relation de la figure vers les joues)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« with rounded cheeks » suit « blowing » dans le même groupe participial : le « with » est régi par le verbe, il dit la manière de souffler"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« with » est régi par « blowing » : pas de D3, les joues sont l'instrument du souffle (choix entre instrument et manière que le guide ne règle pas). Les joues ne sont rattachées au visage par aucune possession dite (5.8). Le vent vient du parent : non distinctif ; l'apparence et le souffle distinguent."
+}

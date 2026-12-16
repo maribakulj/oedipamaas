@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a0e4fe16",
+  "notation": "47C5",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "smoothing, polishing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lisser, polir » : deux termes aussi ; aucun mot-clé (3.2)"
+    },
+    {
+     "source": "enfants",
+     "citation": "47C51 « smoothing, flattening » et 47C55 « sharpening, grinding » : des groupes de verbes voisins",
+     "notation": "47C51"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des processus industriels de lissage ou de polissage",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:smoothing",
+        "lex:polishing"
+       ]
+      },
+      "mots": "smoothing, polishing"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:process",
+      "mots": "processes"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:industrial",
+      "mots": "industrial"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e1), smoothing), evenement(v(e1), polishing)]), propriete(v(e1), process), propriete(v(e1), industrial)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« etc. » : liste ouverte, non relevé (pas dans la liste des déclencheurs ; le D13 « and others » du 3.1 n'est pas décrit pour « etc. »). « (industrial processes) » : glose entre parenthèses, écrite en propriétés de l'événement. Les verbes sont des noms d'action nus : union de prédicats d'un même événement."
+}

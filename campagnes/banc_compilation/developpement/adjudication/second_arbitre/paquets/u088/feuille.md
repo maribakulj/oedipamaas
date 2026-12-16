@@ -1,0 +1,23 @@
+### 741b354b — 71N1342 (fr)
+
+- **Libellé (fr)** : à son retour la Shounamite va avec son fils auprès du roi d'Israël, qu'elle trouve en conversation avec Élisée, et demande la restitution de sa maison et de sa terre; la requête est accordée
+- **Libellé (en)** : when the Shunammite woman returns later, she goes with her son to the king of Israel, whom she finds talking with Elisha's servant, and asks him for her house and land to be restored to her; the request is granted
+- **Parent(s)** :
+  - 71N134 — en : the Shunammite woman and the famine ; fr : la Shounamite et la famine
+- **Sœurs** :
+  - 71N1341 — en : Elisha advises the Shunammite woman to leave the country ; fr : Élisée conseille à la Shounamite de quitter le pays
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - asking
+  - king
+  - restoring
+  - returning
+  - servant
+- **Mots-clés (fr)** :
+  - demander
+  - restitution
+  - retourner
+  - roi
+  - rétablissement
+  - serviteur
+- **Notes** : non disponibles dans la base

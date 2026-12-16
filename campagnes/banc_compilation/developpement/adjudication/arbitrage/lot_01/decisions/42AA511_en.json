@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "42AA511",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/16cf738b.json",
+  "empreinte": "4742f0c61f6cd9264089c875cc2a42454c0ad16d069b0a4c7325a12d5f588972"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/16cf738b/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/16cf738b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e2 : union (lex:learning_to_walk, lex:first_step)",
+   "valeur_Y": "e1 : union (lex:learn_to_walk, lex:first_step)",
+   "valeur_premiere": "union (lex:learn_to_walk, lex:first_step)",
+   "decision": "même lecture ; le lemme est lex:learn_to_walk",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Seul écart : le lemme du gérondif. « learning » est une forme du verbe « learn » (l'autre langue dit « apprendre à marcher ») : le 5.2 met les verbes à l'infinitif (R-16), comme « standing » donne lex:stand.",
+   "regles": [
+    "R-16"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première mettait en contexte le petit enfant du parent 42AA51, que les deux fiches ne mettent pas ; le libellé ne le redit pas (« girl » seul), mais ce point n'est pas en désaccord entre elles."
+ },
+ "fiche_adjugee": "adjugees/16cf738b.json",
+ "regles_creees": [
+  "R-16"
+ ]
+}

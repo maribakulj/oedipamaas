@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fdea0909",
+  "notation": "71B23",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "story of Mahalaleel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (Mahalaleel), tête « story » qui n'est pas un nom d'action : D4 ; le préfixe sans parenthèses n'est pas le gabarit « (story of) » du 4.9"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« story of Enos », « story of Jared » : le même gabarit",
+     "notation": "71B21"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71B2",
+   "mots": "the descendants of Seth (Genesis 4:26, 5:9-32)",
+   "description": "les descendants de Seth, dans la Genèse ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'histoire de Mahalaleel",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "story",
+      "sorte": "individu",
+      "type": "lex:story"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "Mahalaleel",
+      "sorte": "individu",
+      "nom": "MAHALALEEL"
+     },
+     {
+      "nature": "relation",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e2"
+     },
+     {
+      "nature": "distincts",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "story of Mahalaleel",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), story), nom(v(x2), ['MAHALALEEL']), relation(v(x1), of, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : « story of X » sans parenthèses relève du D4 (« of » + figure) alors que « (story of) » entre parenthèses n'est pas une construction (4.9) ; le guide ne dit pas lequel s'applique, ni si « story » est un mot de rubrique (theme). J'ai pris le D4 lexical. Contexte « descendants of Seth » dans le parent."
+}

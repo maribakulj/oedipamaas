@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "aa069bb4",
+  "notation": "98B(ALEXANDER THE GREAT)5341",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Alexander receiving the keys of Babylon",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(ALEXANDER THE GREAT)5341 : nom entre parenthèses puis suffixe 5341"
+    },
+    {
+     "source": "parent",
+     "citation": "« Alexander's triumphal entry into Babylon » : le nom (Alexander) est répété",
+     "notation": "98B(ALEXANDER THE GREAT)534"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alexandre reçoit les clés de Babylone",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "ALEXANDER THE GREAT",
+       "ALEXANDER"
+      ],
+      "mots": "Alexander"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:receive",
+      "mots": "receiving"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Alexander receiving"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:key",
+      "mots": "keys"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "the keys"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "BABYLON",
+      "mots": "Babylon"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e6",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ALEXANDER THE GREAT', 'ALEXANDER']), evenement(v(e1), receive), role(v(e1), agent, v(x)), type(v(x2), key), role(v(e1), theme, v(x2)), nom(v(x3), ['BABYLON']), relation(v(x2), of, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Une figure (Alexandre) et un objet : pas de D2. « of Babylon » : un lieu, relation sans D4. Rôle d'Alexandre dans « receiving » : agent (comme David dans 71H5322 ; le guide n'a pas de rôle du receveur, choix non réglé). Clés : celle de la notation, puis la forme du libellé."
+}

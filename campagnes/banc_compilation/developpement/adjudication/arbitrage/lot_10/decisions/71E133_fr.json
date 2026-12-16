@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E133",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/0c4e699b.json",
+  "empreinte": "f6477bdd52387d275ec05664255d9b014d30d29b0940a4f8d7cc23212ef61a59"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/0c4e699b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/0c4e699b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« par un sacrifice » : un événement lex:sacrifice, rôle instrument de « confirmer »",
+   "valeur_Y": "un référent sacrifice, rôle agent de « confirmer » (complément d'agent du passif)",
+   "valeur_premiere": "un événement, rôle instrument",
+   "decision": "un événement lex:sacrifice, rôle instrument",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« … confirmed with a sacrifice » : le moyen"
+    }
+   ],
+   "motif": "« sacrifice » est un nom d'action : un événement (5.6), non un référent. « par » après le passif peut dire l'agent ou le moyen ; l'autre langue dit « with a sacrifice », un « with » régi par le verbe, qui introduit le moyen : rôle instrument (R-36). Le sacrifice n'est pas une figure qui agit.",
+   "regles": [
+    "R-36"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/0c4e699b.json",
+ "regles_creees": []
+}

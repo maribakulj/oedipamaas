@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ccf00a04",
+  "notation": "25G21(ORANGE)",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "fruits: orange",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« fruits (with NAME) » : « orange » remplit la place du nom",
+     "notation": "25G21(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« fruits: apple » : le même gabarit",
+     "notation": "25G21(APPLE)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une orange, un fruit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:fruit",
+      "marque": "non_distinctif",
+      "mots": "fruits"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:orange",
+      "marque": "difference",
+      "mots": "orange"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), fruit), type(v(x), orange)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9, catégorie : l'espèce est un type de plus sur le même référent (4.3, 5.13), dont le référent porte le premier type dans l'ordre du libellé. Sorte par l'espèce au singulier (R-4). La catégorie est dans le parent et toutes les sœurs : non distinctive. Le sens de « orange » reste ouvert (lex:)."
+}

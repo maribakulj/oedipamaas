@@ -1,0 +1,11 @@
+{
+  "id": "9663ca51",
+  "notation": "98B(HYPERIDES)68",
+  "langue": "fr",
+  "annotateur": "exemple",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/98B(HYPERIDES)68_fr.json"
+}

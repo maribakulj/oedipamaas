@@ -1,0 +1,33 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 16,
+    "non_conforme": 0,
+    "indetermine": 2,
+    "sans_objet": 82
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 18,
+    "indetermine": 2,
+    "sans_objet": 1
+  },
+  "non_conformes": [],
+  "indetermines": [
+    {
+      "id": "0e0d2552",
+      "notation": "11P110",
+      "langue": "en",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e2 dont les mots « Church (or Religion) » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "940705a5",
+      "notation": "71P34",
+      "langue": "fr",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e1 dont les mots « châtiment et la libération » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

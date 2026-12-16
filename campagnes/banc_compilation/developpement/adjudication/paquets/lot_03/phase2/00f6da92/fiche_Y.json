@@ -1,0 +1,221 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "00f6da92",
+  "notation": "98B(ALEXANDER THE GREAT)514",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Alexandre cède son siège auprès du feu à un de ses soldats",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ALEXANDER THE GREAT)514 : nom entre parenthèses + suffixe 514 ; le libellé nomme « Alexandre »"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités non agressives ~ … » de 98B(ALEXANDER THE GREAT)51 : même personne",
+     "notation": "98B(ALEXANDER THE GREAT)51"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Alexandre cède son siège auprès du feu à un de ses soldats",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « cède » : deux figures, Alexandre (agent) et un soldat (destinataire)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son siège",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « son », antécédent « Alexandre »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses soldats",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « ses », antécédent « Alexandre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(ALEXANDER THE GREAT)51",
+   "mots": "activités non agressives ~ une ou plusieurs personnes masculines",
+   "description": "la rubrique des relations non agressives entre personnes masculines"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alexandre cède son siège, près du feu, à l'un de ses soldats",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "ALEXANDER THE GREAT",
+       "ALEXANDRE"
+      ],
+      "mots": "Alexandre"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:céder",
+      "mots": "cède"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Alexandre cède"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:siège",
+      "mots": "siège"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e1",
+      "mots": "son"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "cède son siège"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:feu",
+      "mots": "feu"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:auprès_de",
+      "vers": "e7",
+      "mots": "auprès du"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:soldat",
+      "mots": "soldats"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:de",
+      "vers": "e1",
+      "mots": "ses"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e9",
+      "mots": "à un de ses soldats"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e9"
+      ],
+      "mots": "à un de ses soldats"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "son"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ALEXANDER THE GREAT', 'ALEXANDRE']), evenement(v(e2), 'céder'), role(v(e2), agent, v(e1)), type(v(e4), 'siège'), relation(v(e4), de, v(e1)), role(v(e2), patient, v(e4)), type(v(e7), feu), relation(v(e4), 'auprès_de', v(e7)), type(v(e9), soldat), relation(v(e9), de, v(e1)), role(v(e2), destinataire, v(e9)), distincts(v(e1), v(e9)), distincts(v(e1), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« un de ses soldats » : « un » partitif, non un numéral (4.6) : un soldat. « auprès du feu » : cadre de lieu, relation du siège vers le feu. « siège » patient de « céder » (objet transitif, 5.6). Seul le nom d'Alexandre vient du parent."
+}

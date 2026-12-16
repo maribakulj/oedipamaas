@@ -1,0 +1,2 @@
+9afdf9ccc45c670e575445742c82f8de6cba4561720b1e8a9ddc10839c77ad2d  ./C/fiches.json
+a2b27d646b6d3df19619736ae816c2f4da8bdc05ff6887378b86a3a0e603e1ad  ./D/fiches.json

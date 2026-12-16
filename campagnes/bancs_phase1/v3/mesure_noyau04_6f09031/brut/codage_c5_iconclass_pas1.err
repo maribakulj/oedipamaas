@@ -1,0 +1,5 @@
+Warning: /home/user/oedipamaas-n04-wt/outils/vertical/coder.pl:149:
+Warning:    Clauses of interrompu/1 are not together in the source-file
+Warning:    Earlier definition at /home/user/oedipamaas-n04-wt/outils/vertical/coder.pl:135
+Warning:    Current predicate: retablir_budget/1
+Warning:    Use :- discontiguous interrompu/1. to suppress this message

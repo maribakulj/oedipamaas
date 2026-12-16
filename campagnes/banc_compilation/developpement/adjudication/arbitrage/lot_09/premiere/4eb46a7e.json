@@ -1,0 +1,108 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4eb46a7e",
+  "notation": "48C8548",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres genres de la littérature théâtrale",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » modifie le groupe nominal entier"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« drame religieux », « tragédie », « comédie »… : les genres que la notation ne couvre pas",
+     "notation": "48C8541"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des genres de la littérature théâtrale autres que ceux des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:genre",
+      "marque": "non_distinctif",
+      "mots": "genres"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:littérature",
+      "marque": "non_distinctif",
+      "mots": "littérature"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:théâtral",
+      "marque": "non_distinctif",
+      "mots": "théâtrale"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e5",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les genres des sœurs : 48C8541 à 48C8547 (drame religieux, drame de rhétoricien, commedia dell'arte, pantomime, tragédie, comédie, pièce satirique)",
+      "marque": "difference",
+      "mots": "autres"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L4",
+      "description": "« autres » : ce que ne couvrent pas les sœurs"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D11 seul. « genres » n'est pas un mot de genre du 4.1 (il ne dit pas ce qu'est l'œuvre) : pas de D7. « de la littérature » : de + chose, une relation, pas de construction (3.7). Tout vient du parent « genres de littérature théâtrale », sauf le résidu."
+}

@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0eba78b9",
+  "notation": "83(OVID, Metamorphoses III:402-436)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "sees himself and falls in love",
+   "description": "coordination de deux verbes d'un même sujet : deux événements conjoints, tous deux exigés (ni énumération ni coprésence)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux verbes coordonnés par « and », même sujet"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le livre III des Métamorphoses, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Narcisse se voit et tombe amoureux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Narcissus",
+      "sorte": "individu",
+      "nom": "NARCISSUS"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "sees",
+      "predicat": "lex:see"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Narcissus sees",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "himself",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "falls in love",
+      "predicat": "lex:fall_in_love"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "falls in love",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['NARCISSUS']), evenement(v(e1), see), role(v(e1), agent, v(x1)), role(v(e1), patient, v(x1)), evenement(v(e2), fall_in_love), role(v(e2), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : « himself » est le même référent (réfléchi). « and » coordonne deux verbes dont les événements sont tous deux exigés : D1 de fonction autre, à signaler pour une révision. Rôles : « sees » agent (l'expérient manque au langage), « falls in love » patient (le sujet subit le changement, 5.6)."
+}

@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73B3",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/ddb3a703.json",
+    "empreinte": "4ba85e0753e706fc226e82c0c02f95cda51baed25ac34d04a87439b1ca250b8a"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/ddb3a703/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/ddb3a703/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune (le temple situe la circoncision)",
+      "valeur_Y": "intrinseque (le prêtre ou la circoncision dans le temple)",
+      "valeur_premiere": "aucune (le temple situe la circoncision)",
+      "decision": "intrinseque : les deux rattachements sont gardés",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« presentation of the Christ-child in the temple » : un indice que le temple situe la scène, qui n'exclut pas l'autre lecture",
+          "notation": "73B4"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« priest », « temple » : compatibles avec les deux rattachements"
+        }
+      ],
+      "motif": "Rattachement de « in the temple » (8.1). Aucune des sept sources n'exclut « the priest in the temple » ni la scène dans le temple ; l'enfant 73B31 (« by Mary ») n'a pas de prêtre et ne tranche pas : il contredit les deux lectures (conflit de la feuille, signalé).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "nom CHRIST-CHILD",
+      "valeur_Y": "type lex:christ_child",
+      "valeur_premiere": "nom CHRIST et type lex:child",
+      "decision": "nom CHRIST et type lex:child sur un référent",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« l'enfant Jésus » : un nom commun et un nom propre"
+        },
+        {
+          "source": "parent",
+          "citation": "« birth and youth of Christ » : la figure est le Christ",
+          "notation": "73B"
+        }
+      ],
+      "motif": "« Christ-child » nomme le Christ et dit qu'il est enfant : un référent avec son nom et un type de plus (5.3, 5.13). X fait de « child » une partie de la clé ; Y fait du nom un type composé, que l'autre langue ne donne pas d'un seul mot (5.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne gardait qu'une lecture (la scène dans le temple) ; aucune source n'exclut le rattachement au prêtre. Le type child est marqué non distinctif, comme le Christ-enfant dans les deux fiches (le parent dit la naissance et la jeunesse du Christ) ; la lecture première le marquait différence."
+  },
+  "fiche_adjugee": "adjugees/ddb3a703.json",
+  "regles_creees": []
+}

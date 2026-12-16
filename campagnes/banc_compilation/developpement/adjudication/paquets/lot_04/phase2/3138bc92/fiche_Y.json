@@ -1,0 +1,142 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3138bc92",
+  "notation": "71C11822",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abraham chasse les oiseaux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe dont les participants sont Abraham et des animaux (« oiseaux »), deux figures"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« s'abattent sur les carcasses » : un seul participant figure (les oiseaux), les carcasses sont des objets"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C1182",
+   "mots": "God's promise to Abraham is guaranteed by a sacrifice",
+   "description": "la promesse de Dieu et le sacrifice ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abraham chasse les oiseaux, qui s'abattent sur les carcasses",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABRAHAM",
+      "marque": "non_distinctif",
+      "mots": "Abraham"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:oiseau",
+      "marque": "difference",
+      "mots": "oiseaux"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:chasser",
+      "marque": "difference",
+      "mots": "chasse"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Abraham chasse"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "les oiseaux"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "chasse"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:s_abattre",
+      "marque": "difference",
+      "mots": "s'abattent"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "oiseaux qui s'abattent"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:carcasse",
+      "marque": "difference",
+      "mots": "carcasses"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "lieu",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "sur les carcasses"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ABRAHAM']), type(v(e2), oiseau), evenement(v(e3), chasser), role(v(e3), agent, v(e1)), role(v(e3), patient, v(e2)), distincts(v(e1), v(e2)), evenement(v(e7), s_abattre), role(v(e7), agent, v(e2)), type(v(e9), carcasse), role(v(e7), lieu, v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 sur « chasse » (Abraham et des oiseaux, animaux). La relative est un second événement : une figure, les carcasses en rôle lieu (un objet). Abraham est dans le parent et dans toutes les sœurs : non distinctif."
+}

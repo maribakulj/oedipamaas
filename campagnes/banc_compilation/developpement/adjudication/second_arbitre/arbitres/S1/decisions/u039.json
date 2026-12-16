@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "33CC333",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u039.json",
+    "empreinte": "4f70205fd027a086d06083249404ad03ab443def4e62b45f6928c343f7dbf8a6"
+  },
+  "fiches": {
+    "X": "paquets/u039/fiche_X.json",
+    "Y": "paquets/u039/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre richesse et jeunesse",
+      "valeur_Y": "pas de distincts",
+      "valeur_premiere": "pas de distincts",
+      "decision": "distincts entre richesse et jeunesse",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« choix entre richesse et jeunesse » : un choix entre deux termes en exige deux"
+        }
+      ],
+      "motif": "Sans distincts, un seul référent typé richesse et jeunesse satisferait Φ ; rien n'est distinct par défaut (3.3, 5.8). Quel référent un mot désigne est un point de rattachement (8.1) : « entre … et … » l'exclut, le libellé est la source. Ma lecture première omettait distincts.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première omettait distincts entre richesse et jeunesse ; « entre … et … » exclut un référent unique."
+  },
+  "fiche_adjugee": "adjugees/u039.json",
+  "regles_creees": []
+}

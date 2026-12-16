@@ -1,0 +1,77 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "42A312",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/c492e7dd.json",
+    "empreinte": "f89745dbf6deeea255322ed014fa9924dcf77db3e726865d272bd1a522be4bda"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/c492e7dd/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/c492e7dd/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« wet-nurse » (fr « nourrice ») : une femme qui allaite l'enfant d'une autre ; la seule sœur implique l'enfant allaité",
+          "notation": "42A311"
+        },
+        {
+          "source": "parent",
+          "citation": "« nursing, suckling » (fr « allaiter ») : l'allaitement d'un nourrisson",
+          "notation": "42A31"
+        }
+      ],
+      "motif": "§ 6 : un élément est non distinctif si toutes les sœurs (ici une seule) le contiennent ou l'impliquent. « wet-nurse » implique l'enfant qu'elle allaite, et le parent l'allaitement d'un nourrisson : l'enfant et son rôle de patient ne distinguent pas ; l'animal, son rôle et la distinction distinguent (Y).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« wet-nurse » (fr « nourrice ») : une femme qui allaite l'enfant d'une autre ; la seule sœur implique l'enfant allaité",
+          "notation": "42A311"
+        },
+        {
+          "source": "parent",
+          "citation": "« nursing, suckling » (fr « allaiter ») : l'allaitement d'un nourrisson",
+          "notation": "42A31"
+        }
+      ],
+      "motif": "§ 6 : un élément est non distinctif si toutes les sœurs (ici une seule) le contiennent ou l'impliquent. « wet-nurse » implique l'enfant qu'elle allaite, et le parent l'allaitement d'un nourrisson : l'enfant et son rôle de patient ne distinguent pas ; l'animal, son rôle et la distinction distinguent (Y).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première marquait l'enfant et son rôle comme différences, en lisant la sœur « wet-nurse » à la lettre ; le § 6 compte aussi ce qu'elle implique."
+  },
+  "fiche_adjugee": "adjugees/c492e7dd.json",
+  "regles_creees": []
+}

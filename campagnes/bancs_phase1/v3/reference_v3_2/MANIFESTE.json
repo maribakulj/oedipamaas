@@ -1,0 +1,29 @@
+{
+  "version": "v3.2",
+  "date": "2026-12-06",
+  "entrees_sha256": {
+    "reference_quantification.json (v3.1)": "88dbab5c80d48c03b5307333fa2ed1cafb2b18bac90aad7c04aef23c6a29a36b",
+    "espace_partie_temps.json (v3.1)": "33d67680902f343d8b29a6c469bdabad5ad3d5ce2f5f9fa3819594d0ec9c9889",
+    "modalite_negation_contextes.json (v3.1)": "89c709bdf039adc1b3171dcfe1cfbbc03d98de984f3e19d8b281d82f812c1875",
+    "decisions.json": "3d36c253d188a8ebe467b98baeab23677cc4238242d9d910093b69e65cba29e1",
+    "appliquer_v3_2.py": "ec5a81c38cc8865f51cedeefeebfb95ad46681a7b8716b209e8ae83a10b0919c"
+  },
+  "sorties_sha256": {
+    "reference_quantification.json": "82b920b8bc4fd7d2aa9ad40fd4cf10fcad1b10524d547e2e94e732fc8d15f70d",
+    "espace_partie_temps.json": "e0ec4d76b496fe626016a1cee8ccbd8ef4ce6bb5ae0dd5e2f92d1534fab3008e",
+    "modalite_negation_contextes.json": "8c9d20e9485fc3114e24d404b51828ee22e1a7199603a47f200f5bc23a0907d0",
+    "JOURNAL.json": "8685a467f4daada65102ac6e5a07aa91ec7f69a21706ce1dfab86055f98eebee",
+    "JOURNAL.md": "6264ca98a1b4a0b692699322489d3269e65267025cda486f3b08e9ad424d5917",
+    "LISEZMOI.md": "f1097e204caaceb51a8e92e42849134f55dd3c7d5e7bf36e269dce96ad429008",
+    "appliquer_v3_2.py": "ec5a81c38cc8865f51cedeefeebfb95ad46681a7b8716b209e8ae83a10b0919c"
+  },
+  "controles": {
+    "ids_uniques": true,
+    "nombre_elements_inchange": true,
+    "hors_decisions_identiques": 473,
+    "elements_modifies": 30,
+    "decisions": 32,
+    "provisoires_v3_1": 55,
+    "provisoires_v3_2": 61
+  }
+}

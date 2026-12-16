@@ -1,0 +1,70 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16dad2a5",
+  "notation": "46C57",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« accès à un autre monde » : un seul des trois termes, tel quel (3.2, règle 2) ; « voyage » n'est qu'un mot de deux termes"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'accès à un autre monde' » : la glose reprend le troisième terme tel quel"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un voyage imaginaire, un voyage vers un autre monde, ou un accès à un autre monde (mêmes sens)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:voyage_imaginaire",
+        "lex:voyage_vers_un_autre_monde",
+        "lex:accès_à_un_autre_monde"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), voyage_imaginaire), type(v(x1), voyage_vers_un_autre_monde), type(v(x1), 'accès_à_un_autre_monde')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Un seul D1 pour la liste à « ; » et à « , ». Départage : seul « accès à un autre monde » est mot-clé entier : `synonymes`, Φ en union de trois termes composés (5.2). Une énumération donnerait le même Φ."
+}

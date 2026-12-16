@@ -1,0 +1,227 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6e99cd0f",
+  "notation": "11I63(EVE)5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Eve (not in biblical context) - legendary/historical addition to life-story of female persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I63(EVE)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "Eve (not in biblical context) : le libellé répète le nom",
+     "notation": "11I63(EVE)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (not in biblical context) » : une marque entre parenthèses"
+    },
+    {
+     "source": "parent",
+     "citation": "Eve (not in biblical context) : la même marque",
+     "notation": "11I63(EVE)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "legendary/historical",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs : l'un ou l'autre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Eve, hors du contexte biblique ; rubrique des adjonctions légendaires ou historiques à la vie des personnages féminins de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Eve",
+      "sorte": "individu",
+      "nom": "EVE"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "biblical context",
+      "sorte": "concept",
+      "type": "lex:biblical_context"
+     },
+     {
+      "id": "e3",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(not in biblical context)",
+      "portee": [
+       "e2"
+      ],
+      "description": "hors du contexte biblique : l'image n'est pas dans le contexte biblique"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "addition",
+      "sorte": "concept",
+      "type": "lex:addition"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "legendary/historical",
+      "porte_sur": "e4",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "life-story",
+      "sorte": "concept",
+      "type": "lex:life_story"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "to",
+      "de": "e4",
+      "relation": "lex:to",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "persons",
+      "porte_sur": "e1",
+      "type": "lex:person"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "female",
+      "porte_sur": "e1",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Old Testament",
+      "sorte": "concept",
+      "nom": "OLD TESTAMENT"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "from",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "addition",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4",
+      "description": "l'exclusion « not in biblical context »"
+     },
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "la rubrique : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Même gabarit que 11I62(JABAL)5. Pas de D4 : « female persons » reprend X (3.7, 4.9). Le « (not in biblical context) » est répété du parent : non distinctif. « Old Testament » écrit comme un nom."
+}

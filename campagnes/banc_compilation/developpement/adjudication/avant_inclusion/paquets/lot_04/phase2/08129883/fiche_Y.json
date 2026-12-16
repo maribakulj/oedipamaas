@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "08129883",
+  "notation": "11H(PETER NOLASCO)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le gabarit parent : un saint (masculin) nommé ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Peter Nolasco, co-fondateur des Mercédaires",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Peter Nolasco",
+      "sorte": "individu",
+      "nom": "PETER NOLASCO"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "co-founder",
+      "porte_sur": "e1",
+      "type": "lex:co_founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Mercedarians",
+      "sorte": "entite",
+      "type": "lex:mercedarian"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "badge (or banner) with the arms of Aragon, captives, broken chains, double cross, olive-branch",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PETER NOLASCO']), type(v(e1), co_founder), type(v(e3), mercedarian), relation(v(e1), of, v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « co-founder of the Mercedarians » est une apposition ; « of » + un ordre (chose/groupe institutionnel, pas une figure) : pas de D4, relation lex:of. Doute : « Mercedarians » nom de groupe ou type ? L'autre langue dit « l'ordre des Mercédaires » : type. Liste facultative après « possible attributes: » : aucune construction."
+}

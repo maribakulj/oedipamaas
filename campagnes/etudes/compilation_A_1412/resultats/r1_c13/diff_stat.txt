@@ -1,0 +1,5 @@
+ oedipamaas/socle/fidelite.pl           | 164 +++++++++++++++++++++++++++++++--
+ oedipamaas/socle/libelles_iconclass.pl |   9 +-
+ oedipamaas/socle/requetes_iconclass.pl |  66 ++++++++++---
+ outils/requetes/compiler_tout.pl       |   6 +-
+ 4 files changed, 220 insertions(+), 25 deletions(-)

@@ -1,0 +1,28 @@
+{
+  "id": "0220e8ff",
+  "notation": "11HH(SOPHIA)7",
+  "langue": "fr",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c6",
+      "lecture": "l1",
+      "etendue": "apothéose, glorification, triomphe",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:apothéose, lex:glorification, lex:triomphe) portée par e23, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:apothéose",
+          "lex:glorification",
+          "lex:triomphe"
+        ],
+        "element": "e23"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c6 (enumeration, lecture l1) : union de 3 termes (lex:apothéose, lex:glorification, lex:triomphe) portée par e23, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

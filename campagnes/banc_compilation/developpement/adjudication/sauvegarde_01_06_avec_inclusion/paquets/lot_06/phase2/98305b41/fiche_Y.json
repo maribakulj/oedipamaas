@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "98305b41",
+  "notation": "71L122",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abijah's war against Jeroboam",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action (war) avec deux figures : Abijah (« 's ») et Jeroboam (« against »)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« war », « Jeroboam (King) »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la guerre d'Abiam contre Jéroboam d'Israël",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ABIJAH",
+      "mots": "Abijah"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:war",
+      "mots": "war"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Abijah's war"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JEROBOAM",
+      "mots": "Jeroboam"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "against"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ISRAEL",
+      "mots": "Israel"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e6",
+      "mots": "of"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "against"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ABIJAH']), evenement(v(e1), war), role(v(e1), agent, v(x)), nom(v(x2), ['JEROBOAM']), role(v(e1), patient, v(x2)), nom(v(x3), ['ISRAEL']), relation(v(x2), of, v(x3)), distincts(v(x), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« 's » après un nom d'action : traité comme « of » + nom d'action (3.7) : pas de D4, un événement avec rôles. Ce cas n'est pas réglé par le guide (le D4 dit « 's » sans exception). Rôles : Abijah agent, Jeroboam patient (« against ») ; la réciprocité de la guerre n'est pas écrite. « of Israel » : lieu."
+}

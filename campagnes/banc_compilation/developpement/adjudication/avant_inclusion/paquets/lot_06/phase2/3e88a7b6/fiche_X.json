@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3e88a7b6",
+  "notation": "25FF26(WOMBAT)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "rongeur : wombat (phascolome) - FF - animaux fabuleux",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« rongeur : wombat (phascolome) » : la même catégorie et la même espèce",
+     "notation": "25F26(WOMBAT)"
+    },
+    {
+     "source": "parent",
+     "citation": "« rongeurs (avec NOM) - FF - animaux fabuleux »",
+     "notation": "25FF26(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un wombat (phascolome), rongeur, animal fabuleux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:rongeur",
+      "marque": "non_distinctif",
+      "mots": "rongeur"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:wombat",
+        "lex:phascolome"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "wombat (phascolome)"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:animal",
+      "marque": "non_distinctif",
+      "mots": "animaux"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:fabuleux",
+      "marque": "non_distinctif",
+      "mots": "fabuleux"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), rongeur), ou([type(v(x1), wombat), type(v(x1), phascolome)]), type(v(x1), animal), propriete(v(x1), fabuleux)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux parents : tout non distinctif (le nom de la notation est repris par 25F26(WOMBAT)). « (phascolome) » : synonyme entre parenthèses sans « ou » : pas de construction ; union des deux termes sur le même référent (3.2). « - FF - animaux fabuleux » : la qualification, sur le même référent. Pas de D8 : la notation à nom n'a pas de suffixe."
+}

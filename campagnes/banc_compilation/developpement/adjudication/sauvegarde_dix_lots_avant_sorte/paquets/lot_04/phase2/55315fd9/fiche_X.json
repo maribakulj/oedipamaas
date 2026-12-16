@@ -1,0 +1,320 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "55315fd9",
+  "notation": "73DD652",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Christ on the cross; only scenes following the crucifixion added",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » entre deux groupes nominaux : le Christ en croix et des scènes ajoutées"
+    },
+    {
+     "source": "parent",
+     "citation": "« Christ on the cross combined with other scenes from the Passion » : le Christ en croix combiné à d'autres scènes",
+     "notation": "73DD65"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le second terme est restreint par « only … added » : doute sur `composition_scene` (complément commun) ou sur un D1 `autre`"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "three crosses",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« … - DD - the three crosses » : la qualification",
+     "notation": "73DD65"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - DD - the three crosses » : le même gabarit",
+     "notation": "73DD651"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le Christ en croix et seulement des scènes postérieures à la crucifixion ajoutées ; trois croix figurées",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Christ",
+      "sorte": "individu",
+      "nom": "CHRIST"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "cross",
+      "sorte": "individu",
+      "type": "lex:cross"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "on",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "scenes",
+      "sorte": "entite",
+      "type": "lex:scene"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "crucifixion",
+      "predicat": "lex:crucifixion"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "following",
+      "de": "e4",
+      "relation": "lex:following",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "added",
+      "predicat": "lex:add"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "added",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e9",
+      "nature": "quantification",
+      "marque": "non_distinctif",
+      "mots": "only",
+      "quant": "seul",
+      "porte_sur": "e4"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": ";",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "three crosses",
+      "sorte": "collection",
+      "type": "lex:cross"
+     },
+     {
+      "id": "e12",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "mots": "three",
+      "porte_sur": "e11",
+      "valeur": 3
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L8",
+      "description": "« only » : une quantification exclusive"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le Christ en croix et seulement des scènes postérieures à la crucifixion ajoutées ; « les trois croix » comme ensemble nommé",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Christ",
+      "sorte": "individu",
+      "nom": "CHRIST"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "cross",
+      "sorte": "individu",
+      "type": "lex:cross"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "on",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "scenes",
+      "sorte": "entite",
+      "type": "lex:scene"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "crucifixion",
+      "predicat": "lex:crucifixion"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "following",
+      "de": "e4",
+      "relation": "lex:following",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "added",
+      "predicat": "lex:add"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "added",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e9",
+      "nature": "quantification",
+      "marque": "non_distinctif",
+      "mots": "only",
+      "quant": "seul",
+      "porte_sur": "e4"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": ";",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "three crosses",
+      "sorte": "entite",
+      "type": "lex:three_cross"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L8",
+      "description": "« only » : une quantification exclusive"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Lettres doublées, deux parents : tout est non distinctif (4.10, § 6). Doutes : (1) le « ; » est lu comme un D1 de coprésence ; (2) « only » (non listé en D10) est écrit comme quantification `seul` (L8) ; (3) « three crosses » : aucune source ne tranche entre nombre figuré et ensemble nommé : deux lectures. Pas de construction pour « - DD - »."
+}

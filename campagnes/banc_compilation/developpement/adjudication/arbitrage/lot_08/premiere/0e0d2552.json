@@ -1,0 +1,91 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0e0d2552",
+    "notation": "11P110",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "Church (or Religion)",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« or » entre deux noms communs de même niveau : une alternative dite, non une variante de nom (R-22)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« de l'Église (ou de la Religion) »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11P11",
+      "mots": "the Church personified, 'Ecclesia'",
+      "description": "l'Église personnifiée, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le triomphe de l'Église, ou de la Religion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:triumph",
+            "marque": "difference",
+            "mots": "triumph"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:church",
+                "lex:religion"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "Church (or Religion)"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), triumph), ou([type(v(e2), church), type(v(e2), religion)]), role(v(e1), agent, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« triumph of X » : nom d'action, X agent (le triomphe est le sien, 5.6) ; un seul participant : ni D2 ni D4. « (or Religion) » : alternative entre deux noms communs (« Church », nom commun à majuscule, est un type, 5.3) : une union. L'Église est dans le parent : l'union est impliquée, non distinctive ; le triomphe distingue."
+}

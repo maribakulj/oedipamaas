@@ -1,0 +1,278 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "207485a9",
+  "notation": "11FF4322",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Marie assise à terre avec l'enfant Jésus",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » après un participe d'état (« assise ») : non régi par un verbe ; entre deux figures"
+    },
+    {
+     "source": "parent",
+     "citation": "Marie assise à terre avec l'enfant Jésus assis sur ses genoux (Jésus à la gauche de Marie)",
+     "notation": "11F4322"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses genoux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ses » : l'antécédent est « Marie »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la gauche de Marie",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure, après un nom qui n'est pas un nom d'action : D4 par la liste"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la droite de Marie",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure, après un nom qui n'est pas un nom d'action : D4 par la liste"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Marie assise à terre avec l'enfant Jésus assis sur ses genoux, Jésus à la gauche de Marie, et l'enfant Jésus à la droite de Marie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Marie",
+      "sorte": "individu",
+      "nom": "MARIE"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "assise",
+      "porte_sur": "e1",
+      "propriete": "lex:assis"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "terre",
+      "sorte": "individu",
+      "type": "lex:terre"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "à terre",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Jésus",
+      "sorte": "individu",
+      "nom": "JESUS"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "enfant",
+      "porte_sur": "e5",
+      "type": "lex:enfant"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "avec",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e5"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "avec",
+      "entre": [
+       "e1",
+       "e5"
+      ]
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "assis",
+      "porte_sur": "e5",
+      "propriete": "lex:assis"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "genoux",
+      "sorte": "entite",
+      "type": "lex:genou"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "sur",
+      "de": "e5",
+      "relation": "lex:sur",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "ses",
+      "de": "e10",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "ses",
+      "entre": [
+       "e10",
+       "e1"
+      ]
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "gauche",
+      "sorte": "individu",
+      "type": "lex:gauche"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "gauche de Marie",
+      "de": "e14",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e16",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "à la gauche",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e14"
+     },
+     {
+      "id": "e17",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "gauche de Marie",
+      "entre": [
+       "e14",
+       "e1"
+      ]
+     },
+     {
+      "id": "e18",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "droite",
+      "sorte": "individu",
+      "type": "lex:droite"
+     },
+     {
+      "id": "e19",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "droite de Marie",
+      "de": "e18",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e20",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "à la droite",
+      "de": "e5",
+      "relation": "lex:à",
+      "vers": "e18"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "droite de Marie",
+      "entre": [
+       "e18",
+       "e1"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['MARIE']), propriete(v(x1), assis), type(v(x2), terre), relation(v(x1), 'à', v(x2)), nom(v(x3), ['JESUS']), type(v(x3), enfant), relation(v(x1), avec, v(x3)), distincts(v(x1), v(x3)), propriete(v(x3), assis), type(v(x4), genou), relation(v(x3), sur, v(x4)), relation(v(x4), de, v(x1)), distincts(v(x4), v(x1)), type(v(x5), gauche), relation(v(x5), de, v(x1)), relation(v(x3), 'à', v(x5)), distincts(v(x5), v(x1)), type(v(x6), droite), relation(v(x6), de, v(x1)), relation(v(x3), 'à', v(x6)), distincts(v(x6), v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Deux parents (4.10) ; tout est non distinctif. Doute grave : le libellé dit « à la gauche de Marie » (base) et « à la droite de Marie » (après - FF -) : en conjonction littérale, les deux relations se contredisent ; je n'ai pas fait primer la qualification, le guide ne le dit pas. « à la gauche/droite de » : D4 par la lettre de la liste."
+}

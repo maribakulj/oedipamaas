@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31A2363",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/bd616288.json",
+  "empreinte": "777d371c44685815fe52538702947446cd48e120825be95b405162149c42bd41"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/bd616288/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/bd616288/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "enumeration ou epithetes_coordonnees, au choix",
+   "valeur_Y": "epithetes_coordonnees",
+   "valeur_premiere": "epithetes_coordonnees",
+   "decision": "epithetes_coordonnees seule",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« couché sur un flanc, étendu » : deux participes d'état dits de la même figure, non des groupes nominaux"
+    }
+   ],
+   "motif": "L'énumération (3.1) fait de chaque terme une espèce que la notation couvre, et demande des groupes nominaux nus ; deux participes d'état d'une même figure ne le sont pas : le libellé l'exclut (R-9). La lecture disjonctive de X (l2) est écartée.",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "intrinseque",
+   "valeur_Y": "aucune",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« couché sur un flanc, étendu » : deux participes d'état dits de la même figure, non des groupes nominaux"
+    }
+   ],
+   "motif": "Conséquence du point c1.fonctions : une seule lecture reste, identique à X l1 et à Y l1.",
+   "regles": [
+    "R-9"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/bd616288.json",
+ "regles_creees": []
+}

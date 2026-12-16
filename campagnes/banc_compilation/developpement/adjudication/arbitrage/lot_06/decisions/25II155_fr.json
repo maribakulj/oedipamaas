@@ -1,0 +1,96 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25II155",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/c413af08.json",
+    "empreinte": "d33cbecad1b3fe638ec32b37ff2cb1744dc794030a6fd592ecd5fd33097c8126"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/c413af08/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/c413af08/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "cité (e4) : sorte individu",
+      "valeur_Y": "cité (e4) : sorte concept",
+      "valeur_premiere": "cité (e5) : sorte individu",
+      "decision": "cité idéale de sorte individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« décorations monumentales (en ville) - II - cité idéale » : la cité est le lieu des décorations figurées, sans « ~ »",
+          "notation": "25II15"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« fontaine ornementale - II - cité idéale », « monument, statue - II - cité idéale » : la qualification porte sur l'objet figuré",
+          "notation": "25II151"
+        }
+      ],
+      "motif": "Point de sorte. Par 4.10, la qualification « cité idéale » se rattache au référent que fixe le parent qualifié 25II15, où la cité est le lieu de décorations figurées, hors de tout « ~ » ; les sœurs font de même. La cité n'est donc pas dans l'aspect, et rien ne la marque comme non figurée (5.13 : individu).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:en de la tour (e1) vers la cité, héritée",
+      "valeur_Y": "relation lex:en de la décoration (e2, dans l'aspect) vers la cité",
+      "valeur_premiere": "relation lex:en de la tour vers la cité, héritée",
+      "decision": "relation lex:en de la tour vers la cité, hors de l'aspect",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« décorations monumentales (en ville) - II - cité idéale » : la cité est le lieu des décorations figurées, sans « ~ »",
+          "notation": "25II15"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« fontaine ornementale - II - cité idéale », « monument, statue - II - cité idéale » : la qualification porte sur l'objet figuré",
+          "notation": "25II151"
+        }
+      ],
+      "motif": "Rattachement : le parent qualifié place dans la cité ce qui est figuré comme décoration, et les sœurs y placent l'objet figuré (fontaine, monument). Ici l'objet figuré est la tour ; la décoration n'est que l'aspect du « ~ ». Lire la cité dans l'aspect retire la condition du parent qualifié.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : [e2] seul ; la propriété monumental hors de l'aspect",
+      "valeur_Y": "aspect : [e2, e3 monumental, cité, idéal, relation]",
+      "valeur_premiere": "aspect : [e2, e3 monumental]",
+      "decision": "aspect : « décorations monumentales » entier [e2, e3]",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ décorations monumentales » : l'adjectif fait partie du Y du « ~ »"
+        }
+      ],
+      "motif": "Le 4.3 donne pour aspect « les éléments de Y » ; « monumentales » qualifie « décorations », dans Y. Laissé hors de l'aspect, il serait une condition conjointe sur un référent non figuré. Y est retenue sur ce seul point (l'étendue de l'aspect à la cité est rejetée au point précédent).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c413af08.json",
+  "regles_creees": []
+}

@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "25082dfd",
+  "notation": "48CC7523",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne jouant d'un instrument à clavier, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "personne",
+      "sorte": "individu",
+      "type": "lex:personne"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "jouant",
+      "predicat": "lex:jouer"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "instrument",
+      "sorte": "individu",
+      "type": "lex:instrument"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "clavier(s)",
+      "sorte": "individu",
+      "type": "lex:clavier"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "personne jouant",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "un instrument",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "à",
+      "de": "e3",
+      "relation": "lex:à",
+      "vers": "e4"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "plein air",
+      "sorte": "individu",
+      "type": "lex:air"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "plein",
+      "porte_sur": "e8",
+      "propriete": "lex:plein"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "en",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), personne), evenement(v(ev2), jouer), type(v(x3), instrument), type(v(x4), clavier), role(v(ev2), agent, v(x1)), role(v(ev2), patient, v(x3)), relation(v(x3), 'à', v(x4)), type(v(x8), air), propriete(v(x8), plein), relation(v(x1), en, v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjudication. Aucun déclencheur : une seule figure, « - CC - » sans construction (4.10), « en plein air » cadre de lieu sans verbe (relation lex:en, 5.6), décomposé (5.2). Deux parents : tout est non distinctif. L'instrument est patient (R-7) ; « clavier(s) » de sorte individu (R-8)."
+}

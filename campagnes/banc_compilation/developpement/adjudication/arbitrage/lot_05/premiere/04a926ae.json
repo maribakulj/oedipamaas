@@ -1,0 +1,112 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "04a926ae",
+    "notation": "11H(IGNATIUS)",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints (avec NOM)",
+      "description": "la figure est un saint ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Ignace de Loyola, fondateur de la Compagnie de Jésus",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Ignace",
+            "sorte": "individu",
+            "nom": [
+              "IGNATIUS",
+              "IGNACE"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Loyola",
+            "sorte": "individu",
+            "nom": "LOYOLA"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "fondateur",
+            "porte_sur": "e1",
+            "type": "lex:fondateur"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Compagnie de Jésus",
+            "sorte": "entite",
+            "nom": "COMPAGNIE DE JESUS"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e5"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "livre (avec la devise 'ad majorem Dei gloriam'), démon, foulant un dragon aux pieds, flammes, coeur enflammé, globe, monogramme IHS, tête de mort (couronnée), larmes aux yeux, torche",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['IGNATIUS', 'IGNACE']), nom(v(e2), ['LOYOLA']), relation(v(e1), de, v(e2)), type(v(e1), fondateur), nom(v(e5), ['COMPAGNIE DE JESUS']), relation(v(e1), de, v(e5))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Ignace de Loyola, et un fondateur de la Compagnie de Jésus distinct de lui",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Ignace de Loyola, fondateur de … » : une apposition, un seul référent"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the founder of the Jesuit Order, Ignatius of Loyola »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (pas de suffixe), et aucun autre déclencheur : l'apposition n'en est pas un ; « de Loyola » est une origine (relation vers un lieu, 5.3) ; la Compagnie de Jésus, nom d'un ordre (majuscule dans les deux langues, 5.3), n'est pas une figure : « de » n'en fait pas un D4 (3.7). Les attributs possibles, jusqu'à la fin, sont facultatifs. Le parent ne dit que « saints (avec NOM) » : tout est différence."
+}

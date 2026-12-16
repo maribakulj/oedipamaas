@@ -1,0 +1,195 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4dd133b5",
+  "notation": "11H(SIMEON STYLITES)13",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(SIMEON STYLITES)13 : nom entre parenthèses puis suffixe 13"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : le libellé reprend le parent",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : le même « ~ »",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » + nom au singulier sans déterminant : le rôle d'une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint writing, studying… » : « male saint » reprend X dans les rubriques",
+     "notation": "11H(SIMEON STYLITES)12"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des aspects spécifiques, du point de vue de saint Siméon Stylite, saint fondateur d'un Ordre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "specific aspects",
+      "sorte": "concept",
+      "type": "lex:aspect"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "specific",
+      "porte_sur": "e1",
+      "propriete": "lex:specific"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Simeon Stylites",
+      "sorte": "individu",
+      "nom": "SIMEON STYLITES"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e3",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "male saint",
+      "porte_sur": "e3",
+      "type": "lex:male_saint"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "founder",
+      "porte_sur": "e3",
+      "type": "lex:founder"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Order",
+      "sorte": "concept",
+      "type": "lex:order"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of Order",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "élément theme sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche Y, « Order » en concept (dans l'aspect du theme, 5.13). Le « ~ » lu à la lettre du 4.3, la figure et le tiret dans l'aspect : accord de X et Y antérieur à R-33, non rouvert (O-10). « specific aspects » décomposé (5.2). D5 meme_figure. « male saint » et le theme distinguent des sœurs."
+}

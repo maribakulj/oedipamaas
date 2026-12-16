@@ -1,0 +1,94 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "95B(HERO & LEANDER)1",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/52c090bd.json",
+    "empreinte": "0eb3b01aa7e4dffcd0721d9ebdb433036fe85dc60052bdf4e7e70039c64bc217"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/52c090bd/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/52c090bd/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c3 relation_personnages (D2) « Hero and Leander - early life, prime youth »",
+      "valeur_Y": "pas de D2",
+      "valeur_premiere": "pas de D2",
+      "decision": "pas de D2 : aucun verbe, participe ni nom d'action à deux figures",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« première période de la vie, petite enfance » : « vie », mot de rubrique de la liste du 4.9"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Hero and Leander - suffering, misfortune » : le gabarit du tiret (4.9)",
+          "notation": "95B(HERO & LEANDER)6"
+        }
+      ],
+      "motif": "« early life, prime youth » est un aspect de rubrique (règle A7-1), non un nom d'action : rien ne déclenche un D2 (2.1, liste fermée ; adjudication § 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement ∪(early_life, prime_youth), Héro et Léandre patients",
+      "valeur_Y": "theme (sujets Héro, Léandre ; aspect ∪(early_life, prime_youth))",
+      "valeur_premiere": "theme, comme Y",
+      "decision": "theme",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« première période de la vie, petite enfance » : « vie », mot de rubrique de la liste du 4.9"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Hero and Leander - suffering, misfortune » : le gabarit du tiret (4.9)",
+          "notation": "95B(HERO & LEANDER)6"
+        }
+      ],
+      "motif": "« early life » se forme sur « life » / « vie », mot de rubrique du 4.9 (l'autre langue dit « vie ») : un theme, L1 (règle A7-1). L'événement de X ferait d'une période de vie une action subie.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable",
+      "valeur_premiere": "non_representable",
+      "decision": "non_representable",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« première période de la vie, petite enfance » : « vie », mot de rubrique de la liste du 4.9"
+        }
+      ],
+      "motif": "Conséquence de l1.phi, décidé par la règle A7-1 : un theme rend la lecture non représentable (règle fixe du 7.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/52c090bd.json",
+  "regles_creees": []
+}

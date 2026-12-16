@@ -1,0 +1,11 @@
+{
+  "id": "b9555c34",
+  "notation": "73B631",
+  "langue": "fr",
+  "annotateur": "Y",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Y/fiches.json"
+}

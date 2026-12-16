@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47H521",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/0940f365.json",
+    "empreinte": "da9c232e6f68f2141f530efaffd2ec76904d6973d3ae7b727ffcd194264480ff"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/0940f365/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/0940f365/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« imprimer les tissus » : le tissu est dans le parent",
+          "notation": "47H52"
+        }
+      ],
+      "motif": "Le parent dit le tissu : le référent est non distinctif (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/0940f365.json",
+  "regles_creees": []
+}

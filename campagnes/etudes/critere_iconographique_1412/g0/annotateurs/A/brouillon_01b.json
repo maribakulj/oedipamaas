@@ -1,0 +1,90 @@
+[
+ {
+  "id": "a20ba26d",
+  "representable": "non",
+  "representable_motif": "division de texte, sans figuration",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "terme éditorial, rare dans les notices",
+  "e3_global": "non",
+  "e3_global_motif": "spécialisé édition"
+ },
+ {
+  "id": "1b4e0953",
+  "representable": "non",
+  "representable_motif": "lancer de baseball, sans figuration",
+  "litteral": "oui",
+  "litteral_motif": "sens propre sportif",
+  "usuel": "non",
+  "usuel_motif": "terme de sport",
+  "e3_global": "non",
+  "e3_global_motif": "spécialisé sport"
+ },
+ {
+  "id": "52346639",
+  "representable": "oui",
+  "representable_motif": "animal marin visible",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "animal peu courant dans les notices",
+  "e3_global": "oui",
+  "e3_global_motif": "nom d'animal du vocabulaire iconographique"
+ },
+ {
+  "id": "6c700e33",
+  "representable": "oui",
+  "representable_motif": "journal visible (collages, natures mortes)",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "terme de presse rare dans les notices",
+  "e3_global": "non",
+  "e3_global_motif": "peu employé"
+ },
+ {
+  "id": "e5437a9f",
+  "representable": "oui",
+  "representable_motif": "pièce d'échecs visible",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "terme de jeu, rare dans les notices",
+  "e3_global": "non",
+  "e3_global_motif": "spécialisé jeu"
+ },
+ {
+  "id": "cd20fa5b",
+  "representable": "non",
+  "representable_motif": "nourriture abstraite, pas de figuration",
+  "litteral": "non",
+  "litteral_motif": "emploi métonymique (table pour repas)",
+  "usuel": "non",
+  "usuel_motif": "jamais employé ainsi",
+  "e3_global": "non",
+  "e3_global_motif": "métonymique"
+ },
+ {
+  "id": "6a4439a2",
+  "representable": "oui",
+  "representable_motif": "aspect d'un lieu, paysage visible",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "oui",
+  "usuel_motif": "« paysage », « décor » fréquents",
+  "e3_global": "oui",
+  "e3_global_motif": "sens usuel"
+ },
+ {
+  "id": "cfb6cdf7",
+  "representable": "oui",
+  "representable_motif": "atelier visible",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "oui",
+  "usuel_motif": "très fréquent",
+  "e3_global": "oui",
+  "e3_global_motif": "sens courant"
+ }
+]

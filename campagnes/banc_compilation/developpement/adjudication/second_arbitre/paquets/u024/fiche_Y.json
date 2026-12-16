@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8930924",
+  "notation": "11H(LEO THE GREAT)1",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(LEO THE GREAT)1 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« Léon Ier le Grand, pape » : le libellé nomme la personne",
+     "notation": "11H(LEO THE GREAT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Léon Ier le Grand, pape - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et événements non-miraculeux ~ saint » : le même « ~ saint »",
+     "notation": "11H(LEO THE GREAT)4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Léon Ier le Grand, pape : aspects spécifiques, sous l'aspect du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LEO THE GREAT",
+       "LEON IER LE GRAND"
+      ],
+      "mots": "Léon Ier le Grand",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:pape",
+      "mots": "pape",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects spécifiques",
+      "id": "e3"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques",
+      "id": "e4"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "mots": "aspects spécifiques",
+      "id": "e5"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:saint",
+      "mots": "saint",
+      "id": "e6"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "mots": "~",
+      "id": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5",
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "« aspects spécifiques » (mot de rubrique) et « ~ saint » : liens « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Deux liens thématiques : le mot de rubrique « aspects spécifiques » (4.9) et le « ~ » (4.3). Clés : celle de la notation, puis le libellé tel qu'écrit (surnom « le Grand » gardé dans la clé : doute 5.3). Le « saint » est dans toutes les sœurs (non distinctif) ; le lien « ~ » ne l'est pas (les sœurs ont d'autres liens)."
+}

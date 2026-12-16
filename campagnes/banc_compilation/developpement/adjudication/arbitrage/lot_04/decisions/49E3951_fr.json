@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "49E3951",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/4d01cef3.json",
+    "empreinte": "eca86610d4cc0ea9dac2a9154715b82154287e5a2f15c5c9b1bb275092d6896c"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/4d01cef3/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/4d01cef3/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "propriété lex:originale",
+      "valeur_Y": "propriété lex:original",
+      "valeur_premiere": "propriété lex:original",
+      "decision": "lex:original",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« étapes originales » : l'adjectif accordé au féminin pluriel"
+        }
+      ],
+      "motif": "Même lecture. Le lemme d'un adjectif est sa forme de base (5.2) ; R-1 garde le genre des seuls noms.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait la transmutation en événement ; les deux fiches l'écrivent en référent concept : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/4d01cef3.json",
+  "regles_creees": []
+}

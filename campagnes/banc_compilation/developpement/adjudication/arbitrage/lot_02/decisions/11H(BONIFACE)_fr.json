@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BONIFACE)",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/c54a711f.json",
+    "empreinte": "0ed6bfbb8ecbdfe97ce09643b1863b197d0a06ff54e6217dbdee9d860114c833"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/c54a711f/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/c54a711f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "épithète « 'apôtre de Germanie' » en concept déclaré oc:apotre_de_germanie",
+      "valeur_Y": "épithète en lex:apôtre_de_germanie, sans concept",
+      "valeur_premiere": "concept déclaré oc:apotre_de_germanie",
+      "decision": "« 'apôtre de Germanie' » est un sens marqué par les guillemets : concept déclaré oc:apotre_de_germanie dans la conjonction des épithètes.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "'apôtre de Germanie'"
+        }
+      ],
+      "motif": "Le 5.4 compte les guillemets parmi les marques d'un sens que le libellé marque lui-même, et le § 4.3 de l'adjudication applique le 5.4 au sens marqué : un concept oc:, non lex:. Le q_ref de X écrivait le concept sans apostrophes ni préfixe (apotre_de_germanie) : la fiche adjugée l'écrit 'oc:apotre_de_germanie' (7.1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c54a711f.json"
+}

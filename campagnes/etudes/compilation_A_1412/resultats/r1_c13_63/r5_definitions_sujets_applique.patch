@@ -1,0 +1,88 @@
+diff --git a/oedipamaas/socle/definitions.pl b/oedipamaas/socle/definitions.pl
+index 4dfb190..9ff2c9b 100644
+--- a/oedipamaas/socle/definitions.pl
++++ b/oedipamaas/socle/definitions.pl
+@@ -90,7 +90,10 @@ mots_de_parenthese(L, C, Us) :-
+     split_string(C, " ,;:/", " ,;:/.()'", Ps), exclude(==(""), Ps, Ps1),
+     findall(mot(W), ( member(P0, Ps1), atom_string(P, P0), \+ mot_ferme(P), alphabetique(P), \+ metalangage(P),
+                       downcase_atom(P, Pm), lemme_simple(L, Pm, W) ), Us0), list_to_set(Us0, Us).
+-lemme_simple(en, P, W) :- ( catch(morphologie:lemmes(P, n, [W|_]), _, fail) -> true ; W = P ), !.
++% R5 (§ 6.3) : les lemmes nominaux de la morphologie ; absente (non chargée ou non indexée) elle lève l'exception du § 6.1 (sujets:morphologie_exigee/0),
++% jamais un échec silencieux ; une autre erreur se propage
++lemmes_nom(Mot, Ls) :- sujets:morphologie_exigee, morphologie:lemmes(Mot, n, Ls).
++lemme_simple(en, P, W) :- ( lemmes_nom(P, [W|_]) -> true ; W = P ), !.
+ lemme_simple(_, P, P).
+ 
+ % --- Ce que la partie propre exige, par type -------------------------------------------------------------------------
+@@ -202,10 +205,10 @@ lemme(M, L) :- ( nb_current(definitions_langue, La) -> true ; La = en ), lemme(L
+ lemme(en, mot(_, F, L0, C, _, _, _, _, _), L) :- !,
+     ( C == 'PROPN' -> L1 = F ; L1 = L0 ), downcase_atom(L1, L2),
+     downcase_atom(F, Fm),
+-    (   C == 'NOUN', catch(morphologie:lemmes(Fm, n, [L3|_]), _, fail), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
++    (   C == 'NOUN', lemmes_nom(Fm, [L3|_]), \+ wordnet:s(_, _, L2, n, _, _) -> L = L3
+     ;   C == 'NOUN', sub_atom(L2, B, 1, A, '-'), A > 0, \+ sub_atom(L2, _, _, A, '-'),    % « dice-games » → dice-game
+         sub_atom(L2, 0, B, _, Av), B1 is B + 1, sub_atom(L2, B1, A, 0, Ap),
+-        catch(morphologie:lemmes(Ap, n, [Ap1|_]), _, fail), Ap1 \== Ap
++        lemmes_nom(Ap, [Ap1|_]), Ap1 \== Ap
+     ->  atomic_list_concat([Av, Ap1], '-', L)
+     ;   L = L2
+     ).
+@@ -313,7 +316,7 @@ nom_ou_connu(M) :- M = mot(_, F, _, _, _, _, _, _, _), ( mot_ferme(F) ; \+ alpha
+ nom_ou_connu(M) :- nominal(M), !.
+ nom_ou_connu(mot(_, F, _, C, _, _, _, _, _)) :-
+     memberchk(C, ['VERB', 'ADJ', 'ADP', 'X', 'ADV', 'INTJ', 'NUM', 'SYM', 'DET', 'PRON']), downcase_atom(F, W),
+-    ( catch(morphologie:lemmes(W, n, [_|_]), _, fail) -> true ; wordnet:s(_, _, W, n, _, _) ).
++    ( lemmes_nom(W, [_|_]) -> true ; wordnet:s(_, _, W, n, _, _) ).
+ 
+ modificateurs(Avant, Apres, Ps) :-
+     findall(W, ( member(M, Avant), M = mot(_, _, _, 'ADJ', _, _, _, _, _), lemme(M, W) ), P1),
+diff --git a/oedipamaas/socle/sujets.pl b/oedipamaas/socle/sujets.pl
+index 426bbec..5078887 100644
+--- a/oedipamaas/socle/sujets.pl
++++ b/oedipamaas/socle/sujets.pl
+@@ -51,6 +51,18 @@
+ 
+ notation_de_sujet(N) :- iconclass:n(N).
+ 
++% R5 (COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 6.3) : aucune lecture ne se replie en silence sur « pas de morphologie ». Elle est
++% exigée chargée ET indexée ; sinon l'exception documentée du § 6.1 est levée (la même pour toute notation, par compiler/3 en tête,
++% et par chacune des lectures ci-dessous si elles sont appelées hors de compiler/3). Toute autre erreur se propage.
++morphologie_exigee :-
++    (   current_module(morphologie), current_predicate(morphologie:forme_connue/2),
++        predicate_property(morphologie:forme_connue(_, _), number_of_clauses(K)), K > 0
++    ->  true
++    ;   throw(error(existence_error(ressource, morphologie),
++                    context(compiler/3, 'la morphologie n\'est pas chargée et indexée (oedipamaas:charger_base/1)')))
++    ).
++tous_lemmes_exige(W, Ls) :- morphologie_exigee, morphologie:tous_lemmes(W, Ls).
++
+ % --- Langue : classes fermées et liens internes des noms --------------------------------------------------------------
+ 
+ ferme(en, W) :- memberchk(W, [the, a, an, this, that, these, those, his, her, its, their, our, your, my, some, any, all,
+@@ -208,7 +220,7 @@ non_vide(X) :- X \== [].
+ propre_en(F) :- wordnet:s(_, _, F, _, _, _), !.
+ propre_en(F) :-
+     downcase_atom(F, W), \+ wordnet:s(_, _, W, _, _, _),
+-    \+ ( catch(morphologie:tous_lemmes(W, Ls), _, fail), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
++    \+ ( tous_lemmes_exige(W, Ls), member(X, Ls), wordnet:s(_, _, X, _, _, _) ).
+ 
+ % le texte d'une suite : pris dans la partie lue, de son premier à son dernier mot
+ texte_de_suite(S, ctx(_, _, Texte, _), Nom) :-
+@@ -266,7 +278,7 @@ mot_plein(t(F, Le0, _, _, _, _, _), ctx(L, _, _, _), W) :-
+     atom_codes(W, Cs), forall(member(C, Cs), ( code_type(C, alpha), \+ code_type(C, digit(_)) ; C == 0'- )).
+ 
+ candidats_mot(en, Fm, Lm, Ws) :- !,
+-    (   catch(morphologie:tous_lemmes(Fm, Ls), _, fail), memberchk(Lm, Ls) -> Ws = [Lm]
++    (   tous_lemmes_exige(Fm, Ls), memberchk(Lm, Ls) -> Ws = [Lm]
+     ;   connus_de_wordnet(Fm, Ks), Ks \== [] -> Ws = Ks             % « midwives » → midwife (UDPipe : midwive)
+     ;   Fm == Lm -> Ws = [Lm]
+     ;   Ws = [Lm, Fm]
+@@ -277,7 +289,7 @@ candidats_mot(_, Fm, Lm, Ws) :-
+     ( Ws0 == [] -> Ws = [Lm] ; Ws = Ws0 ).
+ 
+ connus_de_wordnet(Fm, Ks) :-
+-    catch(morphologie:tous_lemmes(Fm, Ls), _, fail),
++    tous_lemmes_exige(Fm, Ls),
+     include([X]>>once(wordnet:s(_, _, X, _, _, _)), Ls, Ks).
+ 
+ :- dynamic lemme_vu/1, forme_vue/1.

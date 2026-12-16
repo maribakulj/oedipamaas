@@ -1,0 +1,48 @@
+{
+ "fr": {
+  "e1": {
+   "n": 152,
+   "accord": 136,
+   "kappa": 0.8213
+  },
+  "e2": {
+   "n": 152,
+   "accord": 130,
+   "kappa": 0.7629
+  },
+  "e3": {
+   "n": 152,
+   "accord": 129,
+   "kappa": 0.709
+  },
+  "k": {
+   "n": 82,
+   "accord": 75,
+   "kappa": 0.8018
+  },
+  "elements_en_desaccord": 49
+ },
+ "en": {
+  "e1": {
+   "n": 136,
+   "accord": 133,
+   "kappa": 0.565
+  },
+  "e2": {
+   "n": 136,
+   "accord": 128,
+   "kappa": 0.8793
+  },
+  "e3": {
+   "n": 136,
+   "accord": 118,
+   "kappa": 0.7659
+  },
+  "k": {
+   "n": 85,
+   "accord": 71,
+   "kappa": 0.6934
+  },
+  "elements_en_desaccord": 33
+ }
+}

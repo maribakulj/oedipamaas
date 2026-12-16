@@ -1,0 +1,11 @@
+{
+  "id": "d47882ba",
+  "notation": "73C881",
+  "langue": "en",
+  "annotateur": "C",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/C/fiches.json"
+}

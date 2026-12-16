@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "98c94bd1",
+  "notation": "12C5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "religious functionaries ~ Egyptian religion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Egyptian religion » ; toutes les sœurs portent « ~ Egyptian religion »",
+     "notation": "12C"
+    },
+    {
+     "source": "soeurs",
+     "citation": "12C2 « ritual practices ~ Egyptian religion »",
+     "notation": "12C2"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des préposés du culte, traités sous l'aspect de la religion égyptienne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:functionary",
+      "marque": "difference",
+      "mots": "functionaries"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:religious",
+      "marque": "difference",
+      "mots": "religious"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:religion",
+      "marque": "non_distinctif",
+      "mots": "religion"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:egyptian",
+      "marque": "non_distinctif",
+      "mots": "Egyptian"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien thématique avec la religion égyptienne"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 aspect ; « ~ Egyptian religion » est dans le parent et toutes les sœurs : non distinctif (règle fixe : reste non représentable). « religious functionaries » décomposé (mot-clé « functionary » seul). Les enfants (priest, seer) n'excluent rien."
+}

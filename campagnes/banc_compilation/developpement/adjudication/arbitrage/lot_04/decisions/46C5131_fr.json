@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "46C5131",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/4386ae04.json",
+    "empreinte": "59eaf4dda68b6c051267b918caba5927bf5477e9bbea92cd64c61eb088f4d1cf"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/4386ae04/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/4386ae04/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "le chemin : rôle patient",
+      "valeur_Y": "le chemin : rôle theme",
+      "valeur_premiere": "le chemin : rôle theme",
+      "decision": "rôle theme : contenu de la demande",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« demander le chemin » : le chemin est ce que l'on demande, le contenu de la demande"
+        },
+        {
+          "source": "parent",
+          "citation": "« en route, voyageur en cours de route » : le chemin n'est pas une chose figurée de la scène",
+          "notation": "46C513"
+        }
+      ],
+      "motif": "Le 5.6 écrit le contenu d'une parole en référent concept, rôle theme ; R-7 (objet direct, patient) ne vise pas le contenu d'un verbe de parole. Critère écrit en règle proposée A4-2.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au chemin la sorte concept (contenu de parole). Les deux fiches s'accordent sur individu ; que « demander le chemin » soit une parole rapportée n'est pas un texte explicite du guide mais la règle A4-2, née après l'accord : il n'est pas rouvert (O-9, O-10)."
+  },
+  "fiche_adjugee": "adjugees/4386ae04.json",
+  "regles_creees": []
+}

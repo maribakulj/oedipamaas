@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "85464687",
+  "notation": "48C8543",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48C854",
+   "mots": "theatrical genres",
+   "description": "les genres de la littérature théâtrale, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la 'commedia dell'arte' (type de théâtre nommé)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "COMMEDIA DELL'ARTE",
+      "mots": "'commedia dell'arte'"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['COMMEDIA DELL\\'ARTE'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y, la sorte du référent corrigée (individu). Nom de type iconographique entre guillemets (5.3). Ni pluriel, ni nom collectif, ni groupe : pas entite ; rien ne marque un contenu non figuré : pas concept (5.13, A3-4)."
+}

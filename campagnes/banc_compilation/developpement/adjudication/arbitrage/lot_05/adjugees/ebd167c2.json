@@ -1,0 +1,65 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ebd167c2",
+    "notation": "44BB16511",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un cortège de couronnement, d'une souveraine",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "procession",
+            "sorte": "individu",
+            "type": "lex:procession"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "coronation",
+            "porte_sur": "e1",
+            "propriete": "lex:coronation"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "female ruler",
+            "sorte": "individu",
+            "type": "lex:female_ruler"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "herite": true,
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), procession), propriete(v(e1), coronation), type(v(e3), female_ruler), relation(v(e1), of, v(e3))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche X : la souveraine est rattachée au cortège par le parent qualifié 44BB1651 (4.10) ; « female ruler » est un seul type (autre langue « souveraine », 5.2)."
+}

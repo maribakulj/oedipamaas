@@ -1,0 +1,172 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c3cb405b",
+  "notation": "48A9823",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "hybrid beings; human and animal forms mixed",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« êtres hybrides; formes composées d'éléments humains et d'animaux réunis » : deux termes, comme en anglais"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« monster » : aucun des deux termes seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "human and animal",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« human and animal forms mixed » : les formes mêlent l'humain et l'animal : les deux qualités à la fois"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » pourrait énumérer deux espèces de formes (humaines ou animales) : lecture écartée ici par « mixed »"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "ornament ~ hybrid beings; human and animal forms mixed",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« ornament ~ human parts », « ornament ~ human monstrosities » : le même « ~ »",
+     "notation": "48A9821"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ornement, traité sous l'aspect des êtres hybrides ou des formes mêlant l'humain et l'animal",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:ornament",
+      "mots": "ornament"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:hybrid_being",
+      "mots": "hybrid beings"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:form",
+      "mots": "forms"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": {
+       "conjonction": [
+        "lex:human",
+        "lex:animal"
+       ]
+      },
+      "mots": "human and animal"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": "lex:mixed",
+      "mots": "mixed"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "mots": "~"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2"
+       ],
+       [
+        "e3",
+        "e4",
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'ornement et les êtres hybrides"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux termes du D1 (énumération) écrits par une disjonction, parce que le second contient lui-même une coordination (« human and animal ») que je lis en conjonction à cause de « mixed ». Une sœur (48AA982) n'a pas de « ~ » : le lien thématique est une différence. L'ornement est dans le parent (« anthropomorphic ornament »)."
+}

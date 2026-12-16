@@ -1,0 +1,119 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3399fee5",
+    "notation": "41C6122",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "nouilles, spaghetti, etc.",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« nouilles » et « spaghetti », deux mots-clés : pas un seul des termes (3.2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« noodles, spaghetti, etc. » : la même liste"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "nouilles, spaghetti et autres produits du même genre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » en fin de liste : traité comme « and others » (R-23)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "41C612",
+      "mots": "denrées ~ farine et céréales",
+      "description": "le domaine des produits de farine et de céréales, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des nouilles ou des spaghetti, ou un autre produit du même genre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:nouille",
+                "lex:spaghetti"
+              ]
+            },
+            "marque": "difference",
+            "mots": "nouilles, spaghetti"
+          },
+          {
+            "id": "e2",
+            "nature": "autre",
+            "description": "un autre produit du même genre que les nouilles et les spaghetti (« etc. »)",
+            "marque": "difference",
+            "mots": "etc."
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1"
+              ],
+              [
+                "e2"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "ou([type(v(e1), nouille), type(v(e1), spaghetti)])",
+        "ajout": "l'un des termes nommés (nouilles ou spaghetti), et non un autre produit du même genre",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "autre",
+            "description": "la classe ouverte de « etc. » : un autre terme du même genre, que le langage ne peut nommer"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "R-23 : « etc. » donne un D13 (précision autre) et une disjonction entre les termes nommés et un élément autre ; la lecture est plus forte que représentable (Q : l'un des termes nommés). Énumération : les mots-clés gardent les deux termes. Ni le parent ni la sœur « céréales » ne contiennent ces termes : différence."
+}

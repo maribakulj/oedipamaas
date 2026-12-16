@@ -1,0 +1,37 @@
+{
+ "questions": {
+  "E1": "« Le sens proposé est-il un sens du mot dans la langue du texte ? » (oui / non / incertain). Un nom propre ou une entité sans rapport (une chute d'eau pour « ange ») vaut non.",
+  "E2": "« Est-ce le sens dans lequel le mot est employé dans ce texte ? » (oui / non / incertain). La question ne se pose que si E1 vaut oui ou incertain.",
+  "E3": "« Indépendamment de ce texte, ce sens est-il de ceux qu'emploient les descriptions d'œuvres d'art et le vocabulaire iconographique ? » (oui / non / incertain).",
+  "K": "Pour chaque sens cible : « Toute chose qui relève du sens proposé relève-t-elle aussi de ce sens cible ? » (oui / non / incertain)."
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, e1, e2 (absent si e1=non), e3, k: {sn: oui|non|incertain, ...} (absent sans cible), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "e1": "oui | non | incertain",
+   "e2": "oui | non | incertain ; absent si e1 vaut non",
+   "e3": "oui | non | incertain",
+   "k": "un objet {identifiant du sens cible : oui | non | incertain} avec tous les sens cibles de l'élément ; absent si l'élément n'a pas de sens cible",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "e1": "oui",
+    "e2": "oui",
+    "e3": "oui",
+    "k": {
+     "wn30:00000000-n": "oui"
+    },
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "e1": "non",
+    "e3": "non",
+    "justification": "..."
+   }
+  ]
+ }
+}

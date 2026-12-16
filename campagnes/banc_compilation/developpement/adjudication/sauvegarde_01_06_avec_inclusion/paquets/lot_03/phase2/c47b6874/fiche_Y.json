@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c47b6874",
+  "notation": "11H(BERNARD)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "monk and abbot",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités coordonnées d'un seul nom propre en apposition"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« moine cistercien et abbé » : de même"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le saint masculin du gabarit : le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bernard de Clairvaux, moine cistercien et abbé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "BERNARD",
+       "BERNARD OF CLAIRVAUX"
+      ],
+      "mots": "Bernard of Clairvaux"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:monk",
+        "lex:abbot"
+       ]
+      },
+      "mots": "monk and abbot"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:Cistercian",
+      "mots": "Cistercian"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: beehive, chained dragon, crucifix, cross with instruments of the Passion, (three) mitre at his feet, white dog",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['BERNARD', 'BERNARD OF CLAIRVAUX']), et([type(v(e1), monk), type(v(e1), abbot)]), propriete(v(e1), 'Cistercian')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un moine et un abbé, deux figures distinctes",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Bernard of Clairvaux, Cistercian monk and abbot » : un seul nom propre, les qualités sont les siennes (3.12)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« of Clairvaux » fait partie du nom (la clé est BERNARD OF CLAIRVAUX, comme ANTONY OF PADUA) ; doute : ce pourrait être une origine, relation vers un lieu. « Cistercian » : propriété du personnage (porte sur les deux qualités). Attributs facultatifs, avec « (three) », « with » : hors Φ."
+}

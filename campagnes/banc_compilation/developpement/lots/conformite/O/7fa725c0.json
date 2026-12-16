@@ -1,0 +1,11 @@
+{
+  "id": "7fa725c0",
+  "notation": "46C11211",
+  "langue": "fr",
+  "annotateur": "O",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/O/fiches.json"
+}

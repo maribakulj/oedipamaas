@@ -1,0 +1,203 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "73443919",
+  "notation": "94G6",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "fight between Ulysses and Ajax the Great",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« fight between X and Y » : un nom d'action avec deux figures (D2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Ulysses and Ajax the Great",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres coordonnés ; le « between » fait le D2 (3.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Achilles' arms",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "génitif saxon avec une figure (Achilles) : D4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94G",
+   "mots": "the tenth year of the Trojan war (part II): Achilles back to war; his last deeds and his death",
+   "description": "le cadre de la dixième année de la guerre de Troie, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une querelle entre Ulysse et Ajax le Grand, pour les armes d'Achille",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ulysses",
+      "sorte": "individu",
+      "nom": "ULYSSES"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ajax",
+      "sorte": "individu",
+      "nom": "AJAX"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "fight",
+      "predicat": "lex:fight"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "fight between Ulysses",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Ajax the Great",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Ulysses and Ajax the Great",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "between",
+      "description": "réciprocité : chacun combat l'autre",
+      "porte_sur": [
+       "e3",
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "arms",
+      "sorte": "entite",
+      "type": "lex:arm"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Achilles",
+      "sorte": "individu",
+      "nom": "ACHILLES"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "Achilles' arms",
+      "de": "e8",
+      "relation": "lex:'s",
+      "vers": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Achilles' arms",
+      "entre": [
+       "e8",
+       "e9"
+      ]
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "for Achilles' arms",
+      "de": "e3",
+      "relation": "lex:for",
+      "vers": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x1), ['ULYSSES']), nom(v(x2), ['AJAX']), evenement(v(e1), fight), role(v(e1), agent, v(x1)), role(v(e1), agent, v(x2)), role(v(e1), patient, v(x1)), role(v(e1), patient, v(x2)), distincts(v(x1), v(x2)), type(v(x3), arm), nom(v(x4), ['ACHILLES']), relation(v(x3), '''s', v(x4)), distincts(v(x3), v(x4)), relation(v(e1), for, v(x3))])",
+    "ajout": "Ulysse et Ajax sont chacun agent et patient du même combat, ce qui exprime la réciprocité en l'impliquant",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5",
+      "description": "« between » : la réciprocité n'a pas d'expression exacte"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Ajax the Great » : le surnom n'est pas une clé (5.3). Réciprocité : les deux agents + élément autre (3.5, L5). « for Achilles' arms » : relation lex:for de l'événement vers les armes (objet du combat) ; le guide ne règle pas ce complément. Seul Achilles est non distinctif (parent)."
+}

@@ -1,0 +1,232 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "274c2f80",
+  "notation": "11I72(JUDAS ISCARIOT)5",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Judas Iscariote (hors du contexte biblique) - adjonctions légendaires/historiques à la vie de personnages masculins du Nouveau Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I72(JUDAS ISCARIOT)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "parent",
+     "citation": "« Judas Iscariote (hors du contexte biblique) »",
+     "notation": "11I72(JUDAS ISCARIOT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Judas Iscariote (hors du contexte biblique) » : l'exclusion est reprise du parent",
+     "notation": "11I72(JUDAS ISCARIOT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "légendaires/historiques",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« / » entre deux adjectifs : alternative (et/ou)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Iscariote, hors contexte biblique, personnage masculin du Nouveau Testament, sous l'aspect d'adjonctions légendaires ou historiques à sa vie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Judas Iscariote",
+      "sorte": "individu",
+      "nom": [
+       "JUDAS ISCARIOT",
+       "JUDAS ISCARIOTE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(hors du contexte biblique)",
+      "portee": [
+       "e1"
+      ],
+      "description": "hors du contexte biblique : Judas Iscariote n'est pas figuré dans son contexte biblique"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "personnages",
+      "porte_sur": "e1",
+      "type": "lex:personnage"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "masculins",
+      "porte_sur": "e1",
+      "propriete": "lex:masculin"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Nouveau Testament",
+      "sorte": "concept",
+      "type": "lex:nouveau_testament"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du Nouveau Testament",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "adjonctions",
+      "sorte": "entite",
+      "type": "lex:adjonction"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "légendaires",
+      "porte_sur": "e7",
+      "propriete": "lex:légendaire"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "historiques",
+      "porte_sur": "e7",
+      "propriete": "lex:historique"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vie",
+      "sorte": "concept",
+      "type": "lex:vie"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "à la vie",
+      "de": "e7",
+      "relation": "lex:à",
+      "vers": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "adjonctions légendaires/historiques à la vie",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e10",
+       "e11"
+      ]
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e8"
+       ],
+       [
+        "e9"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "élément sans expression dans le langage des requêtes"
+     },
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« adjonctions », « vie » : mots de rubrique (4.9), donc un theme (L1). « / » lu comme et/ou : disjonction. Exclusion reprise du parent. Clés : celle de la notation, puis le libellé (Iscariote). « personnages masculins » : décomposé, difference car les sœurs 1 et 2 ne le disent pas."
+}

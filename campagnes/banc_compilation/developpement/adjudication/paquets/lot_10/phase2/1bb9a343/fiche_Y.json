@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1bb9a343",
+  "notation": "49H1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "49H",
+   "mots": "social sciences",
+   "description": "le domaine des sciences sociales"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la sociologie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:sociology",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "sociology"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x),sociology)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Classe simple, aucun déclencheur. Le parent « social sciences » n'est pas dans le libellé : hors Φ. Je donne la sorte concept (une discipline), choix sans effet sur la requête."
+}

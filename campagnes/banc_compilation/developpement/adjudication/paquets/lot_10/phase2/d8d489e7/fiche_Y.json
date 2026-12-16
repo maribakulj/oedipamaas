@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8d489e7",
+  "notation": "46C1595",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "dans une gare, à un abri",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« in station; shelter » : deux termes pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« gare » et « abri » : les deux séparés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un accident de chemin de fer, dans une gare ou à un abri",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:accident",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "accident"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:chemin_de_fer",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "chemin de fer"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:gare",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "gare"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:abri",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "abri"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "à"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3",
+        "e4"
+       ],
+       [
+        "e5",
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(a),accident), propriete(v(a),chemin_de_fer), ou([et([type(v(g),gare), relation(v(a),dans,v(g))]), et([type(v(b),abri), relation(v(a),'à',v(b))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 : deux lieux séparés par une virgule : énumération (les prépositions diffèrent : disjonction de deux branches). « (chemin de fer) » : glose de domaine entre parenthèses : pas de déclencheur ; propriété de l'accident (le parent dit « accident de chemin de fer »). Le guide ne dit pas comment écrire un domaine : choix."
+}

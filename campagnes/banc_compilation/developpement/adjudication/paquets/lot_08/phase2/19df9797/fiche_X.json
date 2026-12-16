@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "19df9797",
+  "notation": "73D82(NAILS)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "nails ~ instruments of the Passion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « instruments of the Passion » est l'aspect"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« cross ~ instruments of the Passion »",
+     "notation": "73D82(CROSS)"
+    },
+    {
+     "source": "parent",
+     "citation": "« single instruments of the Passion (with NAME) »",
+     "notation": "73D82(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des clous, traités sous l'aspect des instruments de la Passion",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'image et les instruments de la Passion"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "nails",
+      "sorte": "entite",
+      "type": "lex:nail"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "instruments",
+      "sorte": "concept",
+      "type": "lex:instrument"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Passion",
+      "sorte": "concept",
+      "type": "lex:passion"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of the Passion",
+      "de": "e2",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« ~ » commun au parent et à toutes les sœurs : non distinctif, lecture non représentable (7.2). Seul « nails » distingue. « nail (spike) » dans les mots-clés : le sens reste ouvert (lex:nail)."
+}

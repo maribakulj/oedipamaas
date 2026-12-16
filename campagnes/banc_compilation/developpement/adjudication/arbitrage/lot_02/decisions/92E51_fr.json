@@ -1,0 +1,55 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92E51",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/90315b94.json",
+    "empreinte": "4e136a5edd5e747c700c64c328538cc4f5ca70f3c1ed3a3602e57f0510103668"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/90315b94/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/90315b94/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 enumeration « Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' » et D6 « (Ripa) » ; Φ : un nom à trois clés, sans union (R-F1 non conforme)",
+      "valeur_Y": "mêmes constructions et même Φ que X (R-F1 non conforme)",
+      "valeur_premiere": "seulement le D6 « (Ripa) » : le « ; » sépare deux désignations de la même figure",
+      "decision": "Accord rouvert (unité venue par O-4) : pas de D1 ; le « ; » sépare deux désignations de Borée, appositions ; seul le D6 du renvoi est relevé.",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "love-affairs of Boreas",
+          "notation": "92E512"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "Borea overo Aquilone"
+        },
+        {
+          "source": "libelle",
+          "citation": "Borée (Aquilo), le vent du nord; 'Boreo overo Aquilone' (Ripa)"
+        }
+      ],
+      "motif": "Les enfants traitent d'une seule figure, et les mots-clés donnent le nom de Ripa comme un nom de Borée : les deux désignations sont celles d'une même figure. Comme la virgule de R-15, le « ; » entre elles sépare des appositions, non des termes d'un D1 ; les noms sont des clés (5.3). Le D1 des fiches demandait une union que des clés ne portent pas (R-F1, O-4). (règle A2-3, proposée)",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/90315b94.json"
+}

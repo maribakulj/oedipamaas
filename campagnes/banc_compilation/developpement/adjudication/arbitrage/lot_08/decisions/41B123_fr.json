@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41B123",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/55b13fa2.json",
+    "empreinte": "5e0580d2fe8569731000eea0ceb7512cf6f8d7b2fee23499da31c6b5b6bbf582"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/55b13fa2/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/55b13fa2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "gaz ; combustion référent concept ; relation lex:dégagé_par du gaz vers la combustion",
+      "valeur_Y": "gaz ; événement lex:dégager, gaz patient ; combustion référent concept, agent",
+      "valeur_premiere": "gaz ; événement lex:dégager, gaz patient ; combustion événement (nom d'action), agent",
+      "decision": "un événement lex:dégager, le gaz patient, la combustion agent, écrite comme événement",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« dégagé par la combustion » : participe passif à complément d'agent ; « combustion » est un nom d'action"
+        }
+      ],
+      "motif": "5.6 : un participe à participants est un événement, et le complément d'agent du passif est l'agent ; X en fait une relation. 5.6 : un nom d'action est un événement ; Y en fait un référent concept, que rien ne marque comme non figuré (5.13).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/55b13fa2.json",
+  "regles_creees": []
+}

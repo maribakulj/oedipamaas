@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4d01cef3",
+  "notation": "49E3951",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Magnum opus: les quatre étapes originales de la transmutation",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« Magnum opus: étapes supplémentaires de la transmutation » : même gabarit",
+     "notation": "49E3952"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« les étapes » ne sont pas une espèce du Magnum opus : pas `categorie`"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "quatre étapes",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "nigredo, albedo, citrinitas, rubedo : une étape seule relève de la notation",
+     "notation": "49E39511"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "enfants",
+     "citation": "49E39511 « nigredo (blackening) » : une image d'une seule étape relève de la notation, donc quatre étapes ne sont pas exigées",
+     "notation": "49E39511"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "dans le cadre du Magnum opus, les étapes originales (au nombre de quatre, ensemble connu) de la transmutation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:magnum_opus",
+      "marque": "difference",
+      "mots": "Magnum opus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:étape",
+      "marque": "difference",
+      "mots": "étapes"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:originale",
+      "marque": "difference",
+      "mots": "originales"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:transmutation",
+      "marque": "difference",
+      "mots": "transmutation"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "de la transmutation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), magnum_opus), type(v(e2), 'étape'), propriete(v(e2), originale), type(v(e4), transmutation), relation(v(e2), de, v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "quatre étapes distinctes doivent toutes être figurées",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "49E39511 « nigredo (blackening) » : une seule étape relève de la notation",
+     "notation": "49E39511"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 : `contexte_restrictif` (le Magnum opus est un cadre exigé, 4.3) ; doute : aucune source ne fixe la fonction du « : » ; le Magnum opus est écrit comme référent sans relation (le guide n'en prévoit pas). D12 : ensemble connu, car les enfants sont les quatre étapes une à une : pas de `nombre`. Aucune sœur ne partage tout."
+}

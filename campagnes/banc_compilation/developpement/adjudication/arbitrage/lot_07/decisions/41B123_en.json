@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41B123",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/c662b587.json",
+    "empreinte": "9a89bdc9fbdd5fc0409e9349b923ffc0f5f157f12e49d66c51d355bef0de36da"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/c662b587/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/c662b587/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« combustion » : référent (sorte processus)",
+      "valeur_Y": "« combustion » : référent (sorte individu)",
+      "valeur_premiere": "événement lex:combustion",
+      "decision": "événement lex:combustion",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« gases liberated by combustion » : « combustion » est un nom d'action, complément d'agent d'un participe passif"
+        }
+      ],
+      "motif": "Accord rouvert (O-9 : contraire à un texte explicite). 5.6 : « Un nom d'action (« mort », « creation », …) : un événement de prédicat le nom. » Rien ici n'oblige à un référent (pas de catégorie, à la différence de 31A4629(ERGOTISM)). Le point de sorte entre X et Y tombe avec lui : la sorte d'un événement n'entre pas dans les comparaisons (5.6). Variable à la fois événement et participant : voisin de O-7, signalé au bilan.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle agent de la combustion",
+      "valeur_Y": "rôle instrument de la combustion",
+      "valeur_premiere": "agent",
+      "decision": "agent",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« gases liberated by combustion » : « combustion » est un nom d'action, complément d'agent d'un participe passif"
+        }
+      ],
+      "motif": "5.6 : « Le passif : le complément d'agent … est l'agent. » Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/c662b587.json",
+  "regles_creees": []
+}

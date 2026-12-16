@@ -1,0 +1,122 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "459c9758",
+    "notation": "11H(JUDOC)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "ermite, pèlerin, prince breton",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "trois noms de qualité ou de fonction (ermite, pèlerin, prince) en apposition à un seul nom de figure"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the hermit, pilgrim, and erstwhile prince of Brittany » : mêmes qualités d'une seule figure"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« ermite », « pèlerin », « prince » : séparés, qualités du même personnage"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "pas de verbe, de possessif ni de « avec » entre les termes : pas des figures distinctes"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints (avec NOM)",
+      "description": "le personnage est un saint (gabarit de la notation à nom) ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Josse (Judocus), de Ponthieu, à la fois ermite, pèlerin et prince breton",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "JUDOC",
+              "JOSSE",
+              "JUDOCUS"
+            ],
+            "marque": "difference",
+            "mots": "Josse (Judocus)"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:ermite",
+                "lex:pèlerin",
+                "lex:prince"
+              ]
+            },
+            "marque": "difference",
+            "mots": "ermite, pèlerin, prince"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:breton",
+            "marque": "difference",
+            "mots": "breton"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PONTHIEU",
+            "marque": "difference",
+            "mots": "Ponthieu"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attribut possible : couronne en main ou aux pieds",
+          "marqueur": "attribut possible"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x1), ['JUDOC', 'JOSSE', 'JUDOCUS']), et([type(v(x1), ermite), type(v(x1), 'pèlerin'), type(v(x1), prince)]), propriete(v(x1), breton), nom(v(x4), ['PONTHIEU']), relation(v(x1), de, v(x4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Le D1 épithètes coordonnées, commun aux deux fiches, n'est pas rouvert (O-10 : R-15 en ferait une chaîne d'appositions, au même Φ). « prince breton » se décompose hors d'une union (5.2) : le type prince dans la conjonction, breton en propriété. « de Ponthieu » : origine, relation vers un lieu nommé (3.7). La liste « attribut possible » est facultative (4.9). Le nom du saint est la seule différence."
+}

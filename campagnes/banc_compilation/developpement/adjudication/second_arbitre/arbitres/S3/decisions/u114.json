@@ -1,0 +1,48 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48CC75611",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u114.json",
+    "empreinte": "bae5fd48576d0792d1683878d693d8a0e6c4cd71ab15f5882dcdeb98c402d4cb"
+  },
+  "fiches": {
+    "X": "paquets/u114/fiche_X.json",
+    "Y": "paquets/u114/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "lieu lex:air et propriété lex:plein",
+      "valeur_Y": "lieu lex:plein_air (un seul type)",
+      "valeur_premiere": "référent lex:air avec la propriété lex:plein",
+      "decision": "« plein air » se décompose : référent lex:air, propriété lex:plein",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« out of doors » : plusieurs mots"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« vielle » seul : aucun mot-clé ne donne « plein air »"
+        }
+      ],
+      "motif": "Le 5.2 : hors d'une union, un groupe de mots n'est un seul type que si une source le montre (autre langue d'un seul mot, mot-clé entier, mot de genre du 4.1) ; sinon il se décompose. Aucune de ces sources ici. Doute noté au bilan : une locution adverbiale figée n'a pas de critère propre (R-35 ne vise que les locutions prépositionnelles).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u114.json",
+  "regles_creees": []
+}

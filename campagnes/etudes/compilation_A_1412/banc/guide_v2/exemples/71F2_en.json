@@ -1,0 +1,102 @@
+{
+  "version_schema": "fiche-banc-definitions/2",
+  "version_guide": "2",
+  "unite": {
+    "id": "ex-71F2",
+    "notation": "71F2",
+    "langue": "en"
+  },
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "Judges 6-12",
+      "precisions": {
+        "reference_texte": [
+          "libelle_entier"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de livre biblique suivi de numéros de chapitres"
+        },
+        {
+          "source": "parent",
+          "notation": "71F",
+          "citation": "« the time of the Judges »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "71F1",
+          "citation": "« Judges 1-5 » : le même gabarit"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Judges 06-12 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une scène racontée aux chapitres 6 à 12 du livre des Juges",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "livre des Juges, chapitres 6 à 12",
+            "marque": "difference",
+            "mots": "Judges 6-12"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des juges (des magistrats) figurés",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les numéros « 6-12 » après le nom : une référence de chapitres"
+        },
+        {
+          "source": "parent",
+          "notation": "71F",
+          "citation": "« the time of the Judges » : une période du récit biblique"
+        },
+        {
+          "source": "enfants",
+          "notation": "71F21",
+          "citation": "« the time of Gideon (Jerubbaal) ~ the book of Judges »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le livre est commun au parent et aux sœurs ; les chapitres 6 à 12 distinguent la notation : l'élément est marqué différence."
+}

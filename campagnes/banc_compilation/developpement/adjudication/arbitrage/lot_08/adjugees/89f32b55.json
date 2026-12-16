@@ -1,0 +1,99 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "89f32b55",
+    "notation": "25FF24(MUSK-DEER)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "animaux à sabots : chevrotin - FF - animaux fabuleux",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« animaux à sabots : chevrotin » : chevrotin est une espèce de la catégorie",
+          "notation": "25F24(MUSK-DEER)"
+        },
+        {
+          "source": "parent",
+          "citation": "« animaux fabuleux ~ animaux à sabots (avec NOM) » : la qualification « fabuleux »",
+          "notation": "25FF24(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un chevrotin, animal à sabots, fabuleux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "nature": "referent",
+            "id": "e1",
+            "marque": "non_distinctif",
+            "mots": "animaux",
+            "sorte": "individu",
+            "type": "lex:animal"
+          },
+          {
+            "nature": "referent",
+            "id": "e2",
+            "marque": "non_distinctif",
+            "mots": "sabots",
+            "sorte": "entite",
+            "type": "lex:sabot"
+          },
+          {
+            "nature": "relation",
+            "id": "e3",
+            "marque": "non_distinctif",
+            "mots": "à",
+            "de": "e1",
+            "relation": "lex:à",
+            "vers": "e2"
+          },
+          {
+            "nature": "type",
+            "id": "e4",
+            "marque": "non_distinctif",
+            "mots": "chevrotin",
+            "porte_sur": "e1",
+            "type": "lex:chevrotin"
+          },
+          {
+            "nature": "propriete",
+            "id": "e5",
+            "marque": "non_distinctif",
+            "mots": "fabuleux",
+            "porte_sur": "e1",
+            "propriete": "lex:fabuleux"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), animal), type(v(e2), sabot), relation(v(e1), 'à', v(e2)), type(v(e1), chevrotin), propriete(v(e1), fabuleux)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents (4.10) : base 25F24(MUSK-DEER) et qualifié 25FF24(...) ; pas de construction pour « - FF - » ; D9 categorie (un seul « : »). Aucun D8 (pas de suffixe). Tout est implicite par l'un des deux parents : aucune difference (permis, § 6). « animaux à sabots » décomposé (aucune source n'en fait un seul mot)."
+}

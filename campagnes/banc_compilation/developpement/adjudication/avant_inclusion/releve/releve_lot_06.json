@@ -1,0 +1,6759 @@
+{
+ "lot": "06",
+ "annotateurs": {
+  "fiche_1": "P",
+  "fiche_2": "Q"
+ },
+ "annotateur_declare_dans_les_fiches": {
+  "P": [
+   "P"
+  ],
+  "Q": [
+   "Q"
+  ]
+ },
+ "n_unites": 100,
+ "unites": [
+  {
+   "id": "96e81815",
+   "notation": "11H(BONAVENTURA)",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Bonaventure, à la fois cardinal-évêque d'Albano et ministre général de l'Ordre franciscain",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Bonaventura, évêque cardinal d'Albano et ministre général de l'ordre franciscain",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 234,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "d8b67a25",
+   "notation": "11H(ERASMUS)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 162,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "fe460a60",
+   "notation": "11H(GILES)1",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 3,
+    "appariees": 3,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "saint Gilles (Aegidius), ermite et abbé bénédictin, sous l'angle des aspects spécifiques",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Gilles (Aegidius), ermite et abbé bénédictin : aspects spécifiques du saint",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 131,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "07cc2993",
+   "notation": "11H(GREGORY)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Grégoire le Grand, pape",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Grégoire le Grand, pape",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 133,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "8166caf9",
+   "notation": "11H(HOMOBONUS)13",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 3,
+    "appariees": 3,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "saint Hommebon, figuré comme fondateur d'un Ordre, sous l'angle des aspects spécifiques",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des aspects spécifiques, traités sous l'angle de saint Hommebon, saint comme fondateur d'un Ordre",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 59,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "a5d30037",
+   "notation": "11H(IVO)",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 120,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "5e8fb281",
+   "notation": "11H(JEROME)34",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 190,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "459c9758",
+   "notation": "11H(JUDOC)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Josse (Judocus), de Ponthieu, à la fois ermite, pèlerin et prince breton",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Josse (Judocus) de Ponthieu, à la fois ermite, pèlerin et prince breton",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 176,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "f08165ef",
+   "notation": "11H(KILIAN)43",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 49,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "74c9d250",
+   "notation": "11H(KILIAN)44",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 108,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "5a9c8e15",
+   "notation": "11H(LAMBERT)",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Lambert(us), évêque martyr de Maastricht et patron de Liège",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Lambert(us), évêque martyr de Maastricht et patron de Liège",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 165,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "f7ad7aaf",
+   "notation": "11H(LAZARUS)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 51,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "baf520ee",
+   "notation": "11H(ONUPHRIUS)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 33,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "38f5cc4c",
+   "notation": "11H(PETER MARTYR)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 71,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "bc1df206",
+   "notation": "11H(PHILIP BENIZZI)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servants",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servants",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 200,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "725d7099",
+   "notation": "11H(SERVATIUS)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 140,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "6ec65725",
+   "notation": "11H(SIMEON)",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 74,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "634a20f8",
+   "notation": "11H(SIMON STOCK)81",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Simon Stock, frère carme, saint : découverte ou translation de reliques du saint",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "découverte ou transport des reliques du saint Simon Stock, carme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 152,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "aa45514c",
+   "notation": "11H(STEPHEN)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 53,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "0dde56ec",
+   "notation": "11H(WENCESLAS)2",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 16,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "702a10c4",
+   "notation": "11H(WILLIAM OF MALEVAL)",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 11,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "b075487c",
+   "notation": "11H(ZENO)",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 220,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "51b8d9fe",
+   "notation": "11Q71443",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 89,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "06771660",
+   "notation": "11S711",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 3,
+    "appariees": 3,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "beauté (ou Pulchritudo), traitée sous l'aspect d'un des sept dons du corps",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "la beauté (Pulchritudo), traitée comme l'un des sept dons du corps",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 207,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "0f078999",
+   "notation": "12A52111",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "un couvre-chef du grand prêtre, traité sous l'aspect de la religion juive",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "le couvre-chef du grand prêtre, traité sous l'aspect de la religion juive",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 137,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "86eb2c8d",
+   "notation": "12F92(LUDI MEGALENSES)",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 174,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "0c678dbf",
+   "notation": "12L13(ODIN)",
+   "langue": "fr",
+   "motifs": [
+    "marquage"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [
+    {
+     "X": {
+      "lecture": "l1"
+     },
+     "Y": {
+      "lecture": "l1"
+     },
+     "elements_differents": {
+      "X": [
+       {
+        "element": "e2",
+        "nature": "type",
+        "mots": "dieu",
+        "marque": "non_distinctif"
+       }
+      ],
+      "Y": [
+       {
+        "element": "e2",
+        "nature": "type",
+        "mots": "dieu",
+        "marque": "difference"
+       }
+      ]
+     },
+     "vu_par_accord_pilote_v2": false
+    }
+   ],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "indetermine",
+     "constructions": [
+      {
+       "construction": "c1@l1",
+       "fonction": "variante_alternative",
+       "verdict": "indetermine",
+       "raison": "union de 2 termes sur e3 dont les mots « sagesse et de la magie » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+      }
+     ]
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": true,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": true,
+   "tirage": {
+    "octet": 204,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "fe657b4e",
+   "notation": "25F37(TROCHILUS)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des échassiers ou oiseaux riverains, qui sont des trochiles",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "un trochile, échassier ou oiseau riverain",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 41,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "6da1b61d",
+   "notation": "25F38(BUSTARD)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une outarde, oiseau coureur ou gallinacé",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des oiseaux (coureurs ou gallinacés) qui sont des outardes",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 12,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "4e1db6a1",
+   "notation": "25FF24(BISON)",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des animaux à sabots, qui sont des bisons, animaux fabuleux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "un bison, animal à sabots, fabuleux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 185,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "3e88a7b6",
+   "notation": "25FF26(WOMBAT)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "un wombat (phascolome), rongeur, animal fabuleux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des rongeurs, qui sont des wombats (phascolomes), animaux fabuleux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 54,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "a32d3521",
+   "notation": "25FF94",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 202,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "43d2217c",
+   "notation": "25G2111(PEA)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 161,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "dd279819",
+   "notation": "25G31(JUNIPER)",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "un genévrier, arbuste",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des arbustes, qui sont des genévriers",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 208,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "c413af08",
+   "notation": "25II155",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une tour ou une tour d'horloge, traitée sous l'aspect des décorations monumentales, dans une cité idéale",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une tour ou tour d'horloge, traitée sous l'aspect des décorations monumentales d'une cité idéale",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 158,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "8633f989",
+   "notation": "26F22",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Pruina, ou le temps d'hiver (un seul référent)",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "« Pruina », ou le temps hivernal",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 161,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "ac9ea73a",
+   "notation": "31A2352",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 5,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "fec02744",
+   "notation": "31A2361",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 108,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "f3ec2395",
+   "notation": "31A26212",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une figure, une jambe devant l'autre, un genou plié, qui allonge une botte",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une jambe devant l'autre, un genou plié, et l'acte d'allonger une botte",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 178,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "1227cadf",
+   "notation": "31AA237",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 143,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "e1fc6231",
+   "notation": "33B12",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 245,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "422a42cb",
+   "notation": "33CC333",
+   "langue": "fr",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 3,
+    "appariees": 3,
+    "non_appariees": [],
+    "fonctions_differentes": [
+     {
+      "declencheurs": "D1",
+      "X": {
+       "id": "c2",
+       "fonctions": [
+        "coordination_entites"
+       ],
+       "etendue": "richesse et jeunesse"
+      },
+      "Y": {
+       "id": "c2",
+       "fonctions": [
+        "autre"
+       ],
+       "etendue": "richesse et jeunesse"
+      }
+     }
+    ],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une femme fait son choix entre la richesse et la jeunesse",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "le choix, entre richesse et jeunesse, que fait une femme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 104,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "e9595039",
+   "notation": "41AA193",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une péniche aménagée, relevant de l'architecture civique, vue de l'intérieur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une péniche aménagée, vue en architecture civile, intérieur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 2,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "79e523dd",
+   "notation": "42A31",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 114,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "5645ea4f",
+   "notation": "43C941",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des danses en groupe de gens de niveau social supérieur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une danse en groupe, dont les danseurs sont des gens d'un niveau social supérieur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 40,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "3438ac5b",
+   "notation": "44G171",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une épreuve judiciaire par le feu ou par la chaleur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une ordalie par le feu ou par la chaleur",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 34,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "553e4dd1",
+   "notation": "45B433",
+   "langue": "fr",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [
+     {
+      "fiche": "X",
+      "declencheurs": "D1",
+      "construction": {
+       "id": "c1",
+       "fonctions": [
+        "variante_alternative"
+       ],
+       "etendue": "décorations, médailles"
+      }
+     }
+    ],
+    "fonctions_differentes": [
+     {
+      "declencheurs": "D1",
+      "X": {
+       "id": "c2",
+       "fonctions": [
+        "enumeration"
+       ],
+       "etendue": "décorations, médailles et autres marques d'honneur militaire"
+      },
+      "Y": {
+       "id": "c1",
+       "fonctions": [
+        "variante_alternative"
+       ],
+       "etendue": "décorations, médailles et autres marques d'honneur militaire"
+      }
+     }
+    ],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des décorations, médailles ou autres marques d'honneur militaire, en dehors de celles des sœurs (promotion, citation)",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des décorations, médailles ou marques d'honneur militaire (au moins une, et pas d'autres cas que ceux des sœurs)",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "indetermine",
+     "constructions": [
+      {
+       "construction": "c1@l1",
+       "fonction": "variante_alternative",
+       "verdict": "indetermine",
+       "raison": "union de 3 termes sur e1 dont les mots « décorations, médailles et autres marques d'honneur militaire » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+      }
+     ]
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": true,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 6,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "b4118b16",
+   "notation": "46B222",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 208,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "dbd3da6e",
+   "notation": "46C1113",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 36,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "348b5e97",
+   "notation": "47A",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 9,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "6759a39b",
+   "notation": "48AA98312",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des vrilles, traitées sous l'aspect de l'ornement, stylisé",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des vrilles stylisées, traitées sous l'aspect de l'ornement",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 218,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "08eac0cb",
+   "notation": "48C822",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 197,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "7dc76976",
+   "notation": "48CC73513",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "une flûte traversière, en plein air",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "une flûte traversière, en plein air",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 239,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "cc344b6f",
+   "notation": "51F52",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 125,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "dcd7f4da",
+   "notation": "71D1833",
+   "langue": "en",
+   "motifs": [
+    "ambiguite",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "intrinseque",
+    "Y": "aucune",
+    "desaccord": true
+   },
+   "lectures": {
+    "n_X": 2,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [
+     {
+      "fiche": "X",
+      "lecture": {
+       "id": "l2",
+       "paraphrase": "les préparatifs, qui se font dans la maison de Joseph, du banquet",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      }
+     }
+    ],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 99,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "d643ec03",
+   "notation": "71E1112",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "le Pharaon ordonne le harcèlement du peuple juif",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "le Pharaon ordonne le harcèlement du peuple juif",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 227,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "1337690d",
+   "notation": "71E126",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Moïse frappe l'eau du rocher",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Moïse frappe l'eau du rocher",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 91,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "a6b8934c",
+   "notation": "71E134",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 97,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "88aaa8a5",
+   "notation": "71E337",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 31,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "9e44861d",
+   "notation": "71F21882",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Abimélek a la tête fracassée par une meule, lancée par une femme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Abimélek a la tête fracassée par une meule, que lance une femme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 201,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "0cc9cb51",
+   "notation": "71H5322",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 253,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "d9e64035",
+   "notation": "71I43",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 67,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "98305b41",
+   "notation": "71L122",
+   "langue": "en",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [
+     {
+      "fiche": "X",
+      "declencheurs": "D4",
+      "construction": {
+       "id": "c2",
+       "fonctions": [
+        "possession_parente"
+       ],
+       "etendue": "Abijah's war"
+      }
+     }
+    ],
+    "fonctions_differentes": [],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "la guerre d'Abiam contre Jéroboam d'Israël",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "la guerre d'Abiam contre Jéroboam d'Israël",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 206,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "fb969bef",
+   "notation": "71M54",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Élie vient au mont Horeb, où il demeure dans une caverne",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Élie arrive au mont Horeb, où il demeure dans une caverne",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 145,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "0c3e4e81",
+   "notation": "71Q24",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 38,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "8b35ffc5",
+   "notation": "71Z38",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 161,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "ddcdde56",
+   "notation": "73A2354",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "la grossesse d'Anna (une chose qui est à Anna)",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "la grossesse d'Anne",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 195,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "053af449",
+   "notation": "73B21",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 170,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "1f6e3373",
+   "notation": "73C465",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 169,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "33b4c485",
+   "notation": "73C7477",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Jésus-Christ déclare qu'il est le juge véridique",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Jésus-Christ déclare qu'il est le juge véridique (contenu de la parole, non figuré)",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 128,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "a403006e",
+   "notation": "73D322",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Jésus-Christ devant le Sanhédrin et devant le grand-prêtre Caïphe",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Jésus-Christ devant le Sanhédrin et le grand-prêtre Caïphe",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": [
+     {
+      "fonctions": "coordination_entites",
+      "X": {
+       "construction": "c1",
+       "precisions": "coordination_entites=designation_d_episode"
+      },
+      "Y": {
+       "construction": "c1",
+       "precisions": "coordination_entites=copresence"
+      }
+     }
+    ]
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 165,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "6629dc70",
+   "notation": "73D642",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 35,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "7268c161",
+   "notation": "73D82(LANCE)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 47,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "613fc969",
+   "notation": "73F2147",
+   "langue": "en",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [
+     {
+      "fiche": "X",
+      "declencheurs": "D4",
+      "construction": {
+       "id": "c2",
+       "fonctions": [
+        "possession_parente"
+       ],
+       "etendue": "Peter's escape"
+      }
+     }
+    ],
+    "fonctions_differentes": [],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "après la découverte de l'évasion de Pierre, Hérode Agrippa condamne les geôliers",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "après la découverte de l'évasion de Pierre, Hérode Agrippa condamne les geôliers",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 212,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "45080d52",
+   "notation": "73F2236",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "la procédure contre Paul à Jérusalem",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "les poursuites engagées contre Paul à Jérusalem",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 208,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "5b398861",
+   "notation": "73F223812",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Paul guérit l'oreille de Jérôme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Paul guérit l'oreille de Jérôme",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 119,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "b029506f",
+   "notation": "73F25211",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "non_conforme",
+     "constructions": [
+      {
+       "construction": "c2@l1",
+       "fonction": "variante_alternative",
+       "verdict": "non_conforme",
+       "raison": "aucune union ni disjonction de Φ ne correspond à l'étendue « Matthew (or Matthias) » (0 union(s) et 0 disjonction(s) dans Φ, sans lien avec elle) : l'alternative n'est pas exprimée (§ 3.1, § 3.2, § 5.12 ; CHANGEMENTS_V2_1 F1)."
+      }
+     ]
+    },
+    "Y": {
+     "verdict": "non_conforme",
+     "constructions": [
+      {
+       "construction": "c2@l1",
+       "fonction": "variante_alternative",
+       "verdict": "non_conforme",
+       "raison": "aucune union ni disjonction de Φ ne correspond à l'étendue « Matthew (or Matthias) » (0 union(s) et 0 disjonction(s) dans Φ, sans lien avec elle) : l'alternative n'est pas exprimée (§ 3.1, § 3.2, § 5.12 ; CHANGEMENTS_V2_1 F1)."
+      }
+     ]
+    }
+   },
+   "motif_conformite": true,
+   "motif_conformite_seul": true,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 179,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "7e27bf1e",
+   "notation": "83(OVID, Metamorphoses II:508-530)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": [
+     {
+      "fonctions": "coordination_entites",
+      "X": {
+       "construction": "c1",
+       "precisions": "coordination_entites=copresence"
+      },
+      "Y": {
+       "construction": "c2",
+       "precisions": "coordination_entites=designation_d_episode"
+      }
+     }
+    ]
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 6,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "50fcee28",
+   "notation": "83(OVID, Metamorphoses V:385-424)",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Calliope chante : Dis et l'enlèvement de Proserpine",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Calliope chante : l'image montre Calliope qui chante, Dis, et l'enlèvement de Proserpine",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": [
+     {
+      "fonctions": "deux_points_aspects",
+      "X": {
+       "construction": "c1",
+       "precisions": "deux_points_aspects=categorie"
+      },
+      "Y": {
+       "construction": "c1",
+       "precisions": "deux_points_aspects=contexte_restrictif"
+      }
+     }
+    ]
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 179,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "fbf7c1f1",
+   "notation": "83(OVID, Metamorphoses XIII:123-381)",
+   "langue": "en",
+   "motifs": [
+    "marquage"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [
+    {
+     "X": {
+      "lecture": "l1"
+     },
+     "Y": {
+      "lecture": "l1"
+     },
+     "elements_differents": {
+      "X": [
+       {
+        "element": "e2",
+        "nature": "referent",
+        "mots": "arms",
+        "marque": "difference"
+       },
+       {
+        "element": "e4",
+        "nature": "referent",
+        "mots": "Ulysses",
+        "marque": "difference"
+       }
+      ],
+      "Y": [
+       {
+        "element": "e2",
+        "nature": "referent",
+        "mots": "arms",
+        "marque": "difference"
+       },
+       {
+        "element": "e5",
+        "nature": "referent",
+        "mots": "Ulysses",
+        "marque": "non_distinctif"
+       }
+      ]
+     },
+     "vu_par_accord_pilote_v2": true
+    }
+   ],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": true,
+   "tirage": {
+    "octet": 207,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "8620f0f7",
+   "notation": "83(OVID, Metamorphoses XIII:576-622)",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 10,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "d53531ba",
+   "notation": "92C35",
+   "langue": "fr",
+   "motifs": [
+    "constructions"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 3,
+    "appariees": 2,
+    "non_appariees": [
+     {
+      "fiche": "Y",
+      "declencheurs": "D13",
+      "construction": {
+       "id": "c3",
+       "fonctions": [
+        "ellipse"
+       ],
+       "etendue": "activités"
+      }
+     }
+    ],
+    "fonctions_differentes": [],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "intrinseque",
+    "Y": "intrinseque",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 2,
+    "n_Y": 2,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     },
+     {
+      "X": "l2",
+      "Y": "l2"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 13,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "4c3aa075",
+   "notation": "92E41",
+   "langue": "en",
+   "motifs": [
+    "marquage"
+   ],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [
+    {
+     "X": {
+      "lecture": "l1"
+     },
+     "Y": {
+      "lecture": "l1"
+     },
+     "elements_differents": {
+      "X": [
+       {
+        "element": "e1",
+        "nature": "referent",
+        "mots": "Hesperus (Vesper)",
+        "marque": "non_distinctif"
+       }
+      ],
+      "Y": [
+       {
+        "element": "e1",
+        "nature": "referent",
+        "mots": "Hesperus (Vesper)",
+        "marque": "difference"
+       }
+      ]
+     },
+     "vu_par_accord_pilote_v2": true
+    }
+   ],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": true,
+   "tirage": {
+    "octet": 112,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "9af1b315",
+   "notation": "92I7117",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Méduse, une des Gorgones, patronne, sous l'angle des aspects spécifiques ou allégoriques",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Méduse, une des Gorgones, traitée sous les aspects spécifiques, allégoriques, ou comme protectrice",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "indetermine",
+     "constructions": [
+      {
+       "construction": "c1@l1",
+       "fonction": "enumeration",
+       "verdict": "indetermine",
+       "raison": "union de 2 termes sur e3 dont les mots « specific aspects, allegorical aspects » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+      }
+     ]
+    }
+   },
+   "motif_conformite": true,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 139,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "3c6b1f7d",
+   "notation": "92K11",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "non_conforme",
+     "constructions": [
+      {
+       "construction": "c1@l1",
+       "fonction": "enumeration",
+       "verdict": "non_conforme",
+       "raison": "aucune union ni disjonction de Φ ne correspond à l'étendue « (histoire d')Achéloüs; 'Acheloo' (Ripa) » (0 union(s) et 0 disjonction(s) dans Φ, sans lien avec elle) : l'alternative n'est pas exprimée (§ 3.1, § 3.2, § 5.12 ; CHANGEMENTS_V2_1 F1)."
+      }
+     ]
+    },
+    "Y": {
+     "verdict": "non_conforme",
+     "constructions": [
+      {
+       "construction": "c1@l1",
+       "fonction": "enumeration",
+       "verdict": "non_conforme",
+       "raison": "aucune union ni disjonction de Φ ne correspond à l'étendue « Achéloüs; 'Acheloo' » (0 union(s) et 0 disjonction(s) dans Φ, sans lien avec elle) : l'alternative n'est pas exprimée (§ 3.1, § 3.2, § 5.12 ; CHANGEMENTS_V2_1 F1)."
+      }
+     ]
+    }
+   },
+   "motif_conformite": true,
+   "motif_conformite_seul": true,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 191,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "7e0d96b1",
+   "notation": "92L72151",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 0,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "995aa293",
+   "notation": "92LL7141",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 3,
+    "n_Y": 3,
+    "appariees": 3,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "un combat de centaures (centauromachie), les centaures étant des femelles",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des centaures qui se battent, ou une centauromachie, centaures femelles (en général)",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 41,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "2cd3ddd5",
+   "notation": "94L3322",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Hercule tue Ladon, un dragon qui gardait l'arbre des Hespérides",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Hercule abat Ladon, le dragon qui gardait l'arbre des Hespérides",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 174,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "01697854",
+   "notation": "94L4116",
+   "langue": "en",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [
+     {
+      "fiche": "X",
+      "declencheurs": "D4",
+      "construction": {
+       "id": "c2",
+       "fonctions": [
+        "possession_parente"
+       ],
+       "etendue": "Hercules' fight"
+      }
+     }
+    ],
+    "fonctions_differentes": [],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Hercule combat les centaures",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_seulement_plus_forte"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "le combat d'Hercule avec les centaures",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_seulement_plus_forte"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 32,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "da72222f",
+   "notation": "95A(GERYON)8",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 206,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "ed701297",
+   "notation": "96A17",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 0,
+    "n_Y": 0,
+    "appariees": 0,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 41,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "3ed4f5bc",
+   "notation": "96A3431",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 57,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "5f86b2c6",
+   "notation": "97O8",
+   "langue": "fr",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "des métamorphoses d'objets, de plantes ou de fleurs, autres que celles des sœurs",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "des métamorphoses d'objets, de plantes ou de fleurs, hors les cas des sœurs",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "conforme",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "conforme",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 150,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "aa069bb4",
+   "notation": "98B(ALEXANDER THE GREAT)5341",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Alexandre reçoit les clés de Babylone",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Alexandre reçoit les clés de Babylone",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 159,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "8f542c42",
+   "notation": "98B(COMMODUS)3",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 51,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "95978174",
+   "notation": "98B(JUBELLIUS TAUREA, T.)68",
+   "langue": "fr",
+   "motifs": [
+    "constructions",
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 9,
+    "n_Y": 8,
+    "appariees": 8,
+    "non_appariees": [
+     {
+      "fiche": "X",
+      "declencheurs": "D4",
+      "construction": {
+       "id": "c9",
+       "fonctions": [
+        "possession_parente"
+       ],
+       "etendue": "la clémence du Sénat"
+      }
+     }
+    ],
+    "fonctions_differentes": [],
+    "desaccord": true
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "la mort de T. Jubellius Taurea : amené devant le tribunal de Fulvius Flaccus, il tue sa femme et ses enfants, puis se tue, pour montrer qu'il préfère mourir à la clémence du Sénat",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "la mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants, puis lui-même, pour montrer qu'il préfère mourir plutôt que bénéficier de la clémence du Sénat",
+       "forme_phi": "schema_controle",
+       "representabilite": "non_representable"
+      },
+      "representabilite_differe": true
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 241,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "13e14784",
+   "notation": "98B(PTOLEMY II)51",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 174,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "1294fe20",
+   "notation": "98B(TORQUATUS, T.M.)2",
+   "langue": "fr",
+   "motifs": [],
+   "constructions": {
+    "n_X": 1,
+    "n_Y": 1,
+    "appariees": 1,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 197,
+    "fiche_1_est": "Y"
+   }
+  },
+  {
+   "id": "d4df1c19",
+   "notation": "98C(AGRIPPINA THE ELDER)9",
+   "langue": "en",
+   "motifs": [],
+   "constructions": {
+    "n_X": 2,
+    "n_Y": 2,
+    "appariees": 2,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [
+     {
+      "X": "l1",
+      "Y": "l1"
+     }
+    ],
+    "a_juger": [],
+    "sans_candidate": [],
+    "desaccord": false,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": []
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": false,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 244,
+    "fiche_1_est": "X"
+   }
+  },
+  {
+   "id": "a295911a",
+   "notation": "98C(CORNELIA)51",
+   "langue": "en",
+   "motifs": [
+    "lectures"
+   ],
+   "constructions": {
+    "n_X": 6,
+    "n_Y": 6,
+    "appariees": 6,
+    "non_appariees": [],
+    "fonctions_differentes": [],
+    "desaccord": false
+   },
+   "ambiguite": {
+    "X": "aucune",
+    "Y": "aucune",
+    "desaccord": false
+   },
+   "lectures": {
+    "n_X": 1,
+    "n_Y": 1,
+    "equivalentes": [],
+    "a_juger": [
+     {
+      "X": {
+       "id": "l1",
+       "paraphrase": "Cornélie présente ses deux jeunes fils, Tiberius et Gaius S. Gracchus, à une matrone romaine qui avait étalé ses bijoux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "Y": {
+       "id": "l1",
+       "paraphrase": "Cornelia présente ses deux jeunes fils, Tiberius et Gaius S. Gracchus, à une matrone romaine qui avait fait étalage de ses bijoux",
+       "forme_phi": "schema_controle",
+       "representabilite": "representable_equivalente"
+      },
+      "representabilite_differe": false
+     }
+    ],
+    "sans_candidate": [],
+    "desaccord": true,
+    "ecart_cle_E3": false
+   },
+   "representabilite": [],
+   "marquage": [],
+   "ecart_cle_E3": false,
+   "seul_ecart_cle_E3": false,
+   "information": {
+    "precisions_differentes": [
+     {
+      "fonctions": "numeral",
+      "X": {
+       "construction": "c4",
+       "precisions": "numeral=cardinalite_figuree"
+      },
+      "Y": {
+       "construction": "c6",
+       "precisions": "numeral=epithete_d_un_ensemble"
+      }
+     }
+    ]
+   },
+   "conformite": {
+    "X": {
+     "verdict": "sans_objet",
+     "constructions": []
+    },
+    "Y": {
+     "verdict": "sans_objet",
+     "constructions": []
+    }
+   },
+   "motif_conformite": false,
+   "motif_conformite_seul": false,
+   "a_adjuger": true,
+   "mineur_seul": false,
+   "tirage": {
+    "octet": 105,
+    "fiche_1_est": "Y"
+   }
+  }
+ ],
+ "comptes": {
+  "unites": 100,
+  "a_adjuger": 52,
+  "avec_desaccord": 50,
+  "desaccord_majeur": 47,
+  "desaccord_mineur_seul": 3,
+  "constructions": 7,
+  "constructions_non_appariees": 6,
+  "constructions_fonctions_differentes": 2,
+  "ambiguite": 1,
+  "lectures": 46,
+  "lectures_paires_a_juger": 45,
+  "lectures_sans_candidate": 1,
+  "representabilite": 0,
+  "representabilite_dans_paires_a_juger": 1,
+  "marquage_mineur": 3,
+  "marquage_vu_seulement_par_le_type": 1,
+  "conformite_toutes": 5,
+  "conformite_seule": 2,
+  "conformite_avec_desaccord": 3,
+  "ecart_cle_E3": 0,
+  "ecart_cle_E3_seul_desaccord": 0,
+  "precisions_differentes_information": 4
+ }
+}

@@ -1,0 +1,160 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "1039b8cf",
+    "notation": "11H(BENEDICT)",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "abbot of Monte Cassino and founder of the Benedictine Order",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux fonctions coordonnées, en apposition au seul nom « Benedict of Nurcia »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« abbé du Mont Cassin et fondateur de l'ordre des Bénédictins »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "male saints",
+      "description": "un saint, que le libellé ne dit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Benoît de Nursie, abbé du Mont-Cassin et fondateur de l'ordre bénédictin",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "BENEDICT",
+            "marque": "difference",
+            "mots": "Benedict"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "NURCIA",
+            "marque": "difference",
+            "mots": "Nurcia"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:abbot",
+                "lex:founder"
+              ]
+            },
+            "marque": "difference",
+            "mots": "abbot of Monte Cassino and founder"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MONTE CASSINO",
+            "marque": "difference",
+            "mots": "Monte Cassino"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e5",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:order",
+            "marque": "difference",
+            "mots": "Order"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e7",
+            "propriete": "lex:benedictine",
+            "marque": "difference",
+            "mots": "Benedictine"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "aspergillum, book, cup (sometimes broken), raven with loaf, sieve (or tray)",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(b), ['BENEDICT']), nom(v(n), ['NURCIA']), relation(v(b), of, v(n)), type(v(b), abbot), type(v(b), founder), nom(v(c), ['MONTE CASSINO']), relation(v(b), of, v(c)), type(v(o), order), propriete(v(o), benedictine), relation(v(b), of, v(o))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un abbé et un fondateur, deux figures distinctes",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "coordination_entites",
+          "precision": "copresence"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les deux termes sont en apposition au seul nom « Benedict of Nurcia » : deux fonctions d'une même figure"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Pas de D8 (aucun suffixe). « abbot … and founder … » : épithètes coordonnées d'un seul individu, conjonction (3.12) ; leurs compléments sont des relations. « of Nurcia », « of Monte Cassino » : origine et siège, relations vers des lieux (3.7, 5.3). « the Benedictine Order » : un nom commun à majuscule (le français dit « l'ordre ») : type. Attributs possibles : facultatifs. Le parent ne nomme personne : tout distingue ; le saint du parent n'est pas repris : contexte."
+}

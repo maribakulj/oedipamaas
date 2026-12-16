@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G3(INDIAN BANYAN)",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/b7219553.json",
+    "empreinte": "756d3e6c659e20d418f93c3ed028a8050165985e5c00e96716a553c086430865"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/b7219553/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/b7219553/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 sorte individu",
+      "valeur_Y": "e1 sorte entite",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« trees: Indian banyan » : la catégorie au pluriel de gabarit, l'espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : le référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte du mot de l'espèce, ici singulier : individu.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/b7219553.json",
+  "regles_creees": []
+}

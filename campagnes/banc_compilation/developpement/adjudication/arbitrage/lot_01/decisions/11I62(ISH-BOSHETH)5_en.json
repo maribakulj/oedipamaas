@@ -1,0 +1,61 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I62(ISH-BOSHETH)5",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/469b7b8e.json",
+  "empreinte": "86a4cc86bf5201e400133de4fe91e5d225daa931408fe9d3d36317c1fcc7c5e8"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/469b7b8e/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/469b7b8e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "variante_alternative (alternative_explicite)",
+   "valeur_Y": "enumeration",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Le 3.2 fixe la fonction : synonymes si une source le montre (autre langue plus courte, un seul terme en mot-clé, « i.e. », « or », « ou »), énumération sinon ; « / » n'est pas « or », l'autre langue garde les deux termes, les mots-clés sont des dérivés. Φ est le même (une union) : désaccord de forme (R-11).",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "exclusion portant sur le contexte biblique ; « Old Testament » nom ; aspect du theme avec la propriété legendary/historical",
+   "valeur_Y": "exclusion portant sur Ish-bosheth lui-même ; « Old Testament » type lex:old_testament ; propriété hors de l'aspect ; contexte 11I62(ISH-BOSHETH)",
+   "valeur_premiere": "comme X",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Ish-bosheth (not in biblical context) » : c'est le contexte biblique qui est nié, non la figure"
+    }
+   ],
+   "motif": "Y nie Ish-bosheth (portée e1), ce qui contredit le libellé, et laisse « legendary/historical » hors de l'aspect, donc exigé hors du theme. « Old Testament » est un nom propre (5.3). Le parent que le libellé répète est dans Φ, non en contexte (5.10).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/469b7b8e.json",
+ "regles_creees": [
+  "R-11"
+ ]
+}

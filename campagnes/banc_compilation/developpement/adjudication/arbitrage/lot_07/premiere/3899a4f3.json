@@ -1,0 +1,182 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3899a4f3",
+    "notation": "71Y2(Eccles. 12:11)",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "God whipping the Preacher",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un participe à complément, avec deux figures : Dieu et le Prêcheur"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« God », « whipping »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "'the sayings of the wise are like goads ...' ~ God whipping the Preacher",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » partage le libellé"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« 'a generation goes and a generation comes ...' ~ the three ages of man » : le même gabarit (citation ~ scène)",
+          "notation": "71Y2(Eccles. 1:4)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le verset cité (« the sayings of the wise are like goads… »), traité sous l'aspect de Dieu fouettant le Prêcheur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "'the sayings of the wise are like goads ...'",
+            "marque": "difference",
+            "mots": "'the sayings of the wise are like goads ...'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "GOD",
+            "marque": "difference",
+            "mots": "God"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": "lex:whip",
+            "marque": "difference",
+            "mots": "whipping"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "God whipping"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:preacher",
+            "marque": "non_distinctif",
+            "mots": "Preacher"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "whipping the Preacher"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "whipping"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "la citation du verset : un lien entre l'image et le texte"
+          },
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les paroles des sages, les sages et des aiguillons figurés comme une scène",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les guillemets simples marquent une citation, suivie de « ... » : le texte du verset, non une scène"
+        },
+        {
+          "source": "parent",
+          "citation": "« book of Ecclesiastes, the Preacher (with BOOK CHAPTER:VERSE) » : la notation désigne un verset",
+          "notation": "71Y2(...)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Règle du « ~ » (4.3) : un theme dont les sujets sont ce que dit X, et la scène Y dans l'aspect. X est une citation du verset, sans référent figuré : je l'écris par un source_texte (référence telle quelle, 3.10) et en fais le sujet du theme ; le guide ne dit pas ce cas. Pas de D6 : une citation n'est pas dans la liste fermée ; ses mots (« of the wise », « like ») ne font pas de construction. « the Preacher » est dans le parent (non distinctif) ; nom commun à majuscule : un type (5.3)."
+}

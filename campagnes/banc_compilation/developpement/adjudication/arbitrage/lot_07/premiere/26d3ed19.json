@@ -1,0 +1,99 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "26d3ed19",
+    "notation": "94P34",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnage_objet"
+      ],
+      "etendue": "Perseus with the Gorgon's head",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« with », non régi par un verbe, entre Persée et un objet"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Persée avec la tête coupée de Méduse »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "94P3",
+      "mots": "most important deeds: Perseus' conquest of Medusa",
+      "description": "la conquête de Méduse, cadre que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Persée avec la tête de la Gorgone",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PERSEUS",
+            "marque": "non_distinctif",
+            "mots": "Perseus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:gorgon_s_head",
+            "marque": "difference",
+            "mots": "Gorgon's head"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:with",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "with"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(p), ['PERSEUS']), type(v(t), gorgon_s_head), relation(v(p), with, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Persée, une tête, et la Gorgone figurée, distincte de la tête, qui la possède (D4)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« Perseus flies over the Libyan desert, carrying the head of Medusa » : la tête seule, sans la Gorgone ; une image de cet enfant ne satisferait pas cette lecture",
+          "notation": "94P341"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« la tête coupée de Méduse » : la tête est séparée de la Gorgone"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« the Gorgon's head » nomme un seul objet, que les mots-clés donnent entier (« Gorgon's head », « tête de Gorgone ») : un seul type, sans D4 (2.1, 5.2). Une possession exigerait la Gorgone figurée à part, ce que l'enfant 94P341 dément. Pas de distinction avec un objet (3.6). Persée vient du parent : non distinctif."
+}

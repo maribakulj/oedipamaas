@@ -1,0 +1,100 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0c678dbf",
+  "notation": "12L13(ODIN)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "la sagesse et de la magie",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« god of occult wisdom » : un seul terme pour deux (3.2, source 1)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« sagesse » seul parmi les deux termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12L13(...)",
+   "mots": "representations ~ gods, demi-gods, heroes etc. (with NAME) (Germanic and Scandinavian religions)",
+   "description": "le cadre des dieux, demi-dieux et héros des religions germanique et scandinave"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Odin, dieu de la sagesse ou de la magie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ODIN",
+      "mots": "Odin"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:dieu",
+      "mots": "dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:sagesse",
+        "lex:magie"
+       ]
+      },
+      "mots": "la sagesse et de la magie"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ODIN']), type(v(x), dieu), ou([type(v(x2), sagesse), type(v(x2), magie)]), relation(v(x), de, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Départage 3.2 : synonymes (autre langue à un terme ; mot-clé sagesse seul) : Φ = union, ce qui est contre-intuitif (« et » du français) mais imposé par la règle. « de la sagesse » : notion, relation lex:de sans D4. Pas de D8."
+}

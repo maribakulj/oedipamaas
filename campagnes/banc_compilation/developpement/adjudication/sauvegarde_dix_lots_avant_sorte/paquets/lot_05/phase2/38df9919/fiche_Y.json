@@ -1,0 +1,147 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "38df9919",
+  "notation": "25KK1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "landscapes in tropical and sub-tropical regions",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« landscapes » : un mot de genre (4.1), « in … regions » en précise le sujet"
+    },
+    {
+     "source": "parent",
+     "citation": "« landscapes in tropical and sub-tropical regions »",
+     "notation": "25K1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "ideal landscapes",
+   "precisions": {
+    "genre": [
+     "genre_pur"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« landscapes in the non-temperate zone … - KK - ideal landscapes » : la qualification",
+     "notation": "25KK"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "tropical and sub-tropical",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« tropical landscape » et « sub-tropical landscape » : deux mots-clés séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« tropicales ou subtropicales » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des paysages (genre) de régions tropicales ou subtropicales, et des paysages idéaux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "genre": "lex:landscape",
+      "mots": "landscapes"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:region",
+      "mots": "tropical and sub-tropical regions"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:tropical",
+        "lex:sub_tropical"
+       ]
+      },
+      "mots": "tropical and sub-tropical"
+     },
+     {
+      "id": "e4",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e2"
+      ],
+      "mots": "landscapes in tropical and sub-tropical regions"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "genre": "lex:ideal_landscape",
+      "mots": "ideal landscapes"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L3",
+      "description": "le lien entre le genre « paysage » et les régions représentées"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : pas de construction pour « - KK - ». Deux mots de genre (D7) : « landscapes » (avec sujet) et « ideal landscapes » (la qualification), écrits comme deux éléments genre. « tropical and sub-tropical » : énumération (union de deux propriétés) ; l'anglais « and » correspond à « ou » en français. Tout est non distinctif (parents 25K1 et 25KK)."
+}

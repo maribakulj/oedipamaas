@@ -1,0 +1,132 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d4525625",
+    "notation": "83(OVID, Metamorphoses XIII:429-480)",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Polydorus and Polyxena",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus distincts"
+        },
+        {
+          "source": "parent",
+          "citation": "« Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus » : le livre XIII des Métamorphoses, un recueil de récits",
+          "notation": "83(OVID, Metamorphoses XIII)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« The death of Ajax » : des épisodes du même livre",
+          "notation": "83(OVID, Metamorphoses XIII:382-398)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la mort de Polydore et la mort de Polyxène",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "POLYDORUS",
+            "marque": "difference",
+            "mots": "Polydorus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "POLYXENA",
+            "marque": "difference",
+            "mots": "Polyxena"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:death",
+            "marque": "difference",
+            "mots": "deaths"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "deaths of Polydorus"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:death",
+            "marque": "difference",
+            "mots": "deaths"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "Polyxena"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['POLYDORUS']), nom(v(b), ['POLYXENA']), distincts(v(a), v(b)), evenement(v(d), death), role(v(d), patient, v(a)), evenement(v(f), death), role(v(f), patient, v(b))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la mort de Polydore, Polyxène présente sans mourir",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« deaths » au pluriel : deux morts, l'une de chacun"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D2 : « deaths » est un pluriel distributif ; chaque mort n'a qu'un participant (critère que le guide ne donne pas). La référence à Ovide est dans la notation, non dans le libellé : pas de source_texte. Parent = un livre des Métamorphoses, recueil de récits : designation_d_episode (3.3), Φ inchangé. Le parent énumère des personnages (l'un ou l'autre) : il n'implique pas Polyxène, d'où différence."
+}

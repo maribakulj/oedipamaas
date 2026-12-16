@@ -1,0 +1,49 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bace1f9b",
+  "notation": "92N4",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "gods of the underworld",
+   "description": "le domaine des dieux des Enfers, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ker (Keres), les divinités ainsi nommées",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "KER",
+       "KERES"
+      ],
+      "mots": "Ker(es)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x1), ['KER', 'KERES'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Aucun déclencheur : « (es) » marque une variante de nom (clés KER, KERES, 5.3). Sorte individu, celle du singulier (R-8). Les dieux des Enfers du parent ne sont pas redits : contexte. Doute : une ou plusieurs figures."
+}

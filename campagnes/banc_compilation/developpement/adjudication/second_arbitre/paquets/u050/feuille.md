@@ -1,0 +1,21 @@
+### d1b6a619 — 48C5155 (en)
+
+- **Libellé (en)** : model-books ~ implements of painter
+- **Libellé (fr)** : livres de modèles ~ accessoires du peintre
+- **Parent(s)** :
+  - 48C515 — en : tools, implements of painter ; fr : outils, accessoires du peintre
+- **Sœurs** :
+  - 48C5151 — en : easel ; fr : chevalet
+  - 48C5152 — en : palette ; fr : palette
+  - 48C5153 — en : brushes ~ implements of painter ; fr : pinceaux ~ outils du peintre
+  - 48C5154 — en : manikin, dummy-figure ; fr : mannequin (statue articulée ~ artistes)
+  - 48C5156 — en : frame of painting, etc. ; fr : cadre, encadrement de peinture, etc.
+  - 48C5157 — en : maulstick ; fr : appuie-main
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - book
+  - model-book
+- **Mots-clés (fr)** :
+  - livre
+  - livre de modèles
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,590 @@
+[
+ {
+  "id": "6708445c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Ficelle = string, twine ; strand est un brin ou toron, seulement apparenté."
+ },
+ {
+  "id": "6943171d",
+  "reponse": "oui",
+  "justification": "Amphisbène = amphisbaena (reptile mythique ou lézard)."
+ },
+ {
+  "id": "9bb644ed",
+  "reponse": "oui",
+  "justification": "Bienveillance = kindness, benevolence ; kindheartedness proche. Doute : mot anglais peu courant."
+ },
+ {
+  "id": "400189c7",
+  "reponse": "oui",
+  "justification": "Fléau figuré = scourge."
+ },
+ {
+  "id": "22fc7c3a",
+  "reponse": "oui",
+  "justification": "Faisceau = bundle (anatomie, fibres)."
+ },
+ {
+  "id": "52e171aa",
+  "reponse": "oui",
+  "justification": "Sol, note de musique, même mot en solfège."
+ },
+ {
+  "id": "27d55ab1",
+  "reponse": "oui",
+  "justification": "Mégère = termagant, shrew."
+ },
+ {
+  "id": "cdbd2c30",
+  "reponse": "oui",
+  "justification": "Interdiction = prohibition, proscription. Doute : proscription plus soutenu."
+ },
+ {
+  "id": "ca2a07db",
+  "reponse": "oui",
+  "justification": "Abrogation (d'une loi) = repeal, cancellation. Doute : repeal plus précis."
+ },
+ {
+  "id": "c24d7fa9",
+  "reponse": "oui",
+  "justification": "Affrontement = clash, confrontation."
+ },
+ {
+  "id": "89b318a9",
+  "reponse": "oui",
+  "justification": "Curate, vicaire anglican, même mot. Doute : emprunt rare en français."
+ },
+ {
+  "id": "c95add5e",
+  "reponse": "oui",
+  "justification": "Sol (solfège) = G."
+ },
+ {
+  "id": "1205f448",
+  "reponse": "oui",
+  "justification": "Voyage = trip."
+ },
+ {
+  "id": "80b77229",
+  "reponse": "oui",
+  "justification": "Firme = firm."
+ },
+ {
+  "id": "f0f60243",
+  "reponse": "oui",
+  "justification": "Éclat (de verre, de bois) = sliver, splinter."
+ },
+ {
+  "id": "bd957bef",
+  "reponse": "oui",
+  "justification": "Cime = top, summit."
+ },
+ {
+  "id": "818f9b65",
+  "reponse": "oui",
+  "justification": "Embarras (gêne) = embarrassment."
+ },
+ {
+  "id": "db510e84",
+  "reponse": "oui",
+  "justification": "Acharnement = determination, relentlessness. Doute : doggedness plus exact."
+ },
+ {
+  "id": "59818f67",
+  "reponse": "oui",
+  "justification": "Objurgation = objurgation (reproche vif)."
+ },
+ {
+  "id": "85527cf5",
+  "reponse": "oui",
+  "justification": "Cime = peak."
+ },
+ {
+  "id": "33d783c7",
+  "reponse": "oui",
+  "justification": "Dessus-de-lit = bedcover, bedspread."
+ },
+ {
+  "id": "346234f2",
+  "reponse": "oui",
+  "justification": "Charge (poste, attaque, héraldique) = charge."
+ },
+ {
+  "id": "12bd23c9",
+  "reponse": "oui",
+  "justification": "Grâce = grace."
+ },
+ {
+  "id": "d9c0997a",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "6a2d5df4",
+  "reponse": "oui",
+  "justification": "Teinte = shade, tint."
+ },
+ {
+  "id": "dad9530a",
+  "reponse": "oui",
+  "justification": "Objectif (but) = goal."
+ },
+ {
+  "id": "b060e839",
+  "reponse": "oui",
+  "justification": "Mouchard (dispositif espion) = bug. Doute : l'indication vise l'indicateur, que bug ne rend pas."
+ },
+ {
+  "id": "2498c3df",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "10f108c2",
+  "reponse": "oui",
+  "justification": "Cane = (female) duck."
+ },
+ {
+  "id": "80f2378b",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "cbc2bffe",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "1005537e",
+  "reponse": "oui",
+  "justification": "Fils de pute = son of a bitch."
+ },
+ {
+  "id": "47ec4860",
+  "reponse": "oui",
+  "justification": "Labeur = labour, toil."
+ },
+ {
+  "id": "f019ff6a",
+  "reponse": "oui",
+  "justification": "Congrès = congress, convention (congrès d'un parti)."
+ },
+ {
+  "id": "4ad8333e",
+  "reponse": "oui",
+  "justification": "Suçon = hickey, love bite."
+ },
+ {
+  "id": "4d2ee8b0",
+  "reponse": "oui",
+  "justification": "Plat (de service) = platter, dish."
+ },
+ {
+  "id": "b05d4ef5",
+  "reponse": "oui",
+  "justification": "Tycoon, magnat : même mot."
+ },
+ {
+  "id": "3733f930",
+  "reponse": "oui",
+  "justification": "Indulgence (clémence) = mercy, leniency. Doute : leniency plus exact."
+ },
+ {
+  "id": "d5927133",
+  "reponse": "oui",
+  "justification": "Pilier = pillar, y compris au figuré."
+ },
+ {
+  "id": "e1238173",
+  "reponse": "oui",
+  "justification": "Cuvelage (de puits) = casing, tubbing."
+ },
+ {
+  "id": "8f1855be",
+  "reponse": "oui",
+  "justification": "Aurige = charioteer."
+ },
+ {
+  "id": "af950ea8",
+  "reponse": "oui",
+  "justification": "Boisseau = bushel (mesure)."
+ },
+ {
+  "id": "26508121",
+  "reponse": "oui",
+  "justification": "Mars = March."
+ },
+ {
+  "id": "839df4f9",
+  "reponse": "oui",
+  "justification": "Axe (de roue) = axle ; l'indication décrit ce sens."
+ },
+ {
+  "id": "f59e6d8b",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Broche (machine-outil) = spindle ; spike est une pointe, apparenté seulement."
+ },
+ {
+  "id": "a771eac5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Accommodation = accommodation, adaptation ; acclimatization = acclimatation, apparenté seulement. Doute : sens biologique voisin."
+ },
+ {
+  "id": "e52d3d10",
+  "reponse": "oui",
+  "justification": "Sommation (avant tir) = warning ; sommation de payer = summons. Doute."
+ },
+ {
+  "id": "2cbf96bd",
+  "reponse": "oui",
+  "justification": "Commerçant = tradesman, shopkeeper."
+ },
+ {
+  "id": "b4ea6a8e",
+  "reponse": "oui",
+  "justification": "Sauvetage au baseball = save."
+ },
+ {
+  "id": "f7522ee6",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "114943b1",
+  "reponse": "oui",
+  "justification": "Défaut = fault."
+ },
+ {
+  "id": "d6ff4b9e",
+  "reponse": "oui",
+  "justification": "Feinte = feint (mouvement trompeur, escrime, sport)."
+ },
+ {
+  "id": "245cab39",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Stupéfaction = astonishment ; awe est crainte admirative, apparenté seulement."
+ },
+ {
+  "id": "f91666cc",
+  "reponse": "oui",
+  "justification": "Radiation = radiation."
+ },
+ {
+  "id": "8ce17191",
+  "reponse": "oui",
+  "justification": "Nature (d'une chose, d'une personne) = character, nature. Doute : nature plus courant."
+ },
+ {
+  "id": "b0f8effa",
+  "reponse": "oui",
+  "justification": "Subversive, nom (personne subversive). Doute : emploi nominal rare en français."
+ },
+ {
+  "id": "36e996bd",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Arrondi = curve, rounded part ; roundness désigne la qualité, non la partie. Doute."
+ },
+ {
+  "id": "353cf14b",
+  "reponse": "oui",
+  "justification": "Enseignement = education (système d'enseignement)."
+ },
+ {
+  "id": "7d446030",
+  "reponse": "oui",
+  "justification": "Pétrin (embarras) = trouble, fix (être dans le pétrin)."
+ },
+ {
+  "id": "976d6de7",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "c91a68f7",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "7c248555",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Atmosphère (ambiance) = atmosphere ; air ne rend que « an air of » et l'air physique. Doute."
+ },
+ {
+  "id": "6f6b7657",
+  "reponse": "oui",
+  "justification": "Coupe (action de couper) = cut."
+ },
+ {
+  "id": "ff65ffe2",
+  "reponse": "oui",
+  "justification": "Réverbère = street lamp, streetlight."
+ },
+ {
+  "id": "fbcaaa62",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "62ececc6",
+  "reponse": "oui",
+  "justification": "Consommation (au café) = drink."
+ },
+ {
+  "id": "d7e4c1fe",
+  "reponse": "oui",
+  "justification": "Milieu (centre) = centre, middle."
+ },
+ {
+  "id": "dec48a1d",
+  "reponse": "oui",
+  "justification": "Shoshone = Shoshoni (variante d'orthographe, majuscule de nom de peuple)."
+ },
+ {
+  "id": "986afeb0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Tronçon = section, stretch ; stump est un moignon ou une souche."
+ },
+ {
+  "id": "fb85caf3",
+  "reponse": "oui",
+  "justification": "Étrille (pour chevaux) = currycomb."
+ },
+ {
+  "id": "d2ade7b3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Estime = esteem, regard ; standing (rang, réputation) apparenté seulement. Doute."
+ },
+ {
+  "id": "c71651b1",
+  "reponse": "oui",
+  "justification": "Rachat = repurchase, buyback."
+ },
+ {
+  "id": "cf43b521",
+  "reponse": "oui",
+  "justification": "Car (autocar) = coach."
+ },
+ {
+  "id": "905d4a4c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Histoire = story, tale ; account désigne un compte rendu, apparenté seulement. Doute."
+ },
+ {
+  "id": "8092b247",
+  "reponse": "oui",
+  "justification": "Support figuré (appui) = prop."
+ },
+ {
+  "id": "9e04704f",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "c5404ee2",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "98180162",
+  "reponse": "oui",
+  "justification": "Chambranle (de porte) = frame, doorframe."
+ },
+ {
+  "id": "8c511495",
+  "reponse": "oui",
+  "justification": "Carré d'agneau = rack of lamb."
+ },
+ {
+  "id": "663067ed",
+  "reponse": "oui",
+  "justification": "Barre (du navire) = wheel, helm."
+ },
+ {
+  "id": "b92ce500",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "1b3e049f",
+  "reponse": "oui",
+  "justification": "Tapage = uproar, racket."
+ },
+ {
+  "id": "c72ccac2",
+  "reponse": "oui",
+  "justification": "Chaos = disarray (même état de désordre). Doute : disarray moins fort que chaos."
+ },
+ {
+  "id": "3b11bfa3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Donnée = datum, given ; premise traduit prémisse. Doute : sens logique voisin."
+ },
+ {
+  "id": "86f4d19d",
+  "reponse": "oui",
+  "justification": "Retenue (arithmétique) = carry."
+ },
+ {
+  "id": "47ff7cd0",
+  "reponse": "oui",
+  "justification": "Fouet (de cuisine) = whisk."
+ },
+ {
+  "id": "672437cf",
+  "reponse": "oui",
+  "justification": "Céramique = ceramic."
+ },
+ {
+  "id": "67d99c2d",
+  "reponse": "oui",
+  "justification": "Gris = grey."
+ },
+ {
+  "id": "3e37887d",
+  "reponse": "oui",
+  "justification": "Origine = origin."
+ },
+ {
+  "id": "57b024b4",
+  "reponse": "oui",
+  "justification": "Geste (action, exploit) = deed. Doute : gesture plus courant."
+ },
+ {
+  "id": "9ddb3bc9",
+  "reponse": "oui",
+  "justification": "Écart par rapport à une norme = departure. Doute : deviation plus courant."
+ },
+ {
+  "id": "b0921b45",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "94858fb2",
+  "reponse": "oui",
+  "justification": "Lance = lance."
+ },
+ {
+  "id": "088c9d20",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "eaf2dd23",
+  "reponse": "oui",
+  "justification": "Ogre = ogre."
+ },
+ {
+  "id": "e2c2c592",
+  "reponse": "oui",
+  "justification": "Ardeur = ardour, passion (nuance d'intensité)."
+ },
+ {
+  "id": "e9ef21bf",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "348a9cb3",
+  "reponse": "oui",
+  "justification": "Emplette = purchase, buy. Doute : buy plutôt familier."
+ },
+ {
+  "id": "3b38223a",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "3233f6e7",
+  "reponse": "oui",
+  "justification": "Coup (de feu) = gunshot, shot."
+ },
+ {
+  "id": "29cad2a0",
+  "reponse": "oui",
+  "justification": "Réservation = reservation, booking."
+ },
+ {
+  "id": "ce8dee20",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Semestre = semester, half-year ; term (trimestre britannique) apparenté seulement. Doute."
+ },
+ {
+  "id": "2221e035",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "df7edabe",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Casse-pied = pest, bore, pain in the neck ; gadfly (critique importun) apparenté seulement. Doute."
+ },
+ {
+  "id": "7493dff1",
+  "reponse": "oui",
+  "justification": "Bogue informatique = bug."
+ },
+ {
+  "id": "2e8c58a8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Chose = thing ; case (cas, affaire) apparenté seulement."
+ },
+ {
+  "id": "26c09343",
+  "reponse": "oui",
+  "justification": "Maison (foyer) = home."
+ },
+ {
+  "id": "1361ce46",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "0c675521",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "bf2172e5",
+  "reponse": "oui",
+  "justification": "Solidité = solidity, sturdiness."
+ },
+ {
+  "id": "568441a7",
+  "reponse": "oui",
+  "justification": "Gouffre (financier) = pit, bottomless pit."
+ },
+ {
+  "id": "cf62f9d4",
+  "reponse": "oui",
+  "justification": "Équivalent usuel."
+ },
+ {
+  "id": "733d4ea6",
+  "reponse": "oui",
+  "justification": "Osselet = ossicle, small bone ; bonelet existe mais est rare. Doute."
+ },
+ {
+  "id": "0ec837f4",
+  "reponse": "oui",
+  "justification": "Mécène = patron (of the arts)."
+ },
+ {
+  "id": "f296be36",
+  "reponse": "oui",
+  "justification": "Dominion, même mot (dominion britannique)."
+ }
+]

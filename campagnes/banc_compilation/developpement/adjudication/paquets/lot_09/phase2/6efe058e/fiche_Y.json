@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6efe058e",
+  "notation": "11H(FRANCIS)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure est un saint ; le libellé ne le dit pas, le parent le fixe"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "François d'Assise, fondateur de l'Ordre des Frères Mineurs (Franciscains)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Francis(cus)",
+      "sorte": "individu",
+      "nom": [
+       "FRANCIS",
+       "FRANCISCUS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "founder",
+      "porte_sur": "e1",
+      "type": "lex:founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Order",
+      "sorte": "individu",
+      "type": "lex:order"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Friars Minor (Franciscans)",
+      "sorte": "entite",
+      "nom": [
+       "FRIARS MINOR",
+       "FRANCISCANS"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of Friars Minor",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of the Order",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Assisi",
+      "sorte": "individu",
+      "nom": "ASSISI"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of Assisi",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book, crucifix, lily, skull, stigmata",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['FRANCIS', 'FRANCISCUS']), type(v(x), founder), type(v(y), order), nom(v(z), ['FRIARS MINOR', 'FRANCISCANS']), relation(v(y), of, v(z)), relation(v(x), of, v(y)), nom(v(u), ['ASSISI']), relation(v(x), of, v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : apposition (« founder of …, Francis(cus) of Assisi »), « (Franciscans) » synonyme entre parenthèses (union), « Francis(cus) » variante de lettres (FRANCIS, FRANCISCUS), « of Assisi » lieu (relation), liste « possible attributes » facultative. « Friars Minor (Franciscans) » : groupe nommé (majuscule dans les deux langues, 5.3) ; « Order » : type (l'autre langue : « ordre »), doute."
+}

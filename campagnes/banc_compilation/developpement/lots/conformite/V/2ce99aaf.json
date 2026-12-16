@@ -1,0 +1,27 @@
+{
+  "id": "2ce99aaf",
+  "notation": "11I62(AARON)2",
+  "langue": "en",
+  "annotateur": "V",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "patron, intercessor",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:patron, lex:intercessor) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:patron",
+          "lex:intercessor"
+        ],
+        "element": "e2"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes (lex:patron, lex:intercessor) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/V/fiches.json"
+}

@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92E41",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/4c3aa075.json",
+    "empreinte": "5799228f454e6300c4327e80219563cc24bea1ec50b228de5eea934d378722e9"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/4c3aa075/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/4c3aa075/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "Hesperus : non_distinctif",
+      "valeur_Y": "Hesperus : difference",
+      "valeur_premiere": "Hesperus : difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Phosphorus, Heosphorus (Lucifer) » : la sœur unique ne contient pas Hesperus",
+          "notation": "92E42"
+        },
+        {
+          "source": "parent",
+          "citation": "« Hesperus and Phosphorus, evening and morning star » : deux termes que les enfants du parent reprennent un à un",
+          "notation": "92E4"
+        }
+      ],
+      "motif": "Le parent n'implique Hesperus que si sa coordination exige les deux figures ; ses deux enfants (cette notation et sa sœur) reprennent les termes un à un, marque de l'énumération (3.1) : il n'implique que leur union (règle A6-3). Hesperus n'est pas dans la sœur : c'est la différence (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/4c3aa075.json",
+  "regles_creees": []
+}

@@ -1,0 +1,69 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2dc736d",
+  "notation": "48A96",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "psychotic and psychiatric art",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« psychotic art » et « psychiatric art » : deux mots-clés séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« art psychotique et psychopathologique » : deux termes"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "l'adjectif commun « art » est une tête partagée : « art » à la fin vaut pour les deux termes"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'art psychotique ou l'art psychiatrique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:psychotic_art",
+        "lex:psychiatric_art"
+       ]
+      },
+      "mots": "psychotic and psychiatric art"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), psychotic_art), type(v(e1), psychiatric_art)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération : les mots-clés donnent les deux termes entiers (« psychotic art », « psychiatric art »), donc deux types composés dans l'union (5.2). Je ne lis pas ici d'épithètes coordonnées d'une même chose ; aucune source ne les exige conjointes."
+}

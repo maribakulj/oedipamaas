@@ -1,0 +1,135 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ef94062e",
+  "notation": "94B161",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "enemies' corpses",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« enemies' » : un génitif saxon pluriel ; les cadavres des ennemis"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94B16",
+   "mots": "sequel to the first Theban war",
+   "description": "la suite de la première guerre thébaine"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Créon, roi de Thèbes, interdit (contenu non figuré : l'enterrement des cadavres des ennemis)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CREON",
+      "marque": "non_distinctif",
+      "mots": "Creon"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:king",
+      "marque": "difference",
+      "mots": "king"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THEBES",
+      "marque": "difference",
+      "mots": "Thebes"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:forbid",
+      "marque": "difference",
+      "mots": "forbids"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Creon"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:burial_of_the_enemies_corpses",
+      "marque": "difference",
+      "mots": "burial of the enemies' corpses"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "theme",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "forbids the burial"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CREON']), type(v(c), king), nom(v(t), ['THEBES']), relation(v(c), of, v(t)), evenement(v(e), forbid), role(v(e), agent, v(c)), type(v(b), burial_of_the_enemies_corpses), role(v(e), theme, v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Créon interdit, et l'on voit l'enterrement des cadavres des ennemis (l'action interdite figurée)",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« forbids » : l'enterrement est le contenu d'une interdiction, non un événement de l'image"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« interdit d'enterrer les ennemis tombés » : un complément infinitif d'un verbe d'ordre (R-13)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la lecture première. Contenu interdit non figuré (R-13). Les enfants (94B1611 à 94B1613) n'excluent pas la scène : aucune lecture admissible ne les couvre (§ 8.2, critère de l'orchestrateur)."
+}

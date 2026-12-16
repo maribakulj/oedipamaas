@@ -1,0 +1,84 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/20045593.json",
+  "empreinte": "ea284ca016b8027bb402ba19149e058f6cd552045d3f725fcdd675ba46f097aa"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/20045593/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/20045593/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D2",
+   "valeur_Y": "D2 relation_personnages « rivalité entre femmes pour l'amour d'un homme »",
+   "valeur_premiere": "pas de D2",
+   "decision": "pas de D2",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« rivalité entre femmes pour l'amour d'un homme » : la rivalité n'a qu'un participant nommé (« femmes ») ; l'homme est le complément de « amour »"
+    }
+   ],
+   "motif": "2.1 : un D2 demande un nom d'action dont au moins deux participants sont des figures nommées, ou « entre X et Y ». « entre femmes » ne nomme qu'un groupe ; « un homme » est le participant de « amour », nom d'action à un seul participant (pas de D2). Construction sans déclencheur (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent de sorte individu, de type l'union des trois termes",
+   "valeur_Y": "un événement, de prédicat l'union des trois termes",
+   "valeur_premiere": "un événement",
+   "decision": "point de sorte : un événement (la rivalité, la lutte sont des noms d'action)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« rivalité … ; lutte pour la culotte » : des noms d'action"
+    }
+   ],
+   "motif": "Point de sorte (O-8). 5.6 : un nom d'action est un événement de prédicat le nom. Point voisin de la question restée ouverte « nom d'action écrit comme référent » (R-25 contre 5.6, lot 07), ici tranché par le texte du 5.6.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« 'andouille' » : lex:andouille",
+   "valeur_Y": "« 'andouille' » : concept oc:andouille déclaré",
+   "valeur_premiere": "oc:andouille",
+   "decision": "concept oc:andouille",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'andouille' » : un mot entre guillemets, à côté de deux noms de situation"
+    }
+   ],
+   "motif": "5.4 : quand le libellé marque un sens non littéral (des guillemets), on déclare un concept oc:. Les guillemets font de « andouille » le nom d'une situation, non la charcuterie.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/20045593.json",
+ "regles_creees": []
+}

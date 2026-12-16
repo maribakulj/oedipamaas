@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ANSELM)2",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u087.json",
+    "empreinte": "a73b028a0f5d56894de3a9528e03cf16ebc6678f2632a24e3e5b47af63cd95ee"
+  },
+  "fiches": {
+    "X": "paquets/u087/fiche_X.json",
+    "Y": "paquets/u087/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "non_representable (L1)",
+      "valeur_Y": "representable_equivalente",
+      "valeur_premiere": "non_representable (L1) : « early life » est un mot de rubrique, theme de sujet Anselme",
+      "decision": "non_representable (L1)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« - early life of male saint » : aspect de gabarit formé sur « life »"
+        }
+      ],
+      "motif": "R-34 : l'aspect de gabarit formé sur « life » est un mot de rubrique du 4.9 ; il donne un theme, limite L1, d'où non_representable par la règle fixe du 7.2.",
+      "regles": [
+        "R-34"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u087.json",
+  "regles_creees": []
+}

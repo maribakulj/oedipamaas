@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8735e83f",
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 12U(THEOSOPHY)10 : nom entre parenthèses puis suffixe 10 ; le libellé nomme la théosophie"
+    },
+    {
+     "source": "parent",
+     "citation": "« … : theosophy - conceptions and ideas visualized » : le même gabarit",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines: theosophy - miscellaneous religions, cults and doctrines personified or symbolized",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« miscellaneous religions, cults and doctrines: theosophy » : « theosophy » est une espèce de la catégorie",
+     "notation": "12U(THEOSOPHY)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "miscellaneous religions, cults and doctrines",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« autres religions, cultes et doctrines » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« personification », « symbol » : aucun terme"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "personified or symbolized",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux participes de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la théosophie (autres religions, cultes, doctrines), personnifiée ou symbolisée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:religion",
+        "lex:cult",
+        "lex:doctrine"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "religions, cults and doctrines"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:miscellaneous",
+      "marque": "non_distinctif",
+      "mots": "miscellaneous"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:theosophy",
+      "marque": "non_distinctif",
+      "mots": "theosophy"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": {
+       "union": [
+        "lex:personified",
+        "lex:symbolized"
+       ]
+      },
+      "marque": "difference",
+      "mots": "personified or symbolized"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x1), religion), type(v(x1), cult), type(v(x1), doctrine)]), propriete(v(x1), miscellaneous), type(v(x1), theosophy), ou([propriete(v(x1), personified), propriete(v(x1), symbolized)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La catégorie est reprise après le tiret (« miscellaneous religions, cults and doctrines » deux fois) : un seul D1 relevé (même étendue, 2.2), un seul référent (générique, 4.9). « personified or symbolized » : propriétés en union ; le guide classe une personnification sous L9 sans dire comment l'écrire : doute. Le tiret n'est pas une construction."
+}

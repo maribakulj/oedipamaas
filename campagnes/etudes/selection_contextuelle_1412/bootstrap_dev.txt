@@ -1,0 +1,2 @@
+part d'absurdes observée : 0.467 ; IC95 bootstrap par cas [0.250 ; 0.662] (10 cas)
+cas : {'ee-014': 3, 'co-014': 13, 'dc-022': 4, 'sa-011': 5, 'mn-012': 15, 'rq-008': 4, 'mn-022': 3, 'nr-009': 4, 'ep-002': 6, 'ep-018': 3}

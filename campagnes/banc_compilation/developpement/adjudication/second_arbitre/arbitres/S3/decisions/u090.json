@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92N1",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u090.json",
+    "empreinte": "57cec1f819619dd99fbd3e75049d321dc8512a5f4444c75fa53c0227afc6380e"
+  },
+  "fiches": {
+    "X": "paquets/u090/fiche_X.json",
+    "Y": "paquets/u090/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "un D1 variante_alternative (synonymes) sur « Pluto (Hades), Dis Pater, Orcus »",
+      "valeur_Y": "un D1 variante_alternative (synonymes) sur « Pluto (Hades), Dis Pater, Orcus »",
+      "valeur_premiere": "pas de construction ; un référent nommé, clés PLUTO, HADES, DIS PATER, ORCUS",
+      "decision": "pas de D1 : la suite « Pluto (Hades), Dis Pater, Orcus » est une chaîne d'appositions d'une même figure ; les noms sont des clés (5.3)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (story of) Pluto (Hades), Dis Pater, Orcus » : des noms d'une même figure"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pluto » seul"
+        }
+      ],
+      "motif": "Unité venue par O-4 (R-F1 non conforme) ; O-14 cite ce cas (92N1, R-15). R-15 : une suite de noms d'une même figure séparés par des virgules est une chaîne d'appositions, non un D1 ; les noms sont des clés. Le D1 sans union est le défaut relevé.",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u090.json",
+  "regles_creees": []
+}

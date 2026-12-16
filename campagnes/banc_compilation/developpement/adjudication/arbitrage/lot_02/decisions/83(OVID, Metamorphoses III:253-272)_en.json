@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses III:253-272)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/afc1c248.json",
+    "empreinte": "67d46db6bfaafcc25d44b83f989cb5c867f2e65699599ff7b69f2efe21dfedde"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/afc1c248/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/afc1c248/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un seul événement lex:set_out_to_punish, Junon agent, Sémélé patient",
+      "valeur_Y": "deux événements : set_out (Junon agent) et punish (Junon agent, Sémélé patient), relation lex:to entre eux",
+      "valeur_premiere": "événement set_out, Junon agent, le contenu « punish Semele » en référent concept de rôle theme (critère C6), sans D2",
+      "decision": "Φ de X : un seul événement, l'intention de punir, dont Junon est l'agent et Sémélé le patient ; la punition n'est pas un événement accompli.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "Junon veut punir Sémélé"
+        },
+        {
+          "source": "soeurs",
+          "citation": "Semele is consumed by Jupiter’s fire.",
+          "notation": "83(OVID, Metamorphoses III:273-315)"
+        }
+      ],
+      "motif": "Y pose un événement punish accompli, que l'image devrait montrer ; l'autre langue (« veut punir ») dit une intention, et la sœur III:273-315 couvre la punition elle-même. La lecture de Y est donc fausse pour la feuille. Celle de X garde l'intention en un seul prédicat (5.2, locution verbale). La lecture première (C6) n'est appuyée par aucune source qui exclue X.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première étendait R-13 aux verbes d'intention (critère C6) : contenu non figuré, sans D2. Aucune source n'exclut la lecture de X, et X et Y s'accordent sur le D2 : le critère C6 n'est pas appliqué, faute de source, et n'est pas proposé comme règle."
+  },
+  "fiche_adjugee": "adjugees/afc1c248.json"
+}

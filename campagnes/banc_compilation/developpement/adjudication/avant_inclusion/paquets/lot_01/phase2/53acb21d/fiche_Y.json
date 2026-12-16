@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "53acb21d",
+  "notation": "45B621",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "45B62",
+   "mots": "leave ~ the soldier off duty",
+   "description": "la permission du soldat hors service, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des soldats en joyeuse compagnie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:soldier",
+      "mots": "soldiers"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:company",
+      "mots": "company"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:gay",
+      "mots": "gay"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), soldier), type(v(x2), company), propriete(v(x2), gay), relation(v(x1), in, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « in » n'en est pas un (pas de « as »). « gay company » décomposé : le mot-clé est « merry company », non « gay company ». Doute : « company » (groupe de personnes ou réunion) : le sens reste ouvert. « soldiers » est dans le parent (« the soldier off duty »)."
+}

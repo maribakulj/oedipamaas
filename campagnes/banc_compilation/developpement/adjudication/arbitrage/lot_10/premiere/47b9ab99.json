@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "47b9ab99",
+  "notation": "49N3",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "49N",
+   "mots": "reading",
+   "description": "le domaine de la lecture"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'alphabétisation, la capacité de lire et d'écrire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:literacy",
+      "marque": "difference",
+      "mots": "literacy"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), literacy)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur. Sorte individu : rien ne marque le terme comme non figuré (R-25). Le parent « reading » ne l'implique pas, les sœurs non plus : différence. Le sens du mot reste ouvert (lex:)."
+}

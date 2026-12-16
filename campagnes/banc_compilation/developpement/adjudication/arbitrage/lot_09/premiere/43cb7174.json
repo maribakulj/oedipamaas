@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "43cb7174",
+  "notation": "73D325",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Jésus-Christ est mené d'un juge à l'autre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe au passif dont le Christ et deux juges sont les participants"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« mener »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D32",
+   "mots": "le procès de Jésus-Christ",
+   "description": "le procès du Christ, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus-Christ mené d'un juge à un autre juge",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:mener",
+      "marque": "difference",
+      "mots": "mené"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "est mené"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:juge",
+      "marque": "non_distinctif",
+      "mots": "juge"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:juge",
+      "marque": "non_distinctif",
+      "mots": "autre"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "l'autre"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "à"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "à"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['JESUS-CHRIST']), evenement(v(m), mener), role(v(m), patient, v(c)), type(v(j), juge), type(v(k), juge), distincts(v(j), v(k)), relation(v(c), de, v(j)), relation(v(c), 'à', v(k)), distincts(v(c), v(j)), distincts(v(c), v(k))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : le Christ et les deux juges. Passif sans agent : le Christ est patient. « d'un juge à l'autre » : origine et but du déplacement, relations de la figure (3.6, R-3) ; « l'autre » : un second référent du même type, distinct, sans propriété (5.8). Le Christ et les juges sont dans le parent (« devant ses juges ») ; le déplacement de l'un à l'autre distingue."
+}

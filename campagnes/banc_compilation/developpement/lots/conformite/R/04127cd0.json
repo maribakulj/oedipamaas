@@ -1,0 +1,27 @@
+{
+  "id": "04127cd0",
+  "notation": "45C14(PIKE)",
+  "langue": "fr",
+  "annotateur": "R",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "armes à manche et d'hast",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:arme_à_manche, lex:arme_d_hast) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:arme_à_manche",
+          "lex:arme_d_hast"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:arme_à_manche, lex:arme_d_hast) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/R/fiches.json"
+}

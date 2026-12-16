@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92K11",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/3c6b1f7d.json",
+    "empreinte": "96d0aa183a7d90c307b76700a562728323f2d50fbbb4af45b9f90183a4babae0"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/3c6b1f7d/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/3c6b1f7d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c1 enumeration « (histoire d')Achéloüs; 'Acheloo' (Ripa) »",
+      "valeur_Y": "c1 enumeration « Achéloüs; 'Acheloo' »",
+      "valeur_premiere": "pas de D1 : « 'Acheloo' » est une clé",
+      "decision": "pas de D1 sur le point-virgule ; les deux noms sont des clés d'un même référent",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« love-affairs of Achelous », « activités et relations … d'Achéloüs » : les enfants ne traitent que d'une figure",
+          "notation": "92K112"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Acheloo », « Achéloüs » : les deux noms"
+        }
+      ],
+      "motif": "Accord rouvert (O-4, non-conformité R-F1 des deux fiches ; O-14). Un point-virgule entre deux désignations d'une même figure sépare des appositions : pas de D1, chaque nom est une clé (R-21). Les deux fiches écrivent déjà Φ par un référent à deux clés.",
+      "regles": [
+        "R-21"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3c6b1f7d.json",
+  "regles_creees": []
+}

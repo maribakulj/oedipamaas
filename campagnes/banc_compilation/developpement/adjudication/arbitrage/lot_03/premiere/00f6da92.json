@@ -1,0 +1,216 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "00f6da92",
+  "notation": "98B(ALEXANDER THE GREAT)514",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Alexandre cède son siège auprès du feu à un de ses soldats",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ALEXANDER THE GREAT)514 : un nom entre parenthèses suivi du suffixe 514"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Alexandre cède son siège auprès du feu à un de ses soldats",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« cède ... à un de ses soldats » : Alexandre et un soldat, deux figures participantes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son siège",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« son », d'antécédent Alexandre"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses soldats",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ses », d'antécédent Alexandre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(ALEXANDER THE GREAT)51",
+   "mots": "activités non agressives ~ une ou plusieurs personnes masculines",
+   "description": "la rubrique du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alexandre cède son siège, auprès du feu, à l'un de ses soldats",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ALEXANDER THE GREAT",
+       "ALEXANDRE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Alexandre"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:céder",
+      "marque": "difference",
+      "mots": "cède"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Alexandre cède"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:siège",
+      "marque": "difference",
+      "mots": "siège"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "cède son siège"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "son"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "son"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:feu",
+      "marque": "difference",
+      "mots": "feu"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:auprès_de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "auprès du"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:soldat",
+      "marque": "difference",
+      "mots": "soldats"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e10",
+      "marque": "difference",
+      "mots": "à un de ses soldats"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "de": "e10",
+      "relation": "lex:de",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "ses"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "marque": "difference",
+      "mots": "ses"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ALEXANDER THE GREAT', 'ALEXANDRE']), evenement(v(e), 'céder'), role(v(e), agent, v(a)), type(v(s), 'siège'), role(v(e), patient, v(s)), relation(v(s), de, v(a)), distincts(v(a), v(s)), type(v(f), feu), relation(v(s), 'auprès_de', v(f)), type(v(o), soldat), role(v(e), destinataire, v(o)), relation(v(o), de, v(a)), distincts(v(a), v(o))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« un de ses soldats » : « un » est ici un pronom (un seul soldat), non un D12 (4.6). Deux D4 (son, ses). « auprès du feu » : relation de lieu du siège. Clés : celle de la notation, puis « ALEXANDRE ». Alexandre est dans toutes les sœurs : non distinctif ; le reste distingue."
+}

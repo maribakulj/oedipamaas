@@ -1,0 +1,69 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(LEO THE GREAT)1",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/e8930924.json",
+  "empreinte": "b9fccdd17949e9035686722cdbff5f769dd7780af17401ce7f5af3c7e555e6ec"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/e8930924/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/e8930924/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "clés LEO THE GREAT, LEON IER",
+   "valeur_Y": "clés LEO THE GREAT, LEON IER LE GRAND",
+   "valeur_premiere": "clés LEO THE GREAT, LEON IER LE GRAND",
+   "decision": "clés de Y",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Léon Ier le Grand, pape »"
+    }
+   ],
+   "motif": "Même figure. 5.3, point 2 : la clé suivante est le nom tel que le libellé l'écrit ; le surnom ne fait pas de clé à part, mais il appartient au nom écrit.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme (Léon ; aspects spécifiques) ; « saint » type de Léon, hors de tout theme",
+   "valeur_Y": "deux themes, dont (Léon ; un référent concept lex:saint)",
+   "valeur_premiere": "un theme (Léon ; aspects spécifiques)",
+   "decision": "theme de rubrique et theme du « ~ » (sujets Léon ; aspect : le type saint de Léon)",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« Léon Ier le Grand, pape - jeunesse du saint » : « saint » est la place du nom dans le gabarit",
+     "notation": "11H(LEO THE GREAT)2"
+    },
+    {
+     "source": "libelle",
+     "citation": "« aspects spécifiques ~ saint »"
+    }
+   ],
+   "motif": "4.9 : le générique « saint » désigne X : un seul référent, jamais un second (Y). 4.3 : un « ~ » s'écrit toujours par un theme, sujets ce qui le précède, aspect ce qui le suit (X n'en écrit pas). Les deux textes se combinent : aspect = le type saint de Léon.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première fondait la rubrique et le « ~ » en un seul theme ; le 4.3 en veut un pour le « ~ »."
+ },
+ "fiche_adjugee": "adjugees/e8930924.json",
+ "regles_creees": []
+}

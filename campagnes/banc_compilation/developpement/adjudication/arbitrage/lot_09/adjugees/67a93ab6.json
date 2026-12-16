@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "67a93ab6",
+  "notation": "23R31",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 hours",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« 'Hore del giorno' ('Hora prima', … 'Hora duodecima') » : les douze heures nommées une à une : une image d'une heure relève peut-être de la notation",
+     "notation": "23R310"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the last 12 hours of the day » : le même gabarit, avec le nombre",
+     "notation": "23R32"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« twelve » : le mot-clé ne dit pas si les douze sont figurées"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23R3",
+   "mots": "the 24 hours of day and night",
+   "description": "les vingt-quatre heures du jour et de la nuit : le libellé en prend la première moitié"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les douze premières heures du jour, au nombre de douze",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "12 hours",
+      "sorte": "collection",
+      "type": "lex:hour"
+     },
+     {
+      "id": "e2",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "mots": "12",
+      "porte_sur": "e1",
+      "valeur": 12
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "first",
+      "porte_sur": "e1",
+      "propriete": "lex:first"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "day",
+      "sorte": "individu",
+      "type": "lex:day"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), hour), nombre(v(x), 12), propriete(v(x), first), type(v(y), day), relation(v(x), of, v(y))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les premières heures du jour (« 12 hours » nomme l'ensemble)",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "12 hours",
+      "sorte": "entite",
+      "type": "lex:hour"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "first",
+      "porte_sur": "e1",
+      "propriete": "lex:first"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "day",
+      "sorte": "individu",
+      "type": "lex:day"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "of",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), hour), propriete(v(x), first), type(v(y), day), relation(v(x), of, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Adjugée : fiche Y. Deux lectures (4.6) : cardinalité figurée ou ensemble connu, qu'aucune source n'exclut (l'enfant 23R310 nomme les heures sans dire qu'elles sont toutes figurées). « day » : individu (R-25, aucune marque de non-figuré). « first » : ordinal, modificateur. Seul « first » distingue."
+}

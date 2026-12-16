@@ -1,0 +1,196 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f065f1a9",
+  "notation": "98C(SULPICIA)8",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98C(SULPICIA)8 : un nom entre parenthèses suivi du suffixe 8"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (story of) Sulpicia - post-mortem occurrences ~ person from classical history » : le gabarit « R ~ G », où le générique désigne Sulpicia",
+     "notation": "98C(SULPICIA)7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (story of) Sulpicia - portrait of person from classical history » : le générique tient la place du nom",
+     "notation": "98C(SULPICIA)9"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre la rubrique et le générique"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« adjonctions fabuleuses, manifestement légendaires » : deux termes ; les mots-clés « fable », « legend » sont des mots dérivés, qui ne comptent pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de Sulpicia, personnage de l'histoire classique, sous l'aspect des ajouts fabuleux, manifestement légendaires, à son histoire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SULPICIA",
+      "marque": "non_distinctif",
+      "mots": "Sulpicia"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:history",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classical",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:extension",
+      "marque": "difference",
+      "mots": "extensions"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": {
+       "union": [
+        "lex:fabulous",
+        "lex:clearly_legendary"
+       ]
+      },
+      "marque": "difference",
+      "mots": "fabulous, clearly legendary"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "l'image traite de Sulpicia sous l'aspect des ajouts légendaires"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "littéralement (4.3) : la rubrique « extensions » pour sujet, et le générique « person from classical history » pour aspect, un second objet",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« (story of) Sulpicia - post-mortem occurrences ~ person from classical history » : le gabarit des notations à nom, où le générique désigne Sulpicia (4.9, R-28)",
+     "notation": "98C(SULPICIA)7"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Sulpicia » : la notation porte sur Sulpicia",
+     "notation": "98C(SULPICIA)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« R ~ G » d'une notation à nom : un seul theme, de sujet Sulpicia (le générique en type sur elle), d'aspect la rubrique (R-28), L1. « fabulous, clearly legendary » : D1 entre deux adjectifs ; énumération par la règle du 3.2 (Φ identique à des synonymes) : une union de propriétés, termes composés (5.2). Le générique est marqué différence : la sœur 98C(SULPICIA)5 ne le contient pas (§ 6 à la lettre)."
+}

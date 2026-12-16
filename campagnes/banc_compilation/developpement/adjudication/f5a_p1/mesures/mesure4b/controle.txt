@@ -1,0 +1,4 @@
+lignes comparées : 81394
+lignes à nécessaire modifiée : 1363
+lignes portant au moins une note limite_necessaire : 937
+ÉCARTS (clé, type, suffisante, statut, famille, raisons propres, notes sans nécessaire modifiée) : 0

@@ -1,0 +1,141 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "21e6b2da",
+    "notation": "73D351",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "flagellation par des soldats, Jésus-Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom d'action, son agent (« par des soldats ») et Jésus-Christ, celui qu'on flagelle"
+        },
+        {
+          "source": "parent",
+          "citation": "« le supplice de Jésus-Christ »",
+          "notation": "73D35"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Matthieu 27:26; Marc 15:15; Jean 19:1)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "des livres suivis de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la flagellation de Jésus-Christ par des soldats",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "flagellation",
+            "predicat": "lex:flagellation"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "soldats",
+            "sorte": "entite",
+            "type": "lex:soldat"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "par des soldats",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jésus-Christ",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e2",
+              "e4"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attaché à une colonne",
+          "marqueur": "généralement"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), flagellation), type(v(e2), soldat), role(v(e1), agent, v(e2)), nom(v(e4), ['JESUS-CHRIST']), role(v(e1), patient, v(e4)), distincts(v(e2), v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Jésus-Christ nécessairement attaché à une colonne",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« généralement » : la colonne n'est pas exigée (5.9)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Christ usually tied to a column »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« généralement » rend facultatif « attaché à une colonne » (5.9) ; le Christ reste dans Φ, patient de la flagellation, d'après le libellé et le parent. Les enfants (préparatifs, plaies, vêtements rassemblés après) sont des scènes d'avant ou d'après, qu'aucune lecture fidèle ne couvre : je ne les prends pas comme source d'exclusion (pratique d'E-8). Le renvoi est hors de Φ."
+}

@@ -1,0 +1,33 @@
+langue	statut	cause	ensemble	lignes	nec_change_borne_basse	nec_change_borne_haute	limites_declarees	nec_vide_borne_haute	nec_vide_par_F_borne_haute	nec_vide_par_F_borne_basse	suffisante_modifiee
+en	tous	toutes	lignes à marqueur	6435	574	836	604	362	40	3	0
+en	tous	F	lignes dont la cause F est non vide	241	215	241	109	45	40	3	0
+en	tous	L	lignes dont la cause L est non vide	526	310	526	439	298	4	0	0
+en	tous	Q	lignes dont la cause Q est non vide	125	103	125	92	31	1	0	0
+en	compilee	toutes	lignes à marqueur	176	13	13	6	5	0	0	0
+en	compilee	F	lignes dont la cause F est non vide	5	5	5	1	0	0	0	0
+en	compilee	L	lignes dont la cause L est non vide	0	0	0	0	0	0	0	0
+en	compilee	Q	lignes dont la cause Q est non vide	9	9	9	5	5	0	0	0
+en	partielle	toutes	lignes à marqueur	4624	482	726	537	336	26	2	0
+en	partielle	F	lignes dont la cause F est non vide	154	140	154	61	29	26	2	0
+en	partielle	L	lignes dont la cause L est non vide	508	299	508	423	290	3	0	0
+en	partielle	Q	lignes dont la cause Q est non vide	110	88	110	82	26	1	0	0
+en	non_prise_en_charge	toutes	lignes à marqueur	1635	79	97	61	21	14	1	0
+en	non_prise_en_charge	F	lignes dont la cause F est non vide	82	70	82	47	16	14	1	0
+en	non_prise_en_charge	L	lignes dont la cause L est non vide	18	11	18	16	8	1	0	0
+en	non_prise_en_charge	Q	lignes dont la cause Q est non vide	6	6	6	5	0	0	0	0
+fr	tous	toutes	lignes à marqueur	6452	587	818	594	267	43	5	0
+fr	tous	F	lignes dont la cause F est non vide	250	234	250	121	45	43	5	0
+fr	tous	L	lignes dont la cause L est non vide	490	302	490	395	204	4	0	0
+fr	tous	Q	lignes dont la cause Q est non vide	137	108	137	103	25	1	0	0
+fr	compilee	toutes	lignes à marqueur	181	6	8	5	5	1	0	0
+fr	compilee	F	lignes dont la cause F est non vide	2	1	2	1	1	1	0	0
+fr	compilee	L	lignes dont la cause L est non vide	1	0	1	1	1	0	0	0
+fr	compilee	Q	lignes dont la cause Q est non vide	5	5	5	3	3	0	0	0
+fr	partielle	toutes	lignes à marqueur	4633	502	719	539	247	28	3	0
+fr	partielle	F	lignes dont la cause F est non vide	172	165	172	83	30	28	3	0
+fr	partielle	L	lignes dont la cause L est non vide	467	284	467	384	201	3	0	0
+fr	partielle	Q	lignes dont la cause Q est non vide	122	94	122	94	22	1	0	0
+fr	non_prise_en_charge	toutes	lignes à marqueur	1634	79	91	50	15	14	2	0
+fr	non_prise_en_charge	F	lignes dont la cause F est non vide	76	68	76	37	14	14	2	0
+fr	non_prise_en_charge	L	lignes dont la cause L est non vide	22	18	22	10	2	1	0	0
+fr	non_prise_en_charge	Q	lignes dont la cause Q est non vide	10	9	10	6	0	0	0	0

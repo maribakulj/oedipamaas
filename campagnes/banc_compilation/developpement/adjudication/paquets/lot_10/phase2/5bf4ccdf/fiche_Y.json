@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5bf4ccdf",
+  "notation": "11I425",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "symbols of the evangelists",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (les évangélistes), après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "parent",
+     "citation": "« the four symbols of the evangelists »",
+     "notation": "11I42"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les symboles des évangélistes sous forme anthropomorphe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:symbol",
+      "marque": "non_distinctif",
+      "mots": "symbols"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:anthropomorphic",
+      "marque": "difference",
+      "mots": "anthropomorphic"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:evangelist",
+      "marque": "non_distinctif",
+      "mots": "evangelists"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), symbol), propriete(v(x1), anthropomorphic), type(v(x2), evangelist), relation(v(x1), of, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D4 sur « of the evangelists ». Doute : « symbols of » pourrait s'écrire en élément symbole (L9), donc non représentable ; j'ai gardé la relation lex:of, le mot « symbol » étant un type. « symbols of the evangelists » est dans le parent : non distinctif ; « anthropomorphic » distingue."
+}

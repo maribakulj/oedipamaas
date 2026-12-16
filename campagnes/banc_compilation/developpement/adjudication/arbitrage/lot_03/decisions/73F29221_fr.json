@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F29221",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/99671e82.json",
+  "empreinte": "bdb8e3126f19a253cba3bf7c9121cd3f7412b2b9b717aa2c08e062eeeb5a1a9e"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/99671e82/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/99671e82/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "rôle patient de l'or et de l'argent",
+   "valeur_Y": "rôle theme",
+   "valeur_premiere": "rôle patient",
+   "decision": "patient",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« remet de l'or et de l'argent » : l'objet direct de « remettre »"
+    }
+   ],
+   "motif": "R-7 : l'objet direct d'un verbe transitif tient le rôle patient.",
+   "regles": [
+    "R-7"
+   ]
+  },
+  {
+   "point": "marquage:e9",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« story of Thomas and King Gundophorus » : deux figures coordonnées",
+     "notation": "73F2922"
+    }
+   ],
+   "motif": "§ 6 : la contrainte, prise avec ses termes, est impliquée par le parent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première (or et argent en coprésence par R-9, but en contenu non figuré) n'est pas retenue : accords de X et Y non rouverts (O-10 pour R-9 ; aucun texte explicite pour le but)."
+ },
+ "fiche_adjugee": "adjugees/99671e82.json",
+ "regles_creees": []
+}

@@ -1,0 +1,42 @@
+{
+  "id": "22e9d437",
+  "notation": "11HH(MYRRHOPHORES)83",
+  "langue": "en",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "posthumous deeds, appearances",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:posthumous_deed, lex:appearance) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:posthumous_deed",
+          "lex:appearance"
+        ],
+        "element": "e4"
+      }
+    },
+    {
+      "id": "c3",
+      "lecture": "l2",
+      "etendue": "posthumous deeds, appearances",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:posthumous_deed, lex:appearance) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:posthumous_deed",
+          "lex:appearance"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes (lex:posthumous_deed, lex:appearance) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2). | c3 (enumeration, lecture l2) : union de 2 termes (lex:posthumous_deed, lex:appearance) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

@@ -22,6 +22,18 @@ permet la loi.
 - **aucune donnée** de DBnary, de l'AAT, des listes Joconde ni du Garnier : leurs noms seuls y figurent ;
 - **aucune suite de douze mots ou plus** commune avec les notices de musées échantillonnées.
 
+**Le dossier `campagnes/` (ajouté le 16/12)** suit la même règle, vérifiée par un contrôle mécanique dédié
+(`campagnes/CONTROLE_LICENCE_1612.md`) :
+- les fichiers où figurent des marqueurs de DBnary, de WOLF, de WoNeF, de l'OMW, de l'AAT ou du Garnier, et les
+  extraits de K, sont retenus hors branche (444 fichiers et membres d'archive, déclarés dans `campagnes/EXCLUSIONS.tsv`
+  avec leur empreinte) ; seuls les index qui citent leurs noms restent ;
+- les suites de douze mots communes avec les notices de musées (RKD, Wikidata, Joconde, Chicago, Cleveland) ont été
+  mesurées ; presque toutes sont des libellés Iconclass (CC0) repris par ces notices ; les 3 fichiers qui en gardent
+  hors libellés Iconclass sont retenus ;
+- les textes intégraux d'articles tiers (9) et les PDF sont retenus.
+La licence propre des contenus originaux de `campagnes/` est, comme pour le reste de l'archive, non encore décidée :
+aucune licence n'est accordée en attendant.
+
 **Les fichiers retirés du haut de la branche** pour une licence à vérifier sont listés, avec leurs empreintes, dans
 `audit_langages/RETIRES.tsv` et `inference/RETIRES.tsv`. Ils restent dans l'historique.
 

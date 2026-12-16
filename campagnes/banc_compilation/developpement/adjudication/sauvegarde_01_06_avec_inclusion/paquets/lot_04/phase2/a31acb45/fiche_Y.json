@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a31acb45",
+  "notation": "71S412",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Malachi 2:1-9)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Malachi 02 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Malachie condamne la corruption des prêtres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MALACHI",
+      "marque": "non_distinctif",
+      "mots": "Malachi"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:condemn",
+      "marque": "non_distinctif",
+      "mots": "condemning"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Malachi condemning"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:corruption",
+      "marque": "difference",
+      "mots": "corruption"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "the corruption"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:priest",
+      "marque": "difference",
+      "mots": "priests"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "of the priests"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['MALACHI']), evenement(v(e2), condemn), role(v(e2), agent, v(e1)), evenement(v(e4), corruption), role(v(e2), patient, v(e4)), type(v(e6), priest), role(v(e4), patient, v(e6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D6 (renvoi, hors de Φ). « condemning » : un seul participant figure (la corruption est un nom d'action), pas de D2 ; « of the priests » après un nom d'action : patient, pas de D4. Malachie dans le parent ; « Malachi condemning » dans la seule sœur : non distinctif ; l'objet condamné distingue."
+}

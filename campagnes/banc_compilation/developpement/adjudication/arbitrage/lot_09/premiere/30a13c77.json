@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "30a13c77",
+  "notation": "97O",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "objets, de plantes et de fleurs",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« statue qui s'anime » (un objet), « les mûres blanches deviennent rouges » (une plante) : chaque terme couvert seul",
+     "notation": "97O5"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fleur », « plante » : deux mots-clés séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« objects, plants and flowers »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la métamorphose d'un objet, d'une plante ou d'une fleur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:métamorphose",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:objet",
+        "lex:plante",
+        "lex:fleur"
+       ]
+      },
+      "marque": "difference",
+      "mots": "objets, de plantes et de fleurs"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "métamorphoses d'objets"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(m), 'métamorphose'), ou([type(v(x), objet), type(v(x), plante), type(v(x), fleur)]), role(v(m), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la métamorphose d'objets, de plantes et de fleurs, tous ensemble",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites",
+     "precision": "copresence"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« statue qui s'anime : … » : une image d'un seul objet métamorphosé relève de la notation",
+     "notation": "97O5"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 d'énumération : les enfants couvrent chaque terme seul. « métamorphoses de » : nom d'action, ce qui est métamorphosé est patient (5.6) ; pas de D4 (des choses). « métamorphoses » vient du parent ; ce qui est métamorphosé distingue des sœurs (hommes, femmes, animaux)."
+}

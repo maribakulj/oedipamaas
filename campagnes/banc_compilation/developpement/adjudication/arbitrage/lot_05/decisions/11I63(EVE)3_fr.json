@@ -1,0 +1,89 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I63(EVE)3",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/317adccc.json",
+    "empreinte": "0b9201821908b6b8d74d60dcbdbae8789ffe4b396010de833d593082421e87e8"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/317adccc/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/317adccc/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D8 subdivision (nom_repete) sur le libellé entier",
+      "valeur_Y": "pas de D8",
+      "valeur_premiere": "D8 subdivision (nom_repete)",
+      "decision": "D8 relevé",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I63(EVE)3 : un nom entre parenthèses suivi du suffixe 3"
+        }
+      ],
+      "motif": "Le D8 se lit sur la notation seule (2.1, 4.2) : 11I63(EVE)3 a la forme Racine(NOM)Suffixe. Y l'oublie.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujet Eve, aspect les aspects particuliers",
+      "valeur_Y": "theme : sujets les aspects particuliers, aspect Eve",
+      "valeur_premiere": "theme : sujet Eve, aspect les aspects particuliers",
+      "decision": "sujet Eve, aspect la rubrique (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« Eve as first mother », « Eve in the shape of a cloud » : Eve figurée",
+          "notation": "11I63(EVE)31"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Eve (not in biblical context) - foundress, initiatrix ~ … » : la rubrique se lit avec Eve pour sujet",
+          "notation": "11I63(EVE)1"
+        }
+      ],
+      "motif": "Le 4.3 pris à la lettre (sujets : ce qui précède le « ~ ») et le 4.9 (mot de rubrique : theme de sujet X) divergent ici ; le 8.1 dit que les règles de gabarit ne font pas de point d'ambiguïté. J'applique la règle A5-1 : dans le libellé d'une notation à nom, « R ~ X » ou « R ~ G » (G, le générique qui reprend X) est le gabarit du 4.9 : un seul theme, sujets X, aspect R. Y laisse Eve dans l'aspect, non figurée.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« aspects particuliers » : un seul type lex:aspect_particulier",
+      "valeur_Y": "type lex:aspect et propriété lex:particulier",
+      "valeur_premiere": "type lex:aspect et propriété lex:particulier",
+      "decision": "décomposition (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« (other) specific aspects » : deux mots"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : sans source qui donne le groupe d'un seul mot, il se décompose (tête en type, adjectif en propriété), et l'aspect du theme comprend les deux éléments (4.3).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première prenait « (autres) » seul pour étendue du D11 et mettait le résidu dans l'aspect : ces points, où X et Y s'accordent, ne sont pas rouverts."
+  },
+  "fiche_adjugee": "adjugees/317adccc.json",
+  "regles_creees": []
+}

@@ -1,0 +1,73 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BONAVENTURA)",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/96e81815.json",
+    "empreinte": "0ae5cbaa6ab082ddbd4e9b5e2efd6adbe1d96699fa29e595521f36e5fcbd9402"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/96e81815/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/96e81815/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« cardinal » : propriété de e1",
+      "valeur_Y": "« cardinal » : type de e1",
+      "valeur_premiere": "« cardinal » : type de e1",
+      "decision": "« cardinal » est un type de e1",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« évêque et cardinal d'Albano » : cardinal y est un nom coordonné à évêque"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« cardinal », « évêque » : noms, dans les deux langues"
+        }
+      ],
+      "motif": "« cardinal bishop » : cardinal est le nom d'un titre, que l'autre langue coordonne comme nom à « évêque » ; c'est donc un type de plus sur le même référent (5.13), non une propriété. Φ de X écrit propriete(cardinal) : erreur.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e7 (Order) : sorte individu",
+      "valeur_Y": "référent e7 (Order) : sorte entite",
+      "valeur_premiere": "référent e7 : sorte entite",
+      "decision": "sorte entite (point de sorte)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Franciscan Order » : un ordre, nom collectif"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Franciscans », « Franciscains » : le pluriel des membres"
+        }
+      ],
+      "motif": "Point de sorte. Un nom collectif (un ordre religieux) prend la sorte entite (5.13) ; individu est une erreur.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première faisait de « Franciscan Order » un nom propre (FRANCISCAN ORDER) ; le français l'écrit « l'ordre des Franciscains », sans majuscule à « ordre » : la condition de 5.3 (groupe à majuscules dans les deux langues) manque. X et Y s'accordent sur type order + propriété franciscan : accord maintenu, la lecture première est écartée sur ce point."
+  },
+  "fiche_adjugee": "adjugees/96e81815.json",
+  "regles_creees": []
+}

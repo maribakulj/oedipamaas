@@ -1,0 +1,95 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3e88a7b6",
+    "notation": "25FF26(WOMBAT)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "rongeur : wombat (phascolome) - FF - animaux fabuleux",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« rongeur : wombat (phascolome) » : la même catégorie et la même espèce",
+          "notation": "25F26(WOMBAT)"
+        },
+        {
+          "source": "parent",
+          "citation": "« rongeurs (avec NOM) - FF - animaux fabuleux »",
+          "notation": "25FF26(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un wombat (phascolome), rongeur, animal fabuleux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:rongeur",
+            "marque": "non_distinctif",
+            "mots": "rongeur"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "union": [
+                "lex:wombat",
+                "lex:phascolome"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "wombat (phascolome)"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "animaux"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:fabuleux",
+            "marque": "non_distinctif",
+            "mots": "fabuleux"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x1), rongeur), ou([type(v(x1), wombat), type(v(x1), phascolome)]), type(v(x1), animal), propriete(v(x1), fabuleux)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication (A6). Lettres doublées (4.10) : 25F26(WOMBAT) donne le rongeur et le wombat, 25FF26(...) l'animal fabuleux, sur le même référent : tout non distinctif. Pas de D8. « (phascolome) » : synonyme entre parenthèses sans « ou », union sur le même référent (3.2). D9 categorie. Sorte : celle de l'espèce, au singulier (R-4) ; « animaux » est le pluriel du gabarit de la qualification."
+}

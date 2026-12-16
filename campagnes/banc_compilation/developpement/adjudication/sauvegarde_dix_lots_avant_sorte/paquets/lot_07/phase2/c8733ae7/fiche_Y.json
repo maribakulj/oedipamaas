@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c8733ae7",
+  "notation": "94L5",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-aggressive, friendly or neutral",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » coordonne trois adjectifs de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« non-agressives, amicales ou neutres » : même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activities and relationships",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations » : deux termes aussi"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« aggressive, unfriendly activities and relationships of Hercules » : même couple de termes",
+     "notation": "94L4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des activités ou des relations d'Hercule, non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "HERCULES",
+      "marque": "non_distinctif",
+      "mots": "Hercules"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:activity",
+        "lex:relationship"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activities and relationships"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "activities and relationships of Hercules"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:non_aggressive",
+      "marque": "difference",
+      "mots": "non-aggressive"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:friendly",
+      "marque": "difference",
+      "mots": "friendly"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:neutral",
+      "marque": "difference",
+      "mots": "neutral"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e4"
+       ],
+       [
+        "e5"
+       ],
+       [
+        "e6"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(h), ['HERCULES']), ou([evenement(v(e), activity), evenement(v(e), relationship)]), role(v(e), agent, v(h)), ou([propriete(v(e), non_aggressive), propriete(v(e), friendly), propriete(v(e), neutral)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« of Hercules » après un nom d'action : un événement et un rôle, pas de D4 (3.7). Les adjectifs portent sur les deux noms (portée non discutée). Rôle agent pour « relationships » : choix non réglé. Pas de clé « HERACLES » : le libellé ne la donne pas (elle est dans le parent)."
+}

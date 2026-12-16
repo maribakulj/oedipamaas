@@ -1,0 +1,86 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D431",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/e57f54ad.json",
+  "empreinte": "1865d320f559af4188fb34787804dcda4bc707632c1dc9a2732b1e8f9cafcb5d"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/e57f54ad/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/e57f54ad/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e3 « chemin de la croix » concept",
+   "valeur_Y": "point de sorte : e3 individu",
+   "valeur_premiere": "e3 individu",
+   "decision": "e3 individu (point de sorte)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« du chemin de la croix » : un nom au singulier, ni aspect d'un thème, ni parole, ni cause"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier ; rien ne marque un contenu non figuré. [règles : A3-4]",
+   "regles": []
+  },
+  {
+   "point": "marquage:e3",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« stations de la croix »",
+     "notation": "73D43"
+    }
+   ],
+   "motif": "§ 6 : le parent implique le chemin de la croix.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e4",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« stations de la croix » : les stations de la croix",
+     "notation": "73D43"
+    }
+   ],
+   "motif": "§ 6 : la relation, prise avec ses termes, est impliquée par le parent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/e57f54ad.json",
+ "regles_creees": []
+}

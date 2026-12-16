@@ -1,0 +1,51 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "42B122",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/fcef9c32.json",
+  "empreinte": "8cedbceab9ea5aa10f7cada632019412b450b4b35845acc3f1cd670a4c03bed1"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/fcef9c32/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/fcef9c32/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e3",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« mother with son(s) (mother-love) » : la mère y est avec des fils, non avec des filles",
+     "notation": "42B121"
+    },
+    {
+     "source": "parent",
+     "citation": "« mother-love » : le parent ne dit ni la fille ni le lien",
+     "notation": "42B12"
+    }
+   ],
+   "motif": "Une relation se marque avec ses termes (§ 6) : la relation de la mère vers la ou les filles n'est pas dans la sœur 42B121, ni impliquée par le parent ; elle est une différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait « mother-love » comme un événement et « daughter(s) » de sorte individu ; les deux fiches l'écrivent comme un référent concept et de sorte entite, points sur lesquels elles s'accordent."
+ },
+ "fiche_adjugee": "adjugees/fcef9c32.json",
+ "regles_creees": []
+}

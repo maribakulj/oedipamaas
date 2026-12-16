@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(PYTHAGORAS)8",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/c0418a8e.json",
+  "empreinte": "858dd83f1573a3beaf15f7634de6811878d28071ea659b4c17d0f237abd9bacf"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/c0418a8e/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/c0418a8e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un seul theme (Pythagore ; adjonctions)",
+   "valeur_Y": "theme de rubrique et theme du « ~ » (Pythagore ; le générique)",
+   "valeur_premiere": "un seul theme",
+   "decision": "deux themes",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fabulous, clearly legendary extensions ~ person from classical history »"
+    }
+   ],
+   "motif": "4.3 : un « ~ » s'écrit toujours par un theme, sujets ce qui le précède, aspect ce qui le suit, ici le générique (4.9 : un type de Pythagore). X fond le « ~ » dans le theme de rubrique.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première fondait le « ~ » dans le theme de rubrique ; le 4.3 en veut un pour le « ~ »."
+ },
+ "fiche_adjugee": "adjugees/c0418a8e.json",
+ "regles_creees": []
+}

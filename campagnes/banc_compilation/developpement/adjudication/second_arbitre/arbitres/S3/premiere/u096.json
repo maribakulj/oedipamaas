@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "280c787b",
+  "notation": "71Z41",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Judas Maccabeus praying for the dead",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« praying for the dead » : Judas et les morts, des personnes nommées dans le libellé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(2 Maccabees 12:43-45)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une référence entre parenthèses après l'intitulé : un renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z4",
+   "mots": "second book of the Maccabees (part II)",
+   "description": "le livre biblique dont la scène relève"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Maccabée qui prie pour les morts",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:pray",
+      "marque": "difference",
+      "mots": "praying"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Judas Maccabeus praying"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:dead",
+      "marque": "difference",
+      "mots": "the dead"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:for",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "for"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(j), ['JUDAS MACCABEUS']), evenement(v(e), pray), role(v(e), agent, v(j)), type(v(d), dead), relation(v(e), for, v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D6 : renvoi hors de Φ. D2 relevé à la lettre (les morts sont des personnes nommées), mais « for » n'a pas de rôle dans la liste : relation de l'événement vers le complément (R-42), sorte concept pour un but introduit par « for » (R-25). Doute : un complément non figuré compte-t-il pour le D2 ? Le parent (un livre) n'implique ni Judas ni la prière, qui ne sont pas dans toutes les sœurs : tout est différence."
+}

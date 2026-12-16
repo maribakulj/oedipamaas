@@ -1,0 +1,68 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f7c30164",
+  "notation": "92N1",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "dieux des Enfers",
+   "description": "Pluton y est un dieu des Enfers ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pluton, nommé aussi Hadès, Dis Pater ou Orcus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PLUTON",
+       "HADES",
+       "DIS PATER",
+       "ORCUS"
+      ],
+      "marque": "difference",
+      "mots": "Pluton"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['PLUTON', 'HADES', 'DIS PATER', 'ORCUS'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "plusieurs dieux distincts (Pluton, Dis Pater, Orcus), ensemble ou au choix",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pluton » seul : une seule figure indexée"
+    },
+    {
+     "source": "enfants",
+     "citation": "« les amours de Pluton » : les enfants traitent d'une seule figure sous le libellé entier",
+     "notation": "92N12"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (histoire de » : préfixe de gabarit (la parenthèse n'est pas refermée dans la ressource). La variante entre parenthèses et la suite de noms séparés par des virgules désignent une même figure : des clés (5.3, R-15), sans D1 ; les enfants et les mots-clés le montrent. Le parent « dieux des Enfers » n'implique pas cette figure : différence."
+}

@@ -1,0 +1,160 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f3ec2395",
+  "notation": "31A26212",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "une jambe devant l'autre, un genou plié",
+   "description": "juxtaposition par une virgule de deux traits d'une même posture (jambes en position, genou plié), tous deux exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une virgule entre deux groupes nominaux descriptifs, tous deux exigés"
+    },
+    {
+     "source": "parent",
+     "citation": "« une jambe devant l'autre » : le premier terme est celui du parent",
+     "notation": "31A2621"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les termes ne sont pas des figures (coordination_entites), ni des espèces d'un genre (enumeration)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure, une jambe devant l'autre, un genou plié, qui allonge une botte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "marque": "non_distinctif",
+      "herite": true
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:jambe",
+      "marque": "non_distinctif",
+      "mots": "une jambe"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:jambe",
+      "marque": "non_distinctif",
+      "mots": "l'autre"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:devant",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "devant"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "l'autre"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:genou",
+      "marque": "difference",
+      "mots": "genou"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:plié",
+      "marque": "difference",
+      "mots": "plié"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:allonger",
+      "marque": "difference",
+      "mots": "allonge"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "qui allonge"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:botte",
+      "marque": "difference",
+      "mots": "botte"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e10",
+      "marque": "difference",
+      "mots": "allonge une botte"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "marque": "difference",
+      "mots": "allonge une botte"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), figure), type(v(x2), jambe), type(v(x3), jambe), relation(v(x2), devant, v(x3)), distincts(v(x2), v(x3)), type(v(x6), genou), propriete(v(x6), 'plié'), evenement(v(ev8), allonger), role(v(ev8), agent, v(x1)), type(v(x10), botte), role(v(ev8), patient, v(x10)), distincts(v(x1), v(x10))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 `autre` (signalé : traits juxtaposés d'une posture). Aucun D2 : « qui allonge une botte » n'a qu'une figure. Figure agent de « allonge » : non nommée, héritée de la rubrique des postures (hypothèse) ; aucune appartenance dite entre jambes, genou et figure (5.8)."
+}

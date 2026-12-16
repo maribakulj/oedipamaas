@@ -1,0 +1,180 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fe460a60",
+  "notation": "11H(GILES)1",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(GILES)1 : nom entre parenthèses puis suffixe 1 ; le libellé nomme « Gilles »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "ermite et abbé bénédictin",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités (ermite, abbé) en apposition à un seul nom de figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the hermit and Benedictine abbot Giles »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "pas de verbe, de possessif ni de « avec » : une seule figure"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ~ » entre « aspects spécifiques » et « saint » ; le « : » de « attributs possibles : » est dans la partie facultative"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et événements non-miraculeux ~ St Gilles »",
+     "notation": "11H(GILES)4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Gilles (Aegidius), ermite et abbé bénédictin : aspects spécifiques du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "GILES",
+       "GILLES",
+       "AEGIDIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Gilles (Aegidius)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:ermite",
+        "lex:abbé"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "ermite et abbé"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:bénédictin",
+      "marque": "non_distinctif",
+      "mots": "bénédictin"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "difference",
+      "mots": "aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:spécifique",
+      "marque": "difference",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e4"
+      ],
+      "aspect": [
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf)",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le parent 11H(GILES) redit tout le début du libellé : tout non distinctif sauf « aspects spécifiques ~ saint », écrit par un theme (4.3, sujets : « aspects spécifiques », aspect : « saint », en élément type sur la figure) ; le guide ne règle pas le « ~ » après un tiret. La liste d'attributs, ses virgules et ses « ou » sont facultatifs."
+}

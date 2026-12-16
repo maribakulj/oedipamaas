@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "43C716",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/0dc6a400.json",
+    "empreinte": "b169c2ecabc82d5eb9640bb64c0eeb5320f76f594684339fd74485662e79121b"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/0dc6a400/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/0dc6a400/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 (union des trois termes) de sorte entite",
+      "valeur_Y": "point de sorte : référent e1 de sorte individu",
+      "valeur_premiere": "référent e1 de sorte entite",
+      "decision": "Point de sorte (O-5, O-8) : le référent de l'union, dont tous les termes sont au pluriel, est de sorte entite.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "trade games, imitative games, imitating adults"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne la sorte entite à un pluriel ; les trois termes sont au pluriel (« games », « games », « adults »), et aucun mot d'espèce au singulier ne donne individu (R-4 ne s'applique pas).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "troisième terme de l'union : lex:imitating_adult",
+      "valeur_Y": "troisième terme : lex:imitating_adults",
+      "valeur_premiere": "troisième terme : lex:imitate_adult (R-16)",
+      "decision": "Sous-point lemme : le nom du terme composé se met au singulier, lex:imitating_adult.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "trade games, imitative games, imitating adults"
+        }
+      ],
+      "motif": "Le 5.2 fixe la normalisation : les noms au singulier, y compris dans un terme composé d'union. « adults » donne adult. La forme du participe, commune aux deux fiches, n'est pas rouverte.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait lex:imitate_adult (R-16, gérondif à l'infinitif) ; X et Y s'accordent sur « imitating », avant R-16 : accord non rouvert (O-10), listé."
+  },
+  "fiche_adjugee": "adjugees/0dc6a400.json"
+}

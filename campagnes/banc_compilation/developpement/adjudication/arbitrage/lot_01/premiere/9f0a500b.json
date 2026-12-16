@@ -1,0 +1,168 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "9f0a500b",
+    "notation": "95B(HERO & LEANDER)79",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(story of) Hero and Leander - veneration, honoured by",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(HERO & LEANDER)79 : un nom entre parenthèses suivi du suffixe 79"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander - specific aspects, allegorical aspects, as patron of » : le même gabarit",
+          "notation": "95B(HERO & LEANDER)7"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) Hero and Leander - triumph »",
+          "notation": "95B(HERO & LEANDER)78"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Hero and Leander",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus, sous « (story of) »"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander … » : une histoire",
+          "notation": "95B(HERO & LEANDER)7"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "95B(HERO & LEANDER)7",
+      "mots": "specific aspects, allegorical aspects, as patron of",
+      "description": "la rubrique des aspects spécifiques, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Héro et Léandre vénérés, honorés",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERO",
+            "marque": "non_distinctif",
+            "mots": "Hero"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "LEANDER",
+            "marque": "non_distinctif",
+            "mots": "Leander"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "and"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:veneration",
+            "marque": "difference",
+            "mots": "veneration"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "veneration"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "veneration"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:honour",
+            "marque": "difference",
+            "mots": "honoured"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "honoured by"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "honoured by"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(h), ['HERO']), nom(v(l), ['LEANDER']), distincts(v(h), v(l)), evenement(v(e), veneration), role(v(e), patient, v(h)), role(v(e), patient, v(l)), evenement(v(f), honour), role(v(f), patient, v(h)), role(v(f), patient, v(l))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« veneration, honoured by » : un nom et un participe, pas de même nature : pas de D1 (2.1) ; les deux s'écrivent en conjonction. « honoured by » est tronqué : on n'ajoute pas l'agent (3.9, par analogie). Notation à deux personnes : X est le couple, chacun patient. Clés (E-3) : HERO & LEANDER refusée par le motif ; chaque figure reçoit sa part. Le guide ne dit pas comment écrire une notation à deux personnes."
+}

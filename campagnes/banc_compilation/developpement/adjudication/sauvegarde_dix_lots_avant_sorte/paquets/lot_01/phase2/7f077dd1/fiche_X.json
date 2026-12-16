@@ -1,0 +1,202 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7f077dd1",
+  "notation": "73G3261",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "la troupe de cavaliers ~ les sept anges aux sept trompettes",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "troupe de cavaliers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (cavaliers), tête « troupe » qui n'est pas un nom d'action : lu à la lettre (le guide ne règle pas les collectifs)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept anges",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "73G326",
+     "citation": "« le sixième ange … les quatre anges destructeurs » : les sept anges sont un ensemble connu, dont un seul est figuré dans la scène parente"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept trompettes",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "73G326",
+     "citation": "« sonne sa trompette » : une trompette par ange de l'ensemble"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la troupe de cavaliers, traitée sous l'aspect des sept anges aux sept trompettes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "troupe",
+      "sorte": "entite",
+      "type": "lex:troupe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "cavaliers",
+      "sorte": "entite",
+      "type": "lex:cavalier"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "de",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "anges",
+      "sorte": "entite",
+      "type": "lex:ange"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "trompettes",
+      "sorte": "entite",
+      "type": "lex:trompette"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "aux",
+      "de": "e5",
+      "relation": "lex:aux",
+      "vers": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les sept anges, ou les sept trompettes, sont tous figurés (`cardinalite_figuree`)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "parent",
+     "notation": "73G326",
+     "citation": "« le sixième ange sonne sa trompette » : la scène parente montre un ange de l'ensemble, non les sept"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux numéraux pris comme noms d'un ensemble connu d'après le parent (le septuple) ; ils n'ont donc pas d'élément nombre. « troupe de cavaliers » : D4 par la lettre du guide (« de » + figure), alors que c'est un collectif : doute. « aux » : relation, non un D3."
+}

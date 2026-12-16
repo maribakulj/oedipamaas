@@ -1,0 +1,255 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cf26c4f9",
+    "notation": "11H(SERVATIUS)12",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Servatius, bishop of Tongeren and Maastricht; possible attributes: clog (wooden shoe), dragon, eagle, key - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(SERVATIUS)12 : un nom entre parenthèses suivi du suffixe 12"
+        },
+        {
+          "source": "parent",
+          "citation": "« … - specific aspects ~ male saint » : « male saint » tient la place du nom",
+          "notation": "11H(SERVATIUS)1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Tongeren and Maastricht",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres de lieux distincts, compléments du même « bishop of »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "writing, studying, teaching, dictating",
+      "description": "coordination de quatre participes d'activité d'une même figure, lus conjointement (R-9 écarte l'énumération)",
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« writing », « studying », « teaching », « dictating » séparés : un indice de liste disjonctive, qui n'exclut rien"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(SERVATIUS)1",
+      "mots": "specific aspects",
+      "description": "la rubrique des aspects particuliers, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Servais, évêque de Tongres et de Maastricht, saint qui écrit, étudie, enseigne et dicte",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Servatius",
+            "sorte": "individu",
+            "nom": "SERVATIUS"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "bishop",
+            "porte_sur": "e1",
+            "type": "lex:bishop"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Tongeren",
+            "sorte": "individu",
+            "nom": "TONGEREN"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Maastricht",
+            "sorte": "individu",
+            "nom": "MAASTRICHT"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e5"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "and",
+            "entre": [
+              "e3",
+              "e5"
+            ]
+          },
+          {
+            "id": "e8",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "male saint",
+            "porte_sur": "e1",
+            "type": "lex:male_saint"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "writing",
+            "predicat": "lex:write"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "male saint writing",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e11",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "studying",
+            "predicat": "lex:study"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "studying",
+            "evenement": "e11",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e13",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "teaching",
+            "predicat": "lex:teach"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "teaching",
+            "evenement": "e13",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e15",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "dictating",
+            "predicat": "lex:dictate"
+          },
+          {
+            "id": "e16",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "dictating",
+            "evenement": "e15",
+            "role": "agent",
+            "participant": "e1"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "clog (wooden shoe), dragon, eagle, key",
+          "marqueur": "possible attributes"
+        },
+        {
+          "mots": "as Doctor of the Church",
+          "marqueur": "e.g."
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['SERVATIUS']), type(v(e1), bishop), nom(v(e3), ['TONGEREN']), relation(v(e1), of, v(e3)), nom(v(e5), ['MAASTRICHT']), relation(v(e1), of, v(e5)), distincts(v(e3), v(e5)), type(v(e1), male_saint), evenement(v(e9), write), role(v(e9), agent, v(e1)), evenement(v(e11), study), role(v(e11), agent, v(e1)), evenement(v(e13), teach), role(v(e13), agent, v(e1)), evenement(v(e15), dictate), role(v(e15), agent, v(e1))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le saint qui écrit, ou qui étudie, ou qui enseigne, ou qui dicte (une activité suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c3": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "des participes, non des groupes nominaux nus : l'énumération est exclue (R-9)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "J'applique R-9 : des participes d'une même figure ne sont pas des groupes nominaux, et le libellé exclut l'énumération ; il reste la lecture conjointe. Je doute de sa fidélité : une image du saint qui écrit seulement relève sans doute de la notation, mais aucune source de la feuille ne le prouve (pas d'enfant). « male saint » reprend Servais (4.9). Les deux sièges : coprésence de deux lieux nommés. « (e.g. as …) » est facultatif : pas de D5."
+}

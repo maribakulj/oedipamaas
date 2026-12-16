@@ -1,0 +1,131 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7b160a44",
+  "notation": "48C3535",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "damascening, niello-ing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« damasquinage, niellure, orner de nielles » : plus de termes, pas moins"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« damascening » et « niello-ing » sont mots-clés tous deux : pas de synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "damascening, niello-ing ~ applied arts",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "48C353",
+     "citation": "« flat decoration ~ applied arts »"
+    },
+    {
+     "source": "soeurs",
+     "notation": "48C3531",
+     "citation": "« painting ~ applied arts » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "48C353",
+   "mots": "flat decoration",
+   "description": "la décoration plane, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le damasquinage ou la niellure, traités sous l'aspect des arts appliqués",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "processus",
+      "type": {
+       "union": [
+        "lex:damascening",
+        "lex:niello_ing"
+       ]
+      },
+      "marque": "difference",
+      "mots": "damascening, niello-ing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:art",
+      "marque": "non_distinctif",
+      "mots": "arts"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:applied",
+      "marque": "non_distinctif",
+      "mots": "applied"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 (énumération par défaut : aucune source de synonymie) et D9 « ~ » → theme (L1). « applied arts » se décompose (5.2). Doute : « damascening, niello-ing » sont des noms d'action ; je les écris comme un référent de sorte processus à type union, pas comme un événement."
+}

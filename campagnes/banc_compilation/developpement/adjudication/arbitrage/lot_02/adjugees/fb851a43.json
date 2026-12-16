@@ -1,0 +1,132 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fb851a43",
+    "notation": "25FF24(WINGED HORSE)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "fabulous animals ~ hoofed animals: winged horse",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect",
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » puis un « : » : deux marques, dans cet ordre"
+        },
+        {
+          "source": "parent",
+          "citation": "25FF24(...)",
+          "notation": "« fabulous animals ~ hoofed animals (with NAME) » : « winged horse » remplit la place du nom"
+        },
+        {
+          "source": "soeurs",
+          "citation": "25FF24(BONNACON)",
+          "notation": "« fabulous animals ~ hoofed animals: bonnacon » : même gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un cheval ailé, animal fabuleux, traité sous l'aspect des animaux à sabots",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "animals"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:fabulous",
+            "marque": "non_distinctif",
+            "mots": "fabulous"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:horse",
+            "marque": "difference",
+            "mots": "horse"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:winged",
+            "marque": "difference",
+            "mots": "winged"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:animal",
+            "marque": "non_distinctif",
+            "mots": "animals"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:hoofed",
+            "marque": "non_distinctif",
+            "mots": "hoofed"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e5",
+              "e6"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre l'animal fabuleux et le domaine des animaux à sabots"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : un seul D9 (aspect, catégorie), écrit comme 47D8(PLANE) : le référent « fabulous animals », de sorte individu (R-4), porte l'espèce (horse, winged) ; « hoofed animals » entier est l'aspect du theme (4.3), L1. Le « ~ » et les deux groupes sont dans le parent : non distinctifs ; la lecture reste non représentable (7.2)."
+}

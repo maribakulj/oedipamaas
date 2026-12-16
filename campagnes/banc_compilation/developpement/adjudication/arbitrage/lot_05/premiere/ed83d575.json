@@ -1,0 +1,129 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ed83d575",
+    "notation": "31A4413",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "un seul oeil",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« n'ayant qu'un seul oeil » : le nombre d'yeux est ce que l'image doit montrer"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« creatures with one eye »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "31A441",
+      "mots": "anthropomorphes ayant des parties qui font défaut",
+      "description": "des êtres anthropomorphes auxquels manquent des parties ; le libellé ne redit pas « anthropomorphes »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des êtres qui n'ont qu'un seul œil",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "êtres",
+            "sorte": "entite",
+            "type": "lex:être"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "oeil",
+            "sorte": "collection",
+            "type": "lex:oeil"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "ayant",
+            "de": "e1",
+            "relation": "lex:avoir",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "nombre",
+            "marque": "difference",
+            "mots": "un",
+            "porte_sur": "e2",
+            "valeur": 1
+          },
+          {
+            "id": "e5",
+            "nature": "quantification",
+            "marque": "difference",
+            "mots": "seul",
+            "quant": "seul",
+            "porte_sur": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L8",
+            "description": "« ne … qu'un seul » : aucun autre œil ; le langage n'a pas « seul »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "un ensemble connu nommé par le numéral, sans exiger un seul œil figuré",
+      "point_structurel": "portee",
+      "choix": {
+        "c1": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« n'ayant qu'un seul oeil » : une propriété de la figure, non le nom d'un groupe"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« un seul oeil » fait un D12 (cardinalité figurée : collection et nombre 1). « ne … que » et « seul » disent qu'il n'y a pas d'autre œil : quantification exclusive (L8), sans expression ni requête plus forte : non représentable. « ne … que » n'est pas une exclusion D10. « êtres » est dans le parent et toutes les sœurs ; « anthropomorphes » du parent n'est pas repris."
+}

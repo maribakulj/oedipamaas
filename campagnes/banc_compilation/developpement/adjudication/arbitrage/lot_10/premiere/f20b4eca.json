@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f20b4eca",
+  "notation": "94M25",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "amoureux de Phèdre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure, après « amoureux », qui n'est pas un nom d'action : D4 à la lettre (2.1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "fille de Minos",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté avec son complément"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thésée amoureux de Phèdre, qui est la fille de Minos",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THESEE",
+      "marque": "non_distinctif",
+      "mots": "Thésée"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHEDRE",
+      "marque": "difference",
+      "mots": "Phèdre"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:amoureux_de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "amoureux de"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:fille",
+      "marque": "difference",
+      "mots": "fille"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MINOS",
+      "marque": "difference",
+      "mots": "Minos"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "de Minos"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e6"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(t), ['THESEE']), nom(v(p), ['PHEDRE']), relation(v(t), amoureux_de, v(p)), distincts(v(t), v(p)), type(v(p), fille), nom(v(m), ['MINOS']), relation(v(p), de, v(m)), distincts(v(p), v(m))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« amoureux de » : la lettre du 2.1 fait un D4 (« de » + figure, tête non nom d'action), mais Φ n'écrit pas une possession : l'adjectif et sa préposition forment le type de la relation (5.2, comme « doté de »), sans rôle d'expérient. « la fille de Minos » : apposition (un type sur Phèdre) et D4 de parenté. Thésée est dans le parent (« les amours de Thésée ») : non distinctif."
+}

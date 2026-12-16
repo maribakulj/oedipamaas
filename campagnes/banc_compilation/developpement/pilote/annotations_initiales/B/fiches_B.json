@@ -1,0 +1,6611 @@
+[
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "95A(PHAON)6",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "(story of) Phaon, the ferry-man - suffering, misfortune",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Phaon » est répété dans le libellé"
+     },
+     {
+      "source": "parent",
+      "citation": "(story of) Phaon, the ferry-man",
+      "notation": "95A(PHAON)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(story of)",
+    "description": "préfixe « (story of) » : la notation porte sur l'histoire du personnage nommé ; le même préfixe est dans le parent et dans presque toutes les sœurs",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "(story of) Phaon, the ferry-man",
+      "notation": "95A(PHAON)"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- suffering, misfortune",
+    "description": "tiret qui sépare le nom du personnage de l'aspect de son histoire (rubrique d'aspect) ; le guide n'a pas de fonction pour le tiret",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - love-affairs », « - attributes », « - most important deeds » : un aspect après le tiret",
+      "notation": "95A(PHAON)2"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "suffering, misfortune",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« suffering » et « misfortune », deux mots-clés séparés"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« souffrance, mésaventures » : deux noms nus"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'image traite de l'histoire de Phaon, le passeur, sous l'aspect de la souffrance ou de la mésaventure (rubrique d'aspect, non une scène où Phaon souffre)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Phaon, the ferry-man",
+       "sorte": "individu",
+       "type": "lex:ferry-man",
+       "nom": "PHAON"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "suffering, misfortune",
+       "sorte": "concept",
+       "type": {
+        "union": [
+         "lex:suffering",
+         "lex:misfortune"
+        ]
+       }
+      },
+      {
+       "id": "e3",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "suffering, misfortune",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e3"
+       ],
+       "limite": "L1",
+       "description": "lien « au sujet de » entre l'image et l'aspect traité"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "Phaon subit un événement de souffrance ou de mésaventure (scène où il souffre)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "enfants",
+      "citation": "« - apotheosis, deification » : une apothéose relève de la notation sans être une souffrance : la lecture événementielle serait trop étroite",
+      "notation": "95A(PHAON)69"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« - love-affairs », « - attributes », « - specific aspects » : les sœurs sont des rubriques d'aspect, non des scènes",
+      "notation": "95A(PHAON)7"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le tiret et « (story of) » n'ont pas de fonction dans le guide : construction autre. Rubrique d'aspect lue comme thème (L1), car les enfants (mort, apothéose) ne sont pas des souffrances de Phaon. « suffering, misfortune » : énumération ou synonymes, même Φ ; j'ai retenu l'énumération (mots-clés séparés)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "48A7",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "presenting a work of art to the public; performing, interpreting, reciting",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« showing », « explaining », « reading aloud » : un mot-clé par terme, séparés"
+     },
+     {
+      "source": "libelle",
+      "citation": "le point-virgule sépare deux groupes d'activités ; la notation est une rubrique d'activités"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "les termes sont des groupes verbaux (gérondifs), non des groupes nominaux nus : la reconnaissance du § 3.1 ne s'applique qu'en partie"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "performing, interpreting, reciting",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« reading aloud » (reciting), « explaining » (interpreting)"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "48A",
+    "mots": "art and the public; styles and ornaments",
+    "description": "le cadre général « l'art et le public »"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "soit une présentation d'une œuvre d'art au public, soit une exécution, soit une interprétation, soit une récitation",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "presenting",
+       "predicat": "lex:present"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "work of art",
+       "sorte": "entite",
+       "type": "lex:work_of_art"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "presenting a work of art",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "the public",
+       "sorte": "collection",
+       "type": "lex:public"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "to the public",
+       "evenement": "e1",
+       "role": "destinataire",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "performing, interpreting, reciting",
+       "predicat": {
+        "union": [
+         "lex:perform",
+         "lex:interpret",
+         "lex:recite"
+        ]
+       }
+      }
+     ],
+     "disjonctions": [
+      {
+       "branches": [
+        [
+         "e1",
+         "e2",
+         "e3",
+         "e4",
+         "e5"
+        ],
+        [
+         "e6"
+        ]
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "ou([et([evenement(v(e), present), type(v(w), work_of_art), role(v(e), patient, v(w)), type(v(p), public), role(v(e), destinataire, v(p))]), evenement(v(f), perform), evenement(v(f), interpret), evenement(v(f), recite)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "toutes les activités à la fois (présenter, exécuter, interpréter et réciter)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": "coordination_entites"
+    },
+    "sources": [
+     {
+      "source": "enfants",
+      "citation": "« performance » : une image d'exécution relève de la notation sans présenter ni interpréter ni réciter : la conjonction serait trop étroite",
+      "notation": "48A71"
+     },
+     {
+      "source": "libelle",
+      "citation": "points-virgules et virgules : une liste de rubriques"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "« a work of art to the public » porte aussi sur performing, interpreting, reciting",
+    "point_structurel": "portee",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "le point-virgule clôt le premier groupe : le complément n'appartient qu'à « presenting »"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Liste de gérondifs : le guide ne décrit que des groupes nominaux nus (3.1). Aucun agent n'est dit, je n'en ajoute pas. L'écartement de la portée du complément repose sur la seule ponctuation (point-virgule) : une préférence plutôt qu'une preuve."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71F21865",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnage_objet"
+    ],
+    "etendue": "Abimélek avec une armée",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« avec » entre une figure et ce qui l'accompagne"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« Abimelech with an army in ambush before Shechem »"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "une armée n'est pas un objet mais un groupe de figures : la relation est plutôt comitative (L5)"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71F2186",
+    "mots": "désaccord entre les gens de Sichem et Abimélek",
+    "description": "le cadre du désaccord avec les Sichémites"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Abimélek, accompagné d'une armée, se met en embuscade devant Sichem",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Abimélek",
+       "sorte": "individu",
+       "nom": "ABIMELEK"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "armée",
+       "sorte": "collection",
+       "type": "lex:armée"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "avec",
+       "de": "e1",
+       "relation": "lex:avec",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "avec",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e5",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "se met en embuscade",
+       "predicat": "lex:mettre_en_embuscade"
+      },
+      {
+       "id": "e6",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Abimélek avec une armée se met",
+       "evenement": "e5",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e7",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Sichem",
+       "sorte": "entite",
+       "nom": "SICHEM"
+      },
+      {
+       "id": "e8",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "devant",
+       "de": "e5",
+       "relation": "lex:devant",
+       "vers": "e7"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(a), ['ABIMELEK']), type(v(r), 'armée'), relation(v(a), avec, v(r)), distincts(v(a), v(r)), evenement(v(e), mettre_en_embuscade), role(v(e), agent, v(a)), nom(v(s), ['SICHEM']), relation(v(e), devant, v(s))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« avec » rattaché à Abimélek (figure + son armée) ; le rôle comitatif n'existe pas dans le langage, d'où la relation « avec ». « devant Sichem » est écrit comme relation de l'événement, qui garde la préposition."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "98B(HYPERIDES)68",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "Hypéride, l'orateur - mort d'un personnage de l'antiquité classique",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Hypéride » est répété"
+     },
+     {
+      "source": "parent",
+      "citation": "Hypéride, l'orateur - souffrance, mésaventures d'un personnage de l'antiquité classique",
+      "notation": "98B(HYPERIDES)6"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- mort d'un personnage de l'antiquité classique",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; l'aspect (mort) est suivi d'une glose générique « d'un personnage de l'antiquité classique » que toutes les sœurs reprennent",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« apothéose, déification d'un personnage de l'antiquité classique » : même gabarit",
+      "notation": "98B(HYPERIDES)69"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "98B(HYPERIDES)6",
+    "mots": "souffrance, mésaventures",
+    "description": "l'aspect « souffrance, mésaventures » du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la mort d'Hypéride l'orateur, personnage de l'antiquité classique (le « personnage » est lu comme Hypéride lui-même)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Hypéride, l'orateur",
+       "sorte": "individu",
+       "type": "lex:orateur",
+       "nom": "HYPERIDES"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "personnage",
+       "sorte": "individu",
+       "type": "lex:personnage"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "antiquité classique",
+       "sorte": "concept",
+       "type": "lex:antiquité_classique"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "de l'antiquité classique",
+       "de": "e2",
+       "relation": "lex:de",
+       "vers": "e3"
+      },
+      {
+       "id": "e5",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": "un personnage",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "mort",
+       "predicat": "lex:mort"
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "mort d'un personnage",
+       "evenement": "e6",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['HYPERIDES']), type(v(x), orateur), type(v(x), personnage), type(v(a), 'antiquité_classique'), relation(v(x), de, v(a)), evenement(v(e), mort), role(v(e), patient, v(x))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Doute : le libellé ne dit pas que le « personnage » est Hypéride (identité non dite). Je le lis ainsi (glose générique du gabarit, repris par le parent et la sœur), mais aucune source de la feuille ne l'impose ni n'écarte un autre personnage. Même difficulté pour toutes les unités « Nom - aspect d'un personnage… »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "97I",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "97",
+    "mots": "~ mythologie de l'antiquité classique",
+    "description": "le cadre de la mythologie, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une métamorphose dont le résultat est une île (ou des îles)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "métamorphoses",
+       "predicat": "lex:métamorphose"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "îles",
+       "sorte": "entite",
+       "type": "lex:île"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "en îles",
+       "evenement": "e1",
+       "role": "theme",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), 'métamorphose'), type(v(i), 'île'), role(v(e), theme, v(i))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le langage n'a pas de rôle « résultat » : j'ai utilisé « theme » pour l'île (limite non listée). Aucune personne n'est nommée dans le libellé (les sœurs disent « d'hommes en arbres ») : je n'en ajoute pas. Aucune construction de coordination."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11HH(PETRONILLA)84",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "Pétronille, vierge et martyre - béatification, canonisation de la sainte",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Pétronille » est répété"
+     },
+     {
+      "source": "parent",
+      "citation": "Pétronille, vierge et martyre - événements ayant lieu après la mort de la sainte",
+      "notation": "11HH(PETRONILLA)8"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "vierge et martyre",
+    "description": "deux épithètes coordonnées d'un même individu nommé : les deux s'appliquent à la même figure (conjonction de types)",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« Pétronille, vierge et martyre - découverte, translation des reliques » : épithètes dans toutes les sœurs",
+      "notation": "11HH(PETRONILLA)81"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "béatification, canonisation",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« béatification », « canonisation » : mots-clés séparés"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- béatification, canonisation de la sainte",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; « la sainte » reprend Pétronille",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - découverte, translation des reliques de la sainte » : même gabarit",
+      "notation": "11HH(PETRONILLA)81"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11HH(PETRONILLA)8",
+    "mots": "événements ayant lieu après la mort de la sainte",
+    "description": "le cadre des événements posthumes"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Pétronille, vierge et martyre, la sainte, béatifiée ou canonisée",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Pétronille, vierge et martyre",
+       "sorte": "individu",
+       "type": {
+        "conjonction": [
+         "lex:vierge",
+         "lex:martyre"
+        ]
+       },
+       "nom": "PETRONILLA"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "la sainte",
+       "sorte": "individu",
+       "type": "lex:sainte"
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": "de la sainte",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e4",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "béatification, canonisation",
+       "predicat": {
+        "union": [
+         "lex:béatification",
+         "lex:canonisation"
+        ]
+       }
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "de la sainte",
+       "evenement": "e4",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['PETRONILLA']), type(v(x), vierge), type(v(x), martyre), type(v(x), sainte), ou([et([evenement(v(e), 'béatification'), role(v(e), patient, v(x))]), et([evenement(v(e), canonisation), role(v(e), patient, v(x))])])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "une figure vierge, ou bien martyre (chaque épithète suffit)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c2": "enumeration"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« Pétronille » est un individu nommé : « vierge et martyre » le qualifie"
+     },
+     {
+      "source": "soeurs",
+      "citation": "toutes les sœurs reprennent « vierge et martyre » comme identification de la même sainte",
+      "notation": "11HH(PETRONILLA)82"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "Pétronille et d'autres figures (une vierge, une martyre), figures distinctes",
+    "point_structurel": "rattachement",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« la sainte » (singulier, défini) reprend Pétronille"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« vierge et martyre » : le guide n'a pas de fonction pour des épithètes coordonnées d'un même individu ; j'emploie « autre » et la conjonction de types (§ 5.2). « la sainte » repris comme Pétronille (identité par l'article défini, sans autre indice). Béatification/canonisation : énumération et synonymes donnent le même Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11Q7131(DOME)",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "parties intérieures d'une église: dôme",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« parties intérieures d'une église: abside », « …: nef centrale » : même gabarit catégorie : espèce",
+      "notation": "11Q7131(APSE)"
+     },
+     {
+      "source": "parent",
+      "citation": "parties intérieures d'une église (avec NOM)",
+      "notation": "11Q7131(...)"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un dôme, partie intérieure d'une église",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "dôme",
+       "sorte": "entite",
+       "type": "lex:dôme"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "église",
+       "sorte": "entite",
+       "type": "lex:église"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "parties intérieures d'une église",
+       "de": "e1",
+       "relation": "lex:de",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "intérieures",
+       "porte_sur": "e1",
+       "propriete": "lex:intérieur"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), 'dôme'), type(v(y), 'église'), relation(v(x), de, v(y)), propriete(v(x), 'intérieur')])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Catégorie du parent et des sœurs (non_distinctif) ; seule l'espèce « dôme » distingue. Le nom entre parenthèses (DOME) est une notation à nom sans suffixe : pas une subdivision. Le terme « parties » est rendu par la relation « de » ; « intérieures » par une propriété."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "25G3(PEAR-TREE)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(with NAME)",
+    "description": "glose qui annonce que le nom entre parenthèses de la notation précise l'espèce ; le libellé ne répète pas ce nom (ici PEAR-TREE)",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« trees (with NAME) » : libellé identique",
+      "notation": "25G3(...)"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« trees: acacia », « trees: yew » : la sœur dit l'espèce, ici le libellé ne la dit pas",
+      "notation": "25G3(ACACIA)"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un arbre, dont l'espèce est celle que nomme la notation (poirier) ; l'espèce est héritée de la notation",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "trees",
+       "sorte": "entite",
+       "type": "lex:tree"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "herite": true,
+       "sorte": "entite",
+       "type": "lex:pear-tree"
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "herite": true,
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), tree), type(v(x), 'pear-tree')])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lacune du guide : « (with NAME) » sans suffixe n'est pas une subdivision (4.2). J'ai pourtant lu le nom de la notation comme référent hérité (5.1). Conséquence : tout Φ est non_distinctif (libellé = libellé du parent), alors que la notation se distingue de ses sœurs par ce nom. Sans cet héritage Φ serait « un arbre »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "25G3(YEW)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "trees: yew",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« trees: acacia », « trees: acer » : même gabarit",
+      "notation": "25G3(ACACIA)"
+     },
+     {
+      "source": "parent",
+      "citation": "trees (with NAME)",
+      "notation": "25G3(...)"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« yew »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un if, qui est un arbre",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "yew",
+       "sorte": "entite",
+       "type": "lex:yew"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "trees",
+       "sorte": "entite",
+       "type": "lex:tree"
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": ":",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), yew), type(v(x), tree)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Catégorie « trees » partagée par le parent et toutes les sœurs : non_distinctif ; l'espèce « yew » est la seule différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(REMIGIUS)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "Remigius (Rémi)",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "deux noms du même saint, le second entre parenthèses"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« Rémi de Reims »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "possible attributes: dove with a phial of oil in its beak, (kneeling) maiden, phial of oil",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« possible attributes » : ce qui suit est facultatif ; même gabarit chez les saints à nom, hors du parent",
+      "notation": "11H(...)"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "dove with a phial of oil in its beak, (kneeling) maiden, phial of oil",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« dove », « girl », « oil », « phial » : mots-clés séparés"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "relation_personnage_objet"
+    ],
+    "etendue": "dove with a phial of oil in its beak",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« with » entre un animal et un objet"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(...)",
+    "mots": "male saints (with NAME)",
+    "description": "le saint, personnage masculin, que le libellé ne dit pas (il dit « bishop »)"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'évêque Remigius (Rémi), de Reims",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "bishop Remigius",
+       "sorte": "individu",
+       "type": "lex:bishop",
+       "nom": "REMIGIUS"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "of Rheims",
+       "porte_sur": "e1",
+       "propriete": "lex:rheims"
+      }
+     ]
+    },
+    "elements_facultatifs": [
+     {
+      "mots": "dove with a phial of oil in its beak",
+      "marqueur": "possible attributes"
+     },
+     {
+      "mots": "(kneeling) maiden",
+      "marqueur": "possible attributes"
+     },
+     {
+      "mots": "phial of oil",
+      "marqueur": "possible attributes"
+     }
+    ],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['REMIGIUS']), type(v(x), bishop), propriete(v(x), rheims)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« possible attributes: » : le guide range « e.g.: » dans les listes facultatives (4.3) ; j'ai lu « possible » de même, donc hors Φ. Le « : » est classé catégorie sans que la catégorie « attributes » entre dans Φ (sinon absurde). « of Rheims » est une identification (propriété), non un lieu à figurer."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "12B64",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "residuel"
+    ],
+    "etendue": "other holy places",
+    "precisions": {
+     "residuel": "autres"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "temple, shrine ; altar ; statues, paintings, etc. : trois cas nommés, celui-ci est le reste",
+      "notation": "12B61"
+     },
+     {
+      "source": "libelle",
+      "citation": "« other »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "other holy places ~ non-Christian religions",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« places and objects of worship ~ non-Christian religions »",
+      "notation": "12B6"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« temple, shrine ~ non-Christian religions » : même tilde",
+      "notation": "12B61"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un lieu saint qui n'est ni un temple, ni un autel, ni une statue ou peinture d'objet de culte, sous l'aspect des religions non chrétiennes",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "holy places",
+       "sorte": "entite",
+       "type": "lex:holy_place"
+      },
+      {
+       "id": "e2",
+       "nature": "residu",
+       "marque": "difference",
+       "mots": "other",
+       "classe": [
+        "e1"
+       ],
+       "sauf": "12B61 (temple, shrine), 12B62 (altar), 12B63 (statues, paintings, etc.)"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "non-Christian religions",
+       "sorte": "concept",
+       "type": "lex:non-christian_religion"
+      },
+      {
+       "id": "e4",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "~",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e3"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e2"
+       ],
+       "limite": "L4",
+       "description": "« ce que ne couvrent pas les sœurs »"
+      },
+      {
+       "elements": [
+        "e4"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de »"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« non-Christian » est lu comme un mot lexicalisé (pas d'élément exclusion) : le sens reste ouvert. Le tilde suit le guide (aspect : élément theme, L1) ; « holy places » en commun avec 12B61 « temple, shrine » (fr « lieu saint ») mais pas toutes les sœurs : différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "44B51",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "popular representation ~ government",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ~ » : X sous l'aspect Y"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« représentation populaire ~ gouvernement »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la représentation populaire, sous l'aspect du gouvernement (une institution de représentation du peuple)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "representation",
+       "sorte": "concept",
+       "type": "lex:representation"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "popular",
+       "porte_sur": "e1",
+       "propriete": "lex:popular"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "government",
+       "sorte": "concept",
+       "type": "lex:government"
+      },
+      {
+       "id": "e4",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "~",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e3"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e4"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de »"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "« representation » au sens d'un genre ou mode de représentation (une image qui est une représentation populaire)",
+    "point_structurel": "fonction",
+    "sources": [
+     {
+      "source": "parent",
+      "citation": "« law-giving power » : un pouvoir législatif, non un genre d'image",
+      "notation": "44B5"
+     },
+     {
+      "source": "enfants",
+      "citation": "« Upper House, Senate » et « Lower House, Parliament, Chamber » : des assemblées, non des genres d'images",
+      "notation": "44B511"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le mot « representation » figure dans la liste des genres (4.1) : lecture écartée par le parent et les enfants (assemblées). La polysémie du mot n'est pas une lecture ; j'ai gardé lex:representation. Le tilde mène à theme, donc non représentable."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11I62(JESUS SIRACH)5",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "Jesus Sirach (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Jesus Sirach » est répété"
+     },
+     {
+      "source": "parent",
+      "citation": "Jesus Sirach (not in biblical context)",
+      "notation": "11I62(JESUS SIRACH)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "exclusion"
+    ],
+    "etendue": "(not in biblical context)",
+    "precisions": {
+     "exclusion": "hors_contexte"
+    },
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« Jesus Sirach (not in biblical context) » : même parenthèse",
+      "notation": "11I62(JESUS SIRACH)"
+     },
+     {
+      "source": "soeurs",
+      "citation": "toutes les sœurs la reprennent",
+      "notation": "11I62(JESUS SIRACH)1"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "legendary/historical",
+    "precisions": {
+     "variante_alternative": "alternative_explicite"
+    },
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« legend » et « history », séparés"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "la portée de la barre oblique peut être l'adjectif seul ou « addition to life-story » (point de portée)"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "life-story of male persons from the Old Testament",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« of » suivi d'un nom de personnes"
+     }
+    ]
+   },
+   {
+    "id": "c5",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- legendary/historical addition",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire (rubrique d'aspect) ; le guide n'a pas de fonction pour le tiret",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - founder, initiator », « - patron, intercessor » : aspects après le tiret",
+      "notation": "11I62(JESUS SIRACH)1"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Jesus Sirach, figuré hors contexte biblique, dans une addition légendaire ou historique à la vie d'un homme de l'Ancien Testament (lu comme lui-même)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Jesus Sirach",
+       "sorte": "individu",
+       "nom": "JESUS SIRACH"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "biblical context",
+       "sorte": "concept",
+       "type": "lex:biblical_context"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "in biblical context",
+       "de": "e1",
+       "relation": "lex:in",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "exclusion",
+       "marque": "non_distinctif",
+       "mots": "not in biblical context",
+       "portee": [
+        "e2",
+        "e3"
+       ],
+       "description": "Jesus Sirach figuré dans un contexte biblique est exclu"
+      },
+      {
+       "id": "e5",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "addition",
+       "sorte": "concept",
+       "type": "lex:addition"
+      },
+      {
+       "id": "e6",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "legendary/historical",
+       "porte_sur": "e5",
+       "propriete": {
+        "union": [
+         "lex:legendary",
+         "lex:historical"
+        ]
+       }
+      },
+      {
+       "id": "e7",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "life-story",
+       "sorte": "concept",
+       "type": "lex:life-story"
+      },
+      {
+       "id": "e8",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "to life-story",
+       "de": "e5",
+       "relation": "lex:to",
+       "vers": "e7"
+      },
+      {
+       "id": "e9",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "persons",
+       "sorte": "individu",
+       "type": "lex:person"
+      },
+      {
+       "id": "e10",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "male",
+       "porte_sur": "e9",
+       "propriete": "lex:male"
+      },
+      {
+       "id": "e11",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "the Old Testament",
+       "sorte": "entite",
+       "nom": "OLD TESTAMENT"
+      },
+      {
+       "id": "e12",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "from the Old Testament",
+       "de": "e9",
+       "relation": "lex:from",
+       "vers": "e11"
+      },
+      {
+       "id": "e13",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "of male persons",
+       "de": "e7",
+       "relation": "lex:of",
+       "vers": "e9"
+      },
+      {
+       "id": "e14",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "of",
+       "entre": [
+        "e7",
+        "e9"
+       ]
+      },
+      {
+       "id": "e15",
+       "nature": "meme",
+       "marque": "difference",
+       "mots": "male persons",
+       "entre": [
+        "e1",
+        "e9"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e4"
+       ],
+       "limite": "L4",
+       "description": "« not in biblical context » : une négation"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doutes : (1) « male persons from the Old Testament » est lu comme Jesus Sirach (identité non dite, meme) ; (2) la barre « legendary/historical » : portée sur l'adjectif seul ; (3) le tiret, hors guide. La négation (not in biblical context) rend la lecture non représentable (L4)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71E337",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Nombres 32-36)",
+    "precisions": {
+     "reference_texte": "renvoi_entre_parentheses"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "une référence entre parenthèses après un intitulé"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« histoire de Balaam (Nombres 22-24) », « (Nombres 25) » : même gabarit de renvoi",
+      "notation": "71E331"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« Nombres 32-36 »"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "le libellé n'est pas la référence seule : un intitulé la précède"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "avant la traversée du Jourdain",
+    "description": "complément temporel : la scène se situe avant un événement (la traversée), sans la montrer ; ce n'est ni une coordination ni une rubrique du guide",
+    "indices": [
+     {
+      "source": "enfants",
+      "citation": "« la région à l'est du Jourdain est assignée aux tribus… » : un épisode antérieur à la traversée",
+      "notation": "71E3371"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E33",
+    "mots": "Nombres (3ième part.) : événements survenus à Moab",
+    "description": "le cadre des événements de Moab"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une scène qui précède la traversée du Jourdain",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Jourdain",
+       "sorte": "entite",
+       "nom": "JORDAN"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "traversée",
+       "predicat": "lex:traversée"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "traversée du Jourdain",
+       "evenement": "e2",
+       "role": "theme",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "autre",
+       "marque": "difference",
+       "mots": "avant",
+       "description": "antériorité : la scène se situe avant l'événement e2 ; le langage des requêtes n'a pas de relation temporelle",
+       "porte_sur": [
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e4"
+       ],
+       "limite": "autre",
+       "description": "ordre temporel entre la scène et l'événement de repère : le langage n'a pas de relation d'antériorité"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le libellé entier est une référence textuelle (Nombres 32-36)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "la référence est entre parenthèses, après l'intitulé « avant la traversée du Jourdain » : un renvoi"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "la traversée du Jourdain est elle-même figurée",
+    "point_structurel": "portee",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« avant » : la traversée est le repère, la scène la précède"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le renvoi « (Nombres 32-36) » est hors Φ. « avant » : nouvelle construction (temps) hors guide ; la traversée reste dans Φ comme repère, ce qui est ambigu (elle n'est pas figurée) : lacune du guide sur les relations temporelles."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "98B(CATILINE)69",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "(story of) Lucius Sergius Catilina - apotheosis, deification of person from classical history",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Lucius Sergius Catilina » nomme la personne"
+     },
+     {
+      "source": "parent",
+      "citation": "(story of) Lucius Sergius Catilina - suffering, misfortune of person from classical history",
+      "notation": "98B(CATILINE)6"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(story of)",
+    "description": "préfixe « (story of) » : la notation porte sur l'histoire du personnage nommé",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« (story of) Lucius Sergius Catilina… »",
+      "notation": "98B(CATILINE)6"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "apotheosis, deification",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« apotheosis » seul en anglais"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« apothéose, déification »"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- apotheosis, deification of person from classical history",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; « of person from classical history » est la glose générique des sœurs",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - death of person from classical history » : même gabarit",
+      "notation": "98B(CATILINE)68"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "98B(CATILINE)6",
+    "mots": "suffering, misfortune",
+    "description": "l'aspect « souffrance, mésaventures » du parent, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'apothéose ou la déification de Catilina, personnage de l'histoire classique (le « person » est lu comme Catilina)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Lucius Sergius Catilina",
+       "sorte": "individu",
+       "nom": "CATILINE"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "person",
+       "sorte": "individu",
+       "type": "lex:person"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "classical history",
+       "sorte": "concept",
+       "type": "lex:classical_history"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "from classical history",
+       "de": "e2",
+       "relation": "lex:from",
+       "vers": "e3"
+      },
+      {
+       "id": "e5",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": "of person",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "apotheosis, deification",
+       "predicat": {
+        "union": [
+         "lex:apotheosis",
+         "lex:deification"
+        ]
+       }
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "deification of person",
+       "evenement": "e6",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['CATILINE']), type(v(x), person), type(v(a), classical_history), relation(v(x), from, v(a)), ou([et([evenement(v(e), apotheosis), role(v(e), patient, v(x))]), et([evenement(v(e), deification), role(v(e), patient, v(x))])])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Même doute que 98B(HYPERIDES)68 : le « person » est lu comme le personnage nommé (identité non dite). L'apothéose est fille de « suffering, misfortune » dans l'arbre, ce qui n'affecte pas Φ. Le tiret et « (story of) » sont hors guide."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "41CC520",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "'Crapula' (Ripa)",
+    "description": "titre cité (type iconographique de Ripa) ; « (Ripa) » renvoie à l'auteur de la source : renvoi traité comme hors Φ, par analogie avec les renvois de texte (3.10)",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« 'Crapula' (Ripa) »",
+      "notation": "41C520"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- CC - à l'extérieur",
+    "description": "« CC » est le code de la lettre doublée de la notation ; « à l'extérieur » en est la glose (le parent dit « - CC - à l'extérieur »)",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« beuverie, ribote, orgie - CC - à l'extérieur »",
+      "notation": "41CC52"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "41CC52",
+    "mots": "beuverie, ribote, orgie",
+    "description": "le sujet de la beuverie, que le libellé ne reprend pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la figure 'Crapula', à l'extérieur",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "'Crapula'",
+       "sorte": "individu",
+       "nom": "CRAPULA"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "à l'extérieur",
+       "porte_sur": "e1",
+       "propriete": "lex:à_l'extérieur"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['CRAPULA']), propriete(v(x), 'à_l''extérieur')])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents : le premier donne « 'Crapula' (Ripa) », le second « - CC - à l'extérieur » : tout Φ est non_distinctif (la règle du § 6 suppose un parent). « (Ripa) » hors Φ par analogie avec un renvoi : le guide ne le dit pas. « CC » : code sans sens propre."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "12A5211",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "habits du grand prêtre",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« du » suivi d'un nom de personne"
+     },
+     {
+      "source": "enfants",
+      "citation": "« couvre chef du grand prêtre », « pectoral du grand prêtre » : même rattachement",
+      "notation": "12A52111"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "habits du grand prêtre ~ religion juive",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ~ »"
+     },
+     {
+      "source": "enfants",
+      "citation": "« ~ religion juive » repris par tous les enfants",
+      "notation": "12A52112"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "12A521",
+    "mots": "~ hiérarchie des prêtres",
+    "description": "le cadre de la hiérarchie des prêtres"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "les habits du grand prêtre, sous l'aspect de la religion juive",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "habits",
+       "sorte": "entite",
+       "type": "lex:habit"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "grand prêtre",
+       "sorte": "individu",
+       "type": "lex:grand_prêtre"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "habits du grand prêtre",
+       "de": "e1",
+       "relation": "lex:de",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "habits du grand prêtre",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e5",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "religion juive",
+       "sorte": "concept",
+       "type": "lex:religion_juive"
+      },
+      {
+       "id": "e6",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "~",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e5"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e6"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de »"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le grand prêtre est dans le parent : non_distinctif. Le tilde suit le guide (theme, L1) : la lecture est non représentable, bien que « de » soit exprimable."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "73E74",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "la Dormition : Marie sur son lit de mort entourée des apôtres",
+    "description": "un nom de la scène (« la Dormition ») suivi de deux-points et de sa description ; le nom n'est ni une catégorie ni un contexte",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« Dormition » et « lit de mort »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "Marie sur son lit de mort",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« son » a pour antécédent Marie"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "Marie sur son lit de mort entourée des apôtres",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "participe « entourée » avec ses participants (agent : les apôtres ; patient : Marie)"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "dormant ou songeur",
+    "precisions": {
+     "variante_alternative": "alternative_explicite"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ou » entre deux participes de même niveau"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "73E7",
+    "mots": "la mort de Marie, l'assomption et le couronnement",
+    "description": "le cadre de la mort, de l'assomption et du couronnement de Marie"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la Dormition : Marie sur son lit de mort, entourée des apôtres",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "la Dormition",
+       "predicat": "lex:dormition"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Marie",
+       "sorte": "individu",
+       "nom": "MARIE"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "lit de mort",
+       "sorte": "entite",
+       "type": "lex:lit_de_mort"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "son lit de mort",
+       "de": "e3",
+       "relation": "lex:de",
+       "vers": "e2"
+      },
+      {
+       "id": "e5",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "son lit de mort",
+       "entre": [
+        "e2",
+        "e3"
+       ]
+      },
+      {
+       "id": "e6",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "sur son lit de mort",
+       "de": "e2",
+       "relation": "lex:sur",
+       "vers": "e3"
+      },
+      {
+       "id": "e7",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "entourée",
+       "predicat": "lex:entourer"
+      },
+      {
+       "id": "e8",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "apôtres",
+       "sorte": "individu",
+       "type": "lex:apôtre"
+      },
+      {
+       "id": "e9",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "des apôtres",
+       "evenement": "e7",
+       "role": "agent",
+       "participant": "e8"
+      },
+      {
+       "id": "e10",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Marie sur son lit de mort entourée",
+       "evenement": "e7",
+       "role": "patient",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [
+     {
+      "mots": "Jean l'Évangéliste soit représenté dormant ou songeur",
+      "marqueur": "il se peut que"
+     }
+    ],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(d), dormition), nom(v(m), ['MARIE']), type(v(l), lit_de_mort), relation(v(l), de, v(m)), distincts(v(m), v(l)), relation(v(m), sur, v(l)), evenement(v(e), entourer), type(v(a), 'apôtre'), role(v(e), agent, v(a)), role(v(e), patient, v(m))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« la Dormition : … » : le guide ne décrit pas un nom de scène suivi d'une description ; j'ai mis « Dormition » comme événement dans Φ sans le lier aux autres éléments. « les apôtres » pluriel défini : au moins un apôtre (5.5), sans « tous »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "73C881",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "coordination_entites"
+    ],
+    "etendue": "the unjust judge and the persevering widow",
+    "precisions": {
+     "coordination_entites": "designation_d_episode"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "deux groupes nominaux définis qui désignent deux figures, aucun prédicat ne les lie"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« the praying Pharisee and the repentant publican in the temple » : même gabarit de deux figures pour une parabole",
+      "notation": "73C882"
+     },
+     {
+      "source": "parent",
+      "citation": "« other parables and proverbial sayings of Christ » : le couple désigne une parabole",
+      "notation": "73C88"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« judge » et « widow » séparés, avec « bad judge »"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "le parent n'est pas une « story of » : copresence reste possible"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "reference_texte"
+    ],
+    "etendue": "(Luke 18:2-5)",
+    "precisions": {
+     "reference_texte": "renvoi_entre_parentheses"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "une référence entre parenthèses après un intitulé"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« Luke 18 »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "73C88",
+    "mots": "other parables and proverbial sayings of Christ",
+    "description": "le cadre : une parabole du Christ"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un juge injuste et une veuve persévérante, deux figures distinctes",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "judge",
+       "sorte": "individu",
+       "type": "lex:judge"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "unjust",
+       "porte_sur": "e1",
+       "propriete": "lex:unjust"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "widow",
+       "sorte": "individu",
+       "type": "lex:widow"
+      },
+      {
+       "id": "e4",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "persevering",
+       "porte_sur": "e3",
+       "propriete": "lex:persevering"
+      },
+      {
+       "id": "e5",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "and",
+       "entre": [
+        "e1",
+        "e3"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(j), judge), propriete(v(j), unjust), type(v(w), widow), propriete(v(w), persevering), distincts(v(j), v(w))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "un juge injuste, ou bien une veuve persévérante (chaque terme suffit)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": "enumeration"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "deux figures définies et qualifiées d'une parabole, non deux espèces d'un genre"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« the praying Pharisee and the repentant publican in the temple » : deux figures présentes ensemble",
+      "notation": "73C882"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« designation_d_episode » : le parent est une rubrique de paraboles, non une « story of » ; le guide ne prévoit pas ce cas, mais le couple désigne bien une parabole. Φ reste ce que dit le libellé. Le renvoi « (Luke 18:2-5) » est hors Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71H711",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "composition_scene"
+    ],
+    "etendue": "Joab and his army marching to battle against the Ammonites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "une coordination suivie d'un complément (« marching to battle against the Ammonites ») qui porte sur les deux termes"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« Joab », « army », « marching », « battle »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "possession_parente"
+    ],
+    "etendue": "Joab and his army",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« his » a pour antécédent « Joab »"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "Joab and his army marching to battle against the Ammonites ~ Bathsheba bathing",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ~ »"
+     },
+     {
+      "source": "parent",
+      "citation": "« sees Bathsheba bathing » : Bathsheba bathing est la scène du parent",
+      "notation": "71H71"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71H71",
+    "mots": "David, from the roof (or balcony) of his palace, sees Bathsheba bathing",
+    "description": "le cadre : David qui regarde Bethsabée"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Joab et son armée, en marche vers la bataille contre les Ammonites, sous l'aspect de Bethsabée au bain",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Joab",
+       "sorte": "individu",
+       "nom": "JOAB"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "army",
+       "sorte": "collection",
+       "type": "lex:army"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "his",
+       "de": "e2",
+       "relation": "lex:of",
+       "vers": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "and",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e5",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "marching",
+       "predicat": "lex:march"
+      },
+      {
+       "id": "e6",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Joab and his army marching",
+       "evenement": "e5",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "his army marching",
+       "evenement": "e5",
+       "role": "agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e8",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "battle",
+       "sorte": "entite",
+       "type": "lex:battle"
+      },
+      {
+       "id": "e9",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "to battle",
+       "de": "e5",
+       "relation": "lex:to",
+       "vers": "e8"
+      },
+      {
+       "id": "e10",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "the Ammonites",
+       "sorte": "collection",
+       "type": "lex:ammonite"
+      },
+      {
+       "id": "e11",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "against the Ammonites",
+       "de": "e8",
+       "relation": "lex:against",
+       "vers": "e10"
+      },
+      {
+       "id": "e12",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Bathsheba",
+       "sorte": "individu",
+       "nom": "BATHSHEBA"
+      },
+      {
+       "id": "e13",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "bathing",
+       "predicat": "lex:bathe"
+      },
+      {
+       "id": "e14",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "Bathsheba bathing",
+       "evenement": "e13",
+       "role": "agent",
+       "participant": "e12"
+      },
+      {
+       "id": "e15",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "~",
+       "sujets": [
+        "e5"
+       ],
+       "aspect": [
+        "e12",
+        "e13",
+        "e14"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e15"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de » entre la marche de Joab et Bethsabée au bain"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "Joab, et l'armée de quelqu'un d'autre, deux figures sans complément commun",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": "coordination_entites"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "le participe « marching » et le complément suivent toute la coordination ; « his » lie l'armée à Joab"
+     }
+    ]
+   },
+   {
+    "id": "x2",
+    "paraphrase": "Joab marche et Bethsabée se baigne : les deux scènes figurées ensemble (conjonction)",
+    "point_structurel": "fonction",
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« ~ » et non « and » : le guide lit le tilde comme un aspect (4.3)"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le tilde relie deux scènes : je suis le guide (aspect, theme, L1), bien qu'une coprésence des deux scènes reste concevable (aucune source ne l'exclut hors la lecture du tilde par le guide). La relation « to battle » et « against » est rattachée à l'événement et à la bataille."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71F53221",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "the Benjamites kill twenty-two thousand Israelites",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un verbe avec ses participants"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« the Benjamites kill eighteen thousand Israelites » : même gabarit",
+      "notation": "71F53222"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "numeral"
+    ],
+    "etendue": "twenty-two thousand",
+    "precisions": {
+     "numeral": "cardinalite_figuree"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« eighteen thousand » : le numéral seul distingue les deux sœurs",
+      "notation": "71F53222"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "un nombre de victimes est un bilan du récit : une image peut difficilement montrer vingt-deux mille figures"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71F5322",
+    "mots": "three times the Israelites ask God's counsel ~ the revenge on the Benjamites",
+    "description": "le cadre : les Israélites demandent conseil à Dieu à trois reprises"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "les Benjaminites tuent des Israélites, au nombre de 22 000 (cardinalité figurée)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Benjamites",
+       "sorte": "collection",
+       "type": "lex:benjamite"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Israelites",
+       "sorte": "collection",
+       "type": "lex:israelite"
+      },
+      {
+       "id": "e3",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "kill",
+       "predicat": "lex:kill"
+      },
+      {
+       "id": "e4",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "the Benjamites kill",
+       "evenement": "e3",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "kill twenty-two thousand Israelites",
+       "evenement": "e3",
+       "role": "patient",
+       "participant": "e2"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "non_distinctif",
+       "mots": "kill",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e7",
+       "nature": "nombre",
+       "marque": "difference",
+       "mots": "twenty-two thousand",
+       "porte_sur": "e2",
+       "valeur": 22000
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(b), benjamite), type(v(i), israelite), nombre(v(i), 22000), evenement(v(e), kill), role(v(e), agent, v(b)), role(v(e), patient, v(i)), distincts(v(b), v(i))])"
+    }
+   },
+   {
+    "id": "l2",
+    "paraphrase": "les Benjaminites tuent des Israélites ; « vingt-deux mille » est le bilan du récit, l'image n'a pas à montrer ce nombre (aucun élément nombre)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Benjamites",
+       "sorte": "collection",
+       "type": "lex:benjamite"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Israelites",
+       "sorte": "collection",
+       "type": "lex:israelite"
+      },
+      {
+       "id": "e3",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "kill",
+       "predicat": "lex:kill"
+      },
+      {
+       "id": "e4",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "the Benjamites kill",
+       "evenement": "e3",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "kill twenty-two thousand Israelites",
+       "evenement": "e3",
+       "role": "patient",
+       "participant": "e2"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "non_distinctif",
+       "mots": "kill",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(b), benjamite), type(v(i), israelite), evenement(v(e), kill), role(v(e), agent, v(b)), role(v(e), patient, v(i)), distincts(v(b), v(i))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Point de portée du numéral (4.6) : cardinalité figurée ou bilan narratif. Aucune source n'exclut l'une ou l'autre ; la sœur ne diffère que par le nombre. Lacune : le schéma n'a qu'une valeur de précision par construction, je ne peux pas coder le choix dans `choix`."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "43C7123",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "hey cockalorum and variants",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« leap-frog and variants » : même gabarit",
+      "notation": "43C7122"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« jeu, et variantes de ce jeu » : le jeu et ses variantes"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "ellipse"
+    ],
+    "etendue": "variants",
+    "precisions": {
+     "ellipse": "tete_seule"
+    },
+    "restitution": "hey cockalorum and variants of hey cockalorum",
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« variantes de ce jeu » : le complément est dit en français"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "43C712",
+    "mots": "jumping games",
+    "description": "le cadre des jeux de sauts"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le jeu « hey cockalorum », ou une variante de ce jeu",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "hey cockalorum",
+       "sorte": "entite",
+       "type": "lex:hey_cockalorum"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "variants",
+       "sorte": "entite",
+       "type": "lex:variant"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "hey cockalorum",
+       "sorte": "entite",
+       "type": "lex:hey_cockalorum"
+      },
+      {
+       "id": "e4",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "variants",
+       "de": "e2",
+       "relation": "lex:of",
+       "vers": "e3"
+      }
+     ],
+     "disjonctions": [
+      {
+       "branches": [
+        [
+         "e1"
+        ],
+        [
+         "e2",
+         "e3",
+         "e4"
+        ]
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_seulement_plus_forte",
+     "q_ref": "ou([type(v(x), hey_cockalorum), et([type(v(y), variant), type(v(z), hey_cockalorum), relation(v(y), of, v(z))])])",
+     "ajout": "exige qu'un jeu « hey cockalorum » soit lui-même figuré avec la variante, ce que le libellé ne demande pas",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e4"
+       ],
+       "limite": "autre",
+       "description": "« variante de » un jeu connu, sans que ce jeu soit figuré : le langage n'a pas de lien de variante"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "le jeu et une de ses variantes, deux figures présentes ensemble",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": "coordination_entites"
+    },
+    "sources": [
+     {
+      "source": "autre_langue",
+      "citation": "« jeu, et variantes de ce jeu » : « variantes » est un ensemble de cas du même jeu, non une figure distincte"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« leap-frog and variants » : la formule désigne le jeu ou ses variantes",
+      "notation": "43C7122"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« and variants » : fonction proche de l'énumération avec ellipse de « of hey cockalorum » (restitution). Aucune fonction du guide ne couvre « X and variants » : je l'ai rangée en énumération. Le lien « variante de » dépasse le langage ; Q est plus forte."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "95A(LAIUS)22",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "Laius and Jocasta",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Laius » est répété"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "coordination_entites"
+    ],
+    "etendue": "Laius and Jocasta",
+    "precisions": {
+     "coordination_entites": "designation_d_episode"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "deux noms propres d'individus, sans prédicat"
+     },
+     {
+      "source": "enfants",
+      "citation": "« Jocasta, after Laius had been made drunk, introduces herself into his bed » : un épisode qui montre les deux",
+      "notation": "95A(LAIUS)221"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« Chrysippus, son of Pelops, carried off by Laius » : un autre épisode des amours de Laïus",
+      "notation": "95A(LAIUS)21"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "95A(LAIUS)2",
+    "mots": "love-affairs of Laius",
+    "description": "le cadre des amours de Laïus"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Laïus et Jocaste, deux individus distincts présents ensemble",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Laius",
+       "sorte": "individu",
+       "nom": "LAIUS"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Jocasta",
+       "sorte": "individu",
+       "nom": "JOCASTA"
+      },
+      {
+       "id": "e3",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "and",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(l), ['LAIUS']), nom(v(j), ['JOCASTA']), distincts(v(l), v(j))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "Laïus, ou bien Jocaste (chaque nom suffit)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c2": "enumeration"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "deux noms propres de deux individus : 3.3, non une énumération d'espèces"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le parent est une rubrique (« love-affairs of Laius »), non une « story of » : j'ai pris designation_d_episode (le couple désigne l'épisode amoureux) ; copresence resterait possible, Φ ne change pas."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "41C317",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "41C31",
+    "mots": "vaisselle",
+    "description": "le cadre de la vaisselle de table"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un seau à rafraîchir le vin (le rafraîchisseur à vin)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "seau à rafraîchir le vin",
+       "sorte": "entite",
+       "type": "lex:seau_à_rafraîchir_le_vin"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "type(v(x), 'seau_à_rafraîchir_le_vin')"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Périphrase lexicalisée (« wine-cooler », un seul mot en anglais, mots-clés fr « seau à rafraîchir ») : j'ai écrit un seul type composé. Une lecture compositionnelle (seau + événement de rafraîchir le vin) reste concevable ; je l'ai traitée comme un sens de mot, non une lecture."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "91A21",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "creation of the earth ~ classical mythology",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ~ »"
+     },
+     {
+      "source": "parent",
+      "citation": "« separation of the elements by some creative force ~ classical mythology »",
+      "notation": "91A2"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« creation of the waters ~ classical mythology » : même tilde",
+      "notation": "91A22"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "la création de la terre, sous l'aspect de la mythologie classique",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "creation",
+       "predicat": "lex:creation"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "earth",
+       "sorte": "entite",
+       "type": "lex:earth"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "of the earth",
+       "evenement": "e1",
+       "role": "patient",
+       "participant": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "classical mythology",
+       "sorte": "concept",
+       "type": "lex:classical_mythology"
+      },
+      {
+       "id": "e5",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "~",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e5"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de »"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« ~ classical mythology » est dans le parent et toutes les sœurs : l'aspect est non_distinctif, mais l'élément theme lie une création différente : marqué différence. Non représentable par la règle fixe sur theme."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "84(PUSS IN BOOTS)",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "contes et contes de fées : Le Chat botté",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« contes et contes de fées : Cendrillon » : même gabarit",
+      "notation": "84(CINDERELLA)"
+     },
+     {
+      "source": "parent",
+      "citation": "contes et contes de fées (avec TITRE)",
+      "notation": "84(...)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "contes et contes de fées",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« contes et contes de fées (avec TITRE) » : même formule",
+      "notation": "84(...)"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« tales and fairy tales »"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "Le Chat botté",
+    "description": "titre d'un conte, nom propre de l'œuvre ; la clé est celle de la notation",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« Chat botté (le) »"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« Puss in boots »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le conte (ou conte de fées) intitulé « Le Chat botté »",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Le Chat botté",
+       "sorte": "concept",
+       "nom": "PUSS IN BOOTS"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "contes et contes de fées",
+       "sorte": "concept",
+       "type": {
+        "union": [
+         "lex:conte",
+         "lex:conte_de_fées"
+        ]
+       }
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": ":",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['PUSS IN BOOTS']), ou([type(v(x), conte), type(v(x), 'conte_de_fées')])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le conte comme référent (sorte concept) : le guide ne dit pas comment figurer un titre d'œuvre. La catégorie « contes et contes de fées » (parent et toutes les sœurs) est non_distinctif ; « conte » et « conte de fées » donnent la même union que des synonymes."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "44GG522",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- GG - femme",
+    "description": "« GG » est le code de la lettre doublée de la notation ; « femme » en est la glose (le parent dit « bandit - GG - femme »)",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« bandit - GG - femme »",
+      "notation": "44GG52"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "44GG52",
+    "mots": "bandit",
+    "description": "le bandit, auteur du brigandage, que le libellé ne dit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un brigandage et une femme, sans lien dit entre eux",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "brigandage",
+       "predicat": "lex:brigandage"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "femme",
+       "sorte": "individu",
+       "type": "lex:femme"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), brigandage), type(v(f), femme)])"
+    }
+   },
+   {
+    "id": "l2",
+    "paraphrase": "un brigandage dont l'auteur (le bandit) est une femme",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "evenement",
+       "marque": "non_distinctif",
+       "mots": "brigandage",
+       "predicat": "lex:brigandage"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "femme",
+       "sorte": "individu",
+       "type": "lex:femme"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "non_distinctif",
+       "mots": "femme",
+       "evenement": "e1",
+       "role": "agent",
+       "participant": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([evenement(v(e), brigandage), type(v(f), femme), role(v(e), agent, v(f))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "Deux parents (« brigandage » et « bandit - GG - femme ») : tout est non_distinctif. Le libellé ne lie pas « femme » au brigandage ; le parent « bandit… femme » suggère l'auteur, sans l'imposer : deux lectures (rattachement de « femme »). Le guide ne dit pas à quoi sert « GG »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(HOMOBONUS)411",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "St Hommebon fait l'aumône aux pauvres",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un verbe avec ses participants : l'agent, et les bénéficiaires « aux pauvres »"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« St Hommebon habille les pauvres » : même gabarit",
+      "notation": "11H(HOMOBONUS)412"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(HOMOBONUS)41",
+    "mots": "la charité de St Hommebon",
+    "description": "le cadre de la charité du saint"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "saint Hommebon fait l'aumône à des pauvres",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "St Hommebon",
+       "sorte": "individu",
+       "type": "lex:saint",
+       "nom": "HOMOBONUS"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "fait l'aumône",
+       "predicat": "lex:faire_l'aumône"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "St Hommebon fait",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "pauvres",
+       "sorte": "collection",
+       "type": "lex:pauvre"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "aux pauvres",
+       "evenement": "e2",
+       "role": "destinataire",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "aux pauvres",
+       "entre": [
+        "e1",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(s), ['HOMOBONUS']), type(v(s), saint), evenement(v(e), 'faire_l''aumône'), role(v(e), agent, v(s)), type(v(p), pauvre), role(v(e), destinataire, v(p)), distincts(v(s), v(p))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« les pauvres » est dans la seule sœur : non_distinctif ; l'événement les distingue. Le prédicat est la locution « faire l'aumône », lemmatisée en un seul terme."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "31AA2623",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- AA - figure féminine",
+    "description": "« AA » est le code de la lettre doublée de la notation ; « figure féminine » en est la glose (le parent dit « - AA - figure féminine »)",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« les jambes dans des positions divergentes - AA - figure féminine »",
+      "notation": "31AA262"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "debout sur une jambe, l'autre jambe à l'avant",
+    "description": "proposition absolue sans verbe : « l'autre jambe à l'avant » complète « debout sur une jambe » ; « une » oppose deux jambes sans être un numéral de cardinalité",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« debout sur une jambe, l'autre jambe à l'avant »",
+      "notation": "31A2623"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "31AA262",
+    "mots": "les jambes dans des positions divergentes",
+    "description": "le cadre des jambes en position divergente"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une figure féminine debout sur une jambe, l'autre jambe en avant",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "figure",
+       "sorte": "individu",
+       "type": "lex:figure"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "féminine",
+       "porte_sur": "e1",
+       "propriete": "lex:féminine"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "debout",
+       "porte_sur": "e1",
+       "propriete": "lex:debout"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "une jambe",
+       "sorte": "entite",
+       "type": "lex:jambe"
+      },
+      {
+       "id": "e5",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "sur une jambe",
+       "de": "e1",
+       "relation": "lex:sur",
+       "vers": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "l'autre jambe",
+       "sorte": "entite",
+       "type": "lex:jambe"
+      },
+      {
+       "id": "e7",
+       "nature": "distincts",
+       "marque": "non_distinctif",
+       "mots": "l'autre",
+       "entre": [
+        "e4",
+        "e6"
+       ]
+      },
+      {
+       "id": "e8",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "à l'avant",
+       "porte_sur": "e6",
+       "propriete": "lex:à_l'avant"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(f), figure), propriete(v(f), 'féminine'), propriete(v(f), debout), type(v(a), jambe), relation(v(f), sur, v(a)), type(v(b), jambe), distincts(v(a), v(b)), propriete(v(b), 'à_l''avant')])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents : tout est non_distinctif. Le fait que « l'autre jambe » soit celle de la même figure n'est pas écrit dans Φ (« autre » seul le dit) ; je ne l'ai pas ajouté. « une jambe » lu comme article, non comme numéral."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "41A722",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "canapé, divan, sofa",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« couch, sofa, settee » : trois noms du même meuble"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« couch », « divan » : mots-clés pour le même objet"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "enfants",
+      "citation": "« coussin » : un enfant unique, sans répartition par terme",
+      "notation": "41A7221"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "41A72",
+    "mots": "sièges",
+    "description": "le cadre des sièges"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un canapé, un divan ou un sofa (un même meuble, trois noms)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "canapé, divan, sofa",
+       "sorte": "entite",
+       "type": {
+        "union": [
+         "lex:canapé",
+         "lex:divan",
+         "lex:sofa"
+        ]
+       }
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "ou([type(v(x), 'canapé'), type(v(x), divan), type(v(x), sofa)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Synonymes ou énumération : même Φ (union). Le guide force le choix d'une fonction alors que Φ ne change pas ; j'ai retenu les synonymes (l'autre langue donne aussi trois noms, sans enfant par terme)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(MARTYRS OF MAROC)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "possible attributes: scimitar (sword or sabre) in skull, split skull, sword in hand",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« possible attributes » : ce qui suit est facultatif"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "scimitar (sword or sabre) in skull, split skull, sword in hand",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« scimitar », « skull », « sword » : mots-clés séparés"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(sword or sabre)",
+    "description": "glose entre parenthèses de « scimitar » (un sabre ou une épée) : « or » introduit une explication de sens, non une alternative de même niveau",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« sabre », « scimitar », « sword » : trois mots-clés"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "relation_personnage_objet"
+    ],
+    "etendue": "sword in hand",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un objet tenu en main"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(...)",
+    "mots": "male saints (with NAME)",
+    "description": "des saints, personnages masculins, que le libellé ne dit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "les saints Martyrs du Maroc",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Martyrs of Maroc",
+       "sorte": "collection",
+       "nom": "MARTYRS OF MAROC"
+      }
+     ]
+    },
+    "elements_facultatifs": [
+     {
+      "mots": "scimitar (sword or sabre) in skull",
+      "marqueur": "possible attributes"
+     },
+     {
+      "mots": "split skull",
+      "marqueur": "possible attributes"
+     },
+     {
+      "mots": "sword in hand",
+      "marqueur": "possible attributes"
+     }
+    ],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "nom(v(x), ['MARTYRS OF MAROC'])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Même difficulté que 11H(REMIGIUS) : « possible attributes: » classé catégorie mais hors Φ, comme un « e.g.: ». Le nom est celui d'un groupe, avec « Martyrs » : j'ai écrit un nom seul, sans type « martyr »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "91B3",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "Hécatonchires (Centimani)",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« the Centimani (Hecatoncheires) » : deux noms du même groupe"
+     },
+     {
+      "source": "parent",
+      "citation": "« (les Titans, Cyclopes, Hécatonchires) » ; l'anglais « Centimani »",
+      "notation": "91B"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "numeral"
+    ],
+    "etendue": "cent mains",
+    "precisions": {
+     "numeral": "cardinalite_figuree"
+    },
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« cent » et « main »"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« the Hundred-handed Ones »"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "relation_personnage_objet"
+    ],
+    "etendue": "dotés de cent mains",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« dotés de » : ce que la figure possède"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "91B",
+    "mots": "progéniture d'Uranus et de Gaia",
+    "description": "le cadre : la progéniture d'Uranus et de Gaia"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des Hécatonchires, dotés de cent mains (nombre figuré)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Hécatonchires (Centimani)",
+       "sorte": "individu",
+       "type": {
+        "union": [
+         "lex:hécatonchire",
+         "lex:centimani"
+        ]
+       }
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "mains",
+       "sorte": "collection",
+       "type": "lex:main"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "dotés de",
+       "de": "e1",
+       "relation": "lex:doté_de",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "nombre",
+       "marque": "difference",
+       "mots": "cent",
+       "porte_sur": "e2",
+       "valeur": 100
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([ou([type(v(x), 'hécatonchire'), type(v(x), centimani)]), type(v(m), main), nombre(v(m), 100), relation(v(x), 'doté_de', v(m))])"
+    }
+   },
+   {
+    "id": "l2",
+    "paraphrase": "des Hécatonchires, dotés de mains ; « cent » est l'épithète de l'ensemble nommé, que l'image n'a pas à compter",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Hécatonchires (Centimani)",
+       "sorte": "individu",
+       "type": {
+        "union": [
+         "lex:hécatonchire",
+         "lex:centimani"
+        ]
+       }
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "mains",
+       "sorte": "collection",
+       "type": "lex:main"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "dotés de",
+       "de": "e1",
+       "relation": "lex:doté_de",
+       "vers": "e2"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([ou([type(v(x), 'hécatonchire'), type(v(x), centimani)]), type(v(m), main), relation(v(x), 'doté_de', v(m))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "moyenne",
+  "commentaire": "Numéral : cardinalité figurée ou épithète du groupe (4.6). Le nom grec dit déjà « cent mains » : le groupe est défini par ce nombre, mais rien dans la feuille n'exige de le compter ; les enfants (Briarée, Gygès, Cottus) ne tranchent pas. Même limite du schéma que 71F53221 sur la précision."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(MACARIUS)84",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "Macaire (Machaire) (le Grand) d'Égypte, ermite; attributs possibles : tau, tête de mort - béatification, canonisation du saint",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Macaire » est répété"
+     },
+     {
+      "source": "parent",
+      "citation": "Macaire (Machaire) (le Grand) d'Égypte, ermite; attributs possibles : tau, tête de mort - événements ayant lieu après la mort ~ saint",
+      "notation": "11H(MACARIUS)8"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "Macaire (Machaire)",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« Macarius of Egypt (the Elder, the Great) » : variantes du nom"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(le Grand)",
+    "description": "épithète entre parenthèses du saint (« the Great » en anglais)",
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« (the Elder, the Great) »"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "attributs possibles : tau, tête de mort",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« attributs possibles » : ce qui suit est facultatif"
+     }
+    ]
+   },
+   {
+    "id": "c5",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "béatification, canonisation",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« béatification » et « canonisation », séparés"
+     }
+    ]
+   },
+   {
+    "id": "c6",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- béatification, canonisation du saint",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; « du saint » reprend Macaire",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - découverte, translation des reliques du saint » : même gabarit",
+      "notation": "11H(MACARIUS)81"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(MACARIUS)8",
+    "mots": "événements ayant lieu après la mort ~ saint",
+    "description": "le cadre des événements posthumes"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Macaire (le Grand) d'Égypte, ermite, béatifié ou canonisé (« le saint » lu comme Macaire)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Macaire (Machaire) (le Grand) d'Égypte, ermite",
+       "sorte": "individu",
+       "type": "lex:ermite",
+       "nom": "MACARIUS"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "le Grand",
+       "porte_sur": "e1",
+       "propriete": "lex:grand"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "d'Égypte",
+       "porte_sur": "e1",
+       "propriete": "lex:égypte"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "saint",
+       "sorte": "individu",
+       "type": "lex:saint"
+      },
+      {
+       "id": "e5",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": "du saint",
+       "entre": [
+        "e1",
+        "e4"
+       ]
+      },
+      {
+       "id": "e6",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "béatification, canonisation",
+       "predicat": {
+        "union": [
+         "lex:béatification",
+         "lex:canonisation"
+        ]
+       }
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "du saint",
+       "evenement": "e6",
+       "role": "patient",
+       "participant": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [
+     {
+      "mots": "tau",
+      "marqueur": "attributs possibles"
+     },
+     {
+      "mots": "tête de mort",
+      "marqueur": "attributs possibles"
+     }
+    ],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['MACARIUS']), type(v(x), ermite), propriete(v(x), grand), propriete(v(x), 'égypte'), type(v(x), saint), ou([et([evenement(v(e), 'béatification'), role(v(e), patient, v(x))]), et([evenement(v(e), canonisation), role(v(e), patient, v(x))])])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« le saint » lu comme Macaire (identité par l'article défini). « (le Grand) » et « d'Égypte » rendus par des propriétés. Attributs possibles : hors Φ (facultatifs). Tiret hors guide. Béatification/canonisation : énumération ou synonymes, même Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "73F212331",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "73F21233",
+    "mots": "Peter and the apostles brought before the Sanhedrin",
+    "description": "le cadre : Pierre et les apôtres devant le Sanhédrin"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Gamaliel dit de prendre garde (un avertissement)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Gamaliel",
+       "sorte": "individu",
+       "nom": "GAMALIEL"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "dit",
+       "predicat": "lex:dire"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Gamaliel dit",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "prendre garde",
+       "sorte": "concept",
+       "type": "lex:prendre_garde"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "dit de prendre garde",
+       "evenement": "e2",
+       "role": "theme",
+       "participant": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(g), ['GAMALIEL']), evenement(v(e), dire), role(v(e), agent, v(g)), type(v(c), prendre_garde), role(v(e), theme, v(c))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Discours rapporté : le guide ne prévoit pas de fonction. J'ai écrit le contenu (prendre garde) comme un référent concept thème de l'événement dire ; un événement comme participant ne passe pas par le langage. Pas de destinataire dit. Unité sans sœurs ni enfants."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71C317",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "Jacob communicating with God",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un verbe d'échange avec ses participants"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« Jacob dialoguant avec Dieu »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "residuel"
+    ],
+    "etendue": "(in general)",
+    "precisions": {
+     "residuel": "en_general"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« (in general) »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71C31",
+    "mots": "story of Jacob (part I)",
+    "description": "le cadre de l'histoire de Jacob (1re partie)"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Jacob communique avec Dieu (la classe générale)",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Jacob",
+       "sorte": "individu",
+       "nom": "JACOB"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "God",
+       "sorte": "individu",
+       "nom": "GOD"
+      },
+      {
+       "id": "e3",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "communicating",
+       "predicat": "lex:communicate"
+      },
+      {
+       "id": "e4",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Jacob communicating",
+       "evenement": "e3",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "with God",
+       "evenement": "e3",
+       "role": "co_agent",
+       "participant": "e2"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "with",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_seulement_plus_forte",
+     "q_ref": "et([nom(v(j), ['JACOB']), nom(v(g), ['GOD']), evenement(v(e), communicate), role(v(e), agent, v(j)), role(v(e), agent, v(g)), distincts(v(j), v(g))])",
+     "ajout": "Dieu est agent de la même communication (il communique aussi) et non seulement co-participant",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e5"
+       ],
+       "limite": "L5",
+       "description": "rôle co_agent (« with ») absent du langage"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "(in general) lu comme la classe elle-même (règle de la version 1) : pas de residu. Le rôle co_agent n'existe pas dans le langage : Q met Dieu agent de la communication, ce qui est plus fort (un dialogue, voir « dialoguant » en français)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(THOMAS BECKET)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "the martyr Thomas Becket, archbishop of Canterbury",
+    "description": "deux titres d'un même individu nommé (martyr, archbishop) : ils s'appliquent tous deux à la même figure (conjonction de types)",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« martyr » et « archbishop » séparés"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "possible attributes: (red) chasuble, sword in skull",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« possible attributes » : ce qui suit est facultatif"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "(red) chasuble, sword in skull",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« chasuble », « skull », « sword » séparés"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(...)",
+    "mots": "male saints (with NAME)",
+    "description": "des saints, personnages masculins, que le libellé ne dit pas"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Thomas Becket, martyr et archevêque de Canterbury",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "the martyr Thomas Becket, archbishop",
+       "sorte": "individu",
+       "type": {
+        "conjonction": [
+         "lex:martyr",
+         "lex:archbishop"
+        ]
+       },
+       "nom": "THOMAS BECKET"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "of Canterbury",
+       "porte_sur": "e1",
+       "propriete": "lex:canterbury"
+      }
+     ]
+    },
+    "elements_facultatifs": [
+     {
+      "mots": "(red) chasuble",
+      "marqueur": "possible attributes"
+     },
+     {
+      "mots": "sword in skull",
+      "marqueur": "possible attributes"
+     }
+    ],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['THOMAS BECKET']), type(v(x), martyr), type(v(x), archbishop), propriete(v(x), canterbury)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "un martyr, ou bien un archevêque (chaque titre suffit)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c1": "enumeration"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "« Thomas Becket » est un individu nommé que les deux titres qualifient"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« martyr et archevêque de Cantorbéry » : la même coordination d'épithètes"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Titres coordonnés d'un même individu : pas de fonction dans le guide (construction autre). « possible attributes: » classé catégorie mais hors Φ."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "25GG211",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des parties du fruit d'une plante fabuleuse",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "parts",
+       "sorte": "entite",
+       "type": "lex:part"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "fruit",
+       "sorte": "entite",
+       "type": "lex:fruit"
+      },
+      {
+       "id": "e3",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "parts of fruit",
+       "de": "e1",
+       "relation": "lex:of",
+       "vers": "e2"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "plant",
+       "sorte": "entite",
+       "type": "lex:plant"
+      },
+      {
+       "id": "e5",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "fabulous",
+       "porte_sur": "e4",
+       "propriete": "lex:fabulous"
+      },
+      {
+       "id": "e6",
+       "nature": "relation",
+       "marque": "non_distinctif",
+       "mots": "fruit of fabulous plant",
+       "de": "e2",
+       "relation": "lex:of",
+       "vers": "e4"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(p), part), type(v(f), fruit), relation(v(p), of, v(f)), type(v(l), plant), propriete(v(l), fabulous), relation(v(f), of, v(l))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Deux parents (« parts of a fruit », « fruits of fabulous plants ») : tout est non_distinctif, la notation est leur intersection. Les « of » de partie-tout (parts of fruit, fruit of plant) ne sont ni possession de personne ni apposition : aucune construction du guide ; écrits comme relations « of »."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71E431",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "Moses gives the legislation to the priests",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un verbe de transfert avec agent, objet et destinataire"
+     },
+     {
+      "source": "parent",
+      "citation": "« Moses writes down the legislation » : même objet et même agent",
+      "notation": "71E43"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71E43",
+    "mots": "last days before his death (Deuteronomy 31 passim)",
+    "description": "le cadre : les derniers jours avant la mort de Moïse"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Moïse donne la loi à des prêtres",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Moses",
+       "sorte": "individu",
+       "nom": "MOSES"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "gives",
+       "predicat": "lex:give"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Moses gives",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "legislation",
+       "sorte": "concept",
+       "type": "lex:legislation"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "gives the legislation",
+       "evenement": "e2",
+       "role": "theme",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "priests",
+       "sorte": "collection",
+       "type": "lex:priest"
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "to the priests",
+       "evenement": "e2",
+       "role": "destinataire",
+       "participant": "e6"
+      },
+      {
+       "id": "e8",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "to the priests",
+       "entre": [
+        "e1",
+        "e6"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(m), ['MOSES']), evenement(v(e), give), role(v(e), agent, v(m)), type(v(l), legislation), role(v(e), theme, v(l)), type(v(p), priest), role(v(e), destinataire, v(p)), distincts(v(m), v(p))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Moïse et la loi sont dans le parent : non_distinctif ; le don aux prêtres est la différence. Pas de sœur."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "45C14(LANCE)",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "armes à manche et d'hast : lance",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« armes à manche et d'hast : hallebarde », « …: javelot » : même gabarit",
+      "notation": "45C14(HALBERD)"
+     },
+     {
+      "source": "parent",
+      "citation": "« armes à manche et d'hast (avec NOM) »",
+      "notation": "45C14(...)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "armes à manche et d'hast",
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« helved weapons, polearms » : deux noms"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "ellipse"
+    ],
+    "etendue": "armes à manche et d'hast",
+    "precisions": {
+     "ellipse": "tete_seule"
+    },
+    "restitution": "armes à manche et armes d'hast : lance",
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« helved weapons, polearms » : deux termes complets"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une lance, qui est une arme à manche ou une arme d'hast",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "lance",
+       "sorte": "entite",
+       "type": "lex:lance"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "armes à manche et d'hast",
+       "sorte": "entite",
+       "type": {
+        "union": [
+         "lex:arme_à_manche",
+         "lex:arme_d'hast"
+        ]
+       }
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": ":",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([type(v(x), lance), ou([type(v(x), 'arme_à_manche'), type(v(x), 'arme_d''hast')])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« armes à manche et d'hast » : énumération avec ellipse de « armes » (restitution). L'anglais, « helved weapons, polearms », fait deux termes : synonymes ou espèces, même union. Catégorie non_distinctif (parent et sœurs) ; « lance » seule différence."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "96A347",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(story of)",
+    "description": "préfixe « (story of) » : la notation porte sur l'histoire du personnage nommé",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« (story of) Mithra(s) »",
+      "notation": "96A34"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- specific aspects",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; le guide n'a pas de fonction pour le tiret",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - attributes », « - early life, prime youth » : aspects après le tiret",
+      "notation": "96A348"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "specific aspects, allegorical aspects, as patron of",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« allegory », « patron », « patroness » : séparés"
+     },
+     {
+      "source": "enfants",
+      "citation": "« triumph », « veneration, honoured by » : des aspects distincts",
+      "notation": "96A3478"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "role_apparence"
+    ],
+    "etendue": "as patron of",
+    "precisions": {
+     "role_apparence": "meme_figure"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« as » suivi d'un nom sans déterminant : une seule figure, sous le rôle de protecteur"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« en tant que protecteur de »"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "« patron of » n'a pas de complément : « of … » reste ouvert"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'histoire de Mithra sous l'aspect de ses aspects particuliers, de ses aspects allégoriques, ou de Mithra protecteur",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Mithra(s)",
+       "sorte": "individu",
+       "nom": "MITHRA"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "specific aspects",
+       "sorte": "concept",
+       "type": "lex:specific_aspect"
+      },
+      {
+       "id": "e3",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "specific aspects",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e2"
+       ]
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "allegorical aspects",
+       "sorte": "concept",
+       "type": "lex:allegorical_aspect"
+      },
+      {
+       "id": "e5",
+       "nature": "theme",
+       "marque": "difference",
+       "mots": "allegorical aspects",
+       "sujets": [
+        "e1"
+       ],
+       "aspect": [
+        "e4"
+       ]
+      },
+      {
+       "id": "e6",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "patron",
+       "porte_sur": "e1",
+       "propriete": "lex:patron"
+      }
+     ],
+     "disjonctions": [
+      {
+       "branches": [
+        [
+         "e2",
+         "e3"
+        ],
+        [
+         "e4",
+         "e5"
+        ],
+        [
+         "e6"
+        ]
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e3",
+        "e5"
+       ],
+       "limite": "L1",
+       "description": "« aspects » : lien « au sujet de » entre l'image et l'aspect traité"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "Mithra seul, comme dans toute l'histoire (sans aspect particulier)",
+    "point_structurel": "forme_du_libelle",
+    "sources": [
+     {
+      "source": "enfants",
+      "citation": "« triumph », « veneration, honoured by » : des aspects spécifiques",
+      "notation": "96A3478"
+     },
+     {
+      "source": "soeurs",
+      "citation": "les sœurs sont toutes des aspects de l'histoire",
+      "notation": "96A348"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doutes : la forme « Mithra(s) » (clé MITHRA ; « (s) » marque la variante de nom) ; « as patron of » sans complément (rôle seul) ; la liste mêle des aspects (thème, L1) et un rôle (propriété). Le tiret et « (story of) » sont hors guide. Disjonction à trois branches."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "11H(JEROME)51",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "St. Jerome pulling a thorn out of the paw of a lion",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un participe avec ses participants : saint Jérôme et l'épine"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« the lion brings back the stolen ass… to St. Jerome » : un épisode du lion et du saint",
+      "notation": "11H(JEROME)52"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "le lion n'agit pas : il n'est que le possesseur de la patte"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "11H(JEROME)5",
+    "mots": "miraculous activities and events ~ St. Jerome",
+    "description": "le cadre des événements miraculeux de saint Jérôme"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "saint Jérôme arrache une épine de la patte d'un lion",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "St. Jerome",
+       "sorte": "individu",
+       "type": "lex:saint",
+       "nom": "JEROME"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "pulling a thorn out",
+       "predicat": "lex:pull_out"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "St. Jerome pulling",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "thorn",
+       "sorte": "entite",
+       "type": "lex:thorn"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "pulling a thorn",
+       "evenement": "e2",
+       "role": "patient",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "paw",
+       "sorte": "entite",
+       "type": "lex:paw"
+      },
+      {
+       "id": "e7",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "out of the paw",
+       "de": "e4",
+       "relation": "lex:out_of",
+       "vers": "e6"
+      },
+      {
+       "id": "e8",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "lion",
+       "sorte": "individu",
+       "type": "lex:lion"
+      },
+      {
+       "id": "e9",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "of a lion",
+       "de": "e6",
+       "relation": "lex:of",
+       "vers": "e8"
+      },
+      {
+       "id": "e10",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "of a lion",
+       "entre": [
+        "e1",
+        "e8"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(j), ['JEROME']), type(v(j), saint), evenement(v(e), pull_out), role(v(e), agent, v(j)), type(v(t), thorn), role(v(e), patient, v(t)), type(v(p), paw), relation(v(t), out_of, v(p)), type(v(l), lion), relation(v(p), of, v(l)), distincts(v(j), v(l))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Saint Jérôme est dans le parent : non_distinctif. « of a lion » (partie-tout) : aucune construction du guide ; relation « of ». Le verbe à particule « pulling out » est lemmatisé en un seul prédicat."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "98C(MESSALINA)3",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "subdivision"
+    ],
+    "etendue": "(histoire de) Messaline - représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique",
+    "precisions": {
+     "subdivision": "nom_repete"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« Messaline » est répété"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "(histoire de)",
+    "description": "préfixe « (histoire de) » : la notation porte sur l'histoire du personnage nommé",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« (histoire de) Messaline »",
+      "notation": "98C(MESSALINA)"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "- représentations",
+    "description": "tiret qui sépare le nom de l'aspect de l'histoire ; le guide n'a pas de fonction pour le tiret",
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« - petite enfance… », « - portrait » : aspects après le tiret",
+      "notation": "98C(MESSALINA)9"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "genre"
+    ],
+    "etendue": "représentations auxquelles on peut apposer le NOM d'un personnage de l'antiquité classique",
+    "precisions": {
+     "genre": "genre_et_sujet"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« représentations » dit ce qu'est l'œuvre ; le complément dit de qui"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« representations to which the NAME of a person from classical history may be attached »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "des représentations (mode de représentation) auxquelles on peut apposer le nom de Messaline, personnage de l'antiquité classique",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "genre",
+       "marque": "difference",
+       "mots": "représentations",
+       "genre": "lex:représentation"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Messaline",
+       "sorte": "individu",
+       "nom": "MESSALINA"
+      },
+      {
+       "id": "e3",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "personnage",
+       "sorte": "individu",
+       "type": "lex:personnage"
+      },
+      {
+       "id": "e4",
+       "nature": "meme",
+       "marque": "difference",
+       "mots": "personnage",
+       "entre": [
+        "e2",
+        "e3"
+       ]
+      },
+      {
+       "id": "e5",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "antiquité classique",
+       "sorte": "concept",
+       "type": "lex:antiquité_classique"
+      },
+      {
+       "id": "e6",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "de l'antiquité classique",
+       "de": "e3",
+       "relation": "lex:de",
+       "vers": "e5"
+      },
+      {
+       "id": "e7",
+       "nature": "sujet_oeuvre",
+       "marque": "difference",
+       "mots": "représentations auxquelles",
+       "sujets": [
+        "e2"
+       ]
+      },
+      {
+       "id": "e8",
+       "nature": "autre",
+       "marque": "difference",
+       "mots": "apposer le NOM",
+       "description": "le nom du personnage peut être apposé à la représentation (identification par le NOM, sans narration)",
+       "porte_sur": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e7"
+       ],
+       "limite": "L3",
+       "description": "lien entre l'œuvre et le personnage qu'elle représente"
+      },
+      {
+       "elements": [
+        "e8"
+       ],
+       "limite": "autre",
+       "description": "« on peut apposer le NOM » : l'apposition possible d'un nom à l'image n'a pas de terme dans le langage"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Doutes : (1) « on peut apposer le NOM » : une possibilité d'étiquetage, que je note en élément autre ; (2) « personnage » lu comme Messaline (identité non dite) ; (3) genre « représentations » avec sujet (L3). Le tiret et le préfixe sont hors guide."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "31D172",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "ugly old woman, hag",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« vieille femme laide, vieille sorcière » : deux noms de la même figure"
+     },
+     {
+      "source": "soeurs",
+      "citation": "« beautiful old woman, 'belle vieille' » : même gabarit : un nom suivi d'un nom de la même figure",
+      "notation": "31D171"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "mots_cles",
+      "citation": "seul « ugly » est donné comme mot-clé"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "une vieille femme laide, ou une sorcière (hag), deux noms de la même figure",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "woman",
+       "sorte": "individu",
+       "type": "lex:woman"
+      },
+      {
+       "id": "e2",
+       "nature": "propriete",
+       "marque": "non_distinctif",
+       "mots": "old",
+       "porte_sur": "e1",
+       "propriete": "lex:old"
+      },
+      {
+       "id": "e3",
+       "nature": "propriete",
+       "marque": "difference",
+       "mots": "ugly",
+       "porte_sur": "e1",
+       "propriete": "lex:ugly"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "hag",
+       "sorte": "individu",
+       "type": "lex:hag"
+      }
+     ],
+     "disjonctions": [
+      {
+       "branches": [
+        [
+         "e1",
+         "e2",
+         "e3"
+        ],
+        [
+         "e4"
+        ]
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "ou([et([type(v(x), woman), propriete(v(x), old), propriete(v(x), ugly)]), type(v(y), hag)])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Synonymes ou énumération : même Φ (disjonction). La portée de « ugly » (sur « old woman ») n'a pas d'autre rattachement plausible. « old woman » est dans le parent : non_distinctif ; « ugly » et « hag » distinguent de la sœur."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "84(THE BEAUTY AND THE BEAST)",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "contes et contes de fées: La Belle et la Bête",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« contes et contes de fées: Cendrillon » : même gabarit",
+      "notation": "84(CINDERELLA)"
+     },
+     {
+      "source": "parent",
+      "citation": "contes et contes de fées (avec TITRE)",
+      "notation": "84(...)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "contes et contes de fées",
+    "indices": [
+     {
+      "source": "parent",
+      "citation": "« contes et contes de fées (avec TITRE) »",
+      "notation": "84(...)"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "autre"
+    ],
+    "etendue": "La Belle et la Bête",
+    "description": "titre d'un conte : « et » coordonne deux noms dans un titre, non deux figures ; la clé est celle de la notation",
+    "indices": [
+     {
+      "source": "mots_cles",
+      "citation": "« La Belle et la Bête », un seul mot-clé"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« The Beauty and the Beast » avec majuscules"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "le conte (ou conte de fées) intitulé « La Belle et la Bête »",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "La Belle et la Bête",
+       "sorte": "concept",
+       "nom": "THE BEAUTY AND THE BEAST"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "contes et contes de fées",
+       "sorte": "concept",
+       "type": {
+        "union": [
+         "lex:conte",
+         "lex:conte_de_fées"
+        ]
+       }
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": ":",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(x), ['THE BEAUTY AND THE BEAST']), ou([type(v(x), conte), type(v(x), 'conte_de_fées')])])"
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "la Belle et la Bête, deux figures distinctes présentes ensemble",
+    "point_structurel": "fonction",
+    "choix": {
+     "c3": "coordination_entites"
+    },
+    "sources": [
+     {
+      "source": "mots_cles",
+      "citation": "« La Belle et la Bête » : un seul mot-clé, le titre"
+     },
+     {
+      "source": "soeurs",
+      "citation": "les sœurs donnent toutes un titre de conte après le deux-points (« Les Mille et Une Nuits », « Les Femmes de Weinsberg »)",
+      "notation": "84(ONE THOUSAND AND ONE NIGHTS)"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« The Beauty and the Beast » : un titre, avec majuscules"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Titre avec « et » : la coprésence de deux figures est écartée par les mots-clés, les sœurs (titres de contes avec « et ») et l'autre langue. Le conte comme référent (sorte concept) : le guide ne dit pas comment figurer une œuvre titrée. Même cas que 84(PUSS IN BOOTS)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "47D8(PLANE)",
+   "langue": "en"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "tools, aids, implements ~ crafts and industries: plane",
+    "precisions": {
+     "deux_points_aspects": "categorie"
+    },
+    "indices": [
+     {
+      "source": "soeurs",
+      "citation": "« tools, aids, implements ~ crafts and industries: anvil » : même gabarit",
+      "notation": "47D8(ANVIL)"
+     },
+     {
+      "source": "parent",
+      "citation": "tools, aids, implements ~ crafts and industries (with NAME)",
+      "notation": "47D8(...)"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "deux_points_aspects"
+    ],
+    "etendue": "tools, aids, implements ~ crafts and industries",
+    "precisions": {
+     "deux_points_aspects": "aspect"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "« ~ »"
+     },
+     {
+      "source": "parent",
+      "citation": "même tilde dans le parent",
+      "notation": "47D8(...)"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "tools, aids, implements",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« instruments et accessoires » : deux termes"
+     }
+    ]
+   },
+   {
+    "id": "c4",
+    "fonctions": [
+     "enumeration"
+    ],
+    "etendue": "crafts and industries",
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« métiers et industries »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un rabot, qui est un outil, accessoire ou instrument, sous l'aspect des métiers et industries",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "plane",
+       "sorte": "entite",
+       "type": "lex:plane"
+      },
+      {
+       "id": "e2",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "tools, aids, implements",
+       "sorte": "entite",
+       "type": {
+        "union": [
+         "lex:tool",
+         "lex:aid",
+         "lex:implement"
+        ]
+       }
+      },
+      {
+       "id": "e3",
+       "nature": "meme",
+       "marque": "non_distinctif",
+       "mots": ":",
+       "entre": [
+        "e1",
+        "e2"
+       ]
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "crafts and industries",
+       "sorte": "concept",
+       "type": {
+        "union": [
+         "lex:craft",
+         "lex:industry"
+        ]
+       }
+      },
+      {
+       "id": "e5",
+       "nature": "theme",
+       "marque": "non_distinctif",
+       "mots": "~",
+       "sujets": [
+        "e2"
+       ],
+       "aspect": [
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "non_representable",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e5"
+       ],
+       "limite": "L1",
+       "description": "tilde : lien « au sujet de »"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le tilde est dans le parent et toutes les sœurs : non_distinctif ; seul « plane » distingue. Pourtant, par la règle fixe, l'élément theme rend la lecture non représentable : conséquence peu satisfaisante pour une notation à nom (guide à revoir : tilde partagé par les ancêtres)."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "41A1912",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [],
+  "contexte_ancetres": [
+   {
+    "notation": "41A191",
+    "mots": "tente",
+    "description": "le cadre : la tente"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "un tipi",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "tipi",
+       "sorte": "entite",
+       "type": "lex:tipi"
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "type(v(x), tipi)"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un seul mot : aucune construction. Le tipi est une tente (parent), non redit par le libellé : contexte des ancêtres."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "98B(CYRUS)12",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "l'enfant Cyrus est allaité par une chienne",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un participe passif avec ses participants : le patient (Cyrus) et l'agent (la chienne)"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« allaiter », « chienne »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "98B(CYRUS)1",
+    "mots": "petite enfance, enfance, éducation de Cyrus",
+    "description": "le cadre de la petite enfance de Cyrus"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "l'enfant Cyrus est allaité par une chienne",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "l'enfant Cyrus",
+       "sorte": "individu",
+       "type": "lex:enfant",
+       "nom": "CYRUS"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "allaité",
+       "predicat": "lex:allaiter"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Cyrus est allaité",
+       "evenement": "e2",
+       "role": "patient",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "chienne",
+       "sorte": "individu",
+       "type": "lex:chienne"
+      },
+      {
+       "id": "e5",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "par une chienne",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e4"
+      },
+      {
+       "id": "e6",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "par",
+       "entre": [
+        "e1",
+        "e4"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_equivalente",
+     "q_ref": "et([nom(v(c), ['CYRUS']), type(v(c), enfant), evenement(v(e), allaiter), role(v(e), patient, v(c)), type(v(h), chienne), role(v(e), agent, v(h)), distincts(v(c), v(h))])"
+    }
+   }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Cyrus enfant est dans le parent (petite enfance) : non_distinctif ; l'allaitement par une chienne distingue des sœurs."
+ },
+ {
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {
+   "notation": "71C1112",
+   "langue": "fr"
+  },
+  "annotateur": "B",
+  "constructions": [
+   {
+    "id": "c1",
+    "fonctions": [
+     "relation_personnages"
+    ],
+    "etendue": "Térah va avec Abraham, Sara et Lot d'Our (Ur) à la ville de Harân",
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "un verbe de déplacement avec ses participants"
+     },
+     {
+      "source": "autre_langue",
+      "citation": "« Terah takes Abraham, Sarah and Lot from Ur to the city of Haran » : Térah emmène les trois"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« mener » / « leading »"
+     }
+    ]
+   },
+   {
+    "id": "c2",
+    "fonctions": [
+     "coordination_entites"
+    ],
+    "etendue": "Abraham, Sara et Lot",
+    "precisions": {
+     "coordination_entites": "copresence"
+    },
+    "indices": [
+     {
+      "source": "libelle",
+      "citation": "trois noms propres d'individus, sans prédicat entre eux"
+     }
+    ],
+    "contre_indices": [
+     {
+      "source": "libelle",
+      "citation": "le complément « avec » les lie à Térah par le verbe : c'est dans c1"
+     }
+    ]
+   },
+   {
+    "id": "c3",
+    "fonctions": [
+     "variante_alternative"
+    ],
+    "etendue": "Our (Ur)",
+    "precisions": {
+     "variante_alternative": "synonymes"
+    },
+    "indices": [
+     {
+      "source": "autre_langue",
+      "citation": "« Ur »"
+     },
+     {
+      "source": "mots_cles",
+      "citation": "« Our » et « Ur »"
+     }
+    ]
+   }
+  ],
+  "contexte_ancetres": [
+   {
+    "notation": "71C111",
+    "mots": "jeunesse d'Abraham (Genèse 11:29-32)",
+    "description": "le cadre : la jeunesse d'Abraham"
+   }
+  ],
+  "lectures": [
+   {
+    "id": "l1",
+    "paraphrase": "Térah va de la ville d'Our à la ville de Harân avec Abraham, Sara et Lot",
+    "phi": {
+     "forme": "schema_controle",
+     "elements": [
+      {
+       "id": "e1",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Térah",
+       "sorte": "individu",
+       "nom": "TERAH"
+      },
+      {
+       "id": "e2",
+       "nature": "evenement",
+       "marque": "difference",
+       "mots": "va",
+       "predicat": "lex:aller"
+      },
+      {
+       "id": "e3",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Térah va",
+       "evenement": "e2",
+       "role": "agent",
+       "participant": "e1"
+      },
+      {
+       "id": "e4",
+       "nature": "referent",
+       "marque": "non_distinctif",
+       "mots": "Abraham",
+       "sorte": "individu",
+       "nom": "ABRAHAM"
+      },
+      {
+       "id": "e5",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Sara",
+       "sorte": "individu",
+       "nom": "SARA"
+      },
+      {
+       "id": "e6",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Lot",
+       "sorte": "individu",
+       "nom": "LOT"
+      },
+      {
+       "id": "e7",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "avec Abraham",
+       "evenement": "e2",
+       "role": "co_agent",
+       "participant": "e4"
+      },
+      {
+       "id": "e8",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Sara",
+       "evenement": "e2",
+       "role": "co_agent",
+       "participant": "e5"
+      },
+      {
+       "id": "e9",
+       "nature": "role",
+       "marque": "difference",
+       "mots": "Lot",
+       "evenement": "e2",
+       "role": "co_agent",
+       "participant": "e6"
+      },
+      {
+       "id": "e10",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "Our",
+       "sorte": "entite",
+       "nom": "OUR"
+      },
+      {
+       "id": "e11",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "d'Our",
+       "de": "e2",
+       "relation": "lex:de",
+       "vers": "e10"
+      },
+      {
+       "id": "e12",
+       "nature": "referent",
+       "marque": "difference",
+       "mots": "la ville de Harân",
+       "sorte": "entite",
+       "type": "lex:ville",
+       "nom": "HARAN"
+      },
+      {
+       "id": "e13",
+       "nature": "relation",
+       "marque": "difference",
+       "mots": "à la ville",
+       "de": "e2",
+       "relation": "lex:à",
+       "vers": "e12"
+      },
+      {
+       "id": "e14",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "avec Abraham",
+       "entre": [
+        "e1",
+        "e4"
+       ]
+      },
+      {
+       "id": "e15",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "Sara",
+       "entre": [
+        "e1",
+        "e5"
+       ]
+      },
+      {
+       "id": "e16",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "Lot",
+       "entre": [
+        "e1",
+        "e6"
+       ]
+      },
+      {
+       "id": "e17",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "Abraham, Sara",
+       "entre": [
+        "e4",
+        "e5"
+       ]
+      },
+      {
+       "id": "e18",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "Abraham, Sara et Lot",
+       "entre": [
+        "e4",
+        "e6"
+       ]
+      },
+      {
+       "id": "e19",
+       "nature": "distincts",
+       "marque": "difference",
+       "mots": "Sara et Lot",
+       "entre": [
+        "e5",
+        "e6"
+       ]
+      }
+     ]
+    },
+    "elements_facultatifs": [],
+    "representabilite": {
+     "classe": "representable_seulement_plus_forte",
+     "q_ref": "et([nom(v(t), ['TERAH']), evenement(v(e), aller), role(v(e), agent, v(t)), nom(v(a), ['ABRAHAM']), role(v(e), agent, v(a)), nom(v(s), ['SARA']), role(v(e), agent, v(s)), nom(v(l), ['LOT']), role(v(e), agent, v(l)), nom(v(u), ['OUR']), relation(v(e), de, v(u)), nom(v(h), ['HARAN']), type(v(h), ville), relation(v(e), 'à', v(h)), distincts(v(t), v(a)), distincts(v(t), v(s)), distincts(v(t), v(l)), distincts(v(a), v(s)), distincts(v(a), v(l)), distincts(v(s), v(l))])",
+     "ajout": "les trois compagnons sont agents de l'aller (ils y vont aussi), et non seulement accompagnés",
+     "elements_hors_langage": [
+      {
+       "elements": [
+        "e7",
+        "e8",
+        "e9"
+       ],
+       "limite": "L5",
+       "description": "rôle co_agent (« avec ») absent du langage"
+      }
+     ]
+    }
+   }
+  ],
+  "lectures_ecartees": [
+   {
+    "id": "x1",
+    "paraphrase": "Abraham, ou Sara, ou Lot (chaque nom suffit)",
+    "point_structurel": "fonction",
+    "choix": {
+     "c2": "enumeration"
+    },
+    "sources": [
+     {
+      "source": "libelle",
+      "citation": "trois noms propres d'individus : 3.3, non une énumération d'espèces"
+     }
+    ]
+   }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« Our (Ur) » : deux noms du même lieu (clé OUR en français). Le rôle comitatif « avec » n'a pas de rôle dans le langage : Q met les compagnons agents (plus fort). Abraham est dans le parent (non_distinctif) ; les autres non."
+ }
+]

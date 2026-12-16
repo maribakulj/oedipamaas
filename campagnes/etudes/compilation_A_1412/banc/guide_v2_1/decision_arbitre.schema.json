@@ -1,0 +1,191 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oedipamaas:banc-definitions:decision-arbitre:2",
+  "title": "Décision de l'arbitre sur une unité en désaccord (version 2)",
+  "description": "Une décision par unité adjugée. Le sens des champs est donné par GUIDE_ADJUDICATION.md, § 4.4. La lecture première, les fiches X et Y et la fiche adjugée sont des fiches au schéma fiche.schema.json, rangées à part ; la décision les cite par leur chemin.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_schema",
+    "version_guide",
+    "unite",
+    "arbitre",
+    "premiere",
+    "fiches",
+    "points",
+    "premiere_differe",
+    "fiche_adjugee"
+  ],
+  "properties": {
+    "version_schema": { "const": "decision-arbitre/2" },
+    "version_guide": { "type": "string", "pattern": "^[1-9][0-9]*(\\.[0-9]+)?$" },
+    "unite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["notation", "langue"],
+      "properties": {
+        "notation": { "type": "string", "minLength": 1 },
+        "langue": { "enum": ["en", "fr"] }
+      }
+    },
+    "arbitre": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+    "premiere": {
+      "description": "La lecture première, scellée avant la lecture des fiches : son chemin et l'empreinte SHA-256 inscrite au manifeste.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["chemin", "empreinte"],
+      "properties": {
+        "chemin": { "type": "string", "pattern": "^premiere/.+\\.json$" },
+        "empreinte": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "fiches": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["X", "Y"],
+      "properties": {
+        "X": { "type": "string", "minLength": 1 },
+        "Y": { "type": "string", "minLength": 1 }
+      }
+    },
+    "points": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/point" }
+    },
+    "premiere_differe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valeur"],
+      "properties": {
+        "valeur": { "type": "boolean" },
+        "pourquoi": { "type": "string", "minLength": 1 }
+      },
+      "if": { "properties": { "valeur": { "const": true } } },
+      "then": { "required": ["pourquoi"] }
+    },
+    "fiche_adjugee": { "type": "string", "pattern": "^adjugees/.+\\.json$" },
+    "regles_creees": {
+      "description": "Les règles que cette décision a fait naître au journal.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/id_regle" }
+    }
+  },
+  "$defs": {
+    "id_regle": { "type": "string", "pattern": "^R-[1-9][0-9]*$" },
+    "appui": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "citation"],
+      "properties": {
+        "source": {
+          "enum": ["libelle", "autre_langue", "parent", "soeurs", "enfants", "mots_cles", "notes"]
+        },
+        "citation": { "type": "string", "minLength": 1 },
+        "notation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "point",
+        "valeur_X",
+        "valeur_Y",
+        "valeur_premiere",
+        "decision",
+        "retenue",
+        "classement",
+        "erreur_de",
+        "sources",
+        "motif",
+        "regles"
+      ],
+      "properties": {
+        "point": {
+          "description": "Ce sur quoi porte le désaccord : c1.fonctions, l1.phi, l1.representabilite, ambiguite, marquage:e2…",
+          "type": "string",
+          "pattern": "^(c[0-9]+\\.fonctions|c[0-9]+\\.etendue|constructions|l[0-9]+\\.phi|l[0-9]+\\.representabilite|lectures|ambiguite|marquage:e[0-9]+)$"
+        },
+        "valeur_X": { "type": "string", "minLength": 1 },
+        "valeur_Y": { "type": "string", "minLength": 1 },
+        "valeur_premiere": { "type": "string", "minLength": 1 },
+        "decision": { "type": "string", "minLength": 1 },
+        "retenue": { "enum": ["X", "Y", "premiere", "nouvelle", "les_deux"] },
+        "classement": {
+          "enum": ["erreur_annotation", "intrinseque", "erreur_des_deux", "lecture_ajoutee", "desaccord_de_forme"]
+        },
+        "erreur_de": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 2,
+          "items": { "enum": ["X", "Y"] }
+        },
+        "sources": { "type": "array", "items": { "$ref": "#/$defs/appui" } },
+        "motif": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "regles": { "type": "array", "items": { "$ref": "#/$defs/id_regle" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "classement": { "const": "erreur_annotation" } } },
+          "then": {
+            "properties": {
+              "retenue": { "enum": ["X", "Y"] },
+              "erreur_de": { "minItems": 1, "maxItems": 1 },
+              "sources": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "classement": { "const": "erreur_annotation" }, "retenue": { "const": "X" } }
+          },
+          "then": { "properties": { "erreur_de": { "const": ["Y"] } } }
+        },
+        {
+          "if": {
+            "properties": { "classement": { "const": "erreur_annotation" }, "retenue": { "const": "Y" } }
+          },
+          "then": { "properties": { "erreur_de": { "const": ["X"] } } }
+        },
+        {
+          "if": { "properties": { "classement": { "const": "erreur_des_deux" } } },
+          "then": {
+            "properties": {
+              "retenue": { "enum": ["premiere", "nouvelle"] },
+              "erreur_de": { "minItems": 2 },
+              "sources": { "minItems": 1 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "classement": { "const": "intrinseque" } } },
+          "then": {
+            "properties": {
+              "retenue": { "const": "les_deux" },
+              "erreur_de": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "classement": { "const": "lecture_ajoutee" } } },
+          "then": {
+            "properties": {
+              "retenue": { "enum": ["premiere", "nouvelle", "les_deux"] },
+              "erreur_de": { "maxItems": 0 }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "classement": { "const": "desaccord_de_forme" } } },
+          "then": {
+            "properties": {
+              "retenue": { "enum": ["X", "Y"] },
+              "erreur_de": { "maxItems": 0 }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

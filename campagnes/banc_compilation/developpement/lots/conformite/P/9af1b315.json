@@ -1,0 +1,21 @@
+{
+  "id": "9af1b315",
+  "notation": "92I7117",
+  "langue": "en",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "specific aspects, allegorical aspects, as patron of",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e3 dont les mots « specific aspects, allegorical aspects » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e3 dont les mots « specific aspects, allegorical aspects » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

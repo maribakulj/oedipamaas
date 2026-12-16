@@ -1,0 +1,1279 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "1147da7d",
+    "notation": "11H(FOURTEEN HOLY HELPERS)13",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "group of fourteen auxiliary saints together ('Vierzehnheiligen'): Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus - male saint as founder of Order",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(FOURTEEN HOLY HELPERS)13 : un nom entre parenthèses suivi du suffixe 13"
+        },
+        {
+          "source": "parent",
+          "citation": "« group of fourteen auxiliary saints … - specific aspects ~ male saint »",
+          "notation": "11H(FOURTEEN HOLY HELPERS)1"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "fourteen auxiliary saints",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« fourteen » : un numéral devant « auxiliary saints »"
+        },
+        {
+          "source": "libelle",
+          "citation": "« 'Vierzehnheiligen' » : le nom du groupe connu, quatorze saints"
+        }
+      ],
+      "contre_indices": [],
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      }
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "quatorze noms propres d'individus distincts, « together »"
+        },
+        {
+          "source": "parent",
+          "citation": "la même liste dans le parent",
+          "notation": "11H(FOURTEEN HOLY HELPERS)1"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "la liste pourrait n'être que l'identification des membres : lecture non exigeante, que rien n'exclut"
+        }
+      ]
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "group of fourteen auxiliary saints together ('Vierzehnheiligen'): Achatius, Barbara, Blaise, Catherine, Christopher, Cyriacus, Denis, Erasmus, Eustace, George, Giles, Margaret, Pantaleon, Vitus - male saint as founder of Order",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « : » suivi des noms des quatorze membres"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "les noms sont les membres, non des espèces du groupe : « categorie » est approximatif"
+        }
+      ]
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "male saint as founder of Order",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« as » suivi d'un nom au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - male saint as patron, protector, intercessor » : le même gabarit",
+          "notation": "11H(FOURTEEN HOLY HELPERS)11"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(FOURTEEN HOLY HELPERS)1",
+      "mots": "specific aspects ~ male saint",
+      "description": "la rubrique des aspects spécifiques du saint, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le groupe des quatorze saints auxiliaires (Vierzehnheiligen), les quatorze nommés réunis, en tant que fondateur d'un Ordre : le nombre est figuré",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "collection",
+            "nom": [
+              "FOURTEEN HOLY HELPERS",
+              "VIERZEHNHEILIGEN"
+            ],
+            "mots": "'Vierzehnheiligen'"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:group",
+            "mots": "group"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "mots": "saints"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "propriete": "lex:auxiliary",
+            "mots": "auxiliary"
+          },
+          {
+            "id": "e5",
+            "nature": "nombre",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "valeur": 14,
+            "mots": "fourteen"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "ACHATIUS",
+            "mots": "Achatius"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "BARBARA",
+            "mots": "Barbara"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "BLAISE",
+            "mots": "Blaise"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "CATHERINE",
+            "mots": "Catherine"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "CHRISTOPHER",
+            "mots": "Christopher"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "CYRIACUS",
+            "mots": "Cyriacus"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "DENIS",
+            "mots": "Denis"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "ERASMUS",
+            "mots": "Erasmus"
+          },
+          {
+            "id": "e14",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "EUSTACE",
+            "mots": "Eustace"
+          },
+          {
+            "id": "e15",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "GEORGE",
+            "mots": "George"
+          },
+          {
+            "id": "e16",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "GILES",
+            "mots": "Giles"
+          },
+          {
+            "id": "e17",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "MARGARET",
+            "mots": "Margaret"
+          },
+          {
+            "id": "e18",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "PANTALEON",
+            "mots": "Pantaleon"
+          },
+          {
+            "id": "e19",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "VITUS",
+            "mots": "Vitus"
+          },
+          {
+            "id": "e20",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e7"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e21",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e8"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e22",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e9"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e23",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e10"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e24",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e11"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e25",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e26",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e27",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e28",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e29",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e30",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e31",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e32",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e6",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e33",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e8"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e34",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e9"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e35",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e10"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e36",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e11"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e37",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e38",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e39",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e40",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e41",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e42",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e43",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e44",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e7",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e45",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e9"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e46",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e10"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e47",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e11"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e48",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e49",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e50",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e51",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e52",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e53",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e54",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e55",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e8",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e56",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e10"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e57",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e11"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e58",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e59",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e60",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e61",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e62",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e63",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e64",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e65",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e9",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e66",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e11"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e67",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e68",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e69",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e70",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e71",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e72",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e73",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e74",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e10",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e75",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e12"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e76",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e77",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e78",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e79",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e80",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e81",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e82",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e11",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e83",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e13"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e84",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e85",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e86",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e87",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e88",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e89",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e12",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e90",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e14"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e91",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e92",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e93",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e94",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e95",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e13",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e96",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e14",
+              "e15"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e97",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e14",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e98",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e14",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e99",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e14",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e100",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e14",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e101",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e15",
+              "e16"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e102",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e15",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e103",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e15",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e104",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e15",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e105",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e16",
+              "e17"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e106",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e16",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e107",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e16",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e108",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e17",
+              "e18"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e109",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e17",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e110",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "entre": [
+              "e18",
+              "e19"
+            ],
+            "mots": "Achatius, Barbara"
+          },
+          {
+            "id": "e111",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "mots": "male saint",
+            "type": "lex:male_saint"
+          },
+          {
+            "id": "e112",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:order",
+            "mots": "Order"
+          },
+          {
+            "id": "e113",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:founder",
+            "mots": "founder"
+          },
+          {
+            "id": "e114",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e112",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['FOURTEEN HOLY HELPERS', 'VIERZEHNHEILIGEN']), type(v(e1), group), type(v(e1), saint), propriete(v(e1), auxiliary), nombre(v(e1), 14), nom(v(e6), ['ACHATIUS']), nom(v(e7), ['BARBARA']), nom(v(e8), ['BLAISE']), nom(v(e9), ['CATHERINE']), nom(v(e10), ['CHRISTOPHER']), nom(v(e11), ['CYRIACUS']), nom(v(e12), ['DENIS']), nom(v(e13), ['ERASMUS']), nom(v(e14), ['EUSTACE']), nom(v(e15), ['GEORGE']), nom(v(e16), ['GILES']), nom(v(e17), ['MARGARET']), nom(v(e18), ['PANTALEON']), nom(v(e19), ['VITUS']), distincts(v(e6), v(e7)), distincts(v(e6), v(e8)), distincts(v(e6), v(e9)), distincts(v(e6), v(e10)), distincts(v(e6), v(e11)), distincts(v(e6), v(e12)), distincts(v(e6), v(e13)), distincts(v(e6), v(e14)), distincts(v(e6), v(e15)), distincts(v(e6), v(e16)), distincts(v(e6), v(e17)), distincts(v(e6), v(e18)), distincts(v(e6), v(e19)), distincts(v(e7), v(e8)), distincts(v(e7), v(e9)), distincts(v(e7), v(e10)), distincts(v(e7), v(e11)), distincts(v(e7), v(e12)), distincts(v(e7), v(e13)), distincts(v(e7), v(e14)), distincts(v(e7), v(e15)), distincts(v(e7), v(e16)), distincts(v(e7), v(e17)), distincts(v(e7), v(e18)), distincts(v(e7), v(e19)), distincts(v(e8), v(e9)), distincts(v(e8), v(e10)), distincts(v(e8), v(e11)), distincts(v(e8), v(e12)), distincts(v(e8), v(e13)), distincts(v(e8), v(e14)), distincts(v(e8), v(e15)), distincts(v(e8), v(e16)), distincts(v(e8), v(e17)), distincts(v(e8), v(e18)), distincts(v(e8), v(e19)), distincts(v(e9), v(e10)), distincts(v(e9), v(e11)), distincts(v(e9), v(e12)), distincts(v(e9), v(e13)), distincts(v(e9), v(e14)), distincts(v(e9), v(e15)), distincts(v(e9), v(e16)), distincts(v(e9), v(e17)), distincts(v(e9), v(e18)), distincts(v(e9), v(e19)), distincts(v(e10), v(e11)), distincts(v(e10), v(e12)), distincts(v(e10), v(e13)), distincts(v(e10), v(e14)), distincts(v(e10), v(e15)), distincts(v(e10), v(e16)), distincts(v(e10), v(e17)), distincts(v(e10), v(e18)), distincts(v(e10), v(e19)), distincts(v(e11), v(e12)), distincts(v(e11), v(e13)), distincts(v(e11), v(e14)), distincts(v(e11), v(e15)), distincts(v(e11), v(e16)), distincts(v(e11), v(e17)), distincts(v(e11), v(e18)), distincts(v(e11), v(e19)), distincts(v(e12), v(e13)), distincts(v(e12), v(e14)), distincts(v(e12), v(e15)), distincts(v(e12), v(e16)), distincts(v(e12), v(e17)), distincts(v(e12), v(e18)), distincts(v(e12), v(e19)), distincts(v(e13), v(e14)), distincts(v(e13), v(e15)), distincts(v(e13), v(e16)), distincts(v(e13), v(e17)), distincts(v(e13), v(e18)), distincts(v(e13), v(e19)), distincts(v(e14), v(e15)), distincts(v(e14), v(e16)), distincts(v(e14), v(e17)), distincts(v(e14), v(e18)), distincts(v(e14), v(e19)), distincts(v(e15), v(e16)), distincts(v(e15), v(e17)), distincts(v(e15), v(e18)), distincts(v(e15), v(e19)), distincts(v(e16), v(e17)), distincts(v(e16), v(e18)), distincts(v(e16), v(e19)), distincts(v(e17), v(e18)), distincts(v(e17), v(e19)), distincts(v(e18), v(e19)), type(v(e1), male_saint), type(v(e112), order), type(v(e1), founder), relation(v(e1), of, v(e112))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "« fourteen » comme nom d'un ensemble connu, sans exiger les quatorze figurés",
+      "point_structurel": "portee",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« group of fourteen auxiliary saints together » puis les quatorze noms : tous sont figurés ensemble"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche Y : une seule lecture (cardinalité figurée : les quatorze sont nommés et réunis) ; pas de D4 (« of » de contenu, 3.7) ; « male saint » en un seul type."
+}

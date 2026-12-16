@@ -1,0 +1,156 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fcf1dbaf",
+    "notation": "71Z16",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "purified and re-dedicated",
+      "description": "coordination de deux participes d'un même causatif : deux événements conjoints, de même patient (le temple)",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« fait purifier le temple et célèbre sa dédicace » : deux actions, conjointes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(1 Maccabees 4:36-58)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71Z1",
+      "mots": "first book of the Maccabees (part I)",
+      "description": "la première partie du premier livre des Maccabées, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Judas Maccabée fait purifier le temple et le fait consacrer de nouveau",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Judas Maccabeus",
+            "sorte": "individu",
+            "nom": "JUDAS MACCABEUS"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "temple",
+            "sorte": "individu",
+            "type": "lex:temple"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "purified",
+            "predicat": "lex:purify"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "has",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "the temple purified",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "re-dedicated",
+            "predicat": "lex:re_dedicate"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "has",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "re-dedicated",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['JUDAS MACCABEUS']), type(v(e2), temple), evenement(v(e3), purify), role(v(e3), agent, v(e1)), role(v(e3), patient, v(e2)), evenement(v(e6), re_dedicate), role(v(e6), agent, v(e1)), role(v(e6), patient, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Judas, ou bien un temple purifié (chaque terme suffit seul)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« and » coordonne deux participes d'un même sujet et d'un même objet : deux actions conjointes"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le causatif « has … purified and re-dedicated » : Judas, qui fait faire, est écrit agent des deux événements (le guide ne traite pas le causatif) ; ceux qui purifient ne sont pas nommés. Une seule figure : pas de D2. La coordination de deux verbes n'a pas de fonction propre : autre. Le renvoi est hors de Φ. Le premier livre des Maccabées du parent est dans contexte_ancetres."
+}

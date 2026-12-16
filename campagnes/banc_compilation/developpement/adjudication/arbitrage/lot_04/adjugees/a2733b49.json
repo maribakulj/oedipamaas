@@ -1,0 +1,56 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a2733b49",
+    "notation": "46C285",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "manoeuvrer un navire",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "marque": "non_distinctif",
+            "mots": "manoeuvrer",
+            "predicat": "lex:manoeuvrer"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "navire",
+            "sorte": "individu",
+            "type": "lex:navire"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "non_distinctif",
+            "mots": "un navire",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), manoeuvrer), type(v(e2), navire), role(v(e1), patient, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjugée d'après Y. Aucun déclencheur : un verbe dont le seul participant est un objet (pas de D2) ; l'objet direct est patient. Le parent 46C28 (« manoeuvre maritime » ; en « navigation and manoeuvering ~ ship ») implique la manœuvre et le navire : tout est non distinctif (§ 6). Aucun agent n'est dit ni écrit."
+}

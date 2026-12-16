@@ -1,0 +1,89 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12U(THEOSOPHY)10",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/8735e83f.json",
+  "empreinte": "8ff5884ef80d75baf2977b28503dd906c4efc24ce7e0d9977eeaa74491f37d50"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/8735e83f/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/8735e83f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un seul D1 « miscellaneous religions, cults and doctrines » pour les deux occurrences",
+   "valeur_Y": "deux D1 : « miscellaneous religions, cults and doctrines » et « religions, cults and doctrines »",
+   "valeur_premiere": "un seul D1 (« religions, cults and doctrines »)",
+   "decision": "un seul D1, d'étendue « miscellaneous religions, cults and doctrines »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« miscellaneous religions, cults and doctrines » deux fois, avant et après le tiret"
+    }
+   ],
+   "motif": "Le groupe est écrit deux fois à l'identique : la règle du 2.2 donne la même étendue aux deux occurrences, et « deux constructions du même déclencheur, jamais sur la même étendue ». Y n'obtient deux étendues qu'en retirant « miscellaneous » à la seconde, ce que le 2.2 ne permet pas. L'étendue avec « miscellaneous » est l'accord de X et Y (non rouvert, O-9).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« personified or symbolized » : deux propriétés en union, lecture représentable",
+   "valeur_Y": "deux propriétés en union, lecture représentable",
+   "valeur_premiere": "deux éléments symbole en disjonction (L9), lecture non représentable",
+   "decision": "deux éléments symbole en disjonction ; non représentable (L9)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« personified or symbolized » : la doctrine montrée par une figure ou un symbole"
+    }
+   ],
+   "motif": "Accord rouvert (O-9 : contraire à un texte explicite). Le 7 range « une personnification » sous L9 (« un lien de symbolisation »), et la table des natures écrit ce lien par un élément symbole, hors du langage (règle fixe 7.2). Une doctrine « personified or symbolized » est représentée par une figure ou un symbole : ce n'est pas une qualité de la doctrine. X le note dans son commentaire.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte individu",
+   "valeur_Y": "sorte entite",
+   "valeur_premiere": "sorte concept",
+   "decision": "sorte individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« …: theosophy » : l'espèce au singulier"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). Le référent porte le type de catégorie au pluriel du gabarit et le type d'espèce « theosophy », au singulier : il prend la sorte de l'espèce, individu (R-4). Le symbole n'est pas une marque de concept selon R-25 (aspect d'un theme, contenu d'une parole, cause ou but) ; ma lecture première l'en faisait une.",
+   "regles": [
+    "R-4",
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait la sorte concept par le symbole ; R-25 ne compte pas le symbole parmi les marques de non-figuration, et R-4 donne individu. Le D1 sans « miscellaneous » cède à l'accord de X et Y (O-9)."
+ },
+ "fiche_adjugee": "adjugees/8735e83f.json",
+ "regles_creees": []
+}

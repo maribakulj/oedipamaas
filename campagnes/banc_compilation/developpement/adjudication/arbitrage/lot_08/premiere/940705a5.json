@@ -1,0 +1,185 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "940705a5",
+    "notation": "71P34",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "le châtiment et la libération",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« châtiment » est le seul des termes coordonnés parmi les mots-clés (3.2, règle 2)"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Daniel est jeté dans la fosse aux lions… » et « Daniel est libéré de la fosse aux lions ~ le roi Darius » : l'un ou l'autre suffit",
+          "notation": "71P341"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "le châtiment et la libération de Daniel : Daniel dans la fosse aux lions ~ le roi Darius",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie",
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de scène suivi de « : » et d'une description (4.3), puis un « ~ »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le châtiment ou la libération de Daniel, Daniel dans la fosse aux lions, au sujet du roi Darius",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:châtiment",
+                "lex:libération"
+              ]
+            },
+            "marque": "difference",
+            "mots": "le châtiment et la libération"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "DANIEL",
+            "marque": "non_distinctif",
+            "mots": "Daniel"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:fosse_aux_lions",
+            "marque": "difference",
+            "mots": "fosse aux lions"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:dans",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "dans"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "DARIUS",
+            "marque": "non_distinctif",
+            "mots": "Darius"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e6",
+            "type": "lex:roi",
+            "marque": "non_distinctif",
+            "mots": "roi"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2",
+              "e4"
+            ],
+            "aspect": [
+              "e6",
+              "e7"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » avec le roi Darius"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le châtiment et la libération de Daniel, tous deux dans l'image",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "autre"
+        }
+      },
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« Daniel est jeté dans la fosse aux lions; le roi Darius scelle la pierre » relève de la notation sans la libération",
+          "notation": "71P341"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Daniel est libéré de la fosse aux lions ~ le roi Darius » relève de la notation sans le châtiment",
+          "notation": "71P344"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Les enfants excluent la conjonction des deux événements : une union. La fonction suit la règle mécanique du 3.2 (un seul terme parmi les mots-clés : synonymes, R-11), le Φ étant le même qu'en énumération. Nom de scène + « : » : catégorie (4.3), événement avec le rôle que le libellé dit. « fosse aux lions » : un type, le mot-clé est entier (5.2). Aspect en concept (R-25). Daniel et Darius sont dans le parent."
+}

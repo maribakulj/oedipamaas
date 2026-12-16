@@ -1,0 +1,158 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b4741b6b",
+  "notation": "95A(ANCHISES)4",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Anchises - aggressive, unfriendly activities and relationships",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95A(ANCHISES)4 : un nom entre parenthèses suivi du suffixe 4"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Anchises »",
+     "notation": "95A(ANCHISES)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aggressive, unfriendly",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« agressives, hostiles » : deux termes aussi ; les mots-clés sont des dérivés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activities and relationships",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "relationships",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "aggressive, unfriendly activities and aggressive, unfriendly relationships",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations agressives, hostiles » : les adjectifs, placés après les deux noms, portent sur les deux"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des activités ou des relations agressives ou hostiles d'Anchise",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANCHISES",
+      "marque": "non_distinctif",
+      "mots": "Anchises"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:activity",
+        "lex:relationship"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activities and relationships"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:aggressive",
+        "lex:unfriendly"
+       ]
+      },
+      "marque": "difference",
+      "mots": "aggressive, unfriendly"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ANCHISES']), ou([evenement(v(e), activity), evenement(v(e), relationship)]), ou([propriete(v(e), aggressive), propriete(v(e), unfriendly)]), role(v(e), agent, v(a))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des activités agressives ou hostiles, ou des relations quelconques",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations agressives, hostiles » : aucune lecture du français ne laisse les relations sans qualificatif tout en qualifiant les activités"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Gabarit (4.9) : l'aspect se lit avec Anchise pour participant (agent des activités ; pour les relations, le guide n'a pas de meilleur rôle), le rôle n'a pas de mots. Les deux unions portent sur un même événement. Les adjectifs valent pour les deux noms : D13 tête seule. Anchise est dans le parent ; le reste distingue de la sœur 5."
+}

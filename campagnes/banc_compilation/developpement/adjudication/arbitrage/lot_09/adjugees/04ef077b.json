@@ -1,0 +1,148 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04ef077b",
+  "notation": "95B(POLYXENA)7",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Polyxena - specific aspects, allegorical aspects, as patron of",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95B(POLYXENA)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "parent",
+     "citation": "« Polyxena »",
+     "notation": "95B(POLYXENA)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allegory » est un mot dérivé, « patron » n'est pas un terme : 3.2 ne donne pas de synonymes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom, tronqué : « patron of » sans objet"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« en tant que protecteur de »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Polyxena, sous les aspects spécifiques, allégoriques, et comme patronne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Polyxena",
+      "sorte": "individu",
+      "nom": "POLYXENA"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "patron",
+      "porte_sur": "e1",
+      "type": "lex:patron"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "specific aspects, allegorical aspects, as patron of",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X. Le 4.9 cite « specific aspects, allegorical aspects, as patron of » comme un mot de rubrique : un theme de sujet Polyxena, dont l'aspect contient les rubriques et le type patron (D5 tronqué, sans objet). Un patron conjoint est exclu par l'enfant « triumph ». Polyxena vient du parent ; le libellé fr du parent (« Scylla ») est un défaut de ressource (E-7), non utilisé."
+}

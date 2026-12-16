@@ -1,0 +1,130 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E335",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/c6914c07.json",
+  "empreinte": "592f63301d9e65bebc0ded4aa321f966877ae8b58d3dd9a45a1c376a075ec00d"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/c6914c07/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/c6914c07/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D2",
+   "valeur_Y": "un D2 sur le libellé entier",
+   "valeur_premiere": "pas de D2",
+   "decision": "pas de D2",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« who places his hands on Joshua's head in front of Eleazar … »"
+    }
+   ],
+   "motif": "Le D2 demande un verbe dont au moins deux participants sont des figures (2.1). « is chosen » n'a que Josué ; « places his hands on Joshua's head » a pour participants Moïse, les mains et le lieu : Josué n'y entre que par « 's » (D4). Éléazar et l'assemblée sont un repère de lieu, non des participants.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "les mains : rôle theme de « place »",
+   "valeur_Y": "les mains : rôle patient",
+   "valeur_premiere": "rôle patient",
+   "decision": "rôle patient",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« places his hands » : objet direct"
+    }
+   ],
+   "motif": "L'objet direct d'un verbe transitif tient le rôle patient (R-7) ; le theme est réservé au contenu d'une parole (5.6). Point de rôle, compté à part (O-15).",
+   "regles": [
+    "R-7"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« on Joshua's head » : rôle lieu de « place »",
+   "valeur_Y": "relation lex:on des mains vers la tête",
+   "valeur_premiere": "relation lex:on des mains vers la tête",
+   "decision": "relation lex:on des mains vers la tête",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« places his hands on Joshua's head »"
+    }
+   ],
+   "motif": "Le but d'un déplacement ou d'une position s'écrit par une relation lex:<préposition> de ce qui est placé vers le lieu, non par le rôle lieu (R-3, 3.6).",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« in front of » : relations de Moïse vers Éléazar et vers l'assemblée",
+   "valeur_Y": "relations de l'événement « place » vers Éléazar et vers l'assemblée",
+   "valeur_premiere": "relations de Moïse",
+   "decision": "relations de Moïse",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Moses, who places … in front of Eleazar … »"
+    }
+   ],
+   "motif": "Le complément de lieu s'écrit par une relation de la figure vers le lieu ; il ne part de l'événement que si le libellé ne dit pas la figure (R-3). Ici Moïse est dit.",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "distincts : Éléazar/assemblée, Josué/Moïse, mains/Moïse, tête/Josué",
+   "valeur_Y": "distincts entre les quatre figures deux à deux, sans les possessions",
+   "valeur_premiere": "l'ensemble de X",
+   "decision": "les distincts de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« his hands » ; « Joshua's head » ; « Eleazar … and the assembled congregation »"
+    }
+   ],
+   "motif": "Le 5.8 pose distincts entre les termes d'une coprésence, un possesseur et un possédé, l'agent et le patient. Y omet les deux possessions (« his hands », « Joshua's head ») et pose des distincts entre figures que le libellé ne lie pas ainsi (Josué et Éléazar, Moïse et l'assemblée…).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/c6914c07.json",
+ "regles_creees": []
+}

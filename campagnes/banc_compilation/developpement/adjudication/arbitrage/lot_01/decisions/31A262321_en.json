@@ -1,0 +1,78 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31A262321",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/2b8695e9.json",
+  "empreinte": "112075de93de3857e8c04a57fddf44ff89a54df57a18170e50c966e665b79d7a"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/2b8695e9/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/2b8695e9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "epithetes_coordonnees",
+   "valeur_Y": "epithetes_coordonnees",
+   "valeur_premiere": "autre (deux participes d'état d'une jambe)",
+   "decision": "autre : le D1 « bent and drawn up » coordonne deux états d'une jambe, qui n'est pas une figure",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the other leg forward, bent and drawn up » : les deux participes sont dits de la jambe, non d'une figure"
+    },
+    {
+     "source": "parent",
+     "citation": "« standing on one leg, the other leg forward, bent » : aucune figure n'est nommée",
+     "notation": "31A26232"
+    }
+   ],
+   "motif": "Le 3.12 ne vaut que pour les qualités d'une seule figure ; aucune autre fonction du § 3 ne décrit deux états coordonnés d'un objet : la fonction est autre (4.8), avec sa description. Φ n'en change pas (deux propriétés).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent hérité lex:figure, propriété lex:standing, relation lex:on de la figure vers la jambe",
+   "valeur_Y": "un événement lex:stand, rôle lieu tenu par la jambe (« on one leg »)",
+   "valeur_premiere": "un événement lex:stand, relation lex:on de l'événement vers la jambe",
+   "decision": "lecture première : l'événement lex:stand, relation lex:on de l'événement vers la jambe ; pas de figure",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« standing on one leg, the other leg forward, bent » : ni le parent ni le libellé ne disent qui se tient debout",
+     "notation": "31A26232"
+    },
+    {
+     "source": "libelle",
+     "citation": "« on one leg » : un complément de lieu introduit par « on »"
+    }
+   ],
+   "motif": "X ajoute une figure de type lex:figure que ni le libellé ni le parent ne disent (5.1, 5.11 : un référent hérité vient du parent ou de la notation). Y écrit le complément prépositionnel par un rôle lieu ; R-3 l'écrit par une relation lex:on, de l'événement puisque la figure n'est pas dite.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/2b8695e9.json",
+ "regles_creees": []
+}

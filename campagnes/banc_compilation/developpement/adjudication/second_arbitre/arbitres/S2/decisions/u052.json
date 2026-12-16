@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "43C751",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u052.json",
+  "empreinte": "abeb3e8e5d99c99daf6475ad9d8feeacfb776ee3cdff6ef7b19856dae9bb024a"
+ },
+ "fiches": {
+  "X": "paquets/u052/fiche_X.json",
+  "Y": "paquets/u052/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "distincts e5 hors de l'aspect",
+   "valeur_Y": "distincts e5 hors de l'aspect",
+   "valeur_premiere": "aucun distincts : « mischief » est un événement (nom d'action), les enfants en sont l'agent (R-30), le tout dans l'aspect",
+   "decision": "aucun élément distincts entre « mischief » et les enfants",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« children's mischief » : « mischief » est un nom d'action, non une figure"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : il contredit le 5.8, qui n'écrit distincts qu'entre deux référents présentés comme deux figures ; « mischief » n'en est pas une (5.6 : un nom d'action est un événement, et le 7.1 exclut toute contrainte sur un événement). Les éléments de l'aspect ne valent que là (5.12) : un distincts conjoint hors de l'aspect les exige figurés.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u052.json",
+ "regles_creees": []
+}

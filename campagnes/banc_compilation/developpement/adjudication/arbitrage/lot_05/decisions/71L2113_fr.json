@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71L2113",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/c15a11e9.json",
+    "empreinte": "801c601632ed8d9d8811be10535a6dc49caed0dbe60dd1b8ba11eab36c572b86"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/c15a11e9/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/c15a11e9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "le roi Ozias tient une grande armée sur pied de guerre",
+      "valeur_Y": "le roi Ozias tient une grande armée",
+      "valeur_premiere": "le roi Ozias tient une grande armée",
+      "decision": "étendue de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les participants figurés sont Ozias et l'armée ; « sur pied de guerre » n'en est pas un"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue du D2 du premier participant nommé au dernier, verbe compris : elle s'arrête à « armée ». Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« sur pied de guerre » : propriété lex:sur_pied_de_guerre de l'armée",
+      "valeur_Y": "relation lex:sur de l'armée vers un référent concept lex:pied_de_guerre",
+      "valeur_premiere": "locution verbale lex:tenir_sur_pied_de_guerre",
+      "decision": "écriture de X (propriété de l'armée)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« has a large army ready for battle » : un prédicat adjectival de l'armée"
+        }
+      ],
+      "motif": "Même lecture (l'armée est prête au combat). L'autre langue en fait un attribut de l'armée ; l'écriture de X est la plus simple et dans le fragment (4.2). Celle de Y ajoute un référent « pied de guerre », dont la sorte concept n'a pas de marque (R-25 donnerait individu) : je ne la retiens pas.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première gardait une locution verbale (« tenir … sur pied de guerre ») ; l'autre langue, « ready for battle », en fait un attribut de l'armée : je retiens la propriété de X."
+  },
+  "fiche_adjugee": "adjugees/c15a11e9.json",
+  "regles_creees": []
+}

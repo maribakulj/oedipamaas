@@ -1,0 +1,280 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f4872298",
+  "notation": "11I62(GOG & MAGOG)5",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Gog and Magog (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11I62(GOG & MAGOG)5 : un nom entre parenthèses suivi du suffixe 5"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - other activities, relationships, etc. of male persons from the Old Testament » : le générique tient la place des noms (4.9)",
+     "notation": "11I62(GOG & MAGOG)7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Gog and Magog",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres d'individus distincts, sans prédicat qui les lie"
+    },
+    {
+     "source": "parent",
+     "citation": "« Gog and Magog (not in biblical context) »",
+     "notation": "11I62(GOG & MAGOG)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« Gog and Magog (not in biblical context) » : la marque est répétée du parent",
+     "notation": "11I62(GOG & MAGOG)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "legendary/historical",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« légendaires/historiques » : les deux termes gardés"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« history », « legend » : des mots dérivés, qui ne comptent pas (3.2) ; « / » n'est pas « or » (R-11)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de Gog et Magog, personnages masculins de l'Ancien Testament, hors du contexte biblique, sous l'aspect des adjonctions légendaires ou historiques à leur vie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GOG",
+      "marque": "non_distinctif",
+      "mots": "Gog"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MAGOG",
+      "marque": "non_distinctif",
+      "mots": "Magog"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "non_distinctif",
+      "mots": "and"
+     },
+     {
+      "id": "e4",
+      "nature": "exclusion",
+      "portee": [],
+      "description": "not in biblical context",
+      "marque": "non_distinctif",
+      "mots": "not in biblical context"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "persons"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "marque": "difference",
+      "mots": "male"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "persons"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:male",
+      "marque": "difference",
+      "mots": "male"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "concept",
+      "nom": "OLD TESTAMENT",
+      "marque": "non_distinctif",
+      "mots": "Old Testament"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:from",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:addition",
+      "marque": "difference",
+      "mots": "addition"
+     },
+     {
+      "id": "e13",
+      "nature": "propriete",
+      "porte_sur": "e12",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      },
+      "marque": "difference",
+      "mots": "legendary/historical"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:life_story",
+      "marque": "difference",
+      "mots": "life-story"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "de": "e12",
+      "relation": "lex:to",
+      "vers": "e14",
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e16",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e12",
+       "e13",
+       "e14",
+       "e15"
+      ],
+      "marque": "difference",
+      "mots": "addition"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e16"
+      ],
+      "limite": "L1",
+      "description": "Gog et Magog traités sous l'aspect des adjonctions à leur vie"
+     },
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4",
+      "description": "« (not in biblical context) »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Clé de notation « GOG & MAGOG » refusée par le motif (E-3) : R-2, chaque figure reçoit sa part (GOG ; MAGOG). Gabarit du 4.9 : un theme de sujets les deux figures (L1) ; le générique pluriel « male persons from the Old Testament » reprend X : des types sur chacune, sans D4. « / » : D1, énumération. Les noms, leur distinction et l'exclusion viennent du parent ; l'Ancien Testament (concept, F5) est dans toutes les sœurs."
+}

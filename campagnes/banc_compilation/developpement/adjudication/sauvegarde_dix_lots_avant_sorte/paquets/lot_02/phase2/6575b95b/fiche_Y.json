@@ -1,0 +1,257 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6575b95b",
+  "notation": "73F25214",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Andrew chases seven dog-shaped demons away",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « chases away » avec deux figures : Andrew et les démons"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "seven dog-shaped demons",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« seven » devant « demons »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« sept démons, qui avaient pris la forme de chiens » : le même numéral"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Andrew chasse de Nicea sept démons en forme de chiens, au nombre figuré de sept",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:chase_away",
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:demon",
+      "marque": "difference",
+      "mots": "demons"
+     },
+     {
+      "id": "e4",
+      "nature": "nombre",
+      "porte_sur": "e3",
+      "valeur": 7,
+      "marque": "difference",
+      "mots": "seven"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:dog_shaped",
+      "marque": "difference",
+      "mots": "dog-shaped"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Andrew chases"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "chases seven dog-shaped demons"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NICEA",
+      "marque": "difference",
+      "mots": "Nicea"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:from",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "chases"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANDREW']), evenement(v(e2), chase_away), type(v(e3), demon), nombre(v(e3), 7), propriete(v(e3), dog_shaped), role(v(e2), agent, v(e1)), role(v(e2), patient, v(e3)), nom(v(e8), ['NICEA']), relation(v(e3), from, v(e8)), distincts(v(e1), v(e3))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "Andrew chasse de Nicea des démons en forme de chiens ; « seven » est le nombre du récit, sans être exigé de l'image",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:chase_away",
+      "marque": "difference",
+      "mots": "chases"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:demon",
+      "marque": "difference",
+      "mots": "demons"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:dog_shaped",
+      "marque": "difference",
+      "mots": "dog-shaped"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Andrew chases"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "chases seven dog-shaped demons"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NICEA",
+      "marque": "difference",
+      "mots": "Nicea"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:from",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "chases"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ANDREW']), evenement(v(e2), chase_away), type(v(e3), demon), propriete(v(e3), dog_shaped), role(v(e2), agent, v(e1)), role(v(e2), patient, v(e3)), nom(v(e7), ['NICEA']), relation(v(e3), from, v(e7)), distincts(v(e1), v(e3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Comme « the Benjamites kill twenty-two thousand Israelites » (4.6), aucune source ne dit si l'image doit montrer sept démons : l'enfant et les mots-clés ne tranchent pas. « from Nicea » est rattaché aux démons (origine du déplacement) ; un autre rattachement est possible."
+}

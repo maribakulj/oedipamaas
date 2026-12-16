@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12S72",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u002.json",
+    "empreinte": "7c295e4c3fe29da7c1617f953e26be4fdf327d9d2e3886f166497deab852e6ed"
+  },
+  "fiches": {
+    "X": "paquets/u002/fiche_X.json",
+    "Y": "paquets/u002/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e5",
+      "valeur_X": "theme : difference",
+      "valeur_Y": "theme : non_distinctif (« le ~ vient du parent »)",
+      "valeur_premiere": "theme : non_distinctif",
+      "decision": "theme : difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "notation": "12S7",
+          "citation": "« ritual objects and ritual means ~ Australian and Polynesian/Melanesian religions »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "12S71",
+          "citation": "« mask, mask-costume ~ Australian and Polynesian/Melanesian ritual objects »"
+        }
+      ],
+      "motif": "4.3 et § 6 : un « ~ Y » est non_distinctif s'il est porté par le parent ou par toutes les sœurs. Le « ~ Australian and Polynesian/Melanesian ritual means » de l'unité (en) n'est ni dans le parent (« ~ … religions ») ni dans la sœur unique (« ~ … ritual objects ») ; le sujet du theme, body-painting, est la différence. Les libellés français identiques n'entrent pas (Φ dans la langue de l'unité).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "marquage:e5 : ma lecture première marquait le theme non_distinctif ; le « ~ Y » de l'unité (en) n'est porté ni par le parent ni par la sœur."
+  },
+  "fiche_adjugee": "adjugees/u002.json",
+  "regles_creees": []
+}

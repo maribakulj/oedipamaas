@@ -1,0 +1,168 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fa319a15",
+  "notation": "11H(ANSELM)2",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - early life of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ANSELM)2 : un nom entre parenthèses suivi du suffixe 2"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - martyrdom, suffering, misfortune, death of male saint » : le gabarit, où « male saint » tient la place du nom",
+     "notation": "11H(ANSELM)6"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - apotheosis, glory, triumph of male saint » : de même",
+     "notation": "11H(ANSELM)7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la jeunesse (les premières années) de saint Anselme, moine bénédictin, archevêque de Canterbury",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANSELM",
+      "marque": "non_distinctif",
+      "mots": "Anselm"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:monk",
+      "marque": "non_distinctif",
+      "mots": "monk"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:benedictine",
+      "marque": "non_distinctif",
+      "mots": "Benedictine"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:archbishop",
+      "marque": "non_distinctif",
+      "mots": "archbishop"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CANTERBURY",
+      "marque": "non_distinctif",
+      "mots": "Canterbury"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "marque": "non_distinctif",
+      "mots": "male saint"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:early_life",
+      "marque": "difference",
+      "mots": "early life"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "early life of male saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "book, pen, ship",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "« early life » : un mot de rubrique, l'image traite de la jeunesse du saint"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un événement de la jeunesse dont Anselme serait le patient (nom d'état)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« infancy », « youth » : une période de la vie, non une action subie"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« jeunesse du saint » : une période, mot de rubrique de la vie (R-34)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 (nom répété). Les attributs possibles sont facultatifs (4.9). « early life » : aspect formé sur « life », un mot de rubrique : theme, sujet Anselme, aspect concept (R-34), L1 ; un type composé, l'autre langue le disant d'un mot (« jeunesse », 5.2). « of male saint » : le générique qui reprend X, pas de D4, un type sur Anselme (4.9). « archbishop of Canterbury » : un lieu, relation lex:of (3.7)."
+}

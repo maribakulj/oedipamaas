@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3e88ceea",
+  "notation": "71I232",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Salomon ordonne d'abattre Joab",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "Salomon et Joab sont deux figures liées par « ordonne d'abattre »"
+    },
+    {
+     "source": "parent",
+     "notation": "71I23",
+     "citation": "« Salomon et Joab : la mort de Joab » : Joab est une figure de la scène"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Salomon ordonne qu'on abatte Joab",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Salomon",
+      "sorte": "individu",
+      "nom": "SALOMON"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Joab",
+      "sorte": "individu",
+      "nom": "JOAB"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "ordonne",
+      "predicat": "lex:ordonner"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "abattre",
+      "predicat": "lex:abattre"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Salomon ordonne",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "ordonne d'abattre",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "abattre Joab",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "Salomon ordonne d'abattre Joab",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SALOMON']), nom(v(x2), ['JOAB']), evenement(v(ev3), ordonner), evenement(v(ev4), abattre), role(v(ev3), agent, v(x1)), role(v(ev3), theme, v(ev4)), role(v(ev4), patient, v(x2)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le discours rapporté : le contenu « abattre Joab » est un concept non figuré, Joab absent de Φ",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "notation": "71I23",
+     "citation": "« Salomon et Joab : la mort de Joab » : Joab est une figure de la scène, non un simple contenu de parole"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« ordonne d'abattre » ressemble au discours rapporté (5.6, « dit de prendre garde »), qui laisserait Joab hors de Φ ; le parent « Salomon et Joab » montre que Joab est figuré : lecture écartée. L'événement « abattre » est écrit avec Joab patient et comme `theme` de l'ordre : choix que le guide ne règle pas."
+}

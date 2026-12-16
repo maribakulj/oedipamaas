@@ -1,0 +1,90 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "2ce8dd4d", "notation": "11H(GERVASE & PROTASE)36", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["subdivision"],
+      "etendue": "personal devotion of St. Gervase & Protase - penitence of male saint",
+      "precisions": {"subdivision": ["nom_repete"]},
+      "indices": [
+        {"source": "libelle", "citation": "la notation 11H(GERVASE & PROTASE)36 : un nom entre parenthèses suivi du suffixe 36"},
+        {"source": "parent", "notation": "11H(GERVASE & PROTASE)3", "citation": "« personal devotion of St. Gervase & Protase »"},
+        {"source": "soeurs", "notation": "11H(GERVASE & PROTASE)35", "citation": "« … - temptation of male saint » : le gabarit où « male saint » tient la place du nom"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["coordination_entites"],
+      "etendue": "St. Gervase & Protase",
+      "precisions": {"coordination_entites": ["copresence"]},
+      "indices": [
+        {"source": "libelle", "citation": "deux noms propres d'individus coordonnés par « & »"},
+        {"source": "soeurs", "notation": "11H(GERVASE & PROTASE)32", "citation": "« baptism of St. Gervase and St. Protase » : deux saints"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": ["relation_personnages"],
+      "etendue": "devotion of St. Gervase & Protase",
+      "indices": [
+        {"source": "libelle", "citation": "un nom d'action (« devotion ») dont le complément en « of » coordonne deux figures (D2)"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": ["ellipse"],
+      "etendue": "Protase",
+      "precisions": {"ellipse": ["tete_seule"]},
+      "restitution": "personal devotion of St. Gervase & St. Protase - penitence of male saint",
+      "indices": [
+        {"source": "autre_langue", "citation": "« de St Gervais et de St Protais » : le titre vaut pour les deux"},
+        {"source": "soeurs", "notation": "11H(GERVASE & PROTASE)32", "citation": "« St. Gervase and St. Protase »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la dévotion personnelle de saint Gervais et de saint Protais : la pénitence de chacun des deux saints",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "GERVASE", "marque": "non_distinctif", "mots": "Gervase"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "PROTASE", "marque": "non_distinctif", "mots": "Protase"},
+          {"id": "e3", "nature": "type", "porte_sur": "e1", "type": "lex:saint", "marque": "non_distinctif", "mots": "St."},
+          {"id": "e4", "nature": "type", "porte_sur": "e2", "type": "lex:saint", "marque": "non_distinctif", "mots": "St."},
+          {"id": "e5", "nature": "distincts", "entre": ["e1", "e2"], "marque": "non_distinctif", "mots": "&"},
+          {"id": "e6", "nature": "evenement", "predicat": "lex:devotion", "marque": "non_distinctif", "mots": "devotion"},
+          {"id": "e7", "nature": "propriete", "porte_sur": "e6", "propriete": "lex:personal", "marque": "non_distinctif", "mots": "personal"},
+          {"id": "e8", "nature": "role", "evenement": "e6", "role": "agent", "participant": "e1", "marque": "non_distinctif", "mots": "devotion of St. Gervase"},
+          {"id": "e9", "nature": "evenement", "predicat": "lex:devotion", "marque": "non_distinctif", "mots": "devotion"},
+          {"id": "e10", "nature": "propriete", "porte_sur": "e9", "propriete": "lex:personal", "marque": "non_distinctif", "mots": "personal"},
+          {"id": "e11", "nature": "role", "evenement": "e9", "role": "agent", "participant": "e2", "marque": "non_distinctif", "mots": "Protase"},
+          {"id": "e12", "nature": "propriete", "porte_sur": "e1", "propriete": "lex:male", "marque": "difference", "mots": "male"},
+          {"id": "e13", "nature": "propriete", "porte_sur": "e2", "propriete": "lex:male", "marque": "difference", "mots": "male"},
+          {"id": "e14", "nature": "evenement", "predicat": "lex:penitence", "marque": "difference", "mots": "penitence"},
+          {"id": "e15", "nature": "role", "evenement": "e14", "role": "agent", "participant": "e1", "marque": "difference", "mots": "penitence of male saint"},
+          {"id": "e16", "nature": "evenement", "predicat": "lex:penitence", "marque": "difference", "mots": "penitence"},
+          {"id": "e17", "nature": "role", "evenement": "e16", "role": "agent", "participant": "e2", "marque": "difference", "mots": "penitence of male saint"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(g), ['GERVASE']), nom(v(p), ['PROTASE']), type(v(g), saint), type(v(p), saint), distincts(v(g), v(p)), evenement(v(d), devotion), propriete(v(d), personal), role(v(d), agent, v(g)), evenement(v(f), devotion), propriete(v(f), personal), role(v(f), agent, v(p)), propriete(v(g), male), propriete(v(p), male), evenement(v(e), penitence), role(v(e), agent, v(g)), evenement(v(h), penitence), role(v(h), agent, v(p))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D8 ; D1 « & » (coprésence) ; D2 (nom d'action, deux figures) ; D13 sur « Protase » (St. vaut pour les deux : l'autre langue). Clés : une part de la clé de notation par figure (R-2). Un nom d'action à complément coordonné : un événement par figure, non distincts (R-5, étendu au singulier). Le générique « male saint » reprend les deux figures de la notation (4.9) : je l'applique à chacune ; le guide ne dit pas comment traiter une notation qui nomme deux personnes (E-3). Le parent est répété : non distinctif."
+}

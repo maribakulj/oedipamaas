@@ -1,0 +1,11 @@
+{
+  "id": "fbde9acf",
+  "notation": "11H(DIDACUS)3",
+  "langue": "fr",
+  "annotateur": "G",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/G/fiches.json"
+}

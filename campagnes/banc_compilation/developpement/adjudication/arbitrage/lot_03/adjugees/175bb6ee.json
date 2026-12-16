@@ -1,0 +1,179 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "175bb6ee",
+  "notation": "71H1531",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Saül jette contre lui",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« jette contre lui » : Saül et David (« lui »), deux figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H153",
+   "mots": "(1 Samuel 18:11)",
+   "description": "le parent renvoie à 1 Samuel 18:11 ; le renvoi n'est pas repris par le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "David, qui joue de la harpe, évite la lance que Saül lance contre lui",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "DAVID",
+      "mots": "David",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:jouer",
+      "mots": "jouant",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "David, jouant",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:harpe",
+      "mots": "harpe",
+      "id": "e4"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "instrument",
+      "participant": "e4",
+      "mots": "de la harpe",
+      "id": "e5"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:éviter",
+      "mots": "évite",
+      "id": "e6"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "David",
+      "id": "e7"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:lance",
+      "mots": "lance",
+      "id": "e8"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "évite la lance",
+      "id": "e9"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "SAUL",
+      "mots": "Saül",
+      "id": "e10"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:jeter",
+      "mots": "jette",
+      "id": "e11"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e11",
+      "role": "agent",
+      "participant": "e10",
+      "mots": "Saül jette",
+      "id": "e12"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e8",
+      "mots": "la lance que Saül jette",
+      "id": "e13"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "contre lui"
+     },
+     {
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "mots": "contre lui",
+      "id": "e15"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['DAVID']), evenement(v(e2), jouer), role(v(e2), agent, v(e1)), type(v(e4), harpe), role(v(e2), instrument, v(e4)), evenement(v(e6), 'éviter'), role(v(e6), agent, v(e1)), type(v(e8), lance), role(v(e6), patient, v(e8)), nom(v(e10), ['SAUL']), evenement(v(e11), jeter), role(v(e11), agent, v(e10)), role(v(e11), patient, v(e8)), role(v(e11), patient, v(e1)), distincts(v(e1), v(e10))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Adjugée : la fiche Y, David patient de « jette contre lui » (R-14). Harpe en instrument : accord de X et Y, non rouvert (R-7 née après l'accord, O-10)."
+}

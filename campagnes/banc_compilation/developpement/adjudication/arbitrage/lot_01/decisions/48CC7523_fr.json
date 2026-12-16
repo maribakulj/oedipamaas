@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48CC7523",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/25082dfd.json",
+  "empreinte": "b133cd4676141a1265aea8a2c513e76ad560f393f340739d91ced7fe3cd1cc65"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/25082dfd/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/25082dfd/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e5 : rôle theme de l'instrument ; e8 : un seul type lex:plein_air",
+   "valeur_Y": "e6 : rôle patient de l'instrument ; e8, e9 : lex:air et la propriété lex:plein",
+   "valeur_premiere": "comme Y (patient ; lex:air et lex:plein)",
+   "decision": "rôle patient ; « plein air » décomposé (Y)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« jouant un instrument » : l'instrument est l'objet direct du verbe transitif"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« out of doors » : l'autre langue ne dit pas « plein air » d'un seul mot"
+    }
+   ],
+   "motif": "L'objet direct d'un verbe transitif tient le rôle patient (R-7, par le 5.6). « plein air » : aucune source ne le donne d'un seul mot (ni l'autre langue, ni des mots-clés) : il se décompose (5.2).",
+   "regles": [
+    "R-7"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e6 (« clavier(s) ») : individu",
+   "valeur_Y": "sorte de e4 (« clavier(s) ») : entite",
+   "valeur_premiere": "sorte de e6 : individu",
+   "decision": "sorte du référent « clavier(s) » : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent ici que par la sorte, qui ne passe pas dans q_ref. Un nom à pluriel facultatif « (s) » prend la sorte de son singulier : individu (R-8).",
+   "regles": [
+    "R-8"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/25082dfd.json",
+ "regles_creees": [
+  "R-7",
+  "R-8"
+ ]
+}

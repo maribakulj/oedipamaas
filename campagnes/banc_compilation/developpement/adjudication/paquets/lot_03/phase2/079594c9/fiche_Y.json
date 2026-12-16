@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "079594c9",
+  "notation": "48CC73512",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "clarinet, bassoon, oboe, shawm",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "quatre noms communs nus coordonnés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« clarinette, basson, hautbois, chalumeau » : quatre termes aussi"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« clarinet, bassoon, oboe, shawm » : le même groupe de termes",
+     "notation": "48C73512"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une clarinette, un basson, un hautbois ou un chalumeau, en plein air",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:clarinet",
+        "lex:bassoon",
+        "lex:oboe",
+        "lex:shawm"
+       ]
+      },
+      "mots": "clarinet, bassoon, oboe, shawm",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:door",
+      "mots": "doors",
+      "id": "e2"
+     },
+     {
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:out_of",
+      "vers": "e2",
+      "mots": "out of",
+      "id": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(e1), clarinet), type(v(e1), bassoon), type(v(e1), oboe), type(v(e1), shawm)]), type(v(e2), door), relation(v(e1), out_of, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Lettres doublées : pas de construction pour « - CC - » (4.10). Deux parents : 48C73512 (les instruments) et 48CC7351 (« out of doors ») : tout non distinctif. « out of doors » : cadre de lieu sans verbe, relation lex:out_of vers un référent de lieu (5.6) ; le mot « doors » comme lieu est une écriture littérale."
+}

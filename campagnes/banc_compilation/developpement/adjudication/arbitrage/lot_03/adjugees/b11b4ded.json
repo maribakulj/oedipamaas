@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b11b4ded",
+  "notation": "94I32",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Télémaque en conflit avec les prétendants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « conflit » avec deux figures : Télémaque et les prétendants, introduits par « avec » régi par le nom"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Telemachus in strife with the suitors »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« en conflit » : locution, non un D5 (« en » + nom sans rôle ni apparence)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94I3",
+   "mots": "(Homère, Odyssée I-IV)",
+   "description": "le récit de l'Odyssée, chants I à IV, dont la scène est tirée"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Télémaque en conflit avec les prétendants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "TELEMAQUE",
+      "mots": "Télémaque"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:conflit",
+      "mots": "conflit"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Télémaque en conflit"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:prétendant",
+      "mots": "prétendants"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "co_agent",
+      "participant": "e4",
+      "mots": "avec les prétendants"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['TELEMAQUE']), evenement(v(e2), conflit), role(v(e2), agent, v(e1)), type(v(e4), 'prétendant'), role(v(e2), agent, v(e4)), distincts(v(e1), v(e4))])",
+    "ajout": "le participant introduit par « with » est écrit agent du même événement, et non seulement co-agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "co_agent : le langage n'a que agent"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y. La distinction de Télémaque et des prétendants vient du parent 94I3 (§ 6)."
+}

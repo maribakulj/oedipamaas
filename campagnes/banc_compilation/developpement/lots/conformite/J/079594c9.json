@@ -1,0 +1,29 @@
+{
+  "id": "079594c9",
+  "notation": "48CC73512",
+  "langue": "en",
+  "annotateur": "J",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "clarinet, bassoon, oboe, shawm",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 4 termes (lex:clarinet, lex:bassoon, lex:oboe, lex:shawm) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:clarinet",
+          "lex:bassoon",
+          "lex:oboe",
+          "lex:shawm"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 4 termes (lex:clarinet, lex:bassoon, lex:oboe, lex:shawm) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/J/fiches.json"
+}

@@ -1,0 +1,158 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4ecb98d8",
+  "notation": "71Z21",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "battle of the Maccabees against Bacchides",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« battle … against » : un nom d'action et deux participants figurés, les Maccabées et Bacchides"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« combat des Maccabées contre les Bacchidès »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« of the Maccabees » suit un nom d'action : pas de D4"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(1 Maccabees 9:5-21)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et des numéros entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Maccabees-1 09 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z2",
+   "mots": "first book of the Maccabees (part II)",
+   "description": "le premier livre des Maccabées, seconde partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une bataille entre les Maccabées et Bacchides",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "nom": "MACCABEES",
+      "mots": "the Maccabees"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "BACCHIDES",
+      "mots": "Bacchides"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:battle",
+      "mots": "battle"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "battle of the Maccabees"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "mots": "against Bacchides"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "against"
+     },
+     {
+      "id": "e7",
+      "nature": "autre",
+      "marque": "difference",
+      "description": "réciprocité : chacun combat l'autre",
+      "porte_sur": [
+       "e3",
+       "e1",
+       "e2"
+      ],
+      "mots": "against"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['MACCABEES']), nom(v(e2), ['BACCHIDES']), evenement(v(e3), battle), role(v(e3), agent, v(e1)), role(v(e3), agent, v(e2)), distincts(v(e1), v(e2))])",
+    "ajout": "Bacchides est agent du même événement, non seulement l'adversaire",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité de l'affrontement"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« the Maccabees » : nom de groupe (majuscule dans les deux langues, 5.3) ; « Bacchides » un individu (le français « les Bacchidès » est pluriel : je garde le singulier de l'anglais). « against » : réciprocité, les deux agents (3.5). Les Maccabées non distinctifs : le parent les nomme."
+}

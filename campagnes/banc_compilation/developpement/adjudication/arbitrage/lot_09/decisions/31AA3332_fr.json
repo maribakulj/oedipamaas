@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31AA3332",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/26c7a46d.json",
+  "empreinte": "2808bfca0b7cd55ec93464a87b40c9172b31159cb4fee5437a72d214ab854873"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/26c7a46d/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/26c7a46d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "la figure féminine est un référent séparé, sans lien avec les porteurs",
+   "valeur_Y": "la figure féminine est le même référent que les porteurs (type et propriété sur e1)",
+   "valeur_premiere": "un seul référent",
+   "decision": "un seul référent : les porteurs d'odeurs sont figurés en femme",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« notions olfactives - AA - figure féminine » : la qualification porte sur la notion elle-même",
+     "notation": "31AA333"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sources d'odeurs - AA - figure féminine » : le même gabarit",
+     "notation": "31AA3331"
+    }
+   ],
+   "motif": "4.10 : Φ conjoint la base et la qualification, rattachée au référent que fixe le parent qualifié ; le parent fait de la notion olfactive la figure féminine. Un référent séparé sans lien est exclu par cette source (même critère qu'en 31AA4512).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/26c7a46d.json",
+ "regles_creees": []
+}

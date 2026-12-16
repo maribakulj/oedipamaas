@@ -1,0 +1,155 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2d21dadf",
+  "notation": "11H(HIPPOLYTUS)84",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the soldier, martyr and gaoler Hippolytus; possible attributes: hackle, key, rope - beatification, canonization of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(HIPPOLYTUS)84 : nom entre parenthèses puis suffixe 84"
+    },
+    {
+     "source": "parent",
+     "citation": "le même début de libellé",
+     "notation": "11H(HIPPOLYTUS)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "the soldier, martyr and gaoler",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois qualités d'une même figure, Hippolytus"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé : « Hippolytus » n'est pas listé; qualités séparées dans la parent"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "beatification, canonization",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« beatification », « blessing », « canonization » : les deux termes sont mots-clés (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« béatification, canonisation »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(HIPPOLYTUS)8",
+   "mots": "post-mortem occurrences ~ male saint",
+   "description": "la rubrique des événements posthumes du saint"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hippolyte, soldat, martyr et geôlier : béatification ou canonisation du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HIPPOLYTUS",
+      "mots": "Hippolytus"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:soldier",
+        "lex:martyr",
+        "lex:gaoler"
+       ]
+      },
+      "mots": "soldier, martyr and gaoler"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": {
+       "union": [
+        "lex:beatification",
+        "lex:canonization"
+       ]
+      },
+      "mots": "beatification, canonization"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "beatification, canonization of male saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: hackle, key, rope",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['HIPPOLYTUS']), type(v(x),soldier), type(v(x),martyr), type(v(x),gaoler), type(v(x),male_saint), ou([evenement(v(e),beatification), evenement(v(e),canonization)]), role(v(e),patient,v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« male saint » est le générique du gabarit : même référent qu'Hippolytus, sans D4; un seul type car l'autre langue dit « saint » en un mot (5.2). Le nom d'action « beatification, canonization » avec X en patient (5.6). Le parent répète le début du libellé : non distinctif."
+}

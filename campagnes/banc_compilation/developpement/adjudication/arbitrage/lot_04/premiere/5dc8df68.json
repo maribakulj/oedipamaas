@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5dc8df68",
+    "notation": "73F2632",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Philip meets the Eunuch",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« meets » : un verbe dont Philippe et l'eunuque sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F263",
+      "mots": "Ethiopian",
+      "description": "l'eunuque éthiopien, que le libellé ne qualifie pas ainsi"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Philippe rencontre l'eunuque, qui voyage dans un char",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHILIP",
+            "marque": "non_distinctif",
+            "mots": "Philip"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:meet",
+            "marque": "difference",
+            "mots": "meets"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Philip meets"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:eunuch",
+            "marque": "non_distinctif",
+            "mots": "Eunuch"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "meets the Eunuch"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "meets"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:travel",
+            "marque": "difference",
+            "mots": "travelling"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "who is travelling"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:chariot",
+            "marque": "difference",
+            "mots": "chariot"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:in",
+            "vers": "e9",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(p), ['PHILIP']), evenement(v(m), meet), role(v(m), agent, v(p)), type(v(e), eunuch), role(v(m), patient, v(e)), distincts(v(p), v(e)), evenement(v(t), travel), role(v(t), agent, v(e)), type(v(c), chariot), relation(v(e), in, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2 (« meets »). La relative n'a qu'une figure : pas de D2 ; « in a chariot » est une relation de la figure (R-3). « Eunuch » : un nom commun à majuscule, que le français écrit en minuscule : type (5.3). L'objet de « meets » est patient (R-7). Philippe est dans toutes les sœurs, l'eunuque dans le parent : non distinctifs. L'éthiopien du parent n'est pas repris : contexte."
+}

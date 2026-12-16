@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4ecb98d8",
+  "notation": "71Z21",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "battle of the Maccabees against Bacchides",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action à deux participants figures : les Maccabées, Bacchidès"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(1 Maccabees 9:5-21)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une référence entre parenthèses après l'intitulé : un renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z2",
+   "mots": "first book of the Maccabees (part II)",
+   "description": "le livre biblique dont la scène relève"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le combat des Maccabées contre Bacchidès",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:battle",
+      "marque": "difference",
+      "mots": "battle"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "MACCABEES",
+      "marque": "difference",
+      "mots": "Maccabees"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "of the Maccabees"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BACCHIDES",
+      "marque": "difference",
+      "mots": "Bacchides"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "against"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "against"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), battle), nom(v(m), ['MACCABEES']), role(v(e), agent, v(m)), nom(v(b), ['BACCHIDES']), role(v(e), patient, v(b)), distincts(v(m), v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : nom d'action à deux figures ; « of the Maccabees » agent (5.6), l'adversaire « against » patient (R-14). Maccabées : groupe nommé (majuscule, sans article indéfini, dans les deux langues, 5.3). L'enfant 71Z212 (lamentation sur Judas) ne relève d'aucune lecture fidèle au libellé : il n'exclut rien (pratique de R-19 et E-8). Le parent nomme un livre ; les Maccabées ne sont pas dans toutes les sœurs : tout est différence."
+}

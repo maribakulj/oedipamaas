@@ -1,0 +1,183 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "52c090bd",
+    "notation": "95B(HERO & LEANDER)1",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(story of) Hero and Leander - early life, prime youth",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 95B(HERO & LEANDER)1 : nom entre parenthèses suivi du suffixe 1"
+        },
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander » : le libellé répète le nom",
+          "notation": "95B(HERO & LEANDER)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Hero and Leander",
+      "precisions": {
+        "coordination_entites": [
+          "designation_d_episode"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander » : le parent est une histoire",
+          "notation": "95B(HERO & LEANDER)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« love-affair of Hero and Leander » : même couple, histoire",
+          "notation": "95B(HERO & LEANDER)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "early life, prime youth",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« première période de la vie, petite enfance » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« child », « youth » : « youth » n'est qu'un mot du terme « prime youth » : ne compte pas (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'histoire de Héro et de Léandre, sous l'aspect de leur première vie ou de leur prime jeunesse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERO",
+            "marque": "non_distinctif",
+            "mots": "Hero"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "LEANDER",
+            "marque": "non_distinctif",
+            "mots": "Leander"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "and"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:early_life",
+                "lex:prime_youth"
+              ]
+            },
+            "marque": "difference",
+            "mots": "early life, prime youth"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "early life, prime youth"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "« au sujet de » : l'image traite du couple sous l'aspect de la jeunesse"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Héro ou Léandre (chaque terme suffit seul)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« (story of) Hero and Leander » : l'histoire du couple, non de l'un ou de l'autre",
+          "notation": "95B(HERO & LEANDER)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« love-affair of Hero and Leander » : le couple",
+          "notation": "95B(HERO & LEANDER)2"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "La clé de notation « HERO & LEANDER » est refusée par le motif cle_nom (& interdit) : j'écris HERO et LEANDER, un nom par référent. « early life, prime youth » : rubrique de vie (4.9), élément theme, choix non réglé par le guide (event ou theme)."
+}

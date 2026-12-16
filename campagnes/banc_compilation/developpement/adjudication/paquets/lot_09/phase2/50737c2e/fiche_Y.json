@@ -1,0 +1,203 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "50737c2e",
+  "notation": "73F2921",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the king's daughter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » avec une figure (le roi) et un nom de parenté : D4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F292",
+   "mots": "miracles of Thomas",
+   "description": "le cadre des miracles de Thomas, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le mariage de la fille du roi, qui a lieu à Andrapolis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "wedding",
+      "predicat": "lex:wedding"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "daughter",
+      "sorte": "individu",
+      "type": "lex:daughter"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "king",
+      "sorte": "individu",
+      "type": "lex:king"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "king's daughter",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "wedding of the king's daughter",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Andrapolis",
+      "sorte": "individu",
+      "nom": "ANDRAPOLIS"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "in Andrapolis",
+      "evenement": "e1",
+      "role": "lieu",
+      "participant": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), wedding), type(v(x1), daughter), type(v(x2), king), relation(v(x1), '''s', v(x2)), distincts(v(x1), v(x2)), role(v(e1), agent, v(x1)), nom(v(x3), ['ANDRAPOLIS']), role(v(e1), lieu, v(x3))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le mariage de la fille du roi, qui est à Andrapolis (le lieu est dit de la fille)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "wedding",
+      "predicat": "lex:wedding"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "daughter",
+      "sorte": "individu",
+      "type": "lex:daughter"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "king",
+      "sorte": "individu",
+      "type": "lex:king"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "king's daughter",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "wedding of the king's daughter",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Andrapolis",
+      "sorte": "individu",
+      "nom": "ANDRAPOLIS"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in Andrapolis",
+      "de": "e2",
+      "relation": "lex:in",
+      "vers": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), wedding), type(v(x1), daughter), type(v(x2), king), relation(v(x1), '''s', v(x2)), distincts(v(x1), v(x2)), role(v(e1), agent, v(x1)), nom(v(x3), ['ANDRAPOLIS']), relation(v(x1), in, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "« in Andrapolis » se rattache au mariage ou à la fille : aucune source n'exclut l'un (les enfants répètent le libellé ; les mots-clés ne distinguent pas). « story of » pris comme le préfixe de gabarit (4.9), sans parenthèses : doute. Rôle de la fille dans le mariage : agent, non réglé par le guide."
+}

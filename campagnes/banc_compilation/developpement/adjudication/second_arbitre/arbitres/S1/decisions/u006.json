@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71F21882",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u006.json",
+    "empreinte": "3e1adc0108a719073c526c24ea003f2eaf5c7894e37a176aa8f285d1c6dcb556"
+  },
+  "fiches": {
+    "X": "paquets/u006/fiche_X.json",
+    "Y": "paquets/u006/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "la meule tient le rôle instrument de strike",
+      "valeur_Y": "la meule tient le rôle instrument de strike",
+      "valeur_premiere": "la meule tient le rôle agent de strike (passif) ; Abimélek patient",
+      "decision": "la meule (« by a millstone ») est l'agent de strike ; Abimélek, sujet du passif, le patient ; la femme l'agent de throw",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Abimelech is struck on the head by a millstone thrown by a woman » : « by a millstone » est le complément d'agent du passif"
+        }
+      ],
+      "motif": "5.6, texte explicite : au passif, le complément d'agent est l'agent, le sujet le patient. Le guide ne donne pas le rôle instrument au complément d'agent ; l'accord le contredit : rouvert (O-9). Point de rôle, compté à part (O-15).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u006.json",
+  "regles_creees": []
+}

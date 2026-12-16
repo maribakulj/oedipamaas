@@ -1,0 +1,23 @@
+### 2cd3ddd5 — 94L3322 (fr)
+
+- **Libellé (fr)** : Hercule abat Ladon, le dragon qui gardait l'arbre des Hespérides
+- **Libellé (en)** : Hercules kills Ladon, the dragon which kept the tree of the Hesperides
+- **Parent(s)** :
+  - 94L332 — en : (11) the apples of the Hesperides carried off by Hercules ; fr : (11) les pommes des Hespérides sont enlevées par Hercule
+- **Sœurs** :
+  - 94L3321 — en : Hercules forces Nereus to tell him the way to the Hesperides, but Nereus tries to resist by assuming different shapes ; fr : Hercule force Nérée à lui indiquer le chemin menant aux Hespérides; Nérée tâche de lui résister en prenant des formes diverses
+  - 94L3323 — en : Hercules asks Atlas to fetch the apples of the Hesperides ; fr : Hercule demande à Atlas de chercher les pommes des Hespérides
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Ladon
+  - dragon
+  - guarding
+  - killing (animal)
+  - tree
+- **Mots-clés (fr)** :
+  - Ladon
+  - arbre
+  - dragon
+  - garder
+  - tuer (animal)
+- **Notes** : non disponibles dans la base

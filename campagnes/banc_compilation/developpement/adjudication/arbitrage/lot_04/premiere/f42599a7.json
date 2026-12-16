@@ -1,0 +1,143 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f42599a7",
+    "notation": "12A755",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "social services ~ personal duties in Jewish life",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ »"
+        },
+        {
+          "source": "parent",
+          "citation": "« personal duties ~ Jewish life »",
+          "notation": "12A75"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« going to the synagogue ~ personal duties in Jewish life » : le même aspect chez toutes les sœurs",
+          "notation": "12A751"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des services sociaux, traités sous l'aspect des devoirs personnels de la vie juive",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:service",
+            "marque": "difference",
+            "mots": "services"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:social",
+            "marque": "difference",
+            "mots": "social"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:duty",
+            "marque": "non_distinctif",
+            "mots": "duties"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:personal",
+            "marque": "non_distinctif",
+            "mots": "personal"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:life",
+            "marque": "non_distinctif",
+            "mots": "life"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:jewish",
+            "marque": "non_distinctif",
+            "mots": "Jewish"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e3",
+            "relation": "lex:in",
+            "vers": "e5",
+            "marque": "non_distinctif",
+            "mots": "in"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre les services sociaux et les devoirs de la vie juive"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D9 (aspect) : le « ~ » s'écrit par un élément theme (4.3), non représentable (règle fixe du 7.2). L'aspect est commun au parent et à toutes les sœurs : non distinctif. Les services sociaux distinguent. Les groupes de mots se décomposent (aucune source d'un seul mot, 5.2)."
+}

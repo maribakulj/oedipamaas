@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "98305b41",
+  "notation": "71L122",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abijah's war against Jeroboam of Israel",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« war » : nom d'action, avec deux figures, Abijah et Jeroboam"
+    },
+    {
+     "source": "enfants",
+     "citation": "« Abijah defeats Jeroboam … »",
+     "notation": "71L1222"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Abijah's war",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : génitif saxon, déclencheur D4 de la table (2.1), même après un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71L12",
+   "mots": "(1 Kings 15:1-8)",
+   "description": "le parent renvoie au passage de 1 Rois 15:1-8 ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la guerre d'Abiam contre Jéroboam d'Israël",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABIJAH",
+      "marque": "non_distinctif",
+      "mots": "Abijah"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:war",
+      "marque": "difference",
+      "mots": "war"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Abijah's war"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JEROBOAM",
+      "marque": "difference",
+      "mots": "Jeroboam"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "against Jeroboam"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "Abijah's war against Jeroboam"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ISRAEL",
+      "marque": "difference",
+      "mots": "Israel"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:of",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ABIJAH']), evenement(v(ev2), war), role(v(ev2), agent, v(x1)), relation(v(ev2), '\\'s', v(x1)), nom(v(x5), ['JEROBOAM']), role(v(ev2), patient, v(x5)), distincts(v(x1), v(x5)), nom(v(x8), ['ISRAEL']), relation(v(x5), of, v(x8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : « 's » est lexicalement un D4 (2.1), même après un nom d'action (la restriction du 3.7 ne vise que « of », « de ») : D4 relevé, relation « 's » plus rôle d'agent (D2). « against » : Jéroboam patient (réciprocité non dite). « of Israel » : lieu, relation. Abijah est dans le parent : non distinctif."
+}

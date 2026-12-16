@@ -1,0 +1,104 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fdea0909",
+    "notation": "71B23",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "story of Mahalaleel",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure, hors du préfixe de gabarit entre parenthèses : D4 relevé (R-19)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« story of Enos » : le même gabarit chez toutes les sœurs",
+          "notation": "71B21"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71B2",
+      "mots": "the descendants of Seth (Genesis 4:26, 5:9-32)",
+      "description": "la descendance de Seth, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image au sujet de Mahalaléel, sous l'aspect de son histoire",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MAHALALEEL",
+            "marque": "difference",
+            "mots": "Mahalaleel"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:story",
+            "marque": "non_distinctif",
+            "mots": "story"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "story"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « story » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "R-19 : « story of X » fait un D4, écrit comme le mot de rubrique du 4.9 : un theme de sujet la figure, d'aspect « story » et la relation lex:of. « story » est commun à toutes les sœurs : non distinctif ; le nom, la relation et le theme, pris avec leurs termes, distinguent."
+}

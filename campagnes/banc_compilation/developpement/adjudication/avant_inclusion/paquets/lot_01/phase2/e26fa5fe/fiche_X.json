@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e26fa5fe",
+  "notation": "11Q7441",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "offices nocturnes, vigiles ou matines",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre les deux derniers termes : alternative explicite (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« nocturnal office, vigils or matins » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q744",
+   "mots": "Heures canoniales",
+   "description": "les heures canoniales, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un office nocturne, des vigiles ou des matines",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:office_nocturne",
+        "lex:vigile",
+        "lex:matines"
+       ]
+      },
+      "mots": "offices nocturnes, vigiles ou matines"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), office_nocturne), type(v(x1), vigile), type(v(x1), matines)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un D1 par virgule et « ou » : alternative explicite (« ou »), même Φ que des synonymes. Φ : l'union des trois termes sur un référent ; « offices nocturnes » est un terme de plusieurs mots, un seul type dans une union (5.2). Le parent « Heures canoniales » n'est pas redit."
+}

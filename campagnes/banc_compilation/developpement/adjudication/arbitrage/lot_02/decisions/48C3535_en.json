@@ -1,0 +1,62 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48C3535",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/7b160a44.json",
+    "empreinte": "e7b4c4bc2e7c06f4b0ac9bc36f0f4fa9e3b8b465a85aa0f605c3d40729b0fdfc"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/7b160a44/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/7b160a44/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme d'aspect e2, e3 (« applied arts » entier)",
+      "valeur_Y": "theme d'aspect e2 seul : la propriété applied hors de l'aspect, conjointe au reste",
+      "valeur_premiere": "theme d'aspect e2, e3",
+      "decision": "Sous-point aspect : l'aspect du theme est « applied arts » entier (e2 et e3).",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "damascening, niello-ing ~ applied arts"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect les éléments de ce qui suit le « ~ » ; un élément hors de l'aspect est conjoint au reste (5.12). Y laisse la propriété applied hors de l'aspect : Φ change.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent de sorte processus, type union damascening/niello_ing",
+      "valeur_Y": "événement de prédicat union damascening/niello_ing",
+      "valeur_premiere": "événement de prédicat union (lemmes damascene/niello, R-16)",
+      "decision": "Sous-point écriture : les deux noms d'action s'écrivent par un événement de prédicat leur union (écriture de Y).",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "damascening, niello-ing"
+        }
+      ],
+      "motif": "Les deux fiches lisent les mêmes actions ; le 5.6 écrit un nom d'action par un événement de prédicat le nom, ce que fait Y. Les lemmes, communs aux deux fiches, sont gardés.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Les lemmes : la lecture première écrivait lex:damascene et lex:niello (R-16, gérondif à l'infinitif) ; X et Y s'accordent sur lex:damascening et lex:niello_ing, avant R-16 : accord non rouvert (O-10), listé."
+  },
+  "fiche_adjugee": "adjugees/7b160a44.json"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "2f8c4d84",
+  "notation": "95B(COMAETHO)7",
+  "langue": "fr",
+  "annotateur": "annotateur_N",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:aspect_spécifique, lex:aspect_allégorique, lex:protecteur_de) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:aspect_spécifique",
+          "lex:aspect_allégorique",
+          "lex:protecteur_de"
+        ],
+        "element": "e2"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 3 termes (lex:aspect_spécifique, lex:aspect_allégorique, lex:protecteur_de) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/N/fiches.json"
+}

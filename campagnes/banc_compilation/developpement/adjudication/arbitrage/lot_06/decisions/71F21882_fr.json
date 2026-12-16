@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71F21882",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/9e44861d.json",
+    "empreinte": "8b704cf8cdd522866cadd36b6c04458f4cf458a34682fd8311704af55c9e6985"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/9e44861d/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/9e44861d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "la meule : rôle instrument de fracasser",
+      "valeur_Y": "la meule : rôle agent de fracasser",
+      "valeur_premiere": "la meule : rôle agent de fracasser",
+      "decision": "la meule est l'agent de « fracassée »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fracassée par une meule » : un passif et son complément d'agent"
+        }
+      ],
+      "motif": "Le 5.6 est explicite : au passif, le complément d'agent est l'agent. Le caractère inanimé de la meule ne change pas le rôle.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre Abimélek et la femme seulement",
+      "valeur_Y": "distincts entre la tête et la meule, et entre la meule et la femme, non entre Abimélek et la femme",
+      "valeur_premiere": "distincts entre Abimélek et la femme seulement",
+      "decision": "distincts entre la tête et la meule, entre la meule et la femme, et entre Abimélek et la femme",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Abimélek a la tête fracassée par une meule lancée par une femme »"
+        }
+      ],
+      "motif": "Le 5.8 demande distincts entre l'agent et le patient d'un verbe non réfléchi (tête et meule ; meule et femme), et entre deux référents que le libellé présente comme deux figures (Abimélek et la femme qui lance la meule). Chaque fiche n'en écrit qu'une partie.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première n'écrivait pas distincts entre l'agent et le patient de « fracassée » et de « lancée », que le 5.8 demande (cf. 94L3322) ; elle orientait la relation lex:avoir de la tête vers Abimélek, alors que X et Y s'accordent sur l'autre sens (accord non rouvert)."
+  },
+  "fiche_adjugee": "adjugees/9e44861d.json",
+  "regles_creees": []
+}

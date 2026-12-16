@@ -1,0 +1,27 @@
+{
+  "id": "f28e52a5",
+  "notation": "11I62(JESUS SIRACH)5",
+  "langue": "fr",
+  "annotateur": "H",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "légendaires/historiques",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:légendaire, lex:historique) portée par e11, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:légendaire",
+          "lex:historique"
+        ],
+        "element": "e11"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes (lex:légendaire, lex:historique) portée par e11, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+}

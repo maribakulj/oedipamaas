@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41B123",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u107.json",
+    "empreinte": "19902afb342b429579be160cbca67aec94770456ba910309b35b40e4fe578c03"
+  },
+  "fiches": {
+    "X": "paquets/u107/fiche_X.json",
+    "Y": "paquets/u107/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« combustion » : référent (sorte processus)",
+      "valeur_Y": "« combustion » : référent (sorte individu)",
+      "valeur_premiere": "pas de référent : « combustion » est un événement (nom d'action, 5.6), agent de « liberate »",
+      "decision": "point de sorte : le référent « combustion », tel que les deux fiches l'écrivent, est de sorte individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« gases liberated by combustion » : un nom au singulier, sans marque de non-figuré"
+        }
+      ],
+      "motif": "Point de sorte (O-8). Un référent prend individu, entite, collection ou concept (5.13) ; processus est la sorte d'un événement en nr1 (5.6) ou d'un nom propre de rite (R-10, R-44). R-25 : singulier sans marque, individu. Dépendance nommée : écrire un nom d'action en référent plutôt qu'en événement (5.6) est le point ouvert R-25 contre 5.6 ; l'accord des fiches n'est pas rouvert ici.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « combustion » en événement (5.6), sans référent ; la décision garde l'écriture en référent des deux fiches (point ouvert R-25 contre 5.6, non tranché ici) et lui donne la sorte individu."
+  },
+  "fiche_adjugee": "adjugees/u107.json",
+  "regles_creees": []
+}

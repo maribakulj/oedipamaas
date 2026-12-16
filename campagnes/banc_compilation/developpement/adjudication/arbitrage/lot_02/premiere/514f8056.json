@@ -1,0 +1,49 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "514f8056", "notation": "73D82(REED)", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["deux_points_aspects"],
+      "etendue": "reed ~ instruments of the Passion",
+      "precisions": {"deux_points_aspects": ["aspect"]},
+      "indices": [
+        {"source": "parent", "notation": "73D82(...)", "citation": "« single instruments of the Passion (with NAME) » : « reed » remplit la place du nom"},
+        {"source": "soeurs", "notation": "73D82(LANCE)", "citation": "« lance ~ instruments of the Passion » : le même gabarit"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "73D82(...)", "mots": "single", "description": "un seul instrument de la Passion, condition que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un roseau, traité sous l'aspect des instruments de la Passion",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "type": "lex:reed", "marque": "difference", "mots": "reed"},
+          {"id": "e2", "nature": "referent", "sorte": "concept", "type": "lex:instrument", "marque": "non_distinctif", "mots": "instruments"},
+          {"id": "e3", "nature": "referent", "sorte": "concept", "type": "lex:passion", "marque": "non_distinctif", "mots": "Passion"},
+          {"id": "e4", "nature": "relation", "de": "e2", "relation": "lex:of", "vers": "e3", "marque": "non_distinctif", "mots": "of"},
+          {"id": "e5", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3", "e4"], "marque": "non_distinctif", "mots": "~"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e5"], "limite": "L1", "description": "le « ~ » : un lien « au sujet de » entre le roseau et les instruments de la Passion"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D9 aspect : un theme (4.3), L1, dont l'aspect (« instruments of the Passion ») n'est pas exigé comme figuré. « of the Passion » : of suivi d'une chose, non d'une figure, sans D4 (3.7). « Passion », nom commun à majuscule : un type (5.3). Le « ~ » et son aspect sont dans le parent et toutes les sœurs : non distinctifs ; le roseau distingue. Pas de D8 : pas de suffixe."
+}

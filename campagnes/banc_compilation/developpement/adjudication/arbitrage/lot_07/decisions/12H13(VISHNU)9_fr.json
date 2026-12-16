@@ -1,0 +1,94 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12H13(VISHNU)9",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/4c8ff123.json",
+    "empreinte": "18b11b4e4319fa3dcef9cbe96f5d7aa326985d3cdfd3056261dacfea24244b56"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/4c8ff123/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/4c8ff123/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c3.etendue",
+      "valeur_X": "« descendants, compagnons, suite »",
+      "valeur_Y": "« descendants, compagnons, suite, etc. »",
+      "valeur_premiere": "« descendants, compagnons, suite, etc. »",
+      "decision": "« descendants, compagnons, suite »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« descendants, compagnons, suite, etc. » : « etc. » n'est pas un groupe nominal, donc pas un terme (3.1)"
+        }
+      ],
+      "motif": "Point hors relevé : le relevé apparie les deux c3, d'étendues différentes. Adjudication § 4.2 bis : l'étendue du § 2.2 (du premier au dernier terme) est retenue ; « etc. » n'est pas un terme. R-F1 : X conforme, Y indéterminé sur cette étendue.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:de des termes vers Visnu, et distincts",
+      "valeur_Y": "theme : sujet Visnu, aspect les termes",
+      "valeur_premiere": "comme X (avec, de plus, « etc. » selon R-23)",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Visnu, protecteur et conservateur du monde - descendants, compagnons, suite, etc. de divinités non-chrétiennes » : des noms relationnels après le tiret d'une notation à nom"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« les amours d'une divinité non-chrétienne », « exploits majeurs … » : l'aspect se rattache à X par « de »",
+          "notation": "12H13(VISHNU)2"
+        }
+      ],
+      "motif": "R-24 : après le tiret d'une notation à nom, un nom relationnel qui n'est ni nom d'action ni mot de rubrique (« progéniture, compagnon(s), suite ») se lit avec X pour possesseur : relation lex:de vers X et distincts. Ce sont les mots mêmes de la règle ; le theme de Y fait de « descendants » un mot de rubrique, ce que le 4.9 ne liste pas. Ici le libellé a la préposition (« de divinités ») : les mots « de » de X sont gardés.",
+      "regles": [
+        "R-24"
+      ]
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable",
+      "valeur_premiere": "representable_seulement_plus_forte (à cause de « etc. », R-23)",
+      "decision": "representable_equivalente",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Visnu, protecteur et conservateur du monde - descendants, compagnons, suite, etc. de divinités non-chrétiennes » : des noms relationnels après le tiret d'une notation à nom"
+        }
+      ],
+      "motif": "Conséquence de l1.phi : sans theme, tout Φ de X s'écrit dans le langage (q_ref de X).",
+      "regles": [
+        "R-24"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait « etc. » en D13, avec disjonction et lecture plus forte (R-23) ; X et Y s'accordent à ne pas le faire, accord non rouvert (O-10) : la représentabilité adjugée est donc equivalente. Elle prenait aussi « etc. » dans l'étendue du D1."
+  },
+  "fiche_adjugee": "adjugees/4c8ff123.json",
+  "regles_creees": []
+}

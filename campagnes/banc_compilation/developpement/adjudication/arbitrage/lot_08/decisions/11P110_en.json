@@ -1,0 +1,58 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11P110",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/0e0d2552.json",
+    "empreinte": "b53849f8261954d1e8624f235d40d590212b14e618df12ed6a027bb7ee3cce6f"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/0e0d2552/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/0e0d2552/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« Church (or Religion) »",
+      "valeur_Y": "« the Church (or Religion) »",
+      "valeur_premiere": "« Church (or Religion) »",
+      "decision": "étendue du D1 : « the Church (or Religion) »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« triumph of the Church (or Religion) »"
+        }
+      ],
+      "motif": "2.2, D1 : chaque terme avec ses déterminants (« Joab and his army ») ; X omet « the ». Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "union lex:church | lex:religion sur un référent, mots « Church (or Religion) » (R-F1 conforme)",
+      "valeur_Y": "même Φ et mêmes mots ; avec l'étendue « the Church (or Religion) », R-F1 indéterminé",
+      "valeur_premiere": "même Φ, mots « Church (or Religion) »",
+      "decision": "Φ inchangé, R-F1 conforme : l'union porte les deux termes ; ses mots s'alignent sur l'étendue retenue",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Unité venue par O-4 (R-F1 indéterminé pour Y), point rouvert (O-14). L'union porte bien les deux termes : l'indétermination tient aux mots, non à Φ ; pas d'erreur.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première omettait « the » dans l'étendue du D1, contre le 2.2 (chaque terme avec ses déterminants)."
+  },
+  "fiche_adjugee": "adjugees/0e0d2552.json",
+  "regles_creees": []
+}

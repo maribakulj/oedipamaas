@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94P34",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/26d3ed19.json",
+    "empreinte": "2e86a48792f4293405a68e876958f95470e611d0918927729a4f21e335589b8c"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/26d3ed19/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/26d3ed19/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "pas de distincts entre Persée et la Gorgone",
+      "valeur_Y": "distincts(Persée, Gorgone)",
+      "valeur_premiere": "un seul type gorgon_s_head (pas de Gorgone)",
+      "decision": "distincts(Persée, Gorgone)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Perseus with the Gorgon's head » : Persée et la Gorgone, possesseur de la tête, sont deux êtres différents"
+        }
+      ],
+      "motif": "5.8 : distincts s'écrit entre deux référents que le libellé présente comme deux figures ; 3.3 : « rien n'est distinct par défaut ». Dans l'écriture commune aux deux fiches (D4, la Gorgone en référent), Persée et la Gorgone sont deux figures ; sans distincts, un seul référent pourrait porter le nom de Persée et le type gorgon.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « the Gorgon's head » en un seul type (mots-clés, sans D4), donc sans Gorgone ; X et Y s'accordent sur le D4, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/26d3ed19.json",
+  "regles_creees": []
+}

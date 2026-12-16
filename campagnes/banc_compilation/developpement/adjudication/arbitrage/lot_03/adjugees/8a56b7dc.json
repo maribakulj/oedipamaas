@@ -1,0 +1,212 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8a56b7dc",
+  "notation": "11H(BLAISE)1",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BLAISE)1 : nom entre parenthèses + suffixe 1 ; le libellé nomme « Blaise »"
+    },
+    {
+     "source": "parent",
+     "citation": "« Blaise, évêque de Sébaste et martyr; attributs possibles : … » : même gabarit",
+     "notation": "11H(BLAISE)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "évêque de Sébaste et martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux qualités coordonnées d'un seul nom propre en apposition"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the martyr Blaise (Blasius), bishop of Sebaste » : les deux qualités de la même figure"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » hors de la partie facultative ; le « : » de « attributs possibles : » n'en est pas un (4.9)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Blaise, saint, évêque de Sébaste et martyr, traité sous des aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "BLAISE",
+      "mots": "Blaise"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:évêque",
+        "lex:martyr"
+       ]
+      },
+      "mots": "évêque de Sébaste et martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "SEBASTE",
+      "mots": "Sébaste"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "de"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "mots": "aspects spécifiques"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8",
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un évêque de Sébaste et un martyr, deux figures distinctes",
+   "point_structurel": "fonction",
+   "choix": {
+    "c2": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Blaise, évêque de Sébaste et martyr » : un seul nom propre, les qualités sont les siennes (3.12)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche X, et un theme pour le « ~ » (4.3 : sujets Blaise ; aspect : son type saint, 4.9). Le theme de rubrique (aspects spécifiques) reste."
+}

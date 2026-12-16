@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8ba1b80f",
+  "notation": "48C5255",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "48C525",
+   "mots": "outils, accessoires du dessinateur",
+   "description": "les outils du dessinateur"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des instruments servant à faire un dessin en perspective",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:instrument",
+      "marque": "difference",
+      "mots": "instruments"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:dessin",
+      "marque": "difference",
+      "mots": "dessin"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:en_perspective",
+      "marque": "difference",
+      "mots": "en perspective"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:pour",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(i), instrument), type(v(d), dessin), propriete(v(d), en_perspective), relation(v(i), pour, v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « en perspective » est un « en » de manière, non le « en » d'apparence du D5 (l'anglais dit « perspective drawing ») ; un modificateur, écrit en une propriété. Le dessin est le but introduit par « pour » : sorte concept (R-25). Le parent « outils, accessoires du dessinateur » n'implique ni « instrument » ni le dessin en perspective : différence."
+}

@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2699f69",
+  "notation": "92L71",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(in general)",
+   "precisions_en_alternative": {
+    "residuel": [
+     "en_general",
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : marque de la classe générale (4.5)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« single named centaurs » : la sœur couvre les centaures nommés, ce qui suggère que « in general » exclut les nommés",
+     "notation": "92L72"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des centaures, en général",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "en_general"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(e1), centaur)"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des centaures autres que ceux qui ont une notation propre (centaures nommés)",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "autres"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L72 (single named centaurs)",
+      "mots": "(in general)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« ce que ne couvrent pas les sœurs » : classe résiduelle"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la fiche Y (deux lectures, générale et résiduelle, 4.5 ; étendue de la marque seule, 2.2)."
+}

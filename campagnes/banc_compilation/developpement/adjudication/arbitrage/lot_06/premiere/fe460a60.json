@@ -1,0 +1,183 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fe460a60",
+    "notation": "11H(GILES)1",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(GILES)1 : un nom entre parenthèses suivi du suffixe 1 ; le libellé nomme Gilles"
+        },
+        {
+          "source": "parent",
+          "notation": "11H(GILES)",
+          "citation": "le libellé du parent, repris avant le tiret"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11H(GILES)2",
+          "citation": "« … - jeunesse du saint » : le même gabarit, où « saint » reprend Gilles"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "ermite et abbé bénédictin",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de fonction coordonnés par « et », en apposition à Gilles"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the hermit and Benedictine abbot Giles » : les deux qualités d'une même figure"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "notation": "11H(GILES)8",
+          "citation": "« … - événements ayant lieu après la mort ~ saint » : le « ~ » du gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le saint Gilles (Aegidius), ermite et abbé bénédictin, traité sous ses aspects spécifiques",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "GILES",
+              "GILLES",
+              "AEGIDIUS"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Gilles (Aegidius)"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:ermite",
+                "lex:abbé"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "ermite et abbé"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:bénédictin",
+            "marque": "non_distinctif",
+            "mots": "bénédictin"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "saint"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:aspect",
+            "marque": "difference",
+            "mots": "aspects"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:spécifique",
+            "marque": "difference",
+            "mots": "spécifiques"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e5",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "(main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf)",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "les aspects spécifiques du saint : un lien « au sujet de » (mot de rubrique et « ~ »)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D8 (nom répété). « aspects spécifiques » est un mot de rubrique (4.9) et le « ~ » un D9 aspect : un seul theme, sujet Gilles, aspect les aspects spécifiques ; « saint » est le générique qui reprend Gilles (type de plus, non distinctif : toutes les sœurs disent saint ou St). Le gabarit « X ~ Y » mettrait Gilles dans l'aspect ; je le garde conjoint, nommé avant le tiret. Attributs : facultatifs, sans construction."
+}

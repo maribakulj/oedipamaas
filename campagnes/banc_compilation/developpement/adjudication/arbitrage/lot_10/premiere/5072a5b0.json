@@ -1,0 +1,219 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5072a5b0",
+  "notation": "73D682",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent",
+   "description": "coordination de trois propositions : trois événements simultanés d'une même scène, tous exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des propositions verbales, non des groupes nominaux nus : l'énumération est écartée (R-9)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« earthquake, opened tombs and resurrection of the dead » : une liste nominale, qui se lirait aussi comme une énumération"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent ~ mort de Jésus-Christ",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« le voile du temple se déchire ~ mort de Jésus-Christ » : le même « ~ »",
+     "notation": "73D681"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D68",
+   "mots": "dans et autour de Jérusalem",
+   "description": "le lieu des événements, à Jérusalem et autour"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la terre tremble, les tombes s'ouvrent et les morts ressuscitent : une scène traitée sous l'aspect de la mort du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:terre",
+      "marque": "difference",
+      "mots": "terre"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:trembler",
+      "marque": "difference",
+      "mots": "tremble"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "la terre tremble"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:tombe",
+      "marque": "difference",
+      "mots": "tombes"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:s_ouvrir",
+      "marque": "difference",
+      "mots": "s'ouvrent"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "les tombes s'ouvrent"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:mort",
+      "marque": "difference",
+      "mots": "morts"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:ressusciter",
+      "marque": "difference",
+      "mots": "ressuscitent"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "les morts ressuscitent"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "predicat": "lex:mort",
+      "marque": "non_distinctif",
+      "mots": "mort de"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "sorte": "concept",
+      "nom": "JESUS-CHRIST",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e11",
+      "marque": "non_distinctif",
+      "mots": "mort de Jésus-Christ"
+     },
+     {
+      "id": "e13",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2",
+       "e4",
+       "e5",
+       "e7",
+       "e8"
+      ],
+      "aspect": [
+       "e10",
+       "e11",
+       "e12"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e13"
+      ],
+      "limite": "L1",
+      "description": "« ~ mort de Jésus-Christ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "énumération : la terre qui tremble, ou les tombes qui s'ouvrent, ou les morts qui ressuscitent (un seul suffit)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "les termes sont des propositions verbales, non des groupes nominaux nus (3.1, R-9)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Trois propositions coordonnées : R-9 écarte l'énumération. L'enfant 73D6821 (« les ressuscités apparaissent à leur parenté ») ne satisfait aucune lecture fidèle (ni le tremblement ni la résurrection) : il n'exclut rien (pratique d'E-8). L'anglais nominal aurait laissé l'énumération ouverte. « ~ » : theme (4.3), L1 ; l'aspect (la mort du Christ) est dans le parent et la sœur unique : non distinctif ; le theme, pris avec ses sujets, est une différence. Sujets intransitifs : patients (5.6)."
+}

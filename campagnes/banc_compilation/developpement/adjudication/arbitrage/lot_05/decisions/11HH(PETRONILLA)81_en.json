@@ -1,0 +1,83 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(PETRONILLA)81",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/3233056e.json",
+    "empreinte": "555f2476361505f317d4e3d6840f45f18731cf52ec1a7ecdaed77c15a7a31189"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/3233056e/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/3233056e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "the virgin and martyr",
+      "valeur_Y": "virgin and martyr",
+      "valeur_premiere": "virgin and martyr",
+      "decision": "the virgin and martyr",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the virgin and martyr Petronilla » : « the » est le déterminant du premier terme"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue d'un D1 du premier mot du premier terme au dernier mot du dernier, chaque terme avec ses déterminants : « the » en fait partie. Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "c3.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "variante_alternative (synonymes)",
+      "valeur_premiere": "variante_alternative (synonymes)",
+      "decision": "variante_alternative (synonymes)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« finding » seul ; « transporting » n'est qu'un mot dérivé de « transportation »"
+        }
+      ],
+      "motif": "Même Φ (une union d'événements). La fonction est celle que donne le départage du 3.2 (R-11) : les mots-clés n'ont qu'un des termes, d'où des synonymes.",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« female saint » : type lex:saint et propriété lex:female",
+      "valeur_Y": "un seul type lex:female_saint",
+      "valeur_premiere": "un seul type lex:female_saint",
+      "decision": "lex:female_saint (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« des reliques de la sainte » : « sainte », un seul mot"
+        }
+      ],
+      "motif": "Même lecture (le générique reprend Pétronille, 4.9). Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première prenait « virgin and martyr » pour étendue (2.2 donne « the virgin and martyr ») et ajoutait `distincts` entre Pétronille et les reliques ; X et Y l'omettent toutes deux (point non relevé entre elles, non rouvert)."
+  },
+  "fiche_adjugee": "adjugees/3233056e.json",
+  "regles_creees": []
+}

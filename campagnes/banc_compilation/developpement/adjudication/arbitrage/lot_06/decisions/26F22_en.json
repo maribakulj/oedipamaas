@@ -1,0 +1,74 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "26F22",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/8633f989.json",
+    "empreinte": "16583c7c85dc48e20045484b7b1827653d96a3ad6b59a04b5bbaf3d4ddc926e3"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/8633f989/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/8633f989/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "union de types [lex:pruina, lex:winter_weather]",
+      "valeur_Y": "disjonction : nom PRUINA, ou type weather et propriété winter",
+      "valeur_premiere": "nom PRUINA, type weather, propriété winter (appositions)",
+      "decision": "'Pruina' écrit par un nom ; disjonction entre le nom et le temps d'hiver",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« 'Pruina' » : entre guillemets, à majuscule"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pruina », dans les deux langues, à majuscule"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« 'Pruina', temps hivernal » : mêmes guillemets"
+        }
+      ],
+      "motif": "Le 5.3 est explicite : un nom propre entre guillemets est un nom (« 'Vera Icon' »), non un type lex:. Le D1 synonymes étant commun aux deux fiches, l'alternative entre un nom et un type composé s'écrit par une disjonction (3.2), comme le fait Y.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e2",
+      "valeur_X": "pas d'élément weather à part (union e1, marquée difference)",
+      "valeur_Y": "weather (e2) : difference",
+      "valeur_premiere": "weather (type de e1) : non_distinctif",
+      "decision": "weather (e2) : non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« bad weather » : le parent implique le temps",
+          "notation": "26F2"
+        }
+      ],
+      "motif": "Le § 6 marque non distinctif un élément qu'implique le libellé d'un parent ; « bad weather » implique « weather ». X n'a pas d'élément weather séparé et ne commet pas l'erreur ; la marque est appliquée à l'écriture retenue (Y).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D1 (apposition, R-15) et écrivait Pruina et le temps d'hiver comme un seul référent. X et Y s'accordent sur un D1 synonymes ; l'accord n'est pas rouvert (O-9), et la décision suit l'écriture de Y, qui en tire une disjonction."
+  },
+  "fiche_adjugee": "adjugees/8633f989.json",
+  "regles_creees": []
+}

@@ -1,0 +1,162 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2fb3dd2d",
+    "notation": "98B(TRAJAN)3",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "(story of) the emperor Trajan - representations to which the NAME of a person from classical history may be attached",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98B(TRAJAN)3 : un nom entre parenthèses suivi du suffixe 3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« (story of) the emperor Trajan - love-affairs of person from classical history » : « person from classical history » tient la place du nom",
+          "notation": "98B(TRAJAN)2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "representations to which the NAME of a person from classical history may be attached",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "le gabarit « representations to which the NAME of … may be attached » (4.1)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des représentations auxquelles on peut apposer le nom de l'empereur Trajan, personne de l'histoire classique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Trajan",
+            "sorte": "individu",
+            "nom": "TRAJAN"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "emperor",
+            "porte_sur": "e1",
+            "type": "lex:emperor"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "person",
+            "porte_sur": "e1",
+            "type": "lex:person"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "history",
+            "sorte": "concept",
+            "type": "lex:history"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "classical",
+            "porte_sur": "e4",
+            "propriete": "lex:classical"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "from",
+            "de": "e1",
+            "relation": "lex:from",
+            "vers": "e4"
+          },
+          {
+            "id": "e7",
+            "nature": "genre",
+            "marque": "difference",
+            "mots": "representations",
+            "genre": "lex:representation"
+          },
+          {
+            "id": "e8",
+            "nature": "sujet_oeuvre",
+            "marque": "difference",
+            "mots": "may be attached",
+            "sujets": [
+              "e1"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L3",
+            "description": "le lien entre les représentations et la figure dont on peut leur apposer le nom"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Trajan, et une autre personne de l'histoire classique, distincte de lui",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - portrait of person from classical history » : le gabarit, où le générique désigne Trajan",
+          "notation": "98B(TRAJAN)9"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Gabarit du 4.1 : D7 genre_et_sujet, le sujet est Trajan ; la modalité « may » fait partie du gabarit. « (story of) » n'est pas un élément. « person from classical history » est Trajan (4.9) : un type de plus, pas de D4 (3.7). « classical history » en concept, comme « antiquité » dans la fiche exemplaire. Le générique manque à la sœur 98B(TRAJAN)5 : différence."
+}

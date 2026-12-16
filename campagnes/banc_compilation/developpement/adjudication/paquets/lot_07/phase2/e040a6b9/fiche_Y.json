@@ -1,0 +1,169 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e040a6b9",
+  "notation": "23R32",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 dernières heures",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 12 » : un numéral devant « heures »"
+    },
+    {
+     "source": "parent",
+     "citation": "« les 24 heures du jour et de la nuit » : le parent compte les heures",
+     "notation": "23R3"
+    },
+    {
+     "source": "enfants",
+     "citation": "« Hore della notte » (Hora prima … ) : une série d'heures nommées",
+     "notation": "23R320"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23R3",
+   "mots": "the 24 hours of day and night",
+   "description": "les 24 heures du jour et de la nuit"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "douze heures (les dernières du jour), figurées au nombre de douze",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "collection",
+      "type": "lex:heure",
+      "mots": "heures"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:dernier",
+      "mots": "dernières"
+     },
+     {
+      "id": "e3",
+      "nature": "nombre",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "valeur": 12,
+      "mots": "12"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:jour",
+      "mots": "jour"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),heure), propriete(v(h),dernier), nombre(v(h),12), type(v(j),jour), relation(v(h),de,v(j))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les dernières heures du jour, ensemble connu désigné par « 12 », sans exiger douze figures",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:heure",
+      "mots": "heures"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:dernier",
+      "mots": "dernières"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:jour",
+      "mots": "jour"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h),heure), propriete(v(h),dernier), type(v(j),jour), relation(v(h),de,v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Aucune source n'écarte l'une des deux lectures du numéral (4.6) : l'enfant 23R320 est une série d'heures nommées (compatible avec les deux); le mot-clé « douze » ne tranche pas. « du jour » : « de » + chose, relation. « dernières » : ordinal, une propriété. Le « 12 » est dans la sœur (« douze heures ») : non distinctif."
+}

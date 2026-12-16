@@ -1,0 +1,22 @@
+### 2360d434 — 53A22 (fr)
+
+- **Libellé (fr)** : Stabilité, Fermeté; 'Fermezza', 'Stabilimento', 'Stabilità'(Ripa)
+- **Libellé (en)** : Stability, Firmness; 'Fermezza', 'Stabilimento', 'Stabilità' (Ripa)
+- **Parent(s)** :
+  - 53A2 — en : Perseverance, Resolution, Determination; 'Perseveranza' (Ripa) ; fr : Persévérance, Résolution, Détermination; 'Perseveranza' (Ripa)
+- **Sœurs** :
+  - 53A21 — en : Constancy, Tenacity; 'Costanza', 'Tenacità' (Ripa) ; fr : Constance, Ténacité; 'Costanza', 'Tenacità' (Ripa)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Fermezza
+  - Stabilimento
+  - Stabilità
+  - firmness
+  - stability
+- **Mots-clés (fr)** :
+  - Fermezza
+  - Stabilimento
+  - Stabilità
+  - fermeté
+  - stabilité
+- **Notes** : non disponibles dans la base

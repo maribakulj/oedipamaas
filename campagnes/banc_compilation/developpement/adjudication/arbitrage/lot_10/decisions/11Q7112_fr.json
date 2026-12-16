@@ -1,0 +1,66 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11Q7112",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/068a3c26.json",
+  "empreinte": "f772d951083c561d74a98199f0f1fec84dee04f75de958adbae7650c163fd356"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/068a3c26/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/068a3c26/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "D1 « d'église (ou de chapelle) », pas de D13",
+   "valeur_Y": "D1 « église (ou de chapelle) », pas de D13",
+   "valeur_premiere": "D1 sur « modèle d'église (ou de chapelle) » et D13 sur « de chapelle », tete_elidee",
+   "decision": "D1 sur tout le groupe, D13 sur « de chapelle » (tete_elidee)",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« un modèle d'église (ou de chapelle) » : « de chapelle » sans sa tête « modèle »"
+    }
+   ],
+   "motif": "Accord rouvert (O-9 : contraire à un texte explicite). « modèle d'église (ou de chapelle) » a la forme exacte de l'exemple du 3.11 et de la fiche 45C14(LANCE) : « armes à manche et d'hast », D1 sur tout le groupe, D13 sur le terme qui a perdu sa tête (« d'hast », ici « de chapelle »), précision tete_elidee. Les deux fiches s'écartent aussi entre elles sur l'étendue du D1.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent modèle relié par lex:de à un référent église ∪ chapelle (non distinctif)",
+   "valeur_Y": "la même écriture (le référent église ∪ chapelle marqué différence)",
+   "valeur_premiere": "un seul référent, union des types composés lex:modèle_d_église et lex:modèle_de_chapelle",
+   "decision": "l'union des deux types composés restitués",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« modèle d'église (ou de chapelle) »"
+    }
+   ],
+   "motif": "Accord rouvert avec le D13 dont il découle (O-9). Φ est la lecture restituée : chaque terme d'union est un seul type composé (3.11, 5.2), comme « arme à manche ∪ arme d'hast ». Il n'y a donc pas de référent église : le désaccord de marquage sur lui (marquage:e6) devient sans objet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/068a3c26.json",
+ "regles_creees": []
+}

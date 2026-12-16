@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(SABINUS, J.)61",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u051.json",
+  "empreinte": "fef015438e6cec41dca345e44bebe6d7dc1b751c1bf2edd3fbaf8749a29a4499"
+ },
+ "fiches": {
+  "X": "paquets/u051/fiche_X.json",
+  "Y": "paquets/u051/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "non_representable (L5, autre)",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "non_representable (élément autre : le moyen entre deux événements figurés, R-31)",
+   "decision": "non_representable : le moyen « en lui montrant » entre la tentative et l'acte de montrer est un élément autre",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« essaie en vain d'exciter la pitié de l'empereur en lui montrant leurs jumeaux » : le gérondif dit le moyen de la tentative"
+    }
+   ],
+   "motif": "R-31 : un lien que le libellé dit entre deux événements figurés, ni rôle ni lieu, est un élément autre, et la lecture est non_representable. Y écrit les deux événements sans lien et déclare équivalente une requête qui omet le moyen. La classe de X est juste ; sa limite devrait être autre, non L5 (R-31).",
+   "regles": [
+    "R-31"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u051.json",
+ "regles_creees": []
+}

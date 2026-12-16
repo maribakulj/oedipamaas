@@ -1,0 +1,107 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e0d0f3be",
+  "notation": "11H(FRANCIS)",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "le gabarit des saints à nom"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "François d'Assise, fondateur de l'ordre dit des Mineurs ou des Franciscains",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "FRANCIS",
+       "FRANCOIS"
+      ],
+      "id": "e1",
+      "marque": "difference",
+      "mots": "François"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:fondateur",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "fondateur"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ASSISE",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "Assise"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "d'"
+     },
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": [
+       "MINEURS",
+       "FRANCISCAINS"
+      ],
+      "id": "e5",
+      "marque": "difference",
+      "mots": "Mineurs, ou Franciscains"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e5",
+      "type": "lex:ordre",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "ordre"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre, crucifix, lis, tête de mort, stigmates",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(f),['FRANCIS','FRANCOIS']), type(v(f),fondateur), nom(v(a),['ASSISE']), relation(v(f),de,v(a)), nom(v(o),['MINEURS','FRANCISCAINS']), type(v(o),ordre), relation(v(f),de,v(o))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : pas de D8 (aucun suffixe). « , ou Franciscains » : un « ou » d'explication (3.2), l'autre nom de l'ordre ; une clé (A10-4, proposée, qui étend R-22 hors des parenthèses) : pas de D1. « d'Assise » : origine, relation vers un lieu. Attributs facultatifs. Rien n'est dans le parent : différence."
+}

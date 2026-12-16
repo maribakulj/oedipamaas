@@ -1,0 +1,216 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c60b6187",
+  "notation": "23G5",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "cinq saisons",
+   "precisions": {
+    "numeral": [
+     "cardinalite_figuree"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« divisée en cinq saisons » : l'image montre ce nombre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "année divisée en trois saisons : le nombre distingue les sœurs",
+     "notation": "23G3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "année divisée en cinq saisons ~ natures mortes de fleurs et/ou de fruits",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "parent",
+     "citation": "saisons de l'année exprimées par des natures mortes de fleurs et/ou de fruits",
+     "notation": "23G"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "natures mortes de fleurs et/ou de fruits",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« natures mortes de … » : un genre, avec son sujet"
+    },
+    {
+     "source": "parent",
+     "citation": "… exprimées par des natures mortes de fleurs et/ou de fruits",
+     "notation": "23G"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "fleurs et/ou de fruits",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et/ou » entre deux noms de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'année divisée en cinq saisons, sous l'aspect des natures mortes de fleurs et/ou de fruits",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "année",
+      "sorte": "individu",
+      "type": "lex:année"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "saisons",
+      "sorte": "collection",
+      "type": "lex:saison"
+     },
+     {
+      "id": "e3",
+      "nature": "nombre",
+      "marque": "difference",
+      "mots": "cinq saisons",
+      "porte_sur": "e2",
+      "valeur": 5
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "divisée en",
+      "de": "e1",
+      "relation": "lex:divisé_en",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "mots": "natures mortes",
+      "genre": "lex:nature_morte"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "fleurs et/ou de fruits",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:fleur",
+        "lex:fruit"
+       ]
+      }
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "mots": "de",
+      "sujets": [
+       "e6"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     },
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3",
+      "description": "le sujet du genre « natures mortes » : un lien entre l'œuvre et ce qu'elle représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doutes : « divisée en » relevé comme « en » de résultat d'une division (pas de D5), faute de règle explicite ; « cinq » : D12 cardinalite_figuree (les sœurs : deux, trois, six). Les éléments de Y (genre, sujet) ne valent que dans l'aspect."
+}

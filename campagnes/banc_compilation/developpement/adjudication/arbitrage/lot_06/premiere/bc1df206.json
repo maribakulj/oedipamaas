@@ -1,0 +1,112 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "bc1df206",
+    "notation": "11H(PHILIP BENIZZI)",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints",
+      "description": "la figure est un saint : condition du parent « saints (avec NOM) », que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servants (livre, croix, lis, tiare aux pieds : attributs possibles)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "PHILIP BENIZZI",
+              "PHILIPPE BENIZZI"
+            ],
+            "marque": "difference",
+            "mots": "Philippe Benizzi"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "FLORENCE",
+            "marque": "difference",
+            "mots": "Florence"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:prieur",
+            "marque": "difference",
+            "mots": "prieur"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:général",
+            "marque": "difference",
+            "mots": "général"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "SERVANTS",
+            "marque": "difference",
+            "mots": "Servants"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e6",
+            "type": "lex:ordre",
+            "marque": "difference",
+            "mots": "ordre"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "de l'ordre"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "livre, croix, lis, tiare aux pieds",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['PHILIP BENIZZI', 'PHILIPPE BENIZZI']), nom(v(f), ['FLORENCE']), relation(v(x), de, v(f)), type(v(x), prieur), propriete(v(x), 'général'), nom(v(o), ['SERVANTS']), type(v(o), ordre), relation(v(x), de, v(o))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (pas de suffixe). « prieur général… » : apposition, type de plus (5.13). « de Florence » : origine, relation vers un lieu (5.3). « l'ordre des Servants » : une institution nommée, un seul référent (apposition, 3.7 ; nom de groupe à majuscule dans les deux langues, 5.3) ; je lis l'ordre comme une chose, donc pas de D4 ni de distincts. Doute : lu comme un groupe de figures, « de l'ordre » ferait un D4. Attributs : facultatifs (4.9)."
+}

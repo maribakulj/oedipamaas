@@ -1,0 +1,245 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fdb022ba",
+    "notation": "98B(PAETUS)8",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98B(PAETUS)8 : un nom entre parenthèses suivi d'un suffixe"
+        },
+        {
+          "source": "parent",
+          "citation": "« Paetus, the husband of Arria » : le libellé de la notation à nom, repris",
+          "notation": "98B(PAETUS)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the husband of Arria",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« husband of » : un nom de parenté avec son complément figure"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "fabulous, clearly legendary",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux adjectifs séparés par une virgule, qui qualifient ensemble « extensions »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« adjonctions fabuleuses, manifestement légendaires » : même coordination"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« fable » et « legend » : deux mots-clés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Paetus, the husband of Arria - fabulous, clearly legendary extensions ~ person from classical history",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un seul « ~ » (le tiret n'est pas une construction)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Paetus, the husband of Arria - post-mortem occurrences ~ person from classical history »",
+          "notation": "98B(PAETUS)7"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "98B(PAETUS)",
+      "mots": "Paetus, the husband of Arria",
+      "description": "aucune condition en plus"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des extensions fabuleuses et manifestement légendaires à propos de Paetus, mari d'Arria, personnage de l'histoire classique",
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e13"
+            ],
+            "limite": "L1",
+            "description": "« ~ » : lien thématique entre l'image et les extensions légendaires de Paetus"
+          }
+        ]
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Paetus",
+            "sorte": "individu",
+            "nom": [
+              "PAETUS"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "husband",
+            "porte_sur": "e1",
+            "type": "lex:husband"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Arria",
+            "sorte": "individu",
+            "nom": [
+              "ARRIA"
+            ]
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of Arria",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e3"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "marque": "non_distinctif",
+            "mots": "husband of",
+            "entre": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "mots": "person",
+            "porte_sur": "e1",
+            "type": "lex:person"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "history",
+            "sorte": "concept",
+            "type": "lex:history"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "classical",
+            "porte_sur": "e7",
+            "propriete": "lex:classical"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "from classical history",
+            "de": "e1",
+            "relation": "lex:from",
+            "vers": "e7"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "extensions",
+            "sorte": "concept",
+            "type": "lex:extension"
+          },
+          {
+            "id": "e11",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "fabulous, clearly legendary",
+            "porte_sur": "e10",
+            "propriete": {
+              "conjonction": [
+                "lex:fabulous",
+                "lex:legendary"
+              ]
+            }
+          },
+          {
+            "id": "e13",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "~",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e10",
+              "e11"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": []
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "R-28 : « R ~ générique » fait un seul theme, de sujet Paetus (le générique en type) et d'aspect la rubrique, de sorte concept (R-25). « the husband of Arria » : D4. Épithètes coordonnées : une propriété en conjonction (5.2). Le générique est dans toutes les sœurs : non distinctif."
+}

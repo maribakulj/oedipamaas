@@ -1,0 +1,1429 @@
+{
+ "classement_manuel_conflits": [],
+ "fr": {
+  "conclusions": 19,
+  "sans_aucun_appui_par_chemin_(independantes_du_choix_de_sens)": 0,
+  "RG3/au_moins_une_preuve_tous_plausibles": 0,
+  "RG3/au_moins_une_preuve_aucun_absurde": 1,
+  "RG3/conclusions_dont_une_preuve_a_un_sens_non_classe": 0,
+  "RG4/au_moins_une_preuve_tous_plausibles": 0,
+  "RG4/au_moins_une_preuve_aucun_absurde": 1,
+  "RG4/conclusions_dont_une_preuve_a_un_sens_non_classe": 0,
+  "manuel/au_moins_une_preuve_tous_plausibles": 0,
+  "manuel/au_moins_une_preuve_aucun_absurde": 1,
+  "manuel/conclusions_dont_une_preuve_a_un_sens_non_classe": 1,
+  "reference_des_conclusions_avec_une_preuve_tous_plausibles_RG3": {}
+ },
+ "en": {
+  "conclusions": 31,
+  "sans_aucun_appui_par_chemin_(independantes_du_choix_de_sens)": 23,
+  "RG3/au_moins_une_preuve_tous_plausibles": 26,
+  "RG3/au_moins_une_preuve_aucun_absurde": 31,
+  "RG3/conclusions_dont_une_preuve_a_un_sens_non_classe": 0,
+  "RG4/au_moins_une_preuve_tous_plausibles": 26,
+  "RG4/au_moins_une_preuve_aucun_absurde": 31,
+  "RG4/conclusions_dont_une_preuve_a_un_sens_non_classe": 0,
+  "manuel/au_moins_une_preuve_tous_plausibles": 27,
+  "manuel/au_moins_une_preuve_aucun_absurde": 31,
+  "manuel/conclusions_dont_une_preuve_a_un_sens_non_classe": 0,
+  "reference_des_conclusions_avec_une_preuve_tous_plausibles_RG3": {
+   "etablie": 15,
+   "ecartee": 3,
+   "non_certifiee": 3,
+   "inconnue": 5
+  }
+ },
+ "detail": [
+  {
+   "id": "co-014",
+   "n": 0,
+   "langue": "en",
+   "reference": "par_contexte",
+   "preuves": [
+    [
+     {
+      "mot": "grave",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ],
+    [
+     {
+      "mot": "grave",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-016",
+   "n": "base",
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "girl",
+      "s0": "109992837",
+      "type": "child",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-016",
+   "n": 1,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "girl",
+      "s0": "109992837",
+      "type": "child",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-016",
+   "n": 4,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "girl",
+      "s0": "109992837",
+      "type": "child",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "douteux"
+     }
+    ],
+    [
+     {
+      "mot": "girl",
+      "s0": "109992837",
+      "type": "child",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "douteux"
+     },
+     {
+      "mot": "shepherd",
+      "s0": "110587605",
+      "type": "hand",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-016",
+   "n": 5,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "girl",
+      "s0": "109992837",
+      "type": "child",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-020",
+   "n": 2,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "co-022",
+   "n": 0,
+   "langue": "en",
+   "reference": "ecartee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "dc-017",
+   "n": "base",
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "dc-017",
+   "n": 1,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "dc-017",
+   "n": 2,
+   "langue": "en",
+   "reference": "ecartee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "dc-017",
+   "n": 5,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "ep-003",
+   "n": 6,
+   "langue": "en",
+   "reference": "non_certifiee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "ep-016",
+   "n": 6,
+   "langue": "en",
+   "reference": "non_certifiee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "ep-018",
+   "n": 2,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "ee-023",
+   "n": "base",
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "hand",
+      "s0": "202230772",
+      "type": "give",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ee-023",
+   "n": 1,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "hand",
+      "s0": "202230772",
+      "type": "give",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ee-023",
+   "n": 4,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "hand",
+      "s0": "202230772",
+      "type": "give",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-006",
+   "n": 2,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "mn-020",
+   "n": 0,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "mn-023",
+   "n": 1,
+   "langue": "en",
+   "reference": "inconnue",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "mn-023",
+   "n": 2,
+   "langue": "en",
+   "reference": "non_certifiee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-010",
+   "n": 1,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-014",
+   "n": "base",
+   "langue": "en",
+   "reference": "inconnue",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-014",
+   "n": 2,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-014",
+   "n": 3,
+   "langue": "en",
+   "reference": "inconnue",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-014",
+   "n": 5,
+   "langue": "en",
+   "reference": "inconnue",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "rq-014",
+   "n": 6,
+   "langue": "en",
+   "reference": "inconnue",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "sa-015",
+   "n": "base",
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "sa-015",
+   "n": 2,
+   "langue": "en",
+   "reference": "ecartee",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "sa-015",
+   "n": 4,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    []
+   ]
+  },
+  {
+   "id": "sa-015",
+   "n": 5,
+   "langue": "en",
+   "reference": "etablie",
+   "preuves": [
+    [],
+    []
+   ]
+  },
+  {
+   "id": "co-014",
+   "n": "base",
+   "langue": "fr",
+   "reference": "par_contexte",
+   "preuves": [
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ],
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-014",
+   "n": 2,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ],
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-014",
+   "n": 3,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-014",
+   "n": 4,
+   "langue": "fr",
+   "reference": "par_contexte",
+   "preuves": [
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ],
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "co-014",
+   "n": 5,
+   "langue": "fr",
+   "reference": "par_contexte",
+   "preuves": [
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ],
+    [
+     {
+      "mot": "ange",
+      "s0": "109197660",
+      "type": "angel",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tombe",
+      "s0": "103455033",
+      "type": "tomb",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "veiller",
+      "s0": "202128653",
+      "type": "watch",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "dc-022",
+   "n": 1,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "homme",
+      "s0": "109871364",
+      "type": "young man",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     },
+     {
+      "mot": "pomme",
+      "s0": "107739125",
+      "type": "apple",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "fille",
+      "s0": "109992837",
+      "type": "girl",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "douteux"
+     },
+     {
+      "mot": "donner",
+      "s0": "200108604",
+      "type": "give",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ep-002",
+   "n": 2,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "voilier",
+      "s0": "104128837",
+      "type": "sailing vessel",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "foudre",
+      "s0": "107412993",
+      "type": "lightning",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "frapper",
+      "s0": "201123887",
+      "type": "strike",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ep-002",
+   "n": 5,
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "preuves": [
+    [
+     {
+      "mot": "voilier",
+      "s0": "104128837",
+      "type": "sailing vessel",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "foudre",
+      "s0": "107412993",
+      "type": "lightning",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "frapper",
+      "s0": "201123887",
+      "type": "strike",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ep-018",
+   "n": 1,
+   "langue": "fr",
+   "reference": "etablie_sous_hypotheses",
+   "preuves": [
+    [
+     {
+      "mot": "sacrifice",
+      "s0": "100130846",
+      "type": "sacrifice",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "offrir",
+      "s0": "200706557",
+      "type": "offer",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tuer",
+      "s0": "202482425",
+      "type": "slay",
+      "RG3": "plausible",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ],
+    [
+     {
+      "mot": "sacrifice",
+      "s0": "100130846",
+      "type": "sacrifice",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "offrir",
+      "s0": "200706557",
+      "type": "offer",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tuer",
+      "s0": "202482425",
+      "type": "slay",
+      "RG3": "plausible",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "ee-014",
+   "n": 1,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "maçon",
+      "s0": "110111144",
+      "type": "mason",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tour",
+      "s0": "104460130",
+      "type": "tower",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bâtir",
+      "s0": "200226882",
+      "type": "build",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-012",
+   "n": "base",
+   "langue": "fr",
+   "reference": "non_certifiee",
+   "preuves": [
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "chevalier",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ],
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "cheval",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ],
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "chevalier",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-012",
+   "n": 1,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "chevalier",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ],
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "cheval",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-012",
+   "n": 2,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "chevalier",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ],
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "cheval",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-012",
+   "n": 3,
+   "langue": "fr",
+   "reference": "inconnue",
+   "preuves": [
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "chevalier",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ],
+    [
+     {
+      "mot": "dame",
+      "s0": "109989290",
+      "type": "lady",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "bague",
+      "s0": "102785191",
+      "type": "ring",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "cheval",
+      "s0": "103624767",
+      "type": "knight",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "remettre",
+      "s0": "202000133",
+      "type": "hand",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "mn-022",
+   "n": 0,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "rive",
+      "s0": "109415584",
+      "type": "riverbank",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "vache",
+      "s0": "101887787",
+      "type": "cow",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "vache",
+      "s0": "101887787",
+      "type": "cow",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "maigre",
+      "s0": "300988232",
+      "type": "lean",
+      "RG3": "plausible",
+      "RG4": "douteux",
+      "manuel": "non_classe"
+     },
+     {
+      "mot": "dévorer",
+      "s0": "201197014",
+      "type": "devour",
+      "RG3": "plausible",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "nr-009",
+   "n": 0,
+   "langue": "fr",
+   "reference": "inconnue",
+   "preuves": [
+    [
+     {
+      "mot": "bataille",
+      "s0": "100788973",
+      "type": "battle",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "tableau",
+      "s0": "104144782",
+      "type": "scene",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "douteux"
+     },
+     {
+      "mot": "cavalerie",
+      "s0": "108389710",
+      "type": "cavalry",
+      "RG3": "douteux",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "charge",
+      "s0": "100731222",
+      "type": "charge",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rq-008",
+   "n": "base",
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "grâce",
+      "s0": "104640356",
+      "type": "grace",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "nu",
+      "s0": "103835197",
+      "type": "nude",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "rq-008",
+   "n": 6,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "grâce",
+      "s0": "104640356",
+      "type": "grace",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "nu",
+      "s0": "103835197",
+      "type": "nude",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "douteux"
+     }
+    ]
+   ]
+  },
+  {
+   "id": "sa-011",
+   "n": 1,
+   "langue": "fr",
+   "reference": "etablie",
+   "preuves": [
+    [
+     {
+      "mot": "bassin",
+      "s0": "102801525",
+      "type": "basin",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "servante",
+      "s0": "110282672",
+      "type": "maidservant",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "eau",
+      "s0": "104562658",
+      "type": "water",
+      "RG3": "absurde",
+      "RG4": "absurde",
+      "manuel": "absurde"
+     },
+     {
+      "mot": "cruche",
+      "s0": "103603722",
+      "type": "jug",
+      "RG3": "plausible",
+      "RG4": "plausible",
+      "manuel": "plausible"
+     },
+     {
+      "mot": "verser",
+      "s0": "202069551",
+      "type": "pour",
+      "RG3": "plausible",
+      "RG4": "douteux",
+      "manuel": "plausible"
+     }
+    ]
+   ]
+  }
+ ]
+}

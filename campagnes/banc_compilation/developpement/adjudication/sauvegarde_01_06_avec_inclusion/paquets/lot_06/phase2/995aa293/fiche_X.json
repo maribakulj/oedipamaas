@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "995aa293",
+  "notation": "92LL7141",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "fighting centaurs, centauromachy",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« centauromachy » est mot-clé, seul des deux termes (3.2, source 2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "centauromachy (in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« fighting centaurs, centauromachy (in general) »",
+     "notation": "92L7141"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "female centaurs (in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« … - LL - female centaurs (in general) »",
+     "notation": "92LL714"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un combat de centaures (centauromachie), les centaures étant des femelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": {
+       "union": [
+        "lex:fighting_centaurs",
+        "lex:centauromachy"
+       ]
+      },
+      "mots": "fighting centaurs, centauromachy"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e2",
+      "propriete": "lex:female",
+      "mots": "female"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "herite": true
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e1), fighting_centaurs), evenement(v(e1), centauromachy)]), type(v(x), centaur), propriete(v(x), female), role(v(e1), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : tout non distinctif. « (in general) » deux fois : classe générale, sans élément residu (4.5), deux D11 d'étendues distinctes. L'agent des centaures est fixé par le parent qualifié 92LL714 (élément hérité, doute). L'union d'événements porte sur « fighting centaurs » pris comme un seul type (5.2)."
+}

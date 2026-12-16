@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "563b719d",
+  "notation": "47I15(SCYTHE)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "matériel agricole : faux",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "47I15(...)",
+     "citation": "« matériel agricole (avec NOM) » : « faux » remplit la place du nom"
+    },
+    {
+     "source": "soeurs",
+     "notation": "47I15(HOE)",
+     "citation": "« matériel agricole : houe » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "du matériel agricole, dont une faux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:matériel",
+      "marque": "non_distinctif",
+      "mots": "matériel"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:agricole",
+      "marque": "non_distinctif",
+      "mots": "agricole"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:faux",
+      "marque": "difference",
+      "mots": "faux"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), 'matériel'), propriete(v(e1), agricole), type(v(e1), faux)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D9 de catégorie ; « matériel agricole » est dans le parent et dans toutes les sœurs (non distinctif), décomposé (aucune source ne le donne en un mot). Le sens de « faux » reste ouvert (lex:faux)."
+}

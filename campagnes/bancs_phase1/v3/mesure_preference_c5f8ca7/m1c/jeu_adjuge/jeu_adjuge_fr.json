@@ -1,0 +1,679 @@
+[
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "00ad7b74",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "03ee1c7f",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "06289628",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "0aa24220",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "11058068",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "110e369a",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "115c52ce",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "156e42f9",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "1c7689fe",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "1e915f84",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "1eb00b4a",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "1f46b1e6",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "1ff86df0",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "23b4de40",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "24226210",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "24a5d4f7",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "26f56722",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "291eb5d4",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "2964db22",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "2b78ef0b",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "2d792b59",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "2ecaa9ad",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "322c5e85",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "34e030c2",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "368e5e1e",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "3aa1efc8",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "3af9a143",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "3b37f728",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "3f03d10e",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "incertain",
+  "e2": "non",
+  "id": "3f33ad76",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "41081a7d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "incertain",
+  "id": "410b9e0e",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "429712b6",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "48546b4c",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "4bb217fb",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "4f0892f4",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "520c64ca",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "55773721",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "5826fa5d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "59820b6d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "incertain",
+  "e2": "non",
+  "id": "5cfd1f4b",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "incertain",
+  "id": "60b4c8ce",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "61eeff6e",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "647b25ce",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "697ebc21",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "6a1d439f",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "6c1ccee3",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "6c20c8fb",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "6d30ff78",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "6efa1dda",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "700194e5",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "704a896d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "76655ad4",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "7978ced7",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "7d940fd6",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "8021ba51",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "814c7532",
+  "provenance": "accord"
+ },
+ {
+  "e1": "incertain",
+  "e2": "non",
+  "id": "872c25a3",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "89a7674e",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "8aeaed5c",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "8af48bb1",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "8e8a76c0",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "90231df8",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "92940d75",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "93f753ab",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "95e46b7e",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "984f872b",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "9c84f763",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "9f9b55da",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "a5b1896c",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "a7ce5bd4",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "a83ff9f9",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "a9d21ae7",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "ab0c2efa",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "ab401ee4",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "abb0c37f",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "b4e5c0ce",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "b8db408e",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "ba527f0d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "bad58a84",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "bbd67789",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "bf75e85a",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "c00c5b55",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "c1c8ddb8",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "c1cb0368",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "c40e1631",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "c4772a42",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "c58bd2c6",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "c61e8b14",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "c7dcbbf1",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "cafab942",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "cb267172",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "cb90fcf6",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "cc7b298c",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "cc90d4ba",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "cd2f6295",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "d239bfa0",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "d40581c9",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "d5b65c23",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "d71c1418",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "d82c2ad3",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "incertain",
+  "id": "d8bd89bf",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "d8cb3b4d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "dc756606",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "de3ff2a4",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "dfe987e2",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "e0ca2362",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "e112def9",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "incertain",
+  "e2": "non",
+  "id": "e22b7de6",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "non",
+  "id": "e2ed23df",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "e3b181c5",
+  "provenance": "arbitre"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "e6cb0a49",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "e8885aff",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "ed7b3db6",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "ee31132b",
+  "provenance": "accord"
+ },
+ {
+  "e1": "non",
+  "id": "ee58505b",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "oui",
+  "id": "f1b924d7",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "f79ccf06",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "f82c2c8d",
+  "provenance": "accord"
+ },
+ {
+  "e1": "oui",
+  "e2": "non",
+  "id": "fb1093ff",
+  "provenance": "accord"
+ }
+]

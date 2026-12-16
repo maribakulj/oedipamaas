@@ -1,0 +1,179 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6ac35733",
+  "notation": "11H(SIMEON)4",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "11H(SIMEON)1",
+     "notation": "« … - aspects spécifiques ~ saint » : le même « ~ saint »"
+    },
+    {
+     "source": "libelle",
+     "citation": "le « : » de « attribut possible : » est hors D9 (2.1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et événements non-miraculeux",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« non-miraculous activities and events » : même coordination"
+    },
+    {
+     "source": "soeurs",
+     "citation": "11H(SIMEON)5",
+     "notation": "« activités et événement miraculeux » : l'autre aspect, même structure"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "activités",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "activités non-miraculeuses et événements non-miraculeux",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« non-miraculous activities and events » : l'adjectif précède les deux noms"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(SIMEON)",
+   "mots": "Siméon Christophore (le Juste, le Vieillard); attribut possible : …",
+   "description": "le parent est le libellé du saint ; le libellé le reprend"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Siméon Christophore, sous l'aspect des activités et des événements non miraculeux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SIMEON",
+       "SIMEON CHRISTOPHORE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Siméon Christophore"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:activité",
+        "lex:événement"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activités et événements non-miraculeux"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:non_miraculeux",
+      "marque": "difference",
+      "mots": "non-miraculeux"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "l'enfant Jésus dans ses bras",
+     "marqueur": "attribut possible"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le saint et ses activités non miraculeuses"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« non-miraculeux » ne porte que sur « événements »",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« non-miraculous activities and events » : l'adjectif précède « activities » et ne peut pas sauter ce premier nom pour ne porter que sur « events »"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (aspect), D1 (énumération) et D13 (tête seule : « activités » sans son adjectif). « ~ saint » : le générique X (4.9), donc le saint est le sujet du theme. Surnoms entre parenthèses : aucune clé (5.3). L'anglais écarte la portée limitée à « événements ». La partie attribut est facultative."
+}

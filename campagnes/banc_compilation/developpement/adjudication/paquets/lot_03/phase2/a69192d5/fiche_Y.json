@@ -1,0 +1,184 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a69192d5",
+  "notation": "11H(PETER CANISIUS)13",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Peter Canisius - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » ; le tiret n'est pas une construction (4.9)"
+    },
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter Canisius » : même préfixe",
+     "notation": "11H(PETER CANISIUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« male saint » reprend X (le saint de la notation), « as founder of Order » en donne le rôle ; singulier : une seule figure"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint as patron, protector, intercessor » : même gabarit « male saint as … »",
+     "notation": "11H(PETER CANISIUS)11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pierre Canisius, saint masculin, représenté comme fondateur d'un Ordre ; l'image traite des aspects spécifiques de ce saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETER CANISIUS",
+      "mots": "Peter Canisius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "specific aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:specific",
+      "mots": "specific"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "mots": "specific aspects ~"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "mots": "founder"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:order",
+      "mots": "Order"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e8",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le saint et un fondateur d'Ordre distincts",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« male saint as founder of Order » : « as » rend le rôle d'une seule figure"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint as patron, protector, intercessor » : le gabarit « male saint as Y » désigne le saint",
+     "notation": "11H(PETER CANISIUS)11"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « ~ » de « specific aspects ~ X » est écrit par un theme (sujet : le saint ; aspect : le concept « specific aspects »), non distinctif car repris du parent. « male » compte comme différence faute de le trouver dans le parent ni dans toutes les sœurs (la sœur 11H(PETER CANISIUS)12 n'a pas « male »). « of Order » : une chose, relation lex:of sans construction."
+}

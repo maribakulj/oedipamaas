@@ -1,0 +1,65 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(GEORGE)66",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/f9e09bee.json",
+  "empreinte": "5f54f06e59e7d8bd6748393c926dac0d2bd4ab8572177ab1200a6884839cfe38"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/f9e09bee/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/f9e09bee/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "c1 (D8) seul",
+   "valeur_Y": "c1 (D8) et c2 D3 relation_personnage_objet",
+   "valeur_premiere": "c1 (D8) seul",
+   "decision": "pas de D3",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« St Georges est déchiré avec des onglets de fer » : « avec » introduit l'instrument du verbe"
+    }
+   ],
+   "motif": "2.1 : D3 seulement pour un « avec » non régi par un verbe ; il introduit ici l'instrument de « déchiré » (Y l'écrit d'ailleurs par le rôle instrument). Une construction sans déclencheur est une erreur (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e7 « fer » individu",
+   "valeur_Y": "point de sorte : e7 « fer » entite",
+   "valeur_premiere": "e7 entite",
+   "decision": "e7 individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« onglets de fer » : « fer » au singulier, ni pluriel ni nom collectif"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier ; entite pour un pluriel, un nom collectif ou un groupe nommé.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sorte de « fer » : entite dans la lecture première ; le 5.13 donne individu."
+ },
+ "fiche_adjugee": "adjugees/f9e09bee.json",
+ "regles_creees": []
+}

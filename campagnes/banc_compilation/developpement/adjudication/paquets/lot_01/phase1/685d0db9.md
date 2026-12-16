@@ -1,0 +1,27 @@
+### 685d0db9 — 71E127 (en)
+
+- **Libellé (en)** : the Amalekites come to war against the Israelites (Exodus 17:8-16)
+- **Libellé (fr)** : les Amalécites viennent combattre les Israélites (Exode 17:8-16)
+- **Parent(s)** :
+  - 71E12 — en : Exodus (part II): journey of Israel to Mount Sinai ; fr : Exode (2ième part.) : la marche d'Israël vers le mont Sinaï
+- **Sœurs** :
+  - 71E121 — en : journey of the Israelites from Succoth to the Red Sea (Exodus 13:17-20) ; fr : déplacement des Israélites de Sukkot à la mer Rouge (Exode 13:17-20)
+  - 71E122 — en : passage through the Red Sea ; fr : traversée de la mer Rouge
+  - 71E123 — en : after crossing the Red Sea the Israelites rejoice and praise God (Exodus 15:1-21) ; fr : après la traversée de la mer Rouge les Israélites se réjouissent et louent Dieu (Exode 15:1-21)
+  - 71E124 — en : the Israelites at Marah and Elim (Exodus 15:22-27) ; fr : les Israélites à Mara et Élim (Exode 15:22-27
+  - 71E125 — en : miracle of the manna and the quails (Exodus 16) ; fr : le miracle de la manne et des cailles (Exode 16)
+  - 71E126 — en : Moses striking water from the rock (Exodus 17:1-7; Numbers 20:2-13) ; fr : Moïse frappe l'eau du rocher (Exode 17:1-7; Nombres 20:2-13)
+  - 71E128 — en : Jethro's visit to Moses: with Zipporah and her two sons he comes to the desert where Moses is encamped (Exodus 18) ; fr : la visite de Jéthro à Moïse : accompagné de Séphorah et ses fils, il vient au désert où Moïse a établi son camp (Exode 18)
+- **Enfants** :
+  - 71E1271 — en : Moses instructing Joshua ; fr : Moïse instruisant Josué
+  - 71E1272 — en : Moses goes to the top of a hill with Aaron and Hur and raises his arms to make the Israelites victorious ; fr : Moïse monte au sommet de la colline avec Aaron et Hur et lève les bras pour assurer la victoire des Israélites
+  - 71E1273 — en : Moses builds an altar ; fr : Moïse bâtit un autel
+- **Mots-clés (en)** :
+  - Amalekites
+  - Exodus 17
+  - war
+- **Mots-clés (fr)** :
+  - Amalécites
+  - Exode 17
+  - guerre
+- **Notes** : non disponibles dans la base

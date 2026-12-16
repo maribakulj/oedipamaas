@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C11822",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/3138bc92.json",
+    "empreinte": "2045ecca8295bfb54c9a7897677d732d509408930b738c99d86b901aa3be508e"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/3138bc92/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/3138bc92/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relation lex:sur des oiseaux vers les carcasses",
+      "valeur_Y": "rôle lieu de « s'abattre » pour les carcasses",
+      "valeur_premiere": "relation lex:sur des oiseaux vers les carcasses",
+      "decision": "relation lex:sur (R-3)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« les oiseaux qui s'abattent sur les carcasses » : un complément de lieu introduit par « sur »"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu introduit par une préposition s'écrit par une relation de la figure vers le lieu, non par le rôle lieu.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3138bc92.json",
+  "regles_creees": []
+}

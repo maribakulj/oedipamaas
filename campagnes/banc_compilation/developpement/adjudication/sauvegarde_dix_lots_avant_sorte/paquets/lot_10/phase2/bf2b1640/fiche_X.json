@@ -1,0 +1,246 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bf2b1640",
+  "notation": "11I62(ADAM)5",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Adam (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11I62(ADAM)5 : un nom entre parenthèses puis le suffixe 5 ; le libellé nomme Adam"
+    },
+    {
+     "source": "parent",
+     "citation": "« Adam (not in biblical context) » : le même nom, la même exclusion",
+     "notation": "11I62(ADAM)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Adam (not in biblical context) - patron, intercessor … » : le même gabarit",
+     "notation": "11I62(ADAM)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(not in biblical context)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "la même exclusion « (not in biblical context) » : non distinctif",
+     "notation": "11I62(ADAM)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "legendary/historical",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« history », « legend » : deux mots-clés dérivés, donc ne comptent pas pour les synonymes (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« adjonctions légendaires/historiques » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les adjonctions légendaires ou historiques à la vie d'Adam, hors contexte biblique, rubrique sur Adam",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ADAM"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Adam"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:context",
+      "marque": "non_distinctif",
+      "mots": "context"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:biblical",
+      "marque": "non_distinctif",
+      "mots": "biblical"
+     },
+     {
+      "id": "e4",
+      "nature": "exclusion",
+      "portee": [
+       "e2",
+       "e3"
+      ],
+      "description": "Adam n'est pas pris dans le contexte biblique",
+      "marque": "non_distinctif",
+      "mots": "(not in biblical context)"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:addition",
+      "marque": "difference",
+      "mots": "addition"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": {
+       "union": [
+        "lex:legendary",
+        "lex:historical"
+       ]
+      },
+      "marque": "difference",
+      "mots": "legendary/historical"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:life_story",
+      "marque": "difference",
+      "mots": "life-story"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:to",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e9",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "persons"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "marque": "difference",
+      "mots": "male"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:testament",
+      "marque": "difference",
+      "mots": "Testament"
+     },
+     {
+      "id": "e12",
+      "nature": "propriete",
+      "porte_sur": "e11",
+      "propriete": "lex:old",
+      "marque": "difference",
+      "mots": "Old"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e11",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "addition to life-story"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L4",
+      "description": "le contexte biblique est exclu"
+     },
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1",
+      "description": "« addition to life-story » : l'image traite d'Adam sous cet aspect"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 nom_repete ; D10 repris du parent (non distinctif) ; D1 « / » entre deux adjectifs : énumération. « addition to life-story » = mot de rubrique : theme (sujets : Adam), 4.9. « of male persons from the Old Testament » = générique de gabarit, pas de D4 ; propriété « male » écrite comme élément propre. « Old Testament » décomposé comme « classical antiquity » de l'exemple."
+}

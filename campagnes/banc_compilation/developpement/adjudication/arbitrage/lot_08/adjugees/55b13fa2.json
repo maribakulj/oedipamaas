@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "55b13fa2",
+    "notation": "41B123",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "du gaz que la combustion dégage",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:gaz",
+            "marque": "difference",
+            "mots": "gaz"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:dégager",
+            "marque": "difference",
+            "mots": "dégagé"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:combustion",
+            "marque": "non_distinctif",
+            "mots": "combustion"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "par"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), gaz), evenement(v(e2), 'dégager'), role(v(e2), patient, v(e1)), evenement(v(e4), combustion), role(v(e2), agent, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : un participe à complément sans figure. « dégagé » a un complément d'agent (« par la combustion ») : un événement (5.6), le gaz patient, la combustion agent (passif). La combustion, nom d'action, est un événement ; il tient le rôle d'agent, choix que le guide ne règle pas. Sorte individu : l'accord au singulier (« dégagé »). La combustion est dans le parent 41B12 (« mode de combustion ») : non distinctive ; le gaz distingue."
+}

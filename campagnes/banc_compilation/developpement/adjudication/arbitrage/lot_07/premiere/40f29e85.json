@@ -1,0 +1,156 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "40f29e85",
+    "notation": "73D351",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "flagellation by soldiers, Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom d'action, « flagellation », avec deux figures nommées : les soldats (« by ») et le Christ"
+        },
+        {
+          "source": "parent",
+          "citation": "« tortures of Christ » : le Christ est celui qu'on torture",
+          "notation": "73D35"
+        },
+        {
+          "source": "enfants",
+          "citation": "« preparations for the flagellation of Christ »",
+          "notation": "73D3511"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Matthew 27:26; Mark 15:15; John 19:1)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "des livres suivis de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73D35",
+      "mots": "tortures",
+      "description": "les supplices du Christ, que le libellé ne nomme pas comme tels"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la flagellation du Christ par des soldats",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:flagellation",
+            "marque": "difference",
+            "mots": "flagellation"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:soldier",
+            "marque": "difference",
+            "mots": "soldiers"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "by"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "Christ"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "by"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "tied to a column",
+          "marqueur": "usually"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), flagellation), type(v(s), soldier), role(v(e), agent, v(s)), nom(v(c), ['CHRIST']), role(v(e), patient, v(c)), distincts(v(s), v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la flagellation d'un autre que le Christ, le Christ seulement présent",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tortures of Christ » : le supplice est celui du Christ",
+          "notation": "73D35"
+        },
+        {
+          "source": "enfants",
+          "citation": "« preparations for the flagellation of Christ » : la flagellation est celle du Christ",
+          "notation": "73D3511"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« usually » rend facultatif « tied to a column » (5.9) ; le Christ reste exigé, patient de la flagellation (parent, enfants). Le renvoi aux Évangiles est un D6 hors de Φ ; ses points-virgules ne comptent pas. J'ai relevé un D2 : deux figures (soldats, Christ) sont participants du nom d'action ; le Christ n'en est le patient que par la phrase apposée, ce qui est un choix. Le Christ vient du parent : non distinctif."
+}

@@ -1,0 +1,74 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "313f7f4e",
+    "notation": "25G31(BUCKTHORN)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "shrubs: buckthorn",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "25G31(...)",
+          "notation": "« shrubs (with NAME) » : « buckthorn » remplit la place du nom, une espèce d'arbuste"
+        },
+        {
+          "source": "soeurs",
+          "citation": "25G31(BOX)",
+          "notation": "« shrubs: box » : même gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un nerprun, qui est un arbuste",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:shrub",
+            "marque": "non_distinctif",
+            "mots": "shrubs"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:buckthorn",
+            "marque": "difference",
+            "mots": "buckthorn"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), shrub), type(v(x), buckthorn)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication : D9 de catégorie (4.3), un seul référent ; sorte individu, celle du mot de l'espèce au singulier (R-4). « shrubs » est dans le parent et toutes les sœurs : non distinctif ; « buckthorn » distingue."
+}

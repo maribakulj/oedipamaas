@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "96B431",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/d1762503.json",
+    "empreinte": "12000833e5556da6d0f9311c04cff58a43cff0ac18f09f1792f8d654955b8208"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/d1762503/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/d1762503/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« rain-storm » : un type lex:rain_storm",
+      "valeur_Y": "« rain-storm » : type lex:storm et propriété lex:rain",
+      "valeur_premiere": "un type lex:rain_storm",
+      "decision": "un seul type lex:rain_storm",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« a rain-storm » : un seul mot, à trait d'union"
+        }
+      ],
+      "motif": "Règle A8-2 : un mot composé à trait d'union est un mot, non un groupe de mots ; 5.2 en fait un lemme à souligné (lex:pear_tree). Le test « un mot ou plusieurs ? » ne vaut que pour un groupe de mots, et « rain » n'est pas un adjectif.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d1762503.json",
+  "regles_creees": []
+}

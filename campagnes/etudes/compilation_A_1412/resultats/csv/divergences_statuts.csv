@@ -1,0 +1,17 @@
+statut_en;statut_fr;n
+compilee;compilee;6489
+compilee;partielle;2700
+compilee;non_prise_en_charge;21
+compilee;invalide;30
+partielle;compilee;2422
+partielle;partielle;20573
+partielle;non_prise_en_charge;203
+partielle;invalide;30
+non_prise_en_charge;compilee;10
+non_prise_en_charge;partielle;109
+non_prise_en_charge;non_prise_en_charge;7865
+non_prise_en_charge;invalide;1
+invalide;compilee;86
+invalide;partielle;68
+invalide;non_prise_en_charge;0
+invalide;invalide;72

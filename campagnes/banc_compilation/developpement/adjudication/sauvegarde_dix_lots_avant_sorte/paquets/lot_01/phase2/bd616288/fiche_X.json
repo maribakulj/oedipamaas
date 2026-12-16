@@ -1,0 +1,181 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bd616288",
+  "notation": "31A2363",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration",
+    "epithetes_coordonnees"
+   ],
+   "etendue": "couché sur un flanc, étendu",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lying on one side, stretched out » : deux termes, comme en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« flanc » et « s'étirer » : aucun ne donne un seul des termes tel quel (3.2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« figure couchée » : la figure, hérité",
+     "notation": "31A236"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "deux états d'une même figure (épithètes coordonnées), mais rien n'exclut que l'un suffise"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure couchée sur un flanc et étendue (les deux états)",
+   "choix": {
+    "c1": {
+     "fonction": "epithetes_coordonnees"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "herite": true
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "mots": "couché"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "mots": "flanc"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e3",
+      "mots": "sur"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "mots": "étendu"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), figure), propriete(v(x1), 'couché'), type(v(x3), flanc), relation(v(x1), sur, v(x3)), propriete(v(x1), 'étendu')])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "une figure couchée, soit sur un flanc, soit étendue (l'un suffit)",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "herite": true
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:couché",
+      "mots": "couché"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:flanc",
+      "mots": "flanc"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e3",
+      "mots": "sur"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu",
+      "mots": "étendu"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3",
+        "e4"
+       ],
+       [
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), figure), propriete(v(x1), 'couché'), ou([et([type(v(x3), flanc), relation(v(x1), sur, v(x3))]), propriete(v(x1), 'étendu')])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Aucune source n'exclut la lecture conjonctive ni la lecture disjonctive : les sœurs ne reprennent pas « étendu », l'enfant (lettres doublées) répète le libellé. Φ de l1 : deux propriétés/relation sur la figure héritée du parent. Le référent « figure » est hérité (5.11). Pas de D1 d'adjectifs pris pour synonymes."
+}

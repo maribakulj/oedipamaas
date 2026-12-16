@@ -1,0 +1,3416 @@
+{
+ "fr_positif": {
+  "textes_mesures": 99,
+  "codes_total": 25456,
+  "codes_par_texte": {
+   "moy": 257.13,
+   "med": 263,
+   "p90": 358,
+   "max": 524
+  },
+  "statut_requete": [
+   {
+    "valeur": "compilee",
+    "codes": 12836,
+    "par_texte": 129.66,
+    "part_pct": 50.4
+   },
+   {
+    "valeur": "partielle",
+    "codes": 12620,
+    "par_texte": 127.47,
+    "part_pct": 49.6
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 9301,
+    "par_texte": 93.95,
+    "part_pct": 36.5
+   },
+   {
+    "valeur": "2",
+    "codes": 6003,
+    "par_texte": 60.64,
+    "part_pct": 23.6
+   },
+   {
+    "valeur": "3",
+    "codes": 3363,
+    "par_texte": 33.97,
+    "part_pct": 13.2
+   },
+   {
+    "valeur": "4",
+    "codes": 2264,
+    "par_texte": 22.87,
+    "part_pct": 8.9
+   },
+   {
+    "valeur": "5",
+    "codes": 1570,
+    "par_texte": 15.86,
+    "part_pct": 6.2
+   },
+   {
+    "valeur": "6",
+    "codes": 1083,
+    "par_texte": 10.94,
+    "part_pct": 4.3
+   },
+   {
+    "valeur": "≥7",
+    "codes": 1872,
+    "par_texte": 18.91,
+    "part_pct": 7.4
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 15021,
+    "par_texte": 151.73,
+    "part_pct": 59.0
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 10435,
+    "par_texte": 105.4,
+    "part_pct": 41.0
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 15545,
+    "par_texte": 157.02,
+    "part_pct": 61.1
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 8786,
+    "par_texte": 88.75,
+    "part_pct": 34.5
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 610,
+    "par_texte": 6.16,
+    "part_pct": 2.4
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 483,
+    "par_texte": 4.88,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "une seule condition autre : genre",
+    "codes": 32,
+    "par_texte": 0.32,
+    "part_pct": 0.1
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 24363,
+    "par_texte": 246.09,
+    "part_pct": 95.7
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 1093,
+    "par_texte": 11.04,
+    "part_pct": 4.3
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 17023,
+    "par_texte": 171.95,
+    "part_pct": 66.9
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 2729,
+    "par_texte": 27.57,
+    "part_pct": 10.7
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 1823,
+    "par_texte": 18.41,
+    "part_pct": 7.2
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 1183,
+    "par_texte": 11.95,
+    "part_pct": 4.6
+   },
+   {
+    "valeur": "genre",
+    "codes": 907,
+    "par_texte": 9.16,
+    "part_pct": 3.6
+   },
+   {
+    "valeur": "evenement",
+    "codes": 492,
+    "par_texte": 4.97,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 218,
+    "par_texte": 2.2,
+    "part_pct": 0.9
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 165,
+    "par_texte": 1.67,
+    "part_pct": 0.6
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 138,
+    "par_texte": 1.39,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "evenement+propriete+role+type",
+    "codes": 115,
+    "par_texte": 1.16,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 104,
+    "par_texte": 1.05,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 89,
+    "par_texte": 0.9,
+    "part_pct": 0.3
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 2730,
+    "par_texte": 27.58,
+    "part_pct": 10.7
+   },
+   {
+    "valeur": "3",
+    "codes": 3737,
+    "par_texte": 37.75,
+    "part_pct": 14.7
+   },
+   {
+    "valeur": "4",
+    "codes": 6353,
+    "par_texte": 64.17,
+    "part_pct": 25.0
+   },
+   {
+    "valeur": "5",
+    "codes": 6789,
+    "par_texte": 68.58,
+    "part_pct": 26.7
+   },
+   {
+    "valeur": "6",
+    "codes": 4702,
+    "par_texte": 47.49,
+    "part_pct": 18.5
+   },
+   {
+    "valeur": "7",
+    "codes": 1005,
+    "par_texte": 10.15,
+    "part_pct": 3.9
+   },
+   {
+    "valeur": "≥8",
+    "codes": 140,
+    "par_texte": 1.41,
+    "part_pct": 0.5
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 24427,
+    "par_texte": 246.74,
+    "part_pct": 96.0
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 520,
+    "par_texte": 5.25,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 504,
+    "par_texte": 5.09,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 5,
+    "par_texte": 0.05,
+    "part_pct": 0.0
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 25452,
+    "par_texte": 257.09,
+    "part_pct": 100.0
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 1372,
+    "par_texte": 13.86,
+    "part_pct": 5.4
+   },
+   "lecture_sens": {
+    "codes": 24949,
+    "par_texte": 252.01,
+    "part_pct": 98.0
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 5,
+    "par_texte": 0.05,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "3",
+    "codes": 7481,
+    "par_texte": 75.57,
+    "part_pct": 29.4
+   },
+   {
+    "valeur": "4",
+    "codes": 7256,
+    "par_texte": 73.29,
+    "part_pct": 28.5
+   },
+   {
+    "valeur": "5",
+    "codes": 4584,
+    "par_texte": 46.3,
+    "part_pct": 18.0
+   },
+   {
+    "valeur": "6",
+    "codes": 1997,
+    "par_texte": 20.17,
+    "part_pct": 7.8
+   },
+   {
+    "valeur": "7",
+    "codes": 1366,
+    "par_texte": 13.8,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "8",
+    "codes": 768,
+    "par_texte": 7.76,
+    "part_pct": 3.0
+   },
+   {
+    "valeur": "9–12",
+    "codes": 1262,
+    "par_texte": 12.75,
+    "part_pct": 5.0
+   },
+   {
+    "valeur": "≥13",
+    "codes": 735,
+    "par_texte": 7.42,
+    "part_pct": 2.9
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 5.27,
+   "med": 4.0,
+   "p90": 8,
+   "max": 73
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 5.3,
+   "med": 4.0,
+   "p90": 8,
+   "max": 73
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 16736,
+    "par_texte": 169.05,
+    "part_pct": 65.7
+   },
+   {
+    "valeur": "2",
+    "codes": 4903,
+    "par_texte": 49.53,
+    "part_pct": 19.3
+   },
+   {
+    "valeur": "3",
+    "codes": 1853,
+    "par_texte": 18.72,
+    "part_pct": 7.3
+   },
+   {
+    "valeur": "4",
+    "codes": 1047,
+    "par_texte": 10.58,
+    "part_pct": 4.1
+   },
+   {
+    "valeur": "5",
+    "codes": 428,
+    "par_texte": 4.32,
+    "part_pct": 1.7
+   },
+   {
+    "valeur": "≥6",
+    "codes": 489,
+    "par_texte": 4.94,
+    "part_pct": 1.9
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 23293,
+    "par_texte": 235.28,
+    "part_pct": 91.5
+   },
+   {
+    "valeur": "2",
+    "codes": 1620,
+    "par_texte": 16.36,
+    "part_pct": 6.4
+   },
+   {
+    "valeur": "3",
+    "codes": 450,
+    "par_texte": 4.55,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "4",
+    "codes": 82,
+    "par_texte": 0.83,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "5",
+    "codes": 10,
+    "par_texte": 0.1,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 22797,
+    "par_texte": 230.27,
+    "part_pct": 89.6
+   },
+   {
+    "valeur": "n2",
+    "codes": 1384,
+    "par_texte": 13.98,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "v1",
+    "codes": 502,
+    "par_texte": 5.07,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 292,
+    "par_texte": 2.95,
+    "part_pct": 1.1
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 180,
+    "par_texte": 1.82,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "n3",
+    "codes": 117,
+    "par_texte": 1.18,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 73,
+    "par_texte": 0.74,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "n3 r1",
+    "codes": 45,
+    "par_texte": 0.45,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "n2 v1",
+    "codes": 40,
+    "par_texte": 0.4,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "v2",
+    "codes": 9,
+    "par_texte": 0.09,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 8375,
+    "par_texte": 84.6,
+    "part_pct": 32.9
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 8295,
+    "par_texte": 83.79,
+    "part_pct": 32.6
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 4541,
+    "par_texte": 45.87,
+    "part_pct": 17.8
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 4245,
+    "par_texte": 42.88,
+    "part_pct": 16.7
+   }
+  ]
+ },
+ "fr_negatif": {
+  "textes_mesures": 99,
+  "codes_total": 24013,
+  "codes_par_texte": {
+   "moy": 242.56,
+   "med": 243,
+   "p90": 344,
+   "max": 494
+  },
+  "statut_requete": [
+   {
+    "valeur": "compilee",
+    "codes": 12146,
+    "par_texte": 122.69,
+    "part_pct": 50.6
+   },
+   {
+    "valeur": "partielle",
+    "codes": 11867,
+    "par_texte": 119.87,
+    "part_pct": 49.4
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 8700,
+    "par_texte": 87.88,
+    "part_pct": 36.2
+   },
+   {
+    "valeur": "2",
+    "codes": 5683,
+    "par_texte": 57.4,
+    "part_pct": 23.7
+   },
+   {
+    "valeur": "3",
+    "codes": 3214,
+    "par_texte": 32.46,
+    "part_pct": 13.4
+   },
+   {
+    "valeur": "4",
+    "codes": 2120,
+    "par_texte": 21.41,
+    "part_pct": 8.8
+   },
+   {
+    "valeur": "5",
+    "codes": 1475,
+    "par_texte": 14.9,
+    "part_pct": 6.1
+   },
+   {
+    "valeur": "6",
+    "codes": 1048,
+    "par_texte": 10.59,
+    "part_pct": 4.4
+   },
+   {
+    "valeur": "≥7",
+    "codes": 1773,
+    "par_texte": 17.91,
+    "part_pct": 7.4
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 14233,
+    "par_texte": 143.77,
+    "part_pct": 59.3
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 9780,
+    "par_texte": 98.79,
+    "part_pct": 40.7
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 14750,
+    "par_texte": 148.99,
+    "part_pct": 61.4
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 8228,
+    "par_texte": 83.11,
+    "part_pct": 34.3
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 563,
+    "par_texte": 5.69,
+    "part_pct": 2.3
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 445,
+    "par_texte": 4.49,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "une seule condition autre : genre",
+    "codes": 27,
+    "par_texte": 0.27,
+    "part_pct": 0.1
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 23005,
+    "par_texte": 232.37,
+    "part_pct": 95.8
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 1008,
+    "par_texte": 10.18,
+    "part_pct": 4.2
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 16068,
+    "par_texte": 162.3,
+    "part_pct": 66.9
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 2571,
+    "par_texte": 25.97,
+    "part_pct": 10.7
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 1709,
+    "par_texte": 17.26,
+    "part_pct": 7.1
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 1128,
+    "par_texte": 11.39,
+    "part_pct": 4.7
+   },
+   {
+    "valeur": "genre",
+    "codes": 861,
+    "par_texte": 8.7,
+    "part_pct": 3.6
+   },
+   {
+    "valeur": "evenement",
+    "codes": 449,
+    "par_texte": 4.54,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 189,
+    "par_texte": 1.91,
+    "part_pct": 0.8
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 170,
+    "par_texte": 1.72,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 123,
+    "par_texte": 1.24,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "evenement+propriete+role+type",
+    "codes": 110,
+    "par_texte": 1.11,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 90,
+    "par_texte": 0.91,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 87,
+    "par_texte": 0.88,
+    "part_pct": 0.4
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 2568,
+    "par_texte": 25.94,
+    "part_pct": 10.7
+   },
+   {
+    "valeur": "3",
+    "codes": 3508,
+    "par_texte": 35.43,
+    "part_pct": 14.6
+   },
+   {
+    "valeur": "4",
+    "codes": 6086,
+    "par_texte": 61.47,
+    "part_pct": 25.3
+   },
+   {
+    "valeur": "5",
+    "codes": 6329,
+    "par_texte": 63.93,
+    "part_pct": 26.4
+   },
+   {
+    "valeur": "6",
+    "codes": 4465,
+    "par_texte": 45.1,
+    "part_pct": 18.6
+   },
+   {
+    "valeur": "7",
+    "codes": 906,
+    "par_texte": 9.15,
+    "part_pct": 3.8
+   },
+   {
+    "valeur": "≥8",
+    "codes": 151,
+    "par_texte": 1.53,
+    "part_pct": 0.6
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 23091,
+    "par_texte": 233.24,
+    "part_pct": 96.2
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 481,
+    "par_texte": 4.86,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 438,
+    "par_texte": 4.42,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "lecture_sens",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 24010,
+    "par_texte": 242.53,
+    "part_pct": 100.0
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 1273,
+    "par_texte": 12.86,
+    "part_pct": 5.3
+   },
+   "lecture_sens": {
+    "codes": 23531,
+    "par_texte": 237.69,
+    "part_pct": 98.0
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 3,
+    "par_texte": 0.03,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "3",
+    "codes": 6959,
+    "par_texte": 70.29,
+    "part_pct": 29.0
+   },
+   {
+    "valeur": "4",
+    "codes": 6685,
+    "par_texte": 67.53,
+    "part_pct": 27.8
+   },
+   {
+    "valeur": "5",
+    "codes": 4541,
+    "par_texte": 45.87,
+    "part_pct": 18.9
+   },
+   {
+    "valeur": "6",
+    "codes": 2072,
+    "par_texte": 20.93,
+    "part_pct": 8.6
+   },
+   {
+    "valeur": "7",
+    "codes": 1272,
+    "par_texte": 12.85,
+    "part_pct": 5.3
+   },
+   {
+    "valeur": "8",
+    "codes": 664,
+    "par_texte": 6.71,
+    "part_pct": 2.8
+   },
+   {
+    "valeur": "9–12",
+    "codes": 1184,
+    "par_texte": 11.96,
+    "part_pct": 4.9
+   },
+   {
+    "valeur": "≥13",
+    "codes": 632,
+    "par_texte": 6.38,
+    "part_pct": 2.6
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 5.23,
+   "med": 4,
+   "p90": 8,
+   "max": 139
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 5.26,
+   "med": 4,
+   "p90": 8,
+   "max": 140
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 16041,
+    "par_texte": 162.03,
+    "part_pct": 66.8
+   },
+   {
+    "valeur": "2",
+    "codes": 4696,
+    "par_texte": 47.43,
+    "part_pct": 19.6
+   },
+   {
+    "valeur": "3",
+    "codes": 1697,
+    "par_texte": 17.14,
+    "part_pct": 7.1
+   },
+   {
+    "valeur": "4",
+    "codes": 879,
+    "par_texte": 8.88,
+    "part_pct": 3.7
+   },
+   {
+    "valeur": "5",
+    "codes": 342,
+    "par_texte": 3.45,
+    "part_pct": 1.4
+   },
+   {
+    "valeur": "≥6",
+    "codes": 358,
+    "par_texte": 3.62,
+    "part_pct": 1.5
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 22049,
+    "par_texte": 222.72,
+    "part_pct": 91.8
+   },
+   {
+    "valeur": "2",
+    "codes": 1487,
+    "par_texte": 15.02,
+    "part_pct": 6.2
+   },
+   {
+    "valeur": "3",
+    "codes": 422,
+    "par_texte": 4.26,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "4",
+    "codes": 46,
+    "par_texte": 0.46,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "5",
+    "codes": 8,
+    "par_texte": 0.08,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 21589,
+    "par_texte": 218.07,
+    "part_pct": 89.9
+   },
+   {
+    "valeur": "n2",
+    "codes": 1291,
+    "par_texte": 13.04,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "v1",
+    "codes": 474,
+    "par_texte": 4.79,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 288,
+    "par_texte": 2.91,
+    "part_pct": 1.2
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 160,
+    "par_texte": 1.62,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "n3",
+    "codes": 93,
+    "par_texte": 0.94,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 50,
+    "par_texte": 0.51,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "n2 v1",
+    "codes": 30,
+    "par_texte": 0.3,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "n3 r1",
+    "codes": 19,
+    "par_texte": 0.19,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "n3 v1",
+    "codes": 6,
+    "par_texte": 0.06,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 7902,
+    "par_texte": 79.82,
+    "part_pct": 32.9
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 7883,
+    "par_texte": 79.63,
+    "part_pct": 32.8
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 4263,
+    "par_texte": 43.06,
+    "part_pct": 17.8
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 3965,
+    "par_texte": 40.05,
+    "part_pct": 16.5
+   }
+  ]
+ },
+ "fr_indetermine": {
+  "textes_mesures": 96,
+  "codes_total": 20515,
+  "codes_par_texte": {
+   "moy": 213.7,
+   "med": 200.5,
+   "p90": 336,
+   "max": 506
+  },
+  "statut_requete": [
+   {
+    "valeur": "partielle",
+    "codes": 10388,
+    "par_texte": 108.21,
+    "part_pct": 50.6
+   },
+   {
+    "valeur": "compilee",
+    "codes": 10127,
+    "par_texte": 105.49,
+    "part_pct": 49.4
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 7450,
+    "par_texte": 77.6,
+    "part_pct": 36.3
+   },
+   {
+    "valeur": "2",
+    "codes": 4857,
+    "par_texte": 50.59,
+    "part_pct": 23.7
+   },
+   {
+    "valeur": "3",
+    "codes": 2697,
+    "par_texte": 28.09,
+    "part_pct": 13.1
+   },
+   {
+    "valeur": "4",
+    "codes": 1784,
+    "par_texte": 18.58,
+    "part_pct": 8.7
+   },
+   {
+    "valeur": "5",
+    "codes": 1179,
+    "par_texte": 12.28,
+    "part_pct": 5.7
+   },
+   {
+    "valeur": "6",
+    "codes": 945,
+    "par_texte": 9.84,
+    "part_pct": 4.6
+   },
+   {
+    "valeur": "≥7",
+    "codes": 1603,
+    "par_texte": 16.7,
+    "part_pct": 7.8
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 12281,
+    "par_texte": 127.93,
+    "part_pct": 59.9
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 8234,
+    "par_texte": 85.77,
+    "part_pct": 40.1
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 12454,
+    "par_texte": 129.73,
+    "part_pct": 60.7
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 6921,
+    "par_texte": 72.09,
+    "part_pct": 33.7
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 611,
+    "par_texte": 6.36,
+    "part_pct": 3.0
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 512,
+    "par_texte": 5.33,
+    "part_pct": 2.5
+   },
+   {
+    "valeur": "une seule condition autre : genre",
+    "codes": 17,
+    "par_texte": 0.18,
+    "part_pct": 0.1
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 19392,
+    "par_texte": 202.0,
+    "part_pct": 94.5
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 1123,
+    "par_texte": 11.7,
+    "part_pct": 5.5
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 13702,
+    "par_texte": 142.73,
+    "part_pct": 66.8
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 2106,
+    "par_texte": 21.94,
+    "part_pct": 10.3
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 1414,
+    "par_texte": 14.73,
+    "part_pct": 6.9
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 1044,
+    "par_texte": 10.88,
+    "part_pct": 5.1
+   },
+   {
+    "valeur": "genre",
+    "codes": 631,
+    "par_texte": 6.57,
+    "part_pct": 3.1
+   },
+   {
+    "valeur": "evenement",
+    "codes": 513,
+    "par_texte": 5.34,
+    "part_pct": 2.5
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 184,
+    "par_texte": 1.92,
+    "part_pct": 0.9
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 151,
+    "par_texte": 1.57,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "evenement+propriete+role+type",
+    "codes": 119,
+    "par_texte": 1.24,
+    "part_pct": 0.6
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 114,
+    "par_texte": 1.19,
+    "part_pct": 0.6
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 86,
+    "par_texte": 0.9,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 73,
+    "par_texte": 0.76,
+    "part_pct": 0.4
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 2298,
+    "par_texte": 23.94,
+    "part_pct": 11.2
+   },
+   {
+    "valeur": "3",
+    "codes": 2920,
+    "par_texte": 30.42,
+    "part_pct": 14.2
+   },
+   {
+    "valeur": "4",
+    "codes": 5146,
+    "par_texte": 53.6,
+    "part_pct": 25.1
+   },
+   {
+    "valeur": "5",
+    "codes": 5526,
+    "par_texte": 57.56,
+    "part_pct": 26.9
+   },
+   {
+    "valeur": "6",
+    "codes": 3735,
+    "par_texte": 38.91,
+    "part_pct": 18.2
+   },
+   {
+    "valeur": "7",
+    "codes": 785,
+    "par_texte": 8.18,
+    "part_pct": 3.8
+   },
+   {
+    "valeur": "≥8",
+    "codes": 105,
+    "par_texte": 1.09,
+    "part_pct": 0.5
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 19801,
+    "par_texte": 206.26,
+    "part_pct": 96.5
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 396,
+    "par_texte": 4.12,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 316,
+    "par_texte": 3.29,
+    "part_pct": 1.5
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 20513,
+    "par_texte": 213.68,
+    "part_pct": 100.0
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 1003,
+    "par_texte": 10.45,
+    "part_pct": 4.9
+   },
+   "lecture_sens": {
+    "codes": 20118,
+    "par_texte": 209.56,
+    "part_pct": 98.1
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "3",
+    "codes": 5881,
+    "par_texte": 61.26,
+    "part_pct": 28.7
+   },
+   {
+    "valeur": "4",
+    "codes": 5842,
+    "par_texte": 60.85,
+    "part_pct": 28.5
+   },
+   {
+    "valeur": "5",
+    "codes": 3727,
+    "par_texte": 38.82,
+    "part_pct": 18.2
+   },
+   {
+    "valeur": "6",
+    "codes": 1882,
+    "par_texte": 19.6,
+    "part_pct": 9.2
+   },
+   {
+    "valeur": "7",
+    "codes": 1131,
+    "par_texte": 11.78,
+    "part_pct": 5.5
+   },
+   {
+    "valeur": "8",
+    "codes": 607,
+    "par_texte": 6.32,
+    "part_pct": 3.0
+   },
+   {
+    "valeur": "9–12",
+    "codes": 925,
+    "par_texte": 9.64,
+    "part_pct": 4.5
+   },
+   {
+    "valeur": "≥13",
+    "codes": 518,
+    "par_texte": 5.4,
+    "part_pct": 2.5
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 5.27,
+   "med": 4,
+   "p90": 7,
+   "max": 147
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 5.29,
+   "med": 4,
+   "p90": 8,
+   "max": 147
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 14394,
+    "par_texte": 149.94,
+    "part_pct": 70.2
+   },
+   {
+    "valeur": "2",
+    "codes": 4040,
+    "par_texte": 42.08,
+    "part_pct": 19.7
+   },
+   {
+    "valeur": "3",
+    "codes": 1216,
+    "par_texte": 12.67,
+    "part_pct": 5.9
+   },
+   {
+    "valeur": "4",
+    "codes": 552,
+    "par_texte": 5.75,
+    "part_pct": 2.7
+   },
+   {
+    "valeur": "5",
+    "codes": 179,
+    "par_texte": 1.86,
+    "part_pct": 0.9
+   },
+   {
+    "valeur": "≥6",
+    "codes": 134,
+    "par_texte": 1.4,
+    "part_pct": 0.7
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 19018,
+    "par_texte": 198.1,
+    "part_pct": 92.7
+   },
+   {
+    "valeur": "2",
+    "codes": 1178,
+    "par_texte": 12.27,
+    "part_pct": 5.7
+   },
+   {
+    "valeur": "3",
+    "codes": 285,
+    "par_texte": 2.97,
+    "part_pct": 1.4
+   },
+   {
+    "valeur": "4",
+    "codes": 32,
+    "par_texte": 0.33,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "5",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 18448,
+    "par_texte": 192.17,
+    "part_pct": 89.9
+   },
+   {
+    "valeur": "n2",
+    "codes": 962,
+    "par_texte": 10.02,
+    "part_pct": 4.7
+   },
+   {
+    "valeur": "v1",
+    "codes": 572,
+    "par_texte": 5.96,
+    "part_pct": 2.8
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 202,
+    "par_texte": 2.1,
+    "part_pct": 1.0
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 188,
+    "par_texte": 1.96,
+    "part_pct": 0.9
+   },
+   {
+    "valeur": "n3",
+    "codes": 70,
+    "par_texte": 0.73,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 32,
+    "par_texte": 0.33,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "n2 v1",
+    "codes": 22,
+    "par_texte": 0.23,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "n3 r1",
+    "codes": 9,
+    "par_texte": 0.09,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "a1 n2",
+    "codes": 3,
+    "par_texte": 0.03,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 6943,
+    "par_texte": 72.32,
+    "part_pct": 33.8
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 6651,
+    "par_texte": 69.28,
+    "part_pct": 32.4
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 3476,
+    "par_texte": 36.21,
+    "part_pct": 16.9
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 3445,
+    "par_texte": 35.89,
+    "part_pct": 16.8
+   }
+  ]
+ },
+ "en_positif": {
+  "textes_mesures": 100,
+  "codes_total": 6961,
+  "codes_par_texte": {
+   "moy": 69.61,
+   "med": 69.0,
+   "p90": 105,
+   "max": 137
+  },
+  "statut_requete": [
+   {
+    "valeur": "partielle",
+    "codes": 3882,
+    "par_texte": 38.82,
+    "part_pct": 55.8
+   },
+   {
+    "valeur": "compilee",
+    "codes": 3079,
+    "par_texte": 30.79,
+    "part_pct": 44.2
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 3023,
+    "par_texte": 30.23,
+    "part_pct": 43.4
+   },
+   {
+    "valeur": "2",
+    "codes": 1428,
+    "par_texte": 14.28,
+    "part_pct": 20.5
+   },
+   {
+    "valeur": "3",
+    "codes": 870,
+    "par_texte": 8.7,
+    "part_pct": 12.5
+   },
+   {
+    "valeur": "4",
+    "codes": 889,
+    "par_texte": 8.89,
+    "part_pct": 12.8
+   },
+   {
+    "valeur": "5",
+    "codes": 331,
+    "par_texte": 3.31,
+    "part_pct": 4.8
+   },
+   {
+    "valeur": "6",
+    "codes": 177,
+    "par_texte": 1.77,
+    "part_pct": 2.5
+   },
+   {
+    "valeur": "≥7",
+    "codes": 243,
+    "par_texte": 2.43,
+    "part_pct": 3.5
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 3718,
+    "par_texte": 37.18,
+    "part_pct": 53.4
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 3243,
+    "par_texte": 32.43,
+    "part_pct": 46.6
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 3903,
+    "par_texte": 39.03,
+    "part_pct": 56.1
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 2649,
+    "par_texte": 26.49,
+    "part_pct": 38.1
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 374,
+    "par_texte": 3.74,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 35,
+    "par_texte": 0.35,
+    "part_pct": 0.5
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 6552,
+    "par_texte": 65.52,
+    "part_pct": 94.1
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 409,
+    "par_texte": 4.09,
+    "part_pct": 5.9
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 4699,
+    "par_texte": 46.99,
+    "part_pct": 67.5
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 860,
+    "par_texte": 8.6,
+    "part_pct": 12.4
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 443,
+    "par_texte": 4.43,
+    "part_pct": 6.4
+   },
+   {
+    "valeur": "evenement",
+    "codes": 375,
+    "par_texte": 3.75,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 191,
+    "par_texte": 1.91,
+    "part_pct": 2.7
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 123,
+    "par_texte": 1.23,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 110,
+    "par_texte": 1.1,
+    "part_pct": 1.6
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 99,
+    "par_texte": 0.99,
+    "part_pct": 1.4
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 17,
+    "par_texte": 0.17,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 15,
+    "par_texte": 0.15,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "nom+propriete+type",
+    "codes": 8,
+    "par_texte": 0.08,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "meme+nom+propriete+relation+type",
+    "codes": 7,
+    "par_texte": 0.07,
+    "part_pct": 0.1
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 757,
+    "par_texte": 7.57,
+    "part_pct": 10.9
+   },
+   {
+    "valeur": "3",
+    "codes": 1155,
+    "par_texte": 11.55,
+    "part_pct": 16.6
+   },
+   {
+    "valeur": "4",
+    "codes": 1787,
+    "par_texte": 17.87,
+    "part_pct": 25.7
+   },
+   {
+    "valeur": "5",
+    "codes": 1991,
+    "par_texte": 19.91,
+    "part_pct": 28.6
+   },
+   {
+    "valeur": "6",
+    "codes": 1022,
+    "par_texte": 10.22,
+    "part_pct": 14.7
+   },
+   {
+    "valeur": "7",
+    "codes": 202,
+    "par_texte": 2.02,
+    "part_pct": 2.9
+   },
+   {
+    "valeur": "≥8",
+    "codes": 47,
+    "par_texte": 0.47,
+    "part_pct": 0.7
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 4895,
+    "par_texte": 48.95,
+    "part_pct": 70.3
+   },
+   {
+    "valeur": "lecture_sens",
+    "codes": 1034,
+    "par_texte": 10.34,
+    "part_pct": 14.9
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 726,
+    "par_texte": 7.26,
+    "part_pct": 10.4
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 171,
+    "par_texte": 1.71,
+    "part_pct": 2.5
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 125,
+    "par_texte": 1.25,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "inventaire_non_exhaustif+lecture_sens",
+    "codes": 10,
+    "par_texte": 0.1,
+    "part_pct": 0.1
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 5330,
+    "par_texte": 53.3,
+    "part_pct": 76.6
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 1227,
+    "par_texte": 12.27,
+    "part_pct": 17.6
+   },
+   "lecture_sens": {
+    "codes": 6167,
+    "par_texte": 61.67,
+    "part_pct": 88.6
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 1735,
+    "par_texte": 17.35,
+    "part_pct": 24.9
+   },
+   {
+    "valeur": "2",
+    "codes": 1461,
+    "par_texte": 14.61,
+    "part_pct": 21.0
+   },
+   {
+    "valeur": "3",
+    "codes": 1480,
+    "par_texte": 14.8,
+    "part_pct": 21.3
+   },
+   {
+    "valeur": "4",
+    "codes": 1044,
+    "par_texte": 10.44,
+    "part_pct": 15.0
+   },
+   {
+    "valeur": "5",
+    "codes": 686,
+    "par_texte": 6.86,
+    "part_pct": 9.9
+   },
+   {
+    "valeur": "6",
+    "codes": 291,
+    "par_texte": 2.91,
+    "part_pct": 4.2
+   },
+   {
+    "valeur": "7",
+    "codes": 106,
+    "par_texte": 1.06,
+    "part_pct": 1.5
+   },
+   {
+    "valeur": "8",
+    "codes": 77,
+    "par_texte": 0.77,
+    "part_pct": 1.1
+   },
+   {
+    "valeur": "9–12",
+    "codes": 79,
+    "par_texte": 0.79,
+    "part_pct": 1.1
+   },
+   {
+    "valeur": "≥13",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 2.96,
+   "med": 3,
+   "p90": 5,
+   "max": 14
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 2.97,
+   "med": 3,
+   "p90": 5,
+   "max": 14
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 5262,
+    "par_texte": 52.62,
+    "part_pct": 75.6
+   },
+   {
+    "valeur": "2",
+    "codes": 1060,
+    "par_texte": 10.6,
+    "part_pct": 15.2
+   },
+   {
+    "valeur": "3",
+    "codes": 348,
+    "par_texte": 3.48,
+    "part_pct": 5.0
+   },
+   {
+    "valeur": "4",
+    "codes": 151,
+    "par_texte": 1.51,
+    "part_pct": 2.2
+   },
+   {
+    "valeur": "5",
+    "codes": 56,
+    "par_texte": 0.56,
+    "part_pct": 0.8
+   },
+   {
+    "valeur": "≥6",
+    "codes": 84,
+    "par_texte": 0.84,
+    "part_pct": 1.2
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 6563,
+    "par_texte": 65.63,
+    "part_pct": 94.3
+   },
+   {
+    "valeur": "2",
+    "codes": 337,
+    "par_texte": 3.37,
+    "part_pct": 4.8
+   },
+   {
+    "valeur": "3",
+    "codes": 59,
+    "par_texte": 0.59,
+    "part_pct": 0.8
+   },
+   {
+    "valeur": "4",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "5",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 6192,
+    "par_texte": 61.92,
+    "part_pct": 89.0
+   },
+   {
+    "valeur": "v1",
+    "codes": 374,
+    "par_texte": 3.74,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "n2",
+    "codes": 317,
+    "par_texte": 3.17,
+    "part_pct": 4.6
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 31,
+    "par_texte": 0.31,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "n1 r1",
+    "codes": 20,
+    "par_texte": 0.2,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 15,
+    "par_texte": 0.15,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "n3",
+    "codes": 6,
+    "par_texte": 0.06,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "a1 n1 v1",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "a1 n2 v1",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 2474,
+    "par_texte": 24.74,
+    "part_pct": 35.5
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 1838,
+    "par_texte": 18.38,
+    "part_pct": 26.4
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 1408,
+    "par_texte": 14.08,
+    "part_pct": 20.2
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 1241,
+    "par_texte": 12.41,
+    "part_pct": 17.8
+   }
+  ]
+ },
+ "en_negatif": {
+  "textes_mesures": 100,
+  "codes_total": 6417,
+  "codes_par_texte": {
+   "moy": 64.17,
+   "med": 64.0,
+   "p90": 97,
+   "max": 136
+  },
+  "statut_requete": [
+   {
+    "valeur": "partielle",
+    "codes": 3601,
+    "par_texte": 36.01,
+    "part_pct": 56.1
+   },
+   {
+    "valeur": "compilee",
+    "codes": 2816,
+    "par_texte": 28.16,
+    "part_pct": 43.9
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 2647,
+    "par_texte": 26.47,
+    "part_pct": 41.2
+   },
+   {
+    "valeur": "2",
+    "codes": 1398,
+    "par_texte": 13.98,
+    "part_pct": 21.8
+   },
+   {
+    "valeur": "3",
+    "codes": 803,
+    "par_texte": 8.03,
+    "part_pct": 12.5
+   },
+   {
+    "valeur": "4",
+    "codes": 829,
+    "par_texte": 8.29,
+    "part_pct": 12.9
+   },
+   {
+    "valeur": "5",
+    "codes": 318,
+    "par_texte": 3.18,
+    "part_pct": 5.0
+   },
+   {
+    "valeur": "6",
+    "codes": 188,
+    "par_texte": 1.88,
+    "part_pct": 2.9
+   },
+   {
+    "valeur": "≥7",
+    "codes": 234,
+    "par_texte": 2.34,
+    "part_pct": 3.6
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 3572,
+    "par_texte": 35.72,
+    "part_pct": 55.7
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 2845,
+    "par_texte": 28.45,
+    "part_pct": 44.3
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 3746,
+    "par_texte": 37.46,
+    "part_pct": 58.4
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 2302,
+    "par_texte": 23.02,
+    "part_pct": 35.9
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 345,
+    "par_texte": 3.45,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 24,
+    "par_texte": 0.24,
+    "part_pct": 0.4
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 6048,
+    "par_texte": 60.48,
+    "part_pct": 94.2
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 369,
+    "par_texte": 3.69,
+    "part_pct": 5.8
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 4250,
+    "par_texte": 42.5,
+    "part_pct": 66.2
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 825,
+    "par_texte": 8.25,
+    "part_pct": 12.9
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 412,
+    "par_texte": 4.12,
+    "part_pct": 6.4
+   },
+   {
+    "valeur": "evenement",
+    "codes": 346,
+    "par_texte": 3.46,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 199,
+    "par_texte": 1.99,
+    "part_pct": 3.1
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 131,
+    "par_texte": 1.31,
+    "part_pct": 2.0
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 102,
+    "par_texte": 1.02,
+    "part_pct": 1.6
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 94,
+    "par_texte": 0.94,
+    "part_pct": 1.5
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 12,
+    "par_texte": 0.12,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "nom+propriete+relation+type",
+    "codes": 11,
+    "par_texte": 0.11,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 9,
+    "par_texte": 0.09,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "meme+nom+propriete+relation+type",
+    "codes": 8,
+    "par_texte": 0.08,
+    "part_pct": 0.1
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 707,
+    "par_texte": 7.07,
+    "part_pct": 11.0
+   },
+   {
+    "valeur": "3",
+    "codes": 1090,
+    "par_texte": 10.9,
+    "part_pct": 17.0
+   },
+   {
+    "valeur": "4",
+    "codes": 1691,
+    "par_texte": 16.91,
+    "part_pct": 26.4
+   },
+   {
+    "valeur": "5",
+    "codes": 1794,
+    "par_texte": 17.94,
+    "part_pct": 28.0
+   },
+   {
+    "valeur": "6",
+    "codes": 918,
+    "par_texte": 9.18,
+    "part_pct": 14.3
+   },
+   {
+    "valeur": "7",
+    "codes": 182,
+    "par_texte": 1.82,
+    "part_pct": 2.8
+   },
+   {
+    "valeur": "≥8",
+    "codes": 35,
+    "par_texte": 0.35,
+    "part_pct": 0.5
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 4563,
+    "par_texte": 45.63,
+    "part_pct": 71.1
+   },
+   {
+    "valeur": "lecture_sens",
+    "codes": 928,
+    "par_texte": 9.28,
+    "part_pct": 14.5
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 675,
+    "par_texte": 6.75,
+    "part_pct": 10.5
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 124,
+    "par_texte": 1.24,
+    "part_pct": 1.9
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "inventaire_non_exhaustif+lecture_sens",
+    "codes": 10,
+    "par_texte": 0.1,
+    "part_pct": 0.2
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 4904,
+    "par_texte": 49.04,
+    "part_pct": 76.4
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 1077,
+    "par_texte": 10.77,
+    "part_pct": 16.8
+   },
+   "lecture_sens": {
+    "codes": 5687,
+    "par_texte": 56.87,
+    "part_pct": 88.6
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 1572,
+    "par_texte": 15.72,
+    "part_pct": 24.5
+   },
+   {
+    "valeur": "2",
+    "codes": 1376,
+    "par_texte": 13.76,
+    "part_pct": 21.4
+   },
+   {
+    "valeur": "3",
+    "codes": 1413,
+    "par_texte": 14.13,
+    "part_pct": 22.0
+   },
+   {
+    "valeur": "4",
+    "codes": 969,
+    "par_texte": 9.69,
+    "part_pct": 15.1
+   },
+   {
+    "valeur": "5",
+    "codes": 581,
+    "par_texte": 5.81,
+    "part_pct": 9.1
+   },
+   {
+    "valeur": "6",
+    "codes": 257,
+    "par_texte": 2.57,
+    "part_pct": 4.0
+   },
+   {
+    "valeur": "7",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "8",
+    "codes": 54,
+    "par_texte": 0.54,
+    "part_pct": 0.8
+   },
+   {
+    "valeur": "9–12",
+    "codes": 75,
+    "par_texte": 0.75,
+    "part_pct": 1.2
+   },
+   {
+    "valeur": "≥13",
+    "codes": 3,
+    "par_texte": 0.03,
+    "part_pct": 0.0
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 2.95,
+   "med": 3,
+   "p90": 5,
+   "max": 14
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 2.95,
+   "med": 3,
+   "p90": 5,
+   "max": 14
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 4851,
+    "par_texte": 48.51,
+    "part_pct": 75.6
+   },
+   {
+    "valeur": "2",
+    "codes": 1062,
+    "par_texte": 10.62,
+    "part_pct": 16.5
+   },
+   {
+    "valeur": "3",
+    "codes": 286,
+    "par_texte": 2.86,
+    "part_pct": 4.5
+   },
+   {
+    "valeur": "4",
+    "codes": 117,
+    "par_texte": 1.17,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "5",
+    "codes": 42,
+    "par_texte": 0.42,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "≥6",
+    "codes": 59,
+    "par_texte": 0.59,
+    "part_pct": 0.9
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 6062,
+    "par_texte": 60.62,
+    "part_pct": 94.5
+   },
+   {
+    "valeur": "2",
+    "codes": 308,
+    "par_texte": 3.08,
+    "part_pct": 4.8
+   },
+   {
+    "valeur": "3",
+    "codes": 43,
+    "par_texte": 0.43,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "4",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "5",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 5722,
+    "par_texte": 57.22,
+    "part_pct": 89.2
+   },
+   {
+    "valeur": "v1",
+    "codes": 345,
+    "par_texte": 3.45,
+    "part_pct": 5.4
+   },
+   {
+    "valeur": "n2",
+    "codes": 290,
+    "par_texte": 2.9,
+    "part_pct": 4.5
+   },
+   {
+    "valeur": "n1 r1",
+    "codes": 20,
+    "par_texte": 0.2,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 19,
+    "par_texte": 0.19,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 9,
+    "par_texte": 0.09,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 3,
+    "par_texte": 0.03,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "n2 v1",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "n3",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "a1 n1 v1",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 2351,
+    "par_texte": 23.51,
+    "part_pct": 36.6
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 1764,
+    "par_texte": 17.64,
+    "part_pct": 27.5
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 1250,
+    "par_texte": 12.5,
+    "part_pct": 19.5
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 1052,
+    "par_texte": 10.52,
+    "part_pct": 16.4
+   }
+  ]
+ },
+ "en_indetermine": {
+  "textes_mesures": 100,
+  "codes_total": 5341,
+  "codes_par_texte": {
+   "moy": 53.41,
+   "med": 50.5,
+   "p90": 82,
+   "max": 121
+  },
+  "statut_requete": [
+   {
+    "valeur": "partielle",
+    "codes": 3016,
+    "par_texte": 30.16,
+    "part_pct": 56.5
+   },
+   {
+    "valeur": "compilee",
+    "codes": 2325,
+    "par_texte": 23.25,
+    "part_pct": 43.5
+   }
+  ],
+  "nombre_atomes_requete": [
+   {
+    "valeur": "1",
+    "codes": 2249,
+    "par_texte": 22.49,
+    "part_pct": 42.1
+   },
+   {
+    "valeur": "2",
+    "codes": 1140,
+    "par_texte": 11.4,
+    "part_pct": 21.3
+   },
+   {
+    "valeur": "3",
+    "codes": 702,
+    "par_texte": 7.02,
+    "part_pct": 13.1
+   },
+   {
+    "valeur": "4",
+    "codes": 694,
+    "par_texte": 6.94,
+    "part_pct": 13.0
+   },
+   {
+    "valeur": "5",
+    "codes": 253,
+    "par_texte": 2.53,
+    "part_pct": 4.7
+   },
+   {
+    "valeur": "6",
+    "codes": 134,
+    "par_texte": 1.34,
+    "part_pct": 2.5
+   },
+   {
+    "valeur": "≥7",
+    "codes": 169,
+    "par_texte": 1.69,
+    "part_pct": 3.2
+   }
+  ],
+  "requete_avec_disjonction": [
+   {
+    "valeur": "avec ou",
+    "codes": 2958,
+    "par_texte": 29.58,
+    "part_pct": 55.4
+   },
+   {
+    "valeur": "sans ou",
+    "codes": 2383,
+    "par_texte": 23.83,
+    "part_pct": 44.6
+   }
+  ],
+  "forme_requete": [
+   {
+    "valeur": "plusieurs conditions, sans événement",
+    "codes": 3073,
+    "par_texte": 30.73,
+    "part_pct": 57.5
+   },
+   {
+    "valeur": "une seule condition type(X,T)",
+    "codes": 1928,
+    "par_texte": 19.28,
+    "part_pct": 36.1
+   },
+   {
+    "valeur": "une seule condition autre : evenement",
+    "codes": 321,
+    "par_texte": 3.21,
+    "part_pct": 6.0
+   },
+   {
+    "valeur": "plusieurs conditions, avec événement",
+    "codes": 19,
+    "par_texte": 0.19,
+    "part_pct": 0.4
+   }
+  ],
+  "sans_evenement": [
+   {
+    "valeur": "sans événement",
+    "codes": 5001,
+    "par_texte": 50.01,
+    "part_pct": 93.6
+   },
+   {
+    "valeur": "avec événement",
+    "codes": 340,
+    "par_texte": 3.4,
+    "part_pct": 6.4
+   }
+  ],
+  "atomes_presents": [
+   {
+    "valeur": "type",
+    "codes": 3551,
+    "par_texte": 35.51,
+    "part_pct": 66.5
+   },
+   {
+    "valeur": "propriete+type",
+    "codes": 684,
+    "par_texte": 6.84,
+    "part_pct": 12.8
+   },
+   {
+    "valeur": "evenement",
+    "codes": 326,
+    "par_texte": 3.26,
+    "part_pct": 6.1
+   },
+   {
+    "valeur": "relation+type",
+    "codes": 322,
+    "par_texte": 3.22,
+    "part_pct": 6.0
+   },
+   {
+    "valeur": "nom+relation+type",
+    "codes": 168,
+    "par_texte": 1.68,
+    "part_pct": 3.1
+   },
+   {
+    "valeur": "nom+type",
+    "codes": 98,
+    "par_texte": 0.98,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "propriete+relation+type",
+    "codes": 73,
+    "par_texte": 0.73,
+    "part_pct": 1.4
+   },
+   {
+    "valeur": "distincts+nom+relation+type",
+    "codes": 71,
+    "par_texte": 0.71,
+    "part_pct": 1.3
+   },
+   {
+    "valeur": "genre",
+    "codes": 14,
+    "par_texte": 0.14,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "evenement+role+type",
+    "codes": 10,
+    "par_texte": 0.1,
+    "part_pct": 0.2
+   },
+   {
+    "valeur": "nom+propriete+type",
+    "codes": 7,
+    "par_texte": 0.07,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "evenement+type",
+    "codes": 4,
+    "par_texte": 0.04,
+    "part_pct": 0.1
+   }
+  ],
+  "profondeur_notation_arbre": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "2",
+    "codes": 579,
+    "par_texte": 5.79,
+    "part_pct": 10.8
+   },
+   {
+    "valeur": "3",
+    "codes": 895,
+    "par_texte": 8.95,
+    "part_pct": 16.8
+   },
+   {
+    "valeur": "4",
+    "codes": 1321,
+    "par_texte": 13.21,
+    "part_pct": 24.7
+   },
+   {
+    "valeur": "5",
+    "codes": 1626,
+    "par_texte": 16.26,
+    "part_pct": 30.4
+   },
+   {
+    "valeur": "6",
+    "codes": 735,
+    "par_texte": 7.35,
+    "part_pct": 13.8
+   },
+   {
+    "valeur": "7",
+    "codes": 154,
+    "par_texte": 1.54,
+    "part_pct": 2.9
+   },
+   {
+    "valeur": "≥8",
+    "codes": 31,
+    "par_texte": 0.31,
+    "part_pct": 0.6
+   }
+  ],
+  "natures_meilleure_preuve": [
+   {
+    "valeur": "connaissance_non_attestee+lecture_sens",
+    "codes": 3793,
+    "par_texte": 37.93,
+    "part_pct": 71.0
+   },
+   {
+    "valeur": "lecture_sens",
+    "codes": 852,
+    "par_texte": 8.52,
+    "part_pct": 16.0
+   },
+   {
+    "valeur": "inventaire_non_exhaustif",
+    "codes": 492,
+    "par_texte": 4.92,
+    "part_pct": 9.2
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif",
+    "codes": 118,
+    "par_texte": 1.18,
+    "part_pct": 2.2
+   },
+   {
+    "valeur": "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens",
+    "codes": 77,
+    "par_texte": 0.77,
+    "part_pct": 1.4
+   },
+   {
+    "valeur": "inventaire_non_exhaustif+lecture_sens",
+    "codes": 9,
+    "par_texte": 0.09,
+    "part_pct": 0.2
+   }
+  ],
+  "codes_avec_au_moins_une_preuve_de_nature": {
+   "connaissance_non_attestee": {
+    "codes": 4069,
+    "par_texte": 40.69,
+    "part_pct": 76.2
+   },
+   "inventaire_non_exhaustif": {
+    "codes": 793,
+    "par_texte": 7.93,
+    "part_pct": 14.8
+   },
+   "lecture_sens": {
+    "codes": 4794,
+    "par_texte": 47.94,
+    "part_pct": 89.8
+   },
+   "identite": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "connaissance_contestee": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   "etabli": {
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  },
+  "hypotheses_par_conclusion_H_min_des_preuves_emises": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 1323,
+    "par_texte": 13.23,
+    "part_pct": 24.8
+   },
+   {
+    "valeur": "2",
+    "codes": 1182,
+    "par_texte": 11.82,
+    "part_pct": 22.1
+   },
+   {
+    "valeur": "3",
+    "codes": 1137,
+    "par_texte": 11.37,
+    "part_pct": 21.3
+   },
+   {
+    "valeur": "4",
+    "codes": 723,
+    "par_texte": 7.23,
+    "part_pct": 13.5
+   },
+   {
+    "valeur": "5",
+    "codes": 524,
+    "par_texte": 5.24,
+    "part_pct": 9.8
+   },
+   {
+    "valeur": "6",
+    "codes": 226,
+    "par_texte": 2.26,
+    "part_pct": 4.2
+   },
+   {
+    "valeur": "7",
+    "codes": 97,
+    "par_texte": 0.97,
+    "part_pct": 1.8
+   },
+   {
+    "valeur": "8",
+    "codes": 68,
+    "par_texte": 0.68,
+    "part_pct": 1.3
+   },
+   {
+    "valeur": "9–12",
+    "codes": 53,
+    "par_texte": 0.53,
+    "part_pct": 1.0
+   },
+   {
+    "valeur": "≥13",
+    "codes": 8,
+    "par_texte": 0.08,
+    "part_pct": 0.1
+   }
+  ],
+  "H_min_stats_sur_les_codes": {
+   "moy": 2.96,
+   "med": 3,
+   "p90": 5,
+   "max": 26
+  },
+  "H_opt_stats_sur_les_codes": {
+   "moy": 2.98,
+   "med": 3,
+   "p90": 5,
+   "max": 26
+  },
+  "preuves_par_code": [
+   {
+    "valeur": "1",
+    "codes": 4260,
+    "par_texte": 42.6,
+    "part_pct": 79.8
+   },
+   {
+    "valeur": "2",
+    "codes": 765,
+    "par_texte": 7.65,
+    "part_pct": 14.3
+   },
+   {
+    "valeur": "3",
+    "codes": 192,
+    "par_texte": 1.92,
+    "part_pct": 3.6
+   },
+   {
+    "valeur": "4",
+    "codes": 72,
+    "par_texte": 0.72,
+    "part_pct": 1.3
+   },
+   {
+    "valeur": "5",
+    "codes": 25,
+    "par_texte": 0.25,
+    "part_pct": 0.5
+   },
+   {
+    "valeur": "≥6",
+    "codes": 27,
+    "par_texte": 0.27,
+    "part_pct": 0.5
+   }
+  ],
+  "conditions_appuyees_meilleure_preuve": [
+   {
+    "valeur": "0",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "1",
+    "codes": 5104,
+    "par_texte": 51.04,
+    "part_pct": 95.6
+   },
+   {
+    "valeur": "2",
+    "codes": 198,
+    "par_texte": 1.98,
+    "part_pct": 3.7
+   },
+   {
+    "valeur": "3",
+    "codes": 38,
+    "par_texte": 0.38,
+    "part_pct": 0.7
+   },
+   {
+    "valeur": "4",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "5",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "≥6",
+    "codes": 0,
+    "par_texte": 0.0,
+    "part_pct": 0.0
+   }
+  ],
+  "categories_des_appuis_meilleure_preuve": [
+   {
+    "valeur": "n1",
+    "codes": 4783,
+    "par_texte": 47.83,
+    "part_pct": 89.6
+   },
+   {
+    "valeur": "v1",
+    "codes": 321,
+    "par_texte": 3.21,
+    "part_pct": 6.0
+   },
+   {
+    "valeur": "n2",
+    "codes": 187,
+    "par_texte": 1.87,
+    "part_pct": 3.5
+   },
+   {
+    "valeur": "n1 r1",
+    "codes": 20,
+    "par_texte": 0.2,
+    "part_pct": 0.4
+   },
+   {
+    "valeur": "n1 v1",
+    "codes": 14,
+    "par_texte": 0.14,
+    "part_pct": 0.3
+   },
+   {
+    "valeur": "n2 r1",
+    "codes": 8,
+    "par_texte": 0.08,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "v2",
+    "codes": 5,
+    "par_texte": 0.05,
+    "part_pct": 0.1
+   },
+   {
+    "valeur": "a1 n1",
+    "codes": 2,
+    "par_texte": 0.02,
+    "part_pct": 0.0
+   },
+   {
+    "valeur": "n3",
+    "codes": 1,
+    "par_texte": 0.01,
+    "part_pct": 0.0
+   }
+  ],
+  "croisement_forme_x_statut": [
+   {
+    "valeur": "autre / partielle",
+    "codes": 1946,
+    "par_texte": 19.46,
+    "part_pct": 36.4
+   },
+   {
+    "valeur": "autre / compilee",
+    "codes": 1467,
+    "par_texte": 14.67,
+    "part_pct": 27.5
+   },
+   {
+    "valeur": "type seul / partielle",
+    "codes": 1070,
+    "par_texte": 10.7,
+    "part_pct": 20.0
+   },
+   {
+    "valeur": "type seul / compilee",
+    "codes": 858,
+    "par_texte": 8.58,
+    "part_pct": 16.1
+   }
+  ]
+ }
+}

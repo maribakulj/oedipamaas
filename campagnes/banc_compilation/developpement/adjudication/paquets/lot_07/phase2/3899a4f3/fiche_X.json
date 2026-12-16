@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3899a4f3",
+  "notation": "71Y2(Eccles. 12:11)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'the sayings of the wise are like goads ...' ~ God whipping the Preacher",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » après une citation : « X ~ Y »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'les paroles des sages sont comme des aiguillons ...' ~ Dieu fouettant le Prêcheur » : même marque"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "God whipping the Preacher",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "participe « whipping » : God (agent) et the Preacher (patient) sont deux figures"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« God », « whipping »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Y2(...)",
+   "mots": "book of Ecclesiastes, the Preacher (with BOOK CHAPTER:VERSE)",
+   "description": "le livre de l'Ecclésiaste ; la référence Eccles. 12:11 est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'image traite de la citation de l'Ecclésiaste sous l'aspect de la scène où Dieu fouette le Prêcheur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:the_sayings_of_the_wise_are_like_goads",
+      "marque": "difference",
+      "mots": "the sayings of the wise are like goads"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GOD",
+      "marque": "difference",
+      "mots": "God"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:preacher",
+      "marque": "non_distinctif",
+      "mots": "the Preacher"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:whip",
+      "marque": "difference",
+      "mots": "whipping"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "God whipping"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "the Preacher"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "God whipping the Preacher"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien « au sujet de » entre la citation et la scène"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "La citation entre guillemets est un discours cité, non un D6 : le libellé ne contient pas de référence (elle est dans la notation). Je la prends comme un référent de sorte concept, type le contenu (5.6), sujet du « ~ ». Le guide ne dit pas comment écrire une citation sans verbe de parole : lecture douteuse. « the Preacher » : nom commun à majuscule, un type."
+}

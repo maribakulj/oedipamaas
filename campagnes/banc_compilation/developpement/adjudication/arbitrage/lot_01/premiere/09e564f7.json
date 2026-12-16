@@ -1,0 +1,69 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "09e564f7",
+    "notation": "41A3914",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "toilettes, cabinets",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« toilettes » est l'un des termes, et le seul : « WC » n'en est pas un (3.2, critère 2)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« lavatory, water-closet » : deux termes, ce qui ne contredit pas"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des toilettes, des cabinets (un même lieu)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:toilettes",
+                "lex:cabinets"
+              ]
+            },
+            "marque": "difference",
+            "mots": "toilettes, cabinets"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), toilettes), type(v(x), cabinets)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Synonymes par les mots-clés (3.2) ; Φ identique à celui d'une énumération. « toilettes » et « cabinets » ne s'emploient qu'au pluriel en ce sens : je garde la forme du mot (le singulier « toilette » est un autre mot) ; le guide fixe le singulier sans prévoir ce cas. Le parent (alimentation en eau) n'implique pas les toilettes : différence."
+}

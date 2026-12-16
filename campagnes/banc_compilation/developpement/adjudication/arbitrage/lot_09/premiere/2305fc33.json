@@ -1,0 +1,98 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2305fc33",
+  "notation": "83(OVID, Metamorphoses III:50-94)",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Cadmus kills the Dragon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe dont Cadmus et le dragon (un animal) sont les participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Cadmus tue le dragon",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CADMUS",
+      "marque": "difference",
+      "mots": "Cadmus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:kill",
+      "marque": "difference",
+      "mots": "kills"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Cadmus kills"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:dragon",
+      "marque": "difference",
+      "mots": "Dragon"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "kills the Dragon"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "kills"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CADMUS']), evenement(v(k), kill), role(v(k), agent, v(c)), type(v(d), dragon), role(v(k), patient, v(d)), distincts(v(c), v(d))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un D2. Pas de D8 : la notation n'a pas de suffixe après la parenthèse, et la référence au texte est dans la notation, non dans le libellé (hors de Φ). « the Dragon » : nom commun à majuscule, un type (5.3 ; le français dit « le dragon »). Le parent est une liste de noms que les sœurs reprennent séparément : il n'implique pas Cadmus (R-32), et toutes les sœurs ne le nomment pas : tout est différence."
+}

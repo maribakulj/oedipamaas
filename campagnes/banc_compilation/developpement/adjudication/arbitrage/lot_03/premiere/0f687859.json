@@ -1,0 +1,130 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0f687859",
+  "notation": "29",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "surréalités, représentations surréalistes, fantastiques",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« surréalité » : un seul terme, au lemme près (3.2, règle 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« surrealia, surrealistic representations » : moins de termes (règle 1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "surréalistes, fantastiques",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« surrealistic » : un seul adjectif pour deux (règle 1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "représentations surréalistes, fantastiques",
+   "precisions": {
+    "genre": [
+     "genre_pur"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« représentations » : un mot de genre (4.1), sans sujet dit"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« surrealistic representations »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des surréalités figurées, ou une œuvre qui est une représentation surréaliste ou fantastique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:surréalité",
+      "marque": "difference",
+      "mots": "surréalités"
+     },
+     {
+      "id": "e2",
+      "nature": "genre",
+      "genre": {
+       "union": [
+        "lex:représentation_surréaliste",
+        "lex:représentation_fantastique"
+       ]
+      },
+      "marque": "difference",
+      "mots": "représentations surréalistes, fantastiques"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1"
+       ],
+       [
+        "e2"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), 'surréalité'), genre('représentation_surréaliste'), genre('représentation_fantastique')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D7 lexical : aucune source ne montre que « représentations » désigne autre chose qu'un genre de l'œuvre (4.1). Les deux D1 sont des synonymes par la règle du 3.2 ; Φ : une disjonction entre le référent « surréalités » et le genre, dont le type est l'union des deux adjectifs restitués. Le genre ne pouvant porter de propriété, le mot de genre et son adjectif forment un type (5.2). Lecture de « fantastiques » comme adjectif."
+}

@@ -1,0 +1,148 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(AQUILIUS, M'.)1",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/170f1d7f.json",
+    "empreinte": "3e2aa0984c6b4e9430ceb0281abe2c69dec1bf804b0f563e46ef36b07336122c"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/170f1d7f/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/170f1d7f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "e2 type lex:person : non_distinctif",
+      "valeur_Y": "e2 type lex:person : difference",
+      "valeur_premiere": "type lex:person : difference",
+      "decision": "e2 (type lex:person) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "suffering, misfortune of Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)6"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)"
+        }
+      ],
+      "motif": "Le parent « (story of) Manius Aquilius » ne dit pas « person from classical history », et la sœur 98B(AQUILIUS, M'.)6 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "e3 référent lex:history : non_distinctif",
+      "valeur_Y": "e3 référent lex:history : difference",
+      "valeur_premiere": "référent lex:history : difference",
+      "decision": "e3 (référent lex:history) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "suffering, misfortune of Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)6"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)"
+        }
+      ],
+      "motif": "Le parent « (story of) Manius Aquilius » ne dit pas « person from classical history », et la sœur 98B(AQUILIUS, M'.)6 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 propriété lex:classical : non_distinctif",
+      "valeur_Y": "e4 propriété lex:classical : difference",
+      "valeur_premiere": "propriété lex:classical : difference",
+      "decision": "e4 (propriété lex:classical) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "suffering, misfortune of Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)6"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)"
+        }
+      ],
+      "motif": "Le parent « (story of) Manius Aquilius » ne dit pas « person from classical history », et la sœur 98B(AQUILIUS, M'.)6 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e5 relation lex:from : non_distinctif",
+      "valeur_Y": "e5 relation lex:from : difference",
+      "valeur_premiere": "relation lex:from : difference",
+      "decision": "e5 (relation lex:from) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "suffering, misfortune of Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)6"
+        },
+        {
+          "source": "parent",
+          "citation": "(story of) Manius Aquilius",
+          "notation": "98B(AQUILIUS, M'.)"
+        }
+      ],
+      "motif": "Le parent « (story of) Manius Aquilius » ne dit pas « person from classical history », et la sœur 98B(AQUILIUS, M'.)6 ne le contient ni ne l'implique : ni le parent ni toutes les sœurs ne l'impliquent, c'est une difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "q_ref illisible : la clé 'AQUILIUS M'.' contient une apostrophe non échappée",
+      "valeur_Y": "même défaut que X",
+      "valeur_premiere": "q_ref lisible : 'AQUILIUS M\\'.'",
+      "decision": "Accord rouvert (O-9) : le q_ref doit être un terme lisible ; l'apostrophe de la clé est échappée ('AQUILIUS M\\'.').",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "(story of) Manius Aquilius"
+        }
+      ],
+      "motif": "Le 7.1 écrit une clé de nom entre apostrophes ; une apostrophe interne non échappée coupe l'atome, et la requête n'est plus un terme du langage : le q_ref des deux fiches ne dit pas Φ. La classe representable_equivalente reste juste ; seule l'écriture de Q est corrigée.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/170f1d7f.json"
+}

@@ -1,0 +1,115 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "2da2e0e8",
+    "notation": "12A913",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "profanation de reliques ~ insinuations antisémites",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« insinuations antisémites » : l'aspect est le parent même",
+          "notation": "12A91"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une profanation de reliques, au sujet des insinuations antisémites",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:profanation",
+            "marque": "difference",
+            "mots": "profanation"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:relique",
+            "marque": "difference",
+            "mots": "reliques"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:insinuation",
+            "marque": "non_distinctif",
+            "mots": "insinuations"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:antisémite",
+            "marque": "non_distinctif",
+            "mots": "antisémites"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4",
+              "e5"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« profanation de reliques » : nom d'action et « de » + chose, un événement et son patient (5.6), sans construction. Le « ~ » s'écrit par un theme (4.3) ; l'aspect est le libellé du parent : non distinctif, et la lecture reste non représentable (7.2). La profanation n'est que dans la sœur 12A912, pas dans toutes : différence."
+}

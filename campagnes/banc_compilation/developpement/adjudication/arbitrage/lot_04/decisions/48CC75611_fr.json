@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48CC75611",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/7d72bd0b.json",
+    "empreinte": "6712b11ac8ed735b17fa27100cab4727f7ce4009c03ed4cbac81c65a129b2e6c"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/7d72bd0b/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/7d72bd0b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "lieu lex:air et propriété lex:plein",
+      "valeur_Y": "lieu lex:plein_air (un seul type)",
+      "valeur_premiere": "lieu lex:air et propriété lex:plein",
+      "decision": "référent lex:air, propriété lex:plein",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« out of doors » : plusieurs mots, aucun mot unique pour « plein air »"
+        },
+        {
+          "source": "parent",
+          "citation": "« musique instrumentale populaire - CC - en plein air »",
+          "notation": "48CC7561"
+        }
+      ],
+      "motif": "Même lecture. Le 5.2 ne compose un type que si une source le donne d'un seul mot (autre langue, mots-clés, mot de genre) ; aucune ne le fait : « plein air » se décompose.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7d72bd0b.json",
+  "regles_creees": []
+}

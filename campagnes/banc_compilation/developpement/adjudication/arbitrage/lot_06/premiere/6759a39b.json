@@ -1,0 +1,115 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6759a39b",
+    "notation": "48AA98312",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "vrilles ~ ornement - AA - stylisé",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "48A98312",
+          "citation": "« vrilles ~ ornement » : le même « ~ »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des vrilles, traitées sous l'aspect de l'ornement stylisé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:vrille",
+            "marque": "non_distinctif",
+            "mots": "vrilles"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:ornement",
+            "marque": "non_distinctif",
+            "mots": "ornement"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:stylisé",
+            "marque": "non_distinctif",
+            "mots": "stylisé"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : les vrilles au sujet de l'ornement"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des vrilles stylisées (la qualification portée par les vrilles figurées, hors de l'aspect)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« stylisé » est au masculin singulier : il s'accorde avec « ornement », non avec « vrilles »"
+        },
+        {
+          "source": "parent",
+          "notation": "48AA9831",
+          "citation": "« feuillage, vrilles, branches ~ ornement - AA - stylisé » : le même accord avec « ornement »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées (4.10) : 48A98312 donne les vrilles et le « ~ », 48AA9831 l'ornement stylisé : tout est non distinctif (§ 6). Le rattachement de « stylisé » se lit sur l'accord français (ornement) ; l'anglais ne tranche pas. La lecture reste non représentable (« ~ », 7.2) quel que soit ce rattachement."
+}

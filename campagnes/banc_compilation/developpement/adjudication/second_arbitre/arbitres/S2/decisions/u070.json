@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71E127",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u070.json",
+  "empreinte": "67d9cc7ac666dc2256350728e8054ea725d73a9f9559a3a20abe138490277f1c"
+ },
+ "fiches": {
+  "X": "paquets/u070/fiche_X.json",
+  "Y": "paquets/u070/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "les Israélites, patients de l'événement lex:come_to_war",
+   "valeur_Y": "une relation lex:against des Amalécites vers les Israélites",
+   "valeur_premiere": "les Israélites, patients de l'événement lex:war (R-14)",
+   "decision": "les Israélites : rôle patient de l'événement de guerre",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« come to war against the Israelites » : « against » marque l'adversaire"
+    }
+   ],
+   "motif": "R-14 : l'adversaire d'une action (« against X ») est un participant de l'événement, rôle patient, non une relation. Le point ne porte pas sur l'écriture de « come to war » (une locution chez X et Y, deux événements reliés par R-31 dans la lecture première).",
+   "regles": [
+    "R-14"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u070.json",
+ "regles_creees": []
+}

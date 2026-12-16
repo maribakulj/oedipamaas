@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "294cd9e9",
+  "notation": "73B821",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "la Sainte Famille avec Jean Baptiste",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec », non régi par un verbe, entre un groupe de figures et une figure qui l'accompagne"
+    },
+    {
+     "source": "parent",
+     "citation": "« la Sainte famille en compagnie d'autres »",
+     "notation": "73B82"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la Sainte Famille, avec Jean-Baptiste enfant",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "SAINTE FAMILLE",
+      "marque": "non_distinctif",
+      "mots": "Sainte Famille"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JEAN BAPTISTE",
+      "marque": "difference",
+      "mots": "Jean Baptiste"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e2",
+      "type": "lex:enfant",
+      "marque": "difference",
+      "mots": "enfant"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(f), ['SAINTE FAMILLE']), nom(v(j), ['JEAN BAPTISTE']), type(v(j), enfant), relation(v(f), avec, v(j)), distincts(v(f), v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (enfant) » : un nom commun entre parenthèses sans « ou », pas un déclencheur ; un type sur Jean-Baptiste (l'autre langue : « (as child) »). « Sainte Famille » : un groupe nommé, écrit avec majuscule et sans article indéfini dans les deux langues : un nom (5.3). La Sainte Famille est dans le parent ; le compagnon, lui, distingue."
+}

@@ -1,0 +1,86 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23F",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/dd2652bc.json",
+  "empreinte": "4c042703f4489fc4b17a9ac6b6e4dfed364e672163103b37260c757aed6fc9c1"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/dd2652bc/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/dd2652bc/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "le libellé entier",
+   "valeur_Y": "« paysages »",
+   "valeur_premiere": "le libellé entier",
+   "decision": "le mot de genre et son complément : le libellé entier",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« saisons de l'année exprimées par des paysages » : le sujet du genre est dit par la proposition participiale"
+    }
+   ],
+   "motif": "2.2 : l'étendue d'un D7 est le mot de genre et son complément ; ici ce qui dit le sujet des paysages (« saisons de l'année exprimées par ») en fait partie, comme « of Christ » dans « 'portraits' of Christ ». Erreur sur l'étendue seule (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "saisons : concept ; année : concept",
+   "valeur_Y": "saisons : entite ; année : individu",
+   "valeur_premiere": "saisons : entite ; année : individu",
+   "decision": "point de sorte : saisons entite, année individu",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« saisons de l'année » : un pluriel et un singulier, sans « ~ », ni parole, ni but"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-25 : la sorte concept ne se donne qu'à un référent que le libellé marque comme non figuré (aspect d'un theme, contenu d'une parole, cause ou but) ; le sujet d'un genre n'est pas dans cette liste. Sinon, pluriel : entite ; singulier : individu (5.13).",
+   "regles": [
+    "R-25"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sujet_oeuvre : sujets les saisons",
+   "valeur_Y": "sujet_oeuvre : sujets les saisons et l'année",
+   "valeur_premiere": "sujets les saisons",
+   "decision": "le sujet de l'œuvre est les saisons ; l'année leur est reliée par lex:de",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« saisons de l'année exprimées » : le participe s'accorde au féminin pluriel avec « saisons »"
+    }
+   ],
+   "motif": "4.1 : le sujet_oeuvre relie l'œuvre à ce qu'elle représente. Le participe « exprimées » a pour sujet « saisons » ; l'année n'est qu'un complément du nom, déjà écrit par la relation lex:de, et ne fait pas un second sujet de l'œuvre.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/dd2652bc.json",
+ "regles_creees": []
+}

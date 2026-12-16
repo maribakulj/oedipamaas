@@ -1,0 +1,20 @@
+{
+ "graine": 20261128,
+ "joconde": {
+  "eligibles_longs": 2614,
+  "eligibles_courts": 18091,
+  "exclus": 4974,
+  "plafond_par_musee": 60,
+  "musees": 276,
+  "documents": 1989,
+  "sha256_textes": "1067b5a6d131ce624411e327cf2bfee015b85bd9190d6fd858d890bf087cc007",
+  "mots_espaces": 87069
+ },
+ "iconclass": {
+  "eligibles": 40685,
+  "documents": 2500,
+  "sha256_textes": "99334eee2b27b77b7739035a77a094c23861d3fcc5327c40cdfbe6dc0d9e8820",
+  "mots_espaces": 26732
+ },
+ "stanza": "1.10.1"
+}

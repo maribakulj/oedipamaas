@@ -1,0 +1,165 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3899a4f3",
+  "notation": "71Y2(Eccles. 12:11)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'the sayings of the wise are like goads ...' ~ God whipping the Preacher",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'a generation goes and a generation comes ...' ~ the three ages of man » : même gabarit",
+     "notation": "71Y2(Eccles. 1:4)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "God whipping the Preacher",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un participe « whipping » à complément : deux figures, God et the Preacher"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« whipping », « God »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Y2(...)",
+   "mots": "book of Ecclesiastes, the Preacher (with BOOK CHAPTER:VERSE)",
+   "description": "le livre de l'Ecclésiaste et son Prêcheur"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le verset cité, traité sous l'aspect de Dieu fouettant le Prêcheur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:the_sayings_of_the_wise_are_like_goads",
+      "mots": "'the sayings of the wise are like goads ...'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "GOD",
+      "mots": "God"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:whip",
+      "mots": "whipping"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "mots": "God whipping"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PREACHER",
+      "mots": "Preacher"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "whipping the Preacher"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e2",
+       "e5"
+      ],
+      "mots": "God whipping the Preacher"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le verset et la scène"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le texte entre guillemets simples est une citation (discours rapporté, 5.6) : aucun déclencheur à l'intérieur (pas de D4 pour « of the wise »), écrite comme un référent `concept` d'un seul type. « the Preacher » : nom (majuscule, deux langues), doute. Pas de D6 : aucune référence dans le libellé. « ~ Y » : choix des sujets et de l'aspect suit 4.3."
+}

@@ -1,0 +1,58 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "3a18804c", "notation": "71Q", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["possession_parente"],
+      "etendue": "histoire d'Esther",
+      "indices": [
+        {"source": "libelle", "citation": "« de » suivi d'une figure (« Esther ») après « histoire », qui n'est pas un nom d'action, et sans parenthèses (ce n'est pas le préfixe de gabarit « (histoire de) ») : D4 (2.1)"}
+      ],
+      "contre_indices": [
+        {"source": "soeurs", "notation": "71G", "citation": "« histoire de Saül » : « histoire » est un mot de rubrique commun à plusieurs sœurs (4.9)"}
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "71", "mots": "Ancien Testament", "description": "le domaine de l'Ancien Testament, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite d'Esther sous l'aspect de son histoire (les épisodes du récit)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "ESTHER", "marque": "difference", "mots": "Esther"},
+          {"id": "e2", "nature": "referent", "sorte": "concept", "type": "lex:histoire", "marque": "difference", "mots": "histoire"},
+          {"id": "e3", "nature": "relation", "de": "e2", "relation": "lex:de", "vers": "e1", "marque": "difference", "mots": "d'"},
+          {"id": "e4", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3"], "marque": "difference", "mots": "histoire"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e4"], "limite": "L1", "description": "« histoire » est un mot de rubrique : un lien « au sujet de » entre l'image et l'histoire d'Esther"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une scène où Esther est figurée avec un objet « histoire » qui lui appartient (la possession écrite comme deux référents figurés)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {"source": "enfants", "notation": "71Q2", "citation": "« Esther devient reine (Esther 1 - 2:20) » : un épisode du récit, non un objet"},
+        {"source": "enfants", "notation": "71Q6", "citation": "« Esther devant Assuérus (Esther 5:1-4) » : de même"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Comme pour « story of Saul » : D4 relevé (de + figure après un nom qui n'est pas d'action, sans parenthèses), mais « histoire » est un mot de rubrique (4.9) : theme, sujet Esther, L1. Tension : plusieurs enfants (71Q1, 71Q3, 71Q4, 71Q8) ne nomment pas Esther ; si le sujet d'un theme doit être figuré, la règle du 4.9 est plus étroite que la notation. Esther n'est ni dans le parent ni dans les sœurs : différence."
+}

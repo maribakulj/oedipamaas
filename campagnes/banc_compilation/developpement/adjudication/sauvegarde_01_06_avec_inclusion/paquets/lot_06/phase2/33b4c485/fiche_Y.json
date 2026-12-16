@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "33b4c485",
+  "notation": "73C7477",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Jean 8:14-18)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« John 08 » / « Jean 08 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C747",
+   "mots": "~ himself or his purpose in coming on earth (part I)",
+   "description": "le thème du Christ parlant de lui-même ou de sa venue"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus-Christ déclare qu'il est le juge véridique (contenu de la parole, non figuré)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:déclarer",
+      "mots": "déclare"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "se déclare"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:juge",
+      "mots": "le juge véridique"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": "lex:véridique",
+      "mots": "véridique"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "être le juge véridique"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JESUS-CHRIST']), evenement(v(e1), 'déclarer'), role(v(e1), agent, v(x)), type(v(x2), juge), propriete(v(x2), 'véridique'), role(v(e1), theme, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Discours rapporté (5.6) : événement de parole, agent, contenu en référent concept (theme). « se » est le réfléchi du même agent. Une seule figure : pas de D2. Le renvoi est hors de Φ."
+}

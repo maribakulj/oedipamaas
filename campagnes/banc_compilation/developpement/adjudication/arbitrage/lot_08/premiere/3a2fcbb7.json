@@ -1,0 +1,168 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3a2fcbb7",
+    "notation": "11H(BENEDICT)531",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "St Benoît bénit une coupe contenant du vin empoisonné; la coupe se brise",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(BENEDICT)531 : un nom entre parenthèses suivi du suffixe 531"
+        },
+        {
+          "source": "parent",
+          "citation": "« des moines de Vicovare envieux de St Benoît cherchent à l'empoisonner »",
+          "notation": "11H(BENEDICT)53"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "St Benoît bénit une coupe contenant du vin empoisonné; la coupe se brise",
+      "description": "deux propositions juxtaposées par un point-virgule, toutes deux exigées dans l'image (conjonction de deux scènes)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un point-virgule entre deux propositions à verbe conjugué"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(BENEDICT)53",
+      "mots": "des moines de Vicovare envieux de St Benoît cherchent à l'empoisonner",
+      "description": "la tentative d'empoisonnement des moines, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "saint Benoît bénit une coupe de vin empoisonné, et la coupe se brise",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "BENEDICT",
+              "BENOIT"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Benoît"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "St"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": "lex:bénir",
+            "marque": "difference",
+            "mots": "bénit"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:coupe",
+            "marque": "difference",
+            "mots": "coupe"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e5",
+            "marque": "difference"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:vin",
+            "marque": "difference",
+            "mots": "vin"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "porte_sur": "e7",
+            "propriete": "lex:empoisonné",
+            "marque": "difference",
+            "mots": "empoisonné"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:contenant",
+            "vers": "e7",
+            "marque": "difference",
+            "mots": "contenant"
+          },
+          {
+            "id": "e10",
+            "nature": "evenement",
+            "predicat": "lex:se_briser",
+            "marque": "difference",
+            "mots": "se brise"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e10",
+            "role": "patient",
+            "participant": "e5",
+            "marque": "difference"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['BENEDICT', 'BENOIT']), type(v(e1), saint), evenement(v(e3), 'bénir'), role(v(e3), agent, v(e1)), type(v(e5), coupe), role(v(e3), patient, v(e5)), type(v(e7), vin), propriete(v(e7), 'empoisonné'), relation(v(e5), contenant, v(e7)), evenement(v(e10), se_briser), role(v(e10), patient, v(e5))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Clés BENEDICT puis BENOIT (5.3). Point-virgule entre deux propositions : D1 de fonction autre (choix non réglé par le guide). « contenant » : un participe qui porte une relation (5.2, comme lex:doté_de). La coupe est un seul référent pour ses deux mentions (5.13). Pas de D2 : une seule figure. Benoît est dans le parent : non distinctif."
+}

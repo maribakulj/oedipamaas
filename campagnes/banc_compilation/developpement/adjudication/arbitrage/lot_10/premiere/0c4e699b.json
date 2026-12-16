@@ -1,0 +1,168 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0c4e699b",
+  "notation": "71E133",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "alliance de Dieu avec Moïse",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« alliance » : un nom d'action dont deux figures sont les participants, « de Dieu » et « avec Moïse » (« avec » régi par le nom, 3.5)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exode 24:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un renvoi entre parenthèses après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Exode 24 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E13",
+   "mots": "conclusion de la loi et son renouvellement",
+   "description": "la conclusion de la loi du Sinaï"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'alliance que Dieu conclut avec Moïse est confirmée au moyen d'un sacrifice",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:alliance",
+      "marque": "difference",
+      "mots": "alliance"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIEU",
+      "marque": "difference",
+      "mots": "Dieu"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "de Dieu"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOISE",
+      "marque": "difference",
+      "mots": "Moïse"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "co_agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "avec Moïse"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "marque": "difference"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:confirmer",
+      "marque": "difference",
+      "mots": "confirmé"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "l'alliance de Dieu avec Moïse est confirmé"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "predicat": "lex:sacrifice",
+      "marque": "difference",
+      "mots": "sacrifice"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "instrument",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "par un sacrifice"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([evenement(v(a), alliance), nom(v(d), ['DIEU']), role(v(a), agent, v(d)), nom(v(m), ['MOISE']), role(v(a), agent, v(m)), distincts(v(d), v(m)), evenement(v(c), confirmer), role(v(c), patient, v(a)), evenement(v(s), sacrifice), role(v(c), instrument, v(s))])",
+    "ajout": "Moïse agent de l'alliance, et non seulement co-agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "Moïse, co-agent de l'alliance (3.5)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D2 : un nom d'action à deux figures, « avec » régi par le nom : co-agent, d'où une requête plus forte (3.5, L5). « par un sacrifice » : le moyen, rôle instrument (l'autre langue dit « with a sacrifice », R-36), non l'agent du passif (le sacrifice n'est pas une figure). L'alliance et le sacrifice sont des événements, participants de « confirmer » : le guide ne dit pas comment écrire un événement participant d'un autre ; signalé. Les enfants sont des sous-scènes du récit : ils n'excluent rien."
+}

@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92N1",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/6d1b78a5.json",
+    "empreinte": "c255bd2f54cf701dff1f7ca04b36bd0885c38bb44efb38ad4fc33376439a240d"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/6d1b78a5/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/6d1b78a5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "un D1 variante_alternative (synonymes) sur « Pluto (Hades), Dis Pater, Orcus »",
+      "valeur_Y": "un D1 variante_alternative (synonymes) sur « Pluto (Hades), Dis Pater, Orcus »",
+      "valeur_premiere": "aucune construction : chaîne d'appositions (R-15)",
+      "decision": "aucune construction ; un référent aux quatre clés",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Pluto (Hades), Dis Pater, Orcus » : des noms d'une même figure, séparés par des virgules"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pluto » seul : un dieu, non plusieurs"
+        }
+      ],
+      "motif": "Unité venue par O-4 (les deux fiches non conformes à R-F1). Une suite de noms d'une même figure est une chaîne d'appositions, non un D1 (R-15) ; sans D1, R-F1 est sans objet. Le Φ des deux fiches (un référent, quatre clés) est gardé. Accord rouvert (O-9, O-4).",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/6d1b78a5.json",
+  "regles_creees": []
+}

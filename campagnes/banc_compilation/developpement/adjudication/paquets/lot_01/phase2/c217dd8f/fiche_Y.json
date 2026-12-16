@@ -1,0 +1,191 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c217dd8f",
+  "notation": "12H13(VAMANA)11",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the dwarf Vamana, 5th incarnation of Vishnu - birth of non-Christian god or goddess",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 12H13(VAMANA)11 : nom entre parenthèses puis suffixe 11"
+    },
+    {
+     "source": "parent",
+     "citation": "« the dwarf Vamana, 5th incarnation of Vishnu - early life… of non-Christian god or goddess » : le même gabarit",
+     "notation": "12H13(VAMANA)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "5th incarnation of Vishnu",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi d'une figure (Vishnu) après « incarnation »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« incarnation » peut être un nom d'action ; lu ici comme un nom de manifestation"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "god or goddess",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12H13(VAMANA)1",
+   "mots": "early life, prime youth of non-Christian god or goddess",
+   "description": "la rubrique de la première période de la vie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la naissance de Vamana, nain, 5e incarnation de Vishnu, dieu ou déesse non chrétien",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "VAMANA"
+      ],
+      "mots": "Vamana"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:dwarf",
+      "mots": "dwarf"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:incarnation",
+      "mots": "incarnation"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:fifth",
+      "mots": "5th"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "VISHNU"
+      ],
+      "mots": "Vishnu"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "mots": "of Vishnu"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:god",
+        "lex:goddess"
+       ]
+      },
+      "mots": "god or goddess"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:non_christian",
+      "mots": "non-Christian"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:birth",
+      "mots": "birth"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "birth of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['VAMANA']), type(v(x1), dwarf), type(v(x1), incarnation), propriete(v(x1), fifth), nom(v(x5), ['VISHNU']), relation(v(x1), of, v(x5)), ou([type(v(x1), god), type(v(x1), goddess)]), propriete(v(x1), non_christian), evenement(v(ev9), birth), role(v(ev9), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D4 (incarnation de Vishnu ; pas de `distincts` entre Vamana et Vishnu : une incarnation n'est pas une figure distincte du dieu, choix), D1 (alternative). Le générique « non-Christian god or goddess » reprend Vamana : un référent. « 5th » : ordinal, une propriété. Seule la naissance distingue des sœurs."
+}

@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0302ac2d",
+  "notation": "43C751",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "calling names, hooting",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« traiter de tous les noms, pousser des huées » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« calling names » et « hooting » : deux mots-clés, donc pas de synonymie (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "children's mischief",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : la polissonnerie des enfants"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "calling names, hooting ~ children's mischief",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : l'aspect de la polissonnerie enfantine"
+    },
+    {
+     "source": "parent",
+     "citation": "« mischief-making play » : la rubrique parente",
+     "notation": "43C75"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C75",
+   "mots": "mischief-making play",
+   "description": "le jeu de polissonnerie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "insulter ou huer, traité sous l'aspect des polissonneries d'enfants",
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'image et les polissonneries d'enfants"
+     }
+    ]
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "calling names, hooting",
+      "predicat": {
+       "union": [
+        "lex:call_names",
+        "lex:hoot"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "children",
+      "sorte": "entite",
+      "type": "lex:child"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "mischief",
+      "sorte": "concept",
+      "type": "lex:mischief"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e3",
+      "relation": "lex:'s",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "children's",
+      "entre": [
+       "e3",
+       "e2"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« ~ » : theme avec pour sujet les deux événements (pas de figure en X). Le parent donne « mischief » (non distinctif) ; « children » n'est pas dans le parent. Énumération : les deux mots-clés séparés."
+}

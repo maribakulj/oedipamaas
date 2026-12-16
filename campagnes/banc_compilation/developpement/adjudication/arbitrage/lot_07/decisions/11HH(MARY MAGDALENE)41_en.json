@@ -1,0 +1,105 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(MARY MAGDALENE)41",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/573b5ce4.json",
+    "empreinte": "dc592ffebe00c04fbe21d54f28652fae0e9cfad942f4a611560bdd98da732ef9"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/573b5ce4/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/573b5ce4/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c3 relation_personnages (D2) « … are set in a boat without sails, oars or rudder »",
+      "valeur_Y": "pas de D2",
+      "valeur_premiere": "D2 « Mary Magdalene, Martha and Lazarus, with other companions, are set »",
+      "decision": "D2 (étendue corrigée : « … are set in a boat »)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Mary Magdalene, Martha and Lazarus … are set in a boat » : un verbe dont trois figures nommées sont les participants (patients)"
+        }
+      ],
+      "motif": "2.1 : D2 pour un verbe dont au moins deux participants sont des figures nommées ; trois le sont ici. Adjudication § 4.2 bis : un déclencheur oublié est une erreur de la fiche qui l'oublie. L'étendue de la fiche adjugée suit le 2.2 (du premier participant nommé au dernier, verbe compris : le bateau, rôle lieu dans Φ) : « without sails, oars or rudder » n'en fait pas partie.",
+      "regles": []
+    },
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "coordination_entites (copresence)",
+      "valeur_Y": "composition_scene",
+      "valeur_premiere": "composition_scene",
+      "decision": "composition_scene",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Mary Magdalene, Martha and Lazarus, with other companions » : un « with » qui porte sur les trois termes"
+        }
+      ],
+      "motif": "R-11 : un désaccord sur la fonction d'un D1 qui ne change pas Φ est de forme (les deux Φ écrivent les référents, une relation with par terme et les distincts) ; la fonction retenue suit le texte du guide : 3.4 reconnaît la composition de scène à « une coordination suivie d'un complément qui porte sur tous ses termes : un lieu, « with » ». Le contre-indice du verbe commun vaut quand il n'y a pas d'autre complément commun.",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "propriété lex:other sur les compagnons",
+      "valeur_Y": "pas de propriété ; distincts seuls",
+      "valeur_premiere": "pas de propriété ; distincts",
+      "decision": "Φ de Y sur ce point (pas de propriété other)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« with other companions » : des compagnons autres que les trois figures nommées"
+        }
+      ],
+      "motif": "5.8 : « l'autre », « the other » s'écrit par un second référent et distincts, « pas de propriété lex:autre » ; « other » dit ici la même chose (des compagnons distincts des trois figures), ce que disent les distincts des deux fiches.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "un référent union(sail, oar, rudder), relation lex:with du bateau vers lui, exclusion de la relation et du référent",
+      "valeur_Y": "trois référents en disjonction, relation lex:without vers les seules voiles, exclusion du tout",
+      "valeur_premiere": "comme X",
+      "decision": "Φ de X sur ce point",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« in a boat without sails, oars or rudder » : le bateau n'a ni voiles, ni avirons, ni gouvernail"
+        }
+      ],
+      "motif": "4.4 : l'exclusion porte sur « les éléments niés ensemble » : X nie que le bateau ait l'un des trois (relation lex:with sous l'exclusion), ce que dit « without ». Chez Y, la relation lex:without, elle-même sous l'exclusion, nierait l'absence, et les avirons et le gouvernail ne sont reliés à rien (5.8, 3.2 : une alternative de noms est une union sur un référent).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « in a boat » par des relations lex:in de chaque figure (R-3) ; X et Y s'accordent sur le rôle lieu, accord non rouvert (O-10). Elle donnait au D2 l'étendue « … are set »."
+  },
+  "fiche_adjugee": "adjugees/573b5ce4.json",
+  "regles_creees": []
+}

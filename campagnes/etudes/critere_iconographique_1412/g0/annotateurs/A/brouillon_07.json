@@ -1,0 +1,46 @@
+[
+ {
+  "id": "632c520b",
+  "representable": "non",
+  "representable_motif": "manifestation abstraite",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "sens rare dans les notices",
+  "e3_global": "non",
+  "e3_global_motif": "abstrait"
+ },
+ {
+  "id": "152cba34",
+  "representable": "oui",
+  "representable_motif": "geste de rameur visible",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "non",
+  "usuel_motif": "terme d'aviron",
+  "e3_global": "non",
+  "e3_global_motif": "spécialisé sport"
+ },
+ {
+  "id": "a003ea0a",
+  "representable": "oui",
+  "representable_motif": "palmier visible, attribut du martyr",
+  "litteral": "oui",
+  "litteral_motif": "sens propre",
+  "usuel": "oui",
+  "usuel_motif": "fréquent",
+  "e3_global": "oui",
+  "e3_global_motif": "sens usuel"
+ },
+ {
+  "id": "7224c170",
+  "representable": "oui",
+  "representable_motif": "jeune homme visible",
+  "litteral": "non",
+  "litteral_motif": "emploi métaphorique de « lame » pour un élégant",
+  "usuel": "non",
+  "usuel_motif": "vieilli et figuré",
+  "e3_global": "non",
+  "e3_global_motif": "figuré"
+ }
+]

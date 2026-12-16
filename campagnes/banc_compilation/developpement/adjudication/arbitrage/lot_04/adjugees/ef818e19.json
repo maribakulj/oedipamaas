@@ -1,0 +1,421 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ef818e19",
+    "notation": "71P133",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "ligotés et jetés",
+      "description": "coordination de deux participes passifs d'un même sujet : les trois Hébreux sont à la fois ligotés et jetés (prédicats cumulés)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« et » entre deux participes passifs ayant le même sujet"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« lier » et « être jeté » : deux mots-clés distincts"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« are bound and thrown »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "les trois Hébreux sont ligotés et jetés dans la fournaise; les exécuteurs sont brûlés par les flammes",
+      "description": "point-virgule entre deux propositions : deux événements d'un même épisode, cumulés",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ; » entre deux propositions, chacune avec son sujet"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« ; their executioners are burnt by the flames »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "trois Hébreux",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« histoire des trois Hébreux dans la fournaise de feu ardent (Daniel 3) » : « les trois Hébreux » est aussi le nom d'un groupe connu",
+          "notation": "71P13"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« the three Hebrews »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "sept fois",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« sept fois plus que de coutume » : un multiplicateur de degré, non un nombre de figures"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« seven » / « sept »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "aucune précision de la liste (cardinalité, épithète d'ensemble, portée) ne convient à un multiplicateur de chaleur : précision omise"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "trois Hébreux (au moins : exactement le nombre figuré) sont ligotés et jetés dans la fournaise chauffée sept fois plus que de coutume ; les exécuteurs sont brûlés par les flammes",
+      "choix": {
+        "c3": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Hébreux",
+            "sorte": "collection",
+            "type": "lex:hébreu"
+          },
+          {
+            "id": "e2",
+            "nature": "nombre",
+            "marque": "non_distinctif",
+            "mots": "trois",
+            "porte_sur": "e1",
+            "valeur": 3
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "fournaise",
+            "sorte": "individu",
+            "type": "lex:fournaise"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "chauffée",
+            "predicat": "lex:chauffer"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "fournaise ayant été chauffée",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e3"
+          },
+          {
+            "id": "e6",
+            "nature": "autre",
+            "marque": "difference",
+            "mots": "sept fois plus que de coutume",
+            "description": "multiplicateur de degré de la chauffe : sept fois plus que de coutume",
+            "porte_sur": [
+              "e4"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "ligotés",
+            "predicat": "lex:ligoter"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "trois Hébreux sont ligotés",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e1"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "jetés",
+            "predicat": "lex:jeter"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "trois Hébreux sont ligotés et jetés",
+            "evenement": "e9",
+            "role": "patient",
+            "participant": "e1"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "dans la fournaise",
+            "evenement": "e9",
+            "role": "lieu",
+            "participant": "e3"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "exécuteurs",
+            "sorte": "entite",
+            "type": "lex:exécuteur"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "flammes",
+            "sorte": "entite",
+            "type": "lex:flamme"
+          },
+          {
+            "id": "e14",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "brûlés",
+            "predicat": "lex:brûler"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "exécuteurs sont brûlés",
+            "evenement": "e14",
+            "role": "patient",
+            "participant": "e12"
+          },
+          {
+            "id": "e16",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "par les flammes",
+            "evenement": "e14",
+            "role": "agent",
+            "participant": "e13"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "autre",
+            "description": "multiplicateur de degré (« sept fois plus que ») : aucun élément du langage"
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "le groupe connu des « trois Hébreux » est ligoté et jeté dans la fournaise chauffée sept fois plus que de coutume ; les exécuteurs sont brûlés par les flammes",
+      "choix": {
+        "c3": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "trois Hébreux",
+            "sorte": "entite",
+            "nom": "TROIS HEBREUX"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "fournaise",
+            "sorte": "individu",
+            "type": "lex:fournaise"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "chauffée",
+            "predicat": "lex:chauffer"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "fournaise ayant été chauffée",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e2"
+          },
+          {
+            "id": "e5",
+            "nature": "autre",
+            "marque": "difference",
+            "mots": "sept fois plus que de coutume",
+            "description": "multiplicateur de degré de la chauffe : sept fois plus que de coutume",
+            "porte_sur": [
+              "e3"
+            ]
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "ligotés",
+            "predicat": "lex:ligoter"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "trois Hébreux sont ligotés",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e1"
+          },
+          {
+            "id": "e8",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "jetés",
+            "predicat": "lex:jeter"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "trois Hébreux sont ligotés et jetés",
+            "evenement": "e8",
+            "role": "patient",
+            "participant": "e1"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "dans la fournaise",
+            "evenement": "e8",
+            "role": "lieu",
+            "participant": "e2"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "exécuteurs",
+            "sorte": "entite",
+            "type": "lex:exécuteur"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "flammes",
+            "sorte": "entite",
+            "type": "lex:flamme"
+          },
+          {
+            "id": "e13",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "brûlés",
+            "predicat": "lex:brûler"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "exécuteurs sont brûlés",
+            "evenement": "e13",
+            "role": "patient",
+            "participant": "e11"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "par les flammes",
+            "evenement": "e13",
+            "role": "agent",
+            "participant": "e12"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "autre",
+            "description": "multiplicateur de degré (« sept fois plus que ») : aucun élément du langage"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "Adjugée d'après X. « les trois Hébreux » : aucune source ne tranche entre le nombre figuré et le nom du groupe connu (4.6) : deux lectures ; dans la seconde, la clé du groupe est « TROIS HEBREUX », le numéral faisant partie du nom. « sept fois plus que de coutume » : degré de la chauffe, élément autre (aucune source pour un type composé). Lieu et absence de distincts : accords gardés (O-10)."
+}

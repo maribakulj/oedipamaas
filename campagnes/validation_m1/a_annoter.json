@@ -1,0 +1,3947 @@
+[
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"betrothal and marriage","fr":"fiançailles et mariage","notation":"42D"},
+      {"en":"(civil) marriage ceremonies","fr":"cérémonie du mariage (civil)","notation":"42D2"}
+    ],
+    "k":1,
+    "langue":"en",
+    "libelle_en":"bride and groom in wedding-dress",
+    "libelle_fr":"marié et mariée en habits de mariage",
+    "notation":"42D21"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"warfare; military affairs","fr":"guerre, affaires militaires","notation":"45"},
+      {"en":"non-combatants ~ war","fr":"non-combattants ~ guerre","notation":"45M"}
+    ],
+    "k":2,
+    "langue":"fr",
+    "libelle_en":"soldiers and civilians",
+    "libelle_fr":"soldats et civils",
+    "notation":"45M2"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {
+	"en":"city-view, and landscape with man-made constructions",
+	"fr":"vue de ville et paysage avec constructions façonnées par l'homme",
+	"notation":"25I"
+      },
+      {"en":"city-view in general; 'veduta'","fr":"vue de ville en général; 'veduta'","notation":"25I1"},
+      {"en":"public road","fr":"route publique","notation":"25I14"}
+    ],
+    "k":3,
+    "langue":"en",
+    "libelle_en":"quay",
+    "libelle_fr":"quai",
+    "notation":"25I143"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"the heavens (celestial bodies)","fr":"le ciel, le firmament (les corps célestes)","notation":"24"},
+      {"en":"moon as celestial body","fr":"la lune en tant que corps céleste","notation":"24B"}
+    ],
+    "k":4,
+    "langue":"fr",
+    "libelle_en":"surface of the moon",
+    "libelle_fr":"surface de la lune",
+    "notation":"24B5"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"fantastic plants, fabulous vegetation","fr":"plantes fantastiques, végétation fabuleuse","notation":"25GG"},
+      {"en":"products of fabulous plants in general","fr":"produits de plantes fantastiques en général","notation":"25GG2"}
+    ],
+    "k":5,
+    "langue":"en",
+    "libelle_en":"(non-fruit) products of fabulous plants or trees",
+    "libelle_fr":"produits de plantes et d'arbres fantastiques autres que des fruits",
+    "notation":"25GG22"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"betrothal and marriage","fr":"fiançailles et mariage","notation":"42D"},
+      {"en":"marriage, married couple, 'matrimonium'","fr":"mariage, couple marié, 'matrimonium'","notation":"42D3"}
+    ],
+    "k":6,
+    "langue":"fr",
+    "libelle_en":"bad wife",
+    "libelle_fr":"mauvaise femme",
+    "notation":"42D36"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"animals","fr":"animaux","notation":"25F"},
+      {"en":"mammals","fr":"mammifères","notation":"25F2"}
+    ],
+    "k":7,
+    "langue":"en",
+    "libelle_en":"swimming mammals",
+    "libelle_fr":"mammifères marins",
+    "notation":"25F27"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"animals","fr":"animaux","notation":"25F"},
+      {"en":"fishes","fr":"poissons","notation":"25F6"},
+      {"en":"bony fishes","fr":"poissons osseux","notation":"25F62"},
+      {"en":"bony fishes (with NAME)","fr":"poissons osseux (avec NOM)","notation":"25F62(...)"}
+    ],
+    "k":8,
+    "langue":"fr",
+    "libelle_en":"bony fishes: tunny",
+    "libelle_fr":"poissons osseux : thon",
+    "notation":"25F62(TUNNY)"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"rock types; minerals and metals; soil types","fr":"types de roches; minerais et métaux; types de terre","notation":"25D"},
+      {"en":"fluids and gases extracted from the earth","fr":"liquides et gaz extraient du sol","notation":"25D4"},
+      {"en":"oil; oil refinery","fr":"pétrole, raffinerie de pétrole","notation":"25D43"},
+      {"en":"drilling for oil","fr":"forage ~ pétrole","notation":"25D431"}
+    ],
+    "k":9,
+    "langue":"en",
+    "libelle_en":"(marine) drilling platform",
+    "libelle_fr":"plate-forme de forage en mer",
+    "notation":"25D4312"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {
+	"en":"government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"fr":"le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"notation":"44B"
+      },
+      {"en":"ruler, sovereign","fr":"souverain, monarque","notation":"44B1"},
+      {"en":"ruler, sovereign - BB - female ruler","fr":"souverain, monarque - BB - souveraine","notation":"44BB1"},
+      {
+	"en":"family of a ruler, and court - BB - female ruler",
+	"fr":"la famille du souverain et sa cour - BB - souveraine",
+	"notation":"44BB15"
+      },
+      {"en":"family of the sovereign - BB - female ruler","fr":"famille du souverain - BB - souveraine","notation":"44BB151"},
+      {"en":"royal children - BB - female ruler","fr":"enfants royaux - BB - souveraine","notation":"44BB1512"}
+    ],
+    "k":10,
+    "langue":"fr",
+    "libelle_en":"princess - BB - female ruler",
+    "libelle_fr":"princesse - BB - souveraine",
+    "notation":"44BB15122"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"trade, commerce and finance","fr":"commerce, affaires et finance","notation":"46B"},
+      {
+	"en":"auxiliary means and methods in trade and finance",
+	"fr":"moyens et méthodes auxiliaires du commerce et de la finance",
+	"notation":"46B3"
+      },
+      {"en":"advertising","fr":"publicité","notation":"46B35"}
+    ],
+    "k":11,
+    "langue":"en",
+    "libelle_en":"trade mark, trade token, trade sign, trade card",
+    "libelle_fr":"marque de fabrique, insigne (d'une société), carte d'une société",
+    "notation":"46B355"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {
+	"en":"government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"fr":"le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"notation":"44B"
+      },
+      {"en":"ruler, sovereign","fr":"souverain, monarque","notation":"44B1"},
+      {"en":"ranks ~ rulers, sovereigns","fr":"rangs ~ souverains, monarque","notation":"44B11"},
+      {"en":"feudal lord","fr":"seigneur féodal","notation":"44B117"}
+    ],
+    "k":12,
+    "langue":"fr",
+    "libelle_en":"vassal",
+    "libelle_fr":"vassal",
+    "notation":"44B1171"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"education, science and learning","fr":"éducation, science et le savoir","notation":"49"},
+      {"en":"scholastic education, tuition","fr":"enseignement scolaire, éducation","notation":"49B"},
+      {"en":"university","fr":"université","notation":"49B4"},
+      {"en":"professor","fr":"professeur","notation":"49B43"}
+    ],
+    "k":13,
+    "langue":"en",
+    "libelle_en":"group of professors",
+    "libelle_fr":"groupe de professeurs",
+    "notation":"49B431"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"nutrition, nourishment","fr":"nutrition, alimentation, aliments","notation":"41C"},
+      {"en":"drinks, stimulants, drugs","fr":"boissons, stimulants, drogues","notation":"41C7"},
+      {"en":"tobacco","fr":"tabac","notation":"41C74"},
+      {"en":"cigar","fr":"cigare","notation":"41C742"}
+    ],
+    "k":14,
+    "langue":"fr",
+    "libelle_en":"cigar-case",
+    "libelle_fr":"étui à cigares, porte-cigares",
+    "notation":"41C7422"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"traffic and transport","fr":"trafic et transport","notation":"46C"},
+      {"en":"traffic on land","fr":"trafic, circulation sur terre","notation":"46C1"},
+      {"en":"railway-traffic","fr":"trafic ferroviaire","notation":"46C15"},
+      {"en":"railway-accident","fr":"accident de chemin de fer","notation":"46C159"},
+      {"en":"signal system (railways) ~ accident","fr":"système de signalisation (chemin de fer) ~ accident","notation":"46C1594"}
+    ],
+    "k":15,
+    "langue":"en",
+    "libelle_en":"signal-box, signal-station ~ accident",
+    "libelle_fr":"cabine d'aiguillage, poste de signalisation ~ accident",
+    "notation":"46C15941"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"art","fr":"art","notation":"48"},
+      {"en":"the arts; artists","fr":"les arts; les artistes","notation":"48C"},
+      {"en":"music","fr":"musique","notation":"48C7"},
+      {
+	"en":"musical instruments; group of musical instruments",
+	"fr":"instruments de musique, groupe d'instruments de musique",
+	"notation":"48C73"
+      },
+      {"en":"string instruments (plucked)","fr":"instruments à cordes (pincées ou grattées)","notation":"48C732"},
+      {"en":"other string instruments (plucked)","fr":"autres instruments à cordes (pincées ou grattées)","notation":"48C7326"}
+    ],
+    "k":16,
+    "langue":"fr",
+    "libelle_en":"other string instruments (plucked) (with NAME)",
+    "libelle_fr":"autres instruments à cordes (pincées ou grattées) (avec NOM)",
+    "notation":"48C7326(...)"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"landscapes","fr":"paysage","notation":"25H"},
+      {"en":"landscapes - HH - ideal landscapes","fr":"paysage - HH - paysage idéal","notation":"25HH"},
+      {
+	"en":"landscapes in the temperate zone - HH - ideal landscapes",
+	"fr":"paysage de la zone tempérée - HH - paysage idéal",
+	"notation":"25HH1"
+      },
+      {"en":"mountains - HH - ideal landscapes","fr":"montagnes - HH - paysage idéal","notation":"25HH11"},
+      {"en":"cave, grotto - HH - ideal landscapes","fr":"caverne, grotte - HH - paysage idéal","notation":"25HH119"}
+    ],
+    "k":17,
+    "langue":"en",
+    "libelle_en":"stalactitic cave - HH - ideal landscapes",
+    "libelle_fr":"grotte à stalactites - HH - paysage idéal",
+    "notation":"25HH1191"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"housing","fr":"logement","notation":"41A"},
+      {"en":"garden","fr":"jardin","notation":"41A6"},
+      {"en":"lay-out of garden","fr":"disposition du jardin","notation":"41A63"}
+    ],
+    "k":18,
+    "langue":"fr",
+    "libelle_en":"labyrinth, maze ~ garden",
+    "libelle_fr":"labyrinthe, dédale ~ jardin",
+    "notation":"41A634"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"press, journalism","fr":"la presse, le journalisme","notation":"46D"},
+      {"en":"pressmen","fr":"journalistes, profession de la communication","notation":"46D5"}
+    ],
+    "k":19,
+    "langue":"en",
+    "libelle_en":"journalist, reporter",
+    "libelle_fr":"journaliste, correspondant, reporter",
+    "notation":"46D52"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"education, science and learning","fr":"éducation, science et le savoir","notation":"49"},
+      {"en":"scholastic education, tuition","fr":"enseignement scolaire, éducation","notation":"49B"},
+      {"en":"university","fr":"université","notation":"49B4"},
+      {"en":"student","fr":"étudiant","notation":"49B44"},
+      {"en":"student - BB - female student","fr":"étudiant - BB - étudiante","notation":"49BB44"},
+      {"en":"student life - BB - female student","fr":"vie estudiantine - BB - étudiante","notation":"49BB442"}
+    ],
+    "k":20,
+    "langue":"fr",
+    "libelle_en":"student vacation - BB - female student",
+    "libelle_fr":"vacances estudiantines - BB - étudiante",
+    "notation":"49BB4425"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"nutrition, nourishment","fr":"nutrition, alimentation, aliments","notation":"41C"},
+      {"en":"foodstuffs; still life of foodstuffs","fr":"aliments; nature morte avec des aliments","notation":"41C6"}
+    ],
+    "k":21,
+    "langue":"en",
+    "libelle_en":"oil, vinegar, sauces",
+    "libelle_fr":"huile, vinaigre, sauces",
+    "notation":"41C67"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"art","fr":"art","notation":"48"},
+      {"en":"the arts; artists","fr":"les arts; les artistes","notation":"48C"},
+      {"en":"music","fr":"musique","notation":"48C7"},
+      {"en":"music - CC - out of doors","fr":"musique - CC - en plein air","notation":"48CC7"},
+      {
+	"en":"musical instruments; group of musical instruments - CC - out of doors",
+	"fr":"instruments de musique, groupe d'instruments de musique - CC - en plein air",
+	"notation":"48CC73"
+      },
+      {
+	"en":"string instruments (bowed) - CC - out of doors",
+	"fr":"instruments à corde (et archet) - CC - en plein air",
+	"notation":"48CC731"
+      }
+    ],
+    "k":22,
+    "langue":"fr",
+    "libelle_en":"viola, violoncello; double bass - CC - out of doors",
+    "libelle_fr":"alto, violoncelle; contrebasse - CC - en plein air",
+    "notation":"48CC7312"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"recreation, amusement","fr":"récréation, réjouissance","notation":"43"},
+      {"en":"recreation","fr":"récréation","notation":"43B"},
+      {"en":"playground","fr":"aire de jeu","notation":"43B6"},
+      {"en":"playground equipment","fr":"matériel d'aire de jeu","notation":"43B61"}
+    ],
+    "k":23,
+    "langue":"en",
+    "libelle_en":"seesaw",
+    "libelle_fr":"balançoire à bascule",
+    "notation":"43B613"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"meteorological phenomena","fr":"phénomènes météorologiques","notation":"26"},
+      {"en":"winds","fr":"vents","notation":"26C"},
+      {
+	"en":"division of winds according to strength",
+	"fr":"division des vents selon la force des mouvements de l'air",
+	"notation":"26C2"
+      }
+    ],
+    "k":24,
+    "langue":"fr",
+    "libelle_en":"marine terms for wind strength",
+    "libelle_fr":"termes maritimes pour la force des vents",
+    "notation":"26C21"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {
+	"en":"government, the State; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"fr":"le gouvernement, l'État; 'Politica', 'Auttorità o Potestà' (Ripa)",
+	"notation":"44B"
+      },
+      {"en":"ruler, sovereign","fr":"souverain, monarque","notation":"44B1"},
+      {"en":"ranks ~ rulers, sovereigns","fr":"rangs ~ souverains, monarque","notation":"44B11"}
+    ],
+    "k":25,
+    "langue":"en",
+    "libelle_en":"tyrant, dictator",
+    "libelle_fr":"tyran, dictateur",
+    "notation":"44B119"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {
+	"en":"fabulous animals (sometimes wrongly called 'grotesques'); 'Mostri' (Ripa)",
+	"fr":"animaux fabuleux (dits parfois erronément 'grotesques'); 'Mostri' (Ripa)",
+	"notation":"25FF"
+      }
+    ],
+    "k":26,
+    "langue":"fr",
+    "libelle_en":"fabulous animals ~ fishes",
+    "libelle_fr":"animaux fabuleux ~ poissons",
+    "notation":"25FF6"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"art","fr":"art","notation":"48"},
+      {"en":"art and the public; styles and ornaments","fr":"l'art et le public; styles et décorations","notation":"48A"},
+      {"en":"collecting and exhibiting products of the fine arts","fr":"collectionner et exposer des objets d'art","notation":"48A8"},
+      {"en":"art trade, art shop","fr":"commerce de l'art, boutique d'art","notation":"48A83"},
+      {"en":"art dealer","fr":"marchand d'art","notation":"48A831"}
+    ],
+    "k":27,
+    "langue":"en",
+    "libelle_en":"antique dealer",
+    "libelle_fr":"antiquaire",
+    "notation":"48A8311"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"communal life","fr":"la vie communautaire","notation":"46A"},
+      {"en":"societies and directory boards","fr":"conseils d'administration et comité de direction","notation":"46A6"},
+      {
+	"en":"board, esp. governors, trustees, etc. (Dutch: 'regenten')",
+	"fr":"conseil, en particulier de directeurs, régisseurs, administrateurs, etc. (Néerlandais :'regenten' (les Régents))",
+	"notation":"46A61"
+      },
+      {
+	"en":"board, esp. governors, trustees, etc. (Dutch: 'regenten') - AA - women (Dutch: 'regentessen')",
+	"fr":"conseil, en particulier de directeurs, régisseurs, administrateurs, etc. (Néerlandais :'regenten' (les Régents)) - AA - femmes (Néerlandais : 'regentessen' (les Régentes))",
+	"notation":"46AA61"
+      }
+    ],
+    "k":28,
+    "langue":"fr",
+    "libelle_en":"secretary (of a society) - AA - women (Dutch: 'regentessen')",
+    "libelle_fr":"secrétaire (d'une société) - AA - femmes (Néerlandais : 'regentessen' (les Régentes))",
+    "notation":"46AA612"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"time","fr":"le temps","notation":"23"},
+      {"en":"chronology","fr":"chronologie","notation":"23U"},
+      {"en":"(instruments for) measurement of time","fr":"(instruments pour) la mensuration du temps","notation":"23U2"}
+    ],
+    "k":29,
+    "langue":"en",
+    "libelle_en":"water clock",
+    "libelle_fr":"horloge à eau",
+    "notation":"23U23"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"recreation, amusement","fr":"récréation, réjouissance","notation":"43"},
+      {"en":"festivities","fr":"festivités, fêtes","notation":"43A"},
+      {"en":"periodic celebrations, popular feasts","fr":"célébrations périodiques, fêtes populaires","notation":"43A1"},
+      {
+	"en":"festivities falling on calendar dates; memorial days",
+	"fr":"fêtes tombant à des jours fixes de l'année; fêtes commémoratives",
+	"notation":"43A14"
+      },
+      {"en":"Saints-day festivities (non-liturgical)","fr":"fêtes du saint dont on porte le nom (fête civile)","notation":"43A145"}
+    ],
+    "k":30,
+    "langue":"fr",
+    "libelle_en":"Halloween, All Hallow's Eve (October 31)",
+    "libelle_fr":"veille de la Toussaint, 'Halloween' (31 octobre)",
+    "notation":"43A1452"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {"en":"building activities","fr":"la construction","notation":"47G"},
+      {
+	"en":"making the overground structures (~ building activities)",
+	"fr":"construire les parties en surface (~ chantier de construction)",
+	"notation":"47G3"
+      },
+      {"en":"finishing off (~ building activities)","fr":"finition d'un bâtiment (~ chantier de construction)","notation":"47G33"},
+      {"en":"making the interior decoration","fr":"faire la décoration intérieure","notation":"47G335"}
+    ],
+    "k":31,
+    "langue":"en",
+    "libelle_en":"upholstering",
+    "libelle_fr":"recouvrir, tapisser (lits, sièges etc.)",
+    "notation":"47G3355"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"procreation, birth and (early) youth","fr":"procréation, naissance et petite enfance","notation":"42A"},
+      {"en":"confinement, birth","fr":"accouchement, naissance","notation":"42A2"},
+      {"en":"lying-in room","fr":"être en couches","notation":"42A21"},
+      {"en":"woman giving birth (lying-in)","fr":"femme accouchant (alitée)","notation":"42A211"},
+      {"en":"difficult and unusual birth","fr":"accouchement difficile et inhabituel","notation":"42A2119"}
+    ],
+    "k":32,
+    "langue":"fr",
+    "libelle_en":"caul birth",
+    "libelle_fr":"né coiffé",
+    "notation":"42A21194"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"traffic and transport","fr":"trafic et transport","notation":"46C"},
+      {"en":"traffic on land","fr":"trafic, circulation sur terre","notation":"46C1"},
+      {"en":"railway-traffic","fr":"trafic ferroviaire","notation":"46C15"}
+    ],
+    "k":33,
+    "langue":"en",
+    "libelle_en":"railway, tramway; rack railway",
+    "libelle_fr":"chemin de fer, tramway; chemin de fer à crémaillère",
+    "notation":"46C151"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"animals","fr":"animaux","notation":"25F"},
+      {"en":"birds","fr":"oiseaux","notation":"25F3"},
+      {"en":"ornamental birds","fr":"oiseaux décoratifs","notation":"25F35"},
+      {"en":"ornamental birds (with NAME)","fr":"oiseaux décoratifs (avec NOM)","notation":"25F35(...)"}
+    ],
+    "k":34,
+    "langue":"fr",
+    "libelle_en":"ornamental birds: peacock",
+    "libelle_fr":"oiseaux décoratifs : paon",
+    "notation":"25F35(PEACOCK)"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"housing","fr":"logement","notation":"41A"},
+      {"en":"furniture and household effects","fr":"mobilier et équipement ménager","notation":"41A7"},
+      {"en":"seating furniture","fr":"sièges","notation":"41A72"},
+      {"en":"chair","fr":"chaise","notation":"41A721"}
+    ],
+    "k":35,
+    "langue":"en",
+    "libelle_en":"armchair, seat",
+    "libelle_fr":"fauteuil, banquette",
+    "notation":"41A7212"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {
+	"en":"fabulous animals (sometimes wrongly called 'grotesques'); 'Mostri' (Ripa)",
+	"fr":"animaux fabuleux (dits parfois erronément 'grotesques'); 'Mostri' (Ripa)",
+	"notation":"25FF"
+      },
+      {"en":"fabulous animals ~ birds","fr":"animaux fabuleux ~ oiseaux","notation":"25FF3"},
+      {"en":"fabulous animals ~ walker and runner birds","fr":"animaux fabuleux ~ oiseaux coureurs et gallinacés","notation":"25FF38"},
+      {
+	"en":"walker and runner birds (with NAME) - FF - fabulous animals",
+	"fr":"oiseaux coureurs et gallinacés (avec NOM) - FF - animaux fabuleux",
+	"notation":"25FF38(...)"
+      }
+    ],
+    "k":36,
+    "langue":"fr",
+    "libelle_en":"walker and runner birds: pheasant - FF - fabulous animals",
+    "libelle_fr":"oiseaux coureurs et gallinacés : faisan - FF - animaux fabuleux",
+    "notation":"25FF38(PHEASANT)"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"earth, world as celestial body","fr":"la terre, le monde en tant que corps céleste","notation":"25"},
+      {"en":"fantastic plants, fabulous vegetation","fr":"plantes fantastiques, végétation fabuleuse","notation":"25GG"},
+      {"en":"fabulous plants and herbs","fr":"plantes et herbes fantastiques","notation":"25GG4"},
+      {"en":"fabulous plants and herbs (with NAME)","fr":"plantes et herbes fantastiques (avec NOM)","notation":"25GG4(...)"}
+    ],
+    "k":37,
+    "langue":"en",
+    "libelle_en":"plants and herbs: hop - GG - fantastic plants, fabulous vegetation",
+    "libelle_fr":"plantes et herbes : houblon - GG - plantes fantastiques, végétation fictive",
+    "notation":"25GG4(HOP)"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"burial rites","fr":"rites d'enterrement","notation":"42E"},
+      {
+	"en":"grave, tomb and other grave-forms and grave-markers",
+	"fr":"tombe, tombeau et autres monuments funéraires",
+	"notation":"42E3"
+      }
+    ],
+    "k":38,
+    "langue":"fr",
+    "libelle_en":"sarcophagus",
+    "libelle_fr":"sarcophage",
+    "notation":"42E33"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"art","fr":"art","notation":"48"},
+      {"en":"the arts; artists","fr":"les arts; les artistes","notation":"48C"},
+      {"en":"music","fr":"musique","notation":"48C7"},
+      {"en":"music - CC - out of doors","fr":"musique - CC - en plein air","notation":"48CC7"},
+      {
+	"en":"making music; musician with instrument - CC - out of doors",
+	"fr":"faire de la musique; musicien avec son instrument - CC - en plein air",
+	"notation":"48CC75"
+      },
+      {
+	"en":"popular music, street music - CC - out of doors",
+	"fr":"musique populaire, musique des rues - CC - en plein air",
+	"notation":"48CC756"
+      }
+    ],
+    "k":39,
+    "langue":"en",
+    "libelle_en":"vocal popular music - CC - out of doors",
+    "libelle_fr":"musique vocale populaire - CC - en plein air",
+    "notation":"48CC7562"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {"en":"symbols of the state (in general)","fr":"symboles d'un état (en général)","notation":"44A"}
+    ],
+    "k":40,
+    "langue":"fr",
+    "libelle_en":"flag, colours (as symbol of the state, etc.)",
+    "libelle_fr":"drapeau, les couleurs (en tant que symbole d'un état, etc.)",
+    "notation":"44A3"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"disabilities, deformations and monstrosities; diseases",
+	"fr":"infirmités, difformités et monstruosités; maladies",
+	"notation":"31A4"
+      },
+      {
+	"en":"monsters of mixed human and animal shape; 'Mostri' (Ripa)",
+	"fr":"monstres anthropo-zoomorphiques; 'Mostri' (Ripa)",
+	"notation":"31A45"
+      }
+    ],
+    "k":41,
+    "langue":"en",
+    "libelle_en":"monsters ~ reptiles",
+    "libelle_fr":"monstres ~ reptiles",
+    "notation":"31A454"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"disabilities, deformations and monstrosities; diseases",
+	"fr":"infirmités, difformités et monstruosités; maladies",
+	"notation":"31A4"
+      },
+      {"en":"diseases","fr":"maladies","notation":"31A46"},
+      {"en":"emotional illness, derangement, madness","fr":"troubles émotionnels, aliénation mentale, folie","notation":"31A464"}
+    ],
+    "k":42,
+    "langue":"fr",
+    "libelle_en":"mania, obsession",
+    "libelle_fr":"manie, obsession",
+    "notation":"31A4642"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"(human) skeleton","fr":"squelette (humain)","notation":"31A21"},
+      {"en":"bones of the legs","fr":"os de la jambe","notation":"31A215"}
+    ],
+    "k":43,
+    "langue":"en",
+    "libelle_en":"phalanges of the toes",
+    "libelle_fr":"phalanges des orteils",
+    "notation":"31A2154"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"fashion","fr":"mode","notation":"41D1"}
+    ],
+    "k":44,
+    "langue":"fr",
+    "libelle_en":"fashion plates",
+    "libelle_fr":"gravures de mode",
+    "notation":"41D11"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"care of the body, hygiene - AA - female human figure",
+	"fr":"les soins corporels, l'hygiène - AA - figure féminine",
+	"notation":"31AA5"
+      },
+      {"en":"making toilet - AA - (for) women","fr":"faire sa toilette - AA - (pour) femmes","notation":"31AA51"},
+      {"en":"mirror - AA - (for) women","fr":"miroir - AA - (pour) femmes","notation":"31AA511"},
+      {
+	"en":"looking in the mirror; (possibly: contemplation of own beauty - AA - (for) women)",
+	"fr":"se regarder dans le miroir; (peut-être: contempler sa propre beauté - AA - (pour) femmes)",
+	"notation":"31AA5111"
+      }
+    ],
+    "k":45,
+    "langue":"en",
+    "libelle_en":"reflection (in a mirror) - AA - (for) women",
+    "libelle_fr":"reflet (dans un miroir) - AA - (pour) femmes",
+    "notation":"31AA51111"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"postures and gestures of arms and hands","fr":"positions et gestes des bras et des mains","notation":"31A25"},
+      {
+	"en":"postures and gestures of arms and hands in relation to each other",
+	"fr":"positions et gestes corrélés des bras et des mains",
+	"notation":"31A252"
+      },
+      {"en":"hands against each other","fr":"mains l'une contre l'autre","notation":"31A2523"}
+    ],
+    "k":46,
+    "langue":"fr",
+    "libelle_en":"hands with finger-tips against each other",
+    "libelle_fr":"mains dont des doigts se touchent par les bouts",
+    "notation":"31A25231"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"(human) skeleton","fr":"squelette (humain)","notation":"31A21"}
+    ],
+    "k":47,
+    "langue":"en",
+    "libelle_en":"bones of the legs",
+    "libelle_fr":"os de la jambe",
+    "notation":"31A215"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"care of the body, hygiene - AA - female human figure",
+	"fr":"les soins corporels, l'hygiène - AA - figure féminine",
+	"notation":"31AA5"
+      },
+      {"en":"hairdress - AA - ~ women","fr":"coiffure - AA - ~ femme","notation":"31AA53"},
+      {"en":"beard - AA - ~ women","fr":"barbe - AA - ~ femme","notation":"31AA534"}
+    ],
+    "k":48,
+    "langue":"fr",
+    "libelle_en":"false beard or moustache - AA - ~ women",
+    "libelle_fr":"fausse barbe ou moustache - AA - ~ femme",
+    "notation":"31AA5349"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"clothes, costume","fr":"vêtements, costume","notation":"41D2"},
+      {"en":"clothes covering the entire body","fr":"vêtements couvrant tout le corps","notation":"41D21"},
+      {"en":"dress, gown","fr":"robe","notation":"41D211"},
+      {"en":"dress, gown (with NAME)","fr":"robe (avec NOM)","notation":"41D211(...)"}
+    ],
+    "k":49,
+    "langue":"en",
+    "libelle_en":"dress, gown: robe à la polonaise",
+    "libelle_fr":"robe: robe à la polonaise",
+    "notation":"41D211(ROBE À LA POLONAISE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"care of the body, hygiene - AA - female human figure",
+	"fr":"les soins corporels, l'hygiène - AA - figure féminine",
+	"notation":"31AA5"
+      }
+    ],
+    "k":50,
+    "langue":"fr",
+    "libelle_en":"body-building - AA - female human figure",
+    "libelle_fr":"exercice de musculation - AA - figure féminine",
+    "notation":"31AA58"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"disabilities, deformations and monstrosities; diseases",
+	"fr":"infirmités, difformités et monstruosités; maladies",
+	"notation":"31A4"
+      },
+      {"en":"disabilities, deformations","fr":"infirmités, difformités","notation":"31A41"},
+      {"en":"crippled","fr":"estropié","notation":"31A415"}
+    ],
+    "k":51,
+    "langue":"en",
+    "libelle_en":"brace, calliper",
+    "libelle_fr":"attache, appareil orthopédique",
+    "notation":"31A4155"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"parts of the human body (skeleton excepted) - AA - female human figure",
+	"fr":"parties du corps humain (sauf le squelette) - AA - figure féminine",
+	"notation":"31AA22"
+      },
+      {"en":"legs - AA - female human figure","fr":"membres inférieurs - AA - figure féminine","notation":"31AA225"},
+      {"en":"foot - AA - female human figure","fr":"pied - AA - figure féminine","notation":"31AA2255"}
+    ],
+    "k":52,
+    "langue":"fr",
+    "libelle_en":"foot-print, track - AA - female human figure",
+    "libelle_fr":"empreinte du pied, trace - AA - figure féminine",
+    "notation":"31AA22552"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"disabilities, deformations and monstrosities; diseases - AA - female human figure",
+	"fr":"infirmités, difformités et monstruosités; maladies - AA - figure féminine",
+	"notation":"31AA4"
+      },
+      {
+	"en":"multiple birth (legendary) - AA - female human figure",
+	"fr":"naissance multiple (légendaire) - AA - figure féminine",
+	"notation":"31AA43"
+      }
+    ],
+    "k":53,
+    "langue":"en",
+    "libelle_en":"very large number of births - AA - female human figure",
+    "libelle_fr":"un très grand nombre de naissances - AA - figure féminine",
+    "notation":"31AA431"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"physical needs","fr":"besoins physiques","notation":"31A6"},
+      {"en":"vomiting","fr":"vomir","notation":"31A63"}
+    ],
+    "k":54,
+    "langue":"fr",
+    "libelle_en":"hiccoughing",
+    "libelle_fr":"avoir le hoquet",
+    "notation":"31A631"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"clothes, costume","fr":"vêtements, costume","notation":"41D2"},
+      {"en":"accessories (~ clothing)","fr":"accessoires vestimentaires","notation":"41D26"},
+      {"en":"ornamental parts of clothing","fr":"ornements vestimentaires","notation":"41D265"}
+    ],
+    "k":55,
+    "langue":"en",
+    "libelle_en":"corsage",
+    "libelle_fr":"petit bouquet de fleurs à accrocher au corsage ou au poignet",
+    "notation":"41D2655"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"clothes, costume","fr":"vêtements, costume","notation":"41D2"},
+      {"en":"clothes covering the entire body","fr":"vêtements couvrant tout le corps","notation":"41D21"},
+      {"en":"dress, gown","fr":"robe","notation":"41D211"},
+      {"en":"dress, gown (with NAME)","fr":"robe (avec NOM)","notation":"41D211(...)"}
+    ],
+    "k":56,
+    "langue":"fr",
+    "libelle_en":"dress, gown: chemise à la Reine",
+    "libelle_fr":"robe: chemise à la Reine",
+    "notation":"41D211(CHEMISE À LA REINE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {"en":"the (five) senses - AA - female human figure","fr":"les (cinq) sens - AA - figure féminine","notation":"31AA3"},
+      {
+	"en":"taste, tasting (one of the five senses) - AA - female human figure",
+	"fr":"le goût, goûter (un des cinq sens) - AA - figure féminine",
+	"notation":"31AA34"
+      }
+    ],
+    "k":57,
+    "langue":"en",
+    "libelle_en":"bitter (taste) - AA - female human figure",
+    "libelle_fr":"amère (goût) - AA - figure féminine",
+    "notation":"31AA345"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"parts of the human body (skeleton excepted) - AA - female human figure",
+	"fr":"parties du corps humain (sauf le squelette) - AA - figure féminine",
+	"notation":"31AA22"
+      },
+      {"en":"legs - AA - female human figure","fr":"membres inférieurs - AA - figure féminine","notation":"31AA225"}
+    ],
+    "k":58,
+    "langue":"fr",
+    "libelle_en":"toes - AA - female human figure",
+    "libelle_fr":"orteils - AA - figure féminine",
+    "notation":"31AA2256"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"parts of the human body (skeleton excepted) - AA - female human figure",
+	"fr":"parties du corps humain (sauf le squelette) - AA - figure féminine",
+	"notation":"31AA22"
+      },
+      {
+	"en":"abdomen, belly (human being) - AA - female human figure",
+	"fr":"abdomen, ventre (corps humain) - AA - figure féminine",
+	"notation":"31AA223"
+      },
+      {
+	"en":"sexual organs (human) - AA - female human figure",
+	"fr":"organes sexuels (humains) - AA - figure féminine",
+	"notation":"31AA2236"
+      },
+      {"en":"male sexual organs - AA - female human figure","fr":"organes sexuels mâles - AA - figure féminine","notation":"31AA22361"}
+    ],
+    "k":59,
+    "langue":"en",
+    "libelle_en":"sperm - AA - female human figure",
+    "libelle_fr":"sperme - AA - figure féminine",
+    "notation":"31AA223613"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {"en":"(human) skeleton - AA - female human figure","fr":"squelette (humain) - AA - figure féminine","notation":"31AA21"},
+      {"en":"thorax - AA - female human figure","fr":"thorax - AA - figure féminine","notation":"31AA212"}
+    ],
+    "k":60,
+    "langue":"fr",
+    "libelle_en":"ribs - AA - female human figure",
+    "libelle_fr":"côtes - AA - figure féminine",
+    "notation":"31AA2121"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"disabilities, deformations and monstrosities; diseases",
+	"fr":"infirmités, difformités et monstruosités; maladies",
+	"notation":"31A4"
+      },
+      {"en":"diseases","fr":"maladies","notation":"31A46"},
+      {"en":"diseases affecting the whole body","fr":"maladies affectant tout le corps","notation":"31A462"},
+      {"en":"(other) contagious diseases","fr":"(autres) maladies contagieuses","notation":"31A4623"}
+    ],
+    "k":61,
+    "langue":"en",
+    "libelle_en":"(other) contagious diseases (with NAME)",
+    "libelle_fr":"(autres) maladies contagieuses (avec NOM)",
+    "notation":"31A4623(...)"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"disabilities, deformations and monstrosities; diseases",
+	"fr":"infirmités, difformités et monstruosités; maladies",
+	"notation":"31A4"
+      },
+      {"en":"disabilities, deformations","fr":"infirmités, difformités","notation":"31A41"},
+      {"en":"deaf, deafness","fr":"sourd, surdité","notation":"31A412"}
+    ],
+    "k":62,
+    "langue":"fr",
+    "libelle_en":"deaf-mute, deaf and dumb",
+    "libelle_fr":"sourd-muet",
+    "notation":"31A4121"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"parts of the human body (skeleton excepted)","fr":"parties du corps humain (sauf le squelette)","notation":"31A22"},
+      {"en":"abdomen, belly (human being)","fr":"abdomen, ventre (corps humain)","notation":"31A223"}
+    ],
+    "k":63,
+    "langue":"en",
+    "libelle_en":"stomach",
+    "libelle_fr":"estomac",
+    "notation":"31A2233"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"parts of the human body (skeleton excepted)","fr":"parties du corps humain (sauf le squelette)","notation":"31A22"},
+      {"en":"arms","fr":"bras","notation":"31A224"}
+    ],
+    "k":64,
+    "langue":"fr",
+    "libelle_en":"hand",
+    "libelle_fr":"main",
+    "notation":"31A2245"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"fashion","fr":"mode","notation":"41D1"}
+    ],
+    "k":65,
+    "langue":"en",
+    "libelle_en":"fashion designer",
+    "libelle_fr":"couturier, dessinateur de mode",
+    "notation":"41D14"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"care of the body, hygiene - AA - female human figure",
+	"fr":"les soins corporels, l'hygiène - AA - figure féminine",
+	"notation":"31AA5"
+      },
+      {"en":"hairdress - AA - ~ women","fr":"coiffure - AA - ~ femme","notation":"31AA53"},
+      {"en":"styles of hairdress - AA - ~ women","fr":"styles de coiffures - AA - ~ femme","notation":"31AA533"}
+    ],
+    "k":66,
+    "langue":"fr",
+    "libelle_en":"tonsure - AA - ~ women",
+    "libelle_fr":"tonsure - AA - ~ femme",
+    "notation":"31AA5333"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"disabilities, deformations and monstrosities; diseases - AA - female human figure",
+	"fr":"infirmités, difformités et monstruosités; maladies - AA - figure féminine",
+	"notation":"31AA4"
+      },
+      {
+	"en":"monsters of mixed human and animal shape; 'Mostri' (Ripa) - AA - female human figure",
+	"fr":"monstres anthropo-zoomorphiques; 'Mostri' (Ripa) - AA - figure féminine",
+	"notation":"31AA45"
+      }
+    ],
+    "k":67,
+    "langue":"en",
+    "libelle_en":"monsters ~ amphibians - AA - female human figure",
+    "libelle_fr":"monstres ~ batraciens - AA - figure féminine",
+    "notation":"31AA455"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"parts of the human body (skeleton excepted) - AA - female human figure",
+	"fr":"parties du corps humain (sauf le squelette) - AA - figure féminine",
+	"notation":"31AA22"
+      },
+      {
+	"en":"other anatomical details - AA - female human figure",
+	"fr":"autres détails anatomiques - AA - figure féminine",
+	"notation":"31AA226"
+      },
+      {"en":"blood circulation - AA - female human figure","fr":"circulation sanguine - AA - figure féminine","notation":"31AA2261"}
+    ],
+    "k":68,
+    "langue":"fr",
+    "libelle_en":"blood - AA - female human figure",
+    "libelle_fr":"sang - AA - figure féminine",
+    "notation":"31AA22611"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"fashion, clothing","fr":"mode, habillement","notation":"41D"},
+      {"en":"clothes, costume","fr":"vêtements, costume","notation":"41D2"},
+      {"en":"clothes covering the entire body","fr":"vêtements couvrant tout le corps","notation":"41D21"},
+      {"en":"coat, cape","fr":"manteau, cape","notation":"41D212"},
+      {"en":"coat","fr":"manteau","notation":"41D2121"},
+      {"en":"coat (with NAME)","fr":"manteau (avec NOM)","notation":"41D2121(...)"}
+    ],
+    "k":69,
+    "langue":"en",
+    "libelle_en":"coat: bolero",
+    "libelle_fr":"manteau : boléro",
+    "notation":"41D2121(BOLERO)"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"disabilities, deformations and monstrosities; diseases - AA - female human figure",
+	"fr":"infirmités, difformités et monstruosités; maladies - AA - figure féminine",
+	"notation":"31AA4"
+      },
+      {
+	"en":"monsters of mixed human and animal shape; 'Mostri' (Ripa) - AA - female human figure",
+	"fr":"monstres anthropo-zoomorphiques; 'Mostri' (Ripa) - AA - figure féminine",
+	"notation":"31AA45"
+      },
+      {"en":"monsters ~ mammals - AA - female human figure","fr":"monstres ~ mammifères - AA - figure féminine","notation":"31AA452"}
+    ],
+    "k":70,
+    "langue":"fr",
+    "libelle_en":"monsters ~ hoofed animals - AA - female human figure",
+    "libelle_fr":"monstres ~ animaux à sabots - AA - figure féminine",
+    "notation":"31AA4524"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {
+	"en":"prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+	"fr":"prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+	"notation":"11I"
+      },
+      {
+	"en":"persons from the New Testament (not in biblical context)",
+	"fr":"personnages du Nouveau Testament (hors du contexte biblique)",
+	"notation":"11I7"
+      },
+      {
+	"en":"male persons from the New Testament (not in biblical context)",
+	"fr":"personnages masculins du Nouveau Testament (hors du contexte biblique)",
+	"notation":"11I72"
+      },
+      {
+	"en":"male persons from the New Testament (with NAME) (not in biblical context)",
+	"fr":"personnages masculins du Nouveau Testament (avec NOM) (hors du contexte biblique)",
+	"notation":"11I72(...)"
+      },
+      {
+	"en":"Judas Iscariot (not in biblical context)",
+	"fr":"Judas Iscariote (hors du contexte biblique)",
+	"notation":"11I72(JUDAS ISCARIOT)"
+      }
+    ],
+    "k":71,
+    "langue":"en",
+    "libelle_en":"Judas Iscariot (not in biblical context) - founder, initiator ~ the New Testament (not in biblical context)",
+    "libelle_fr":"Judas Iscariote (hors du contexte biblique) - fondateur, initiateur ~ le Nouveau Testament (hors du contexte biblique)",
+    "notation":"11I72(JUDAS ISCARIOT)1"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the warrior martyr Achatius (Acacius); possible attributes: bunch of thorns, crucifix, sword",
+	"fr":"Acace, guerrier martyr; attributs possibles : touffe de branches épineuses, crucifix, épée",
+	"notation":"11H(ACHATIUS)"
+      },
+      {
+	"en":"the warrior martyr Achatius (Acacius); possible attributes: bunch of thorns, crucifix, sword - personal devotion of male saint",
+	"fr":"Acace, guerrier martyr; attributs possibles : touffe de branches épineuses, crucifix, épée - dévotion personnelle du saint",
+	"notation":"11H(ACHATIUS)3"
+      }
+    ],
+    "k":72,
+    "langue":"fr",
+    "libelle_en":"the warrior martyr Achatius (Acacius); possible attributes: bunch of thorns, crucifix, sword - male saint meditating, in ecstasy",
+    "libelle_fr":"Acace, guerrier martyr; attributs possibles : touffe de branches épineuses, crucifix, épée - saint en méditation, en extase",
+    "notation":"11H(ACHATIUS)37"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the physician and martyr Pantaleon of Nicomedia; possible attributes: surgical instruments, (tied to) olive-tree, hands nailed upon the head, nail, scourge, (broken or melted) sword",
+	"fr":"Pantaléon, médecin et martyr de Nicomédie; attributs possibles : instruments chirurgicaux, (lié à) un olivier, les mains clouées au-dessus de sa tête, clous, fouet, épée (brisée ou fondue)",
+	"notation":"11H(PANTALEON)"
+      },
+      {"en":"specific aspects ~ St. Pantaleon","fr":"aspects spécifiques ~ St Pantaléon","notation":"11H(PANTALEON)1"}
+    ],
+    "k":73,
+    "langue":"en",
+    "libelle_en":"St. Pantaleon as patron of medical science (or of physicians)",
+    "libelle_fr":"St Pantaléon, patron des sciences médicales (ou des médecins)",
+    "notation":"11H(PANTALEON)11"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the warrior martyr Maurice (Mauritius) of Agaunum, commander of the Theban Legion; possible attributes: banner, lance, shield (with trefoil cross)",
+	"fr":"Maurice, guerrier martyr d'Agaune (Saint-Maurice), chef de la légion thébaine; attributs possibles: bannière, lance, bouclier (marqué d'une croix suisse ou fleurdelisée)",
+	"notation":"11H(MAURICE)"
+      },
+      {
+	"en":"the warrior martyr Maurice (Mauritius) of Agaunum, commander of the Theban Legion; possible attributes: banner, lance, shield (with trefoil cross) - personal devotion of male saint",
+	"fr":"Maurice, guerrier martyr d'Agaune (Saint-Maurice), chef de la légion thébaine; attributs possibles: bannière, lance, bouclier (marqué d'une croix suisse ou fleurdelisée) - dévotion personnelle du saint",
+	"notation":"11H(MAURICE)3"
+      }
+    ],
+    "k":74,
+    "langue":"fr",
+    "libelle_en":"the warrior martyr Maurice (Mauritius) of Agaunum, commander of the Theban Legion; possible attributes: banner, lance, shield (with trefoil cross) - vision(s), mystic marriage of male saint",
+    "libelle_fr":"Maurice, guerrier martyr d'Agaune (Saint-Maurice), chef de la légion thébaine; attributs possibles: bannière, lance, bouclier (marqué d'une croix suisse ou fleurdelisée) - vision(s), mariage mystique du saint",
+    "notation":"11H(MAURICE)34"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"female saints","fr":"les saintes","notation":"11HH"},
+      {"en":"female saints (with NAME)","fr":"sainte (avec NOM)","notation":"11HH(...)"},
+      {
+	"en":"the mother of Augustine, Monica of Tagaste (or Ostia); possible attributes: black dress with white veil or wimple, book, crucifix, rosary",
+	"fr":"Monique de Thagaste (ou Ostie), mère de St Augustin; attributs possibles : robe noire avec voile blanc ou guimpe blanche, livre, crucifix, chapelet",
+	"notation":"11HH(MONICA)"
+      },
+      {
+	"en":"non-miraculous activities and events ~ St. Monica",
+	"fr":"activités et événements non-miraculeux ~ Ste Monique",
+	"notation":"11HH(MONICA)4"
+      }
+    ],
+    "k":75,
+    "langue":"en",
+    "libelle_en":"St. Monica and St. Augustine in Ostia",
+    "libelle_fr":"Ste Monique et St Augustin à Ostie",
+    "notation":"11HH(MONICA)41"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the bishop of Antioch, Ignatius (Theophoros); possible attributes: heart with IHS monogram, (two) lion",
+	"fr":"Ignace d'Antioche (Theophoros), évêque; attributs possibles : coeur avec le monogramme IHS, (deux) lion(s)",
+	"notation":"11H(IGNATIUS OF ANTIOCH)"
+      },
+      {
+	"en":"the bishop of Antioch, Ignatius (Theophoros); possible attributes: heart with IHS monogram, (two) lion - specific aspects ~ male saint",
+	"fr":"Ignace d'Antioche (Theophoros), évêque; attributs possibles : coeur avec le monogramme IHS, (deux) lion(s) - aspects spécifiques ~ saint",
+	"notation":"11H(IGNATIUS OF ANTIOCH)1"
+      },
+      {
+	"en":"the bishop of Antioch, Ignatius (Theophoros); possible attributes: heart with IHS monogram, (two) lion - male saint as founder of Order",
+	"fr":"Ignace d'Antioche (Theophoros), évêque; attributs possibles : coeur avec le monogramme IHS, (deux) lion(s) - saint comme fondateur d'un Ordre",
+	"notation":"11H(IGNATIUS OF ANTIOCH)13"
+      }
+    ],
+    "k":76,
+    "langue":"fr",
+    "libelle_en":"the bishop of Antioch, Ignatius (Theophoros); possible attributes: heart with IHS monogram, (two) lion - male saint ~ confirmation of Order, approval of Rule(s)",
+    "libelle_fr":"Ignace d'Antioche (Theophoros), évêque; attributs possibles : coeur avec le monogramme IHS, (deux) lion(s) - saint ~ consécration d'un Ordre, approbation d'une Règle",
+    "notation":"11H(IGNATIUS OF ANTIOCH)131"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"female saints","fr":"les saintes","notation":"11HH"},
+      {"en":"female saints (with NAME)","fr":"sainte (avec NOM)","notation":"11HH(...)"},
+      {
+	"en":"the martyr Sophia of Rome, and her three daughters Fides, Spes and Caritas (Faith, Hope and Charity); possible attributes: triple crown (Sophia), sword (daughters Fides, Spes, Caritas)",
+	"fr":"Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité); attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles)",
+	"notation":"11HH(SOPHIA)"
+      }
+    ],
+    "k":77,
+    "langue":"en",
+    "libelle_en":"the martyr Sophia of Rome, and her three daughters Fides, Spes and Caritas (Faith, Hope and Charity); possible attributes: triple crown (Sophia), sword (daughters Fides, Spes, Caritas) - non-miraculous activities and events ~ female saint",
+    "libelle_fr":"Sophie de Rome et ses trois filles martyres, Fides, Spes et Caritas (Foi, Espérance et Charité); attributs possibles: tiare à triple couronne (pour Ste Sophie), épée (pour chacune de ses filles) - activités et événements non-miraculeux ~ sainte",
+    "notation":"11HH(SOPHIA)4"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {
+	"en":"prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+	"fr":"prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+	"notation":"11I"
+      },
+      {
+	"en":"persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+	"fr":"personnages de l'Ancien Testament (hors du contexte biblique ainsi que des adjonctions légendaires/historiques incluses dans la division 71)",
+	"notation":"11I6"
+      },
+      {
+	"en":"female persons from the Old Testament (not in biblical context)",
+	"fr":"personnages féminins de l'Ancien Testament (hors du contexte biblique)",
+	"notation":"11I63"
+      },
+      {
+	"en":"female persons from the Old Testament (with NAME) (not in biblical context)",
+	"fr":"personnages féminins de l'Ancien Testament (avec NOM) (hors du contexte biblique)",
+	"notation":"11I63(...)"
+      },
+      {"en":"Eve (not in biblical context)","fr":"Eve (hors du contexte biblique)","notation":"11I63(EVE)"}
+    ],
+    "k":78,
+    "langue":"fr",
+    "libelle_en":"(other) specific aspects ~ Eve",
+    "libelle_fr":"(autres) aspects particuliers ~ Eve",
+    "notation":"11I63(EVE)3"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {
+	"en":"prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+	"fr":"prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+	"notation":"11I"
+      },
+      {
+	"en":"persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+	"fr":"personnages de l'Ancien Testament (hors du contexte biblique ainsi que des adjonctions légendaires/historiques incluses dans la division 71)",
+	"notation":"11I6"
+      },
+      {
+	"en":"male persons from the Old Testament (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (hors du contexte biblique)",
+	"notation":"11I62"
+      },
+      {
+	"en":"male persons from the Old Testament (with NAME) (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (avec NOM) (hors du contexte biblique)",
+	"notation":"11I62(...)"
+      },
+      {"en":"Enoch (not in biblical context)","fr":"Hénok (Énoch) (hors du contexte biblique)","notation":"11I62(ENOCH)"}
+    ],
+    "k":79,
+    "langue":"en",
+    "libelle_en":"Enoch (not in biblical context) - legendary/historical addition to life-story of male persons from the Old Testament",
+    "libelle_fr":"Hénok (Énoch) (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+    "notation":"11I62(ENOCH)5"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {
+	"en":"prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+	"fr":"prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+	"notation":"11I"
+      },
+      {
+	"en":"persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+	"fr":"personnages de l'Ancien Testament (hors du contexte biblique ainsi que des adjonctions légendaires/historiques incluses dans la division 71)",
+	"notation":"11I6"
+      },
+      {
+	"en":"male persons from the Old Testament (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (hors du contexte biblique)",
+	"notation":"11I62"
+      },
+      {
+	"en":"male persons from the Old Testament (with NAME) (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (avec NOM) (hors du contexte biblique)",
+	"notation":"11I62(...)"
+      },
+      {
+	"en":"the prophet Obadiah (not in biblical context); possible attributes: book or scroll, bread and jar, prophets at his feet (because of the erroneous identification with his namesake, Ahab's governor, who hid and fed a hundred prophets)",
+	"fr":"le prophète Obadiah (hors du contexte biblique); attributs possibles : livre ou rouleau, cruche et pain, prophètes à ses pieds (car confondu avec son homonyme, le gouverneur de la maison d'Achab, qui cachât et nourrit cent prophètes)",
+	"notation":"11I62(OBADIAH)"
+      }
+    ],
+    "k":80,
+    "langue":"fr",
+    "libelle_en":"the prophet Obadiah (not in biblical context); possible attributes: book or scroll, bread and jar, prophets at his feet (because of the erroneous identification with his namesake, Ahab's governor, who hid and fed a hundred prophets) - post-mortem occurrences of male persons from the Old Testament, e.g. finding and transportation of relics",
+    "libelle_fr":"le prophète Obadiah (hors du contexte biblique); attributs possibles : livre ou rouleau, cruche et pain, prophètes à ses pieds (car confondu avec son homonyme, le gouverneur de la maison d'Achab, qui cachât et nourrit cent prophètes) - événements posthumes de personnages masculins de l'Ancien Testament, p.ex. découverte et translation des reliques (hors du contexte biblique)",
+    "notation":"11I62(OBADIAH)6"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the apostle and evangelist Matthew (Mattheus); possible attributes: angel, axe, book, halberd, pen and inkhorn, purse, scroll, square, sword",
+	"fr":"Matthieu, apôtre et évangéliste; attributs possibles : ange, hache, livre, hallebarde, plume et encrier, bourse, rouleau, équerre, épée",
+	"notation":"11H(MATTHEW)"
+      },
+      {"en":"specific aspects ~ St. Matthew","fr":"aspects spécifiques ~ St Matthieu","notation":"11H(MATTHEW)1"}
+    ],
+    "k":81,
+    "langue":"en",
+    "libelle_en":"specific aspects ~ St. Matthew - male saint as founder of Order",
+    "libelle_fr":"aspects spécifiques ~ St Matthieu - saint comme fondateur d'un Ordre",
+    "notation":"11H(MATTHEW)13"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the soldier martyr Gereon of Cologne; possible attributes: banner, cross on chest, lance, shield, sword",
+	"fr":"Géréon de Cologne, soldat martyr; attributs possibles : bannière, croix sur la poitrine, lance, bouclier, épée",
+	"notation":"11H(GEREON)"
+      },
+      {
+	"en":"the soldier martyr Gereon of Cologne; possible attributes: banner, cross on chest, lance, shield, sword - specific aspects ~ male saint",
+	"fr":"Géréon de Cologne, soldat martyr; attributs possibles : bannière, croix sur la poitrine, lance, bouclier, épée - aspects spécifiques ~ saint",
+	"notation":"11H(GEREON)1"
+      }
+    ],
+    "k":82,
+    "langue":"fr",
+    "libelle_en":"the soldier martyr Gereon of Cologne; possible attributes: banner, cross on chest, lance, shield, sword - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+    "libelle_fr":"Géréon de Cologne, soldat martyr; attributs possibles : bannière, croix sur la poitrine, lance, bouclier, épée - saint écrivant, étudiant, enseignant, dictant (p.ex. en tant que Docteur de l'Église)",
+    "notation":"11H(GEREON)12"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"female saints","fr":"les saintes","notation":"11HH"},
+      {"en":"female saints (with NAME)","fr":"sainte (avec NOM)","notation":"11HH(...)"},
+      {"en":"the virgin martyr Cunera","fr":"la vierge martyre Cunera","notation":"11HH(CUNERA)"}
+    ],
+    "k":83,
+    "langue":"en",
+    "libelle_en":"the virgin martyr Cunera - early life of female saint",
+    "libelle_fr":"la vierge martyre Cunera - jeunesse de la sainte",
+    "notation":"11HH(CUNERA)2"
+  },
+  {
+    "ancetres": [
+      {"en":"Literature","fr":"Littérature","notation":"8"},
+      {"en":"literary characters and objects","fr":"personnages et objets littéraires","notation":"82"},
+      {"en":"female literary characters","fr":"personnages féminins figurant dans une oeuvre littéraire","notation":"82AA"},
+      {
+	"en":"female literary characters (with NAME)",
+	"fr":"personnages féminins figurant dans une oeuvre littéraire (avec NOM)",
+	"notation":"82AA(...)"
+      }
+    ],
+    "k":84,
+    "langue":"fr",
+    "libelle_en":"Brunhild",
+    "libelle_fr":"Brunhilde (Brünhild)",
+    "notation":"82AA(BRUNHILD)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the father of Mary, Joachim; possible attributes: book, two doves, lamb, (shepherd's) staff",
+	"fr":"Joachim, père de Marie; attributs possibles : livre, deux colombes, agneau, houlette",
+	"notation":"11H(JOACHIM)"
+      },
+      {
+	"en":"the father of Mary, Joachim; possible attributes: book, two doves, lamb, (shepherd's) staff - specific aspects ~ male saint",
+	"fr":"Joachim, père de Marie; attributs possibles : livre, deux colombes, agneau, houlette - aspects spécifiques ~ saint",
+	"notation":"11H(JOACHIM)1"
+      }
+    ],
+    "k":85,
+    "langue":"en",
+    "libelle_en":"the father of Mary, Joachim; possible attributes: book, two doves, lamb, (shepherd's) staff - male saint writing, studying, teaching, dictating (e.g. as Doctor of the Church)",
+    "libelle_fr":"Joachim, père de Marie; attributs possibles : livre, deux colombes, agneau, houlette - saint écrivant, étudiant, enseignant, dictant (p.ex. en tant que Docteur de l'Église)",
+    "notation":"11H(JOACHIM)12"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the monk and theologian John Damascene (of Damascus); possible attributes: hand",
+	"fr":"Jean Damascène (de Damas), moine et théologien; attribut possible : main",
+	"notation":"11H(JOHN DAMASCENE)"
+      }
+    ],
+    "k":86,
+    "langue":"fr",
+    "libelle_en":"the monk and theologian John Damascene (of Damascus); possible attributes: hand - male saint represented in a group",
+    "libelle_fr":"Jean Damascène (de Damas), moine et théologien; attribut possible : main - groupe de saints",
+    "notation":"11H(JOHN DAMASCENE)0"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the twin-brothers Cosmas and Damian(us), martyrs and physicians; possible attributes: box of ointment, cap, gown, lancet, pestle and mortar, urinal",
+	"fr":"les jumeaux Côme et Damien, martyrs et médecins; attributs possibles : boîte d'onguents, bonnet, toge, lancette, pilon et mortier, urinal",
+	"notation":"11H(COSMAS & DAMIAN)"
+      },
+      {
+	"en":"the twin-brothers Cosmas and Damian(us), martyrs and physicians; possible attributes: box of ointment, cap, gown, lancet, pestle and mortar, urinal - personal devotion of male saint",
+	"fr":"les jumeaux Côme et Damien, martyrs et médecins; attributs possibles : boîte d'onguents, bonnet, toge, lancette, pilon et mortier, urinal - dévotion personnelle du saint",
+	"notation":"11H(COSMAS & DAMIAN)3"
+      }
+    ],
+    "k":87,
+    "langue":"en",
+    "libelle_en":"the twin-brothers Cosmas and Damian(us), martyrs and physicians; possible attributes: box of ointment, cap, gown, lancet, pestle and mortar, urinal - male saint meditating, in ecstasy",
+    "libelle_fr":"les jumeaux Côme et Damien, martyrs et médecins; attributs possibles : boîte d'onguents, bonnet, toge, lancette, pilon et mortier, urinal - saint en méditation, en extase",
+    "notation":"11H(COSMAS & DAMIAN)37"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the Carthusian monk and bishop of Lincoln, Hugh (Hugo); possible attributes: cup with infant Christ, swan",
+	"fr":"Hugues, Chartreux et évêque de Lincoln; attributs possibles : calice avec l'enfant Jésus, cygne",
+	"notation":"11H(HUGH OF LINCOLN)"
+      },
+      {
+	"en":"the Carthusian monk and bishop of Lincoln, Hugh (Hugo); possible attributes: cup with infant Christ, swan - personal devotion of male saint",
+	"fr":"Hugues, Chartreux et évêque de Lincoln; attributs possibles : calice avec l'enfant Jésus, cygne - dévotion personnelle du saint",
+	"notation":"11H(HUGH OF LINCOLN)3"
+      }
+    ],
+    "k":88,
+    "langue":"fr",
+    "libelle_en":"the Carthusian monk and bishop of Lincoln, Hugh (Hugo); possible attributes: cup with infant Christ, swan - renouncing worldly goods, ascetic life of male saint",
+    "libelle_fr":"Hugues, Chartreux et évêque de Lincoln; attributs possibles : calice avec l'enfant Jésus, cygne - renonçant aux biens terrestres, vie ascétique du saint",
+    "notation":"11H(HUGH OF LINCOLN)33"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the deacon and (proto)martyr Stephen; possible attributes: censer, stones",
+	"fr":"Étienne, diacre et (proto)martyr; attributs possibles : encensoir, pierres",
+	"notation":"11H(STEPHEN)"
+      },
+      {
+	"en":"the deacon and (proto)martyr Stephen; possible attributes: censer, stones - personal devotion of male saint",
+	"fr":"Étienne, diacre et (proto)martyr; attributs possibles : encensoir, pierres - dévotion personnelle du saint",
+	"notation":"11H(STEPHEN)3"
+      }
+    ],
+    "k":89,
+    "langue":"en",
+    "libelle_en":"the deacon and (proto)martyr Stephen; possible attributes: censer, stones - vision(s), mystic marriage of male saint",
+    "libelle_fr":"Étienne, diacre et (proto)martyr; attributs possibles : encensoir, pierres - vision(s), mariage mystique du saint",
+    "notation":"11H(STEPHEN)34"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {
+	"en":"prophets, sibyls, evangelists, Doctors of the Church; persons ~ the Bible (not in biblical context)",
+	"fr":"prophètes, sibylles, évangélistes, Docteurs de l'Église; personnages de la Bible (hors du contexte biblique)",
+	"notation":"11I"
+      },
+      {
+	"en":"persons from the Old Testament (not in biblical context, nor occurring in legendary/historical extensions included in Division 71)",
+	"fr":"personnages de l'Ancien Testament (hors du contexte biblique ainsi que des adjonctions légendaires/historiques incluses dans la division 71)",
+	"notation":"11I6"
+      },
+      {
+	"en":"male persons from the Old Testament (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (hors du contexte biblique)",
+	"notation":"11I62"
+      },
+      {
+	"en":"male persons from the Old Testament (with NAME) (not in biblical context)",
+	"fr":"personnages masculins de l'Ancien Testament (avec NOM) (hors du contexte biblique)",
+	"notation":"11I62(...)"
+      },
+      {
+	"en":"Three Hebrews (not in biblical context)",
+	"fr":"Trois Hébreux (hors du contexte biblique)",
+	"notation":"11I62(THREE HEBREWS)"
+      }
+    ],
+    "k":90,
+    "langue":"fr",
+    "libelle_en":"Three Hebrews (not in biblical context) - personal devotions of male persons from the Old Testament, e.g. vision, prayer, penitence",
+    "libelle_fr":"Trois Hébreux (hors du contexte biblique) - dévotion personnelle de personnages masculins de l'Ancien Testament, p.ex. vision, prière, pénitence",
+    "notation":"11I62(THREE HEBREWS)4"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the martyr Quintin(us) (Quentin) of Vermand; possible attributes: nail(s)",
+	"fr":"Quentin martyr du Vermandois; attributs possibles : clou(s)",
+	"notation":"11H(QUINTIN)"
+      }
+    ],
+    "k":91,
+    "langue":"en",
+    "libelle_en":"the martyr Quintin(us) (Quentin) of Vermand; possible attributes: nail(s) - male saint represented in a group",
+    "libelle_fr":"Quentin martyr du Vermandois; attributs possibles : clou(s) - groupe de saints",
+    "notation":"11H(QUINTIN)0"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the martyrs and deacons Gervase and Protase; possible attributes: sword, whip",
+	"fr":"Gervais et Protais, diacres martyrs; attributs possibles : épée, fouet",
+	"notation":"11H(GERVASE & PROTASE)"
+      }
+    ],
+    "k":92,
+    "langue":"fr",
+    "libelle_en":"the martyrs and deacons Gervase and Protase; possible attributes: sword, whip - early life of male saint",
+    "libelle_fr":"Gervais et Protais, diacres martyrs; attributs possibles : épée, fouet - jeunesse du saint",
+    "notation":"11H(GERVASE & PROTASE)2"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the apostle Thomas; possible attributes: book, chalice, girdle, heart, lance or spear, scroll, square, stones",
+	"fr":"l'apôtre Thomas, attributs possibles : livre, ciboire, ceinture, coeur, lance, rouleau, équerre, pierres",
+	"notation":"11H(THOMAS)"
+      }
+    ],
+    "k":93,
+    "langue":"en",
+    "libelle_en":"the apostle Thomas; possible attributes: book, chalice, girdle, heart, lance or spear, scroll, square, stones - martyrdom, suffering, misfortune, death of male saint",
+    "libelle_fr":"l'apôtre Thomas, attributs possibles : livre, ciboire, ceinture, coeur, lance, rouleau, équerre, pierres - martyre, souffrance, malheurs, mort du saint",
+    "notation":"11H(THOMAS)6"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {
+	"en":"non-Christian religions (including institutions, customs and antiquities)",
+	"fr":"religions non-chrétiennes (avec leurs institutions, coutumes et leurs antiquités)",
+	"notation":"12"
+      },
+      {"en":"Germanic and Scandinavian religions","fr":"religion germanique et scandinave","notation":"12L"},
+      {
+	"en":"conceptions and ideas visualized ~ Germanic and Scandinavian religions",
+	"fr":"concepts et idées visualisés ~ religion germanique et scandinave",
+	"notation":"12L1"
+      },
+      {
+	"en":"representations ~ gods, demi-gods, heroes etc. (Germanic and Scandinavian religions)",
+	"fr":"représentations ~ dieux, demi-dieux, héros, etc. (religion germanique et scandinave)",
+	"notation":"12L13"
+      },
+      {
+	"en":"representations ~ gods, demi-gods, heroes etc. (with NAME) (Germanic and Scandinavian religions)",
+	"fr":"représentations ~ dieux, demi-dieux, héros, etc. (avec NOM) (religion germanique et scandinave)",
+	"notation":"12L13(...)"
+      },
+      {"en":"Thor, god of war and thunder","fr":"Thor, dieu de la guerre et du tonnerre","notation":"12L13(THOR)"}
+    ],
+    "k":94,
+    "langue":"fr",
+    "libelle_en":"Thor, god of war and thunder - love-affairs of non-Christian god or goddess",
+    "libelle_fr":"Thor, dieu de la guerre et du tonnerre - les amours d'une divinité non-chrétienne",
+    "notation":"12L13(THOR)2"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"female saints","fr":"les saintes","notation":"11HH"},
+      {"en":"female saints (with NAME)","fr":"sainte (avec NOM)","notation":"11HH(...)"},
+      {
+	"en":"the sisters and martyrs Justa and Rufina of Sevilla; possible attributes: broken idols, palm, pottery",
+	"fr":"Juste et Rufine de Séville, soeurs martyres; attributs possibles : idoles brisées, palme de martyre, poteries",
+	"notation":"11HH(JUSTA & RUFINA)"
+      },
+      {
+	"en":"the sisters and martyrs Justa and Rufina of Sevilla; possible attributes: broken idols, palm, pottery - personal devotion of female saint",
+	"fr":"Juste et Rufine de Séville, soeurs martyres; attributs possibles : idoles brisées, palme de martyre, poteries - dévotion personnelle de la sainte",
+	"notation":"11HH(JUSTA & RUFINA)3"
+      }
+    ],
+    "k":95,
+    "langue":"en",
+    "libelle_en":"the sisters and martyrs Justa and Rufina of Sevilla; possible attributes: broken idols, palm, pottery - temptation of female saint",
+    "libelle_fr":"Juste et Rufine de Séville, soeurs martyres; attributs possibles : idoles brisées, palme de martyre, poteries - tentations de la sainte",
+    "notation":"11HH(JUSTA & RUFINA)35"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the hermit Antony Abbot (Antonius Abbas) of Egypt, also called the Great; possible attributes: bell, book, T-shaped staff, flames, pig",
+	"fr":"Antoine Abbé, anachorète égyptien, surnommé le Grand; attributs possibles : clochette, livre, tau, flammes, cochon",
+	"notation":"11H(ANTONY ABBOT)"
+      },
+      {"en":"specific aspects ~ St. Antony Abbot","fr":"aspects spécifiques ~ St Antoine Abbé","notation":"11H(ANTONY ABBOT)1"},
+      {"en":"St. Antony Abbot as plague patron","fr":"St Antoine, patron invoqué contre la peste","notation":"11H(ANTONY ABBOT)11"}
+    ],
+    "k":96,
+    "langue":"fr",
+    "libelle_en":"St. Antony Abbot as plague patron - male saint protecting devotees with cloak, 'Schutzmantel'",
+    "libelle_fr":"St Antoine, patron invoqué contre la peste - saint protégeant des fidèles sous son manteau, 'Schützmantel'",
+    "notation":"11H(ANTONY ABBOT)119"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the pope and martyr Sixtus II; possible attributes: money-bag, deacons Felicissimus and Agapitus, sword",
+	"fr":"Sixte II, pape et martyr; attributs possibles : bourse, les diacres Félicissime et Agapit, épée",
+	"notation":"11H(SIXTUS II)"
+      },
+      {
+	"en":"the pope and martyr Sixtus II; possible attributes: money-bag, deacons Felicissimus and Agapitus, sword - personal devotion of male saint",
+	"fr":"Sixte II, pape et martyr; attributs possibles : bourse, les diacres Félicissime et Agapit, épée - dévotion personnelle du saint",
+	"notation":"11H(SIXTUS II)3"
+      }
+    ],
+    "k":97,
+    "langue":"en",
+    "libelle_en":"the pope and martyr Sixtus II; possible attributes: money-bag, deacons Felicissimus and Agapitus, sword - baptism, consecration, taking vows of male saint",
+    "libelle_fr":"Sixte II, pape et martyr; attributs possibles : bourse, les diacres Félicissime et Agapit, épée - baptême, consécration, prononciation des voeux du saint",
+    "notation":"11H(SIXTUS II)32"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"female saints","fr":"les saintes","notation":"11HH"},
+      {"en":"female saints (with NAME)","fr":"sainte (avec NOM)","notation":"11HH(...)"},
+      {
+	"en":"the martyr Wilgefortis (Uncumber, Liberata); possible attributes: beard, crown, fiddler (with shoe), shoe",
+	"fr":"Wilgeforte (Uncumber, Liberata); attributs possibles : barbe, couronne, violoneux (avec soulier), soulier",
+	"notation":"11HH(WILGEFORTIS)"
+      },
+      {
+	"en":"the martyr Wilgefortis (Uncumber, Liberata); possible attributes: beard, crown, fiddler (with shoe), shoe - specific aspects ~ female saint",
+	"fr":"Wilgeforte (Uncumber, Liberata); attributs possibles : barbe, couronne, violoneux (avec soulier), soulier - aspects spécifiques ~ sainte",
+	"notation":"11HH(WILGEFORTIS)1"
+      }
+    ],
+    "k":98,
+    "langue":"fr",
+    "libelle_en":"the martyr Wilgefortis (Uncumber, Liberata); possible attributes: beard, crown, fiddler (with shoe), shoe - female saint as foundress of Order",
+    "libelle_fr":"Wilgeforte (Uncumber, Liberata); attributs possibles : barbe, couronne, violoneux (avec soulier), soulier - sainte comme fondatrice d'un ordre",
+    "notation":"11HH(WILGEFORTIS)13"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {
+	"en":"non-Christian religions (including institutions, customs and antiquities)",
+	"fr":"religions non-chrétiennes (avec leurs institutions, coutumes et leurs antiquités)",
+	"notation":"12"
+      },
+      {"en":"Egyptian religion","fr":"religion égyptienne","notation":"12C"},
+      {
+	"en":"conceptions and ideas visualized ~ Egyptian religion",
+	"fr":"concepts et idées visualisés ~ religion égyptienne",
+	"notation":"12C1"
+      },
+      {
+	"en":"representations ~ Egyptian gods, demi-gods, heroes, etc.",
+	"fr":"représentations ~ divinités égyptiennes, héros, etc.",
+	"notation":"12C13"
+      },
+      {
+	"en":"representations ~ Egyptian gods, demi-gods, heroes, etc. (with NAME)",
+	"fr":"représentations ~ divinités égyptiennes, héros, etc. (avec NOM)",
+	"notation":"12C13(...)"
+      },
+      {"en":"Amon-Re, god of the sun","fr":"Amon-Rê, le dieu-soleil","notation":"12C13(AMON-RE)"},
+      {
+	"en":"Amon-Re, god of the sun - specific aspects, allegorical aspects of non-Christian god or goddess",
+	"fr":"Amon-Rê, le dieu-soleil - aspects spécifiques, allégoriques d'une divinité non-chrétienne",
+	"notation":"12C13(AMON-RE)7"
+      }
+    ],
+    "k":99,
+    "langue":"en",
+    "libelle_en":"Amon-Re, god of the sun - triumph of non-Christian god or goddess",
+    "libelle_fr":"Amon-Rê, le dieu-soleil - triomphe d'une divinité non-chrétienne",
+    "notation":"12C13(AMON-RE)78"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"saints","fr":"saints","notation":"11H"},
+      {"en":"male saints (with NAME)","fr":"saints (avec NOM)","notation":"11H(...)"},
+      {
+	"en":"the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb",
+	"fr":"Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder",
+	"notation":"11H(BLAISE)"
+      }
+    ],
+    "k":100,
+    "langue":"fr",
+    "libelle_en":"the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - early life of male saint",
+    "libelle_fr":"Blaise, évêque de Sébaste et martyr; attributs possibles : deux cierges entrecroisés, un petit garçon, une tête de cochon, peigne à carder - jeunesse du saint",
+    "notation":"11H(BLAISE)2"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"betrothal and marriage","fr":"fiançailles et mariage","notation":"42D"},
+      {"en":"(civil) marriage ceremonies","fr":"cérémonie du mariage (civil)","notation":"42D2"},
+      {"en":"wedding feast, wedding meal","fr":"fête de noce, repas de noce","notation":"42D25"}
+    ],
+    "k":101,
+    "langue":"en",
+    "libelle_en":"wedding anniversary celebration",
+    "libelle_fr":"célébration d'anniversaire de mariage",
+    "notation":"42D254"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"mind, spirit","fr":"esprit","notation":"31B"},
+      {"en":"morphology of human expression","fr":"morphologie de l'expression humaine","notation":"31B6"},
+      {"en":"morphology of facial expression","fr":"morphologie de l'expression du visage","notation":"31B62"},
+      {"en":"morphology of facial expression ~ mouth","fr":"morphologie de l'expression du visage ~ bouche","notation":"31B623"}
+    ],
+    "k":102,
+    "langue":"fr",
+    "libelle_en":"speaking",
+    "libelle_fr":"parler",
+    "notation":"31B6235"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {"en":"law and jurisprudence","fr":"loi et jurisprudence","notation":"44G"},
+      {"en":"criminal law; punishment","fr":"lois pénales; punition","notation":"44G3"}
+    ],
+    "k":103,
+    "langue":"en",
+    "libelle_en":"body of the executed shown to a few people",
+    "libelle_fr":"corps d'une personne exécutée montré à quelques personnes seulement",
+    "notation":"44G36"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"recreation, amusement","fr":"récréation, réjouissance","notation":"43"},
+      {"en":"sports, games and physical performances","fr":"sports, jeux et performances physiques","notation":"43C"},
+      {"en":"sports, games ~ animals","fr":"sports, jeux ~ animaux","notation":"43C1"}
+    ],
+    "k":104,
+    "langue":"fr",
+    "libelle_en":"tormenting animals ~ sport and recreation",
+    "libelle_fr":"tourmenter, torturer les animaux ~ sport et récréation",
+    "notation":"43C14"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"death of human being","fr":"mort de l'être humain","notation":"31E"},
+      {"en":"causes of death","fr":"causes de la mort","notation":"31E2"},
+      {
+	"en":"violent death, being killed; being mishandled and maltreated; seeking death",
+	"fr":"mort violente, être tué, maltraité et malmené; chercher la mort",
+	"notation":"31E23"
+      },
+      {"en":"violent death by mutilation or maiming","fr":"mort violente par mutilation","notation":"31E236"},
+      {
+	"en":"violent death by removal of parts of the body by cutting, sawing, tearing",
+	"fr":"mort violente ~ une partie du corps coupée, sciée, arrachée",
+	"notation":"31E2362"
+      },
+      {"en":"violent death by beheading","fr":"mort violente par décollation","notation":"31E23621"},
+      {"en":"head of a beheaded person","fr":"tête d'une personne décapitée","notation":"31E236219"}
+    ],
+    "k":105,
+    "langue":"en",
+    "libelle_en":"head of a beheaded person on post or pole",
+    "libelle_fr":"tête d'une personne décapitée piquée sur un pieux ou sur une perche",
+    "notation":"31E2362192"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"communal life","fr":"la vie communautaire","notation":"46A"},
+      {"en":"societies and directory boards","fr":"conseils d'administration et comité de direction","notation":"46A6"},
+      {"en":"meeting, assembly","fr":"réunion, assemblée","notation":"46A63"}
+    ],
+    "k":106,
+    "langue":"fr",
+    "libelle_en":"closing the meeting",
+    "libelle_fr":"clôturer la réunion, lever la séance",
+    "notation":"46A637"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"postures and gestures of arms and hands - AA - both arms or hands",
+	"fr":"positions et gestes des bras et des mains - AA - deux bras ou mains",
+	"notation":"31AA25"
+      },
+      {
+	"en":"postures and gestures of arms and hands in general - AA - both arms or hands",
+	"fr":"positions des bras et des mains en général - AA - deux bras ou mains",
+	"notation":"31AA251"
+      },
+      {
+	"en":"arm or hand held in front of the body - AA - both arms or hands",
+	"fr":"bras ou main tenue devant le corps - AA - deux bras ou mains",
+	"notation":"31AA2516"
+      }
+    ],
+    "k":107,
+    "langue":"en",
+    "libelle_en":"arm or hand held in front of the chest - AA - both arms or hands",
+    "libelle_fr":"bras ou main tenue devant la poitrine - AA - deux bras ou mains",
+    "notation":"31AA25161"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"art","fr":"art","notation":"48"},
+      {"en":"the arts; artists","fr":"les arts; les artistes","notation":"48C"},
+      {"en":"architecture","fr":"l'architecture","notation":"48C1"},
+      {"en":"architectural representations in general","fr":"représentations architecturales en général","notation":"48C14"}
+    ],
+    "k":108,
+    "langue":"fr",
+    "libelle_en":"ruin of a building ~ architecture",
+    "libelle_fr":"ruines d'un bâtiment ~ architecture",
+    "notation":"48C149"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {"en":"building activities","fr":"la construction","notation":"47G"}
+    ],
+    "k":109,
+    "langue":"en",
+    "libelle_en":"making the overground structures (~ building activities)",
+    "libelle_fr":"construire les parties en surface (~ chantier de construction)",
+    "notation":"47G3"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {"en":"canon, proportions - AA - female human figure","fr":"canon, proportions - AA - figure féminine","notation":"31AA1"},
+      {
+	"en":"human figure of ideal proportions, e.g. academic nude - AA - female human figure",
+	"fr":"figure humaine de proportions idéales, p.ex. nu académique - AA - figure féminine",
+	"notation":"31AA14"
+      }
+    ],
+    "k":110,
+    "langue":"fr",
+    "libelle_en":"nude with covered genitals - AA - female human figure",
+    "libelle_fr":"nu avec sexe caché - AA - figure féminine",
+    "notation":"31AA141"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"trade, commerce and finance","fr":"commerce, affaires et finance","notation":"46B"},
+      {
+	"en":"auxiliary means and methods in trade and finance",
+	"fr":"moyens et méthodes auxiliaires du commerce et de la finance",
+	"notation":"46B3"
+      },
+      {"en":"weighing","fr":"peser","notation":"46B33"},
+      {"en":"weighing-instruments","fr":"instruments pour peser","notation":"46B331"}
+    ],
+    "k":111,
+    "langue":"en",
+    "libelle_en":"weight used on scales",
+    "libelle_fr":"poids servant à peser",
+    "notation":"46B3312"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"recreation, amusement","fr":"récréation, réjouissance","notation":"43"},
+      {"en":"sports, games and physical performances","fr":"sports, jeux et performances physiques","notation":"43C"},
+      {"en":"games of skill","fr":"jeux d'adresse","notation":"43C4"},
+      {"en":"ball games","fr":"sports de ballon","notation":"43C41"}
+    ],
+    "k":112,
+    "langue":"fr",
+    "libelle_en":"ball games in which ball is hit with racket (or hand)",
+    "libelle_fr":"jeux dans lesquels la balle est projetée au moyen d'une raquette (ou de la main)",
+    "notation":"43C415"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"family, descendance","fr":"famille, descendance","notation":"42"},
+      {"en":"betrothal and marriage","fr":"fiançailles et mariage","notation":"42D"},
+      {"en":"marriage, married couple, 'matrimonium'","fr":"mariage, couple marié, 'matrimonium'","notation":"42D3"}
+    ],
+    "k":113,
+    "langue":"en",
+    "libelle_en":"adultery",
+    "libelle_fr":"adultère",
+    "notation":"42D39"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"postures of the human figure - AA - female human figure",
+	"fr":"attitudes de la figure humaine - AA - figure féminine",
+	"notation":"31AA23"
+      },
+      {
+	"en":"squatting, crouching figure - AA - female human figure",
+	"fr":"figure accroupie - AA - figure féminine",
+	"notation":"31AA234"
+      }
+    ],
+    "k":114,
+    "langue":"fr",
+    "libelle_en":"huddled figure - AA - female human figure",
+    "libelle_fr":"figure ramassée sur elle-même - AA - figure féminine",
+    "notation":"31AA2341"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"movements of the human body","fr":"mouvements du corps humain","notation":"31A27"},
+      {"en":"movement in the air","fr":"mouvement dans l'air","notation":"31A276"},
+      {"en":"floating in the air","fr":"flotter dans l'air","notation":"31A2763"}
+    ],
+    "k":115,
+    "langue":"en",
+    "libelle_en":"sitting or standing on clouds",
+    "libelle_fr":"assis ou debout sur des nuages",
+    "notation":"31A27631"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"care of the body, hygiene","fr":"les soins corporels, l'hygiène","notation":"31A5"},
+      {"en":"care of hands and feet","fr":"soins des mains et des pieds","notation":"31A52"}
+    ],
+    "k":116,
+    "langue":"fr",
+    "libelle_en":"'Spinario', child pulling a thorn out of its foot",
+    "libelle_fr":"'Spinario', enfant tirant une épine de son pied",
+    "notation":"31A523"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"education, science and learning","fr":"éducation, science et le savoir","notation":"49"},
+      {"en":"reading","fr":"lecture","notation":"49N"}
+    ],
+    "k":117,
+    "langue":"en",
+    "libelle_en":"reading to somebody",
+    "libelle_fr":"faire la lecture à quelqu'un",
+    "notation":"49N1"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"mind, spirit","fr":"esprit","notation":"31B"},
+      {"en":"morphology of human expression","fr":"morphologie de l'expression humaine","notation":"31B6"},
+      {"en":"morphology of facial expression","fr":"morphologie de l'expression du visage","notation":"31B62"},
+      {
+	"en":"morphology of facial expression ~ top of the head",
+	"fr":"morphologie de l'expression du visage ~ le haut de la tête",
+	"notation":"31B626"
+      }
+    ],
+    "k":118,
+    "langue":"fr",
+    "libelle_en":"scratching one's head",
+    "libelle_fr":"se gratter la tête",
+    "notation":"31B6263"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {
+	"en":"the (nude) human figure; 'Corpo humano' (Ripa) - AA - female human figure",
+	"fr":"figure d'homme (nu); 'Corpo humano' (Ripa) - AA - figure féminine",
+	"notation":"31AA"
+      },
+      {
+	"en":"anatomy (non-medical) - AA - female human figure",
+	"fr":"anatomie (non médicale) - AA - figure féminine",
+	"notation":"31AA2"
+      },
+      {
+	"en":"movements of the human body - AA - female human figure",
+	"fr":"mouvements du corps humain - AA - figure féminine",
+	"notation":"31AA27"
+      },
+      {"en":"movement ~ objects - AA - female human figure","fr":"mouvements ~ objets - AA - figure féminine","notation":"31AA274"}
+    ],
+    "k":119,
+    "langue":"en",
+    "libelle_en":"kicking something - AA - female human figure",
+    "libelle_fr":"donner un coup de pied à quelque chose - AA - figure féminine",
+    "notation":"31AA2744"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"warfare; military affairs","fr":"guerre, affaires militaires","notation":"45"},
+      {"en":"war and peace","fr":"guerre et paix","notation":"45A"},
+      {"en":"war","fr":"guerre","notation":"45A1"},
+      {"en":"consequences of war","fr":"conséquences de guerre","notation":"45A14"},
+      {"en":"horrors of war","fr":"atrocités de guerre","notation":"45A141"}
+    ],
+    "k":120,
+    "langue":"fr",
+    "libelle_en":"massacre ~ war",
+    "libelle_fr":"massacre ~ guerre",
+    "notation":"45A1411"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {"en":"industrial processes, handling of materials","fr":"procédés de fabrication, traitement des matières","notation":"47C"},
+      {"en":"dividing (industrial process)","fr":"diviser (processus industriel)","notation":"47C3"}
+    ],
+    "k":121,
+    "langue":"en",
+    "libelle_en":"planing, filing, abrading (industrial processes)",
+    "libelle_fr":"aplanir, limer, abraser (processus industriel)",
+    "notation":"47C35"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"warfare; military affairs","fr":"guerre, affaires militaires","notation":"45"},
+      {"en":"war and peace","fr":"guerre et paix","notation":"45A"},
+      {"en":"peace","fr":"paix","notation":"45A2"},
+      {"en":"consequences of peace","fr":"conséquences de la paix","notation":"45A23"}
+    ],
+    "k":122,
+    "langue":"fr",
+    "libelle_en":"blessings of peace",
+    "libelle_fr":"bienfaits de la paix",
+    "notation":"45A231"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"death of human being","fr":"mort de l'être humain","notation":"31E"},
+      {"en":"causes of death","fr":"causes de la mort","notation":"31E2"},
+      {"en":"death by accident (non-violent death)","fr":"mort accidentelle (non violente)","notation":"31E22"},
+      {
+	"en":"death by accident (non-violent death) - EE - getting wounded by accident (death not involved)",
+	"fr":"mort accidentelle (non violente) - EE - être blessé accidentellement (sans que la mort s'en suive)",
+	"notation":"31EE22"
+      },
+      {
+	"en":"accidental death ~ water - EE - getting wounded by accident (death not involved)",
+	"fr":"mort accidentelle ~ eau - EE - être blessé accidentellement (sans que la mort s'en suive)",
+	"notation":"31EE221"
+      }
+    ],
+    "k":123,
+    "langue":"en",
+    "libelle_en":"death by drowning (non-violent) - EE - getting wounded by accident (death not involved)",
+    "libelle_fr":"mort par noyade (non violente) - EE - être blessé accidentellement (sans que la mort s'en suive)",
+    "notation":"31EE2211"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"death of human being","fr":"mort de l'être humain","notation":"31E"},
+      {"en":"dying","fr":"mourir","notation":"31E1"}
+    ],
+    "k":124,
+    "langue":"fr",
+    "libelle_en":"going to heaven without dying, translation",
+    "libelle_fr":"qui monte au ciel sans mourir, translation",
+    "notation":"31E15"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {"en":"the citizen and his rights","fr":"le citoyen et ses droits","notation":"44C"},
+      {"en":"political demonstration","fr":"démonstration politique","notation":"44C4"}
+    ],
+    "k":125,
+    "langue":"en",
+    "libelle_en":"strike (political demonstration)",
+    "libelle_fr":"grève (démonstration politique)",
+    "notation":"44C41"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"education, science and learning","fr":"éducation, science et le savoir","notation":"49"},
+      {"en":"scholastic education, tuition","fr":"enseignement scolaire, éducation","notation":"49B"},
+      {"en":"university","fr":"université","notation":"49B4"},
+      {"en":"student","fr":"étudiant","notation":"49B44"},
+      {"en":"student - BB - female student","fr":"étudiant - BB - étudiante","notation":"49BB44"},
+      {"en":"student life - BB - female student","fr":"vie estudiantine - BB - étudiante","notation":"49BB442"}
+    ],
+    "k":126,
+    "langue":"fr",
+    "libelle_en":"wandering student, 'Bettelstudent' - BB - female student",
+    "libelle_fr":"étudiant vagabondant, 'Bettelstudent' - BB - étudiante",
+    "notation":"49BB4429"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"human types; peoples and nationalities","fr":"types humains; peuples et nationalités","notation":"32"},
+      {"en":"peoples; ethnic groups; nationalities","fr":"les peuples; groupes ethniques; nationalités","notation":"32B"},
+      {
+	"en":"peoples and nationalities (other than prehistoric or 'historical')",
+	"fr":"peuples et nationalités (autres que préhistoriques ou «historiques»)",
+	"notation":"32B3"
+      },
+      {"en":"African peoples, Africans","fr":"Peuples africains, Africains","notation":"32B32"},
+      {"en":"(indigenous) peoples of sub-Saharan Africa","fr":"peuples (autochtones) d'Afrique subsaharienne","notation":"32B321"}
+    ],
+    "k":127,
+    "langue":"en",
+    "libelle_en":"(descendants of) African emigrants, person migrating from Africa",
+    "libelle_fr":"(descendants) d'émigrants africains, personne émigrant d'Afrique",
+    "notation":"32B3212"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {"en":"industrial processes, handling of materials","fr":"procédés de fabrication, traitement des matières","notation":"47C"},
+      {
+	"en":"mixing, moulding, casting, etc. (industrial processes)",
+	"fr":"malaxer, façonner, mouler, couler, etc. (processus industriel)",
+	"notation":"47C6"
+      },
+      {"en":"moulding, drawing (industrial process)","fr":"modeler, dessiner (processus industriel)","notation":"47C62"}
+    ],
+    "k":128,
+    "langue":"fr",
+    "libelle_en":"shaping in a mould (industrial process)",
+    "libelle_fr":"façonner dans un moule (processus industriel)",
+    "notation":"47C621"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"postures of the human figure","fr":"attitudes de la figure humaine","notation":"31A23"}
+    ],
+    "k":129,
+    "langue":"en",
+    "libelle_en":"sitting figure",
+    "libelle_fr":"figure assise",
+    "notation":"31A235"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"recreation, amusement","fr":"récréation, réjouissance","notation":"43"},
+      {"en":"sports, games and physical performances","fr":"sports, jeux et performances physiques","notation":"43C"},
+      {"en":"sports, games ~ animals","fr":"sports, jeux ~ animaux","notation":"43C1"},
+      {"en":"hunting, chase","fr":"chasser, la chasse","notation":"43C11"},
+      {"en":"game, hunted animals","fr":"gibier, animaux traqués","notation":"43C111"},
+      {"en":"hunt ~ mammals","fr":"chasse ~ mammifères","notation":"43C1112"}
+    ],
+    "k":130,
+    "langue":"fr",
+    "libelle_en":"group of various hunted mammals",
+    "libelle_fr":"groupe de différents mammifères traqués",
+    "notation":"43C11121"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"warfare; military affairs","fr":"guerre, affaires militaires","notation":"45"},
+      {"en":"communication and transport","fr":"communication et transport (militaire)","notation":"45E"}
+    ],
+    "k":131,
+    "langue":"en",
+    "libelle_en":"animals used in the army",
+    "libelle_fr":"animaux utilisés à l'armée",
+    "notation":"45E4"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {
+	"en":"agriculture, cattle-breeding, horticulture, flowerculture, etc.",
+	"fr":"agriculture, élevage (de bétail), horticulture, jardinier fleuriste, etc.",
+	"notation":"47I"
+      },
+      {"en":"agriculture","fr":"agriculture","notation":"47I1"}
+    ],
+    "k":132,
+    "langue":"fr",
+    "libelle_en":"cultivation ~ agriculture",
+    "libelle_fr":"culture ~ agriculture",
+    "notation":"47I13"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"nutrition, nourishment","fr":"nutrition, alimentation, aliments","notation":"41C"},
+      {"en":"drinks, stimulants, drugs","fr":"boissons, stimulants, drogues","notation":"41C7"}
+    ],
+    "k":133,
+    "langue":"en",
+    "libelle_en":"stimulating drinks",
+    "libelle_fr":"boissons stimulantes",
+    "notation":"41C72"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"movements of the human body","fr":"mouvements du corps humain","notation":"31A27"},
+      {"en":"forward movement of the human body","fr":"mouvement du corps humain vers l'avant","notation":"31A271"},
+      {"en":"walking","fr":"marcher","notation":"31A2711"}
+    ],
+    "k":134,
+    "langue":"fr",
+    "libelle_en":"pacing, striding",
+    "libelle_fr":"arpenter, aller à grandes enjambées",
+    "notation":"31A27111"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"housing","fr":"logement","notation":"41A"},
+      {"en":"furniture and household effects","fr":"mobilier et équipement ménager","notation":"41A7"},
+      {"en":"furniture for storage","fr":"meubles de rangement","notation":"41A73"}
+    ],
+    "k":135,
+    "langue":"en",
+    "libelle_en":"lock ~ furniture",
+    "libelle_fr":"serrure ~ meubles",
+    "notation":"41A735"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"state; law; political life","fr":"l'état, la nation; la loi; la vie politique","notation":"44"},
+      {"en":"law and jurisprudence","fr":"loi et jurisprudence","notation":"44G"},
+      {"en":"informal justice, self-help","fr":"justice non officielle, improvisée","notation":"44G8"}
+    ],
+    "k":136,
+    "langue":"fr",
+    "libelle_en":"liberating the imprisoned",
+    "libelle_fr":"délivrer un prisonnier",
+    "notation":"44G83"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"traffic and transport","fr":"trafic et transport","notation":"46C"},
+      {"en":"traffic on the water","fr":"trafic maritime","notation":"46C2"},
+      {"en":"shipping accident; sickness and death at sea","fr":"accident de navire; maladies et mort en mer","notation":"46C29"}
+    ],
+    "k":137,
+    "langue":"en",
+    "libelle_en":"luring ships to shipwreck",
+    "libelle_fr":"provoquer des navires à faire naufrage",
+    "notation":"46C295"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"material aspects of daily life","fr":"aspects matériels de la vie journalière","notation":"41"},
+      {"en":"housing","fr":"logement","notation":"41A"},
+      {"en":"garden","fr":"jardin","notation":"41A6"},
+      {"en":"ornamental plants","fr":"plantes décoratives","notation":"41A67"}
+    ],
+    "k":138,
+    "langue":"fr",
+    "libelle_en":"topiary work (shrubs and trees trimmed and trained into ornamental shape); bonsai, espalliered, etc.",
+    "libelle_fr":"oeuvres topiaires (buissons et arbres taillés en formes ornementales); bonsaï, arbre en espalier, etc.",
+    "notation":"41A672"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the soul","fr":"l'âme","notation":"31G"},
+      {"en":"the soul after death","fr":"l'âme après la mort","notation":"31G3"}
+    ],
+    "k":139,
+    "langue":"en",
+    "libelle_en":"the soul examined; the soul before its judge",
+    "libelle_fr":"l'âme examinée; l'âme devant ses juges",
+    "notation":"31G33"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"(human) skeleton","fr":"squelette (humain)","notation":"31A21"},
+      {"en":"bones of the arms","fr":"os du bras","notation":"31A214"}
+    ],
+    "k":140,
+    "langue":"fr",
+    "libelle_en":"carpus and metacarpus, parts of the hand",
+    "libelle_fr":"carpe et métacarpe, parties de la main",
+    "notation":"31A2143"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"Exodus, Leviticus, Numbers, Deuteronomy, Joshua: from the bondage of the Israelites in Egypt to their settlement in Canaan",
+	"fr":"Exode, Lévitique, Nombres, Deutéronome, Josué : de l'oppression du peuple d'Israël en Égypte à son établissement au pays de Canaan",
+	"notation":"71E"
+      },
+      {
+	"en":"Numbers: the wandering in the wilderness, the Israelites leave Mount Sinai and reach Canaan",
+	"fr":"Nombres : la marche dans le désert, les Israélites quittent le mont Sinaï et atteignent le pays de Canaan",
+	"notation":"71E3"
+      },
+      {
+	"en":"Numbers (part II): the journey from Kadesh to Moab",
+	"fr":"Nombres (2ième part.) : le trajet de Qadesh à Moab",
+	"notation":"71E32"
+      },
+      {"en":"the brazen serpent (Numbers 21:4-9)","fr":"le serpent d'airain (Nombres 21:4-9)","notation":"71E324"}
+    ],
+    "k":141,
+    "langue":"en",
+    "libelle_en":"a serpent of brass is made and is set on a pole",
+    "libelle_fr":"un serpent d'airain est confectionné et fixé à une hampe",
+    "notation":"71E3242"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (II)","fr":"les légendes héroïques de la Grèce (II)","notation":"95"},
+      {"en":"the Greek heroic legends (II): heroes","fr":"les légendes héroïques de la Grèce (II) : les héros","notation":"95A"},
+      {
+	"en":"the Greek heroic legends (II): heroes (with NAME)",
+	"fr":"les légendes héroïques de la Grèce (II) : les héros (avec NOM)",
+	"notation":"95A(...)"
+      },
+      {"en":"(story of) Melampus, the seer","fr":"(histoire de) Mélampus, le devin","notation":"95A(MELAMPUS)"},
+      {
+	"en":"non-aggressive, friendly or neutral activities and relationships of Melampus",
+	"fr":"activités et relations agressives, hostiles de Mélampus",
+	"notation":"95A(MELAMPUS)5"
+      },
+      {
+	"en":"Melampus is caught in the act of stealing the oxen of Phylacus for his brother Bias",
+	"fr":"Mélampus se fait attraper alors qu'il volait pour son frère Bias les boeufs de Phylacus",
+	"notation":"95A(MELAMPUS)52"
+      },
+      {
+	"en":"in prison Melampus' prophetic power is perceived",
+	"fr":"en prison les dons prophétiques de Mélampus sont reconnus",
+	"notation":"95A(MELAMPUS)521"
+      }
+    ],
+    "k":142,
+    "langue":"fr",
+    "libelle_en":"Melampus is released after curing Iphiclus, Phylacus' son, and obtains the oxen",
+    "libelle_fr":"Mélampus est relâché et obtient les boeufs après avoir guéri Iphiclus, le fils de Phylacus",
+    "notation":"95A(MELAMPUS)5211"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"the book of Jonah","fr":"le livre de Jonas","notation":"71V"},
+      {"en":"Jonah in the fish's belly (Jonah 2:1 - 3:2)","fr":"Jonas dans le ventre du poisson (Jonas 2:1 - 3:2)","notation":"71V2"}
+    ],
+    "k":143,
+    "langue":"en",
+    "libelle_en":"after a three-day sojourn in the belly of the monster Jonah is cast on dry land; Jonah may be shown nude and bald-headed",
+    "libelle_fr":"après avoir séjourné trois jours dans le ventre du monstre Jonas est rejeté sur terre ferme; Jonas peut être figuré nu et chauve",
+    "notation":"71V22"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"Genesis from the creation to the expulsion from paradise, and later years of Adam and Eve",
+	"fr":"Genèse : de la création à l'expulsion du paradis, et les dernières années de la vie d'Adam et d'Eve",
+	"notation":"71A"
+      },
+      {"en":"Temptation and Fall (Genesis 3:1-7)","fr":"Tentation et Chute (Genèse 3:1-7)","notation":"71A4"},
+      {
+	"en":"Temptation and Fall (scenes with both Adam and Eve)",
+	"fr":"Tentation et Chute (scènes avec Adam et Eve tous deux présents)",
+	"notation":"71A42"
+      },
+      {"en":"Eve offers the fruit to Adam","fr":"Eve offre le fruit à Adam","notation":"71A422"}
+    ],
+    "k":144,
+    "langue":"fr",
+    "libelle_en":"Eve simultaneously offers some of the fruit to Adam and takes some more from the serpent (or the tree)",
+    "libelle_fr":"Eve offre un fruit à Adam et simultanément en prend d'autres du serpent (ou en cueille de l'arbre)",
+    "notation":"71A4221"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"classical history","fr":"histoire de l'antiquité classique","notation":"98"},
+      {
+	"en":"female persons from classical history",
+	"fr":"personnages féminins de l'histoire de l'antiquité classique",
+	"notation":"98C"
+      },
+      {
+	"en":"female persons from classical history (with NAME)",
+	"fr":"personnages féminins de l'histoire de l'antiquité classique (avec NOM)",
+	"notation":"98C(...)"
+      },
+      {"en":"(story of) the Cimbrian women","fr":"(histoire des) femmes cimbriques","notation":"98C(CIMBRIAN WOMEN)"},
+      {
+	"en":"suffering, misfortune of Cimbrian women",
+	"fr":"souffrance, mésaventures des femmes cimbriques",
+	"notation":"98C(CIMBRIAN WOMEN)6"
+      }
+    ],
+    "k":145,
+    "langue":"en",
+    "libelle_en":"death of the Cimbrian women: standing at their waggons they kill their families and themselves, to escape falling into the hands of the Roman soldiers",
+    "libelle_fr":"mort des femmes cimbriques : pour éviter de tomber entre les mains des soldats romains elles tuent leurs familles et se donnent la mort devant leurs chariots",
+    "notation":"98C(CIMBRIAN WOMEN)68"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"New Testament","fr":"Nouveau Testament","notation":"73"},
+      {
+	"en":"public life of Christ: from his baptism until the Passion",
+	"fr":"la vie publique de Jésus-Christ : de son baptême à sa Passion",
+	"notation":"73C"
+      },
+      {
+	"en":"Christ as teacher (part I): explaining his doctrine; teaching ~ parables and proverbs",
+	"fr":"Jésus-Christ enseignant (1re part.) : expliquant sa doctrine; son enseignement ~ paraboles et proverbes",
+	"notation":"73C7"
+      },
+      {"en":"Christ explaining his doctrine","fr":"Jésus-Christ expliquant sa doctrine","notation":"73C72"},
+      {
+	"en":"Christ explaining his doctrine to disciples of John the Baptist",
+	"fr":"Jésus-Christ explique sa doctrine à des disciples de Jean Baptiste",
+	"notation":"73C725"
+      }
+    ],
+    "k":146,
+    "langue":"fr",
+    "libelle_en":"two disciples of John the Baptist are sent to Christ (Matthew 11:2-6; Luke 7:18-23)",
+    "libelle_fr":"deux disciples de Jean Baptiste sont envoyés vers Jésus-Christ (Matthieu 11:2-6; Luc 7:18-23)",
+    "notation":"73C7251"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"classical history","fr":"histoire de l'antiquité classique","notation":"98"},
+      {"en":"male persons from classical history","fr":"personnages masculins de l'histoire de l'antiquité classique","notation":"98B"},
+      {
+	"en":"male persons from classical history (with NAME)",
+	"fr":"personnages masculins de l'histoire de l'antiquité classique (avec NOM)",
+	"notation":"98B(...)"
+      },
+      {"en":"(story of) Marcus Atilius Regulus","fr":"(histoire de) Marcus Atilius Regulus","notation":"98B(REGULUS, M.A.)"},
+      {
+	"en":"suffering, misfortune of Marcus Atilius Regulus",
+	"fr":"souffrance, mésaventures de Marcus Atilius Regulus",
+	"notation":"98B(REGULUS, M.A.)6"
+      }
+    ],
+    "k":147,
+    "langue":"en",
+    "libelle_en":"death of Regulus: he is enclosed in a nail-studded barrel by the Carthaginians",
+    "libelle_fr":"mort de Regulus : il est enfermé par les Carthaginois dans un tonneau garni de clous",
+    "notation":"98B(REGULUS, M.A.)68"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (I)","fr":"les légendes héroïques de la Grèce (I)","notation":"94"},
+      {"en":"(story of) Orion","fr":"(histoire d') Orion","notation":"94Q"},
+      {"en":"suffering, misfortune of Orion","fr":"souffrance, mésaventures d'Orion","notation":"94Q6"},
+      {
+	"en":"death of Orion: he is attacked by a scorpion and stung to death",
+	"fr":"mort d'Orion : attaqué par un scorpion il est piqué et meurt",
+	"notation":"94Q68"
+      }
+    ],
+    "k":148,
+    "langue":"fr",
+    "libelle_en":"Diana implores Aesculapius to revive Orion",
+    "libelle_fr":"Diane implore Esculape de ranimer Orion",
+    "notation":"94Q683"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"story of David","fr":"histoire de David","notation":"71H"},
+      {
+	"en":"the consolidation of David's kingship (2 Samuel 5, 8-10, 21-24)",
+	"fr":"consolidation de la royauté de David (2 Samuel 5,8-10,21-24)",
+	"notation":"71H5"
+      },
+      {
+	"en":"Jerusalem becomes David's court capital (2 Samuel 5:6-12; 1 Chronicles 11:4-8)",
+	"fr":"Jérusalem devient la résidence de la cour de David (2 Samuel 5:6-12, 1 Chroniques 11:4-8)",
+	"notation":"71H51"
+      }
+    ],
+    "k":149,
+    "langue":"en",
+    "libelle_en":"David settles in Jerusalem",
+    "libelle_fr":"David s'établit à Jérusalem",
+    "notation":"71H513"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"Genesis: the patriarchs","fr":"Genèse : les patriarches","notation":"71C"},
+      {"en":"story of Jacob","fr":"histoire de Jacob","notation":"71C3"},
+      {"en":"story of Jacob (part II)","fr":"histoire de Jacob (2e part.)","notation":"71C32"},
+      {"en":"Jacob's stay at Bethel (Genesis 35:1-15)","fr":"le séjour de Jacob à Béthel (Genèse 35:1-15)","notation":"71C325"}
+    ],
+    "k":150,
+    "langue":"fr",
+    "libelle_en":"God blesses Jacob, and names him Israel",
+    "libelle_fr":"Dieu bénit Jacob, et le nomme Israël",
+    "notation":"71C3255"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"Exodus, Leviticus, Numbers, Deuteronomy, Joshua: from the bondage of the Israelites in Egypt to their settlement in Canaan",
+	"fr":"Exode, Lévitique, Nombres, Deutéronome, Josué : de l'oppression du peuple d'Israël en Égypte à son établissement au pays de Canaan",
+	"notation":"71E"
+      },
+      {"en":"the book Exodus: story of Moses and Aaron","fr":"le livre de l'Exode : histoire de Moïse et d'Aaron","notation":"71E1"},
+      {
+	"en":"Exodus (part I): events preceding and preparing the exit of Israel from Egypt",
+	"fr":"Exode (1ière part.) : événements précédant et préparant le départ d'Égypte du peuple d'Israël",
+	"notation":"71E11"
+      },
+      {"en":"the ten plagues (Exodus 7:14 - 11:10, 12:21-30)","fr":"les dix fléaux (Exode 7:14 - 11:10, 12:21-30)","notation":"71E117"},
+      {"en":"the ten plagues (part I)","fr":"les dix fléaux (1ière part.)","notation":"71E1172"}
+    ],
+    "k":151,
+    "langue":"en",
+    "libelle_en":"the plague of hail: Moses raises his rod towards the sky, and hail and fire fall to the ground",
+    "libelle_fr":"le fléau de la grêle : Moïse lève son bâton vers les cieux; de la grêle et du feu descendent sur terre",
+    "notation":"71E11727"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"New Testament","fr":"Nouveau Testament","notation":"73"},
+      {"en":"Passion of Christ","fr":"la Passion de Jésus-Christ","notation":"73D"},
+      {
+	"en":"the crucifixion of Christ: prelude to Christ's death on the cross (Matthew 27:34-44; Mark 15:23-32; Luke 23:33-43; John 19:18-24)",
+	"fr":"la Crucifixion de Jésus-Christ : prélude de la mort de Jésus-Christ sur la croix (Matthieu 27:34-44; Marc 15:23-32; Luc 23:33-43; Jean 19:18-24)",
+	"notation":"73D5"
+      }
+    ],
+    "k":152,
+    "langue":"fr",
+    "libelle_en":"the erection of the cross: Christ is nailed to the cross which lies on the ground",
+    "libelle_fr":"élévation de la croix : Jésus-Christ est cloué à la croix, qui est couchée par terre",
+    "notation":"73D55"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (I)","fr":"les légendes héroïques de la Grèce (I)","notation":"94"},
+      {
+	"en":"adventures of the Greeks after the fall of Troy: the wanderings of Ulysses (Homer, Odyssey)",
+	"fr":"aventures des Grecs après la chute de Troie; le retour d'Ulysse (Homère, Odyssée)",
+	"notation":"94I"
+      },
+      {"en":"wanderings of Ulysses: from the Cicones to Scylla","fr":"l'errance d'Ulysse : des Cicones à Scylla","notation":"94I1"}
+    ],
+    "k":153,
+    "langue":"en",
+    "libelle_en":"Ulysses departs from the island of Circe and passes through a series of dangers, which Circe had warned him about (Homer, Odyssey XII)",
+    "libelle_fr":"Ulysse quitte l'île de Circé et passe mille dangers dont il avait été averti par Circé (Homère, Odyssée XII)",
+    "notation":"94I18"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {
+	"en":"myths about creation: cosmogony, theogony, and the origin of man",
+	"fr":"mythes de la création : cosmogonie, théogonie et origine de l'homme",
+	"notation":"91"
+      },
+      {"en":"origin of man","fr":"origine de l'homme","notation":"91E"},
+      {"en":"creation of man by some creative force","fr":"création de l'homme par l'une ou l'autre force créatrice","notation":"91E1"},
+      {"en":"Cura making man with a clod of earth","fr":"Cura façonne l'homme d'une motte de terre","notation":"91E12"}
+    ],
+    "k":154,
+    "langue":"fr",
+    "libelle_en":"Jupiter animating Cura's man",
+    "libelle_fr":"Jupiter animant l'homme fabriqué par Cura",
+    "notation":"91E121"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (II)","fr":"les légendes héroïques de la Grèce (II)","notation":"95"},
+      {"en":"the Greek heroic legends (II): heroines","fr":"les légendes héroïques grecques (II) : les héroïnes","notation":"95B"},
+      {
+	"en":"the Greek heroic legends (II): heroines (with NAME)",
+	"fr":"les légendes héroïques grecques (II) : les héroïnes (avec NOM)",
+	"notation":"95B(...)"
+      },
+      {"en":"(story of) Erigone","fr":"(histoire d') Hélène","notation":"95B(ERIGONE)"},
+      {"en":"suffering, misfortune of Erigone","fr":"souffrance, mésaventures d'Érigone","notation":"95B(ERIGONE)6"}
+    ],
+    "k":155,
+    "langue":"en",
+    "libelle_en":"Erigone, led by the faithful dog Maera, discovers the grave of her father Icarius",
+    "libelle_fr":"Érigone découvre la tombe de son père, Icare, sous la conduite de son fidèle chien Maera",
+    "notation":"95B(ERIGONE)61"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"Genesis from the creation to the expulsion from paradise, and later years of Adam and Eve",
+	"fr":"Genèse : de la création à l'expulsion du paradis, et les dernières années de la vie d'Adam et d'Eve",
+	"notation":"71A"
+      },
+      {"en":"Temptation and Fall (Genesis 3:1-7)","fr":"Tentation et Chute (Genèse 3:1-7)","notation":"71A4"},
+      {
+	"en":"Temptation and Fall (scenes with both Adam and Eve)",
+	"fr":"Tentation et Chute (scènes avec Adam et Eve tous deux présents)",
+	"notation":"71A42"
+      }
+    ],
+    "k":156,
+    "langue":"fr",
+    "libelle_en":"Adam and Eve holding (and possibly eating) the fruit",
+    "libelle_fr":"Adam et Eve tenant (éventuellement mangeant) le fruit",
+    "notation":"71A423"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (I)","fr":"les légendes héroïques de la Grèce (I)","notation":"94"},
+      {"en":"(story of) Orpheus","fr":"(histoire d') Orphée","notation":"94O"},
+      {"en":"suffering, misfortune of Orpheus","fr":"souffrance, mésaventures d'Orphée","notation":"94O6"},
+      {
+	"en":"death of Orpheus: he is torn to pieces by the Thracian women during a Bacchic orgy",
+	"fr":"mort d'Orphée : il est mis en pièces par les femmes de Thrace durant les bacchanales",
+	"notation":"94O68"
+      }
+    ],
+    "k":157,
+    "langue":"en",
+    "libelle_en":"the Thracian women throw Orpheus' head into the river Hebrus",
+    "libelle_fr":"les femmes de Thrace jettent la tête d'Orphée dans l'Hèbre",
+    "notation":"94O681"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"the story of the prophet Daniel; his visions and prophecies",
+	"fr":"histoire du prophète Daniel; ses visions et ses prophéties",
+	"notation":"71P"
+      },
+      {
+	"en":"Daniel's visions (Daniel may be shown having his visions explained, e.g. by the archangel Gabriel)",
+	"fr":"les visions de Daniel (il se peut que quelqu'un fasse l'interprétation de ses visions, p.ex. l'archange Gabriel)",
+	"notation":"71P5"
+      },
+      {"en":"Daniel's first vision (Daniel 7)","fr":"la première vision de Daniel (Daniel 7)","notation":"71P51"}
+    ],
+    "k":158,
+    "langue":"fr",
+    "libelle_en":"the Son of Man (Christ) before the throne of the Ancient of days",
+    "libelle_fr":"le Fils d'Homme (Christ) se tient devant le trône de l'Ancien des Jours",
+    "notation":"71P513"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"New Testament","fr":"Nouveau Testament","notation":"73"},
+      {
+	"en":"lives and acts of the apostles of Christ; epistles",
+	"fr":"vies et actes des apôtres de Jésus-Christ; les épîtres",
+	"notation":"73F"
+      },
+      {
+	"en":"community of disciples (preaching, healing, etc. in general) (Acts 2:42-47, 4:32 - 5:11)",
+	"fr":"premières communautés chrétiennes (sermons, guérisons, etc. - en général) (Actes 2:42-47, 4:32 - 5:11)",
+	"notation":"73F1"
+      },
+      {"en":"disciples live sharing their goods communally","fr":"les disciples vivent en mettant tout en commun","notation":"73F15"}
+    ],
+    "k":159,
+    "langue":"en",
+    "libelle_en":"disciples receiving gifts",
+    "libelle_fr":"les disciples recevant des dons",
+    "notation":"73F152"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"story of David","fr":"histoire de David","notation":"71H"},
+      {
+	"en":"rebellion against David (2 Samuel 13-20; 1 Kings 1)",
+	"fr":"révolte contre David (2 Samuel 13-20; 1 Rois 1)",
+	"notation":"71H8"
+      },
+      {"en":"David's return to Jerusalem (2 Samuel 19)","fr":"David rentre à Jérusalem (2 Samuel 19)","notation":"71H86"}
+    ],
+    "k":160,
+    "langue":"fr",
+    "libelle_en":"penitence of Shimei; he kneels before David; David forgives him",
+    "libelle_fr":"Shiméï fait pénitence; il se prosterne devant David; David lui pardonne",
+    "notation":"71H863"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"prophets (before and during the Babylonian Captivity)",
+	"fr":"les prophètes (avant et après la captivité à Babylone)",
+	"notation":"71O"
+      },
+      {"en":"the book of Jeremiah","fr":"le livre de Jérémie","notation":"71O7"},
+      {"en":"Jeremiah in the time of King Josiah","fr":"Jérémie au temps du roi Josias","notation":"71O73"},
+      {"en":"Jeremiah condemning idolatry (Jeremiah 2-6)","fr":"Jérémie condamnant l'idolâtrie (Jérémie 2-6)","notation":"71O731"}
+    ],
+    "k":161,
+    "langue":"en",
+    "libelle_en":"Jeremiah condemning Judah's insincerity",
+    "libelle_fr":"Jérémie condamnant l'insincérité de Juda",
+    "notation":"71O7315"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {
+	"en":"prophets (before and during the Babylonian Captivity)",
+	"fr":"les prophètes (avant et après la captivité à Babylone)",
+	"notation":"71O"
+      },
+      {"en":"the book of Ezekiel","fr":"le livre d'Ézéchiel","notation":"71O9"},
+      {
+	"en":"other scenes from the book of Ezekiel not meant or mentioned above",
+	"fr":"autres scènes du livre d'Ézéchiel non mentionnées, ni impliquées ci-dessus",
+	"notation":"71O97"
+      },
+      {
+	"en":"other scenes from the book of Ezekiel not meant or mentioned above (with BOOK CHAPTER:VERSE)",
+	"fr":"autres scènes du livre d'Ézéchiel non mentionnées, ni impliquées ci-dessus (avec LIVRE CHAPITRE:VERSET)",
+	"notation":"71O97(...)"
+      }
+    ],
+    "k":162,
+    "langue":"fr",
+    "libelle_en":"Ezekiel condemning the women that sew pillows to all armholes",
+    "libelle_fr":"Ézéchiel condamnant les femmes cousant des bandelettes aux poignets",
+    "notation":"71O97(Ez. 13:18)"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"New Testament","fr":"Nouveau Testament","notation":"73"},
+      {
+	"en":"public life of Christ: from his baptism until the Passion",
+	"fr":"la vie publique de Jésus-Christ : de son baptême à sa Passion",
+	"notation":"73C"
+      },
+      {
+	"en":"Christ as teacher (part II): parables and proverbial sayings of Christ",
+	"fr":"Jésus-Christ enseignant (2e part.) : paraboles et proverbes de Jésus-Christ",
+	"notation":"73C8"
+      },
+      {
+	"en":"parables and proverbial sayings of Christ ~ human and divine love",
+	"fr":"paraboles et proverbes de Jésus-Christ ~ amour terrestre et amour divin",
+	"notation":"73C86"
+      },
+      {"en":"the parable of the prodigal son (Luke 15:11-32)","fr":"parabole de l'enfant prodigue (Luc 15:11-32)","notation":"73C864"}
+    ],
+    "k":163,
+    "langue":"en",
+    "libelle_en":"the prodigal son tends the swine and eats from their trough",
+    "libelle_fr":"le fils prodigue garde les porcs et mange de leur auge",
+    "notation":"73C8645"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (I)","fr":"les légendes héroïques de la Grèce (I)","notation":"94"},
+      {"en":"(story of) Perseus","fr":"(histoire de) Persée (Perseus)","notation":"94P"},
+      {"en":"love-affairs of Perseus","fr":"les amours de Persée","notation":"94P2"},
+      {"en":"Perseus and Andromeda","fr":"Persée et Andromède","notation":"94P21"}
+    ],
+    "k":164,
+    "langue":"fr",
+    "libelle_en":"Perseus and Andromeda married by Cepheus",
+    "libelle_fr":"Persée et Andromède mariés par Céphée",
+    "notation":"94P215"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"New Testament","fr":"Nouveau Testament","notation":"73"},
+      {
+	"en":"public life of Christ: from his baptism until the Passion",
+	"fr":"la vie publique de Jésus-Christ : de son baptême à sa Passion",
+	"notation":"73C"
+      },
+      {
+	"en":"Christ as teacher (part II): parables and proverbial sayings of Christ",
+	"fr":"Jésus-Christ enseignant (2e part.) : paraboles et proverbes de Jésus-Christ",
+	"notation":"73C8"
+      },
+      {
+	"en":"parables and proverbial sayings of Christ ~ precaution and diligence",
+	"fr":"paraboles et proverbes de Jésus-Christ ~ précaution et diligence",
+	"notation":"73C84"
+      },
+      {
+	"en":"the wise and the foolish virgins ~ parable of Christ (Matthew 25:1-13)",
+	"fr":"les vierges sages et les vierges folles ~ parabole de Jésus-Christ (Matthieu 25:1-13)",
+	"notation":"73C841"
+      }
+    ],
+    "k":165,
+    "langue":"en",
+    "libelle_en":"when the bridegroom arrives, all wake up and the foolish virgins ask the wise virgins oil for their lamps",
+    "libelle_fr":"quand l'époux est annoncé toutes se réveillent; les vierges folles demandent aux vierges sages de l'huile pour leurs lampes",
+    "notation":"73C8412"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"Genesis: the patriarchs","fr":"Genèse : les patriarches","notation":"71C"},
+      {"en":"story of Jacob","fr":"histoire de Jacob","notation":"71C3"},
+      {"en":"story of Jacob (part II)","fr":"histoire de Jacob (2e part.)","notation":"71C32"},
+      {"en":"Jacob and the angel (Genesis 32:24-32)","fr":"Jacob et l'ange (Genèse 32:24-32)","notation":"71C322"}
+    ],
+    "k":166,
+    "langue":"fr",
+    "libelle_en":"Jacob names the place Peniel",
+    "libelle_fr":"Jacob nomme l'endroit Peniël (Penuel)",
+    "notation":"71C3223"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"story of Elijah (Elias)","fr":"histoire d'Élie","notation":"71M"}
+    ],
+    "k":167,
+    "langue":"en",
+    "libelle_en":"the calling of Elisha (1 Kings 19:19-21)",
+    "libelle_fr":"la vocation d'Élisée (1 Rois 19:19-21)",
+    "notation":"71M6"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"story of David","fr":"histoire de David","notation":"71H"},
+      {"en":"David's wanderings","fr":"l'errance de David","notation":"71H2"},
+      {
+	"en":"David's wanderings from Gath to Maon (1 Samuel 21:11 - 22:5, 23)",
+	"fr":"David erre de Gat à Maôn (1 Samuel 21:11 - 22:5, 23)",
+	"notation":"71H22"
+      },
+      {"en":"David in the wilderness of Ziph","fr":"David dans le désert de Ziph","notation":"71H226"}
+    ],
+    "k":168,
+    "langue":"fr",
+    "libelle_en":"the Ziphites betray David to Saul",
+    "libelle_fr":"les habitants de Ziph trahissent David auprès de Saül",
+    "notation":"71H2262"
+  },
+  {
+    "ancetres": [
+      {"en":"Bible","fr":"Bible","notation":"7"},
+      {"en":"Old Testament","fr":"Ancien Testament","notation":"71"},
+      {"en":"story of Elisha (Eliseus)","fr":"histoire d'Élisée","notation":"71N"},
+      {
+	"en":"seven miracles of assistance ~ story of Elisha (Eliseus)",
+	"fr":"sept miracles d'assistance ~ histoire d'Élisée",
+	"notation":"71N1"
+      }
+    ],
+    "k":169,
+    "langue":"en",
+    "libelle_en":"a hundred men are fed with twenty loaves of bread: Elisha receives barley bread of the first-fruits and a sack of corn which he multiplies to feed a hundred men",
+    "libelle_fr":"cent personnes sont nourries avec vingt pains : Élisée reçoit du pain de prémices : vingt pains d'orge et un sac de blé nouveau, qu'il multiplie si bien que cent personnes en sont nourries",
+    "notation":"71N15"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {"en":"the Greek heroic legends (I)","fr":"les légendes héroïques de la Grèce (I)","notation":"94"},
+      {
+	"en":"the story of the Argonauts: the quest for the Golden Fleece",
+	"fr":"récit des Argonautes : la conquête de la Toison d'or",
+	"notation":"94A"
+      },
+      {"en":"the Argonauts in Colchis","fr":"les Argonautes en Colchide","notation":"94A4"},
+      {
+	"en":"Jason hitches the fire-breathing bulls to the plough",
+	"fr":"Jason attelle à la charrue les taureaux exhalant du feu",
+	"notation":"94A44"
+      }
+    ],
+    "k":170,
+    "langue":"fr",
+    "libelle_en":"Jason ploughs all day",
+    "libelle_fr":"Jason laboure toute la journée",
+    "notation":"94A441"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Reasoning and Formation of Ideas","fr":"Raisonnement et Formation d'Idées","notation":"52"},
+      {
+	"en":"Communication of Thought (answer and question) (opposing concepts)",
+	"fr":"Communication de la Pensée (réponse et question) (concepts opposés)",
+	"notation":"52EE"
+      },
+      {"en":"Asking, Question, Interrogation","fr":"Demande, Question, Interrogation","notation":"52EE1"}
+    ],
+    "k":171,
+    "langue":"en",
+    "libelle_en":"Inquiry, Investigation; 'Investigatione' (Ripa)",
+    "libelle_fr":"Enquête, Investigation; 'Investigatione' (Ripa)",
+    "notation":"52EE11"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"time","fr":"le temps","notation":"23"},
+      {
+	"en":"the twelve months (especially personifications); 'Mese in generale' (Ripa)",
+	"fr":"les douze mois (en particulier comme personnifications); 'Mese in generale' (Ripa)",
+	"notation":"23I"
+      },
+      {"en":"months of the fourth quarter of the year","fr":"mois du quatrième quart de l'année","notation":"23I4"}
+    ],
+    "k":172,
+    "langue":"fr",
+    "libelle_en":"December; 'Decembre' (Ripa)",
+    "libelle_fr":"décembre; 'Decembre' (Ripa)",
+    "notation":"23I43"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Generalities","fr":"Généralités","notation":"51"},
+      {"en":"Quantity and Degree","fr":"Quantité et Degré","notation":"51H"},
+      {"en":"Plenitude","fr":"Plénitude","notation":"51H4"}
+    ],
+    "k":173,
+    "langue":"en",
+    "libelle_en":"Abundance; 'Abondanza', 'Abondanza maritima' (Ripa)",
+    "libelle_fr":"Abondance; 'Abondanza', 'Abondanza maritima' (Ripa)",
+    "notation":"51H42"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Process of Action","fr":"Développement de l'Action","notation":"54"},
+      {"en":"State of Being while Doing","fr":"Manière d'Être dans l'Action","notation":"54A"},
+      {"en":"Calmness, Equanimity, Imperturbability","fr":"Calme, Équanimité, Imperturbabilité","notation":"54A4"}
+    ],
+    "k":174,
+    "langue":"fr",
+    "libelle_en":"Rest; 'Quiete' (Ripa)",
+    "libelle_fr":"Repos; 'Quiete' (Ripa)",
+    "notation":"54A46"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {
+	"en":"human life and its ages (young, adult, old, etc.)",
+	"fr":"la vie humaine et ses différents âges (jeune, adulte, vieux, etc.)",
+	"notation":"31D"
+      },
+      {"en":"the ages of man","fr":"les âges de l'homme","notation":"31D1"},
+      {"en":"youth, young man, adolescent","fr":"jeune homme, adolescent","notation":"31D12"}
+    ],
+    "k":175,
+    "langue":"en",
+    "libelle_en":"Youth, Adolescence, 'Iuventus'; 'Adolescenza', 'Gioventù' (Ripa)",
+    "libelle_fr":"Jeune Homme, Adolescence, 'Iuventus'; 'Adolescenza', 'Gioventù' (Ripa)",
+    "notation":"31D120"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Generalities","fr":"Généralités","notation":"51"}
+    ],
+    "k":176,
+    "langue":"fr",
+    "libelle_en":"Hierarchical Order (opposing concepts)",
+    "libelle_fr":"Ordre Hiérarchique (concepts opposés)",
+    "notation":"51EE"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Morality","fr":"Moralité","notation":"57"},
+      {"en":"Good and Bad Behaviour, Moral Qualities","fr":"Bonne et Mauvaise Conduite, Qualités Morales","notation":"57A"},
+      {
+	"en":"Virtuousness; 'Amor di Virtù', 'Attione virtuosa', 'Guida sicura de' veri honori', 'Virtù', 'Virtù insuperabile' (Ripa)",
+	"fr":"Vertu; 'Amor di Virtù', 'Attione virtuosa', 'Guida sicura de' veri honori', 'Virtù', 'Virtù insuperabile' (Ripa)",
+	"notation":"57A6"
+      },
+      {"en":"Honesty; 'Honestà' (Ripa)","fr":"Honnêteté; 'Honestà' (Ripa)","notation":"57A61"},
+      {"en":"Integrity","fr":"Intégrité","notation":"57A613"}
+    ],
+    "k":177,
+    "langue":"en",
+    "libelle_en":"Guilelessness, Artlessness, Openness, Ingenuousness",
+    "libelle_fr":"Ingénuité, Simplicité, Franchise, Candeur",
+    "notation":"57A6131"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Generalities","fr":"Généralités","notation":"51"},
+      {"en":"Temporal Relationship","fr":"Relations Temporelles","notation":"51F"},
+      {"en":"Beginning; 'Principio' (Ripa)","fr":"Début; 'Principio' (Ripa)","notation":"51F5"}
+    ],
+    "k":178,
+    "langue":"fr",
+    "libelle_en":"Newness",
+    "libelle_fr":"Nouveauté, État Neuf",
+    "notation":"51F51"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"education, science and learning","fr":"éducation, science et le savoir","notation":"49"},
+      {"en":"aspects of science in general","fr":"aspects (en général) de la science","notation":"49C"},
+      {"en":"philosophy","fr":"la philosophie","notation":"49C2"},
+      {"en":"philosophical disciplines","fr":"disciplines philosophiques","notation":"49C21"}
+    ],
+    "k":179,
+    "langue":"en",
+    "libelle_en":"metaphysics, 'Metaphysica'; 'Metafisica' (Ripa)",
+    "libelle_fr":"métaphysique, 'Metaphysica'; 'Metafisica' (Ripa)",
+    "notation":"49C211"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Reasoning and Formation of Ideas","fr":"Raisonnement et Formation d'Idées","notation":"52"},
+      {"en":"Reasoning","fr":"Raisonnement","notation":"52B"},
+      {"en":"Admission, Belief","fr":"Aveu, Croyance","notation":"52B2"}
+    ],
+    "k":180,
+    "langue":"fr",
+    "libelle_en":"Credulity",
+    "libelle_fr":"Crédulité",
+    "notation":"52B21"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Aspects of Social Conduct","fr":"Aspects de la Conduite Sociale","notation":"59"},
+      {"en":"Justice and Injustice (opposing concepts)","fr":"Justice et Injustice (concepts opposés)","notation":"59CC"},
+      {"en":"Injustice; 'Ingiustitia' (Ripa)","fr":"Injustice; 'Ingiustitia' (Ripa)","notation":"59CC2"}
+    ],
+    "k":181,
+    "langue":"en",
+    "libelle_en":"Partiality; 'Partialità' (Ripa)",
+    "libelle_fr":"Partialité; 'Partialità' (Ripa)",
+    "notation":"59CC22"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Process of Action","fr":"Développement de l'Action","notation":"54"},
+      {"en":"Means and Characteristics of Means","fr":"Moyens et Caractéristiques des Moyens","notation":"54B"}
+    ],
+    "k":182,
+    "langue":"fr",
+    "libelle_en":"Indispensability",
+    "libelle_fr":"Indispensabilité",
+    "notation":"54B2"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Morality","fr":"Moralité","notation":"57"},
+      {
+	"en":"Good and Bad Behaviour, Moral Qualities (opposing concepts)",
+	"fr":"Bonne et Mauvaise Conduite, Qualités Morales (concepts opposés)",
+	"notation":"57AA"
+      },
+      {"en":"Viciousness, Naughtiness","fr":"Méchanceté, Mauvaise Conduite","notation":"57AA6"},
+      {"en":"Dishonesty, Falsety","fr":"Malhonnêteté, Fausseté","notation":"57AA61"},
+      {"en":"Unfaithfulness, 'Mala fide'","fr":"Mauvaise Foi, 'Mala Fide'","notation":"57AA614"}
+    ],
+    "k":183,
+    "langue":"en",
+    "libelle_en":"Betrayal",
+    "libelle_fr":"Trahison",
+    "notation":"57AA6142"
+  },
+  {
+    "ancetres": [
+      {"en":"Abstract Ideas and Concepts","fr":"Idées et Concepts Abstraits","notation":"5"},
+      {"en":"Generalities","fr":"Généralités","notation":"51"},
+      {"en":"Aspects of Change","fr":"Aspects de la Modification","notation":"51K"}
+    ],
+    "k":184,
+    "langue":"fr",
+    "libelle_en":"Reaction",
+    "libelle_fr":"Réaction",
+    "notation":"51K5"
+  },
+  {
+    "ancetres": [
+      {"en":"Nature","fr":"Nature","notation":"2"},
+      {"en":"time","fr":"le temps","notation":"23"},
+      {"en":"day and night","fr":"jour et nuit","notation":"23R"},
+      {"en":"day of 24 hours, natural day","fr":"jour de 24 heures, jour astronomique, sidéral","notation":"23R1"},
+      {"en":"morning","fr":"matin","notation":"23R11"}
+    ],
+    "k":185,
+    "langue":"en",
+    "libelle_en":"personification of the morning, 'Aurora'; 'Aurora' (Ripa)",
+    "libelle_fr":"personnification du matin, 'Aurora'; 'Aurora' (Ripa)",
+    "notation":"23R110"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the Virgin Mary","fr":"la Vierge Marie","notation":"11F"},
+      {"en":"symbols and prefigurations of Mary","fr":"symboles et préfigurations de Marie","notation":"11F1"},
+      {"en":"symbols of Mary","fr":"symboles de Marie","notation":"11F11"},
+      {"en":"symbols of Mary from litanies","fr":"symboles des litanies de Marie","notation":"11F111"},
+      {"en":"symbols of Mary from litanies (with TEXT)","fr":"symboles des litanies (de Marie) (avec TEXTE)","notation":"11F111(...)"}
+    ],
+    "k":186,
+    "langue":"fr",
+    "libelle_en":"symbols of Mary from litanies: Pulchra ut luna",
+    "libelle_fr":"symboles des litanies de Marie: Pulchra ut luna",
+    "notation":"11F111(PULCHRA UT LUNA)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {"en":"parts of church exterior and annexes","fr":"parties extérieures de l'église et de ses annexes","notation":"11Q7121"},
+      {
+	"en":"parts of church exterior and annexes (with NAME)",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM)",
+	"notation":"11Q7121(...)"
+      }
+    ],
+    "k":187,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: tympanum",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: tympan",
+    "notation":"11Q7121(TYMPANUM)"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {"en":"crafts and industries","fr":"métiers et industrie","notation":"47"},
+      {
+	"en":"machines; parts of machines; tools and appliances",
+	"fr":"machines, parties de machines; instruments et appareils",
+	"notation":"47D"
+      },
+      {"en":"parts of machines","fr":"parties de machines","notation":"47D7"},
+      {"en":"parts of machines (with NAME)","fr":"parties de machines (avec NOM)","notation":"47D7(...)"}
+    ],
+    "k":188,
+    "langue":"fr",
+    "libelle_en":"parts of machines: mill-stone",
+    "libelle_fr":"parties de machines : meule",
+    "notation":"47D7(MILL-STONE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {
+	"en":"church (exterior) - QQ - small church, chapel",
+	"fr":"église (extérieur) - QQ - petite église, chapelle",
+	"notation":"11QQ712"
+      },
+      {
+	"en":"parts of church exterior and annexes - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes - QQ - petite église, chapelle",
+	"notation":"11QQ7121"
+      },
+      {
+	"en":"parts of church exterior and annexes (with NAME) - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM) - QQ - petite église, chapelle",
+	"notation":"11QQ7121(...)"
+      }
+    ],
+    "k":189,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: chapel - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: chapelle - QQ - petite église, chapelle",
+    "notation":"11QQ7121(CHAPEL)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {"en":"parts of church exterior and annexes","fr":"parties extérieures de l'église et de ses annexes","notation":"11Q7121"},
+      {
+	"en":"parts of church exterior and annexes (with NAME)",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM)",
+	"notation":"11Q7121(...)"
+      }
+    ],
+    "k":190,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: porch",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: porche",
+    "notation":"11Q7121(PORCH)"
+  },
+  {
+    "ancetres": [
+      {"en":"Human Being, Man in General","fr":"L'Etre Humain, l'Homme en général","notation":"3"},
+      {"en":"man in a general biological sense","fr":"l'homme, dans le sens biologique du terme","notation":"31"},
+      {"en":"the (nude) human figure; 'Corpo humano' (Ripa)","fr":"figure d'homme (nu); 'Corpo humano' (Ripa)","notation":"31A"},
+      {"en":"anatomy (non-medical)","fr":"anatomie (non médicale)","notation":"31A2"},
+      {"en":"parts of the human body (skeleton excepted)","fr":"parties du corps humain (sauf le squelette)","notation":"31A22"},
+      {"en":"head (human)","fr":"tête (humaine)","notation":"31A221"},
+      {"en":"face","fr":"visage","notation":"31A2211"},
+      {"en":"parts of the face","fr":"parties du visage","notation":"31A22111"},
+      {"en":"parts of the face (with NAME)","fr":"parties du visage (avec NOM)","notation":"31A22111(...)"}
+    ],
+    "k":191,
+    "langue":"en",
+    "libelle_en":"parts of the face: nose",
+    "libelle_fr":"partie du visage : nez",
+    "notation":"31A22111(NOSE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the Virgin Mary","fr":"la Vierge Marie","notation":"11F"},
+      {"en":"symbols and prefigurations of Mary","fr":"symboles et préfigurations de Marie","notation":"11F1"},
+      {"en":"symbols of Mary","fr":"symboles de Marie","notation":"11F11"},
+      {"en":"symbols of Mary from litanies","fr":"symboles des litanies de Marie","notation":"11F111"},
+      {"en":"symbols of Mary from litanies (with TEXT)","fr":"symboles des litanies (de Marie) (avec TEXTE)","notation":"11F111(...)"}
+    ],
+    "k":192,
+    "langue":"fr",
+    "libelle_en":"symbols of Mary from litanies: Stella matutina",
+    "libelle_fr":"symboles des litanies de Marie: Stella matutina",
+    "notation":"11F111(STELLA MATUTINA)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the Virgin Mary","fr":"la Vierge Marie","notation":"11F"},
+      {"en":"symbols and prefigurations of Mary","fr":"symboles et préfigurations de Marie","notation":"11F1"},
+      {"en":"symbols of Mary","fr":"symboles de Marie","notation":"11F11"},
+      {"en":"symbols of Mary from litanies","fr":"symboles des litanies de Marie","notation":"11F111"},
+      {"en":"symbols of Mary from litanies (with TEXT)","fr":"symboles des litanies (de Marie) (avec TEXTE)","notation":"11F111(...)"}
+    ],
+    "k":193,
+    "langue":"en",
+    "libelle_en":"symbols of Mary from litanies: Hortus conclusus",
+    "libelle_fr":"symboles des litanies de Marie: Hortus conclusus",
+    "notation":"11F111(HORTUS CONCLUSUS)"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"traffic and transport","fr":"trafic et transport","notation":"46C"},
+      {"en":"traffic on the water","fr":"trafic maritime","notation":"46C2"},
+      {"en":"ships (in general)","fr":"navires (en général)","notation":"46C21"},
+      {"en":"parts of ship's exterior","fr":"partie de l'extérieur du navire","notation":"46C215"},
+      {"en":"parts of ship's exterior (with NAME)","fr":"partie de l'extérieur du navire (avec NOM)","notation":"46C215(...)"}
+    ],
+    "k":194,
+    "langue":"fr",
+    "libelle_en":"parts of ship's exterior: bow",
+    "libelle_fr":"partie de l'extérieur du navire : proue",
+    "notation":"46C215(BOW)"
+  },
+  {
+    "ancetres": [
+      {"en":"Classical Mythology and Ancient History","fr":"Mythologie et Histoire de l'Antiquité Classique","notation":"9"},
+      {
+	"en":"myths about creation: cosmogony, theogony, and the origin of man",
+	"fr":"mythes de la création : cosmogonie, théogonie et origine de l'homme",
+	"notation":"91"
+      },
+      {"en":"origin of man","fr":"origine de l'homme","notation":"91E"},
+      {"en":"(story of) Pandora","fr":"(histoire de) Pandore","notation":"91E6"},
+      {"en":"attributes of Pandora","fr":"attributs de Pandore","notation":"91E68"},
+      {"en":"attributes of Pandora (with NAME)","fr":"attributs de Pandore (avec NOM)","notation":"91E68(...)"}
+    ],
+    "k":195,
+    "langue":"en",
+    "libelle_en":"attributes of Pandora: box",
+    "libelle_fr":"attributs de Pandore : boîte",
+    "notation":"91E68(BOX)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {
+	"en":"church (exterior) - QQ - small church, chapel",
+	"fr":"église (extérieur) - QQ - petite église, chapelle",
+	"notation":"11QQ712"
+      },
+      {
+	"en":"parts of church exterior and annexes - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes - QQ - petite église, chapelle",
+	"notation":"11QQ7121"
+      },
+      {
+	"en":"parts of church exterior and annexes (with NAME) - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM) - QQ - petite église, chapelle",
+	"notation":"11QQ7121(...)"
+      }
+    ],
+    "k":196,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: transept - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: transept - QQ - petite église, chapelle",
+    "notation":"11QQ7121(TRANSEPT)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {"en":"parts of church exterior and annexes","fr":"parties extérieures de l'église et de ses annexes","notation":"11Q7121"},
+      {
+	"en":"parts of church exterior and annexes (with NAME)",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM)",
+	"notation":"11Q7121(...)"
+      }
+    ],
+    "k":197,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: spire",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: flèche",
+    "notation":"11Q7121(SPIRE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Society, Civilization, Culture","fr":"Société, Civilisation, Culture","notation":"4"},
+      {
+	"en":"social and economic life, transport and communication",
+	"fr":"la vie sociale et économique, le transport et les communications",
+	"notation":"46"
+      },
+      {"en":"traffic and transport","fr":"trafic et transport","notation":"46C"},
+      {"en":"traffic on the water","fr":"trafic maritime","notation":"46C2"},
+      {"en":"ships (in general)","fr":"navires (en général)","notation":"46C21"},
+      {"en":"ships (in general) - CC - more than one ship","fr":"navires (en général) - CC - plus d'un navire","notation":"46CC21"},
+      {
+	"en":"parts of ship's exterior - CC - more than one ship",
+	"fr":"partie de l'extérieur du navire - CC - plus d'un navire",
+	"notation":"46CC215"
+      },
+      {
+	"en":"parts of ship's exterior (with NAME) - CC - more than one ship",
+	"fr":"partie de l'extérieur du navire (avec NOM) - CC - plus d'un navire",
+	"notation":"46CC215(...)"
+      }
+    ],
+    "k":198,
+    "langue":"fr",
+    "libelle_en":"parts of ship's exterior: bow - CC - more than one ship",
+    "libelle_fr":"partie de l'extérieur du navire : proue - CC - plus d'un navire",
+    "notation":"46CC215(BOW)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {
+	"en":"church (exterior) - QQ - small church, chapel",
+	"fr":"église (extérieur) - QQ - petite église, chapelle",
+	"notation":"11QQ712"
+      },
+      {
+	"en":"parts of church exterior and annexes - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes - QQ - petite église, chapelle",
+	"notation":"11QQ7121"
+      },
+      {
+	"en":"parts of church exterior and annexes (with NAME) - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM) - QQ - petite église, chapelle",
+	"notation":"11QQ7121(...)"
+      }
+    ],
+    "k":199,
+    "langue":"en",
+    "libelle_en":"parts of church exterior and annexes: west façade - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: façade ouest - QQ - petite église, chapelle",
+    "notation":"11QQ7121(WEST FACADE)"
+  },
+  {
+    "ancetres": [
+      {"en":"Religion and Magic","fr":"Religion et Magie","notation":"1"},
+      {"en":"Christian religion","fr":"Religion chrétienne","notation":"11"},
+      {"en":"the worship of God","fr":"le culte de Dieu","notation":"11Q"},
+      {
+	"en":"public worship and liturgy of the Christian churches",
+	"fr":"culte public et liturgie des Églises chrétiennes",
+	"notation":"11Q7"
+      },
+      {
+	"en":"the place of worship and its equipment ~ Christian churches",
+	"fr":"lieu de culte et son matériel ~ Églises chrétiennes",
+	"notation":"11Q71"
+      },
+      {"en":"church (exterior)","fr":"église (extérieur)","notation":"11Q712"},
+      {
+	"en":"church (exterior) - QQ - small church, chapel",
+	"fr":"église (extérieur) - QQ - petite église, chapelle",
+	"notation":"11QQ712"
+      },
+      {
+	"en":"parts of church exterior and annexes - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes - QQ - petite église, chapelle",
+	"notation":"11QQ7121"
+      },
+      {
+	"en":"parts of church exterior and annexes (with NAME) - QQ - small church, chapel",
+	"fr":"parties extérieures de l'église et de ses annexes (avec NOM) - QQ - petite église, chapelle",
+	"notation":"11QQ7121(...)"
+      }
+    ],
+    "k":200,
+    "langue":"fr",
+    "libelle_en":"parts of church exterior and annexes: tympanum - QQ - small church, chapel",
+    "libelle_fr":"parties extérieures de l'église et de ses annexes: tympan - QQ - petite église, chapelle",
+    "notation":"11QQ7121(TYMPANUM)"
+  }
+]

@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d1762503",
+  "notation": "96B431",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "96B43",
+   "mots": "Iris, in the guise of Beroe, an old woman, incites the Trojan women to rebellion; they set the ships on fire",
+   "description": "la scène d'Iris et de l'incendie des navires ; le libellé en reprend les femmes troyennes et le feu"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une tempête de pluie éteint le feu allumé par les femmes troyennes",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(r),rain_storm), evenement(v(e),extinguish), role(v(e),agent,v(r)), type(v(f),fire), role(v(e),patient,v(f)), evenement(v(l),light), role(v(l),patient,v(f)), type(v(w),woman), propriete(v(w),trojan), role(v(l),agent,v(w))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "rain-storm",
+      "sorte": "individu",
+      "type": "lex:rain_storm"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "extinguishes",
+      "predicat": "lex:extinguish"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "rain-storm extinguishes",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "fire",
+      "sorte": "individu",
+      "type": "lex:fire"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "extinguishes the fire",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "lighted",
+      "predicat": "lex:light"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "fire lighted",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "women",
+      "sorte": "entite",
+      "type": "lex:woman"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "Trojan",
+      "porte_sur": "e8",
+      "propriete": "lex:trojan"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "by the Trojan women",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : la tempête et le feu ne sont pas des figures. Le parent dit « set the ships on fire » : feu, allumage et femmes troyennes marqués non distinctifs (l'implication « set on fire » ⇒ « lighted » est un doute). « rain-storm » en un seul type (trait d'union)."
+}

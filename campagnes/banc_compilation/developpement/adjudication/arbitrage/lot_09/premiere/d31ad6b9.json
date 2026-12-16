@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d31ad6b9",
+  "notation": "92L7213",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms nus, que « non-agressives … » et « de Chiron » complètent en commun"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« activités et relations agressives, hostiles » (libellé français de la sœur ; ressource décalée, E-7)",
+     "notation": "92L7212"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre des adjectifs de même niveau (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une activité ou une relation, non agressive, amicale ou neutre, de Chiron",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activités et relations"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "marque": "difference",
+      "mots": "non-agressives, amicales ou neutres"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CHIRON",
+      "marque": "non_distinctif",
+      "mots": "Chiron"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "de Chiron"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e), 'activité'), evenement(v(e), relation)]), ou([propriete(v(e), non_agressif), propriete(v(e), amical), propriete(v(e), neutre)]), nom(v(c), ['CHIRON']), role(v(e), agent, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Défaut de ressource (E-7) : le libellé anglais (« most important deeds ») ne dit pas la même chose ; il n'est pas pris comme source, et les libellés français des sœurs sont décalés. Je juge le libellé français tel qu'il est. Deux D1 : énumération, puis alternative explicite (« ou »). « de Chiron » après des noms d'action : un rôle, pas de D4 (3.7). « non-agressives » : préfixe non-, un seul mot (4.4). Chiron vient du parent."
+}

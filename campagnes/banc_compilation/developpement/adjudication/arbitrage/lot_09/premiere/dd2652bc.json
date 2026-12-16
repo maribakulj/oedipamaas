@@ -1,0 +1,116 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dd2652bc",
+  "notation": "23F",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "saisons de l'année exprimées par des paysages",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« paysages » est un mot de genre (4.1), qui dit ce qu'est l'œuvre ; les saisons sont ce qu'il exprime"
+    },
+    {
+     "source": "enfants",
+     "citation": "« année divisée en deux saisons ~ paysages » : toujours le genre du paysage",
+     "notation": "23F2"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« paysage », « saison »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23",
+   "mots": "le temps",
+   "description": "le domaine du temps, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des paysages qui expriment les saisons de l'année",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "genre",
+      "genre": "lex:paysage",
+      "marque": "difference",
+      "mots": "paysages"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:saison",
+      "marque": "difference",
+      "mots": "saisons"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:année",
+      "marque": "difference",
+      "mots": "année"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de"
+     },
+     {
+      "id": "e5",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "exprimées par"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L3",
+      "description": "le lien entre le paysage et les saisons qu'il exprime"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D7 : « paysages » dit ce qu'est l'œuvre ; aucune source ne montre un autre sens. Φ : le genre, et un sujet_oeuvre vers les saisons (L3). « de l'année » : de + chose, une relation. Les saisons, au pluriel et sans marque de non-figuration, sont en sorte entite (R-25), bien qu'elles soient « exprimées » plutôt que figurées : doute. Aucun élément n'est dans le parent ni dans toutes les sœurs."
+}

@@ -1,0 +1,42 @@
+{
+  "id": "d5a50476",
+  "notation": "47D8(DRILL)",
+  "langue": "fr",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "instruments et accessoires",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:instrument, lex:accessoire) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:instrument",
+          "lex:accessoire"
+        ],
+        "element": "e1"
+      }
+    },
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "métiers et industries",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:métier, lex:industrie) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:métier",
+          "lex:industrie"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:instrument, lex:accessoire) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2). | c2 (enumeration, lecture l1) : union de 2 termes (lex:métier, lex:industrie) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

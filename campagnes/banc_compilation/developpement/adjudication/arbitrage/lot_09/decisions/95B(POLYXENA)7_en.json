@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "95B(POLYXENA)7",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/04ef077b.json",
+  "empreinte": "8501fb6af5dcf21b8593363c733988bebd87040a2049379337fd7df6b2d54aba"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/04ef077b/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/04ef077b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme : sujet Polyxena, aspect les rubriques et le type patron",
+   "valeur_Y": "type patron conjoint ; theme d'aspect les seules rubriques",
+   "valeur_premiere": "disjonction entre le theme des rubriques et le type patron",
+   "decision": "un seul theme, d'aspect les rubriques et « as patron of »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« Polyxena - triumph » : une image du triomphe relève de la notation sans montrer Polyxena en patron",
+     "notation": "95B(POLYXENA)78"
+    }
+   ],
+   "motif": "4.9 cite « specific aspects, allegorical aspects, as patron of » comme exemple de mot de rubrique : un theme de sujet X. Le type patron conjoint (Y) est exclu par l'enfant « triumph » (8.2). La disjonction de la lecture première s'écarte de l'exemple du guide sans source qui l'impose.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait une disjonction entre le theme des rubriques et le type patron ; le 4.9 range « as patron of » dans le mot de rubrique, ce que X écrit."
+ },
+ "fiche_adjugee": "adjugees/04ef077b.json",
+ "regles_creees": []
+}

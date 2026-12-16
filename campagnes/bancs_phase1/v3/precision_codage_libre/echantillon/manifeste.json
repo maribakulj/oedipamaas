@@ -1,0 +1,293 @@
+{
+ "objet": "Échantillon de la mesure de précision de l'indexation libre (protocole PROTOCOLE.md ; bancs de développement)",
+ "graine": 20261214,
+ "python": "3.13.18",
+ "procedure": {
+  "population": "01_population.py : codes conclus de c5 (statut conditionnel = etablie_sous_hypotheses du protocole de sortie ; aucun code etabli), listes issues d'un rejeu du codage c5 sur le moteur fusionné (worktree /home/user/oedipamaas-mesure-wt, HEAD 6c9eadb ; K /home/user/donnees/k/iconclass_04 ; base /home/user/donnees/base ; OEDIPAMAAS_DELAI=300 ; 200 fiches, pas 1 ; rejeu_phase_b.pl), dont les comptes par texte ont été contrôlés égaux à ceux de la mesure 6f09031 (controle_comptes.json)",
+  "strate": "S1 = règle b2 de etude_selectivite_c5 (mot du texte = type de la requête, sans inclusion) ; S2 = reste",
+  "tirage": "02_tirage.py : par langue S1 40 et S2 60 ; répartition positif/négatif/indéterminé proportionnelle (plus fort reste) ; random.Random(20261214).sample par cellule",
+  "ancetres": "03_arbre_parents.pl : arbre canonique (socle/arbre.pl du dépôt courant, parent/2)",
+  "feuilles": "04_feuilles.py : identifiants hexadécimaux aléatoires, ordre mélangé (graines '20261214:ids' et '20261214:ordre:<langue>')"
+ },
+ "population_effectifs": {
+  "en|S1|indetermine": 488,
+  "en|S1|negatif": 681,
+  "en|S1|positif": 731,
+  "en|S2|indetermine": 4853,
+  "en|S2|negatif": 5734,
+  "en|S2|positif": 6227,
+  "fr|S1|indetermine": 593,
+  "fr|S1|negatif": 743,
+  "fr|S1|positif": 760,
+  "fr|S2|indetermine": 19655,
+  "fr|S2|negatif": 23094,
+  "fr|S2|positif": 24696
+ },
+ "population_par_langue_strate": {
+  "en|S1": 1900,
+  "en|S2": 16814,
+  "fr|S1": 2096,
+  "fr|S2": 67445
+ },
+ "textes_exclus": [
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 28,
+   "motif": "interrompu par le delai (garde-fou de mur de 300 s, dependant de la charge) dans la mesure 6f09031 seulement ; le rejeu l a mene a bout"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 42,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 70,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 84,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "negatif",
+   "fiche": 126,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "negatif",
+   "fiche": 142,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "positif",
+   "fiche": 156,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  },
+  {
+   "langue": "fr",
+   "texte": "indetermine",
+   "fiche": 200,
+   "motif": "interrompu par le delai dans la mesure 6f09031 et dans le rejeu"
+  }
+ ],
+ "quotas": {
+  "en|S1": {
+   "population": {
+    "indetermine": 488,
+    "negatif": 681,
+    "positif": 731
+   },
+   "quota": {
+    "indetermine": 10,
+    "negatif": 14,
+    "positif": 16
+   },
+   "quota_exact": {
+    "indetermine": 10.273684210526316,
+    "negatif": 14.336842105263157,
+    "positif": 15.389473684210527
+   }
+  },
+  "en|S2": {
+   "population": {
+    "indetermine": 4853,
+    "negatif": 5734,
+    "positif": 6227
+   },
+   "quota": {
+    "indetermine": 17,
+    "negatif": 21,
+    "positif": 22
+   },
+   "quota_exact": {
+    "indetermine": 17.3177114309504,
+    "negatif": 20.461520161769954,
+    "positif": 22.22076840727965
+   }
+  },
+  "fr|S1": {
+   "population": {
+    "indetermine": 593,
+    "negatif": 743,
+    "positif": 760
+   },
+   "quota": {
+    "indetermine": 11,
+    "negatif": 14,
+    "positif": 15
+   },
+   "quota_exact": {
+    "indetermine": 11.316793893129772,
+    "negatif": 14.179389312977099,
+    "positif": 14.50381679389313
+   }
+  },
+  "fr|S2": {
+   "population": {
+    "indetermine": 19655,
+    "negatif": 23094,
+    "positif": 24696
+   },
+   "quota": {
+    "indetermine": 17,
+    "negatif": 21,
+    "positif": 22
+   },
+   "quota_exact": {
+    "indetermine": 17.485358440210543,
+    "negatif": 20.544740158647787,
+    "positif": 21.96990140114167
+   }
+  }
+ },
+ "echantillon_effectifs": {
+  "en|S1|indetermine": 10,
+  "en|S1|negatif": 14,
+  "en|S1|positif": 16,
+  "en|S2|indetermine": 17,
+  "en|S2|negatif": 21,
+  "en|S2|positif": 22,
+  "fr|S1|indetermine": 11,
+  "fr|S1|negatif": 14,
+  "fr|S1|positif": 15,
+  "fr|S2|indetermine": 17,
+  "fr|S2|negatif": 21,
+  "fr|S2|positif": 22
+ },
+ "sources": {
+  "textes": {
+   "chemin": "/home/user/donnees/vertical/textes.json",
+   "sha256": "0f4a46de5751c56e50612b8511b7d64d4e4d286ba6ecd687ebc5df8782a110e7"
+  },
+  "iconclass.pl": {
+   "chemin": "/home/user/donnees/base/iconclass.pl",
+   "sha256": "a644bc56ca15c0af3fed3a3bf8decc139c20ce8aba750947818fe69451debc1c"
+  },
+  "codage_preuves.jsonl": {
+   "chemin": "/home/user/donnees/bancs_phase1/v3/precision_codage_libre/rejeu_6c9eadb/codage_preuves.jsonl",
+   "sha256": "4ccebaf68bc87200fca49e5a998dbe4818a27a7274ce3ce22aaa21e16d8fa025"
+  },
+  "alternatives.jsonl": {
+   "chemin": "/home/user/donnees/bancs_phase1/v3/precision_codage_libre/rejeu_6c9eadb/alternatives.jsonl",
+   "sha256": "f81cb32bdd9d66fec65749d5d9188851b6514b5d5dae928da9fd227f5404e73f"
+  },
+  "k.pl (K iconclass_04)": {
+   "chemin": "/home/user/donnees/k/iconclass_04/k.pl",
+   "sha256": "34d8056abeb5f10dfb0924090c037579f599ca3964e147f34f0b98077fec13a0"
+  },
+  "codage_c5_iconclass_pas1.json": {
+   "chemin": "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/selectivite/codage_c5_iconclass_pas1.json",
+   "sha256": "c19c4eb55916f07b125a3fae606464fcd3ffe52e1d0bfb38bf8f4f463b6dfb01"
+  },
+  "PROTOCOLE.md": {
+   "chemin": "/home/user/donnees/bancs_phase1/v3/precision_codage_libre/PROTOCOLE.md",
+   "sha256": "78b9a5f9164a2e4405101f60827eaeb7ee2f8f7500dd1fb5f0ec5fbd21c83557"
+  }
+ },
+ "passe_du_rejeu": {
+  "analyses": [
+   {
+    "cpu_prolog": 0.10505857500001525,
+    "langue": "en",
+    "mur": 4.600382566452026,
+    "textes": 300
+   },
+   {
+    "cpu_prolog": 0.13207373500000585,
+    "langue": "fr",
+    "mur": 5.001561641693115,
+    "textes": 300
+   }
+  ],
+  "debut": 1797263987.3050525,
+  "entree": "/home/user/donnees/vertical/textes.json",
+  "fin": 1797269688.3797505,
+  "k_mode": {
+   "mode": "complet",
+   "module": "connaissances_k",
+   "options": [],
+   "usage": "normal",
+   "version": "k_iconclass_0_4 ; noyau 0.4 ; specification 0.3 ; mode(complet) ; perimetre(iconographie_fr) ; usage(normal) ; empreinte(7ac9188be56525eeb1a6009af490772c70396df024ca3529a87c5e5b5fef8512)"
+  }
+ },
+ "controle_comptes": {
+  "textes_stock": 600,
+  "textes_rejeu": 600,
+  "textes_absents_du_rejeu": [],
+  "egaux": 592,
+  "interrompus_dans_les_deux": [
+   [
+    "fr",
+    "indetermine",
+    42
+   ],
+   [
+    "fr",
+    "indetermine",
+    70
+   ],
+   [
+    "fr",
+    "indetermine",
+    84
+   ],
+   [
+    "fr",
+    "indetermine",
+    200
+   ],
+   [
+    "fr",
+    "negatif",
+    126
+   ],
+   [
+    "fr",
+    "negatif",
+    142
+   ],
+   [
+    "fr",
+    "positif",
+    156
+   ]
+  ],
+  "interrompu_seulement_stock": [
+   [
+    "fr",
+    "indetermine",
+    28,
+    267
+   ]
+  ],
+  "interrompu_seulement_rejeu": [],
+  "comptes_differents": [],
+  "liste_vs_comptes_du_rejeu_differents": [],
+  "conforme": false
+ },
+ "tirage_abandonne": "Un premier tirage (même graine 20261214) avait été fait sur les listes du rejeu etude_hypotheses_kic/rejeu (commit 3eccd53, K 90cfde6d), faute de listes pour le moteur 6f09031/6c9eadb. Il est abandonné : la population doit être exactement celle du moteur fusionné (6c9eadb). Ses fichiers sont remplacés ; aucun annotateur ne les avait vus.",
+ "limites_declarees": [
+  "S1 est perceptible dans les feuilles : par construction (règle b2), le mot du texte est le type de la requête, donc des mots du libellé de la notation figurent plus souvent dans le texte pour S1. Aucun champ ne révèle la strate, mais l'annotateur peut le percevoir.",
+  "Les annotateurs sont des agents, bancs de développement seulement (PROTOCOLE.md, limites)."
+ ],
+ "choix_d_execution": {
+  "arrondi_des_quotas": "plus fort reste (égalité départagée par l ordre positif, négatif, indéterminé)",
+  "nombre_d_hypotheses": "H reconstruit comme dans etude_selectivite_c5 (minimum des preuves émises), absent des feuilles"
+ },
+ "fichiers": {
+  "cle.json": "id -> langue, fiche, type de texte, notation, strate, statut moteur, nombre d'hypothèses, nombre de preuves (NE PAS donner aux annotateurs)",
+  "tirage.json": "couples tirés (avec strate)",
+  "population.jsonl": "population complète (avec strate)",
+  "population_effectifs.json": "effectifs et textes exclus",
+  "parents.tsv": "ancêtres des notations tirées"
+ }
+}

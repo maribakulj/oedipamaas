@@ -1,0 +1,4 @@
+Vérification des empreintes SHA-256 (équivalent de `sha256sum -c`), faite par synthese_adjudication.py
+lots/annotations_initiales/SHA256SUMS.txt : 40 fichiers vérifiés sur 40 ; anomalies : aucune
+lots/SHA256SUMS.txt : 42 fichiers vérifiés sur 42 ; anomalies : aucune
+adjudication/SHA256SUMS.txt : 1913 fichiers vérifiés sur 1913 ; anomalies : aucune

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F2632",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/5dc8df68.json",
+    "empreinte": "840fa369b108591b477594de2446e6d03d3b7742f694913d3e86bdd5005e1f3d"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/5dc8df68/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/5dc8df68/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle lieu de « travel » pour le char",
+      "valeur_Y": "relation lex:in de l'eunuque vers le char",
+      "valeur_premiere": "relation lex:in de l'eunuque vers le char",
+      "decision": "relation lex:in (R-3)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Eunuch, who is travelling in a chariot » : un complément de lieu introduit par « in »"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu introduit par une préposition s'écrit par une relation de la figure vers le lieu, non par le rôle lieu.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5dc8df68.json",
+  "regles_creees": []
+}

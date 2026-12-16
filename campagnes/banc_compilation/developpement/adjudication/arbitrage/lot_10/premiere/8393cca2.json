@@ -1,0 +1,46 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8393cca2",
+  "notation": "54EE1",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "54EE",
+   "mots": "Reciprocal Action (opposing concepts)",
+   "description": "la classe des actions réciproques, concepts opposés"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la Non-coopération",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:non_co_operation",
+      "marque": "difference",
+      "mots": "Non co-operation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), non_co_operation)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : « Non » est le préfixe « non- », un mot normalisé, non une exclusion (4.4, 5.2) ; les mots-clés donnent le terme entier. Le parent « Reciprocal Action (opposing concepts) » ne l'implique pas : différence. Une seule notation parente dans la feuille (E-6) ; le § 6 se lit avec elle."
+}

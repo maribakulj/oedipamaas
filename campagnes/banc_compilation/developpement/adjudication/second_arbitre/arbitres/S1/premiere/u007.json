@@ -1,0 +1,121 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52d70331",
+  "notation": "24D1(POLARIS)",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "stars and constellations",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« étoiles et constellations » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé ne garde un seul des termes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "stars and constellations: Polaris, Pole star",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« stars and constellations (with NAME) » : « Polaris » remplit la place du nom, une espèce de la catégorie",
+     "notation": "24D1(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« stars and constellations: Orion » : le même gabarit",
+     "notation": "24D1(ORION)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Polaris, l'étoile polaire, étoile ou constellation",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "POLARIS",
+      "marque": "difference",
+      "mots": "Polaris"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:star",
+        "lex:constellation"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "stars and constellations"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:pole_star",
+      "marque": "difference",
+      "mots": "Pole star"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['POLARIS']), ou([type(v(x), star), type(v(x), constellation)]), type(v(x), pole_star)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "deux astres : Polaris, et une autre étoile, l'étoile polaire, coordonnés par la virgule",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Polaris » et « Pole star », mots-clés de la même notation à nom, qui ne nomme qu'un astre"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Polaris, étoile polaire » : la même apposition"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "R-29 (R-15 étendue) : « Polaris, Pole star » est une apposition, non un D1 ; le nom est un nom, « Pole star » un type, en un seul type composé (le mot-clé le donne entier, 5.2). La catégorie est un type de plus sur le même référent (4.3), non distinctive (parent, sœurs) ; sorte par l'espèce au singulier (R-4)."
+}

@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "41C27(SKIMMER)",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/7557f13d.json",
+    "empreinte": "b0d258264914e05d78ba5f6f5bd31d9ccffb12cef87ea12496b43f1c2b61b7a1"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/7557f13d/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/7557f13d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sorte entite",
+      "valeur_Y": "sorte individu",
+      "valeur_premiere": "sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ustensiles de cuisine: écumoire » : la catégorie au pluriel de gabarit, l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« ustensiles de cuisine: chaudron » : le même gabarit",
+          "notation": "41C27(CAULDRON)"
+        }
+      ],
+      "motif": "Point de sorte. R-4 : la sorte est celle de l'espèce, ici au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/7557f13d.json",
+  "regles_creees": []
+}

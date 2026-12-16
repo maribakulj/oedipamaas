@@ -1,0 +1,209 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a69192d5",
+  "notation": "11H(PETER CANISIUS)13",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. Peter Canisius - male saint as founder of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(PETER CANISIUS)13 : un nom entre parenthèses suivi du suffixe 13"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« ... - male saint as patron, protector, intercessor » : « male saint » tient la place du nom",
+     "notation": "11H(PETER CANISIUS)11"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Peter Canisius - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Peter Canisius »",
+     "notation": "11H(PETER CANISIUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier : le saint dans le rôle de fondateur"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "St Pierre Canisius, saint, en tant que fondateur d'un ordre, traité sous l'aspect de ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PETER CANISIUS",
+      "marque": "non_distinctif",
+      "mots": "Peter Canisius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "marque": "difference",
+      "mots": "male saint"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "marque": "difference",
+      "mots": "founder"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:order",
+      "marque": "difference",
+      "mots": "Order"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "non_distinctif",
+      "mots": "aspects"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e7",
+      "propriete": "lex:specific",
+      "marque": "non_distinctif",
+      "mots": "specific"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e8"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "le mot de rubrique et le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le saint et une autre figure, distincte, qui serait le fondateur",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c3": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« male saint as founder » : un nom au singulier sans déterminant, le rôle de la même figure"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« male saint as patron, protector, intercessor » : le rôle du saint lui-même",
+     "notation": "11H(PETER CANISIUS)11"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« male saint » reprend X (4.9) ; en un type composé, l'autre langue disant « saint » d'un mot (5.2). « as founder » : même figure, le rôle en type (3.9). « Order » : une institution, non une figure : pas de D4 ; l'autre langue « d'un Ordre » en fait un type. Un seul theme (sujets le saint). Le theme et son aspect sont dans le parent."
+}

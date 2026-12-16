@@ -1,0 +1,39 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25G3(AVOCADO)",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/505149f1.json",
+  "empreinte": "79a38cda8bc7e292d68bc122dcc5c457d4dd1adf3542e19c5a748c787e215ec0"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/505149f1/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/505149f1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte de e1 (« arbres », type lex:arbre, plus le type lex:avocatier) : individu",
+   "valeur_Y": "sorte de e1 : entite",
+   "valeur_premiere": "sorte de e1 : individu",
+   "decision": "sorte de e1 : individu (point de sorte, écrit l1.phi faute d'un motif de sorte dans le schéma)",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ne diffèrent que par la sorte de e1, qui ne passe pas dans q_ref. « arbres » est le pluriel du gabarit commun aux sœurs ; « avocatier », au singulier, nomme la figure : la sorte suit le mot de l'espèce (R-4).",
+   "regles": [
+    "R-4"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/505149f1.json",
+ "regles_creees": []
+}

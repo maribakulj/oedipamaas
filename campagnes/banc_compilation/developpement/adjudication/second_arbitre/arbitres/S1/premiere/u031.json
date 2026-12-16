@@ -1,0 +1,132 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "613fc969",
+  "notation": "73F2147",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Peter's escape",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » devant le nom d'action « escape » (R-30)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Herod Agrippa condemns the gaolers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "le verbe « condemns » a deux figures pour participants"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F214",
+   "mots": "Peter persecuted in Jerusalem",
+   "description": "la persécution de Pierre à Jérusalem, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hérode Agrippa condamne les geôliers, après que l'évasion de Pierre a été découverte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "source_texte",
+      "reference": "after the discovery of Peter's escape",
+      "marque": "difference",
+      "mots": "after the discovery of Peter's escape"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "HEROD AGRIPPA",
+      "marque": "difference",
+      "mots": "Herod Agrippa"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:condemn",
+      "marque": "difference",
+      "mots": "condemns"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Herod Agrippa condemns"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:gaoler",
+      "marque": "difference",
+      "mots": "gaolers"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "condemns the gaolers"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e5"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e1"
+      ],
+      "limite": "L2",
+      "description": "« after the discovery of Peter's escape » : une partie du récit désignée par le temps (3.10)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« after » : une préposition de temps, sans construction ; la partie du récit qu'elle désigne est un source_texte (3.10, comme « after the Flood »), et la découverte n'est pas figurée (R-31 ne s'applique pas). Le D4 « Peter's escape » se relève (R-30), mais tombe dans la référence : Pierre n'est pas un référent. D2 sur « condemns » ; l'objet est patient (R-7). Doute : le français « quand l'évasion … est découverte » laisse lire la découverte comme figurée (deux événements et un lien R-31)."
+}

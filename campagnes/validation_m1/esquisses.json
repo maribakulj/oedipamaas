@@ -1,0 +1,4707 @@
+[
+ {
+  "k": 1,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A young man and a young woman pose arm in arm on the day they are joined as husband and wife",
+   "She wears a long white gown, a lace veil and a crown of orange blossom; he wears a black tailcoat with a white flower at the lapel",
+   "Formal studio portrait against a painted backdrop",
+   "The couple's ceremonial outfits are the subject; no officiant, no guests"
+  ],
+  "negatif": [
+   "A man and a woman sign a register before a mayor wearing a tricolour sash",
+   "Both are in ordinary town clothes: no veil, no flower, no tailcoat",
+   "The legal act at the town hall is what is shown, not the couple's festive attire"
+  ],
+  "indetermine": [
+   "A woman in a long white gown and veil stands alone by a window",
+   "A man's dark coat hangs over a chair behind her",
+   "Nothing tells whether she is about to be married, going to a first communion, or wearing a stage costume",
+   "No second person, no ring, no inscription"
+  ]
+ },
+ {
+  "k": 2,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Hommes en uniforme, fusil à l'épaule, cantonnés dans un village pendant un conflit",
+   "Une paysanne leur tend du pain, des enfants les regardent, un vieillard leur indique la route",
+   "Chariots militaires, fumée à l'horizon"
+  ],
+  "negatif": [
+   "Colonne de réfugiés sur une route : femmes, vieillards, charrettes de meubles",
+   "Aucun homme en armes, aucune troupe dans l'image"
+  ],
+  "indetermine": [
+   "Des hommes et des femmes sur une place ; certains portent des vestes de même couleur",
+   "Rien ne dit s'il s'agit d'une troupe, d'une fanfare ou de domestiques en livrée",
+   "Aucune arme, aucun indice de conflit"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Des villageois armés de fourches gardent des hommes en uniforme désarmés, assis contre un mur",
+    "Ce sont les habitants qui tiennent les militaires"
+   ],
+   "autre_relation": [
+    "Les hommes en uniforme pillent une ferme sous les yeux des habitants qui protestent",
+    "Rapport de violence et non de cohabitation"
+   ],
+   "modalite": [
+    "La légende hésite : « peut-être une réquisition, peut-être un simple passage »",
+    "On ne voit pas si les militaires protègent ou menacent les habitants"
+   ],
+   "negation": [
+    "Le texte précise que les hommes à veste bleue ne sont pas des militaires mais des facteurs",
+    "Aucune troupe n'est jamais entrée dans ce village"
+   ],
+   "copresence": [
+    "Militaires et habitants figurent dans deux registres séparés de la même planche",
+    "Aucun regard, aucun échange entre eux"
+   ],
+   "hors_image": [
+    "Le peintre, mobilisé en 1914, a logé chez des paysans de la Somme et le raconte dans ses lettres",
+    "L'œuvre elle-même montre un champ vide sous la neige"
+   ]
+  }
+ },
+ {
+  "k": 3,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "City view along a river: a stone-built embankment with iron mooring rings and steps down to the water",
+   "Barges tied up, porters rolling barrels onto the paved edge",
+   "Tall houses line the waterfront; a bridge in the distance"
+  ],
+  "negatif": [
+   "The same river seen in open countryside: grassy banks, a towpath, cattle drinking",
+   "No masonry edge, no town buildings"
+  ],
+  "indetermine": [
+   "Water and a row of buildings seen from far off",
+   "The foreground is cropped: whether the houses stand on a built edge or on natural banks cannot be seen",
+   "No boats, no figures"
+  ]
+ },
+ {
+  "k": 4,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Vue rapprochée du satellite de la Terre à travers une lunette astronomique",
+   "Cratères, chaînes de montagnes et vastes plaines sombres que les astronomes appellent « mers »",
+   "Gravure scientifique d'après des relevés au crayon"
+  ],
+  "negatif": [
+   "Le même astre vu en entier, petit disque pâle au-dessus d'un paysage nocturne",
+   "Aucun relief visible : c'est l'astre dans le ciel qui est représenté, non son sol"
+  ],
+  "indetermine": [
+   "Sol gris criblé de creux ronds, en gros plan",
+   "Aucune légende : ce peut être le satellite terrestre, une autre planète ou une étendue de boue séchée",
+   "Pas d'échelle, pas de ciel"
+  ]
+ },
+ {
+  "k": 5,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "An imaginary shrub drawn in a cosmography of marvels",
+   "From its stems hang skeins of golden thread and beads of balm, which a man gathers into a jar",
+   "It is a substance the shrub exudes, not what ripens on its boughs, that is gathered"
+  ],
+  "negatif": [
+   "An imaginary tree whose boughs bear human heads hanging like ripe pears (the waq-waq tree)",
+   "What hangs from it is the crop of the tree itself"
+  ],
+  "indetermine": [
+   "A strange shrub with twisted stems and huge leaves in a margin drawing",
+   "Something white hangs from it: cotton, a cocoon or a blossom",
+   "Nothing tells whether the growth is meant as real or marvellous, nor what it yields"
+  ]
+ },
+ {
+  "k": 6,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Une épouse acariâtre frappe son mari avec une quenouille dans la cuisine",
+   "Le mari, à genoux, se protège la tête ; les voisins rient à la fenêtre",
+   "Gravure satirique populaire avec légende moralisante sur le ménage"
+  ],
+  "negatif": [
+   "Rôle inversé : le mari ivre lève le poing sur son épouse, qui se protège derrière la table",
+   "C'est lui qui est en faute"
+  ],
+  "indetermine": [
+   "Un couple se dispute à table, les deux debout",
+   "On ignore qui a tort ; personne ne frappe ; aucune légende"
+  ]
+ },
+ {
+  "k": 7,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Whales spouting in a cold sea while a pod of dolphins leaps beside a sailing ship",
+   "A seal hauled out on an ice floe",
+   "Natural-history plate with numbered species"
+  ],
+  "negatif": [
+   "A plate of sharks and rays in the same sea",
+   "They are fish, not air-breathing animals that suckle their young"
+  ],
+  "indetermine": [
+   "A dark smooth back breaks the waves far from the boat",
+   "No head, no fin shape visible: it may be a whale, a large fish or a sea monster"
+  ]
+ },
+ {
+  "k": 8,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Pêche à la madrague en Sicile : de grands scombridés au dos bleu nuit et au ventre argenté, longs comme un homme, sont hissés à bord à la gaffe",
+   "Nageoires en faucille, queue en croissant",
+   "Peinture de genre"
+  ],
+  "negatif": [
+   "Même madrague, mais les prises sont des espadons, reconnaissables à leur long rostre en forme de lame"
+  ],
+  "indetermine": [
+   "Des pêcheurs déchargent de gros corps luisants sur un quai, vus de loin",
+   "Espèce non reconnaissable : ni rostre, ni nageoires distinctes"
+  ]
+ },
+ {
+  "k": 9,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A steel structure standing on four legs in open sea, topped by a derrick and a burning gas flare",
+   "A supply boat alongside, a helicopter deck",
+   "Industrial photograph"
+  ],
+  "negatif": [
+   "The same derrick standing in a desert field, pumpjacks nodding around it",
+   "Extraction on land, no sea"
+  ],
+  "indetermine": [
+   "A metal tower glimpsed on the horizon at sea in fog",
+   "It may be a lighthouse, a wind turbine or an oil rig; no flame, no caption"
+  ]
+ },
+ {
+  "k": 10,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Portrait d'une fillette en robe de cour, diadème léger, désignée comme la fille de la reine régnante",
+   "La mère, couronnée, sceptre en main, détient elle-même le pouvoir ; le père n'est que l'époux de la reine"
+  ],
+  "negatif": [
+   "La même fillette, mais fille d'un roi régnant : la mère n'est que reine consort",
+   "Le pouvoir est au père"
+  ],
+  "indetermine": [
+   "Fillette en robe de cour avec un diadème",
+   "On ne sait de qui elle est l'enfant ni si sa famille règne ; pas d'armoiries"
+  ]
+ },
+ {
+  "k": 11,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Engraved advertising slip of a London tea merchant, bearing his emblem (a man in Chinese dress holding a teapot), his address and a list of his goods",
+   "Meant to be handed to customers",
+   "Eighteenth-century ephemera"
+  ],
+  "negatif": [
+   "A wall poster announcing a public auction of furniture",
+   "Another means of publicity, not a merchant's own emblem or slip"
+  ],
+  "indetermine": [
+   "A small printed rectangle with a stag's head and initials",
+   "It may be a merchant's emblem, a family crest or a bookplate; no address, no goods"
+  ]
+ },
+ {
+  "k": 12,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Un chevalier agenouillé place ses mains jointes entre celles de son seigneur assis",
+   "Il lui jure fidélité et reçoit en échange une terre, figurée par une motte de gazon",
+   "Enluminure d'un cartulaire"
+  ],
+  "negatif": [
+   "Le seigneur trônant seul, entouré de sa cour, sans personne qui lui rende hommage",
+   "L'image porte sur le suzerain, non sur l'homme lige"
+  ],
+  "indetermine": [
+   "Un homme à genoux devant un autre assis",
+   "On ne sait s'il prie, demande grâce ou prête serment ; aucun geste des mains précis"
+  ]
+ },
+ {
+  "k": 13,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Several university teachers in black gowns and square caps sit together around a table in a hall of the academy",
+   "Collective portrait of the faculty, each man named in a cartouche"
+  ],
+  "negatif": [
+   "A single doctor of the university lectures from a raised chair to students",
+   "One teacher with his audience, not a body of colleagues"
+  ],
+  "indetermine": [
+   "Several men in long black gowns gathered in a hall",
+   "They may be magistrates, clergy or academics; no books, no university insignia"
+  ]
+ },
+ {
+  "k": 14,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Nature morte : sur un guéridon, un fourreau de cuir gaufré ouvert contenant trois havanes",
+   "À côté, un coupe-bout et une allumette",
+   "Intérieur de fumeur"
+  ],
+  "negatif": [
+   "Sur le même guéridon, une tabatière ouverte pleine de tabac à priser",
+   "Autre conditionnement du tabac"
+  ],
+  "indetermine": [
+   "Un petit fourreau de cuir fermé sur une table",
+   "On ignore ce qu'il contient : lunettes, cartes de visite ou havanes"
+  ]
+ },
+ {
+  "k": 15,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "After a collision of two trains, a crowd gathers around the brick cabin beside the track from which the points and semaphores are worked",
+   "Its windows broken, the levers visible inside; the switchman is questioned by police",
+   "Newspaper illustration"
+  ],
+  "negatif": [
+   "The same cabin on an ordinary day: a man works the levers as a train passes safely",
+   "No mishap"
+  ],
+  "indetermine": [
+   "Wrecked carriages lie overturned; a small building stands at the edge of the picture, unidentified",
+   "Nothing links it to the crash"
+  ]
+ },
+ {
+  "k": 16,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Un musicien russe tient une balalaïka, caisse triangulaire et long manche",
+   "Il fait vibrer ses trois fils du bout des doigts",
+   "Gravure ethnographique"
+  ],
+  "negatif": [
+   "Un musicien tient un violon et en tire le son à l'archet",
+   "Le son est obtenu en frottant, non du bout des doigts"
+  ],
+  "indetermine": [
+   "Un objet à long manche et caisse de bois accroché au mur",
+   "Nombre de fils et manière d'en jouer invisibles"
+  ]
+ },
+ {
+  "k": 17,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A large rocky hollow, from whose vault hang long limestone icicles, opens onto an Arcadian scene",
+   "A classical temple in the distance, shepherds resting, golden light",
+   "Composed, imaginary, harmonious view in the manner of Claude Lorrain"
+  ],
+  "negatif": [
+   "A topographical view of a real limestone grotto, named in the caption, with tourists holding torches",
+   "Realistic record, not a composed vision"
+  ],
+  "indetermine": [
+   "A dark opening in a cliff seen from outside; the interior is not visible",
+   "Whether the view is composed or topographical is not said"
+  ]
+ },
+ {
+  "k": 18,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Dans un parc de château, des haies de buis forment un réseau d'allées sinueuses et d'impasses autour d'un pavillon central",
+   "Des promeneurs cherchent la sortie",
+   "Vue cavalière"
+  ],
+  "negatif": [
+   "Le même parc avec des parterres de broderie symétriques et des allées droites",
+   "Aucun chemin trompeur"
+  ],
+  "indetermine": [
+   "Plan gravé de lignes concentriques",
+   "Rien n'indique s'il s'agit de haies, d'une mosaïque de sol d'église ou d'un jeu de table"
+  ]
+ },
+ {
+  "k": 19,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A man in a trench coat, a press card tucked in his hatband, jots in a notepad while questioning a witness at a fire",
+   "A photographer at his side",
+   "1930s illustration"
+  ],
+  "negatif": [
+   "A man setting type in a newspaper's printing works",
+   "He produces the paper, he does not gather the news"
+  ],
+  "indetermine": [
+   "A man with a notebook stands among a crowd",
+   "Nothing says whether he is a newsman, a policeman or an insurance clerk"
+  ]
+ },
+ {
+  "k": 20,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Trois jeunes filles inscrites à la Sorbonne partent en congé d'été, sac au dos, à bicyclette",
+   "Pique-nique au bord d'une rivière, livres de cours oubliés dans l'herbe",
+   "Photographie de 1930"
+  ],
+  "negatif": [
+   "Les mêmes congés d'été, mais pris par trois jeunes gens de l'université",
+   "Autre sexe"
+  ],
+  "indetermine": [
+   "Des jeunes filles pique-niquent au bord d'une rivière",
+   "Rien n'indique qu'elles fréquentent l'université ni que ce soit une période de congé"
+  ]
+ },
+ {
+  "k": 21,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Still life: a silver cruet stand holding two glass flasks, one with a golden liquid pressed from olives, the other with soured red wine for dressing salads",
+   "Beside it a gravy boat with a brown pouring liquid"
+  ],
+  "negatif": [
+   "Still life of a salt cellar and a pepper mill",
+   "Dry seasonings, no liquid condiments"
+  ],
+  "indetermine": [
+   "Two glass flasks on a table",
+   "Contents unclear: wine, water or something else; no food nearby"
+  ]
+ },
+ {
+  "k": 22,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Dans un parc, sous les arbres, un musicien assis joue d'un grand instrument à archet calé entre ses genoux, la pique au sol",
+   "Kiosque, promeneurs, dehors en été"
+  ],
+  "negatif": [
+   "Le même musicien jouant du même instrument dans un salon fermé",
+   "Intérieur"
+  ],
+  "indetermine": [
+   "Un étui de grande taille posé contre un banc de jardin",
+   "Personne n'en joue ; l'instrument n'est pas identifiable"
+  ]
+ },
+ {
+  "k": 23,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Two children sit at opposite ends of a long plank balanced on a log",
+   "One end rises while the other sinks",
+   "Park playground"
+  ],
+  "negatif": [
+   "Children on a swing hanging from a tree branch",
+   "Other playground apparatus"
+  ],
+  "indetermine": [
+   "A long plank lies on the ground near children playing",
+   "No pivot visible, nobody on it"
+  ]
+ },
+ {
+  "k": 24,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Planche didactique de douze vignettes de navires, du calme plat à l'ouragan, numérotées de 0 à 12",
+   "Sous chacune, l'appellation employée par les marins : calme, jolie brise, grand frais, tempête",
+   "Échelle de Beaufort"
+  ],
+  "negatif": [
+   "Rose figurant les directions d'où soufflent les brises, nommées tramontane, mistral, sirocco",
+   "Classement par direction et non par intensité"
+  ],
+  "indetermine": [
+   "Un navire incliné sur une mer agitée",
+   "Aucune graduation ni appellation ; rien ne dit qu'il illustre un degré d'une échelle"
+  ]
+ },
+ {
+  "k": 25,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A ruler on a throne orders the execution of protesters; guards with spears, cowering subjects",
+   "He has seized power and rules by terror alone",
+   "Satirical print on Dionysius of Syracuse"
+  ],
+  "negatif": [
+   "A just king hears petitions with his counsellors; the laws are displayed on a tablet",
+   "Legitimate, moderate rule"
+  ],
+  "indetermine": [
+   "A man in uniform on a balcony addresses a crowd",
+   "Nothing tells how he came to power or how he governs"
+  ]
+ },
+ {
+  "k": 26,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Planche de bestiaire : une créature imaginaire au corps écailleux, nageoires et queue fourchue, mais tête de lion",
+   "Elle surgit des vagues"
+  ],
+  "negatif": [
+   "Une créature imaginaire ailée à tête d'aigle et corps de lion (griffon)",
+   "Rien d'aquatique"
+  ],
+  "indetermine": [
+   "Une forme sombre sous l'eau avec une nageoire",
+   "Bête réelle ou imaginaire, on ne peut le dire"
+  ]
+ },
+ {
+  "k": 27,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "In a cluttered shop full of old curiosities (a marble bust, Chinese vases, a suit of armour) the owner shows a bronze statuette to a customer",
+   "They bargain over the price",
+   "Genre painting"
+  ],
+  "negatif": [
+   "The same customer at a public sale room, an auctioneer raising his gavel",
+   "Sale by auction, not in a shop"
+  ],
+  "indetermine": [
+   "A man among old objects in a room",
+   "He may be a collector at home, a museum keeper or a merchant; no sale"
+  ]
+ },
+ {
+  "k": 28,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Portrait de groupe de dames administrant un hospice néerlandais au XVIIe siècle",
+   "L'une d'elles, plume en main, tient le registre des séances et rédige le compte rendu",
+   "Les autres sont assises autour d'une table couverte d'un tapis"
+  ],
+  "negatif": [
+   "Le même portrait de conseil, mais composé de messieurs ; celui qui tient la plume est un homme"
+  ],
+  "indetermine": [
+   "Plusieurs dames autour d'une table avec un registre",
+   "On ne sait qui écrit ni s'il s'agit d'un conseil d'administration ou d'une réunion de famille"
+  ]
+ },
+ {
+  "k": 29,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A clepsydra: a bronze vessel from which liquid drips into a lower graduated basin, a float marking the hours",
+   "Shown in a treatise on mechanics"
+  ],
+  "negatif": [
+   "An hourglass in which sand runs from one bulb to the other"
+  ],
+  "indetermine": [
+   "A vessel with a spout and incised markings",
+   "It may measure time or simply be a jug"
+  ]
+ },
+ {
+  "k": 30,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Nuit du 31 octobre dans une rue américaine : des enfants déguisés en sorcières et en fantômes vont de porte en porte réclamer des bonbons",
+   "Des citrouilles évidées, éclairées d'une bougie, sur les perrons"
+  ],
+  "negatif": [
+   "Le 2 novembre, des familles fleurissent de chrysanthèmes les tombes d'un cimetière",
+   "Autre date, autre coutume"
+  ],
+  "indetermine": [
+   "Une citrouille sculptée sur un rebord de fenêtre",
+   "Ni date, ni enfants, ni déguisement"
+  ]
+ },
+ {
+  "k": 31,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "A craftsman in an apron stretches damask fabric over the padded seat of an armchair",
+   "He fixes it with small tacks hammered along the frame; horsehair stuffing lies on the floor",
+   "Workshop interior"
+  ],
+  "negatif": [
+   "A cabinetmaker carves and glues the wooden frame of the same chair",
+   "Woodwork, not covering"
+  ],
+  "indetermine": [
+   "A chair stripped of its covering stands in a workshop; rolls of fabric on a shelf",
+   "Nobody is working"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The lady of the house herself stretches the fabric and drives the tacks, while the craftsman sits and watches"
+   ],
+   "autre_relation": [
+    "The craftsman delivers a finished, covered chair to a customer and receives payment"
+   ],
+   "modalite": [
+    "The craftsman may be about to cover the chair; the caption says \"perhaps a repair\"; the fabric is still folded"
+   ],
+   "negation": [
+    "The text states that the chair was never re-covered: the craftsman only measured it"
+   ],
+   "copresence": [
+    "Craftsman, chair and fabric are in the same room; he eats his lunch with his back to them"
+   ],
+   "hors_image": [
+    "The painter's father covered chairs in Lyon, as his memoirs say; the picture itself shows a basket of fruit"
+   ]
+  }
+ },
+ {
+  "k": 32,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Chambre d'accouchée : la sage-femme soulève un nourrisson tout juste mis au monde",
+   "Sa tête est encore enveloppée d'une fine membrane translucide, intacte",
+   "Les femmes présentes y voient un présage de bonheur"
+  ],
+  "negatif": [
+   "Accouchement par le siège : l'enfant sort les jambes en premier",
+   "Autre naissance difficile"
+  ],
+  "indetermine": [
+   "Une sage-femme tient un nourrisson emmailloté",
+   "La tête n'est pas visible ; rien d'inhabituel n'est signalé"
+  ]
+ },
+ {
+  "k": 33,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A steam locomotive pulls carriages along iron rails through a valley",
+   "In the town an electric streetcar runs down the main street",
+   "Higher up, a toothed-wheel mountain line climbs the slope"
+  ],
+  "negatif": [
+   "A stagecoach drawn by horses on a road",
+   "Traffic on land, but not on rails"
+  ],
+  "indetermine": [
+   "A pair of parallel iron bars in the grass, no vehicle",
+   "It may be a quarry track, a crane run or a disused line"
+  ]
+ },
+ {
+  "k": 34,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Sur une balustrade de jardin, un grand volatile au cou bleu métallique, aigrette sur la tête, déploie en roue sa longue traîne ocellée",
+   "Panneau ornemental"
+  ],
+  "negatif": [
+   "Sur la même balustrade, un ara rouge et bleu",
+   "Autre volatile d'agrément"
+  ],
+  "indetermine": [
+   "Une longue plume aux reflets verts dans un vase",
+   "Aucun volatile ; provenance de la plume incertaine"
+  ]
+ },
+ {
+  "k": 35,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "An upholstered chair with padded arm-rests and a high back stands by the fireplace",
+   "Next to it a long cushioned bench for two",
+   "Interior view"
+  ],
+  "negatif": [
+   "A plain stool without back or arm-rests"
+  ],
+  "indetermine": [
+   "A piece of furniture under a dust sheet",
+   "Its shape suggests something to rest on, but its form is hidden"
+  ]
+ },
+ {
+  "k": 36,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Créature imaginaire de bestiaire : silhouette de gibier à plume à longue queue barrée et collerette rousse, mais avec trois têtes et une queue de serpent",
+   "Elle crache des flammes"
+  ],
+  "negatif": [
+   "Le même gibier à plume, naturel, posé dans une nature morte de chasse",
+   "Aucun trait merveilleux"
+  ],
+  "indetermine": [
+   "Un volatile à longue queue brodé sur une soie chinoise",
+   "Animal réel stylisé ou être légendaire, rien ne permet de trancher"
+  ]
+ },
+ {
+  "k": 37,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A climbing bine with papery green cones, the kind brewers use to bitter beer, twines up a pole",
+   "But its cones open into small singing human faces",
+   "Marginal drawing in a book of marvels"
+  ],
+  "negatif": [
+   "The same brewer's bine drawn accurately in a botanical treatise",
+   "Real, not marvellous"
+  ],
+  "indetermine": [
+   "A climbing vine with cone-like flowers in an ornamental border",
+   "Species unclear, and whether it is meant as marvellous is not said"
+  ]
+ },
+ {
+  "k": 38,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Une grande cuve de marbre à couvercle, sculptée de reliefs et posée hors du sol, contient la dépouille d'un dignitaire romain",
+   "Nécropole antique"
+  ],
+  "negatif": [
+   "Une simple dalle gravée au sol d'une église, sans cuve",
+   "Autre forme de tombe"
+  ],
+  "indetermine": [
+   "Une caisse de pierre rectangulaire dans un jardin, sans couvercle, remplie de fleurs",
+   "Usage funéraire non établi : ce peut être un abreuvoir"
+  ]
+ },
+ {
+  "k": 39,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "In a village square a ballad seller holding a broadsheet sings to a gathered crowd; a woman joins in the chorus",
+   "No instruments",
+   "Daylight, market stalls around"
+  ],
+  "negatif": [
+   "The same ballad singer performing inside a tavern",
+   "Indoors"
+  ],
+  "indetermine": [
+   "People gathered in a square with open mouths, seen from afar",
+   "Whether they sing, shout or cheer is unclear"
+  ]
+ },
+ {
+  "k": 40,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Une bannière tricolore nationale hissée sur un mât devant l'hôtel de ville",
+   "La foule la salue ; elle représente la nation"
+  ],
+  "negatif": [
+   "Les armoiries du royaume sculptées au fronton d'un palais",
+   "Autre emblème de la nation"
+  ],
+  "indetermine": [
+   "Une étoffe rayée suspendue à une fenêtre",
+   "Ce peut être une bannière nationale, du linge qui sèche ou un décor de fête"
+  ]
+ },
+ {
+  "k": 41,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A hybrid being: human head and torso, but below the waist the long scaly coils of a serpent",
+   "It rears up from a cave mouth"
+  ],
+  "negatif": [
+   "A being with a human torso and the hind body of a horse (centaur)",
+   "The animal part is a mammal"
+  ],
+  "indetermine": [
+   "A figure whose lower body is hidden by foliage; only some scales on one arm can be seen",
+   "Its nature is unclear"
+  ]
+ },
+ {
+  "k": 42,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Portrait d'un homme interné à la Salpêtrière, regard fixe, absorbé par une seule idée qui le hante (le jeu, le vol)",
+   "Série de Géricault d'après les aliénés du docteur Georget"
+  ],
+  "negatif": [
+   "Un aliéné en pleine fureur, enchaîné, qui se débat",
+   "Folie furieuse, non idée fixe"
+  ],
+  "indetermine": [
+   "Portrait d'un homme au regard absent",
+   "Rien n'indique s'il souffre d'un trouble, s'il est fatigué ou s'il songe"
+  ]
+ },
+ {
+  "k": 43,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Anatomical plate of the skeleton of a foot seen from above; the small bones of each digit, three per digit and two for the big one, are numbered"
+  ],
+  "negatif": [
+   "The same plate for the digits of the hand"
+  ],
+  "indetermine": [
+   "A few small bones scattered on a table in a vanitas",
+   "Origin (hand, foot or animal) cannot be identified"
+  ]
+ },
+ {
+  "k": 44,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Planche coloriée d'un journal pour dames de 1830 : deux élégantes posent pour montrer les toilettes nouvelles de la saison",
+   "Légende indiquant les tissus et la couturière"
+  ],
+  "negatif": [
+   "Portrait à l'huile d'une dame identifiée en robe élégante",
+   "Portrait d'une personne, non planche de présentation"
+  ],
+  "indetermine": [
+   "Gravure d'une dame élégante debout, sans légende",
+   "Illustration de roman ou planche de présentation, on ne sait"
+  ]
+ },
+ {
+  "k": 45,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A young lady at her dressing table; her face appears a second time in the oval glass before her",
+   "She adjusts an earring while watching her double"
+  ],
+  "negatif": [
+   "A man shaving before the glass sees his own lathered face"
+  ],
+  "indetermine": [
+   "A lady sits at a dressing table; the glass is turned away from us",
+   "We do not know what she sees or whether she gazes into it"
+  ]
+ },
+ {
+  "k": 46,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Un homme assis, coudes sur la table, rapproche ses paumes sans les joindre : seules les extrémités des dix phalanges s'appuient l'une contre l'autre, en clocher",
+   "Attitude de réflexion"
+  ],
+  "negatif": [
+   "Les paumes entièrement jointes à plat, en prière"
+  ],
+  "indetermine": [
+   "Un homme les bras devant lui, les extrémités dans l'ombre",
+   "La position exacte n'est pas visible"
+  ]
+ },
+ {
+  "k": 47,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Anatomical plate of the skeleton of the lower limb: femur, patella, tibia and fibula, drawn from the front and from the side"
+  ],
+  "negatif": [
+   "Anatomical plate of the skeleton of the upper limb"
+  ],
+  "indetermine": [
+   "A long bone held by a figure in a vanitas",
+   "Which bone is not clear"
+  ]
+ },
+ {
+  "k": 48,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Une actrice, travestie pour un rôle d'homme, colle au-dessus de sa lèvre et à son menton des poils postiches",
+   "Loge de théâtre, miroir, pot de colle"
+  ],
+  "negatif": [
+   "Un acteur fait de même dans la loge voisine"
+  ],
+  "indetermine": [
+   "Une personne au menton poilu, de sexe incertain, en costume",
+   "On ne sait si la pilosité est naturelle ou collée"
+  ]
+ },
+ {
+  "k": 49,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A lady in an outfit of the 1770s: the overskirt is drawn up at the back into three billowing puffs by hidden cords, revealing a shorter petticoat",
+   "Tight bodice, short sleeves",
+   "Coloured plate"
+  ],
+  "negatif": [
+   "A lady in a loose white muslin outfit gathered at the neckline and tied with a broad silk sash (the style worn by Marie-Antoinette in 1783)"
+  ],
+  "indetermine": [
+   "A lady of the 1770s seen from the front; the back of her skirt is not visible",
+   "The type of outfit cannot be identified"
+  ]
+ },
+ {
+  "k": 50,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Une athlète en maillot soulève des haltères au-dessus de sa tête dans un gymnase",
+   "Ses bras et son dos sont très développés",
+   "Photographie de 1900"
+  ],
+  "negatif": [
+   "Un homme soulève les mêmes haltères dans le même gymnase"
+  ],
+  "indetermine": [
+   "Une jeune dame tient un objet lourd",
+   "Rien n'indique s'il s'agit d'un entraînement ou d'une tâche ménagère"
+  ]
+ },
+ {
+  "k": 51,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A boy whose leg was weakened by polio walks with a metal splint strapped from thigh to boot, held by leather straps",
+   "Hospital photograph"
+  ],
+  "negatif": [
+   "The same boy walking with crutches only, nothing fitted to the leg"
+  ],
+  "indetermine": [
+   "A boy with a stiff gait in long trousers",
+   "Whether he wears an orthopaedic support cannot be seen"
+  ]
+ },
+ {
+  "k": 52,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Sur une plage, une baigneuse s'éloigne ; derrière elle, la marque de ses pas nus reste imprimée dans le sable humide",
+   "Le motif central est cette suite de creux"
+  ],
+  "negatif": [
+   "La même suite de creux laissée par un homme qui s'éloigne"
+  ],
+  "indetermine": [
+   "Une suite de marques dans le sable, personne en vue",
+   "Qui les a laissées reste inconnu"
+  ]
+ },
+ {
+  "k": 53,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Countess Margaret of Henneberg lies in bed after delivering, according to the legend, 365 tiny infants at once",
+   "They are being christened in two basins",
+   "Engraved broadsheet"
+  ],
+  "negatif": [
+   "A mother with twins in a cradle",
+   "A modest, ordinary multiple delivery, not legendary"
+  ],
+  "indetermine": [
+   "A woman in bed surrounded by many small children",
+   "It is not said whether they are all hers or came at once"
+  ]
+ },
+ {
+  "k": 54,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Un enfant secoué de petits spasmes sonores du diaphragme qui ne cessent pas",
+   "Sa mère lui fait boire de l'eau la tête penchée",
+   "Scène de genre"
+  ],
+  "negatif": [
+   "L'enfant rend son repas dans une bassine"
+  ],
+  "indetermine": [
+   "Un enfant porte la main à la poitrine, bouche ouverte",
+   "On ne sait s'il tousse, rit ou a des spasmes"
+  ]
+ },
+ {
+  "k": 55,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A girl at a dance wears a little spray of orchids pinned at her bodice; her partner has just fixed it there",
+   "Another girl wears hers tied at the wrist"
+  ],
+  "negatif": [
+   "A bride holds a large bunch of flowers in her hands",
+   "Carried, not worn"
+  ],
+  "indetermine": [
+   "A woman's dress with a flower-shaped decoration at the shoulder",
+   "Real flowers or embroidery, it is unclear"
+  ]
+ },
+ {
+  "k": 56,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Portrait d'une dame vers 1783, vêtue d'une toilette de mousseline blanche fluide, froncée à l'encolure et serrée par une large ceinture de soie",
+   "Chapeau de paille",
+   "Style lancé par Marie-Antoinette dans le portrait de Vigée Le Brun"
+  ],
+  "negatif": [
+   "Dame en toilette dont la jupe de dessus est retroussée en trois bouffants à l'arrière (polonaise)"
+  ],
+  "indetermine": [
+   "Dame en blanc vue en buste",
+   "Type de toilette non identifiable"
+  ]
+ },
+ {
+  "k": 57,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "A young woman wrinkles her nose and grimaces after sipping an acrid herbal tonic",
+   "One plate in a series personifying the five senses"
+  ],
+  "negatif": [
+   "The same young woman licks honey from a spoon with delight",
+   "Another flavour"
+  ],
+  "indetermine": [
+   "A young woman holds a spoon near her lips, face neutral",
+   "The flavour is unknown"
+  ]
+ },
+ {
+  "k": 58,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Étude dessinée des doigts du pied d'une jeune danseuse, en gros plan, l'un chevauchant l'autre",
+   "Le modèle est une femme"
+  ],
+  "negatif": [
+   "La même étude, d'après un modèle masculin"
+  ],
+  "indetermine": [
+   "Gros plan d'un pied dont l'appartenance (homme, femme, enfant) n'est pas dite"
+  ]
+ },
+ {
+  "k": 59,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A medical plate shows a woman's reproductive tract in section; tiny tadpole-shaped seminal cells swim up toward the egg",
+   "The woman is the subject of the plate"
+  ],
+  "negatif": [
+   "The same seminal cells shown in a plate of the male body alone"
+  ],
+  "indetermine": [
+   "A microscope drawing of tadpole-like specks without context",
+   "What they are and in whose body is not said"
+  ]
+ },
+ {
+  "k": 60,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Étude anatomique d'une femme très maigre, torse nu, dont les arcs osseux de la cage thoracique saillent sous la peau"
+  ],
+  "negatif": [
+   "La même étude d'après un homme"
+  ],
+  "indetermine": [
+   "Torse décharné vu de dos, sexe caché par un drapé",
+   "Os peu visibles"
+  ]
+ },
+ {
+  "k": 61,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A cholera ward: patients with sunken eyes and bluish skin lie on cots; nurses burn tar to keep the infection from spreading",
+   "The illness is named in the caption"
+  ],
+  "negatif": [
+   "Patients suffering from gout taking the waters at a spa",
+   "Not passed from person to person"
+  ],
+  "indetermine": [
+   "Sick people lying in hospital beds",
+   "The illness is not named; nothing suggests whether it passes from one to another"
+  ]
+ },
+ {
+  "k": 62,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Un garçon privé de l'ouïe et de la parole communique par signes des mains avec son maître, l'abbé de l'Épée",
+   "Tableau d'institution"
+  ],
+  "negatif": [
+   "Un vieil homme tend un cornet acoustique vers son oreille : il entend mal, mais parle"
+  ],
+  "indetermine": [
+   "Deux personnes se font des gestes de la main",
+   "Rien ne dit qu'elles n'entendent pas"
+  ]
+ },
+ {
+  "k": 63,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Anatomical plate: the pouch-shaped organ where food is digested, between the gullet and the small bowel, shown opened to reveal its folds"
+  ],
+  "negatif": [
+   "Anatomical plate of the liver alone"
+  ],
+  "indetermine": [
+   "Plate of an abdomen with unlabelled organs",
+   "Which organ is the subject is unclear"
+  ]
+ },
+ {
+  "k": 64,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Étude dessinée d'une paume ouverte avec ses cinq doigts, vue de face et de dos, par Dürer"
+  ],
+  "negatif": [
+   "Étude dessinée d'un pied"
+  ],
+  "indetermine": [
+   "Un bras dont l'extrémité est cachée par une manche"
+  ]
+ },
+ {
+  "k": 65,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Charles Frederick Worth in his Paris salon adjusts on a mannequin a gown he has invented while a client watches",
+   "Sketches of new styles pinned to the wall"
+  ],
+  "negatif": [
+   "A tailor cuts a suit for a customer following a standard pattern",
+   "He makes clothes, he does not invent styles"
+  ],
+  "indetermine": [
+   "A man with pins in his mouth beside a dressmaker's dummy",
+   "Whether he creates styles or merely alters garments is not said"
+  ]
+ },
+ {
+  "k": 66,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Claire d'Assise, agenouillée devant François, se fait couper sa longue chevelure en signe d'entrée en religion",
+   "Le sommet du crâne est dégagé, rasé en couronne"
+  ],
+  "negatif": [
+   "Un moine dont le crâne est rasé en couronne"
+  ],
+  "indetermine": [
+   "Une religieuse dont la tête est entièrement couverte d'un voile",
+   "On ignore la coupe de ses cheveux"
+  ]
+ },
+ {
+  "k": 67,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A hybrid being: a woman's body with the head and webbed feet of a frog, squatting in a marsh",
+   "Drawing in the manner of Bosch"
+  ],
+  "negatif": [
+   "A hybrid male figure with a frog's head"
+  ],
+  "indetermine": [
+   "A woman with bulging eyes crouched in reeds",
+   "Whether she has any frog-like features is not clear"
+  ]
+ },
+ {
+  "k": 68,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Une femme saignée par un chirurgien : le liquide rouge des veines jaillit de son bras dans une cuvette"
+  ],
+  "negatif": [
+   "Un homme saigné de la même manière"
+  ],
+  "indetermine": [
+   "Une femme dont la robe est tachée de rouge sombre",
+   "Vin, peinture ou blessure, on ne sait"
+  ]
+ },
+ {
+  "k": 69,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A dancer wears a very short, open-fronted embroidered jacket ending above the waist, over a white blouse",
+   "Spanish style"
+  ],
+  "negatif": [
+   "A woman wears a long overcoat reaching below the knees (redingote)"
+  ],
+  "indetermine": [
+   "A woman with a shawl over her shoulders; the garment beneath is not visible"
+  ]
+ },
+ {
+  "k": 70,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Une centauresse : torse de femme, à partir de la taille corps de cheval à quatre jambes",
+   "Elle allaite un petit"
+  ],
+  "negatif": [
+   "Un centaure masculin, même composition"
+  ],
+  "indetermine": [
+   "Une femme dont les jambes sont cachées par les hautes herbes ; on devine une croupe derrière elle, peut-être celle d'un cheval distinct"
+  ]
+ },
+ {
+  "k": 71,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Judas, purse in hand, stands at the head of a long line of later betrayers who follow in his footsteps",
+   "He is presented as the first of their kind, the one who began it all",
+   "An allegorical print, not a moment from the Gospel narrative"
+  ],
+  "negatif": [
+   "Judas receives the thirty pieces of silver from the priests",
+   "An episode of the Gospel account itself"
+  ],
+  "indetermine": [
+   "A man with a purse leads a group in a moralizing print",
+   "His name is not given, nor what he started"
+  ]
+ },
+ {
+  "k": 72,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Achatius, en armure de soldat romain, est agenouillé seul, les yeux levés, ravi hors de lui-même",
+   "Il tient une couronne de ronces",
+   "Lumière céleste"
+  ],
+  "negatif": [
+   "Achatius et ses dix mille compagnons mis en croix sur le mont Ararat",
+   "Supplice, non recueillement"
+  ],
+  "indetermine": [
+   "Un homme en armure agenouillé dans un paysage",
+   "Ni nom, ni attribut ; on ne sait s'il prie ou se repose"
+  ]
+ },
+ {
+  "k": 73,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Pantaleon, a young man in a doctor's robe, holds a jar of ointment while healers kneel before him and dedicate their art to him",
+   "Altarpiece of a surgeons' guild"
+  ],
+  "negatif": [
+   "Pantaleon with his hands nailed above his head to an olive tree",
+   "Torment, not protection of healers"
+  ],
+  "indetermine": [
+   "A young man with a jar of ointment among other men",
+   "No name, no halo; whether he is honoured or simply working is not clear"
+  ]
+ },
+ {
+  "k": 74,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Mauritius, chevalier noir en armure, tenant un étendard, voit apparaître le Christ dans une nuée qui lui adresse la parole",
+   "Il s'agenouille, ébloui"
+  ],
+  "negatif": [
+   "Mauritius et ses hommes décimés sur ordre de l'empereur Maximien",
+   "Supplice collectif"
+  ],
+  "indetermine": [
+   "Un chevalier noir regarde vers le ciel",
+   "Rien n'apparaît dans le ciel ; on ne sait ce qu'il voit"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Mauritius qui apparaît en songe à un pèlerin endormi ; le pèlerin a la révélation"
+   ],
+   "autre_relation": [
+    "Mauritius reçoit des mains d'un évêque la bénédiction avant le départ de sa troupe"
+   ],
+   "modalite": [
+    "Le texte dit que Mauritius « aurait eu » une apparition ; l'image ne montre qu'une lueur"
+   ],
+   "negation": [
+    "La légende précise que Mauritius n'eut aucune apparition : il prie dans l'obscurité"
+   ],
+   "copresence": [
+    "Mauritius et un Christ en gloire sont peints sur deux panneaux voisins d'un retable, sans rapport entre eux"
+   ],
+   "hors_image": [
+    "Le donateur du retable, chevalier de l'ordre de Mauritius, dit avoir eu une révélation ; le panneau montre seulement ses armoiries"
+   ]
+  }
+ },
+ {
+  "k": 75,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Monica and her son Augustine sit together at a window of a house in the port near Rome, overlooking a garden",
+   "They speak of eternal life, shortly before her death",
+   "Painting by Ary Scheffer"
+  ],
+  "negatif": [
+   "Monica weeps and prays on the shore as Augustine sails from Carthage",
+   "Another moment of their story"
+  ],
+  "indetermine": [
+   "An older woman in black and a young man talk at a window",
+   "Their names are not given"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Augustine, now old, is the one who speaks and gazes up, while Monica listens with lowered eyes"
+   ],
+   "autre_relation": [
+    "Monica is buried by Augustine and his companions at the port near Rome"
+   ],
+   "modalite": [
+    "The caption suggests the scene might be their conversation at the window, but it could be any meeting of mother and son"
+   ],
+   "negation": [
+    "The text states that the painting does not show their last conversation: Monica is alone at the window"
+   ],
+   "copresence": [
+    "Monica and Augustine stand in two separate niches of a church façade, each with their own attributes"
+   ],
+   "hors_image": [
+    "The painter visited the ruins at the Tiber's mouth and wrote about Monica's death there; the canvas is a view of the empty shore"
+   ]
+  }
+ },
+ {
+  "k": 76,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Ignatius, prélat d'Antioche en vêtements épiscopaux, reçoit d'un pape la reconnaissance officielle de la communauté qu'il a fondée et de ses statuts écrits",
+   "Il s'agenouille, le parchemin scellé lui est remis"
+  ],
+  "negatif": [
+   "Ignatius livré aux lions dans le cirque de Rome",
+   "Supplice"
+  ],
+  "indetermine": [
+   "Un prélat tend un document à un autre",
+   "Aucun nom ; le contenu du document est inconnu"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Ignatius qui, assis, remet le parchemin scellé à un fondateur agenouillé devant lui"
+   ],
+   "autre_relation": [
+    "Ignatius et le pape discutent d'une question de doctrine, sans aucun document"
+   ],
+   "modalite": [
+    "Le texte suppose que le document « pourrait être » la confirmation des statuts ; rien ne le garantit"
+   ],
+   "negation": [
+    "La légende précise que la demande d'Ignatius fut rejetée : le pape refuse le parchemin"
+   ],
+   "copresence": [
+    "Ignatius et un pape figurent côte à côte dans une galerie de portraits, sans échange"
+   ],
+   "hors_image": [
+    "La confrérie qui commanda l'œuvre fit approuver ses statuts en 1620 ; le tableau ne montre qu'un portrait d'Ignatius"
+   ]
+  }
+ },
+ {
+  "k": 77,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "The Roman widow Sophia walks with her young girls Pistis, Elpis and Agape and gives alms to the poor at a city gate",
+   "An ordinary act of piety; no wonder occurs"
+  ],
+  "negatif": [
+   "The three girls are put to death one after the other before their mother",
+   "Their martyrdom"
+  ],
+  "indetermine": [
+   "A widow and three girls walk in a street",
+   "No names, no halos; nothing says who they are"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The three girls distribute bread to the poor, while their mother receives it from them in turn"
+   ],
+   "autre_relation": [
+    "Sophia teaches her three girls to read the Scriptures at home"
+   ],
+   "modalite": [
+    "The caption says this group \"may be\" Sophia and her girls on their way to Rome"
+   ],
+   "negation": [
+    "The text specifies that Sophia did not give alms here: she passes the beggars without stopping"
+   ],
+   "copresence": [
+    "Sophia and the three girls appear in a row of standing figures on a reliquary, each isolated"
+   ],
+   "hors_image": [
+    "The donor of the panel, a widow with three girls, named them after Sophia's daughters; the panel shows only a coat of arms"
+   ]
+  }
+ },
+ {
+  "k": 78,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Ève figure seule, nue, tenant une pomme, dans une série de portraits de femmes illustres peints sur des panneaux",
+   "Elle n'est pas montrée dans le récit de la Genèse, mais comme personnage isolé"
+  ],
+  "negatif": [
+   "Ève tend le fruit à Adam au paradis",
+   "Épisode du récit biblique"
+  ],
+  "indetermine": [
+   "Une femme nue tenant une pomme dans un jardin",
+   "Aucun nom ; ce peut être Vénus avec la pomme de Pâris"
+  ]
+ },
+ {
+  "k": 79,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Enoch, an aged man, carves letters and star diagrams on two pillars, one of stone and one of brick, so that knowledge survives the flood",
+   "A tale from apocryphal tradition, not from Genesis"
+  ],
+  "negatif": [
+   "Enoch is taken up to heaven alive (Genesis 5:24)",
+   "The scriptural account"
+  ],
+  "indetermine": [
+   "An old man carves signs on a pillar",
+   "No name; the source of the story is unknown"
+  ]
+ },
+ {
+  "k": 80,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Après la mort d'Abdias, des moines exhument ses ossements à Samarie et les portent en procession dans une châsse dorée",
+   "Les malades se pressent sur leur passage"
+  ],
+  "negatif": [
+   "Abdias cache cent hommes de Dieu dans une caverne et les nourrit",
+   "Épisode de son vivant (par confusion avec l'intendant d'Achab)"
+  ],
+  "indetermine": [
+   "Des moines portent une châsse en procession",
+   "Le défunt n'est pas nommé"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Ce sont des malades qui portent la châsse et les moines qui suivent"
+   ],
+   "autre_relation": [
+    "Les moines prient devant le tombeau scellé d'Abdias, sans l'ouvrir"
+   ],
+   "modalite": [
+    "Le texte dit que les ossements transportés « seraient » ceux d'Abdias, sans certitude"
+   ],
+   "negation": [
+    "La légende précise que les restes d'Abdias ne furent jamais retrouvés : les moines creusent en vain"
+   ],
+   "copresence": [
+    "Des moines et une châsse fermée dans une église, les moines chantant l'office sans s'en occuper"
+   ],
+   "hors_image": [
+    "L'abbaye qui commanda la peinture prétendait posséder un ossement d'Abdias ; l'image montre son cloître vide"
+   ]
+  }
+ },
+ {
+  "k": 81,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Matthew, holding a book, gives a written rule and a veil to Iphigenia and a community of maidens who vow chastity in Ethiopia",
+   "They become a religious house under his guidance"
+  ],
+  "negatif": [
+   "Matthew called by Christ from his tax booth",
+   "Another moment of his life"
+  ],
+  "indetermine": [
+   "A bearded man with a book hands veils to kneeling women",
+   "He is not named"
+  ]
+ },
+ {
+  "k": 82,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Gereon, en armure, assis sur un rocher, explique les Écritures aux hommes d'armes de sa cohorte rassemblés autour de lui, un livre ouvert sur les genoux",
+   "Bord du Rhin"
+  ],
+  "negatif": [
+   "Gereon décapité, son corps jeté dans un puits à Cologne",
+   "Supplice"
+  ],
+  "indetermine": [
+   "Un homme en armure tient un livre ouvert ; personne autour",
+   "On ne sait s'il lit, prie ou instruit"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est un de ses hommes qui explique les Écritures à Gereon, assis et attentif"
+   ],
+   "autre_relation": [
+    "Gereon partage son pain avec ses hommes, sans livre"
+   ],
+   "modalite": [
+    "Le texte suppose que Gereon « instruisait peut-être » ses hommes, sans le montrer"
+   ],
+   "negation": [
+    "La légende précise que Gereon ne savait pas lire : il garde le livre fermé"
+   ],
+   "copresence": [
+    "Gereon et ses hommes sont assis au même endroit, endormis"
+   ],
+   "hors_image": [
+    "Le chanoine de Cologne qui commanda l'œuvre enseignait la doctrine aux soldats de la ville ; l'image n'est qu'un portrait de Gereon en pied"
+   ]
+  }
+ },
+ {
+  "k": 83,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "The young Cunera, daughter of a king in Britain, as a child at her father's court, learns to read the psalter with her nurse",
+   "Before she sets out in Ursula's company"
+  ],
+  "negatif": [
+   "Cunera strangled with a scarf by the jealous queen of Rhenen",
+   "Her death"
+  ],
+  "indetermine": [
+   "A girl reads a book with an older woman in a palace",
+   "She is not named"
+  ]
+ },
+ {
+  "k": 84,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Brynhild, la walkyrie, endormie en armure au sommet d'un rocher entouré d'un cercle de flammes ; Siegfried s'approche",
+   "Illustration de la Tétralogie de Wagner"
+  ],
+  "negatif": [
+   "Kriemhild, autre héroïne du Nibelungenlied, pleure sur le corps de Siegfried"
+  ],
+  "indetermine": [
+   "Une guerrière casquée endormie dans un paysage",
+   "Elle n'est pas nommée"
+  ]
+ },
+ {
+  "k": 85,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "The elderly Joachim, bearded, seated by a lectern, explains a passage from a scroll of scripture to his little daughter standing at his knee",
+   "Anne spins in the background"
+  ],
+  "negatif": [
+   "Joachim meets Anne at the Golden Gate of Jerusalem",
+   "Another episode"
+  ],
+  "indetermine": [
+   "An old bearded man with an open scroll, no other figure",
+   "He is not named"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The little daughter holds the scroll and explains the passage to her father, who listens"
+   ],
+   "autre_relation": [
+    "Joachim carries his little daughter on his shoulders through the fields"
+   ],
+   "modalite": [
+    "The text suggests Joachim \"may be\" instructing the girl, but they only sit together"
+   ],
+   "negation": [
+    "The caption states that Joachim does not explain anything here: he sleeps with the scroll closed"
+   ],
+   "copresence": [
+    "Joachim, the girl and a scroll are in the same room; she plays with a dove, he looks out of the window"
+   ],
+   "hors_image": [
+    "The painter's own father taught him to read from the Bible, as his diary says; the panel itself shows a lamb in a field"
+   ]
+  }
+ },
+ {
+  "k": 86,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Jean de Damas, en habit de religieux oriental coiffé d'un turban, figure aux côtés de Grégoire de Nazianze et d'Athanase sur une icône réunissant plusieurs Pères",
+   "Tous debout, de face"
+  ],
+  "negatif": [
+   "Jean de Damas seul ; la Vierge recoud miraculeusement sa main tranchée",
+   "Épisode individuel"
+  ],
+  "indetermine": [
+   "Rangée de prélats orientaux auréolés, sans inscriptions",
+   "Individus non identifiés"
+  ]
+ },
+ {
+  "k": 87,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Cosmas and Damian, the two healers born at the same birth, kneel side by side in silent prayer, eyes raised, rapt; a ray of light falls on them",
+   "Their instruments laid aside"
+  ],
+  "negatif": [
+   "Cosmas and Damian graft a black man's leg onto a white patient",
+   "Miraculous healing"
+  ],
+  "indetermine": [
+   "Two similar men in red robes kneel",
+   "They are not named and may be donors"
+  ]
+ },
+ {
+  "k": 88,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Le jeune Hugo d'Avalon dépose ses vêtements de noble et sa bourse pour revêtir la bure blanche dans un monastère des Alpes",
+   "Cellule nue, pain et eau ; il dort sur une planche"
+  ],
+  "negatif": [
+   "Hugo, devenu prélat, suivi d'un oiseau blanc apprivoisé",
+   "Attribut, non dépouillement"
+  ],
+  "indetermine": [
+   "Un moine en blanc dans une cellule nue",
+   "Nom absent ; rien ne dit qu'il vient de quitter ses richesses"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Un pauvre donne son manteau à Hugo, qui le reçoit"
+   ],
+   "autre_relation": [
+    "Hugo, en habit noble, administre ses domaines et reçoit ses fermiers"
+   ],
+   "modalite": [
+    "Le texte suggère que Hugo « songe peut-être » à quitter le monde ; il tient encore sa bourse"
+   ],
+   "negation": [
+    "La légende précise que Hugo refusa de se défaire de ses biens ce jour-là"
+   ],
+   "copresence": [
+    "Hugo et un coffre de richesses figurent dans la même salle, Hugo lisant, le coffre fermé"
+   ],
+   "hors_image": [
+    "Le peintre, après sa ruine, se retira dans un monastère, dit sa biographie ; le tableau représente une vue des Alpes"
+   ]
+  }
+ },
+ {
+  "k": 89,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Stephen, in a dalmatic, gazes up as the heavens open and he sees Christ standing at God's right hand",
+   "Before his accusers in Jerusalem, who cover their ears"
+  ],
+  "negatif": [
+   "Stephen pelted to death with rocks outside the city walls",
+   "His death"
+  ],
+  "indetermine": [
+   "A young cleric in a dalmatic looks upward; nothing appears in the sky",
+   "He is not named"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Stephen appears from heaven to a kneeling pilgrim, who is the one who sees"
+   ],
+   "autre_relation": [
+    "Stephen distributes bread to widows in Jerusalem"
+   ],
+   "modalite": [
+    "The text says Stephen \"may have\" seen the heavens open; the image shows only clouds"
+   ],
+   "negation": [
+    "The caption states that Stephen saw nothing: he speaks to the council with lowered eyes"
+   ],
+   "copresence": [
+    "Stephen and a figure of Christ in glory are on two separate panels of a polyptych, unconnected"
+   ],
+   "hors_image": [
+    "The donor of the painting, a deacon, recorded in his will a vision of Stephen; the panel shows only his coat of arms"
+   ]
+  }
+ },
+ {
+  "k": 90,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Shadrach, Meshach et Abednego, compagnons de Daniel, en tunique et bonnet phrygien, les bras levés en orants dans une peinture de catacombe",
+   "Ils implorent Dieu, isolés de tout récit"
+  ],
+  "negatif": [
+   "Les mêmes jetés dans la fournaise par les gardes de Nabuchodonosor",
+   "Épisode du récit biblique"
+  ],
+  "indetermine": [
+   "Trois jeunes gens en bonnet phrygien debout côte à côte",
+   "Ce peuvent être les Mages ; aucun geste"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Un ange, bras levés, implore pour eux, tandis que les trois compagnons écoutent immobiles"
+   ],
+   "autre_relation": [
+    "Les trois compagnons refusent de manger les mets du roi et se nourrissent de légumes"
+   ],
+   "modalite": [
+    "Le texte dit que les trois orants « pourraient être » Shadrach, Meshach et Abednego"
+   ],
+   "negation": [
+    "La légende précise qu'ils n'implorent pas : ils dansent dans les flammes en chantant"
+   ],
+   "copresence": [
+    "Les trois compagnons debout côte à côte sans geste, à côté d'un orant isolé"
+   ],
+   "hors_image": [
+    "Les fossoyeurs qui décorèrent la catacombe invoquaient les trois compagnons, selon une inscription ; la peinture voisine montre un paon"
+   ]
+  }
+ },
+ {
+  "k": 91,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Quentin, a young Roman in a cloak, holding two iron spikes, stands among other holy figures (Denis, Crispin) on a multi-panel altarpiece",
+   "All frontal, haloed"
+  ],
+  "negatif": [
+   "Quentin alone, iron spikes being driven into his shoulders",
+   "His torment"
+  ],
+  "indetermine": [
+   "A row of haloed young men, one of them holding something pointed",
+   "No names"
+  ]
+ },
+ {
+  "k": 92,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Les jumeaux Gervais et Protais, encore enfants, reçoivent l'instruction chrétienne de leurs parents Vital et Valérie, à Milan",
+   "Avant d'avoir vendu leurs biens"
+  ],
+  "negatif": [
+   "Leurs corps retrouvés par Ambroise de Milan sous le pavement d'une basilique",
+   "Événement posthume"
+  ],
+  "indetermine": [
+   "Deux garçons avec un couple dans une maison romaine",
+   "Aucun nom"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Ce sont les deux garçons qui expliquent la doctrine à leurs parents, attentifs"
+   ],
+   "autre_relation": [
+    "Les deux garçons jouent dans la cour pendant que leurs parents travaillent"
+   ],
+   "modalite": [
+    "Le texte dit que les deux enfants « pourraient être » Gervais et Protais"
+   ],
+   "negation": [
+    "La légende précise qu'ils ne reçurent aucune instruction de leurs parents, séparés d'eux"
+   ],
+   "copresence": [
+    "Les deux garçons et leurs parents figurent dans des médaillons séparés d'un vitrail"
+   ],
+   "hors_image": [
+    "Les deux fils du donateur, jumeaux, furent baptisés sous les noms de Gervais et Protais ; le vitrail montre leurs armoiries"
+   ]
+  }
+ },
+ {
+  "k": 93,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "In India, while Thomas kneels before a cross, men sent by king Mazdai run him through with pikes",
+   "He collapses"
+  ],
+  "negatif": [
+   "Thomas puts his finger into the wound of the risen Christ",
+   "His doubt"
+  ],
+  "indetermine": [
+   "A bearded man lies on the ground surrounded by armed men",
+   "Nothing tells whether he is hurt or asleep; he is not named"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Thomas, armed, runs a pike through one of the king's men"
+   ],
+   "autre_relation": [
+    "Thomas preaches to the king's men, who listen"
+   ],
+   "modalite": [
+    "The text says Thomas \"may have been\" pierced, according to one tradition; the image shows men standing near him"
+   ],
+   "negation": [
+    "The caption states that Thomas was not killed here: the pikes stop short of him"
+   ],
+   "copresence": [
+    "Thomas and the armed men stand in the same courtyard without touching"
+   ],
+   "hors_image": [
+    "The painter, travelling in Madras, visited the hill where Thomas is said to have died; the canvas shows the hill"
+   ]
+  }
+ },
+ {
+  "k": 94,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Donar (Þórr), marteau à la ceinture, enlace tendrement Sif aux cheveux d'or dans leur demeure céleste",
+   "Elle pose la tête sur son épaule"
+  ],
+  "negatif": [
+   "Donar combat le serpent de Midgard",
+   "Exploit guerrier"
+  ],
+  "indetermine": [
+   "Un homme barbu avec un marteau et une femme blonde, côte à côte, sans geste",
+   "Aucun nom"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Sif qui enlace Donar, lequel reste immobile"
+   ],
+   "autre_relation": [
+    "Donar et Sif se disputent après qu'on lui a coupé ses cheveux d'or"
+   ],
+   "modalite": [
+    "Le texte dit que la femme « pourrait être » l'amante de Donar"
+   ],
+   "negation": [
+    "La légende précise qu'il n'y eut aucun amour entre eux : elle le repousse"
+   ],
+   "copresence": [
+    "Donar et Sif représentés dans deux médaillons voisins, sans geste"
+   ],
+   "hors_image": [
+    "Le peintre, épris d'une chanteuse qui jouait Sif, la raconte dans ses lettres ; le tableau montre un orage"
+   ]
+  }
+ },
+ {
+  "k": 95,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Justa and Rufina, two young earthenware sellers of Seville, are pressed by the prefect, who offers them gold and freedom if they burn incense to a pagan goddess",
+   "They turn away"
+  ],
+  "negatif": [
+   "Justa and Rufina smash the effigy of the goddess carried in procession",
+   "An act of defiance, not an enticement"
+  ],
+  "indetermine": [
+   "Two young women stand before a seated official",
+   "Nothing tells what he asks them"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Justa and Rufina offer the prefect gold if he will abandon his gods"
+   ],
+   "autre_relation": [
+    "Justa and Rufina sell their jars to the prefect's servants"
+   ],
+   "modalite": [
+    "The text says the prefect \"may have tried\" to win them over; the image shows only a conversation"
+   ],
+   "negation": [
+    "The caption states that no offer was made: the prefect sentences them at once"
+   ],
+   "copresence": [
+    "Justa, Rufina and the prefect are in the same square, each going about their own business"
+   ],
+   "hors_image": [
+    "The painter's daughters were named Justa and Rufina, says the archive; the canvas is a still life of pottery"
+   ]
+  }
+ },
+ {
+  "k": 96,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Antoine l'ermite, vieillard barbu au bâton en forme de tau, ouvre largement sa cape sous laquelle s'abritent des hommes et des femmes agenouillés",
+   "Au loin, des malades couverts de bubons ; les flèches de l'épidémie se brisent sur la cape"
+  ],
+  "negatif": [
+   "Antoine assailli au désert par des démons",
+   "Tourment, non abri accordé"
+  ],
+  "indetermine": [
+   "Un vieil ermite et des gens agenouillés à ses pieds ; sa cape reste fermée",
+   "On ne sait s'il les abrite ni contre quoi"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Des fidèles étendent un drap au-dessus d'Antoine pour le protéger de la pluie"
+   ],
+   "autre_relation": [
+    "Antoine bénit le cochon qui l'accompagne, les fidèles absents"
+   ],
+   "modalite": [
+    "Le texte dit qu'Antoine « protégerait » peut-être la ville ; il est seul devant les remparts"
+   ],
+   "negation": [
+    "La légende précise qu'Antoine n'abrite personne : il chasse les fidèles"
+   ],
+   "copresence": [
+    "Antoine et des fidèles figurent sur le même panneau, sans geste ni lien"
+   ],
+   "hors_image": [
+    "La confrérie de l'hôpital invoquait Antoine pendant l'épidémie de 1630, dit l'archive ; le panneau montre l'hôpital"
+   ]
+  }
+ },
+ {
+  "k": 97,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Sixtus, kneeling in the Lateran, receives the laying-on of hands from assembled bishops as he is made bishop of Rome",
+   "Then vested with the pallium"
+  ],
+  "negatif": [
+   "Sixtus led to his execution with his attendants Felicissimus and Agapitus, Lawrence weeping",
+   "His death"
+  ],
+  "indetermine": [
+   "A kneeling cleric with bishops around him",
+   "He is not named; the act is not specified"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Sixtus, enthroned, lays hands on a kneeling young cleric"
+   ],
+   "autre_relation": [
+    "Sixtus and the bishops discuss a letter at a table"
+   ],
+   "modalite": [
+    "The text says the ceremony \"may be\" Sixtus' consecration; no act is visible"
+   ],
+   "negation": [
+    "The caption states that Sixtus' consecration did not take place that day"
+   ],
+   "copresence": [
+    "Sixtus and the bishops stand in a row of portraits in the Lateran, unconnected"
+   ],
+   "hors_image": [
+    "The painter's patron was consecrated bishop in 1622, says the archive; the canvas is his portrait"
+   ]
+  }
+ },
+ {
+  "k": 98,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Kümmernis, jeune femme dont le menton porte une pilosité miraculeuse, remet une règle de vie écrite à un groupe de religieuses qui la reconnaissent pour mère et première supérieure de leur maison"
+  ],
+  "negatif": [
+   "Kümmernis crucifiée ; à ses pieds un violoneux reçoit d'elle une chaussure d'or",
+   "Supplice et miracle"
+  ],
+  "indetermine": [
+   "Une religieuse entourée d'autres religieuses",
+   "Pas de pilosité visible ; nom absent"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Les religieuses remettent leur règle à Kümmernis qui s'y soumet"
+   ],
+   "autre_relation": [
+    "Kümmernis soigne une religieuse malade dans le dortoir"
+   ],
+   "modalite": [
+    "Le texte dit que Kümmernis « aurait fondé » la maison, sans certitude ; aucune remise de document"
+   ],
+   "negation": [
+    "La légende précise que Kümmernis n'a jamais fondé de communauté"
+   ],
+   "copresence": [
+    "Kümmernis et des religieuses dans la même chapelle, chacune en prière isolée"
+   ],
+   "hors_image": [
+    "Une abbesse du XVe siècle prétendait que Kümmernis avait fondé son couvent ; le panneau montre la façade du couvent"
+   ]
+  }
+ },
+ {
+  "k": 99,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Amun-Ra, with the tall double-plumed crown, enthroned, receives from the pharaoh rows of bound foreign captives; he holds out the curved sword of victory",
+   "Temple relief at Karnak"
+  ],
+  "negatif": [
+   "Amun-Ra, taking the form of the king, unites with the queen to beget a pharaoh",
+   "Divine union reliefs at Deir el-Bahari"
+  ],
+  "indetermine": [
+   "A tall-crowned figure seated in a relief, a man offering him something",
+   "No captives; the figure's identity is uncertain"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The pharaoh, enthroned, receives Amun-Ra kneeling before him"
+   ],
+   "autre_relation": [
+    "Amun-Ra suckles the young pharaoh in the form of a goddess"
+   ],
+   "modalite": [
+    "The text suggests the procession \"may be\" a celebration of Amun-Ra's victory"
+   ],
+   "negation": [
+    "The caption states that no victory is shown here: the captives are being freed"
+   ],
+   "copresence": [
+    "Amun-Ra and the pharaoh stand in two separate registers of a wall"
+   ],
+   "hors_image": [
+    "The excavator of Karnak describes a festival for Amun-Ra in his diary; the plate shows a column"
+   ]
+  }
+ },
+ {
+  "k": 100,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Blasius, adolescent d'Arménie, apprend auprès d'un médecin la préparation des remèdes, avant d'être appelé à l'épiscopat",
+   "Il soigne déjà des malades",
+   "Panneau d'une prédelle consacrée à sa vie"
+  ],
+  "negatif": [
+   "Blasius, déjà prélat, écorché avec des râteaux de fer",
+   "Supplice"
+  ],
+  "indetermine": [
+   "Un adolescent penché sur un malade",
+   "Nom absent ; ce peut être Côme ou Pantaléon"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est un adolescent malade, Blasius, qui est soigné par le médecin"
+   ],
+   "autre_relation": [
+    "Le jeune Blasius garde les bêtes de son père dans la montagne"
+   ],
+   "modalite": [
+    "Le texte dit que l'adolescent « pourrait être » Blasius"
+   ],
+   "negation": [
+    "La légende précise que Blasius n'étudia jamais l'art de soigner"
+   ],
+   "copresence": [
+    "Blasius adolescent et un médecin dans la même rue, sans se parler"
+   ],
+   "hors_image": [
+    "Le peintre, fils de médecin, fit son apprentissage dans une officine, dit sa biographie ; le panneau montre une officine vide"
+   ]
+  }
+ },
+ {
+  "k": 101,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "An elderly couple sit at the head of a festive table, crowned with gilded wreaths, honoured by children and grandchildren for fifty years of married life",
+   "Toasts are raised; a cake bears the number 50",
+   "Family photograph"
+  ],
+  "negatif": [
+   "A young couple at their marriage feast on the very day they are joined"
+  ],
+  "indetermine": [
+   "An elderly couple at a family dinner with flowers on the table",
+   "The occasion is not said: a birthday, Christmas or a jubilee of their union"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The elderly couple are the ones who raise glasses to honour their son and his wife, married twenty-five years"
+   ],
+   "autre_relation": [
+    "The elderly couple quarrel at the head of the table while the family looks embarrassed"
+   ],
+   "modalite": [
+    "The caption says the dinner \"might be\" a jubilee of their union; nothing on the table confirms it"
+   ],
+   "negation": [
+    "The text states that the couple refused any feast for their fifty years: they dine alone, as on any day"
+   ],
+   "copresence": [
+    "The elderly couple and their family appear on the same page of an album, in separate snapshots"
+   ],
+   "hors_image": [
+    "The photographer's parents celebrated fifty years of marriage in 1952, as his memoirs recall; the print shows their empty house"
+   ]
+  }
+ },
+ {
+  "k": 102,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Étude de tête : un homme, la bouche entrouverte, articule des mots à l'adresse d'un interlocuteur hors champ",
+   "Mouvement des lèvres saisi en plein discours"
+  ],
+  "negatif": [
+   "Le même homme, bouche grande ouverte, bâille de fatigue"
+  ],
+  "indetermine": [
+   "Visage aux lèvres entrouvertes, aucun interlocuteur",
+   "On ne sait s'il respire, chante ou s'adresse à quelqu'un"
+  ]
+ },
+ {
+  "k": 103,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "In a prison yard, the corpse of a man just put to death by order of the court is laid on a plank",
+   "Three officials and a priest look on; no crowd",
+   "The gates remain closed to the public"
+  ],
+  "negatif": [
+   "The corpse of a hanged man left on a gibbet in the market square before a large crowd",
+   "Display to the whole town"
+  ],
+  "indetermine": [
+   "A dead man lying on a plank, two men standing by",
+   "The cause of death, and whether it followed a sentence, are unknown"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The condemned man, still alive, is shown the corpse of his own executioner by a few guards"
+   ],
+   "autre_relation": [
+    "The few officials bury the corpse at night in the prison yard, without showing it"
+   ],
+   "modalite": [
+    "The text says the man on the plank \"may have been\" put to death by the court; it may be a natural death"
+   ],
+   "negation": [
+    "The caption states that the corpse was shown to no one: the officials covered it at once"
+   ],
+   "copresence": [
+    "The corpse and the officials are in the same yard; the officials turn their backs and talk among themselves"
+   ],
+   "hors_image": [
+    "The painter, as a young clerk, was required to witness an execution in 1867, he writes; the canvas shows the prison wall"
+   ]
+  }
+ },
+ {
+  "k": 104,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Des garçons, pour s'amuser, attachent une casserole à la queue d'un chien et lui jettent des pierres",
+   "Un autre crève les yeux d'un oiseau avec une aiguille",
+   "Gravure de Hogarth"
+  ],
+  "negatif": [
+   "Des garçons jouent avec un chien en lui lançant un bâton qu'il rapporte joyeusement"
+  ],
+  "indetermine": [
+   "Un groupe de garçons court derrière un chien",
+   "On ne sait s'ils le chassent, jouent avec lui ou le poursuivent pour le rattraper"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Le chien, lâché, poursuit les garçons et mord l'un d'eux au mollet"
+   ],
+   "autre_relation": [
+    "Les garçons nourrissent le chien avec les restes de leur goûter"
+   ],
+   "modalite": [
+    "Le texte dit que les garçons « allaient peut-être » maltraiter le chien ; ils tiennent une ficelle"
+   ],
+   "negation": [
+    "La légende précise qu'aucun garçon ne fit de mal à la bête : ils la regardent dormir"
+   ],
+   "copresence": [
+    "Garçons et chien dans la même ruelle, chacun de son côté"
+   ],
+   "hors_image": [
+    "Hogarth raconte avoir vu, enfant, des garçons martyriser un chat ; la planche montre une rue vide"
+   ]
+  }
+ },
+ {
+  "k": 105,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Above London Bridge gate, the severed skull and face of a decapitated traitor are impaled on a tall spike",
+   "Crows circle; passers-by look up"
+  ],
+  "negatif": [
+   "A decapitated man's cranium presented on a platter to Herod (Salome)",
+   "On a dish, not on a spike"
+  ],
+  "indetermine": [
+   "A spike above a city gate with something round on top, too far away to see"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The traitor, alive, sets the severed skull of the executioner on the spike himself"
+   ],
+   "autre_relation": [
+    "The family of the traitor takes the severed skull down at night to bury it"
+   ],
+   "modalite": [
+    "The text says the round object on the spike \"may be\" a traitor's severed skull"
+   ],
+   "negation": [
+    "The caption states that no severed skull was ever set over this gate: the spike is empty"
+   ],
+   "copresence": [
+    "A decapitated corpse and a spike lie in the same yard, the spike unused"
+   ],
+   "hors_image": [
+    "The artist saw such spikes on London Bridge as a boy, says his journal; the drawing shows the bridge from afar"
+   ]
+  }
+ },
+ {
+  "k": 106,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Le président d'une assemblée, debout, frappe la table de son maillet pour annoncer la fin des débats",
+   "Les membres rassemblent leurs papiers et se dirigent vers la sortie"
+  ],
+  "negatif": [
+   "Le même président ouvre les débats ; les membres prennent place"
+  ],
+  "indetermine": [
+   "Des hommes debout autour d'une table couverte de papiers",
+   "On ne sait si l'assemblée commence, s'interrompt ou se termine"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Ce sont les membres qui frappent la table et congédient le président, lequel reste assis"
+   ],
+   "autre_relation": [
+    "Le président et les membres votent à main levée en plein débat"
+   ],
+   "modalite": [
+    "Le texte dit que le président « s'apprête peut-être » à conclure ; il tient le maillet levé"
+   ],
+   "negation": [
+    "La légende précise que le président refusa de conclure : les débats continuent tard"
+   ],
+   "copresence": [
+    "Le président et les membres sont dans la même salle, chacun lisant ses papiers"
+   ],
+   "hors_image": [
+    "Le peintre, secrétaire d'un cercle d'artistes, raconte dans ses lettres la dernière assemblée ; la toile montre la salle vide"
+   ]
+  }
+ },
+ {
+  "k": 107,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A standing figure folds both forearms against the breast, palms flat on the opposite shoulders",
+   "Gesture of humility, as in Virgins of the Annunciation"
+  ],
+  "negatif": [
+   "Only one palm laid flat on the breast, the other limb hanging down"
+  ],
+  "indetermine": [
+   "A figure wrapped in a cloak whose upper limbs are hidden",
+   "Their position cannot be seen"
+  ]
+ },
+ {
+  "k": 108,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Les restes d'un temple antique écroulé : colonnes brisées, voûte effondrée, lierre poussant entre les pierres",
+   "Des bergers s'abritent dessous",
+   "Toile de Hubert Robert"
+  ],
+  "negatif": [
+   "Le même temple intact, reconstitué dans un relevé d'archéologue"
+  ],
+  "indetermine": [
+   "Un amas de pierres taillées dans un champ",
+   "Vestiges d'édifice ou carrière, on ne sait"
+  ]
+ },
+ {
+  "k": 109,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Masons on wooden scaffolding raise the brick walls of a house above street level",
+   "A treadwheel crane hoists stone blocks; carpenters fit the roof beams"
+  ],
+  "negatif": [
+   "Labourers dig the foundation pit and cellar below ground",
+   "Groundworks, nothing yet rising"
+  ],
+  "indetermine": [
+   "A heap of bricks and timber on a plot, no workers"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The house owner lays the bricks himself while the masons stand by, idle"
+   ],
+   "autre_relation": [
+    "The masons demolish an old wall on the same plot"
+   ],
+   "modalite": [
+    "The caption says the scaffolding \"may be\" for raising walls or for repairs"
+   ],
+   "negation": [
+    "The text states that the walls were never raised: work stopped at the scaffolding"
+   ],
+   "copresence": [
+    "Masons, scaffolding and bricks on the same plot; the masons eat their lunch"
+   ],
+   "hors_image": [
+    "The painter's brother was a mason in Paris, as his letters say; the canvas shows the finished house"
+   ]
+  }
+ },
+ {
+  "k": 110,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Une femme entièrement dévêtue, debout, dans une pose d'atelier, dissimule son pubis d'une main et sa poitrine de l'autre (Vénus pudique)",
+   "Proportions idéales, étude académique"
+  ],
+  "negatif": [
+   "Un homme dans la même pose académique"
+  ],
+  "indetermine": [
+   "Torse de femme dévêtue coupé à la taille ; le bas du corps hors du cadre"
+  ]
+ },
+ {
+  "k": 111,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "On a shop counter, a nest of brass cup-shaped pieces of standard mass sits beside a balance; the grocer drops one into the pan to measure out sugar"
+  ],
+  "negatif": [
+   "The balance itself, with its beam and two empty pans, without any counterpieces"
+  ],
+  "indetermine": [
+   "Small brass cylinders on a table without a balance",
+   "They might be chess pawns, stoppers or something else"
+  ]
+ },
+ {
+  "k": 112,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Deux gentilshommes, dans une salle couverte, se renvoient par-dessus un filet une petite sphère de cuir qu'ils frappent avec un tamis cordé",
+   "Partie de paume au XVIIe siècle"
+  ],
+  "negatif": [
+   "Une partie de croquet : une boule poussée au maillet sur le gazon"
+  ],
+  "indetermine": [
+   "Un tamis cordé posé contre un mur ; personne ne joue"
+  ]
+ },
+ {
+  "k": 113,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A married woman receives a young lover in her bedroom while her husband is away; the husband's portrait hangs on the wall",
+   "A maid keeps watch at the door"
+  ],
+  "negatif": [
+   "A husband and wife embrace tenderly in the same bedroom; no third person"
+  ],
+  "indetermine": [
+   "A woman and a man alone in a room",
+   "Nothing tells whether they are married to each other"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The married man receives a young mistress while his wife is away"
+   ],
+   "autre_relation": [
+    "The wife and the young man play cards in the drawing room under the maid's eyes"
+   ],
+   "modalite": [
+    "The caption says the young man \"may be\" the wife's lover, or her cousin"
+   ],
+   "negation": [
+    "The text states that nothing passed between them: he came only to deliver a letter"
+   ],
+   "copresence": [
+    "The wife and the young man are in the same room; she embroiders, he reads, without a glance"
+   ],
+   "hors_image": [
+    "The painter's own affair with a married woman is told in his letters; the canvas shows her house"
+   ]
+  }
+ },
+ {
+  "k": 114,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Une femme assise au sol, pelotonnée, genoux serrés contre la poitrine, bras noués autour des jambes, tête enfouie",
+   "Sculpture de Rodin"
+  ],
+  "negatif": [
+   "Un homme dans la même posture"
+  ],
+  "indetermine": [
+   "Une femme vue de dos, enveloppée d'une cape ; position du corps indistincte"
+  ]
+ },
+ {
+  "k": 115,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A man rests seated on a billowing bank of vapour high in the sky, feet dangling; another figure is upright on a puff of mist beside him",
+   "Baroque ceiling"
+  ],
+  "negatif": [
+   "A winged figure flying through a clear sky with no support"
+  ],
+  "indetermine": [
+   "A figure high in a picture, lower body hidden by haze",
+   "Whether supported by vapour or merely behind it is unclear"
+  ]
+ },
+ {
+  "k": 116,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Un jeune garçon nu, assis sur un rocher, une jambe croisée sur l'autre, se penche pour extraire une écharde de sa plante",
+   "Bronze antique du Capitole"
+  ],
+  "negatif": [
+   "Un garçon assis se lave les jambes dans une bassine",
+   "Autre soin"
+  ],
+  "indetermine": [
+   "Garçon assis, jambe repliée, tête penchée ; ses mains ne sont pas visibles",
+   "On ne sait ce qu'il fait"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Une fillette retire l'écharde de la plante du garçon, lequel se laisse faire"
+   ],
+   "autre_relation": [
+    "Le garçon assis frappe le rocher avec sa plante, furieux"
+   ],
+   "modalite": [
+    "Le texte suppose que le garçon « cherche peut-être » une écharde ; rien n'est visible"
+   ],
+   "negation": [
+    "La légende précise qu'il n'y a aucune écharde : il regarde simplement sa plante"
+   ],
+   "copresence": [
+    "Le garçon et un buisson épineux sont dans le même paysage, sans contact"
+   ],
+   "hors_image": [
+    "Le sculpteur raconte s'être blessé à la plante, enfant ; l'œuvre est un buste"
+   ]
+  }
+ },
+ {
+  "k": 117,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "A girl holds an open book and recites its text aloud to her blind grandfather, who listens with eyes closed",
+   "Lamplit interior"
+  ],
+  "negatif": [
+   "The grandfather turns the pages and takes in the text silently on his own"
+  ],
+  "indetermine": [
+   "A girl with an open book and an old man in the same room",
+   "Whether she speaks or he listens is unclear"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The blind grandfather recites a text from memory to the girl, who listens"
+   ],
+   "autre_relation": [
+    "The girl and her grandfather play draughts by the lamp"
+   ],
+   "modalite": [
+    "The caption says the girl \"may be\" voicing the text to him; her lips are closed"
+   ],
+   "negation": [
+    "The text states that she did not voice a word: she looks at the pictures in silence"
+   ],
+   "copresence": [
+    "Girl and grandfather sit at the same table; she sews, he dozes"
+   ],
+   "hors_image": [
+    "The painter recalls voicing books to his blind mother as a child; the canvas shows an empty chair"
+   ]
+  }
+ },
+ {
+  "k": 118,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Un paysan, perplexe devant un panneau indicateur, frotte ses cheveux du bout des ongles, chapeau à la main"
+  ],
+  "negatif": [
+   "Le même paysan se frappe le front de la paume"
+  ],
+  "indetermine": [
+   "Une main portée près des cheveux",
+   "On ne sait s'il ajuste son chapeau"
+  ]
+ },
+ {
+  "k": 119,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "A young woman in a short skirt swings her leg and strikes a football with her foot, sending it into the air",
+   "Women's match, 1920s"
+  ],
+  "negatif": [
+   "A young man strikes the same ball on the same pitch"
+  ],
+  "indetermine": [
+   "A woman with one leg raised; the ball is out of frame",
+   "She might be dancing"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The ball, kicked by another player, strikes the young woman's leg"
+   ],
+   "autre_relation": [
+    "The young woman carries the ball under her arm and leaves the pitch"
+   ],
+   "modalite": [
+    "The caption says she \"may be\" about to strike the ball; her foot is still on the ground"
+   ],
+   "negation": [
+    "The text states that she never touched the ball: it rolls past her"
+   ],
+   "copresence": [
+    "The young woman and the ball are on the same pitch, far apart"
+   ],
+   "hors_image": [
+    "The photographer's sister played football in 1921, says her memoir; the print shows the empty stadium"
+   ]
+  }
+ },
+ {
+  "k": 120,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Des hommes en armes, alignés, fusillent en masse des villageois désarmés, femmes et enfants compris, devant un mur",
+   "Corps entassés",
+   "Au cours d'un conflit (Picasso, Corée)"
+  ],
+  "negatif": [
+   "Une bataille rangée entre deux armées qui s'affrontent à armes égales"
+  ],
+  "indetermine": [
+   "Des corps étendus dans un champ",
+   "Victimes, combattants ou dormeurs, on ne sait"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Les villageois armés abattent les hommes en uniforme alignés devant le mur"
+   ],
+   "autre_relation": [
+    "Les hommes en armes distribuent de la nourriture aux villageois"
+   ],
+   "modalite": [
+    "Le texte dit que les villageois « ont peut-être » été tués par les troupes ; l'image ne montre que le mur"
+   ],
+   "negation": [
+    "La légende précise qu'aucun villageois ne fut tué : les fusils sont baissés"
+   ],
+   "copresence": [
+    "Hommes en armes et villageois sur la même place, sans contact"
+   ],
+   "hors_image": [
+    "Picasso apprit par la presse les tueries de Sinchon en 1951 ; la toile montre une nature morte"
+   ]
+  }
+ },
+ {
+  "k": 121,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "In a workshop a man clamps an iron part in a vice and smooths it with a rasp",
+   "Beside him another shaves a board with a long woodworking smoother; curls of wood cover the floor",
+   "A grinding wheel throws sparks"
+  ],
+  "negatif": [
+   "A man cuts the same iron bar in two with a hacksaw",
+   "Dividing by sawing"
+  ],
+  "indetermine": [
+   "A workman bends over a bench with a tool; neither the tool nor its action is visible"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The apprentice smooths the part while the master holds it in the vice"
+   ],
+   "autre_relation": [
+    "The workman sells the finished part to a customer"
+   ],
+   "modalite": [
+    "The caption says the workman \"may be\" smoothing the part; his tool is out of view"
+   ],
+   "negation": [
+    "The text states that he does not smooth anything: he only measures the part"
+   ],
+   "copresence": [
+    "Workman, rasp and iron part on the same bench; he rests"
+   ],
+   "hors_image": [
+    "The painter's father worked as a metal smoother in Saint-Étienne, says his biography; the picture shows the factory"
+   ]
+  }
+ },
+ {
+  "k": 122,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Après la fin du conflit, une ville prospère : paysans moissonnant, marchands, jeunes filles dansant, épées refondues en socs de charrue",
+   "Allégorie de Lorenzetti"
+  ],
+  "negatif": [
+   "Les ravages du conflit : champs brûlés, villages pillés"
+  ],
+  "indetermine": [
+   "Une campagne tranquille avec des moissonneurs",
+   "Rien n'indique un lien avec la fin d'un conflit"
+  ]
+ },
+ {
+  "k": 123,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A boy who has fallen through the ice of a pond is hauled out alive by skaters, coughing up water and shivering",
+   "He will recover",
+   "Genre painting"
+  ],
+  "negatif": [
+   "The boy is carried out lifeless and mourned on the bank"
+  ],
+  "indetermine": [
+   "People on a frozen pond gather around a hole in the ice; no one is visible in the water"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The boy, on the bank, hauls a skater out of the icy water"
+   ],
+   "autre_relation": [
+    "The boy and the skaters play on the ice before anyone falls in"
+   ],
+   "modalite": [
+    "The caption says a boy \"may have\" fallen through; only the hole is seen"
+   ],
+   "negation": [
+    "The text states that nobody fell in: the hole was cut for fishing"
+   ],
+   "copresence": [
+    "The boy and the skaters are on the same pond, near a hole, without any rescue"
+   ],
+   "hors_image": [
+    "The painter nearly lost his son in a frozen canal in 1870, he writes; the canvas shows the canal in summer"
+   ]
+  }
+ },
+ {
+  "k": 124,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Élie, encore vivant, est emporté vers les hauteurs célestes sur un char de feu tiré par des chevaux flamboyants",
+   "Élisée, resté au sol, saisit le vêtement qu'il laisse tomber"
+  ],
+  "negatif": [
+   "Un vieillard mort dont l'âme, petite figure nue, est emportée par des anges"
+  ],
+  "indetermine": [
+   "Un homme suspendu dans les airs",
+   "On ne sait s'il s'élève, tombe ou est déjà mort"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Élisée qui est emporté sur le char, Élie restant au sol"
+   ],
+   "autre_relation": [
+    "Élie et Élisée marchent ensemble le long du Jourdain"
+   ],
+   "modalite": [
+    "Le texte dit qu'Élie « fut peut-être » emporté ; l'image ne montre qu'un tourbillon"
+   ],
+   "negation": [
+    "La légende précise qu'Élie ne fut pas enlevé : il meurt dans son lit"
+   ],
+   "copresence": [
+    "Élie, Élisée et un char sont dans le même paysage, sans mouvement"
+   ],
+   "hors_image": [
+    "Le peintre, devant un orage sur la mer, écrit avoir pensé à Élie ; la toile montre l'orage"
+   ]
+  }
+ },
+ {
+  "k": 125,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Factory workers have walked off the job and gather at the closed gates with placards demanding higher wages; the machines stand idle inside",
+   "Police watch"
+  ],
+  "negatif": [
+   "A street march of citizens with banners demanding the vote",
+   "A protest march, not a stoppage of work"
+  ],
+  "indetermine": [
+   "A crowd of men in work clothes at a factory gate",
+   "Nothing says whether they wait for their shift or refuse to work"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The factory owner and his foremen lock themselves out and refuse to open, while the workers wait to start"
+   ],
+   "autre_relation": [
+    "The workers and the owner negotiate around a table in the office"
+   ],
+   "modalite": [
+    "The caption says the workers \"may be\" refusing to work; the machines are not visible"
+   ],
+   "negation": [
+    "The text states that there was no stoppage: the workers are on their lunch break"
+   ],
+   "copresence": [
+    "The workers and the owner stand on either side of the gate, without speaking"
+   ],
+   "hors_image": [
+    "The painter's father was dismissed after a stoppage at Decazeville in 1886, he writes; the canvas shows the town"
+   ]
+  }
+ },
+ {
+  "k": 126,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Une jeune fille des universités, en manteau usé, va de ville en ville sur les routes, mendiant son pain et son gîte en chantant",
+   "Des livres dans sa besace"
+  ],
+  "negatif": [
+   "Le même personnage, mais masculin : un jeune homme des universités errant de ville en ville"
+  ],
+  "indetermine": [
+   "Une jeune fille sur une route avec une besace",
+   "Rien n'indique qu'elle fréquente une université"
+  ]
+ },
+ {
+  "k": 127,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A family from Dakar boards a steamer bound for Marseille with bundles and suitcases",
+   "A later photograph shows their French-born children at school in Marseille"
+  ],
+  "negatif": [
+   "A Senegalese family in their own village, not leaving"
+  ],
+  "indetermine": [
+   "A Black family on a dock with luggage",
+   "Where they come from and where they go is unknown"
+  ]
+ },
+ {
+  "k": 128,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Dans une usine, un ouvrier presse la pâte d'argile dans une forme creuse en plâtre, puis en retire une tuile identique à toutes les autres",
+   "Fabrication en série"
+  ],
+  "negatif": [
+   "Un potier tourne un vase à la main sur son tour"
+  ],
+  "indetermine": [
+   "Un ouvrier devant une pile de tuiles",
+   "La façon dont elles ont été faites n'est pas montrée"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est la machine qui presse l'argile tandis que l'ouvrier attend, bras croisés"
+   ],
+   "autre_relation": [
+    "L'ouvrier charge les tuiles sur une charrette pour la livraison"
+   ],
+   "modalite": [
+    "Le texte suggère que l'ouvrier « emploie peut-être » une forme creuse ; ses mains sont cachées"
+   ],
+   "negation": [
+    "La légende précise qu'aucune forme n'est employée : les tuiles sont taillées à la main"
+   ],
+   "copresence": [
+    "Ouvrier, forme en plâtre et argile dans le même atelier ; il mange"
+   ],
+   "hors_image": [
+    "Le peintre travailla jeune dans une tuilerie, dit sa biographie ; la toile montre un paysage"
+   ]
+  }
+ },
+ {
+  "k": 129,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "A man rests on a stool, back straight, hands on his knees",
+   "Academic study"
+  ],
+  "negatif": [
+   "The same man upright on his feet"
+  ],
+  "indetermine": [
+   "A man whose lower body is hidden by a table",
+   "Whether he rests on a stool or is on his feet is unclear"
+  ]
+ },
+ {
+  "k": 130,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Dans un sous-bois, une meute poursuit à la fois un cerf, des sangliers et des renards : plusieurs espèces de gibier à poil",
+   "Tapisserie de chasse"
+  ],
+  "negatif": [
+   "Une chasse au cerf seul"
+  ],
+  "indetermine": [
+   "Des bêtes à poil courent dans un bois",
+   "On ne voit ni chasseurs ni chiens"
+  ]
+ },
+ {
+  "k": 131,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Mules carry mountain guns for a column of troops; carrier pigeons are released from a trench; a dog brings a message",
+   "Military context"
+  ],
+  "negatif": [
+   "Horses ploughing a farm field"
+  ],
+  "indetermine": [
+   "Horses tethered near tents",
+   "Whether the camp is military is not said"
+  ]
+ },
+ {
+  "k": 132,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Des paysans labourent un champ avec une charrue tirée par des bœufs ; d'autres sèment le grain à la volée",
+   "Calendrier des travaux"
+  ],
+  "negatif": [
+   "L'élevage : un berger garde ses moutons"
+  ],
+  "indetermine": [
+   "Un champ brun et vide sous le ciel",
+   "Aucune activité"
+  ]
+ },
+ {
+  "k": 133,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A coffee-house: a servant pours black coffee and tea into porcelain cups; a pot of chocolate warms on the stove",
+   "Patrons look alert and lively"
+  ],
+  "negatif": [
+   "A tavern where beer and wine are poured"
+  ],
+  "indetermine": [
+   "Porcelain cups on a tray, empty",
+   "Contents unknown"
+  ]
+ },
+ {
+  "k": 134,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Un homme marche à pas longs et rapides, la jambe arrière très tendue, le buste en avant",
+   "Sculpture de Rodin"
+  ],
+  "negatif": [
+   "Un homme se promène à petits pas lents"
+  ],
+  "indetermine": [
+   "Un homme debout, une jambe devant l'autre",
+   "On ne sait s'il marche ou s'est arrêté"
+  ]
+ },
+ {
+  "k": 135,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Close-up of a carved oak chest: an iron keyhole plate with its bolt mechanism exposed, the key turning in it"
+  ],
+  "negatif": [
+   "The hinges of the same chest"
+  ],
+  "indetermine": [
+   "A chest seen from a distance with a dark mark on its front"
+  ]
+ },
+ {
+  "k": 136,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Des paysans armés de haches forcent la porte d'une geôle et en font sortir un captif enchaîné",
+   "Le geôlier est maîtrisé",
+   "Justice populaire, sans tribunal"
+  ],
+  "negatif": [
+   "Le captif est libéré officiellement par un juge qui lit un acte de grâce"
+  ],
+  "indetermine": [
+   "Une porte de geôle ouverte, un homme sur le seuil",
+   "On ne sait s'il sort ou entre, ni qui a ouvert"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Le captif force la porte et enferme les paysans à sa place"
+   ],
+   "autre_relation": [
+    "Les paysans apportent du pain au captif à travers les barreaux"
+   ],
+   "modalite": [
+    "Le texte dit que les paysans « voulaient peut-être » forcer la porte ; elle reste fermée"
+   ],
+   "negation": [
+    "La légende précise que le captif ne fut pas libéré : la porte résiste"
+   ],
+   "copresence": [
+    "Paysans et captif de part et d'autre de la porte fermée, sans échange"
+   ],
+   "hors_image": [
+    "Le grand-père du peintre fut tiré de prison par des villageois en 1848, dit une lettre ; la toile montre le village"
+   ]
+  }
+ },
+ {
+  "k": 137,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "On a stormy night, wreckers on a cliff swing a lantern to mislead a sailing vessel, which steers toward the rocks; they wait to plunder its cargo"
+  ],
+  "negatif": [
+   "A lighthouse keeper lights the true beacon to guide vessels safely"
+  ],
+  "indetermine": [
+   "Figures with a lantern on a cliff, a vessel in the distance",
+   "What they intend is unclear"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The crew of the vessel signal falsely to the men on the cliff, who stumble into the sea"
+   ],
+   "autre_relation": [
+    "The men on the cliff row out to rescue the crew"
+   ],
+   "modalite": [
+    "The caption says the wreckers \"may have\" swung a lantern; the vessel is already on the rocks"
+   ],
+   "negation": [
+    "The text states that nobody misled the vessel: it struck the rocks in the fog"
+   ],
+   "copresence": [
+    "The men on the cliff and the vessel are in the same bay; the men mend nets"
+   ],
+   "hors_image": [
+    "The painter grew up in a Cornish village that was said to live off wrecks; the canvas shows the village"
+   ]
+  }
+ },
+ {
+  "k": 138,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Dans un parc, des ifs et des buis coupés au cordeau en figures de paons, de spirales et de pyramides",
+   "Un jardinier aux cisailles"
+  ],
+  "negatif": [
+   "Une haie libre et non entretenue"
+  ],
+  "indetermine": [
+   "Silhouettes vertes en contre-jour",
+   "Naturelles ou façonnées, on ne sait"
+  ]
+ },
+ {
+  "k": 139,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "After death, the spirit of the departed, a little naked figure, is placed in the pan of a balance held by the archangel Michael; a demon pulls at the other pan",
+   "Before Christ enthroned"
+  ],
+  "negatif": [
+   "The spirit carried up to paradise by angels"
+  ],
+  "indetermine": [
+   "A small naked figure stands before an enthroned person",
+   "Who and why is unclear"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The little naked figure holds the balance and weighs the archangel"
+   ],
+   "autre_relation": [
+    "The archangel and the little figure walk together toward paradise"
+   ],
+   "modalite": [
+    "The caption says the scene \"may be\" a weighing; no balance is visible"
+   ],
+   "negation": [
+    "The text states that there is no trial: the figure is welcomed at once"
+   ],
+   "copresence": [
+    "The little figure and the archangel stand side by side in a frieze, unconnected"
+   ],
+   "hors_image": [
+    "The sculptor's will asks Michael to weigh his own deeds fairly; the tympanum shows a vine"
+   ]
+  }
+ },
+ {
+  "k": 140,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Planche anatomique : les huit petits osselets du poignet et les cinq os longs de la paume, numérotés"
+  ],
+  "negatif": [
+   "Les phalanges des doigts seules"
+  ],
+  "indetermine": [
+   "Os épars sur une table, non identifiés"
+  ]
+ },
+ {
+  "k": 141,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "In the wilderness Moses directs a metalworker who casts a bronze snake; it is then hoisted atop a tall staff",
+   "Israelites bitten by fiery snakes turn their eyes toward it"
+  ],
+  "negatif": [
+   "The Israelites are bitten by venomous snakes and collapse; no bronze image exists yet"
+  ],
+  "indetermine": [
+   "A metal snake coiled on a staff, Moses absent",
+   "It might be the staff of Asclepius"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The metalworker gives the orders and Moses, bare-armed, pours the molten bronze"
+   ],
+   "autre_relation": [
+    "Moses scolds the metalworker for a faulty cast and sends him away, with no snake raised"
+   ],
+   "modalite": [
+    "The caption says the metal figure on the staff \"may be\" the snake Moses had made; it may be a later copy"
+   ],
+   "negation": [
+    "The text states that no bronze snake was cast that day: Moses only prays in his tent"
+   ],
+   "copresence": [
+    "Moses and a metalworker stand in the same camp; a lump of bronze lies at their feet, untouched"
+   ],
+   "hors_image": [
+    "The engraver writes in his journal that he watched a bronze snake being cast for a church in Milan; the plate shows only the church façade"
+   ]
+  }
+ },
+ {
+  "k": 142,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Mélampous, sorti de prison, reçoit de Phylacos le troupeau de bovins qu'il convoitait, en échange de la santé rendue à Iphiclos",
+   "Iphiclos, rétabli, est présent"
+  ],
+  "negatif": [
+   "Mélampous surpris en train de voler les bovins et jeté en prison"
+  ],
+  "indetermine": [
+   "Un homme conduit un troupeau devant un roi",
+   "Aucun nom ; raison inconnue"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Phylacos qui, enchaîné, est libéré par Mélampous et reçoit de lui le troupeau"
+   ],
+   "autre_relation": [
+    "Mélampous et Phylacos dînent ensemble sans qu'il soit question du troupeau ni de la cure"
+   ],
+   "modalite": [
+    "Le texte dit que Mélampous « aurait » obtenu le troupeau à ce moment ; l'image ne montre qu'une conversation"
+   ],
+   "negation": [
+    "La légende précise que Phylacos refusa de céder le troupeau et garda Mélampous captif"
+   ],
+   "copresence": [
+    "Mélampous, Phylacos et le troupeau dans le même pâturage, chacun à l'écart"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir reçu un troupeau d'un fermier de Thessalie qu'il avait soigné ; la toile montre un pâturage vide"
+   ]
+  }
+ },
+ {
+  "k": 143,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "The great sea-beast spews Jonas out onto the beach; he lies naked and hairless after his ordeal",
+   "Early Christian sarcophagus relief"
+  ],
+  "negatif": [
+   "Jonas is thrown overboard from the ship toward the waiting jaws of the beast"
+  ],
+  "indetermine": [
+   "A naked man lying on a shore, a fish shape in the water",
+   "No relation between them is shown"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Jonas, standing on the beach, hauls the great sea-beast out of the water"
+   ],
+   "autre_relation": [
+    "Jonas rests under the gourd vine, the beast far off"
+   ],
+   "modalite": [
+    "The caption says the man on the shore \"may be\" Jonas just released by the beast"
+   ],
+   "negation": [
+    "The text states that the beast did not let him go: Jonas is still inside"
+   ],
+   "copresence": [
+    "Jonas and the beast appear in the same seascape, apart, without contact"
+   ],
+   "hors_image": [
+    "The sarcophagus inscription says its owner survived a shipwreck; the relief itself shows a shepherd"
+   ]
+  }
+ },
+ {
+  "k": 144,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Au paradis, Ève tend une pomme à Adam de la main droite tandis que, de la gauche, elle en reçoit une autre du reptile enroulé autour du tronc",
+   "Geste double, au même instant"
+  ],
+  "negatif": [
+   "Ève tend la pomme à Adam ; le reptile est absent ou passif"
+  ],
+  "indetermine": [
+   "Adam et Ève de part et d'autre d'un tronc, chacun une pomme en main",
+   "Aucun échange visible"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est Adam qui tend une pomme à Ève tout en en recevant une autre du reptile"
+   ],
+   "autre_relation": [
+    "Adam et Ève, côte à côte, donnent leur nom aux animaux"
+   ],
+   "modalite": [
+    "Le texte dit qu'Ève « semble » recevoir quelque chose du reptile ; sa main gauche est cachée"
+   ],
+   "negation": [
+    "La légende précise qu'Ève ne reçoit rien du reptile et ne tend rien à Adam"
+   ],
+   "copresence": [
+    "Adam, Ève et le reptile dans le même jardin, éloignés les uns des autres"
+   ],
+   "hors_image": [
+    "Le sculpteur raconte dans une lettre avoir vu sa femme cueillir des pommes ; le chapiteau montre des feuillages"
+   ]
+  }
+ },
+ {
+  "k": 145,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "After the defeat at Vercellae the wives of the Cimbri, gathered behind their ox-carts, strangle their children and then take their own lives",
+   "The legions of Marius approach"
+  ],
+  "negatif": [
+   "The Cimbri warriors battle the legions of Marius"
+  ],
+  "indetermine": [
+   "Women and children among carts after a battle",
+   "Nothing tells what they are doing"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The legionaries take their own lives in front of the wives of the Cimbri"
+   ],
+   "autre_relation": [
+    "The wives of the Cimbri bargain with Marius for their freedom"
+   ],
+   "modalite": [
+    "The caption says the women \"may have\" taken their own lives; the image shows them standing by the carts"
+   ],
+   "negation": [
+    "The text states that they surrendered without harming anyone"
+   ],
+   "copresence": [
+    "The women and the legions are on the same plain, far apart, without contact"
+   ],
+   "hors_image": [
+    "The painter writes that he walked over the plain of Vercellae in 1880; the canvas shows the plain at dusk"
+   ]
+  }
+ },
+ {
+  "k": 146,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Jean, depuis sa geôle, dépêche une paire de ses suiveurs auprès du Christ pour lui demander s'il est celui qui doit venir",
+   "Le Christ, entouré de malades guéris, leur répond"
+  ],
+  "negatif": [
+   "Le Christ baptisé par Jean dans le Jourdain"
+  ],
+  "indetermine": [
+   "Une paire d'hommes parlent au Christ",
+   "Qui les envoie n'est pas dit"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Le Christ dépêche ses propres suiveurs auprès de Jean dans sa geôle"
+   ],
+   "autre_relation": [
+    "Les suiveurs de Jean ensevelissent son corps après sa décapitation"
+   ],
+   "modalite": [
+    "Le texte dit que ces hommes « seraient » envoyés par Jean ; rien ne le montre"
+   ],
+   "negation": [
+    "La légende précise que Jean n'envoya personne vers le Christ"
+   ],
+   "copresence": [
+    "Jean dans sa geôle et le Christ prêchant, dans deux compartiments séparés"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir porté un message à un ami emprisonné ; la toile montre une forteresse"
+   ]
+  }
+ },
+ {
+  "k": 147,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "The Punic captors push Regulus into a wooden cask bristling inside with iron spikes and roll it down a slope",
+   "The Roman consul does not cry out"
+  ],
+  "negatif": [
+   "Regulus leaves Rome for Carthage to keep his oath, despite the pleas of his family"
+  ],
+  "indetermine": [
+   "A man near a large wooden cask with armed men",
+   "He is not named; the action is unclear"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Regulus shuts one of his Punic captors inside the spiked cask"
+   ],
+   "autre_relation": [
+    "Regulus negotiates with the Punic captors in the senate of Carthage"
+   ],
+   "modalite": [
+    "The caption says Regulus \"may have\" died this way, according to one tradition"
+   ],
+   "negation": [
+    "The text states that he was not put in the cask: he died of exhaustion in prison"
+   ],
+   "copresence": [
+    "Regulus and the cask are in the same courtyard, unconnected"
+   ],
+   "hors_image": [
+    "The painter writes that he saw a spiked cask in a museum of torture in Nuremberg; the canvas shows a Roman landscape"
+   ]
+  }
+ },
+ {
+  "k": 148,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Artémis, à genoux près du corps d'Orion piqué par le scorpion, supplie Asclépios de le rappeler à la vie",
+   "Le médecin tient son bâton au serpent"
+  ],
+  "negatif": [
+   "Orion piqué à mort par le scorpion, sans Artémis ni Asclépios"
+  ],
+  "indetermine": [
+   "Une chasseresse près d'un homme gisant, et un vieillard au bâton",
+   "Aucun échange"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Asclépios supplie Artémis de rendre la vie à Orion"
+   ],
+   "autre_relation": [
+    "Artémis et Orion chassent ensemble, Asclépios absent"
+   ],
+   "modalite": [
+    "Le texte dit qu'Artémis « aurait » supplié Asclépios ; elle se tient debout, muette"
+   ],
+   "negation": [
+    "La légende précise qu'Artémis ne demanda rien et laissa Orion mourir"
+   ],
+   "copresence": [
+    "Artémis, Asclépios et Orion sur la même frise, sans lien"
+   ],
+   "hors_image": [
+    "Le peintre, après la mort d'un ami, dit avoir prié Asclépios ; la toile montre un ciel étoilé"
+   ]
+  }
+ },
+ {
+  "k": 149,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "After taking the fortress of Zion, David enters the city and makes it his royal residence; Hiram's craftsmen build him a cedar palace"
+  ],
+  "negatif": [
+   "David anointed king at Hebron"
+  ],
+  "indetermine": [
+   "A king enters a city gate with his men",
+   "Neither name nor city is given"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The Jebusites drive David out of the fortress"
+   ],
+   "autre_relation": [
+    "David dances before the ark carried into the city"
+   ],
+   "modalite": [
+    "The caption says the king \"may be\" David making the city his residence"
+   ],
+   "negation": [
+    "The text states that David did not take up residence there: he leaves again the same day"
+   ],
+   "copresence": [
+    "David and the city appear in two separate panels, unconnected"
+   ],
+   "hors_image": [
+    "The painter writes that he moved to Jerusalem in 1860; the canvas shows a view of its walls"
+   ]
+  }
+ },
+ {
+  "k": 150,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "À Béthel, l'Éternel apparaît à Jacob, étend sur lui sa main protectrice et lui donne le nouveau nom d'Israël",
+   "Jacob agenouillé près d'une stèle"
+  ],
+  "negatif": [
+   "Jacob lutte contre l'ange au gué du Yabboq"
+  ],
+  "indetermine": [
+   "Un vieillard agenouillé, une lumière au-dessus de lui",
+   "Aucune parole, aucun nom"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Jacob étend la main sur une figure divine agenouillée"
+   ],
+   "autre_relation": [
+    "Jacob érige une stèle à Béthel et y verse de l'huile, seul"
+   ],
+   "modalite": [
+    "Le texte dit que Jacob « aurait » reçu là son nouveau nom"
+   ],
+   "negation": [
+    "La légende précise que l'Éternel ne lui parla pas et ne lui donna aucun nom"
+   ],
+   "copresence": [
+    "Jacob et une nuée lumineuse sur le même panneau, sans lien"
+   ],
+   "hors_image": [
+    "Le peintre raconte qu'un pasteur lui fit changer de prénom à son baptême ; la toile montre un paysage de collines"
+   ]
+  }
+ },
+ {
+  "k": 151,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Moses lifts his staff upward; from the heavens, balls of ice mixed with lightning pound the Egyptian fields, killing cattle and crops",
+   "Pharaoh watches from his palace"
+  ],
+  "negatif": [
+   "Moses stretches his staff and swarms of locusts cover Egypt",
+   "The next calamity"
+  ],
+  "indetermine": [
+   "A storm over fields, an old man with a staff",
+   "Nothing links them"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Pharaoh's magician lifts his staff and the ice storm strikes the Hebrews"
+   ],
+   "autre_relation": [
+    "Moses pleads with Pharaoh in his palace to let the people go"
+   ],
+   "modalite": [
+    "The caption says the storm \"may have been\" called down by Moses"
+   ],
+   "negation": [
+    "The text states that Moses did nothing: the storm came on its own"
+   ],
+   "copresence": [
+    "Moses and a storm in the same landscape; he walks away"
+   ],
+   "hors_image": [
+    "The painter writes that a hailstorm destroyed his vineyard in 1880; the canvas shows the vineyard"
+   ]
+  }
+ },
+ {
+  "k": 152,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Le Christ est étendu sur le gibet de bois posé à plat sur le sol du Golgotha ; des bourreaux enfoncent à coups de marteau des pointes dans ses paumes et ses pieds"
+  ],
+  "negatif": [
+   "Le gibet est redressé à l'aide de cordes, le Christ déjà fixé dessus"
+  ],
+  "indetermine": [
+   "Le Christ assis sur une pièce de bois, des hommes munis de marteaux autour de lui",
+   "Rien n'est encore fait"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Le Christ, debout, enfonce les pointes dans le bois, les bourreaux regardant"
+   ],
+   "autre_relation": [
+    "Les bourreaux tirent au sort les vêtements du Christ"
+   ],
+   "modalite": [
+    "Le texte dit que les bourreaux « vont peut-être » le fixer au bois"
+   ],
+   "negation": [
+    "La légende précise que le Christ n'est pas encore fixé : on le dépouille de ses vêtements"
+   ],
+   "copresence": [
+    "Le Christ et les bourreaux sur la colline, sans contact"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir vu des charpentiers clouer une poutre ; la toile montre un atelier"
+   ]
+  }
+ },
+ {
+  "k": 153,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Odysseus, tied to his ship's mast, sails past the singing Sirens while his crew row with wax in their ears",
+   "Then the ship slips between Scylla and Charybdis",
+   "The enchantress Kirke had foretold these perils"
+  ],
+  "negatif": [
+   "Odysseus' men are changed into swine by Kirke on her isle",
+   "An earlier episode"
+  ],
+  "indetermine": [
+   "A ship at sea with a man tied to the mast",
+   "Nothing indicates which voyage"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The Sirens, tied to a rock, are tempted by Odysseus' singing"
+   ],
+   "autre_relation": [
+    "Odysseus and his crew feast on the beach"
+   ],
+   "modalite": [
+    "The caption says the bound man \"may be\" Odysseus passing the Sirens"
+   ],
+   "negation": [
+    "The text states that Odysseus was not bound: he sleeps in the hold"
+   ],
+   "copresence": [
+    "Odysseus' ship and the Sirens' rock in the same sea, far apart"
+   ],
+   "hors_image": [
+    "The painter writes that he sailed through the Strait of Messina in 1890; the canvas shows the strait"
+   ]
+  }
+ },
+ {
+  "k": 154,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Cura, personnification du Souci, a modelé dans l'argile une figure humaine ; Jupiter, foudre en main, lui insuffle la vie",
+   "La figure ouvre les yeux",
+   "Fable d'Hygin"
+  ],
+  "negatif": [
+   "Prométhée façonne l'humain d'argile et Minerve lui donne la vie",
+   "Autre récit"
+  ],
+  "indetermine": [
+   "Une figure d'argile allongée, un dieu à côté",
+   "Rien ne se passe"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est la figure d'argile qui insuffle la vie à Jupiter"
+   ],
+   "autre_relation": [
+    "Jupiter et Cura se disputent le droit de nommer la figure"
+   ],
+   "modalite": [
+    "Le texte dit que Jupiter « aurait » donné la vie à la figure"
+   ],
+   "negation": [
+    "La légende précise que Jupiter refusa de lui donner la vie"
+   ],
+   "copresence": [
+    "Cura, Jupiter et la figure dans le même paysage, sans contact"
+   ],
+   "hors_image": [
+    "Le sculpteur raconte avoir pensé à la fable d'Hygin en modelant ; l'œuvre est un buste"
+   ]
+  }
+ },
+ {
+  "k": 155,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Erigone follows her loyal hound Maira through the woods; the animal paws at the earth beneath a tree where her murdered sire Icarius lies buried"
+  ],
+  "negatif": [
+   "Erigone hangs herself from the tree in despair",
+   "The next moment"
+  ],
+  "indetermine": [
+   "A young woman with a hound in a wood; no burial place visible",
+   "She is not named"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The hound follows Erigone, who leads it to the burial place"
+   ],
+   "autre_relation": [
+    "Erigone plays with the hound in her father's vineyard"
+   ],
+   "modalite": [
+    "The caption says the hound \"may have\" led her to the place"
+   ],
+   "negation": [
+    "The text states that the burial place was never found"
+   ],
+   "copresence": [
+    "Erigone, the hound and the tree in the same wood, without relation"
+   ],
+   "hors_image": [
+    "The painter writes that his dog once found a lost walker; the canvas shows a wood"
+   ]
+  }
+ },
+ {
+  "k": 156,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Adam et Ève debout au paradis, chacun une pomme à la main ; Ève y mord",
+   "Le reptile se tient dans le tronc"
+  ],
+  "negatif": [
+   "Ève seule avec le reptile, Adam absent"
+  ],
+  "indetermine": [
+   "Adam et Ève nus dans un jardin",
+   "Aucun objet en main"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Le reptile tient la pomme et la croque, Adam et Ève regardant"
+   ],
+   "autre_relation": [
+    "Adam et Ève se cachent derrière les buissons"
+   ],
+   "modalite": [
+    "Le texte dit qu'ils « semblent » tenir quelque chose"
+   ],
+   "negation": [
+    "La légende précise qu'ils n'ont rien pris ni goûté"
+   ],
+   "copresence": [
+    "Adam et Ève dans le même jardin, séparés par l'arbre, sans pomme"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir partagé une pomme avec sa femme ; la toile montre une nature morte"
+   ]
+  }
+ },
+ {
+  "k": 157,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "The Bacchantes of Thrace fling the severed skull and face of Orpheus into the Hebrus, together with his lyre",
+   "It floats away singing"
+  ],
+  "negatif": [
+   "The Bacchantes tear Orpheus apart",
+   "The previous moment"
+  ],
+  "indetermine": [
+   "A severed face floats on water beside a lyre",
+   "No one around"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Orpheus casts the Bacchantes' thyrsi into the Hebrus"
+   ],
+   "autre_relation": [
+    "The Bacchantes listen to Orpheus' singing"
+   ],
+   "modalite": [
+    "The caption says the Bacchantes \"may have\" thrown it into the stream"
+   ],
+   "negation": [
+    "The text states that it was buried, not thrown into the water"
+   ],
+   "copresence": [
+    "Bacchantes and Orpheus' lyre in the same landscape, apart"
+   ],
+   "hors_image": [
+    "The painter writes that he saw the Maritsa river in 1875; the canvas shows the river"
+   ]
+  }
+ },
+ {
+  "k": 158,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Dans sa vision, Daniel voit un vieillard aux cheveux blancs comme la laine, assis sur un siège de flammes, entouré de myriades ; vers lui s'avance, sur les nuées, une figure semblable à un humain qui reçoit la domination"
+  ],
+  "negatif": [
+   "Les quatre bêtes surgissant de la mer agitée",
+   "Début de la même vision"
+  ],
+  "indetermine": [
+   "Un vieillard sur un siège flamboyant ; personne devant lui"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "C'est le vieillard qui s'avance sur les nuées vers la figure d'aspect humain, laquelle trône sur le siège de flammes"
+   ],
+   "autre_relation": [
+    "La figure et le vieillard sont assis côte à côte"
+   ],
+   "modalite": [
+    "Le texte dit que la figure « pourrait être » celle qui s'avance"
+   ],
+   "negation": [
+    "La légende précise qu'aucune figure ne s'approche du vieillard"
+   ],
+   "copresence": [
+    "Le vieillard et la figure dans deux médaillons séparés"
+   ],
+   "hors_image": [
+    "Le peintre raconte un rêve semblable dans son journal ; la toile montre un ciel"
+   ]
+  }
+ },
+ {
+  "k": 159,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "In Jerusalem, the apostles accept from Barnabas the money from the sale of his field, laid at their feet, for the common purse",
+   "Others bring goods"
+  ],
+  "negatif": [
+   "Ananias and Sapphira are struck dead for holding back part of the price",
+   "Same chapter, another moment"
+  ],
+  "indetermine": [
+   "Men handing a purse to others",
+   "No context"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The apostles give money to Barnabas"
+   ],
+   "autre_relation": [
+    "Barnabas and the apostles preach together"
+   ],
+   "modalite": [
+    "The caption says the purse \"may be\" the price of Barnabas' field"
+   ],
+   "negation": [
+    "The text states that Barnabas gave nothing"
+   ],
+   "copresence": [
+    "Barnabas and the apostles in the same room, without any exchange"
+   ],
+   "hors_image": [
+    "The painter writes that he gave his fortune to a community; the canvas shows a house"
+   ]
+  }
+ },
+ {
+  "k": 160,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Au passage du Jourdain, Shimei, qui avait jadis maudit David, se jette face contre terre devant lui en demandant grâce",
+   "David lève la main et l'épargne, retenant Abishaï qui voulait le tuer"
+  ],
+  "negatif": [
+   "Shimei lance des pierres et des malédictions à David qui fuit Jérusalem"
+  ],
+  "indetermine": [
+   "Un homme à terre devant un roi",
+   "On ne sait ce qu'il demande ni ce que le roi répond"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "David se jette face contre terre devant Shimei"
+   ],
+   "autre_relation": [
+    "Shimei et David marchent ensemble"
+   ],
+   "modalite": [
+    "Le texte dit que Shimei « aurait » demandé grâce"
+   ],
+   "negation": [
+    "La légende précise que David refusa de l'épargner"
+   ],
+   "copresence": [
+    "Shimei et David sur la même rive, éloignés"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir demandé pardon à son frère ; la toile montre le fleuve"
+   ]
+  }
+ },
+ {
+  "k": 161,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Jeremiah stands in the Temple gate and rebukes the people of Judah: they claim to have turned back to God, but only in pretence, with lying lips",
+   "They listen; some mock him"
+  ],
+  "negatif": [
+   "Jeremiah laments over the ruins of Jerusalem"
+  ],
+  "indetermine": [
+   "A prophet speaks to a crowd",
+   "The content of his speech is unknown"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The people of Judah rebuke Jeremiah for his falseness"
+   ],
+   "autre_relation": [
+    "Jeremiah weeps with the people of Judah"
+   ],
+   "modalite": [
+    "The caption says Jeremiah \"may be\" rebuking them"
+   ],
+   "negation": [
+    "The text states that Jeremiah praised them"
+   ],
+   "copresence": [
+    "Jeremiah and the people of Judah at the same gate, without speaking"
+   ],
+   "hors_image": [
+    "The painter writes that a preacher once scolded his town; the canvas shows the town"
+   ]
+  }
+ },
+ {
+  "k": 162,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Ézéchiel invective les devineresses d'Israël qui, l'aiguille à la main, confectionnent des amulettes de tissu à attacher aux bras et des voiles pour piéger les âmes"
+  ],
+  "negatif": [
+   "Ézéchiel avale le rouleau que lui tend une main céleste"
+  ],
+  "indetermine": [
+   "Des couturières au travail et un vieillard qui passe",
+   "Aucun lien"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Les devineresses invectivent Ézéchiel"
+   ],
+   "autre_relation": [
+    "Ézéchiel achète des amulettes aux devineresses"
+   ],
+   "modalite": [
+    "Le texte dit qu'Ézéchiel « pourrait » les invectiver"
+   ],
+   "negation": [
+    "La légende précise qu'Ézéchiel ne leur dit rien"
+   ],
+   "copresence": [
+    "Ézéchiel et les devineresses sur la même place, sans échange"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir vu des marchandes d'amulettes à Naples ; la toile montre une rue"
+   ]
+  }
+ },
+ {
+  "k": 163,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "The wasteful younger heir of the parable, now ragged, keeps pigs in a far country and kneels to share their husks from the feeding box",
+   "Dürer print"
+  ],
+  "negatif": [
+   "The young man returning and embraced by his father"
+  ],
+  "indetermine": [
+   "A ragged young man among pigs",
+   "It is not said who he is"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The pigs eat from the young man's plate"
+   ],
+   "autre_relation": [
+    "The young man sells the pigs at market"
+   ],
+   "modalite": [
+    "The caption says the young man \"may be\" the wasteful heir"
+   ],
+   "negation": [
+    "The text states that he did not eat the husks"
+   ],
+   "copresence": [
+    "The young man and the pigs in the same field, apart"
+   ],
+   "hors_image": [
+    "The engraver writes that he worked as a pig-keeper; the print shows a farm"
+   ]
+  }
+ },
+ {
+  "k": 164,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Le roi Céphée joint les mains de Persée et d'Andromède devant l'autel, célébrant leurs noces"
+  ],
+  "negatif": [
+   "Persée délivre Andromède enchaînée au rocher"
+  ],
+  "indetermine": [
+   "Un roi, un jeune guerrier et une princesse dans un palais",
+   "Aucun geste"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Andromède joint les mains de Céphée et de Persée"
+   ],
+   "autre_relation": [
+    "Persée et Céphée combattent Phinée"
+   ],
+   "modalite": [
+    "Le texte dit que Céphée « aurait » uni Persée et Andromède"
+   ],
+   "negation": [
+    "La légende précise que Céphée refusa de les unir"
+   ],
+   "copresence": [
+    "Céphée, Persée et Andromède dans la même salle, sans geste"
+   ],
+   "hors_image": [
+    "Le peintre raconte son propre mariage ; la toile montre une salle"
+   ]
+  }
+ },
+ {
+  "k": 165,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "At midnight a cry announces the coming of the betrothed; ten maidens rouse",
+   "The heedless ones, whose little vessels of light have gone out, beg the prudent ones to share their fuel",
+   "They are refused"
+  ],
+  "negatif": [
+   "The prudent maidens enter the feast while the door shuts on the others"
+  ],
+  "indetermine": [
+   "Ten young women with small vessels in the dark",
+   "Nothing tells what they are doing"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "The prudent maidens beg fuel from the heedless ones"
+   ],
+   "autre_relation": [
+    "The ten maidens sleep together"
+   ],
+   "modalite": [
+    "The caption says the heedless ones \"may be\" begging"
+   ],
+   "negation": [
+    "The text states that nobody asked for anything"
+   ],
+   "copresence": [
+    "The ten maidens in the same room, without any exchange"
+   ],
+   "hors_image": [
+    "The painter writes that his lamp ran dry one night; the canvas shows a lamp"
+   ]
+  }
+ },
+ {
+  "k": 166,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "À l'aube, après la lutte, Jacob boitant se retourne et proclame que ce lieu s'appellera Penuel, « j'ai vu Dieu face à face »",
+   "Il grave une pierre"
+  ],
+  "negatif": [
+   "Jacob lutte encore avec l'ange au gué"
+  ],
+  "indetermine": [
+   "Un homme boiteux à l'aube près d'un gué",
+   "Aucune parole"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "L'ange proclame à Jacob le nom du lieu"
+   ],
+   "autre_relation": [
+    "Jacob passe le gué avec sa famille"
+   ],
+   "modalite": [
+    "Le texte dit que Jacob « aurait » baptisé ce lieu Penuel"
+   ],
+   "negation": [
+    "La légende précise que Jacob ne donna aucun nom à ce lieu"
+   ],
+   "copresence": [
+    "Jacob et la pierre au même gué, sans geste"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir donné le nom de Penuel à sa maison ; la toile montre la maison"
+   ]
+  }
+ },
+ {
+  "k": 167,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Elijah, passing by, casts his cloak over the young Elisha, who is ploughing with twelve yoke of oxen",
+   "Elisha leaves the plough to follow him"
+  ],
+  "negatif": [
+   "Elijah taken up in the chariot of fire, Elisha catching the cloak"
+  ],
+  "indetermine": [
+   "An old man in a cloak near a ploughman",
+   "No gesture"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Elisha casts his cloak over Elijah"
+   ],
+   "autre_relation": [
+    "Elijah and Elisha share a meal"
+   ],
+   "modalite": [
+    "The caption says Elijah \"may be\" casting his cloak"
+   ],
+   "negation": [
+    "The text states that Elijah walked past without stopping"
+   ],
+   "copresence": [
+    "Elijah and Elisha in the same field, without contact"
+   ],
+   "hors_image": [
+    "The painter writes that his master chose him in a field; the canvas shows a field"
+   ]
+  }
+ },
+ {
+  "k": 168,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Les gens de Ziph se rendent à Guibea auprès de Saül et lui révèlent l'endroit du désert où David se cache",
+   "Ils montrent la colline de Hakila"
+  ],
+  "negatif": [
+   "David épargne Saül endormi dans le camp, au désert de Ziph"
+  ],
+  "indetermine": [
+   "Des hommes parlent à un roi assis",
+   "Sujet inconnu"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Les gens de Ziph révèlent à David la cachette de Saül"
+   ],
+   "autre_relation": [
+    "Les gens de Ziph apportent des vivres à David"
+   ],
+   "modalite": [
+    "Le texte dit que les gens de Ziph « auraient » informé Saül"
+   ],
+   "negation": [
+    "La légende précise que les gens de Ziph ne dirent rien"
+   ],
+   "copresence": [
+    "Saül et les gens de Ziph dans la même salle, sans échange"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir été dénoncé par ses voisins ; la toile montre un village"
+   ]
+  }
+ },
+ {
+  "k": 169,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A man of Baal-shalishah brings Eliseus a basket of early harvest cakes and fresh ears of grain",
+   "Eliseus has it shared among his company of prophets, some five score; all eat and some is left over"
+  ],
+  "negatif": [
+   "Eliseus makes a poisoned pot of stew harmless by throwing flour into it"
+  ],
+  "indetermine": [
+   "A man offering a basket to a prophet",
+   "Nobody eating"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Eliseus brings a basket to the man of Baal-shalishah"
+   ],
+   "autre_relation": [
+    "Eliseus blesses the man of Baal-shalishah"
+   ],
+   "modalite": [
+    "The caption says the cakes \"may have\" been made to suffice for all"
+   ],
+   "negation": [
+    "The text states that there was not enough for all"
+   ],
+   "copresence": [
+    "Eliseus and the basket in the same room, without anyone eating"
+   ],
+   "hors_image": [
+    "The painter writes that he fed his village during a famine; the canvas shows a village"
+   ]
+  }
+ },
+ {
+  "k": 170,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Jason, ayant attelé les taureaux crachant le feu, trace des sillons dans le champ d'Arès du matin jusqu'au soir",
+   "Médée observe",
+   "Le soleil décline"
+  ],
+  "negatif": [
+   "Jason sème les dents du dragon, d'où naissent des guerriers"
+  ],
+  "indetermine": [
+   "Un héros près de taureaux dans un champ",
+   "Ils ne sont pas attelés"
+  ],
+  "variantes": {
+   "roles_inverses": [
+    "Les taureaux attellent Jason à la charrue"
+   ],
+   "autre_relation": [
+    "Jason dompte les taureaux sans les atteler"
+   ],
+   "modalite": [
+    "Le texte dit que Jason « aurait » tracé les sillons"
+   ],
+   "negation": [
+    "La légende précise que Jason ne put tracer aucun sillon"
+   ],
+   "copresence": [
+    "Jason et les taureaux dans le même champ, éloignés"
+   ],
+   "hors_image": [
+    "Le peintre raconte avoir travaillé aux champs ; la toile montre une charrue"
+   ]
+  }
+ },
+ {
+  "k": 171,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "An allegorical woman leans forward, eyes keen, holding on a leash a hunting hound that sniffs the ground",
+   "An emblem of searching out hidden things"
+  ],
+  "negatif": [
+   "An allegorical woman with closed eyes and folded hands, uninterested in finding anything out"
+  ],
+  "indetermine": [
+   "A woman with a hound in a landscape",
+   "No attribute marks her as an allegory; she could be Diana"
+  ]
+ },
+ {
+  "k": 172,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Personnification du douzième et dernier mois de l'année : un vieillard emmitouflé de fourrure, près du feu, avec le signe du Capricorne",
+   "Travaux du mois : abattage du cochon, cuisson du pain"
+  ],
+  "negatif": [
+   "Le onzième mois : semailles, glandée des porcs, signe du Sagittaire"
+  ],
+  "indetermine": [
+   "Un vieillard près du feu, sans signe zodiacal ni légende"
+  ]
+ },
+ {
+  "k": 173,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "An allegorical woman crowned with ears of grain holds a horn spilling fruit, flowers and coins",
+   "In Ripa's variant by the sea, she stands on a shore with ships and a dolphin"
+  ],
+  "negatif": [
+   "An allegorical woman with an empty horn, gaunt",
+   "Poverty"
+  ],
+  "indetermine": [
+   "A woman holding a horn in a garden; nothing visible inside",
+   "She is not identified"
+  ]
+ },
+ {
+  "k": 174,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Allégorie : femme assise, sereine, appuyée sur un cube de pierre, un alcyon posé sur la main, devant une mer calme"
+  ],
+  "negatif": [
+   "Allégorie de l'agitation : femme active entourée d'outils"
+  ],
+  "indetermine": [
+   "Une femme assise, les yeux clos",
+   "Rien ne dit si elle personnifie une idée ou dort simplement"
+  ]
+ },
+ {
+  "k": 175,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Personification of the age between boyhood and manhood: a teenage lad crowned with myrtle, in bright garments, with a hunting falcon",
+   "Series of the ages of man"
+  ],
+  "negatif": [
+   "Personification of Old Age, bent over a stick"
+  ],
+  "indetermine": [
+   "A young man with flowers in a portrait",
+   "Whether he stands for an age of life is not stated"
+  ]
+ },
+ {
+  "k": 176,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Allégorie d'une pyramide humaine en gradins : pape et roi au sommet, puis nobles, clergé, bourgeois, paysans en bas, chacun à son rang, subordonné à celui du dessus"
+  ],
+  "negatif": [
+   "Allégorie du monde à l'envers : les paysans chevauchent le roi"
+  ],
+  "indetermine": [
+   "Une foule sur des gradins",
+   "Aucune différence de rang marquée"
+  ]
+ },
+ {
+  "k": 177,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "An allegorical maiden in plain white, with frank face and uncovered breast, holds a dove; her heart is visible, as if she hides no thought"
+  ],
+  "negatif": [
+   "An allegory of Deceit with a mask and two faces"
+  ],
+  "indetermine": [
+   "A maiden in white with a dove",
+   "She could be a portrait or Peace"
+  ]
+ },
+ {
+  "k": 178,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Allégorie : une jeune femme vêtue de couleurs fraîches tient un bourgeon tout juste éclos, à côté d'un objet sorti de l'atelier, encore jamais utilisé et brillant"
+  ],
+  "negatif": [
+   "Allégorie de la vétusté : un vieillard parmi des objets usés et poussiéreux"
+  ],
+  "indetermine": [
+   "Une jeune femme avec un bourgeon, sans légende",
+   "Elle peut figurer le Printemps"
+  ]
+ },
+ {
+  "k": 179,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "An allegorical woman, one of the branches of philosophy, contemplates what lies beyond nature: she stands on a globe, looking up at a radiant triangle, a sceptre in hand",
+   "After Ripa"
+  ],
+  "negatif": [
+   "Personification of Natural Philosophy measuring a globe with compasses"
+  ],
+  "indetermine": [
+   "A woman with a globe looking upward",
+   "Which discipline she stands for is not stated"
+  ]
+ },
+ {
+  "k": 180,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Allégorie : une femme aux yeux grands ouverts, bouche bée, prête à avaler tout ce qu'on lui dit ; un renard lui parle à l'oreille",
+   "Elle tient une girouette"
+  ],
+  "negatif": [
+   "Allégorie du Doute : une femme qui tâte et vérifie avant de croire"
+  ],
+  "indetermine": [
+   "Une femme écoute un homme",
+   "On ne sait si elle le croit"
+  ]
+ },
+ {
+  "k": 181,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "An allegorical judge lifts her blindfold to favour one litigant; she lets a purse tip one pan of her balance and turns her back on the poor plaintiff"
+  ],
+  "negatif": [
+   "Personification of Justice, blindfolded, with a level balance"
+  ],
+  "indetermine": [
+   "A woman with a balance",
+   "Whether it is level, or tipped by anything, cannot be seen"
+  ]
+ },
+ {
+  "k": 182,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Allégorie : une femme tient la clé de voûte d'une arche ; si elle la retire, tout s'écroule",
+   "Inscription : « sans moi rien ne tient »"
+  ],
+  "negatif": [
+   "Allégorie du Superflu : une figure jette des ornements inutiles"
+  ],
+  "indetermine": [
+   "Une femme près d'une arche de pierre",
+   "On ne sait ce qu'elle représente"
+  ]
+ },
+ {
+  "k": 183,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "An allegorical figure with two faces embraces a companion with one arm while hiding a dagger behind her back",
+   "A snake in the grass at her feet"
+  ],
+  "negatif": [
+   "Allegory of Fidelity: a woman with a dog and a key"
+  ],
+  "indetermine": [
+   "Two figures embracing; one hand is hidden behind a back",
+   "What it holds cannot be seen"
+  ]
+ },
+ {
+  "k": 184,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Allégorie : une figure repousse avec la même vigueur un bras qui la frappe ; à ses pieds, une balle rebondit contre un mur"
+  ],
+  "negatif": [
+   "Allégorie de l'Inertie : figure immobile qui ne répond pas aux coups"
+  ],
+  "indetermine": [
+   "Deux figures se touchent les paumes",
+   "On ne sait qui pousse"
+  ]
+ },
+ {
+  "k": 185,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Eos, the rosy-fingered goddess of daybreak, flies ahead of the sun's chariot scattering roses; night retreats",
+   "Guido Reni's ceiling"
+  ],
+  "negatif": [
+   "Personification of Night with a dark veil, an owl and sleeping children"
+  ],
+  "indetermine": [
+   "A woman flying in a pink sky",
+   "She is unnamed and might be Flora"
+  ]
+ },
+ {
+  "k": 186,
+  "langue": "fr",
+  "genre_de_texte": "notice",
+  "positif": [
+   "Autour de la Vierge de l'Immaculée Conception, parmi les emblèmes tirés des invocations qu'on lui adresse, le disque argenté de l'astre nocturne, avec un phylactère latin comparant sa beauté à celle de cet astre"
+  ],
+  "negatif": [
+   "Parmi les mêmes emblèmes, l'étoile qui annonce le lever du jour"
+  ],
+  "indetermine": [
+   "Un croissant argenté sous les pieds d'une femme, sans phylactère",
+   "Emblème de la Vierge ou de Diane, on ne sait"
+  ]
+ },
+ {
+  "k": 187,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Above the main portal of a Romanesque abbey, the half-moon field enclosed by the arch above the lintel is carved with Christ in majesty",
+   "Close-up"
+  ],
+  "negatif": [
+   "The bell tower of the same abbey"
+  ],
+  "indetermine": [
+   "A semicircular relief photographed in isolation",
+   "It could come from a tomb or a house"
+  ]
+ },
+ {
+  "k": 188,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Dans un moulin, la lourde pierre ronde rainurée qui tourne sur une autre pour écraser le grain est soulevée pour être repiquée par le meunier"
+  ],
+  "negatif": [
+   "La roue à aubes du même moulin"
+  ],
+  "indetermine": [
+   "Une pierre ronde percée appuyée contre un mur de ferme",
+   "Sa fonction n'est pas dite"
+  ]
+ },
+ {
+  "k": 189,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "A little rural place of worship with a side oratory added against its flank, with its own altar window and roof",
+   "Seen from outside"
+  ],
+  "negatif": [
+   "The same kind of side oratory attached to a large cathedral"
+  ],
+  "indetermine": [
+   "A small stone building near trees",
+   "Whether it is attached to a sanctuary or freestanding is unclear"
+  ]
+ },
+ {
+  "k": 190,
+  "langue": "fr",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Devant l'entrée occidentale d'une cathédrale gothique, l'avant-corps voûté ouvert sur trois arcades, où les fidèles s'abritent",
+   "Statues sur les côtés"
+  ],
+  "negatif": [
+   "Le chevet de la même cathédrale"
+  ],
+  "indetermine": [
+   "Une arcade couverte devant une porte",
+   "L'édifice n'est pas identifié : maison, mairie ?"
+  ]
+ },
+ {
+  "k": 191,
+  "langue": "en",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Drawing study of the organ of smell, in profile and from the front: the bridge, the tip, the nostrils",
+   "Leonardo's grotesque studies"
+  ],
+  "negatif": [
+   "A study of the ears"
+  ],
+  "indetermine": [
+   "A study of a profile; no feature is emphasized"
+  ]
+ },
+ {
+  "k": 192,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Parmi les emblèmes entourant la Vierge, l'astre brillant qui annonce le lever du jour, accompagné d'un phylactère latin",
+   "Peinture de l'Immaculée"
+  ],
+  "negatif": [
+   "L'astre nocturne argenté, parmi les mêmes emblèmes"
+  ],
+  "indetermine": [
+   "Une étoile dans le ciel d'une Nativité, sans phylactère",
+   "Ce peut être celle des Mages"
+  ]
+ },
+ {
+  "k": 193,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Among the emblems encircling the Virgin, a garden shut in by a high wall, with lilies and a fountain inside; a Latin scroll names it",
+   "Painting of the Immaculate Conception"
+  ],
+  "negatif": [
+   "Among the same emblems, the tower of David"
+  ],
+  "indetermine": [
+   "A walled garden in a landscape, no Virgin, no scroll",
+   "It could be a monastery garden"
+  ]
+ },
+ {
+  "k": 194,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Gros plan sur l'avant d'un trois-mâts : l'étrave fendant les vagues, le beaupré et la figure sculptée",
+   "Un seul vaisseau"
+  ],
+  "negatif": [
+   "L'arrière du même vaisseau : poupe et gouvernail"
+  ],
+  "indetermine": [
+   "Une figure sculptée en bois représentant un buste de femme, dans un musée",
+   "On ne sait si elle provient d'un vaisseau"
+  ]
+ },
+ {
+  "k": 195,
+  "langue": "en",
+  "genre_de_texte": "cartel",
+  "positif": [
+   "Pandora, a young woman, holds a small lidded casket on her knees, the lid ajar; winged evils escape from it",
+   "Hope remains inside"
+  ],
+  "negatif": [
+   "Pandora receives gifts from the gods at her creation; no container"
+  ],
+  "indetermine": [
+   "A young woman holding a closed casket",
+   "She is not named"
+  ]
+ },
+ {
+  "k": 196,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Vue du dehors d'un modeste sanctuaire de campagne en croix latine : le bras transversal dépasse de la nef de part et d'autre, avec des pignons percés de baies"
+  ],
+  "negatif": [
+   "Le même bras transversal d'une grande cathédrale"
+  ],
+  "indetermine": [
+   "Un modeste édifice de pierre dont on ne voit qu'une façade",
+   "Plan inconnu"
+  ]
+ },
+ {
+  "k": 197,
+  "langue": "en",
+  "genre_de_texte": "notice",
+  "positif": [
+   "The tall tapering pointed top crowning the tower of Salisbury cathedral, seen from the meadows"
+  ],
+  "negatif": [
+   "A flat-topped square tower without any pointed crown"
+  ],
+  "indetermine": [
+   "A sharp pointed silhouette on the horizon",
+   "It could be a tree, an obelisk or a cathedral"
+  ]
+ },
+ {
+  "k": 198,
+  "langue": "fr",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "Dans un port, une rangée de vaisseaux amarrés côte à côte, vus de face : on voit leurs avants alignés, étraves et figures sculptées"
+  ],
+  "negatif": [
+   "L'avant d'un seul vaisseau"
+  ],
+  "indetermine": [
+   "Un port encombré de vaisseaux vus de loin",
+   "Aucune partie ne se distingue"
+  ]
+ },
+ {
+  "k": 199,
+  "langue": "en",
+  "genre_de_texte": "texte_savant",
+  "positif": [
+   "The entrance front of a little village sanctuary, the side facing the setting sun, with gable, door and bell-cote",
+   "Watercolour"
+  ],
+  "negatif": [
+   "The same entrance front of a large cathedral"
+  ],
+  "indetermine": [
+   "A gable wall of a small stone building",
+   "Orientation and function unstated"
+  ]
+ },
+ {
+  "k": 200,
+  "langue": "fr",
+  "genre_de_texte": "description_visuelle",
+  "positif": [
+   "Au-dessus de la porte d'un modeste sanctuaire roman de village, le champ semi-circulaire sous l'arc est sculpté d'un agneau portant la croix"
+  ],
+  "negatif": [
+   "Le même champ sculpté d'une grande abbatiale"
+  ],
+  "indetermine": [
+   "Un relief semi-circulaire dans un musée",
+   "Provenance inconnue"
+  ]
+ }
+]

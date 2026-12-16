@@ -1,0 +1,167 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3233056e",
+  "notation": "11HH(PETRONILLA)81",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - finding, transportation of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(PETRONILLA)81 : un nom entre parenthèses suivi du suffixe 81"
+    },
+    {
+     "source": "parent",
+     "citation": "the virgin and martyr Petronilla - post-mortem occurrences of female saint : le libellé répète le nom",
+     "notation": "11HH(PETRONILLA)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de qualité coordonnés, en apposition à un nom de figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "finding, transportation",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« finding » seul parmi les termes (« transporting » est dérivé de « transportation » : il ne compte pas, 3.2 règle 2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(PETRONILLA)8",
+   "mots": "post-mortem occurrences of female saint",
+   "description": "les événements après la mort ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la découverte ou la translation des reliques de Pétronille, vierge et martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Petronilla",
+      "sorte": "individu",
+      "nom": "PETRONILLA"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "virgin and martyr",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "female saint",
+      "porte_sur": "e1",
+      "type": "lex:female_saint"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "finding, transportation",
+      "predicat": {
+       "union": [
+        "lex:finding",
+        "lex:transportation"
+       ]
+      }
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "relics",
+      "sorte": "entite",
+      "type": "lex:relic"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "of relics",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "of female saint",
+      "de": "e5",
+      "relation": "lex:of",
+      "vers": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['PETRONILLA']), et([type(v(x1), virgin), type(v(x1), martyr)]), type(v(x1), female_saint), ou([evenement(v(ev2), finding), evenement(v(ev2), transportation)]), type(v(x3), relic), role(v(ev2), patient, v(x3)), relation(v(x3), of, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Règle mécanique du 3.2 : « synonymes » (un seul mot-clé exact), bien que le sens soit une énumération : Φ identique. « of relics of female saint » : « of » + chose, puis « of » + générique qui reprend X : pas de D4, une relation lex:of vers X. Notation à lettres doublées avec nom : D8 relevé."
+}

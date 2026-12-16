@@ -1,0 +1,88 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ok02",
+    "notation": "31D172",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "ugly old woman, hag",
+      "indices": [],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "woman",
+            "type": "lex:woman"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:ugly",
+            "marque": "difference",
+            "mots": "ugly"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:old",
+            "marque": "difference",
+            "mots": "old"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "hag",
+            "type": "lex:hag"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1",
+                "e2",
+                "e3"
+              ],
+              [
+                "e4"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Deux groupes d'éléments liés par une disjonction (5.12)."
+}

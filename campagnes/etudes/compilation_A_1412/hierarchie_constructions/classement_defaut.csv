@@ -1,0 +1,40 @@
+rang;code;nom;E;R;cloture;gain_iso_lignes;gain_paquet_lignes;usage_iso_sqrt;usage_paquet_sqrt;score_x1000
+1;A1;Aspect « - » d'une personne : événement, rôle, portrait, groupe;0;1;F;9316;12792;176;306;74.58
+2;A3;Personne héritée non liée;0;1;W;1089;4867;348;1191;40.13
+3;L1b;Coordination dans une scène (participants, événements);0;1;O;1862;4980;1074;2226;35.88
+4;P3;Parenthèse : précision lexicale, domaine, glose;0;1;O;1585;2608;840;1334;20.5
+5;W1h;Mot non couvert : composé à trait d'union (lexique);K;0;F;921;1507;346;592;18.72
+6;R2;Lecture : complément prépositionnel non rattaché;0;1;O;1217;2865;518;1080;18.61
+7;A2;Contexte ou thème : queue « ~ », « (~ …) », contexte avant « : »;1;2;W;2868;6330;884;1522;17.25
+8;L11;Rôles : événement sans participant lu;0;1;W;176;1706;151;583;16.75
+9;S1;Sections à lettres doublées (AA, FF, HH…);0;1;F;426;2012;232;272;16.28
+10;S8;Genre du gabarit sans lien dans K;K;0;F;674;741;482;510;13.35
+11;R3;Lecture : relative, participiale, gérondif, subordonnée;0;1;O;541;1835;361;810;13.12
+12;L1;Coordination de termes de classe (énumération, paire, ellipse);0;2;W;853;995;614;765;11.11
+13;W1a;Mot non couvert : adjectif non lu;0;1;W;377;863;225;457;11.11
+14;R5;Lecture : récit à plusieurs événements;1;2;O;0;4325;0;1964;10.49
+15;R1;Lecture : composé nominal, modification nominale;0;1;O;565;1509;291;552;9.63
+16;A1d;Aspect « - » d'une personne : thème ou période;1;2;F;3923;4518;93;132;8.94
+17;S2;Gabarit à remplir « (...) » et notations à nom hors index;0;1;W;320;454;319;386;8.21
+18;S7;Nom de gabarit sans traduction française;K;1;F;1494;1561;138;166;8.2
+19;L2;Possession, parenté (possessif);0;1;W;326;631;130;265;6.99
+20;P2;Parenthèse : complément prépositionnel;0;1;W;384;539;188;278;6.81
+21;P1;Parenthèse : renvoi (livre, source, numéro);0;0;F;174;329;53;133;5.94
+22;L3;Nombres, quantité, pluralité, groupe;0;1;F;300;389;114;157;5.26
+23;X1;Lecture en échec (composé à traits d'union, titre cité);0;0;W;358;359;146;148;5.24
+24;W2;Mot non couvert : nom propre, étiquette douteuse;0;0;F;124;166;76;122;4.49
+25;L5;Exclusion, classe résiduelle, « specific aspects »;1;2;F;476;1200;176;339;4.43
+26;L13;Sujet du genre (« portraits of X »);1;1;F;385;395;310;313;4.23
+27;S6;Subdivision d'une notation à nom (différence non lue);0;2;W;1003;1180;59;79;4.22
+28;R4;Lecture : apposition, prédicat-arguments, autre;0;1;O;169;637;84;199;3.72
+29;L9;Modalité facultative (« sometimes », « avec ou sans », parenthèses);1;1;W;68;151;91;223;2.13
+30;W1o;Mot non couvert : nom ou verbe (hors composé);0;1;O;85;246;73;140;2.08
+31;M;Convention documentaire (« may be attached », « specific aspects »);2;0;F;531;1383;53;194;1.51
+32;W4;Mot non couvert : autre;0;1;O;106;143;50;66;1.05
+33;R6;Lecture : nom propre composé;0;0;W;14;97;8;20;0.99
+34;W3;Mot non couvert : adverbe;1;1;O;108;140;46;63;0.51
+35;S3;Notions abstraites (famille 5, personnifications);2;2;F;860;860;77;77;0.41
+36;L4;Négation propositionnelle;1;2;W;10;67;7;38;0.3
+37;S5;Attributs (« attributes of X: … »);1;1;W;51;51;14;14;0.22
+38;L7;Modalité : antériorité, non affirmé, traditionnel, ancien;1;1;W;8;66;0;8;0.21
+39;L14;Référence textuelle (livre + numéros);1;1;F;14;14;1;1;0.05

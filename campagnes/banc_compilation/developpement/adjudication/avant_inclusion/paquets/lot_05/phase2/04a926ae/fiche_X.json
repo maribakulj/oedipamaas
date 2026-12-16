@@ -1,0 +1,96 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04a926ae",
+  "notation": "11H(IGNATIUS)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "la figure est un saint ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ignace de Loyola, fondateur de la Compagnie de Jésus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Ignace",
+      "sorte": "individu",
+      "nom": [
+       "IGNATIUS",
+       "IGNACE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Loyola",
+      "sorte": "individu",
+      "nom": "LOYOLA"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "fondateur",
+      "porte_sur": "e1",
+      "type": "lex:fondateur"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Compagnie de Jésus",
+      "sorte": "entite",
+      "nom": "COMPAGNIE DE JESUS"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de la Compagnie",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre (avec la devise 'ad majorem Dei gloriam'), démon, foulant un dragon aux pieds, flammes, coeur enflammé, globe, monogramme IHS, tête de mort (couronnée), larmes aux yeux, torche",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['IGNATIUS', 'IGNACE']), nom(v(x2), ['LOYOLA']), relation(v(x1), de, v(x2)), type(v(x1), fondateur), nom(v(x3), ['COMPAGNIE DE JESUS']), relation(v(x1), de, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (aucun suffixe). « de Loyola » : origine, relation vers un lieu ; « la Compagnie de Jésus » : nom d'un ordre (pas de D4 dans un nom). Les attributs sont facultatifs ; leurs coordinations ne donnent aucune construction."
+}

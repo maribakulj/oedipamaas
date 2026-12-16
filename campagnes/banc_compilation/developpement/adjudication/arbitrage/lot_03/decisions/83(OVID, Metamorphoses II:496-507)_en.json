@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses II:496-507)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/b3e65947.json",
+  "empreinte": "7823c6d138702fb4d7585ef283dffdde254ee73357f06011606fc5a72cfad2c8"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/b3e65947/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/b3e65947/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e2",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Phaethon’s fall, Callisto, Coronis, Aglauros, Europa »",
+     "notation": "83(OVID, Metamorphoses II)"
+    }
+   ],
+   "motif": "§ 6 : un élément que le libellé d'un parent implique est non distinctif.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Un événement par figure dans la lecture première (par analogie avec R-5) ; X et Y s'accordent sur un seul événement à deux patients ; R-5 ne vise qu'un nom d'action au pluriel : accord non rouvert."
+ },
+ "fiche_adjugee": "adjugees/b3e65947.json",
+ "regles_creees": []
+}

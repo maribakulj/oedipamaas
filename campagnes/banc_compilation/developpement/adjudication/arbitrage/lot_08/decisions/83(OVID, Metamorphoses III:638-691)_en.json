@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses III:638-691)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/023f9ee0.json",
+    "empreinte": "5021f07c8de2f5e93d22c87c5000e3fe4e33b943344cb2f3981c9d08568719be"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/023f9ee0/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/023f9ee0/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune ; une lecture (le génitif porte sur les deux termes)",
+      "valeur_Y": "intrinseque ; l1 (portée commune) et l2 (le navire seul est à Acoetes)",
+      "valeur_premiere": "aucune ; portée commune",
+      "decision": "aucune ; la seule lecture de portée commune ; la l2 de Y est exclue",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Le navire et l’équipage d’Acoetes » : le complément suit l'équipage ; une portée sur le navire seul est impossible en français"
+        }
+      ],
+      "motif": "Le génitif anglais précède le premier terme, le complément français suit le second : la lecture étroite de Y (navire seul) est exclue par l'autre langue ; reste la portée commune (4.1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait un D13 tete_seule sur « crew » ; X et Y s'accordent sans lui, ce que R-26 confirme (un terme complet par lui-même ne fait pas de D13 ; la portée du complément commun est un point de portée)."
+  },
+  "fiche_adjugee": "adjugees/023f9ee0.json",
+  "regles_creees": []
+}

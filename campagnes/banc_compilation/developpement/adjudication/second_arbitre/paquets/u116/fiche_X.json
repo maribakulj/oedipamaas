@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b7219553",
+  "notation": "25G3(INDIAN BANYAN)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "trees: Indian banyan",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« trees (with NAME) » : « Indian banyan » remplit la place du nom, une espèce d'arbre",
+     "notation": "25G3(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« trees: acacia » : même gabarit",
+     "notation": "25G3(ACACIA)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un arbre, qui est un banyan indien",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:tree",
+      "mots": "trees"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:banyan",
+      "mots": "banyan"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:indian",
+      "mots": "Indian"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x),tree), type(v(x),banyan), propriete(v(x),indian)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Catégorie : un type de plus sur le même référent (4.3, 5.13). « Indian banyan » décomposé (tête banyan, propriété Indian) : les mots-clés donnent « Indian banyan tree », non « Indian banyan » entier, et l'autre langue dit « banyan Indien ». Pas de D8 (aucun suffixe)."
+}

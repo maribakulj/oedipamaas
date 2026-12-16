@@ -1,0 +1,231 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "48552508",
+    "notation": "71E31211",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "deux trompettes",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« deux trompettes » : le nombre des objets faits et utilisés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "faites et utilisées",
+      "description": "coordination de deux participes d'un même sujet (les trompettes), tous deux exigés : une conjonction de deux prédications",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux participes passifs coordonnés, sujet commun « deux trompettes d'argent »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "deux trompettes d'argent sont faites et utilisées à rassembler le peuple ~ le livre des Nombres",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« signaux annonçant la levée du camp ~ le livre des Nombres » : le même « ~ »",
+          "notation": "71E3121"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E3121",
+      "mots": "signaux annonçant la levée du camp",
+      "description": "les signaux de la levée du camp, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "deux trompettes d'argent sont faites, et utilisées pour rassembler le peuple, au sujet du livre des Nombres",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:trompette",
+            "marque": "difference",
+            "mots": "trompettes"
+          },
+          {
+            "id": "e2",
+            "nature": "nombre",
+            "porte_sur": "e1",
+            "valeur": 2,
+            "marque": "difference",
+            "mots": "deux"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:argent",
+            "marque": "difference",
+            "mots": "argent"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "d'"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:faire",
+            "marque": "difference",
+            "mots": "faites"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:utiliser",
+            "marque": "difference",
+            "mots": "utilisées"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:rassembler_le_peuple",
+            "marque": "difference",
+            "mots": "rassembler le peuple"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "theme",
+            "participant": "e9",
+            "marque": "difference",
+            "mots": "à"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "sorte": "concept",
+            "nom": "NOMBRES",
+            "marque": "non_distinctif",
+            "mots": "Nombres"
+          },
+          {
+            "id": "e12",
+            "nature": "type",
+            "porte_sur": "e11",
+            "type": "lex:livre",
+            "marque": "non_distinctif",
+            "mots": "livre"
+          },
+          {
+            "id": "e13",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e3",
+              "e5",
+              "e7",
+              "e9"
+            ],
+            "aspect": [
+              "e11",
+              "e12"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e13"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » avec le livre des Nombres"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les trompettes sont faites, ou bien utilisées (chaque terme suffit seul)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les termes coordonnés sont des participes, non des groupes nominaux nus : l'énumération est exclue (R-9)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "D1 entre deux participes d'un même sujet : aucune fonction de la liste ne décrit cette conjonction, d'où « autre » (à signaler). « à rassembler le peuple » : le but de l'usage, non figuré ; contenu en concept, rôle theme (R-13, R-25, par analogie avec « pour »). « d'argent » : matière, relation (3.7). « le livre des Nombres » : apposition, un référent nommé. Le « ~ » est celui du parent : non distinctif."
+}

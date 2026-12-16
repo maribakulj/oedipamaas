@@ -1,0 +1,71 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48C5155",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d1b6a619.json",
+    "empreinte": "d542d4c4425f6591ba131ede48b6780739068d824c0d655537491836a1522d38"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d1b6a619/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d1b6a619/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e6",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« tools, implements of painter » : sans « ~ » ni rapport thématique",
+          "notation": "48C515"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« easel », « palette » : sans « ~ »",
+          "notation": "48C5151"
+        }
+      ],
+      "motif": "Le theme est l'élément du « ~ » ; ni le parent ni toutes les sœurs ne le contiennent (§ 6). Le parent implique les instruments du peintre, non le rapport thématique des livres de modèles à eux.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« implements », « painter » : sortes entite et individu",
+      "valeur_Y": "« implements », « painter » : sortes entite et individu",
+      "valeur_premiere": "« implements », « painter » : sorte concept",
+      "decision": "point de sorte : concept pour les référents de l'aspect",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« model-books ~ implements of painter » : les instruments du peintre sont l'aspect du thème"
+        }
+      ],
+      "motif": "Point de sorte, accord rouvert (O-9 : texte explicite). Le 5.13 donne la sorte concept à ce qui n'est pas figuré, et nomme l'aspect d'un thème ; les éléments de l'aspect ne sont pas exigés comme figurés (4.3).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d1b6a619.json",
+  "regles_creees": []
+}

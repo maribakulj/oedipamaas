@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D82(FOOTPRINTS OF CHRIST)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/8309b918.json",
+    "empreinte": "e15a15a390f5a5c50b6a850895eba0ae293a951016d73bca9836d1e4121974d8"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/8309b918/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/8309b918/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujets du theme : les empreintes seules",
+      "valeur_Y": "sujets du theme : les empreintes et le Christ",
+      "valeur_premiere": "sujets du theme : les empreintes et le Christ",
+      "decision": "les sujets du theme sont les référents de « footprints of Christ »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« footprints of Christ ~ » : le Christ est dans la partie qui précède le « ~ »"
+        }
+      ],
+      "motif": "4.3 : les sujets du theme sont les référents de X ; X omet le Christ.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « instruments » de sorte entite",
+      "valeur_Y": "point de sorte : « instruments » de sorte concept",
+      "valeur_premiere": "point de sorte : « instruments » de sorte concept",
+      "decision": "point de sorte : « instruments », dans l'aspect, est de sorte concept",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ instruments of the Passion » : les instruments sont dans l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept (5.13).",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/8309b918.json",
+  "regles_creees": []
+}

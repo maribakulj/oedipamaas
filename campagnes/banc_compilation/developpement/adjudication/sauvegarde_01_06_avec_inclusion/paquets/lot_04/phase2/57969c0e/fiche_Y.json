@@ -1,0 +1,231 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "57969c0e",
+  "notation": "11H(BERNARDINO)33",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Bernardin de Sienne, frère franciscain; attributs possibles : livre, tablette (disque) avec le monogramme I.H.S., trois mitres à ses pieds - renonçant aux biens terrestres, vie ascétique du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BERNARDINO)33 : un nom entre parenthèses suivi du suffixe 33"
+    },
+    {
+     "source": "parent",
+     "citation": "« Bernardin de Sienne, frère franciscain ; … - dévotion personnelle du saint » : le même gabarit, « du saint » tient la place du nom",
+     "notation": "11H(BERNARDINO)3"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - vision(s), mariage mystique du saint » : de même",
+     "notation": "11H(BERNARDINO)34"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "renonçant aux biens terrestres, vie ascétique",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux aspects séparés par une virgule, après le tiret"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« renouncing worldly goods, ascetic life of male saint » : la même énumération de deux termes"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« vocation, conversion du saint » : même type de coordination d'aspects",
+     "notation": "11H(BERNARDINO)31"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le premier terme est un participe et le second un nom : la nature « même nature » du D1 est douteuse (voir commentaire)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(BERNARDINO)3",
+   "mots": "dévotion personnelle du saint",
+   "description": "la rubrique parente (dévotion personnelle) : le libellé ne la redit pas, il en précise deux aspects"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bernardin de Sienne, frère franciscain et saint, dans un aspect de sa vie : il renonce aux biens terrestres, ou vie ascétique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bernardin de Sienne",
+      "sorte": "individu",
+      "nom": [
+       "BERNARDINO",
+       "BERNARDIN DE SIENNE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "frère",
+      "porte_sur": "e1",
+      "type": "lex:frère"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "franciscain",
+      "porte_sur": "e1",
+      "propriete": "lex:franciscain"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "saint",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "renonçant",
+      "predicat": "lex:renoncer"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "renonçant",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "biens",
+      "sorte": "entite",
+      "type": "lex:bien"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "terrestres",
+      "porte_sur": "e7",
+      "propriete": "lex:terrestre"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "aux",
+      "evenement": "e5",
+      "role": "theme",
+      "participant": "e7"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vie",
+      "sorte": "concept",
+      "type": "lex:vie"
+     },
+     {
+      "id": "e11",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "ascétique",
+      "porte_sur": "e10",
+      "propriete": "lex:ascétique"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "vie",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e10"
+      ]
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e5",
+        "e6",
+        "e7",
+        "e8",
+        "e9"
+       ],
+       [
+        "e10",
+        "e11",
+        "e12"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "livre, tablette (disque) avec le monogramme I.H.S., trois mitres à ses pieds",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "« vie » est un mot de rubrique (4.9) : le lien « au sujet de » entre l'image et la vie ascétique du saint"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Les attributs après « attributs possibles : » sont facultatifs (5.9) : ni D1, ni D3, ni D12. Doute : « renonçant aux biens terrestres, vie ascétique » compte-t-il comme D1 (participe + nom, pas strictement « même nature ») ? Je le relève. « vie » est mot de rubrique : theme (L1). Rôle theme pour « renoncer à X » : choix non réglé par le guide."
+}

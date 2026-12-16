@@ -1,0 +1,27 @@
+{
+  "id": "7169ad54",
+  "notation": "98B(PAULUS, L.A.)69",
+  "langue": "en",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "apotheosis, deification",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:apotheosis, lex:deification) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:apotheosis",
+          "lex:deification"
+        ],
+        "element": "e6"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (variante_alternative, lecture l1) : union de 2 termes (lex:apotheosis, lex:deification) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

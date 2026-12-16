@@ -1,0 +1,213 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8166caf9",
+  "notation": "11H(HOMOBONUS)13",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(HOMOBONUS)13 : nom entre parenthèses puis suffixe 13"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Hommebon » : le nom est répété",
+     "notation": "11H(HOMOBONUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » (le tiret n'en est pas un)"
+    },
+    {
+     "source": "parent",
+     "citation": "« aspects spécifiques ~ St Hommebon »",
+     "notation": "11H(HOMOBONUS)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "saint comme fondateur d'un Ordre",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« fondateur » singulier, sans déterminant après « comme » : une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« male saint as founder of Order »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« St Hommebon en tant que patron des tailleurs » : même gabarit d'apparence",
+     "notation": "11H(HOMOBONUS)11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Hommebon, figuré comme fondateur d'un Ordre, sous l'angle des aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "HOMOBONUS",
+       "HOMMEBON"
+      ],
+      "mots": "Hommebon"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:fondateur",
+      "mots": "fondateur"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:ordre",
+      "mots": "Ordre"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "mots": "d'un"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "mots": "aspects"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e6",
+      "propriete": "lex:spécifique",
+      "mots": "spécifiques"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : lien « au sujet de » entre la figure et les aspects spécifiques"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un fondateur d'Ordre distinct du saint (deux référents liés par « comme »)",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« comme fondateur » sans déterminant : une apparence de la figure"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« St Hommebon en tant que patron des tailleurs » : le saint lui-même sous un rôle",
+     "notation": "11H(HOMOBONUS)11"
+    }
+   ],
+   "choix": {
+    "c3": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Ordre du « ~ » : le guide (4.3) écrit sujets = ce qui précède « ~ », mais ici la rubrique précède et la figure suit ; j'ai suivi 4.9 (mot de rubrique : theme sujets X = la figure ; l'aspect est la rubrique). Doute signalé. Le générique « saint » reprend X (4.9)."
+}

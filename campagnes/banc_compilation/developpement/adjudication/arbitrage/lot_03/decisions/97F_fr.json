@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "97F",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/8b1e8ed1.json",
+  "empreinte": "9ca184152a181cd8857008c93a4e45e488f25bafa8306456aae02dd7c2105ba6"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/8b1e8ed1/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/8b1e8ed1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e4 « pierre » individu",
+   "valeur_Y": "point de sorte : e4 entite",
+   "valeur_premiere": "e4 individu",
+   "decision": "individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« en pierre » : un singulier, ni pluriel ni nom collectif"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : individu pour une chose nommée au singulier.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/8b1e8ed1.json",
+ "regles_creees": []
+}

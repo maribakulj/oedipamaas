@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "294cd9e9",
+  "notation": "73B821",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "la Sainte Famille avec Jean Baptiste",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » non régi par un verbe, entre le groupe et un compagnon qui est une figure"
+    },
+    {
+     "source": "parent",
+     "citation": "« la Sainte famille en compagnie d'autres »",
+     "notation": "73B82"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73B82",
+   "mots": "Holy Family with others, e.g.: Anna",
+   "description": "la Sainte Famille en compagnie d'autres figures"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la Sainte Famille, avec saint Jean Baptiste enfant",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "nom": "SAINTE FAMILLE",
+      "mots": "la Sainte Famille"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JEAN BAPTISTE",
+      "mots": "Jean Baptiste"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "type": "lex:enfant",
+      "mots": "enfant"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:avec",
+      "vers": "e2",
+      "mots": "avec"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(f),['SAINTE FAMILLE']), nom(v(j),['JEAN BAPTISTE']), type(v(j),enfant), relation(v(f),avec,v(j)), distincts(v(f),v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« (enfant) » : une glose qui précise l'âge de Jean Baptiste : un type de plus (le guide ne la traite pas : doute). Le compagnon n'a aucun rôle; distincts avec le groupe, comme en 3.6. La Sainte Famille est dans le parent : non distinctive. Aucune sœur."
+}

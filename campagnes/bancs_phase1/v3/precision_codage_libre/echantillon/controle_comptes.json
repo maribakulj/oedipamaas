@@ -1,0 +1,55 @@
+{
+ "textes_stock": 600,
+ "textes_rejeu": 600,
+ "textes_absents_du_rejeu": [],
+ "egaux": 592,
+ "interrompus_dans_les_deux": [
+  [
+   "fr",
+   "indetermine",
+   42
+  ],
+  [
+   "fr",
+   "indetermine",
+   70
+  ],
+  [
+   "fr",
+   "indetermine",
+   84
+  ],
+  [
+   "fr",
+   "indetermine",
+   200
+  ],
+  [
+   "fr",
+   "negatif",
+   126
+  ],
+  [
+   "fr",
+   "negatif",
+   142
+  ],
+  [
+   "fr",
+   "positif",
+   156
+  ]
+ ],
+ "interrompu_seulement_stock": [
+  [
+   "fr",
+   "indetermine",
+   28,
+   267
+  ]
+ ],
+ "interrompu_seulement_rejeu": [],
+ "comptes_differents": [],
+ "liste_vs_comptes_du_rejeu_differents": [],
+ "conforme": false
+}

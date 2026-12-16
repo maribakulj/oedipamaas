@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bc1df206",
+  "notation": "11H(PHILIP BENIZZI)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "gabarit des saints nommés : un saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe Benizzi de Florence, prieur général de l'ordre des Servants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "PHILIP BENIZZI",
+       "PHILIPPE BENIZZI"
+      ],
+      "mots": "Philippe Benizzi"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "FLORENCE",
+      "mots": "Florence"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2",
+      "mots": "de"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:prieur",
+      "mots": "prieur"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:général",
+      "mots": "général"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "SERVANTS",
+      "mots": "Servants"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "type": "lex:ordre",
+      "mots": "ordre"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e6",
+      "mots": "de l'ordre"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: livre, croix, lis, tiare aux pieds",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['PHILIP BENIZZI', 'PHILIPPE BENIZZI']), nom(v(x2), ['FLORENCE']), relation(v(x), de, v(x2)), type(v(x), prieur), propriete(v(x), 'général'), nom(v(x3), ['SERVANTS']), type(v(x3), ordre), relation(v(x), de, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur. « prieur général » décomposé (type + propriété) faute de source. « l'ordre des Servants » : un groupe nommé par la majuscule dans les deux langues (« Servites ») : nom Servants, type ordre ; doute sur le choix nom/type (5.3)."
+}

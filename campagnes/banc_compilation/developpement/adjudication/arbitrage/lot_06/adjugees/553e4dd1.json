@@ -1,0 +1,114 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "553e4dd1",
+    "notation": "45B433",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "décorations, médailles et autres marques d'honneur militaire",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« medals and other marks of military honour » : deux termes pour trois (3.2, source 1)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "autres marques d'honneur militaire",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« autres » devant le groupe nominal"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« promotion (honneurs militaires) », « citation devant l'unité (honneurs militaires) » : les cas déjà couverts",
+          "notation": "45B431"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "45B43",
+      "mots": "honneurs militaires",
+      "description": "les honneurs militaires"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des décorations, médailles ou marques d'honneur militaire (au moins une, et pas d'autres cas que ceux des sœurs)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:décoration",
+                "lex:médaille",
+                "lex:marque_d_honneur_militaire"
+              ]
+            },
+            "mots": "décorations, médailles et autres marques d'honneur militaire"
+          },
+          {
+            "id": "e2",
+            "nature": "residu",
+            "marque": "difference",
+            "classe": [
+              "e1"
+            ],
+            "sauf": "45B431 (promotion), 45B432 (citation devant l'unité)",
+            "mots": "autres marques d'honneur militaire"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "L4",
+            "description": "« autres » : la classe moins les cas des sœurs 45B431 et 45B432"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjudication (A6). Une seule coordination « décorations, médailles et autres marques d'honneur militaire » : un D1, synonymes par la règle 1 du 3.2 (l'anglais a moins de termes), Φ une union. « autres » : D11, précision autres ; le 4.5 écrit un élément residu, la classe sauf les cas des sœurs (45B431, 45B432), même quand « autres » se lit aussi par rapport aux termes coordonnés, ce que l'union absorbe déjà. Non représentable (L4). Pluriel : entite (5.13)."
+}

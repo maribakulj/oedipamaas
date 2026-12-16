@@ -1,0 +1,67 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "46C285",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/a2733b49.json",
+    "empreinte": "c9d6234a930f8c3bcd11d4d2c22191cbeef635709d1f29f9a9f4a70b3754c530"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/a2733b49/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/a2733b49/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif : le parent implique le navire",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« navigation, trafic et manoeuvre maritime » ; en : « navigation and manoeuvering ~ ship » : la manœuvre d'un navire",
+          "notation": "46C28"
+        }
+      ],
+      "motif": "Le § 6 fait non distinctif ce que le libellé d'un parent implique. Une manœuvre maritime est celle d'un navire ; l'anglais du parent le dit (« ~ ship »).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif",
+      "valeur_premiere": "difference",
+      "decision": "non_distinctif : le rôle du navire dans la manœuvre est dans le parent",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« navigation, trafic et manoeuvre maritime » ; en : « navigation and manoeuvering ~ ship » : la manœuvre d'un navire",
+          "notation": "46C28"
+        }
+      ],
+      "motif": "La règle vaut pour les rôles pris avec leurs termes (§ 6) : la manœuvre du navire est ce que dit le parent.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première marquait le navire et son rôle comme différence ; à la lecture du parent dans ses deux langues, la manœuvre maritime implique le navire."
+  },
+  "fiche_adjugee": "adjugees/a2733b49.json",
+  "regles_creees": []
+}

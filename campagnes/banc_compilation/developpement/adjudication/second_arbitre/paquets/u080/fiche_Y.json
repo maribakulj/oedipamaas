@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4eb46a7e",
+  "notation": "48C8548",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres genres",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« drame religieux », « tragédie », « comédie »… : les sœurs sont des genres nommés ; « autres » couvre le reste",
+     "notation": "48C8541"
+    },
+    {
+     "source": "parent",
+     "citation": "« genres de littérature théâtrale » : le parent",
+     "notation": "48C854"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« genres » désigne ici les espèces de la littérature théâtrale (objet de la notation), non le genre de l'œuvre : pas de D7"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les genres de la littérature théâtrale autres que ceux des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "genres",
+      "sorte": "entite",
+      "type": "lex:genre"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "littérature théâtrale",
+      "sorte": "concept",
+      "type": "lex:littérature"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "théâtrale",
+      "porte_sur": "e2",
+      "propriete": "lex:théâtral"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "de la",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "residu",
+      "marque": "difference",
+      "mots": "autres genres",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "48C8541 (drame religieux), 48C8542 (drame de rhétoricien), 48C8543 ('commedia dell'arte'), 48C8544 (pantomime, masque), 48C8545 (tragédie), 48C8546 (comédie), 48C8547 (pièce satirique, farce)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L4",
+      "description": "élément residu sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D11 (autres) : la classe des genres de la littérature théâtrale, sauf les sept sœurs (residu, L4). Pas de D7 : « genres » est le sujet (littéraire), non le genre de l'œuvre (doute : mot de la famille de 4.1). Les enfants (« spectacle total », « happening ») ne sont pas des sœurs : ils restent dans la classe."
+}

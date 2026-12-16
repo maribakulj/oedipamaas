@@ -1,0 +1,23 @@
+### 2ce8dd4d — 11H(GERVASE & PROTASE)36 (en)
+
+- **Libellé (en)** : personal devotion of St. Gervase & Protase - penitence of male saint
+- **Libellé (fr)** : dévotion personnelle de St Gervais et de St Protais - pénitence du saint
+- **Parent(s)** :
+  - 11H(GERVASE & PROTASE)3 — en : personal devotion of St. Gervase & Protase ; fr : dévotion personnelle de St Gervais et de St Protais
+- **Sœurs** :
+  - 11H(GERVASE & PROTASE)31 — en : personal devotion of St. Gervase & Protase - vocation, conversion of male saint ; fr : dévotion personnelle de St Gervais et de St Protais - vocation, conversion du saint
+  - 11H(GERVASE & PROTASE)32 — en : baptism of St. Gervase and St. Protase ; fr : baptême de St Gervais et de St Protais
+  - 11H(GERVASE & PROTASE)33 — en : personal devotion of St. Gervase & Protase - renouncing worldly goods, ascetic life of male saint ; fr : dévotion personnelle de St Gervais et de St Protais - renonçant aux biens terrestres, vie ascétique du saint
+  - 11H(GERVASE & PROTASE)34 — en : personal devotion of St. Gervase & Protase - vision(s), mystic marriage of male saint ; fr : dévotion personnelle de St Gervais et de St Protais - vision(s), mariage mystique du saint
+  - 11H(GERVASE & PROTASE)35 — en : personal devotion of St. Gervase & Protase - temptation of male saint ; fr : dévotion personnelle de St Gervais et de St Protais - tentations du saint
+  - 11H(GERVASE & PROTASE)37 — en : personal devotion of St. Gervase & Protase - male saint meditating, in ecstasy ; fr : dévotion personnelle de St Gervais et de St Protais - saint en méditation, en extase
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - devotion
+  - penitence
+  - self-castigation
+- **Mots-clés (fr)** :
+  - autopunition
+  - dévotion
+  - pénitence
+- **Notes** : non disponibles dans la base

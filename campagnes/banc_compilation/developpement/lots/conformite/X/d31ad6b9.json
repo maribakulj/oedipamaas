@@ -1,0 +1,43 @@
+{
+  "id": "d31ad6b9",
+  "notation": "92L7213",
+  "langue": "fr",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "activités et relations",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:activité, lex:relation) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:activité",
+          "lex:relation"
+        ],
+        "element": "e2"
+      }
+    },
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "non-agressives, amicales ou neutres",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:non_agressif, lex:amical, lex:neutre) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:non_agressif",
+          "lex:amical",
+          "lex:neutre"
+        ],
+        "element": "e4"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:activité, lex:relation) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2). | c2 (variante_alternative, lecture l1) : union de 3 termes (lex:non_agressif, lex:amical, lex:neutre) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

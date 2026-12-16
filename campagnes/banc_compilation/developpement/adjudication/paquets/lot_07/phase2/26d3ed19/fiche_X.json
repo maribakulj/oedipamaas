@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "26d3ed19",
+  "notation": "94P34",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Perseus with the Gorgon's head",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre une figure (Perseus) et un objet (la tête)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Persée avec la tête coupée de Méduse »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the Gorgon's head",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "génitif saxon : « 's » après une figure (une Gorgone)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Persée avec la tête de la Gorgone",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PERSEUS",
+      "marque": "non_distinctif",
+      "mots": "Perseus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:head",
+      "marque": "difference",
+      "mots": "head"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:gorgon",
+      "marque": "difference",
+      "mots": "Gorgon"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "the Gorgon's head"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(p), ['PERSEUS']), type(v(h), head), type(v(g), gorgon), relation(v(p), with, v(h)), relation(v(h), '''s', v(g)), distincts(v(h), v(g))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 et D4 sur la même tête. Le mot-clé « Gorgon's head » est donné entier, ce qui plaiderait pour un type composé ; mais le génitif saxon est un déclencheur lexical (2.1), je le relève. Doute. Persée est dans le parent et dans toutes les sœurs : non distinctif ; la tête distingue (le libellé ne dit pas « coupée »)."
+}

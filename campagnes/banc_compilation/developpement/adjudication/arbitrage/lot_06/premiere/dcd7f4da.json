@@ -1,0 +1,126 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "dcd7f4da",
+    "notation": "71D1833",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Joseph's house",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » après « house », qui n'est pas un nom d'action"
+        },
+        {
+          "source": "soeurs",
+          "notation": "71D1832",
+          "citation": "« at the door of Joseph's house »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71D183",
+      "mots": "Joseph receives his brothers and Benjamin",
+      "description": "la réception des frères et de Benjamin, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des préparatifs du festin, dans la maison de Joseph",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:preparation",
+            "marque": "difference",
+            "mots": "preparations"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:feast",
+            "marque": "difference",
+            "mots": "feast"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:for",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "for"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:house",
+            "marque": "non_distinctif",
+            "mots": "house"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:at",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "at"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JOSEPH",
+            "marque": "non_distinctif",
+            "mots": "Joseph"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:'s",
+            "vers": "e6",
+            "marque": "non_distinctif",
+            "mots": "'s"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e4",
+              "e6"
+            ],
+            "marque": "non_distinctif",
+            "mots": "'s"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), preparation), type(v(f), feast), relation(v(e), for, v(f)), type(v(h), house), relation(v(e), at, v(h)), nom(v(j), ['JOSEPH']), relation(v(h), '\\'s', v(j)), distincts(v(h), v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le festin est le but des préparatifs (« for ») : sorte concept (R-25), relation lex:for. Le lieu part de l'événement, faute de figure dite (R-3). La maison de Joseph est dans les deux sœurs : non distinctive, avec la possession ; Joseph est dans le parent. Les préparatifs et le festin distinguent."
+}

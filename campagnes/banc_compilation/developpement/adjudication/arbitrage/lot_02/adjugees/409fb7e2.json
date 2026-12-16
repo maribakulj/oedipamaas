@@ -1,0 +1,129 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "409fb7e2",
+    "notation": "11H(BONIFACE)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "'apostle of Germany', and archbishop of Mainz",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux qualités de Boniface, coordonnées par « and », en apposition"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« martyr, 'apôtre de Germanie' et archevêque de Mayence » : même liste"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "concepts": [
+    {
+      "id": "oc:apostle_of_germany",
+      "glose": "titre honorifique de Boniface, missionnaire de la Germanie ; non l'un des Apôtres",
+      "mots": "'apostle of Germany'",
+      "appuis": [
+        {
+          "source": "libelle",
+          "citation": "« 'apostle of Germany' » entre guillemets"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« 'apôtre de Germanie' » entre guillemets"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« apostle of Germany »"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "male saints (with NAME)",
+      "description": "la figure est un saint ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le martyr Boniface, « apôtre de Germanie » et archevêque de Mayence",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "BONIFACE",
+            "marque": "difference",
+            "mots": "Boniface"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:martyr",
+            "marque": "difference",
+            "mots": "martyr"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "oc:apostle_of_germany",
+                "lex:archbishop"
+              ]
+            },
+            "marque": "difference",
+            "mots": "'apostle of Germany', and archbishop"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MAINZ",
+            "marque": "difference",
+            "mots": "Mainz"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "of Mainz"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "axe in root of tree, book pierced by a sword, fountain (springing up from under his staff), whip",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['BONIFACE']), type(v(x), martyr), et([type(v(x), 'oc:apostle_of_germany'), type(v(x), archbishop)]), nom(v(y), ['MAINZ']), relation(v(x), of, v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : « the martyr » est un titre devant le nom (type, 5.13) ; D1 d'épithètes coordonnées sur les deux appositions suivantes (3.12), conjonction ; « 'apostle of Germany' » est un concept déclaré (5.4). « of Mainz » : siège, relation lex:of (3.7). Attributs possibles facultatifs. Le q_ref de Y est corrigé pour écrire le concept (7.1)."
+}

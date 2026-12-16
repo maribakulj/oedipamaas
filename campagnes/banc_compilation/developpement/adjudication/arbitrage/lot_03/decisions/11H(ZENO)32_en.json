@@ -1,0 +1,88 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(ZENO)32",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/98ef44df.json",
+  "empreinte": "6c68e339572af3018e1ebc23e224d26f66c7229a6e087203a9e582d545cae87a"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/98ef44df/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/98ef44df/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction : patient du baptême et de la consécration, agent de la prise de vœux",
+   "valeur_Y": "un événement, union des trois noms d'action, Zénon patient",
+   "valeur_premiere": "comme X",
+   "decision": "rôles de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« baptism, consecration, taking vows of male saint » : le saint prononce les vœux"
+    }
+   ],
+   "motif": "5.6 : le complément d'un nom d'action prend le rôle que lui donnerait le verbe : patient de « baptize », de « consecrate », agent de « take vows ». Une union sur un seul événement impose un rôle commun.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "lemme lex:take_vow",
+   "valeur_Y": "lemme lex:taking_vows",
+   "valeur_premiere": "lemme lex:take_vows",
+   "decision": "lex:take_vows",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« taking vows »"
+    }
+   ],
+   "motif": "R-16 : un gérondif prend l'infinitif ; 5.2 : une locution verbale garde ses mots (« vows »).",
+   "regles": [
+    "R-16"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "type lex:saint et propriété lex:male",
+   "valeur_Y": "type lex:saint et propriété lex:male",
+   "valeur_premiere": "type lex:male_saint",
+   "decision": "type lex:male_saint",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« baptême, consécration, prononciation des voeux du saint » : un seul mot"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : le 4.9 écrit le générique en un type de plus ; le 5.2 en fait un seul type quand l'autre langue le dit d'un mot.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/98ef44df.json",
+ "regles_creees": []
+}

@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "83751167",
+  "notation": "47I15(HOE)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "agricultural implements: hoe",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« agricultural implements (with NAME) » : « hoe » remplit la place du nom, une espèce de ces instruments",
+     "notation": "47I15(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« agricultural implements: coulter » : le même gabarit",
+     "notation": "47I15(COULTER)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« matériel agricole : houe »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une houe (« hoe »), instrument agricole",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "implements",
+      "sorte": "entite",
+      "type": "lex:implement"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "agricultural",
+      "porte_sur": "e1",
+      "propriete": "lex:agricultural"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "hoe",
+      "porte_sur": "e1",
+      "type": "lex:hoe"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), implement), propriete(v(e1), agricultural), type(v(e1), hoe)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Le « : » est une catégorie (D9) ; la espèce « hoe » est un type de plus sur le même référent. « agricultural implements » se décompose (pas de source pour un mot unique). Toutes les sœurs partagent « agricultural implements » : seul « hoe » distingue."
+}

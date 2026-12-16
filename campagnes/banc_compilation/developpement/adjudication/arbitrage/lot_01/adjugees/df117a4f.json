@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df117a4f",
+  "notation": "96B431",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "96B43",
+   "mots": "Iris, qui a pris la forme de Béroé, une vieille femme, incite les femmes troyennes à la rébellion; sur quoi celles-ci incendient les navires",
+   "description": "l'épisode d'Iris et de la rébellion, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une pluie diluvienne éteint l'incendie que les femmes troyennes ont allumé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:pluie",
+      "mots": "pluie"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:diluvien",
+      "mots": "diluvienne"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:éteindre",
+      "mots": "éteint"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "pluie diluvienne éteint"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:incendie",
+      "mots": "incendie"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "éteint l'incendie"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:allumer",
+      "mots": "allumé"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "l'incendie allumé"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:femme",
+      "mots": "femmes"
+     },
+     {
+      "id": "e10",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e9",
+      "propriete": "lex:troyen",
+      "mots": "troyennes"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e9",
+      "mots": "par les femmes"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), pluie), propriete(v(x1), diluvien), evenement(v(ev3), 'éteindre'), role(v(ev3), agent, v(x1)), type(v(x5), incendie), role(v(ev3), patient, v(x5)), evenement(v(ev7), allumer), role(v(ev7), patient, v(x5)), type(v(x9), femme), propriete(v(x9), troyen), role(v(ev7), agent, v(x9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. Aucun déclencheur : la pluie et l'incendie ne sont pas des figures, « allumé par » n'a qu'une figure. Passif : les femmes agent (5.6). Le parent dit que les femmes incendient les navires : l'incendie allumé est non distinctif (implication discutable) ; la pluie qui l'éteint distingue."
+}

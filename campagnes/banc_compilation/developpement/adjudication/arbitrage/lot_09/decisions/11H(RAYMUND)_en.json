@@ -1,0 +1,85 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(RAYMUND)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/7a403d0c.json",
+  "empreinte": "2e14ad3e3c37b82eaa49dd58f389ef13c0e496ec3018dedfbfbfa4feaa3c5a05"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/7a403d0c/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/7a403d0c/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D4 (« of the Mercedarians » : le complément n'est pas une figure)",
+   "valeur_Y": "D4 possession_parente « founder of the Mercedarians »",
+   "valeur_premiere": "D4 « founder of the Mercedarians »",
+   "decision": "D4 relevé",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« founder of the Mercedarians » : « of » suivi d'un groupe de personnes, après « founder », qui n'est pas un nom d'action"
+    }
+   ],
+   "motif": "2.1 et 3.7 : « of » suivi d'une figure (personne, groupe de personnes) quand la tête n'est pas un nom d'action est un D4. Les Mercédaires sont des religieux ; un déclencheur oublié est une erreur de la fiche qui l'oublie (GUIDE_ADJUDICATION 4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« Dominican friar and founder of the Mercedarians »",
+   "valeur_Y": "« the Dominican friar and founder of the Mercedarians »",
+   "valeur_premiere": "« the Dominican friar and founder of the Mercedarians »",
+   "decision": "l'étendue avec le déterminant",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the Dominican friar and founder of the Mercedarians » : « the » est le déterminant du premier terme"
+    }
+   ],
+   "motif": "2.2 : l'étendue d'un D1 prend chaque terme avec ses déterminants et ses adjectifs. Erreur sur l'étendue seule, sans effet sur la fonction (4.2 bis).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "pas de distincts entre Raymund et les Mercédaires",
+   "valeur_Y": "distincts entre Raymund et les Mercédaires",
+   "valeur_premiere": "distincts",
+   "decision": "distincts entre le possesseur et le possédé",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« founder of the Mercedarians » : le fondateur et le groupe qu'il fonde"
+    }
+   ],
+   "motif": "3.7 et 5.8 : un possesseur et un possédé sont deux figures, avec distincts entre eux ; sans cet élément, un même référent pourrait satisfaire Raymund et les Mercédaires. Conséquence du D4.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait « Mercedarians » comme un nom de groupe (clé MERCEDARIANS, 5.3) ; X et Y s'accordent sur un type lex:mercedarian, que l'autre langue (« l'ordre de Notre-Dame-de-la-Merci ») rend défendable : accord non rouvert (O-9)."
+ },
+ "fiche_adjugee": "adjugees/7a403d0c.json",
+ "regles_creees": []
+}

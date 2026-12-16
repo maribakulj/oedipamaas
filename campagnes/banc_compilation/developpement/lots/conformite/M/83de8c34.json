@@ -1,0 +1,27 @@
+{
+  "id": "83de8c34",
+  "notation": "45C8",
+  "langue": "fr",
+  "annotateur": "M",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "la religion et au bien-être physique",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:religion, lex:bien_être_physique) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:religion",
+          "lex:bien_être_physique"
+        ],
+        "element": "e2"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:religion, lex:bien_être_physique) portée par e2, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/M/fiches.json"
+}

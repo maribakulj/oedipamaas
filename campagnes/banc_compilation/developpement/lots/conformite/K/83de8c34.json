@@ -1,0 +1,21 @@
+{
+  "id": "83de8c34",
+  "notation": "45C8",
+  "langue": "fr",
+  "annotateur": "K",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "à la religion et au bien-être physique",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e2 dont les mots « la religion et au bien-être physique » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e2 dont les mots « la religion et au bien-être physique » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/K/fiches.json"
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(ALEXANDER THE GREAT)5341",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/aa069bb4.json",
+    "empreinte": "e261e51256263b4a49104bd324218b76180d12e7743a58e29e9feca06c8ac35a"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/aa069bb4/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/aa069bb4/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "les clés : rôle theme",
+      "valeur_Y": "les clés : rôle patient",
+      "valeur_premiere": "les clés : rôle patient",
+      "decision": "rôle patient",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« receiving the keys » : « the keys », objet direct du verbe"
+        }
+      ],
+      "motif": "Point de rôle (compté à part, O-15). Les clés sont l'objet direct de « receiving », verbe transitif, et non le contenu d'une parole : patient, par R-7 ; R-27 ne s'applique pas.",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/aa069bb4.json",
+  "regles_creees": []
+}

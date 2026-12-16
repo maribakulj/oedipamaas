@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bd616288",
+  "notation": "31A2363",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "couché sur un flanc, étendu",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux états coordonnés qui qualifient la même figure"
+    },
+    {
+     "source": "parent",
+     "notation": "31A236",
+     "citation": "« figure couchée » : la figure vient du parent"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figure couchée sur un flanc, étendue",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "herite": true,
+      "sorte": "individu",
+      "type": "lex:figure"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "couché",
+      "porte_sur": "e1",
+      "propriete": "lex:couché"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "flanc",
+      "sorte": "individu",
+      "type": "lex:flanc"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "sur",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "étendu",
+      "porte_sur": "e1",
+      "propriete": "lex:étendu"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), figure), propriete(v(x1), 'couché'), type(v(x3), flanc), relation(v(x1), sur, v(x3)), propriete(v(x1), 'étendu')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D1 « couché sur un flanc, étendu » : deux états d'une même figure (3.12) ; l'énumération est exclue (R-9). La figure est héritée du parent « figure couchée » (5.11) ; « couché » non distinctif, le flanc et « étendu » distinguent."
+}

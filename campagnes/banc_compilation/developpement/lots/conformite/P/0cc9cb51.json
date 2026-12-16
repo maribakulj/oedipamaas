@@ -1,0 +1,11 @@
+{
+  "id": "0cc9cb51",
+  "notation": "71H5322",
+  "langue": "en",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

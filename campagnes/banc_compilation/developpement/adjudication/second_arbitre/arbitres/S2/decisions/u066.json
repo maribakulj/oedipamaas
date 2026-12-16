@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25F38(BUSTARD)",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u066.json",
+  "empreinte": "b59e39ed079501da7e489545c0923149c64ab9b85e386f5783a91942798ed9d8"
+ },
+ "fiches": {
+  "X": "paquets/u066/fiche_X.json",
+  "Y": "paquets/u066/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "référent e1 : sorte individu",
+   "valeur_Y": "référent e1 : sorte entite",
+   "valeur_premiere": "référent e1 : sorte individu (R-4)",
+   "decision": "point de sorte : le référent e1 est de sorte individu",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« oiseaux coureurs et gallinacés : outarde » : l'espèce « outarde » est au singulier"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte que donne le mot de l'espèce, individu au singulier.",
+   "regles": [
+    "R-4"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u066.json",
+ "regles_creees": []
+}

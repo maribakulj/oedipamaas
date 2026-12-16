@@ -1,0 +1,70 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/b5c4c3f2.json",
+  "empreinte": "e3b463c7a94b13b08c23f1546ab811f9ae60342fb24f80f941ed4dfeef550f91"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/b5c4c3f2/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/b5c4c3f2/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "événement lex:relation et propriété lex:charnel",
+   "valeur_Y": "référent concept lex:relation_charnelle",
+   "valeur_premiere": "référent concept lex:relation et propriété lex:charnel",
+   "decision": "concept lex:relation_charnelle",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« when found guilty of fornication » : un seul mot"
+    },
+    {
+     "source": "libelle",
+     "citation": "« pour relations charnelles » : la cause de la peine"
+    }
+   ],
+   "motif": "5.2 : un groupe de mots est un seul type quand l'autre langue le dit d'un mot. La cause introduite par « pour » n'est pas figurée : un concept, non un événement. [règles : A3-4]",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "événement lex:enterrer et propriété lex:vivant",
+   "valeur_Y": "événement lex:enterrer et propriété lex:vivant",
+   "valeur_premiere": "événement lex:enterrer_vivant",
+   "decision": "lex:enterrer_vivant",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« enterrer vivant » : le groupe entier"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : 5.2, un groupe de mots s'écrit en un seul type quand les mots-clés le donnent entier.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "« relations charnelles » : la lecture première décomposait (lex:relation, lex:charnel) ; l'autre langue fixe un type composé."
+ },
+ "fiche_adjugee": "adjugees/b5c4c3f2.json",
+ "regles_creees": []
+}

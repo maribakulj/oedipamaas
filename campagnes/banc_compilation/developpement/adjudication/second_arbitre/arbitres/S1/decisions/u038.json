@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "44BB16511",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u038.json",
+    "empreinte": "ba82cfaec90c9e0cb442257e800f579f8c5a3421fb6b0feb7f9739a378f3b6fc"
+  },
+  "fiches": {
+    "X": "paquets/u038/fiche_X.json",
+    "Y": "paquets/u038/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« female ruler » : type lex:ruler et propriété lex:female",
+      "valeur_Y": "type lex:ruler et propriété lex:female",
+      "valeur_premiere": "type lex:ruler et propriété lex:female",
+      "decision": "« female ruler » : un seul type composé lex:female_ruler ; pas de propriété lex:female",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« souveraine » : « female ruler » dit d'un seul mot"
+        },
+        {
+          "source": "parent",
+          "notation": "44BB1651",
+          "citation": "« … - BB - female ruler » ; fr : « … - BB - souveraine »"
+        }
+      ],
+      "motif": "5.2, texte explicite : hors d'une union, un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot ; le français dit « souveraine ». L'accord, qui décompose en type et propriété, contredit ce texte : rouvert (O-9). Ma lecture première décomposait aussi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première décomposait « female ruler » ; le 5.2 en fait un seul type composé (l'autre langue dit « souveraine »)."
+  },
+  "fiche_adjugee": "adjugees/u038.json",
+  "regles_creees": []
+}

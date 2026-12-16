@@ -1,0 +1,152 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f9545584",
+  "notation": "11H(ATHANASIUS)83",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Athanase le Grand, évêque d'Alexandrie; attributs possibles : livre, des hérétiques foulés aux pieds, rouleau - actions posthumes, apparitions du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(ATHANASIUS)83 : nom entre parenthèses puis suffixe 83 ; le libellé nomme Athanase"
+    },
+    {
+     "source": "parent",
+     "citation": "« … - événements ayant lieu après la mort ~ saint » : le même gabarit",
+     "notation": "11H(ATHANASIUS)8"
+    },
+    {
+     "source": "soeurs",
+     "citation": "11H(ATHANASIUS)84 « … - béatification, canonisation du saint »",
+     "notation": "11H(ATHANASIUS)84"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "actions posthumes, apparitions",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« posthumous deeds, appearances of male saints » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« apparition » n'est qu'un mot d'un terme (« apparitions du saint ») et « exploit » n'est pas un terme : aucune source de synonymie (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les actions posthumes ou les apparitions de saint Athanase",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ATHANASIUS",
+       "ATHANASE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Athanase"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:évêque",
+      "marque": "non_distinctif",
+      "mots": "évêque"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ALEXANDRIE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Alexandrie"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "d'"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:action_posthume",
+        "lex:apparition"
+       ]
+      },
+      "marque": "difference",
+      "mots": "actions posthumes, apparitions"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "apparitions du saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : livre, des hérétiques foulés aux pieds, rouleau",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ATHANASIUS', 'ATHANASE']), type(v(x1), 'évêque'), nom(v(x2), ['ALEXANDRIE']), relation(v(x1), de, v(x2)), type(v(x1), saint), ou([evenement(v(e3), action_posthume), evenement(v(e3), apparition)]), role(v(e3), agent, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 + D1. « le Grand » : surnom, pas de clé. « du saint » : générique de X, pas de D4 ; « saint » non distinctif (parent, sœurs). Doute sur le rôle d'« apparitions du saint » : j'ai mis agent pour les deux termes de l'union. Le « du saint » porte sur les deux termes, hors de l'étendue (2.2)."
+}

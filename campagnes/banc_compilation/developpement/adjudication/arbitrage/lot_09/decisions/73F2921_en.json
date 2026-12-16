@@ -1,0 +1,115 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73F2921",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/50737c2e.json",
+  "empreinte": "40b8024dc928b8820f644113d726618cbfdaad89bd9bdf507f978f167cfc1544"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/50737c2e/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/50737c2e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« story » : un theme de sujet le mariage, d'aspect le mot de rubrique (concept)",
+   "valeur_Y": "« story of » omis (lu comme le préfixe de gabarit)",
+   "valeur_premiere": "un theme de sujet le mariage, d'aspect « story »",
+   "decision": "un theme : sujet le mariage (conjoint), aspect « story » (concept) ; L1",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« story of the wedding … » : « story of » sans parenthèses, dans le libellé même"
+    },
+    {
+     "source": "enfants",
+     "citation": "« the cup-bearer is killed by a lion at the well ~ wedding of the king's daughter in Andrapolis » : la notation couvre le récit, non la seule noce",
+     "notation": "73F29214"
+    }
+   ],
+   "motif": "4.9 et 2.1 n'exemptent que le préfixe entre parenthèses ; le 5.1 garde dans Φ tout mot du libellé : omettre « story » est exclu. Règle A9-2 (extension de R-19 à « story of » suivi d'un événement) : un theme de sujet l'événement, d'aspect le mot de rubrique.",
+   "regles": [
+    "R-19"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« in Andrapolis » : rôle lieu du mariage",
+   "valeur_Y": "l1 : rôle lieu du mariage ; l2 : relation lex:in de la fille vers Andrapolis",
+   "valeur_premiere": "relation lex:in de la fille vers Andrapolis",
+   "decision": "une relation lex:in de la fille vers Andrapolis",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the king's daughter in Andrapolis » : un complément de lieu prépositionnel, la figure étant dite"
+    }
+   ],
+   "motif": "R-3 : un complément de lieu prépositionnel s'écrit par une relation de la figure vers le lieu, non par le rôle lieu ; la relation ne part de l'événement que si le libellé ne dit pas la figure. L'écriture retenue est celle de la lecture l2 de Y.",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque (rattachement de « in Andrapolis » au mariage ou à la fille)",
+   "valeur_premiere": "aucune",
+   "decision": "aucune : les deux rattachements donnent le même Φ",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« the wedding of the king's daughter in Andrapolis » : la fille est la figure du mariage"
+    }
+   ],
+   "motif": "Par R-3, que le lieu situe la noce ou la fille, il s'écrit par la même relation de la figure vers le lieu : les deux lectures de Y ont alors le même Φ, et deux lectures de même Φ n'en font qu'une (8.1).",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "la fille : rôle patient du mariage",
+   "valeur_Y": "la fille : rôle agent",
+   "valeur_premiere": "agent",
+   "decision": "rôle agent",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« wedding of the king's daughter » : nom d'action d'un verbe intransitif (se marier) dont la fille accomplit l'action"
+    }
+   ],
+   "motif": "5.6 : le complément d'un nom d'action prend le rôle que lui donnerait le verbe ; « the daughter weds » est intransitif et la fille en est le sujet qui agit, comme « the dance of Salome » : agent. Point de rôle.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/50737c2e.json",
+ "regles_creees": []
+}

@@ -1,0 +1,103 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5fcdb740",
+  "notation": "71E522",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Joshua 3-4)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros entre parenthèses, après l'intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Joshua 03-04 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E52",
+   "mots": "the conquest of Canaan by the Israelites under Joshua's leadership (part I)",
+   "description": "la conquête de Canaan sous Josué"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Israélites arrivent au Jourdain",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "mots": "the Israelites"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:come",
+      "mots": "come"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Israelites come"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JORDAN",
+      "mots": "Jordan"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:to",
+      "vers": "e4",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(i),['ISRAELITES']), evenement(v(e),come), role(v(e),agent,v(i)), nom(v(j),['JORDAN']), relation(v(i),to,v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Groupe nommé : « the Israelites » en majuscule dans les deux langues, donc un nom (5.3). But du déplacement : relation de la figure vers le lieu (3.6). Le renvoi est hors de Φ. Les Israélites, dans le parent : non distinctifs."
+}

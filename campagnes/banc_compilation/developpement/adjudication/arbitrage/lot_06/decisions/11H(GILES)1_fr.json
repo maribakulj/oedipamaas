@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(GILES)1",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/fe460a60.json",
+    "empreinte": "b84bb84dc6c4ac3aaf3eb6d613bf202692602ba35dd1417ec1106c560b47a1a4"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/fe460a60/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/fe460a60/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [Gilles], aspect [aspects, spécifique] ; « saint » type de Gilles",
+      "valeur_Y": "theme : sujets [aspects spécifiques, concept], aspect [« saint », type sur Gilles]",
+      "valeur_premiere": "theme : sujets [Gilles], aspect [aspects, spécifique]",
+      "decision": "un theme de sujet Gilles et d'aspect « aspects spécifiques »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« - aspects spécifiques ~ saint » : un mot de rubrique après le tiret, puis le générique qui reprend X"
+        },
+        {
+          "source": "enfants",
+          "citation": "« … - male saint as patron, protector, intercessor » : des images de Gilles lui-même",
+          "notation": "11H(GILES)11"
+        }
+      ],
+      "motif": "Le 4.9 est explicite : après le tiret d'une notation à nom, un mot de rubrique (« specific aspects ») donne un theme de sujets X, et le générique (« saint », « male saint ») est X lui-même, type de plus. Faire des aspects le sujet et du saint l'aspect inverse ce que le guide prescrit.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/fe460a60.json",
+  "regles_creees": []
+}

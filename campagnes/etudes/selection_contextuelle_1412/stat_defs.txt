@@ -1,0 +1,15 @@
+fr entrees 121576 sans sens 31332 >=2 sens 69080 part >=2 parmi >=1 : 76.5% moy(>=1) 5.20 p90 9 max 103
+en entrees 115193 sans sens 22138 >=2 sens 69414 part >=2 parmi >=1 : 74.6% moy(>=1) 4.54 p90 9 max 70
+0
+('fr', 'bilingue') 43409
+('en', 'bilingue') 41325
+('en', 'bilingue,bilingue') 17426
+('fr', '') 16611
+('fr', 'bilingue,bilingue') 16172
+('en', 'aucun') 9282
+('fr', 'aucun') 8636
+('en', '') 7443
+('en', 'hierarchie') 7392
+('fr', 'hierarchie') 5164
+('fr', 'aucun,aucun') 5044
+('en', 'unique') 4892

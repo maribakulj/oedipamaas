@@ -1,0 +1,21 @@
+{
+  "id": "0e0d2552",
+  "notation": "11P110",
+  "langue": "en",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "the Church (or Religion)",
+      "fonction": "variante_alternative",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e2 dont les mots « Church (or Religion) » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e2 dont les mots « Church (or Religion) » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

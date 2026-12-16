@@ -1,0 +1,103 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cc5b55f2",
+    "notation": "92N7",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other gods of the underworld",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "les sœurs 92N1 à 92N6 nomment des dieux des Enfers particuliers",
+          "notation": "92N1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« other gods of the underworld (with NAME) »",
+          "notation": "92N7(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des dieux des Enfers autres que ceux des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:god",
+            "marque": "non_distinctif",
+            "mots": "gods"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:underworld",
+            "marque": "non_distinctif",
+            "mots": "underworld"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2",
+            "marque": "non_distinctif",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "residu",
+            "classe": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "sauf": "les dieux des sœurs 92N1 à 92N6",
+            "marque": "difference",
+            "mots": "other"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L4",
+            "description": "« other » : ce que ne couvrent pas les sœurs"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« of the underworld » : « of » suivi d'un lieu, pas de D4 ; une relation lex:of (3.7). Les dieux, le lieu et la relation viennent du parent (« gods of the underworld ») : non distinctifs ; seul le résidu distingue."
+}

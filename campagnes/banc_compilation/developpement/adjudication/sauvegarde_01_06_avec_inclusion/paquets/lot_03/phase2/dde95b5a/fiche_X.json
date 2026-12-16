@@ -1,0 +1,201 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dde95b5a",
+  "notation": "11P32",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "d'Orient, de Grèce et de Russie",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Église orthodoxe grecque », « Église orthodoxe russe » : les termes listés séparément"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Eastern, Greek and Russian orthodox churches » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "structure ~ Églises orthodoxes d'Orient, de Grèce et de Russie",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« structure ~ Églises protestantes » : le même « ~ »",
+     "notation": "11P34"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11P3",
+   "mots": "dignitaires, religieux et autres préposés du culte",
+   "description": "le parent couvre aussi les dignitaires ; le libellé ne reprend que la structure"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la structure, sous l'aspect des Églises orthodoxes d'Orient, de Grèce ou de Russie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:structure",
+      "mots": "structure",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:église",
+      "mots": "Églises",
+      "id": "e2"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:orthodoxe",
+      "mots": "orthodoxes",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ORIENT",
+      "mots": "Orient",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4",
+      "mots": "d'",
+      "id": "e5"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "GRECE",
+      "mots": "Grèce",
+      "id": "e6"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e6",
+      "mots": "de Grèce",
+      "id": "e7"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "RUSSIE",
+      "mots": "Russie",
+      "id": "e8"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e8",
+      "mots": "de Russie",
+      "id": "e9"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9"
+      ],
+      "mots": "~",
+      "id": "e10"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e4",
+        "e5"
+       ],
+       [
+        "e6",
+        "e7"
+       ],
+       [
+        "e8",
+        "e9"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre la structure et les Églises"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Énumération de trois origines (mots-clés séparés) : une disjonction de trois branches, les noms de lieu en clés (5.3). Y du « ~ » (Églises et leurs origines) entre dans l'aspect ; X = structure (parent). Le « ~ » manque aux sœurs 11P31 et 11P37 : différence."
+}

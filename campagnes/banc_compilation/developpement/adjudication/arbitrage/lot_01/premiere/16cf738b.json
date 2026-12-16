@@ -1,0 +1,99 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "16cf738b",
+    "notation": "42AA511",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "learning to walk, the first steps",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« apprendre à marcher, les premiers pas » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« step », « walking » : des mots des termes, non des termes entiers : ils ne comptent pas (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "42AA51",
+      "mots": "toddler",
+      "description": "le petit enfant, que le libellé ne nomme pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une fille qui apprend à marcher, qui fait ses premiers pas",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:learn_to_walk",
+                "lex:first_step"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "learning to walk, the first steps"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:girl",
+            "marque": "non_distinctif",
+            "mots": "girl"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "learning"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([evenement(v(e), learn_to_walk), evenement(v(e), first_step)]), type(v(g), girl), role(v(e), agent, v(g))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une fille, et un autre enfant, distinct d'elle, qui apprend à marcher",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« toddler - AA - girl » : la fille est le petit enfant, celui qui apprend à marcher (4.10)",
+          "notation": "42AA51"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées, deux parents (4.10) : l'apprentissage vient de 42A511, la fille de 42AA51, qui fait d'elle le petit enfant ; le rôle est non distinctif (§ 6). Aucune différence. Le D1 (gérondif et groupe nominal, tous deux nominaux) est une énumération par défaut (3.2) ; « first » est un ordinal, sans construction. Le petit enfant du parent n'est pas redit : contexte."
+}

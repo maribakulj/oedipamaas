@@ -1,0 +1,70 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92LL714112",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/04e6eb02.json",
+  "empreinte": "1028cc5525a89a5bbbd97d6dfb2bdab06c5ca45bb9a09ac20ac7b70d5655a210"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/04e6eb02/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/04e6eb02/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un second référent (centaures femelles) sans lien avec Eurytion",
+   "valeur_Y": "centaure et femelle portés par Eurytion",
+   "valeur_premiere": "centaure et femelle portés par Eurytion",
+   "decision": "la qualification porte sur Eurytion",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« fight of Lapiths and centaurs at the wedding of Pirithous and Hippodamia - LL - female centaurs (in general) » : la qualification porte sur les centaures du combat",
+     "notation": "92LL71411"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« the centaur Eurytion tries to carry off Hippodamia, the bride - LL - female centaurs (in general) » : Eurytion est le centaure",
+     "notation": "92LL714111"
+    }
+   ],
+   "motif": "4.10 : Φ rattache la qualification au référent que fixe le parent qualifié, ici les centaures du combat ; le seul centaure de la scène est Eurytion. Un référent de plus, sans lien, n'est pas ce rattachement.",
+   "regles": []
+  },
+  {
+   "point": "c2.etendue",
+   "valeur_X": "« (in general) »",
+   "valeur_Y": "« female centaurs (in general) »",
+   "valeur_premiere": "« (in general) »",
+   "decision": "« (in general) »",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« female centaurs (in general) » : la marque est entre parenthèses"
+    }
+   ],
+   "motif": "2.2 : pour D10 et D11, une marque entre parenthèses s'étend seule (« (in general) »).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/04e6eb02.json",
+ "regles_creees": []
+}

@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dcb49e8b",
+  "notation": "25F72(SQUID)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "molluscs: squid",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "25F72(...)",
+     "notation": "« molluscs (with NAME) » : « squid » remplit la place du nom, une espèce de mollusque"
+    },
+    {
+     "source": "soeurs",
+     "citation": "25F72(OCTOPUS)",
+     "notation": "« molluscs: octopus » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un calmar, qui est un mollusque",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:mollusc",
+      "marque": "non_distinctif",
+      "mots": "molluscs"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:squid",
+      "marque": "difference",
+      "mots": "squid"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), mollusc), type(v(x), squid)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un seul « : » (D9), catégorie (4.3). Anomalie de la feuille : le libellé « autre langue » et les mots-clés français de cette unité (« Persès (+ apothéose …) », « Gaia, Titans … ») appartiennent à une autre notation ; je ne m'en suis pas servi. L'enfant 25FF72(SQUID) donne « calmar » : accord avec le libellé anglais."
+}

@@ -1,0 +1,104 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(FOURTEEN HOLY HELPERS)13",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/1147da7d.json",
+    "empreinte": "c969bdce13194a023369102d311feb1560f89e4b5b6d9cd6b6c6711ea8f2788e"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/1147da7d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/1147da7d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D4 « group of fourteen auxiliary saints »",
+      "valeur_Y": "pas de D4",
+      "valeur_premiere": "pas de D4",
+      "decision": "pas de D4",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« group of fourteen auxiliary saints » : le groupe est fait des saints"
+        }
+      ],
+      "motif": "Le 3.7 exclut le « of » de contenu (« a cup of wine ») : le groupe n'a pas les saints pour possesseurs, il est fait d'eux. Pas de D4 ; un seul référent, le groupe, de type saint.",
+      "regles": []
+    },
+    {
+      "point": "c2.fonctions",
+      "valeur_X": "numeral epithete_d_un_ensemble (c3 de X)",
+      "valeur_Y": "numeral, cardinalite_figuree et epithete_d_un_ensemble en alternative",
+      "valeur_premiere": "numeral cardinalite_figuree",
+      "decision": "cardinalite_figuree seule",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« group of fourteen auxiliary saints together » et les quatorze noms : les quatorze sont figurés"
+        }
+      ],
+      "motif": "Le 4.6 réserve epithete_d_un_ensemble au numéral qui nomme un ensemble sans exiger que tous soient figurés ; le libellé les dit ensemble (« together ») et les nomme un à un : cette valeur est exclue.",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "aucune",
+      "valeur_Y": "intrinseque",
+      "valeur_premiere": "aucune",
+      "decision": "aucune",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« together » et les quatorze noms"
+        }
+      ],
+      "motif": "Conséquence du point c2.fonctions : une source exclut la seconde lecture de Y ; une seule lecture reste (4.1, 8.3).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male saint » : type lex:male_saint sur le groupe",
+      "valeur_Y": "propriété lex:male sur le groupe",
+      "valeur_premiere": "type lex:male_saint",
+      "decision": "lex:male_saint (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« saint comme fondateur d'un Ordre » : « saint », un seul mot"
+        }
+      ],
+      "motif": "Même lecture (le générique reprend le groupe, 4.9). Le 4.2 retient l'écriture du 5.2 : un seul type composé quand l'autre langue le dit d'un seul mot.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait aussi la propriété « together » : X et Y l'omettent toutes deux ; ce point n'est pas relevé entre elles et je ne le rouvre pas."
+  },
+  "fiche_adjugee": "adjugees/1147da7d.json",
+  "regles_creees": []
+}

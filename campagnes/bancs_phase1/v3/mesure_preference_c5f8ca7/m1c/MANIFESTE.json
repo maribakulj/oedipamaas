@@ -1,0 +1,87 @@
+{
+ "objet": "M1 (c), préparation seulement : l'échantillon tiré au sort d'éléments (texte, occurrence, sens témoin) à annoter à l'aveugle, pour mesurer si le sens que la preuve emploie est celui du mot dans le texte, sous la politique historique et sous rang_traduction_cumule (docs/POLITIQUE_PREFERENCE.md, § 9, M1 (c)). AUCUNE ANNOTATION n'a été faite par cette mission.",
+ "graine": 20261214,
+ "graines": {
+  "tirage": "random.Random('20261214:m1c:echantillon:<langue>:<strate>').sample(éléments triés par (langue, fiche, genre, nœud, sens), n)",
+  "identifiants": "random.Random('20261214:m1c:ids') : 8 caractères hexadécimaux, triés puis mélangés, attribués aux éléments triés",
+  "ordre": "random.Random('20261214:m1c:ordre:<langue>').shuffle(éléments)"
+ },
+ "definitions": {
+  "element": "(texte = (langue, fiche, genre), nœud o, sens témoin s0) d'un appui lexical (chemin ou couverture) d'une preuve d'un code conditionnel des passes de codage en calcul complet (mesure_pref.pl)",
+  "strates": {
+   "H_seul": "témoin dans la passe historique et dans aucune preuve de la passe rang_traduction_cumule",
+   "R_seul": "l'inverse",
+   "commun": "témoin dans les deux passes"
+  },
+  "textes": "les textes mesurés complets dans les deux passes (les textes interrompus par la garde de mur dans l'une ou l'autre sont exclus et listés dans intermediaires/stat_00.json)",
+  "questions": "E1 et E2 de X7.1 (diagnostic_x71_dev) ; E3 et K non reprises",
+  "blindage": "la feuille ne montre ni la politique, ni les règles, ni la strate, ni la passe, ni la notation ; la clé (cle/cle_m1c.json) porte strate, passes, rangs et lemmes français par source"
+ },
+ "effectifs": {
+  "fr": {
+   "H_seul": 1340,
+   "R_seul": 1540,
+   "commun": 17389
+  },
+  "en": {
+   "H_seul": 487,
+   "R_seul": 540,
+   "commun": 6381
+  }
+ },
+ "elements_tires": {
+  "fr": {
+   "commun": 40,
+   "H_seul": 40,
+   "R_seul": 40
+  },
+  "en": {
+   "H_seul": 40,
+   "R_seul": 40,
+   "commun": 40
+  }
+ },
+ "n_par_strate_et_par_langue": 40,
+ "elements_total": 240,
+ "textes_exclus": [
+  [
+   "fr",
+   42,
+   "indetermine"
+  ],
+  [
+   "fr",
+   70,
+   "indetermine"
+  ],
+  [
+   "fr",
+   126,
+   "negatif"
+  ],
+  [
+   "fr",
+   200,
+   "indetermine"
+  ]
+ ],
+ "sources": {
+  "codage_H": {
+   "dossier": "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/codage_H_complet",
+   "codage.jsonl": "7a45f19de6fc5ec90b0e8e8b877f385e744694056ad1291f8757352a1c6df3d0",
+   "alternatives.jsonl": "8eb02af2464767d8ebbf77402aa735966e68c6f49867055c6b06f5273359f8c9",
+   "commit": "c5f8ca710864a7be589f8b805240d61e54652508"
+  },
+  "codage_R": {
+   "dossier": "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/codage_R_complet",
+   "codage.jsonl": "0191184e8d3dd3a4741d7352d6b611a0045d609d3b7ddf89258a8c388bf78b25",
+   "alternatives.jsonl": "eeb8d0d1fe0fa996ce16701c9ef70761046ad15bd49077e97954b28100717ed4",
+   "commit": "c5f8ca710864a7be589f8b805240d61e54652508"
+  },
+  "textes.json": "0f4a46de5751c56e50612b8511b7d64d4e4d286ba6ecd687ebc5df8782a110e7"
+ },
+ "python": "3.13.18",
+ "plateforme": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+ "swipl": "SWI-Prolog version 11.0.0 for x86_64-linux",
+ "reste_a_faire": "l'annotation à l'aveugle par des annotateurs indépendants (feuilles/sens_fr.json, sens_en.json ; réponses attendues au format de l'en-tête), puis le dépouillement avec la clé (strate, rangs) ; non fait ici, sur instruction."
+}

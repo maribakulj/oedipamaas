@@ -1,0 +1,28 @@
+{
+  "id": "a63470b0",
+  "notation": "98B(SOCRATES)1",
+  "langue": "fr",
+  "annotateur": "Y",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "petite enfance, enfance, éducation",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:petite_enfance, lex:enfance, lex:éducation) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:petite_enfance",
+          "lex:enfance",
+          "lex:éducation"
+        ],
+        "element": "e6"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (variante_alternative, lecture l1) : union de 3 termes (lex:petite_enfance, lex:enfance, lex:éducation) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Y/fiches.json"
+}

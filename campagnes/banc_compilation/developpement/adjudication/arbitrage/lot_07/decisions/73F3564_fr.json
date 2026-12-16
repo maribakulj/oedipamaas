@@ -1,0 +1,73 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F3564",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/fee0a866.json",
+    "empreinte": "fb1de7b8e962b08e8a3c3f4533b885cd9939699432c071c75a63a6f53fa3264c"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/fee0a866/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/fee0a866/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle lieu de l'événement vers le ciel",
+      "valeur_Y": "relation lex:à de l'âme (le patient) vers le ciel",
+      "valeur_premiere": "relation lex:à des anges (l'agent) vers le ciel",
+      "decision": "relation lex:à des anges vers le ciel",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« des anges portent l'âme d'Étienne au ciel » : « au ciel » est le but du déplacement ; les anges sont l'agent de « portent »"
+        }
+      ],
+      "motif": "R-3 : le but d'un déplacement s'écrit par une relation lex:<préposition> de la figure vers le lieu, jamais par le rôle lieu (X). 3.6 dit de quelle figure : « la figure est l'agent du verbe » ; le but est une relation « de la figure (non de l'événement) ». La relation de Y part du patient. Doute : le guide ne décrit pas le but d'un verbe transitif de transport.",
+      "regles": [
+        "R-3"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "pas de distincts entre les anges et l'âme",
+      "valeur_Y": "pas de distincts entre les anges et l'âme",
+      "valeur_premiere": "distincts(anges, âme)",
+      "decision": "distincts(anges, âme)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« des anges portent l'âme d'Étienne au ciel » : « au ciel » est le but du déplacement ; les anges sont l'agent de « portent »"
+        },
+        {
+          "source": "libelle",
+          "citation": "« portent » : un verbe non réfléchi, agent les anges, patient l'âme"
+        }
+      ],
+      "motif": "Accord rouvert (O-9 : contraire à un texte explicite). 5.8 : distincts s'écrit entre « l'agent et le patient d'un verbe non réfléchi ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait de plus un D2 (l'âme comptée comme figure) ; X et Y s'accordent à ne pas le relever, accord non rouvert (O-9 : le guide ne dit pas si une âme est une figure). Sans effet sur Φ."
+  },
+  "fiche_adjugee": "adjugees/fee0a866.json",
+  "regles_creees": []
+}

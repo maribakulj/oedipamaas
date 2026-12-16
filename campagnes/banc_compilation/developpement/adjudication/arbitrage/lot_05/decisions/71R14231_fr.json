@@ -1,0 +1,107 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71R14231",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/51457a4d.json",
+    "empreinte": "69b0a27eaee4d72149178f3fbf8792970d1aae318392496d0510289258db294e"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/51457a4d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/51457a4d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "… la met sur la sienne, et frappe Darius (c5 de X)",
+      "valeur_Y": "… la met sur la sienne, et frappe Darius au visage de la main gauche",
+      "valeur_premiere": "… et frappe Darius",
+      "decision": "étendue de X, jusqu'à « Darius »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« frappe Darius au visage de la main gauche » : le visage et la main ne sont pas des figures"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue du D2 du premier participant nommé au dernier, verbe compris : elle s'arrête à « Darius ». Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "D4 « la sienne »",
+      "valeur_Y": "pas de construction pour « la sienne »",
+      "valeur_premiere": "D4 « la sienne »",
+      "decision": "pas de D4",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la met sur la sienne » : un pronom possessif, non un déterminant"
+        }
+      ],
+      "motif": "Le 3.7 reconnaît le D4 à un déterminant possessif (son, sa, ses, leur…) ; « la sienne » est un pronom, absent de la liste fermée (2.1, 4.2 bis). La possession reste écrite dans Φ (relation lex:de). Je change d'avis.",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "D2 « Apamene, la concubine du roi Darius, enlève la couronne de la tête du roi »",
+      "valeur_Y": "pas de D2 pour « enlever »",
+      "valeur_premiere": "D2 pour « enlever »",
+      "decision": "pas de D2 pour « enlever »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« enlève la couronne de la tête du roi » : le roi est possesseur de la tête, non participant"
+        }
+      ],
+      "motif": "Le 2.1 veut au moins deux figures participantes de l'événement ; « enlever » n'a qu'Apamene (agent) et la couronne (patient), et Φ de X lui-même ne donne aucun rôle au roi dans cet événement.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« sur la sienne » : rôle lieu de « mettre » ; pas de distincts entre les deux têtes",
+      "valeur_Y": "relation lex:sur de la couronne vers la tête d'Apamene ; distincts entre les deux têtes",
+      "valeur_premiere": "relation lex:sur ; distincts entre les deux têtes",
+      "decision": "écriture de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la met sur la sienne » : le lieu où la couronne est posée ; « la tête du roi » et « la sienne », deux têtes"
+        }
+      ],
+      "motif": "R-3 : le lieu d'un déplacement introduit par une préposition s'écrit par une relation vers le lieu, non par le rôle lieu. Sans distincts, une seule tête pourrait être celle du roi et d'Apamene (5.8).",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait un D4 (pronom possessif) et un D2 pour « enlever », et écrivait « au visage » par une relation (R-3). Je retiens Y sur les deux premiers ; le rôle lieu de « au visage » est un accord de X et de Y antérieur à R-3 pour ce cas, non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/51457a4d.json",
+  "regles_creees": []
+}

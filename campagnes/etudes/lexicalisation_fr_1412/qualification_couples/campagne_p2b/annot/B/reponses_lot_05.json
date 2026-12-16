@@ -1,0 +1,662 @@
+[
+ {
+  "id": "498088eb",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est la Renaissance (lemme à majuscule) ; « renaissance » minuscule signifie renouveau. Doute : français écrit aussi la période en minuscule."
+ },
+ {
+  "id": "e998bbc3",
+  "reponse": "oui",
+  "justification": "Rutabaga : « Swedish turnip » en est un nom."
+ },
+ {
+  "id": "f1677953",
+  "reponse": "oui",
+  "justification": "Bienveillance : bonté de coeur ; « kindheartedness »."
+ },
+ {
+  "id": "bdb2e70c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Culte (pratique, vénération) ; le synset est le groupe d'adeptes d'une religion exclusive, secte. Voisin."
+ },
+ {
+  "id": "e57f6fad",
+  "reponse": "oui",
+  "justification": "Solidité (financière, morale, des preuves) au sens figuré courant."
+ },
+ {
+  "id": "71d527bc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Nourriture en général ; « nosh » est un petit casse-croûte, cas plus particulier."
+ },
+ {
+  "id": "4ef10a3d",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est la ville de Concord (majuscule) ; concordance traduit « concord » commun."
+ },
+ {
+  "id": "462fcbb1",
+  "reponse": "oui",
+  "justification": "Épistolier : qui écrit des lettres ; « correspondent » dans ce synset. Doute : nuance littéraire."
+ },
+ {
+  "id": "fb603528",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est Charles M. Hall, nom propre ; salle traduit « hall » commun."
+ },
+ {
+  "id": "0ab9c30b",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est John Rock, nom propre ; roche traduit « rock » commun."
+ },
+ {
+  "id": "7e3bd169",
+  "reponse": "oui",
+  "justification": "Attitude mentale, prise de position : « stance »."
+ },
+ {
+  "id": "1d8f6a60",
+  "reponse": "oui",
+  "justification": "Suçon : marque rouge laissée par un baiser."
+ },
+ {
+  "id": "e025b77f",
+  "reponse": "oui",
+  "justification": "Balançoire à bascule : « teeter-totter »."
+ },
+ {
+  "id": "0db693c7",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Gemme = pierre précieuse en général ; le synset est la pierre sertie dans un bijou, cas plus particulier. Doute."
+ },
+ {
+  "id": "3617ed67",
+  "reponse": "oui",
+  "justification": "Indulgence envers les fautifs : « clemency »."
+ },
+ {
+  "id": "0d2cd715",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Dinde (oiseau) ; le synset est le sens figuré familier « individu agaçant, joker »."
+ },
+ {
+  "id": "aa2cdca1",
+  "reponse": "oui",
+  "justification": "Quarantaine : isolement des malades contagieux."
+ },
+ {
+  "id": "7b974a96",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Cuneus français : terme anatomique (lobe cérébral) ; le synset est la forme en coin. Doute."
+ },
+ {
+  "id": "1a0c37db",
+  "reponse": "oui",
+  "justification": "Marin, membre d'équipage : « sailor »."
+ },
+ {
+  "id": "e57e3ca3",
+  "reponse": "oui",
+  "justification": "Épisode d'une série diffusée."
+ },
+ {
+  "id": "156179ef",
+  "reponse": "oui",
+  "justification": "Mantelet : abri militaire protecteur, indiqué. Doute : « bulletproof » moderne."
+ },
+ {
+  "id": "d920c919",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'iris (plante) ; le drapeau est un autre sens de « flag »."
+ },
+ {
+  "id": "6e426a00",
+  "reponse": "oui",
+  "justification": "Chapeau melon : « derby » en ce sens."
+ },
+ {
+  "id": "a3bae19c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Leurre (appât, objet) ; le synset est une personne qui attire dans un piège. Voisin : sens étendu."
+ },
+ {
+  "id": "af9129ed",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Gorge traduit « gorge » (défilé) ; le synset est l'oesophage. Doute : gorge (gosier) en français ; deux lectures."
+ },
+ {
+  "id": "80fa2ebb",
+  "reponse": "oui",
+  "justification": "Générosité : disposition à donner."
+ },
+ {
+  "id": "c59501f5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Député en général ; « congressman » désigne le membre de la Chambre américaine, cas plus particulier."
+ },
+ {
+  "id": "2bc889f4",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est le Labour Party (majuscule) ; labeur est « labour » commun."
+ },
+ {
+  "id": "543f9d6c",
+  "reponse": "oui",
+  "justification": "Hongrois, la langue : « Hungarian »."
+ },
+ {
+  "id": "b485edc6",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Romani français : surtout la langue ; le synset est un membre du peuple. Voisin : langue/locuteurs. Doute."
+ },
+ {
+  "id": "99403c09",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est « pat » (tape), minuscules ; PAT est un sigle (protocole)."
+ },
+ {
+  "id": "fca8fc92",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est « pride » minuscule (fierté) ; « Pride » est un autre mot à majuscule."
+ },
+ {
+  "id": "e40e018d",
+  "reponse": "oui",
+  "justification": "Cime au sens figuré (sommet de la gloire) : « peak ». Doute : sens propre, sommet de montagne, plus courant."
+ },
+ {
+  "id": "9dc21006",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Terre traduit « ground » (sol) ; le synset est la raison, le motif."
+ },
+ {
+  "id": "8893daf7",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est le dieu Bel (majuscule) ; « bel » minuscule est l'unité."
+ },
+ {
+  "id": "89557774",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Vaccin traduit « jab » (piqûre) ; le synset est un geste brusque de la main."
+ },
+ {
+  "id": "5f43d9fb",
+  "reponse": "oui",
+  "justification": "Tentative : « try » dans ce sens."
+ },
+ {
+  "id": "f7eedd78",
+  "reponse": "oui",
+  "justification": "Déficience : « impairment » ; sens identique."
+ },
+ {
+  "id": "a162815e",
+  "reponse": "oui",
+  "justification": "Mouchard désigne aussi le judas d'une porte ; « peephole ». Doute : sens indiqué = espion."
+ },
+ {
+  "id": "4e02fa88",
+  "reponse": "oui",
+  "justification": "Dialecte, variété régionale d'une langue."
+ },
+ {
+  "id": "56c85c57",
+  "reponse": "oui",
+  "justification": "Poule : femelle adulte de l'oiseau ; « hen »."
+ },
+ {
+  "id": "852796f7",
+  "reponse": "oui",
+  "justification": "Bureaucrate, fonctionnaire."
+ },
+ {
+  "id": "84b76d19",
+  "reponse": "oui",
+  "justification": "Exploration : voyage de découverte."
+ },
+ {
+  "id": "6b545011",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Museau (animal) ; le synset est le nez de la personne, terme familier. Voisin : propre/figuré."
+ },
+ {
+  "id": "7ea64ee5",
+  "reponse": "oui",
+  "justification": "Face d'une paroi ou d'un bâtiment, sens attesté. Doute : le sens indiqué est le visage."
+ },
+ {
+  "id": "7c47bb72",
+  "reponse": "oui",
+  "justification": "Sinus, fonction trigonométrique : « sine »."
+ },
+ {
+  "id": "05246df6",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Crosse traduit « trail » (partie d'affût) ; le synset est un indice, une piste."
+ },
+ {
+  "id": "ba2a767e",
+  "reponse": "oui",
+  "justification": "Carré d'agneau ou de porc : « rack »."
+ },
+ {
+  "id": "e4912c2b",
+  "reponse": "oui",
+  "justification": "Augure romain : « augur »."
+ },
+ {
+  "id": "dce9342d",
+  "reponse": "oui",
+  "justification": "Structure anatomique : emploi attesté en français. Doute : sens généraux plus courants."
+ },
+ {
+  "id": "2c1de017",
+  "reponse": "oui",
+  "justification": "Nuage : masse de gouttelettes dans l'atmosphère."
+ },
+ {
+  "id": "b0450248",
+  "reponse": "oui",
+  "justification": "Attitude mentale, position adoptée : « position »."
+ },
+ {
+  "id": "c424e13e",
+  "reponse": "oui",
+  "justification": "Trajectoire : chemin d'un objet en mouvement."
+ },
+ {
+  "id": "a7b671ec",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Noyau (math) traduit « core » ; le synset est le coeur du réacteur nucléaire."
+ },
+ {
+  "id": "9c86bd2f",
+  "reponse": "oui",
+  "justification": "Tentative : « attempt »."
+ },
+ {
+  "id": "3e8a2fb7",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est le dieu Zéphyr (majuscule) ; « zephyr » commun est le vent doux."
+ },
+ {
+  "id": "4c62b6d5",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est Héro, prêtresse (majuscule) ; « hero » commun traduit héroïne."
+ },
+ {
+  "id": "5e902e7b",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est Vanessa Bell, nom propre ; « bell » commun traduit pavillon."
+ },
+ {
+  "id": "dc18bf9d",
+  "reponse": "oui",
+  "justification": "Enseignement : « education » dans ce synset."
+ },
+ {
+  "id": "23291845",
+  "reponse": "oui",
+  "justification": "Épistolier : « letter writer ». Doute : nuance littéraire."
+ },
+ {
+  "id": "90943c8c",
+  "reponse": "oui",
+  "justification": "Glacière portative : « cooler ». Doute : glose parle de réfrigérateur."
+ },
+ {
+  "id": "328cea19",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset a pour lemme « Crusader » majuscule ; sens exact du croisé. Doute : deux lectures (casse ou oui)."
+ },
+ {
+  "id": "0c7db9e3",
+  "reponse": "oui",
+  "justification": "Support physique qui soutient : « prop ». Doute : sens indiqué figuré ; glose plus particulière."
+ },
+ {
+  "id": "80b316f7",
+  "reponse": "oui",
+  "justification": "Consolation : action de consoler."
+ },
+ {
+  "id": "9c12ddb9",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Député en général ; le synset est le membre de la Chambre américaine, cas plus particulier."
+ },
+ {
+  "id": "d8b1791c",
+  "reponse": "oui",
+  "justification": "Objectif, but visé : « goal »."
+ },
+ {
+  "id": "1558c199",
+  "reponse": "oui",
+  "justification": "Commerçant, tenant de boutique : « shopkeeper »."
+ },
+ {
+  "id": "ee69642b",
+  "reponse": "oui",
+  "justification": "Balançoire à bascule : « teeterboard »."
+ },
+ {
+  "id": "cdae3acb",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Exil (état) ; le synset est la personne expatriée volontaire. Pas de relation nommable. Doute."
+ },
+ {
+  "id": "27271b98",
+  "reponse": "oui",
+  "justification": "Curry, plat épicé."
+ },
+ {
+  "id": "20feaaa6",
+  "reponse": "oui",
+  "justification": "Déficience, handicap : « disability »."
+ },
+ {
+  "id": "c766ad77",
+  "reponse": "oui",
+  "justification": "Rade = bar populaire ; « dive » : établissement sordide. Doute : glose dit night-club ou salle de danse."
+ },
+ {
+  "id": "340a587b",
+  "reponse": "oui",
+  "justification": "Épicéa : « spruce »."
+ },
+ {
+  "id": "2322a2df",
+  "reponse": "oui",
+  "justification": "Koudou, antilope africaine."
+ },
+ {
+  "id": "01e4bf50",
+  "reponse": "oui",
+  "justification": "Illustrateur, artiste qui illustre."
+ },
+ {
+  "id": "c76c60a3",
+  "reponse": "oui",
+  "justification": "Floraison, moment et processus où les fleurs s'ouvrent."
+ },
+ {
+  "id": "6cac5b48",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Won en général ; le synset est le won nord-coréen, cas plus particulier."
+ },
+ {
+  "id": "8f4fcba3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Actualité (nouvelles) ; le synset est le journal télévisé, cas plus particulier. Doute."
+ },
+ {
+  "id": "7f298492",
+  "reponse": "oui",
+  "justification": "Chinois, passoire conique : « strainer »."
+ },
+ {
+  "id": "c39b9596",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Ardeur (sentiment intense) ; le synset est l'objet de l'affection. Voisin : sentiment/objet."
+ },
+ {
+  "id": "ccd8bd2c",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "« Slick » français : pneu lisse, nappe ; le synset est le caractère glissant. Doute."
+ },
+ {
+  "id": "0a72039f",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est le cheval Assault (majuscule) ; assaut traduit « assault » commun."
+ },
+ {
+  "id": "23b5f112",
+  "reponse": "oui",
+  "justification": "Enseignement : « instruction » dans ce synset."
+ },
+ {
+  "id": "4debf94e",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est « Pole », habitant de Pologne ; timon est « pole » (perche)."
+ },
+ {
+  "id": "79ab21fd",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Feuillage collectif ; la glose décrit la feuille comme organe unique. Voisin : partie/tout. Doute : lemmes leafage, foliage."
+ },
+ {
+  "id": "4ded770c",
+  "reponse": "oui",
+  "justification": "Patron d'une petite entreprise : propriétaire de l'affaire ; « owner »."
+ },
+ {
+  "id": "fdb80fe0",
+  "reponse": "oui",
+  "justification": "Chercheuse : personne qui cherche ; « searcher »."
+ },
+ {
+  "id": "f9bedbaa",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Congrès traduit « convention » (assemblée) ; le synset est la norme ou l'usage."
+ },
+ {
+  "id": "68b38cb4",
+  "reponse": "oui",
+  "justification": "Castor désigne aussi la fourrure ; « beaver fur ». Doute : sens animal indiqué."
+ },
+ {
+  "id": "5d737de3",
+  "reponse": "indecidable",
+  "justification": "« Doric » français rare : dialecte grec ou scots ? Je ne sais pas ; glose grec ancien non confirmable."
+ },
+ {
+  "id": "eac9792d",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est la Création divine (majuscule) ; « creation » commun traduit oeuvre."
+ },
+ {
+  "id": "0cac4868",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Coulisse/« groove » (rainure) ; le synset est le sillon anatomique, cas plus particulier."
+ },
+ {
+  "id": "f0c4165b",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset est l'élément Pa (protactinium) ; PA désigne la sonorisation. Deux lectures : casse ou autre sens."
+ },
+ {
+  "id": "f01b952e",
+  "reponse": "oui",
+  "justification": "Crasse, saleté : « filth »."
+ },
+ {
+  "id": "ef209086",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Amorçage (informatique) traduit « boot » ; le synset est le coffre de voiture britannique."
+ },
+ {
+  "id": "181fff04",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Crique traduit « inlet » (petite baie) ; le synset est une ouverture d'admission."
+ },
+ {
+  "id": "ebd0aa03",
+  "reponse": "oui",
+  "justification": "Ensorceleur, magicien : « enchanter ». Doute : le français évoque aussi le séducteur."
+ },
+ {
+  "id": "1cc418c2",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Canon musical traduit « round » ; le synset est une tournée de visites."
+ },
+ {
+  "id": "230c707e",
+  "reponse": "oui",
+  "justification": "Dentition : éruption des dents, formation des dents."
+ },
+ {
+  "id": "581617dc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pétrin (situation embarrassante) ; le synset est un événement qui cause de la détresse. Voisin. Doute."
+ },
+ {
+  "id": "43f06160",
+  "reponse": "oui",
+  "justification": "Coquille : enveloppe dure des animaux ; « shell ». Doute : la glose parle de matériau."
+ },
+ {
+  "id": "bbf41acf",
+  "reponse": "oui",
+  "justification": "Assertion : déclaration catégorique."
+ },
+ {
+  "id": "966766a2",
+  "reponse": "oui",
+  "justification": "Épiphanie au sens de manifestation divine. Doute : en français, la fête domine."
+ },
+ {
+  "id": "27fb811b",
+  "reponse": "oui",
+  "justification": "Mimétisme : comportement d'imitation ; « mimicry »."
+ },
+ {
+  "id": "3686f2e3",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Embarras (gêne) traduit « embarrassment » ; le synset est l'excès (« embarrassment of riches »)."
+ },
+ {
+  "id": "251cfe02",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Chambranle (encadrement de porte) traduit « frame » ; le synset est l'ossature interne."
+ },
+ {
+  "id": "d194e8bd",
+  "reponse": "oui",
+  "justification": "Objectif : but visé ; « aim »."
+ },
+ {
+  "id": "eb8c83a1",
+  "reponse": "oui",
+  "justification": "Faucon, oiseau de proie : « falcon »."
+ },
+ {
+  "id": "fbe851d1",
+  "reponse": "oui",
+  "justification": "Interdiction : « ban » dans ce synset."
+ },
+ {
+  "id": "3a8760c5",
+  "reponse": "oui",
+  "justification": "Composition d'un tableau, disposition des parties : sens attesté."
+ },
+ {
+  "id": "12ee9d83",
+  "reponse": "oui",
+  "justification": "Malchance, état d'infortune : « adversity ». Doute : adversité est plus durable, nuance."
+ },
+ {
+  "id": "98dc909b",
+  "reponse": "oui",
+  "justification": "Batterie de cuisine : « cookware »."
+ },
+ {
+  "id": "5e30f305",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Le synset a pour lemme « Ark » majuscule (arche d'alliance) ; « ark » minuscule. Doute : deux lectures (casse ou oui)."
+ },
+ {
+  "id": "30d97041",
+  "reponse": "oui",
+  "justification": "Blessure : dommage physique au corps."
+ },
+ {
+  "id": "d575abb5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Paire (deux choses) ; le synset est le couple de personnes vivant ensemble, cas plus particulier."
+ },
+ {
+  "id": "02ca7df0",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "EDGE est un sigle (technologie mobile) ; le synset est « edge » minuscule, arête."
+ },
+ {
+  "id": "a99c107c",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Ascenseur traduit « lift » (appareil) ; le synset est la portance aérodynamique."
+ },
+ {
+  "id": "2e1b6685",
+  "reponse": "oui",
+  "justification": "Stratification : disposition en couches."
+ },
+ {
+  "id": "27dbaa1f",
+  "reponse": "oui",
+  "justification": "Collaborateur : associé dans une activité."
+ },
+ {
+  "id": "f721dc6e",
+  "reponse": "oui",
+  "justification": "Défaillance : évanouissement, perte de connaissance ; « faint »."
+ },
+ {
+  "id": "0fdccc9e",
+  "reponse": "oui",
+  "justification": "Module d'un complexe (valeur absolue) : « modulus »."
+ },
+ {
+  "id": "eee29b44",
+  "reponse": "oui",
+  "justification": "Hémisphère est : « Eastern Hemisphere »."
+ }
+]

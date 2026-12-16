@@ -1,0 +1,29 @@
+### 22847b7f — 71E13852 (fr)
+
+- **Libellé (fr)** : une nuée couvre le tabernacle, qui se remplit alors de la gloire du Seigneur (quand la nuée s'élève les Israélites lèvent le camp) (Exode 40:34-38; Nombres 9:15-23)
+- **Libellé (en)** : a cloud covers the Tabernacle, which is then filled with glory (when the cloud rises from the Tabernacle the Israelites break camp) (Exodus 40:34-38; Numbers 9:15-23)
+- **Parent(s)** :
+  - 71E1385 — en : the Tabernacle is set up and Moses puts the ark with the tables in it ; fr : le Tabernacle est dressé et Moïse y place l'arche avec les tables
+- **Sœurs** :
+  - 71E13851 — en : dedication of the Tabernacle (Exodus 40:16-33; Leviticus 8:10-11) ; fr : consécration du Tabernacle (Exode 40:16-33; Lévitique 8:10-11)
+- **Enfants** :
+  - 71E138521 — en : by night, fire stays on the Tabernacle ; fr : la nuit, une nuée de feu demeure au-dessus du Tabernacle
+- **Mots-clés (en)** :
+  - Exodus 40
+  - God
+  - Numbers 09
+  - camp
+  - cloud
+  - covering
+  - departing
+  - glory
+- **Mots-clés (fr)** :
+  - Dieu
+  - Exode 40
+  - Nombres 09
+  - camp
+  - couvrir
+  - gloire
+  - nuage
+  - partir
+- **Notes** : non disponibles dans la base

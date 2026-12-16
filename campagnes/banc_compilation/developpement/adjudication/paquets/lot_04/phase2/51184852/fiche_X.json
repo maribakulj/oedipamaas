@@ -1,0 +1,264 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "51184852",
+  "notation": "92L72168",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mort de Chiron : il est blessé mortellement au genoux par une flèche d'Hercule, lors du combat de celui-ci avec les centaures",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« mort de Chiron : … » : un nom de scène suivi de « : » et d'une description (4.3)"
+    },
+    {
+     "source": "parent",
+     "citation": "« (histoire de) Chiron - … » : la rubrique parente",
+     "notation": "92L7216"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« mort »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "combat de celui-ci avec les centaures",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« combat … avec » : nom d'action dont les deux participants, Hercule (« celui-ci ») et les centaures, sont des figures ; « avec » est régi par « combat »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« in the latter's fight against the centaurs »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "une flèche d'Hercule",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (Hercule), après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la mort de Chiron : mortellement blessé au genou par une flèche d'Hercule, lors du combat d'Hercule contre les centaures",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Chiron",
+      "sorte": "individu",
+      "nom": "CHIRON"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "mort",
+      "predicat": "lex:mort"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "mort de Chiron",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "blessé",
+      "predicat": "lex:blesser"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "il est blessé",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "mortellement",
+      "porte_sur": "e4",
+      "propriete": "lex:mortellement"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "genoux",
+      "sorte": "individu",
+      "type": "lex:genou"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "au genoux",
+      "evenement": "e4",
+      "role": "lieu",
+      "participant": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "flèche",
+      "sorte": "individu",
+      "type": "lex:flèche"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "par une flèche",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Hercule",
+      "sorte": "individu",
+      "nom": "HERCULE"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'Hercule",
+      "de": "e9",
+      "relation": "lex:de",
+      "vers": "e11"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "une flèche d'Hercule",
+      "entre": [
+       "e9",
+       "e11"
+      ]
+     },
+     {
+      "id": "e14",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "combat",
+      "predicat": "lex:combat"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "celui-ci",
+      "evenement": "e14",
+      "role": "agent",
+      "participant": "e11"
+     },
+     {
+      "id": "e16",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "centaures",
+      "sorte": "entite",
+      "type": "lex:centaure"
+     },
+     {
+      "id": "e17",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "avec",
+      "evenement": "e14",
+      "role": "co_agent",
+      "participant": "e16"
+     },
+     {
+      "id": "e18",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "combat de celui-ci avec les centaures",
+      "entre": [
+       "e11",
+       "e16"
+      ]
+     },
+     {
+      "id": "e19",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "lors du",
+      "de": "e4",
+      "relation": "lex:lors_de",
+      "vers": "e14"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(e1), ['CHIRON']), evenement(v(e2), mort), role(v(e2), patient, v(e1)), evenement(v(e4), blesser), role(v(e4), patient, v(e1)), propriete(v(e4), mortellement), type(v(e7), genou), role(v(e4), lieu, v(e7)), type(v(e9), 'flèche'), role(v(e4), agent, v(e9)), nom(v(e11), ['HERCULE']), relation(v(e9), de, v(e11)), distincts(v(e9), v(e11)), evenement(v(e14), combat), role(v(e14), agent, v(e11)), type(v(e16), centaure), role(v(e14), agent, v(e16)), distincts(v(e11), v(e16)), relation(v(e4), lors_de, v(e14))])",
+    "ajout": "les centaures sont agents du combat, et non seulement co-agents",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e17"
+      ],
+      "limite": "L5",
+      "description": "co_agent (le participant introduit par « avec » régi par le nom d'action)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (nom de scène + description : `categorie`), D2 (combat, avec co_agent : plus forte, L5) et D4 (« flèche d'Hercule »). Choix du guide non réglés : la flèche est l'agent du passif (« par une flèche »), « lors du » est écrit comme une relation lex:lors_de entre deux événements, « il » est Chiron (un seul référent). Chiron est dans le parent."
+}

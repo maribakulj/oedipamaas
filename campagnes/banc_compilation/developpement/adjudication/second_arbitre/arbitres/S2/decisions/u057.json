@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(PERPETUA & FELICITAS)61",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u057.json",
+  "empreinte": "5f66a3ac9956085a68a3b5278b54aef218e8bb215397f25f9e742aa71c4cdd96"
+ },
+ "fiches": {
+  "X": "paquets/u057/fiche_X.json",
+  "Y": "paquets/u057/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "relations lex:in de chaque sainte vers l'arène ; pas de distincts entre les saintes et le taureau",
+   "valeur_Y": "arène en rôle lieu de l'événement ; distincts entre chaque sainte et le taureau",
+   "valeur_premiere": "relations lex:in de chaque sainte vers l'arène ; pas de distincts entre les saintes et le taureau",
+   "decision": "relations lex:in de chaque sainte vers l'arène ; distincts entre chaque sainte et le taureau",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« St. Perpetua and St. Felicitas are thrown before a wild bull in the arena » : deux saintes et un taureau, trois figures"
+    },
+    {
+     "source": "libelle",
+     "citation": "« in the arena » : lieu, la figure étant dite"
+    }
+   ],
+   "motif": "R-3 : le lieu s'écrit par une relation de la figure vers le lieu, jamais par le rôle lieu (Y). Le 5.8 écrit distincts entre deux référents que le libellé présente comme deux figures ; chaque sainte et le taureau (un animal, figure au 2.1) le sont (X n'en écrit pas).",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'écrivait pas les distincts entre les saintes et le taureau ; le 5.8 les demande entre deux référents présentés comme deux figures."
+ },
+ "fiche_adjugee": "adjugees/u057.json",
+ "regles_creees": []
+}

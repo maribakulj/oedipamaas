@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "af2b15c8",
+  "notation": "31A44412",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "person with big beard",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre une figure et ce qu'elle a"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31A4441",
+   "mots": "excessive hairiness",
+   "description": "la pilosité excessive, du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne à grande barbe",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:beard",
+      "marque": "difference",
+      "mots": "beard"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:big",
+      "marque": "difference",
+      "mots": "big"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), person), type(v(b), beard), propriete(v(b), big), relation(v(x), with, v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D3 (3.6) : une relation lex:with de la figure vers la barbe ; pas de distincts avec un objet. « big beard » : la tête et sa propriété (5.2). Ni le parent (« excessive hairiness ») ni les sœurs n'impliquent ces éléments : différences."
+}

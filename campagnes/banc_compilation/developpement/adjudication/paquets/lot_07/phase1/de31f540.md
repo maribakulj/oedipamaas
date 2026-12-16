@@ -1,0 +1,33 @@
+### de31f540 — 23R (en)
+
+- **Libellé (en)** : day and night
+- **Libellé (fr)** : jour et nuit
+- **Parent(s)** :
+  - 23 — en : time ; fr : le temps
+- **Sœurs** :
+  - 23A — en : allegory of Time and Eternity ; fr : allégorie du Temps et de l'Éternité
+  - 23B — en : period of more than one year ; fr : période de plus d'une année
+  - 23C — en : year, solar year ; fr : année, année solaire
+  - 23D — en : seasons of the year (esp. personifications); 'Stagione', 'Le quattro stagioni dell'anno' (Ripa) ; fr : saisons de l'année (en particulier comme personnifications); 'Stagione', 'Le quattro stagioni dell'anno' (Ripa)
+  - 23E — en : seasons of the year represented by scenes showing human activities, usually in a landscape ; fr : saisons de l'année exprimées par des activités humaines, généralement situées dans un paysage
+  - 23F — en : seasons of the year represented by landscapes ; fr : saisons de l'année exprimées par des paysages
+  - 23G — en : seasons of the year represented by still lifes of flowers and/or fruits ; fr : saisons de l'année exprimées par des natures mortes de fleurs et/ou de fruits
+  - 23H — en : seasons of the year represented by concepts other than personifications, human activities, landscapes, or still lifes of flowers and/or fruits (e.g. biblical scenes) ; fr : saisons de l'année exprimées par des concepts autres que des personnifications, des activités humaines, des paysages ou des natures mortes de fleurs et/ou de fruits
+  - 23I — en : the twelve months (especially personifications); 'Mese in generale' (Ripa) ; fr : les douze mois (en particulier comme personnifications); 'Mese in generale' (Ripa)
+  - 23K — en : the twelve months represented by scenes showing human activities, usually in a landscape; so-called 'labours of the months' ; fr : les douze mois exprimés par des activités humaines, généralement situées dans un paysage; les soi-disant 'Travaux des Mois'
+  - 23L — en : the twelve months represented by landscapes ; fr : les douze mois exprimés par des paysages
+  - 23M — en : the twelve months represented by still lifes of flowers and/or fruits ; fr : les douze mois exprimés par des natures mortes de fleurs et/ou de fruits
+  - 23N — en : the twelve months of the year represented by concepts other than personifications, human activities, landscapes, or still lifes of flowers and/or fruits ; fr : les douze mois de l'année exprimés par des concepts autres que des personnifications, des activités humaines ou des natures mortes de fleurs et/ou de fruits
+  - 23O — en : zodiac; the twelve zodiacal signs together ; fr : le zodiaque; les douze signes zodiacaux réunis
+  - 23P — en : weeks ; fr : semaines
+  - 23Q — en : days of the week ; fr : jours de la semaine
+  - 23S — en : the empires of the world ; fr : les empires, les puissances du monde
+  - 23T — en : historical epochs ; fr : époques historiques
+  - 23U — en : chronology ; fr : chronologie
+- **Enfants** :
+  - 23R1 — en : day of 24 hours, natural day ; fr : jour de 24 heures, jour astronomique, sidéral
+  - 23R2 — en : day from sunrise to sunset ; fr : journée du lever au coucher du soleil
+  - 23R3 — en : the 24 hours of day and night ; fr : les 24 heures du jour et de la nuit
+- **Mots-clés (en)** : aucun
+- **Mots-clés (fr)** : aucun
+- **Notes** : non disponibles dans la base

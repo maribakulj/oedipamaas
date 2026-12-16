@@ -1,0 +1,94 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fcef9c32",
+    "notation": "42B122",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnage_objet"
+      ],
+      "etendue": "mother with daughter(s)",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« with », non régi par un verbe, entre une figure et la figure qui l'accompagne"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« mother with son(s) (mother-love) » : le même gabarit",
+          "notation": "42B121"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une mère avec une ou plusieurs filles, dans l'amour maternel",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:mother",
+            "marque": "non_distinctif",
+            "mots": "mother"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:daughter",
+            "marque": "difference",
+            "mots": "daughter(s)"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:with",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:mother_love",
+            "marque": "non_distinctif",
+            "mots": "mother-love"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(m), mother), type(v(d), daughter), relation(v(m), with, v(d)), distincts(v(m), v(d)), evenement(v(e), mother_love)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« (mother-love) » : un nom entre parenthèses, sans déclencheur, qui répète le parent (5.10, non distinctif). Je l'écris comme un état (événement) sans rôle : le composé nomme une sorte d'amour, non les figures ; le lier à la mère (porteur, L5) ou en faire un theme (L1) changerait la classe. L'anglais ne dit pas que la fille est celle de la mère : pas de relation de parenté (5.8). La mère est dans les deux sœurs."
+}

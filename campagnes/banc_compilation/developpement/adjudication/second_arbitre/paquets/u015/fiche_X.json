@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c91178c0",
+  "notation": "92B29121",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "les Cyclopes remettant la foudre à Jupiter",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un participe « remettant » avec deux figures : les Cyclopes et Jupiter"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the Cyclopes handing over the thunderbolt to Jupiter »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92B2912",
+   "mots": "les Cyclopes remettant leurs créations",
+   "description": "les Cyclopes remettent leurs ouvrages ; le libellé précise la foudre et Jupiter"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Cyclopes remettent la foudre à Jupiter",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c),['CYCLOPES']), nom(v(j),['JUPITER']), evenement(v(e),remettre), role(v(e),agent,v(c)), type(v(f),foudre), role(v(e),patient,v(f)), role(v(e),destinataire,v(j)), distincts(v(c),v(j))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Cyclopes",
+      "sorte": "entite",
+      "nom": [
+       "CYCLOPES"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "remettant",
+      "predicat": "lex:remettre"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "Cyclopes remettant",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "foudre",
+      "sorte": "individu",
+      "type": "lex:foudre"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "la foudre",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Jupiter",
+      "sorte": "individu",
+      "nom": [
+       "JUPITER"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "à Jupiter",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "à Jupiter",
+      "entre": [
+       "e1",
+       "e6"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2. Les Cyclopes et « remettant » sont dans le parent et dans toutes les sœurs : non distinctifs ; la foudre et Jupiter distinguent."
+}

@@ -1,0 +1,156 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8309b918",
+    "notation": "73D82(FOOTPRINTS OF CHRIST)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "footprints of Christ",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (Christ) après un nom de chose"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "footprints of Christ ~ instruments of the Passion",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » : « instruments of the Passion » est l'aspect"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« cross ~ instruments of the Passion »",
+          "notation": "73D82(CROSS)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les empreintes des pieds du Christ, traitées sous l'aspect des instruments de la Passion",
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "« ~ » : lien thématique entre l'image et les instruments de la Passion"
+          }
+        ]
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "footprints",
+            "sorte": "entite",
+            "type": "lex:footprint"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Christ",
+            "sorte": "individu",
+            "nom": [
+              "CHRIST"
+            ]
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "of",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "footprints of",
+            "entre": [
+              "e1",
+              "e2"
+            ]
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "instruments",
+            "sorte": "concept",
+            "type": "lex:instrument"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Passion",
+            "sorte": "concept",
+            "type": "lex:passion"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "of the Passion",
+            "de": "e5",
+            "relation": "lex:of",
+            "vers": "e6"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "marque": "non_distinctif",
+            "mots": "~",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e5",
+              "e6",
+              "e7"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": []
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D4 (« footprints of Christ ») et D9. Le Christ n'est pas dans toutes les sœurs : différence. « ~ » non distinctif mais lecture non représentable."
+}

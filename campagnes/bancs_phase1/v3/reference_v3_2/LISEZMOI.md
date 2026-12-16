@@ -1,0 +1,130 @@
+# Référence v3.2 des familles rq, ep et mn (seconde adjudication, 06/12/2026)
+
+- **Version :** v3.2 = v3.1 + la seconde adjudication du 06/12 : les 28 éléments « à revoir » de la v3.1 et les 4 réserves de forme (2 `suivre`, 2 `ne_pas_suivre`).
+- **Décisions :** `decisions.json` (SHA-256 dans MANIFESTE.json), produites par semantic-auditor en second adjudicateur. Application mécanique par `appliquer_v3_2.py`.
+- **Éléments modifiés :** 30 (rq 6, ep 23, mn 1).
+- **Historique :** la v3.1 (`../reference_v3_1/`) et la v3 (`../reference/`) sont gardées, inchangées.
+- **Journal :** `JOURNAL.json` (une entrée par décision) et `JOURNAL.md` (comptes, statuts avant/après, contrôles).
+- **Autres familles :** elles n'ont pas de v3.2 ; leur référence reste la v3.
+
+## Éléments provisoires de la v3.2 (61)
+
+- `ep-002` : lacune_du_guide:7
+- `ep-002#0` : lacune_du_guide:7
+- `ep-002#1` : lacune_du_guide:7
+- `ep-002#4` : lacune_du_guide:7
+- `ep-017#3` : lacune_du_guide:6
+- `ep-017#4` : lacune_du_guide:6
+- `ep-018#3` : lacune_du_guide:6
+- `ep-021` : lacune_du_guide:8
+- `ep-021#0` : lacune_du_guide:8
+- `ep-021#1` : lacune_du_guide:8
+- `ep-021#3` : lacune_du_guide:1,8
+- `ep-021#4` : lacune_du_guide:8
+- `ep-024#2` : lacune_du_guide:1
+- `mn-001` : lacune_du_guide:1
+- `mn-001#0` : lacune_du_guide:1
+- `mn-001#2` : lacune_du_guide:1
+- `mn-001#3` : lacune_du_guide:1
+- `mn-001#4` : lacune_du_guide:11
+- `mn-002` : lacune_du_guide:1
+- `mn-002#0` : lacune_du_guide:1
+- `mn-002#3` : lacune_du_guide:1
+- `mn-002#4` : lacune_du_guide:1
+- `mn-003` : lacune_du_guide:9
+- `mn-003#0` : lacune_du_guide:9
+- `mn-003#2` : lacune_du_guide:9
+- `mn-003#3` : lacune_du_guide:9
+- `mn-003#4` : lacune_du_guide:9
+- `mn-013#1` : lacune_du_guide:1
+- `mn-014#1` : lacune_du_guide:1
+- `mn-015#1` : lacune_du_guide:1
+- `mn-019#4` : lacune_du_guide:10
+- `rq-001#4` : lacune_du_guide:1
+- `rq-005#3` : lacune_du_guide:1
+- `rq-007#2` : lacune_du_guide:1
+- `rq-008#4` : lacune_du_guide:4
+- `rq-009` : lacune_du_guide:3
+- `rq-009#0` : lacune_du_guide:3
+- `rq-009#1` : lacune_du_guide:3
+- `rq-009#3` : lacune_du_guide:3
+- `rq-009#4` : lacune_du_guide:3
+- `rq-009#5` : lacune_du_guide:3
+- `rq-009#6` : lacune_du_guide:3
+- `rq-010#4` : lacune_du_guide:2
+- `rq-011#5` : lacune_du_guide:1
+- `rq-013#3` : lacune_du_guide:10
+- `rq-013#4` : lacune_du_guide:2
+- `rq-014` : lacune_du_guide:4
+- `rq-014#0` : lacune_du_guide:4
+- `rq-014#1` : lacune_du_guide:4
+- `rq-014#5` : lacune_du_guide:4
+- `rq-014#6` : lacune_du_guide:4
+- `rq-015#3` : lacune_du_guide:4
+- `rq-019#3` : lacune_du_guide:12
+- `rq-020` : lacune_du_guide:5
+- `rq-020#0` : lacune_du_guide:5
+- `rq-020#1` : lacune_du_guide:5
+- `rq-020#3` : lacune_du_guide:5
+- `rq-020#4` : lacune_du_guide:5
+- `rq-020#5` : lacune_du_guide:5
+- `rq-020#6` : lacune_du_guide:1,5
+- `rq-021#5` : lacune_du_guide:1
+
+## Éléments provisoires de la v3.1 (55, gardés pour mémoire)
+
+- `ep-002` : lacune_du_guide:7
+- `ep-002#0` : lacune_du_guide:7
+- `ep-002#1` : lacune_du_guide:7
+- `ep-002#4` : lacune_du_guide:7
+- `ep-017#3` : lacune_du_guide:6
+- `ep-017#4` : lacune_du_guide:6
+- `ep-018#3` : lacune_du_guide:6
+- `ep-021` : lacune_du_guide:8
+- `ep-021#0` : lacune_du_guide:8
+- `ep-021#1` : lacune_du_guide:8
+- `ep-021#3` : lacune_du_guide:8
+- `ep-021#4` : lacune_du_guide:8
+- `mn-001` : lacune_du_guide:1
+- `mn-001#0` : lacune_du_guide:1
+- `mn-001#2` : lacune_du_guide:1
+- `mn-001#3` : lacune_du_guide:1
+- `mn-001#4` : lacune_du_guide:11
+- `mn-002` : lacune_du_guide:1
+- `mn-002#0` : lacune_du_guide:1
+- `mn-002#3` : lacune_du_guide:1
+- `mn-002#4` : lacune_du_guide:1
+- `mn-003` : lacune_du_guide:9
+- `mn-003#0` : lacune_du_guide:9
+- `mn-003#2` : lacune_du_guide:9
+- `mn-003#3` : lacune_du_guide:9
+- `mn-003#4` : lacune_du_guide:9
+- `mn-013#1` : lacune_du_guide:1
+- `mn-014#1` : lacune_du_guide:1
+- `mn-015#1` : lacune_du_guide:1
+- `mn-019#4` : lacune_du_guide:10
+- `rq-001#4` : lacune_du_guide:1
+- `rq-005#3` : lacune_du_guide:1
+- `rq-007#2` : lacune_du_guide:1
+- `rq-008#4` : lacune_du_guide:4
+- `rq-009` : lacune_du_guide:3
+- `rq-009#0` : lacune_du_guide:3
+- `rq-009#1` : lacune_du_guide:3
+- `rq-009#3` : lacune_du_guide:3
+- `rq-009#4` : lacune_du_guide:3
+- `rq-009#5` : lacune_du_guide:3
+- `rq-009#6` : lacune_du_guide:3
+- `rq-010#4` : lacune_du_guide:2
+- `rq-011#5` : lacune_du_guide:1
+- `rq-013#3` : lacune_du_guide:10
+- `rq-013#4` : lacune_du_guide:2
+- `rq-015#3` : lacune_du_guide:4
+- `rq-019#3` : lacune_du_guide:12
+- `rq-020` : lacune_du_guide:5
+- `rq-020#0` : lacune_du_guide:5
+- `rq-020#1` : lacune_du_guide:5
+- `rq-020#3` : lacune_du_guide:5
+- `rq-020#4` : lacune_du_guide:5
+- `rq-020#5` : lacune_du_guide:5
+- `rq-020#6` : lacune_du_guide:1,5
+- `rq-021#5` : lacune_du_guide:1

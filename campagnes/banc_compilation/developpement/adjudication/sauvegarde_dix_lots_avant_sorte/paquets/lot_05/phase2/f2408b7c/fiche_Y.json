@@ -1,0 +1,200 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f2408b7c",
+  "notation": "71H26662",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "David rejette les objections : tous les hommes reçoivent la même part du butin",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » : ce qui suit précise ce qui précède"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« égalité », « recevoir »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le préfixe est une proposition complète, non un nom de scène : « categorie » ou « contexte_restrictif », le Φ est le même"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H2666",
+   "mots": "David partage le butin des Amalécites",
+   "description": "le partage du butin des Amalécites ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "David rejette les objections ; tous les hommes reçoivent la même part du butin",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "David",
+      "sorte": "individu",
+      "nom": "DAVID"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "rejette",
+      "predicat": "lex:rejeter"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "David rejette",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "objections",
+      "sorte": "entite",
+      "type": "lex:objection"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "rejette les objections",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "hommes",
+      "sorte": "entite",
+      "type": "lex:homme"
+     },
+     {
+      "id": "e7",
+      "nature": "quantification",
+      "marque": "difference",
+      "mots": "tous les hommes",
+      "quant": "tous",
+      "porte_sur": "e6"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "reçoivent",
+      "predicat": "lex:recevoir"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "les hommes reçoivent",
+      "evenement": "e8",
+      "role": "destinataire",
+      "participant": "e6"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "part",
+      "sorte": "individu",
+      "type": "lex:part"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "reçoivent la même part",
+      "evenement": "e8",
+      "role": "theme",
+      "participant": "e10"
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "butin",
+      "sorte": "individu",
+      "type": "lex:butin"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du",
+      "de": "e10",
+      "relation": "lex:de",
+      "vers": "e12"
+     },
+     {
+      "id": "e14",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "la même part",
+      "description": "égalité des parts : la même part pour chacun",
+      "porte_sur": [
+       "e6",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L8",
+      "description": "« tous » : une quantification universelle"
+     },
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "autre",
+      "description": "l'identité des parts reçues (« la même part »), que le langage ne dit pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : chaque proposition n'a qu'une figure (objections et part sont des choses). Doutes : précision du « : » (categorie, faute de mieux : Φ identique) ; « reçoivent » écrit avec destinataire et theme ; « la même part » en élément autre, faute de rôle."
+}

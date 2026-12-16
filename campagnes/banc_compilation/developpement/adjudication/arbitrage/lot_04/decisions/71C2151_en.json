@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C2151",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/099410ac.json",
+    "empreinte": "290c2abfb5dec9ec5301d7a40ae155084cb0b3da1b647cba55d6942b2611f920"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/099410ac/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/099410ac/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle lieu de « walk » pour les champs",
+      "valeur_Y": "relation lex:in d'Isaac vers les champs",
+      "valeur_premiere": "relation lex:in d'Isaac vers les champs",
+      "decision": "relation lex:in (R-3)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Isaac, walking in the fields » : un complément de lieu introduit par « in »"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu introduit par une préposition s'écrit par une relation de la figure vers le lieu, non par le rôle lieu.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/099410ac.json",
+  "regles_creees": []
+}

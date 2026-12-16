@@ -1,0 +1,90 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2dc736d",
+  "notation": "48A96",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "psychotic and psychiatric art",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« psychiatric art » et « psychotic art » : deux mots-clés entiers, séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« art psychotique et psychopathologique » : les deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "psychotic",
+   "precisions": {
+    "ellipse": [
+     "tete_elidee"
+    ]
+   },
+   "restitution": "psychotic art and psychiatric art",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« psychotic art » : le premier terme a sa tête « art »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "48A9",
+   "mots": "stylistic and formal differentiation of art",
+   "description": "la différenciation stylistique de l'art ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un art psychotique, ou un art psychiatrique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "psychotic and psychiatric art",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:psychotic_art",
+        "lex:psychiatric_art"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x1), psychotic_art), type(v(x1), psychiatric_art)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le premier terme n'a gardé que son modificateur : D13 tete_elidee, comme « armes à manche et d'hast ». Termes de plusieurs mots dans une union : un type chacun (5.2). Le français ajoute « art brut » (autre langue : indice, pas source d'exclusion)."
+}

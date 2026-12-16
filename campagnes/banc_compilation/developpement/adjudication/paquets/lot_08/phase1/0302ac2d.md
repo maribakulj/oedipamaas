@@ -1,0 +1,21 @@
+### 0302ac2d — 43C751 (en)
+
+- **Libellé (en)** : calling names, hooting ~ children's mischief
+- **Libellé (fr)** : traiter de tous les noms, pousser des huées ~ polissonneries
+- **Parent(s)** :
+  - 43C75 — en : mischief-making play ; fr : polissonneries
+- **Sœurs** :
+  - 43C752 — en : teasing (children's games and plays) ; fr : taquiner (jeux et divertissements d'enfants)
+  - 43C753 — en : ringing doorbells (mischief-making) ; fr : tirer à la sonnette (polissonneries)
+  - 43C754 — en : 'Teddy-boy' goings-on ; fr : blouson noir, jeunes délinquants
+  - 43C755 — en : vandalism (mischief-making play) ; fr : vandalisme (polissonneries)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - calling names
+  - hooting
+  - insulting
+- **Mots-clés (fr)** :
+  - insulter
+  - pousser des huées
+  - traiter de tous les noms
+- **Notes** : non disponibles dans la base

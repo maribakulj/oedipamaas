@@ -1,0 +1,22 @@
+### da56f995 — 11HH(GENEVIEVE)81 (en)
+
+- **Libellé (en)** : post-mortem occurrences ~ St. Genevieve - finding, transportation of relics of female saint
+- **Libellé (fr)** : événements ayant lieu après la mort ~ Ste Geneviève - découverte, translation des reliques de la sainte
+- **Parent(s)** :
+  - 11HH(GENEVIEVE)8 — en : post-mortem occurrences ~ St. Genevieve ; fr : événements ayant lieu après la mort ~ Ste Geneviève
+- **Sœurs** :
+  - 11HH(GENEVIEVE)82 — en : post-mortem occurrences ~ St. Genevieve - miracles occurring during handling of relics of female saint ; fr : événements ayant lieu après la mort ~ Ste Geneviève - miracles ayant lieu pendant le maniement des reliques de la sainte
+  - 11HH(GENEVIEVE)83 — en : St. Genevieve appearing to sick people during an epidemic ; fr : durant une épidémie Ste Geneviève apparaît aux malades
+  - 11HH(GENEVIEVE)84 — en : post-mortem occurrences ~ St. Genevieve - beatification, canonization of female saint ; fr : événements ayant lieu après la mort ~ Ste Geneviève - béatification, canonisation de la sainte
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - finding
+  - post-mortem
+  - relic
+  - transporting
+- **Mots-clés (fr)** :
+  - après la mort
+  - relique
+  - transporter
+  - trouver
+- **Notes** : non disponibles dans la base

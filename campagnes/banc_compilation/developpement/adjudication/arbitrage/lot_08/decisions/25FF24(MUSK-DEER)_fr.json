@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF24(MUSK-DEER)",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/89f32b55.json",
+    "empreinte": "c0d8cf7444913b435bbed7443c541e32570b4a7881dfa3175f1c6769d76a86bf"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/89f32b55/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/89f32b55/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : l'animal (« animaux » … « chevrotin ») de sorte individu",
+      "valeur_Y": "point de sorte : l'animal de sorte entite",
+      "valeur_premiere": "sorte individu",
+      "decision": "point de sorte : sorte individu, que donne le mot de l'espèce au singulier",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« animaux à sabots : chevrotin » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte du mot de l'espèce.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/89f32b55.json",
+  "regles_creees": []
+}

@@ -1,0 +1,86 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "96B71",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/2a3babdf.json",
+    "empreinte": "237384f378057ee4ecda4073cef9526ff089b449a3bbc6d9ef2a8bcecfa452b3"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/2a3babdf/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/2a3babdf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« camp » : sorte entite",
+      "valeur_Y": "« camp » : sorte individu",
+      "valeur_premiere": "« camp » : sorte individu",
+      "decision": "point de sorte : « camp », individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« le siège du camp troyen » : un camp, au singulier"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne individu à une chose nommée au singulier.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [siège, camp]",
+      "valeur_Y": "theme : sujets [siège]",
+      "valeur_premiere": "theme : sujets [siège, camp]",
+      "decision": "sujets : le siège et le camp",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« le siège du camp troyen ~ la guerre du Latium » : X = « le siège du camp troyen »"
+        }
+      ],
+      "motif": "Le 4.3 donne au theme pour sujets les référents de X ; le camp en est un, et Y l'omet.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Latium » : sorte individu",
+      "valeur_Y": "« Latium » : sorte individu",
+      "valeur_premiere": "« Latium » : sorte concept",
+      "decision": "point de sorte : « Latium », concept (aspect du thème)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ la guerre du Latium » : le Latium est dans l'aspect"
+        }
+      ],
+      "motif": "Point de sorte, accord rouvert (O-9 : texte explicite). Le 5.13 donne concept à l'aspect d'un thème, non exigé comme figuré (4.3) ; même décision qu'en 48C5155, 12A755 et 71W64(Job 41).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première marquait le siège comme différence (le parent coordonne le siège et le retour d'Énée) ; les deux fiches le marquent non distinctif, ce que le libellé du parent contient : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/2a3babdf.json",
+  "regles_creees": []
+}

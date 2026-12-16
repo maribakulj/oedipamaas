@@ -1,0 +1,251 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "631fcd61",
+  "notation": "94A11",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Jason, en route vers Iolcos, perd une sandale en portant à travers la rivière Junon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "le participe « portant » à complément : deux figures, Jason (sujet) et Junon"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« carries Juno … across the river »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "Junon, déguisée en vieille femme",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« déguisée en vieille femme » : « en » + nom sans déterminant, une seule figure sous une apparence"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« déguisement », « vieille femme »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« disguised as an old woman »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94A1",
+   "mots": "Jason, son of Aeson, in Iolcus",
+   "description": "Jason à Iolcos; le libellé n'en reprend que Jason et Iolcos"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jason, en route vers Iolcos, perd une sandale pendant qu'il porte à travers la rivière Junon, déguisée en vieille femme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JASON",
+      "mots": "Jason"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "IOLCOS",
+      "mots": "Iolcos"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:vers",
+      "vers": "e2",
+      "mots": "en route vers"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:perdre",
+      "mots": "perd"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Jason, en route vers Iolcos, perd"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:sandale",
+      "mots": "sandale"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e6",
+      "mots": "perd une sandale"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:porter",
+      "mots": "portant"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "en portant"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JUNON",
+      "mots": "Junon"
+     },
+     {
+      "id": "e11",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e10",
+      "type": "lex:vieille_femme",
+      "mots": "vieille femme"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e10",
+      "mots": "portant à travers la rivière Junon"
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:rivière",
+      "mots": "rivière"
+     },
+     {
+      "id": "e14",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:à_travers",
+      "vers": "e13",
+      "mots": "à travers"
+     },
+     {
+      "id": "e15",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "mots": "portant"
+     },
+     {
+      "id": "e16",
+      "nature": "autre",
+      "marque": "difference",
+      "description": "simultanéité : Jason perd la sandale pendant qu'il porte Junon (gérondif « en portant »)",
+      "porte_sur": [
+       "e4",
+       "e8"
+      ],
+      "mots": "en portant"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e16"
+      ],
+      "limite": "autre",
+      "description": "la simultanéité des deux événements (gérondif) : aucun lien entre événements dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Junon et une vieille femme, deux figures distinctes",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c2": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« déguisée » : Junon prend l'apparence d'une vieille femme (une seule figure)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« disguised as an old woman » : de même"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « en » du gérondif « en portant » n'est pas un D5 (suivi d'un verbe, non d'un nom). Sa valeur de simultanéité est écrite par un élément `autre` : non représentable, limite `autre` (aucune limite L ne couvre un lien entre événements). « vieille femme » en un type (mots-clés). Les relations de lieu partent de Jason (3.6)."
+}

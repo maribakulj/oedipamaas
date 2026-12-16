@@ -1,0 +1,631 @@
+[
+ {
+  "id": "ef2c3092",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« consommation » : fait de consommer (d'alcool, etc.) ou boisson servie au café ; l'ivrognerie se dit « alcoolisme ». Relation : sens plus général."
+ },
+ {
+  "id": "8321117b",
+  "reponse": "oui",
+  "justification": "« la vie psychique », « un traumatisme psychique » : relatif à l'esprit humain."
+ },
+ {
+  "id": "bce20379",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« plantation » : exploitation agricole coloniale ou action de planter ; la colonie nouvellement fondée est le tout dont elle est une part ; doute."
+ },
+ {
+  "id": "a4738fcb",
+  "reponse": "oui",
+  "justification": "« être plongé dans l'affliction » : grande tristesse ; doute : « morosité » rendrait mieux « gloominess »."
+ },
+ {
+  "id": "17bd0c96",
+  "reponse": "oui",
+  "justification": "« la magnificence d'un palais » : caractère de ce qui est magnifique."
+ },
+ {
+  "id": "59f8b59c",
+  "reponse": "oui",
+  "justification": "« éprouver un malaise » : gêne physique ou sensation de mal-être."
+ },
+ {
+  "id": "9bcfdcfc",
+  "reponse": "oui",
+  "justification": "« réprimer le trafic de drogue » : sévir contre ce qui est jugé indésirable."
+ },
+ {
+  "id": "3c4cbb36",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« désamiantage » : retrait de l'amiante, cas plus précis de l'enlèvement en général, dit « enlèvement ». Relation : sens plus précis."
+ },
+ {
+  "id": "79db147d",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« altération » : modification, dégradation ; l'interversion du sujet et du prédicat se dit « conversion »."
+ },
+ {
+  "id": "bf397f92",
+  "reponse": "oui",
+  "justification": "« le patron du restaurant » : propriétaire ou dirigeant d'une entreprise."
+ },
+ {
+  "id": "de1ec7e6",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« localité » : petite ville ou village ; la résidence habitée se dit « domicile » ou « résidence »."
+ },
+ {
+  "id": "9adf10fa",
+  "reponse": "oui",
+  "justification": "« intromission » : introduction d'une chose dans une autre ; mot rare, doute."
+ },
+ {
+  "id": "e553f5d3",
+  "reponse": "oui",
+  "justification": "« une semaine chaude à la Bourse » : marquée par une activité animée."
+ },
+ {
+  "id": "d1863fa6",
+  "reponse": "oui",
+  "justification": "« le Hollandais volant » : vaisseau fantôme des tempêtes du cap de Bonne-Espérance."
+ },
+ {
+  "id": "51cf1a01",
+  "reponse": "oui",
+  "justification": "« coquille » : enveloppe dure de nombreux animaux (mollusques, œufs) ; doute : l'objet plutôt que la matière."
+ },
+ {
+  "id": "6060dc60",
+  "reponse": "oui",
+  "justification": "« les Rois mages » : sages venus visiter l'enfant Jésus ; nom propre pluriel consacré, doute sur la forme."
+ },
+ {
+  "id": "a2a675e7",
+  "reponse": "oui",
+  "justification": "« un sol colloïdal » : solution colloïdale, terme de chimie."
+ },
+ {
+  "id": "ddd73f3b",
+  "reponse": "oui",
+  "justification": "« une firme multinationale » : entreprise."
+ },
+ {
+  "id": "1e7bb1ee",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« embargo » : interdiction d'échanges décrétée par un État ; le refus d'un groupe se dit « boycott ». Relation : apparenté (même effet, auteur différent)."
+ },
+ {
+  "id": "67513495",
+  "reponse": "oui",
+  "justification": "« une conduite honteuse » : qui mérite la honte."
+ },
+ {
+  "id": "08b81787",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« affrontement » : lutte, rencontre hostile ; le bruit résonnant se dit « fracas » ou « cliquetis » (« clash » anglais)."
+ },
+ {
+  "id": "5aaf0b42",
+  "reponse": "oui",
+  "justification": "« un menuisier » : artisan du bois, aussi de meubles ; doute : l'ébéniste est plus précis."
+ },
+ {
+  "id": "0bf4fa8d",
+  "reponse": "oui",
+  "justification": "« une route droite », « droit au but » : sans détour ; doute : « direct » serait plus naturel pour un vol."
+ },
+ {
+  "id": "868a1baf",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« cap » : pointe de terre, direction suivie ; le détonateur se dit « détonateur » ou « amorce »."
+ },
+ {
+  "id": "13e1928c",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« charrette » : voiture à deux roues tirée par un animal ; le tramway se dit « tramway »."
+ },
+ {
+  "id": "33e49208",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« amorçage » : mise en route d'une pompe ou d'une charge ; le coffre se dit « coffre » (« boot » anglais)."
+ },
+ {
+  "id": "757cec02",
+  "reponse": "oui",
+  "justification": "« la première dentition » : sortie des dents de lait ; sens attesté, à côté de l'ensemble des dents."
+ },
+ {
+  "id": "6b86fb38",
+  "reponse": "oui",
+  "justification": "« l'abrogation d'une loi » : acte d'annuler, de révoquer."
+ },
+ {
+  "id": "fbca5be9",
+  "reponse": "oui",
+  "justification": "« le vice » : défaut moral, penchant condamnable ; doute sur « faiblesse »."
+ },
+ {
+  "id": "a90f3093",
+  "reponse": "oui",
+  "justification": "« une camarilla » : coterie qui cherche le pouvoir par l'intrigue."
+ },
+ {
+  "id": "38d67ace",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« arrestation » : appréhension par la police ; l'arrêt ou la suspension se dit « arrêt » (« arrest » anglais)."
+ },
+ {
+  "id": "6bfb934f",
+  "reponse": "oui",
+  "justification": "« un bureaucrate » : fonctionnaire d'une administration."
+ },
+ {
+  "id": "6244ad09",
+  "reponse": "oui",
+  "justification": "« le vitellus » : jaune de l'œuf, terme d'embryologie."
+ },
+ {
+  "id": "ad5a06ab",
+  "reponse": "oui",
+  "justification": "« collège » : établissement du second degré intermédiaire entre l'école primaire et le lycée ; doute : le détail « grades 9 à 12 » est américain."
+ },
+ {
+  "id": "f6b50995",
+  "reponse": "oui",
+  "justification": "« prendre le pouls » : battement des artères à chaque contraction du cœur."
+ },
+ {
+  "id": "9f4dcf3c",
+  "reponse": "oui",
+  "justification": "« l'importance du sujet » : caractère de ce qui compte."
+ },
+ {
+  "id": "477e76e9",
+  "reponse": "oui",
+  "justification": "« le pouvoir judiciaire », « la robe judiciaire » : relatif à la justice et aux juges."
+ },
+ {
+  "id": "1f9887d4",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« tonalité » : caractère d'un morceau, signal du téléphone ; l'intervalle de deux demi-tons se dit « ton »."
+ },
+ {
+  "id": "55d1a0c1",
+  "reponse": "oui",
+  "justification": "« la chimie » : science de la composition et des réactions des substances."
+ },
+ {
+  "id": "20b3e49b",
+  "reponse": "oui",
+  "justification": "« le sénat » : assemblée aux pouvoirs législatifs élevés."
+ },
+ {
+  "id": "8b43af00",
+  "reponse": "oui",
+  "justification": "« une plume au chapeau » : plume ou touffe de plumes portée en ornement."
+ },
+ {
+  "id": "f3ce9877",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« abat-jour » : écran d'une lampe ; la nuance (« shade ») se dit « nuance » ou « subtilité »."
+ },
+ {
+  "id": "03a6970d",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« couverture » est un nom ; le verbe est « couvrir », forme non remplacée."
+ },
+ {
+  "id": "0ba315d4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« bleuet » : fruit (Québec) ou fleur ; l'arbuste se dit « bleuetier » ou « myrtillier ». Relation : partie et tout."
+ },
+ {
+  "id": "cacf5771",
+  "reponse": "oui",
+  "justification": "« l'étrille » : peigne de fer pour panser les chevaux."
+ },
+ {
+  "id": "6c27e92c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« sous-vêtement » : vêtement de dessous en général ; la culotte féminine est un cas plus précis, dit « culotte ». Relation : sens plus général."
+ },
+ {
+  "id": "114fc627",
+  "reponse": "oui",
+  "justification": "« chapeau melon » : chapeau de feutre rond et rigide à bords étroits."
+ },
+ {
+  "id": "0f3cba88",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« interdiction » : défense, prohibition ; le diplôme de licence en soins infirmiers ne s'appelle pas ainsi."
+ },
+ {
+  "id": "c2f9e26e",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« stand » : emplacement d'exposition ou de tir ; le kiosque à musique est un « kiosque »."
+ },
+ {
+  "id": "122c7914",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« piste » : trace, parcours ; l'attaque d'un article se dit « attaque » ou « chapeau »."
+ },
+ {
+  "id": "f61eada5",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« sécurité juridique » : prévisibilité et stabilité du droit ; la procédure régulière se dit « procédure régulière »."
+ },
+ {
+  "id": "eaa3e9d8",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« recueillir » : rassembler, accueillir ; « valoir » ou « rester valable » pour le sens proposé."
+ },
+ {
+  "id": "d347b671",
+  "reponse": "oui",
+  "justification": "« le quotient de deux nombres » : résultat de la division."
+ },
+ {
+  "id": "14524a1b",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« purifier » : débarrasser d'impuretés (eau, air) ; laver au savon est un cas plus précis, dit « laver ». Relation : cas plus particulier."
+ },
+ {
+  "id": "1ac555f9",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« succint » est une faute d'orthographe ; la forme correcte est « succinct »."
+ },
+ {
+  "id": "820f9f09",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« EDGE » : sigle de télécommunication ; le bord tranchant se dit « arête » ou « tranchant »."
+ },
+ {
+  "id": "3399ad66",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« alambic » : appareil de distillation ; le silence calme se dit « silence » (« still » anglais)."
+ },
+ {
+  "id": "b0a5d59c",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« fervent » : partisan ardent (« un fervent de jazz ») ; l'admirateur d'une jeune fille est plus précis (« soupirant »). Relation : cas particulier."
+ },
+ {
+  "id": "8e1bac57",
+  "reponse": "oui",
+  "justification": "« le globe terrestre » : relatif à la planète Terre."
+ },
+ {
+  "id": "7537092d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« puissance » : énergie ou capacité d'agir, ou travail par unité de temps ; la force physique se dit « force ». Relation : apparenté, cas voisin."
+ },
+ {
+  "id": "38210793",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« flotteur » : objet qui flotte ; ouvrier du flottage de bois en usage historique ; l'homme sur radeau se dit « radelier ». Relation : cas apparenté."
+ },
+ {
+  "id": "08e7c2ec",
+  "reponse": "oui",
+  "justification": "« la proportion des parties » : équilibre entre les parties d'un tout ; doute : surtout au pluriel."
+ },
+ {
+  "id": "b46968fc",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« mouchard » : délateur ou dispositif espion ; le microbe se dit « microbe » (« bug » anglais)."
+ },
+ {
+  "id": "3617d358",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« économiser » est un verbe ; l'arrêt du ballon se dit « arrêt » ou « parade » (nom)."
+ },
+ {
+  "id": "ba674445",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« tâche » : travail à accomplir ; la difficulté à résoudre se dit « difficulté » ou « problème ». Relation : cause et effet."
+ },
+ {
+  "id": "037db90d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« sommation » : injonction formelle (« sans sommation ») ; le conseil prudent se dit « mise en garde ». Relation : apparenté ; doute."
+ },
+ {
+  "id": "ea3f733f",
+  "reponse": "oui",
+  "justification": "« agir comme un automate » : personne qui agit machinalement ; emploi figuré courant."
+ },
+ {
+  "id": "1fcdf494",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« étendre » : allonger, déployer ; broder un récit se dit « enjoliver » ou « développer ». Relation : propre et figuré ; doute."
+ },
+ {
+  "id": "7ccd876e",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« de courses » n'est pas un nom ; l'expression nominale est « champ de courses » ou « hippodrome »."
+ },
+ {
+  "id": "a2a9fc44",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« teneur » : proportion d'un composant ; le chanteur se dit « ténor »."
+ },
+ {
+  "id": "86be918a",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« prestation » : service rendu, allocation ; Service est un nom propre d'écrivain, sans lien."
+ },
+ {
+  "id": "ecb5538a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« dauphin » : héritier du trône de France ; le prince héritier en général est le sens plus général, dit « prince héritier ». Relation : sens plus précis."
+ },
+ {
+  "id": "bfc34b11",
+  "reponse": "oui",
+  "justification": "« les événements actuels » : qui appartient au présent."
+ },
+ {
+  "id": "ad84c19d",
+  "reponse": "oui",
+  "justification": "« c'est de la merde » : message sans valeur, familier et vulgaire ; emploi figuré courant."
+ },
+ {
+  "id": "b5a09b64",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« chlorophytes » est un pluriel ; l'entrée est « chlorophyte », non remplacée selon la règle 4 ; doute sur l'application stricte."
+ },
+ {
+  "id": "7da69f5c",
+  "reponse": "oui",
+  "justification": "« jouer au squash » : jeu de balle à deux ou quatre joueurs en salle."
+ },
+ {
+  "id": "cf5d58d3",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« geste » : mouvement ; l'acte de propriété se dit « acte » ou « titre de propriété »."
+ },
+ {
+  "id": "8b409131",
+  "reponse": "oui",
+  "justification": "« belle-fille » : fille du conjoint d'un premier mariage, ou bru."
+ },
+ {
+  "id": "7128801c",
+  "reponse": "oui",
+  "justification": "« bois nu » : sans fini de surface, sans peinture ; doute : « brut » est plus courant."
+ },
+ {
+  "id": "146ccd8a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« dinde » : femme sotte ; la personne agaçante ou étourdie (« joker ») est un sens apparenté mais distinct. Relation : apparenté ; doute."
+ },
+ {
+  "id": "9b2cb9f8",
+  "reponse": "oui",
+  "justification": "« une odeur dégoûtante » : qui provoque le dégoût."
+ },
+ {
+  "id": "16ddd655",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« discussion » : débat ; le profit se dit « profit » ou « avantage » (« account » anglais)."
+ },
+ {
+  "id": "7b7415d1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« fusée » : engin propulsé par un moteur-fusée ; le moteur lui-même est dit « moteur-fusée ». Relation : partie et tout."
+ },
+ {
+  "id": "159c7df3",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« gaule » : longue perche, canne à pêche ; la planchette de tonneau se dit « douve » ou « douelle »."
+ },
+ {
+  "id": "08cd4dc0",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« vaccin » : produit d'immunisation ; le coup de doigt (« jab » anglais) se dit « coup de doigt »."
+ },
+ {
+  "id": "9661925a",
+  "reponse": "oui",
+  "justification": "« le patriarcat » : organisation sociale où le père est chef de famille."
+ },
+ {
+  "id": "623576a6",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« lumière » est un nom ; l'adjectif « léger » ne s'emploie pas sous cette forme."
+ },
+ {
+  "id": "ef4ad1e0",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« rhume » est un nom ; l'adjectif pour « frigide » est « frigide » ou « froid »."
+ },
+ {
+  "id": "61703770",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« bosse » : proéminence ; la brèche (« dent ») dans un budget se dit « brèche » ou « trou »."
+ },
+ {
+  "id": "89ff8950",
+  "reponse": "oui",
+  "justification": "« un délit » : infraction intermédiaire entre contravention et crime (misdemeanor)."
+ },
+ {
+  "id": "08badc6e",
+  "reponse": "oui",
+  "justification": "« un curry d'agneau » : plat indien épicé au curry."
+ },
+ {
+  "id": "fc944ec0",
+  "reponse": "oui",
+  "justification": "« le territoire national » : aire géographique sous la juridiction d'un État."
+ },
+ {
+  "id": "4902974e",
+  "reponse": "oui",
+  "justification": "« désactiver une fonction » : rendre inactif."
+ },
+ {
+  "id": "87d7a82f",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« donner » : remettre, offrir ; « admettre » ou « laisser passer » pour le sens proposé."
+ },
+ {
+  "id": "75ac075e",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« bois » : matériau, forêt ; la poutre est un cas plus précis (« poutre », « solive »). Relation : matériau et objet."
+ },
+ {
+  "id": "d189a135",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« bizut » est un nom (nouvel élève) ; il ne s'emploie pas comme adjectif ; doute léger."
+ },
+ {
+  "id": "9edc87fc",
+  "reponse": "oui",
+  "justification": "« James Clark Ross » : explorateur britannique de l'Arctique et de l'Antarctique."
+ },
+ {
+  "id": "448f86a8",
+  "reponse": "oui",
+  "justification": "« le valet de cœur » : carte à figure d'un jeune prince."
+ },
+ {
+  "id": "874c83f8",
+  "reponse": "oui",
+  "justification": "« la Gestalt » : configuration unifiée dont le tout dépasse la somme des parties ; la forme en minuscules est rare, doute."
+ },
+ {
+  "id": "82d49214",
+  "reponse": "oui",
+  "justification": "« un dialecte régional » : parler caractéristique d'un groupe."
+ },
+ {
+  "id": "792b72db",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« bois » : matière végétale, forêt ; l'actrice se nomme Natalie Wood, nom anglais."
+ },
+ {
+  "id": "040607f0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« mousse » : plante cryptogame particulière, cas plus précis ; la division entière se dit « bryophytes ». Relation : sens plus précis."
+ },
+ {
+  "id": "22821777",
+  "reponse": "oui",
+  "justification": "« un geste habituel » : couramment rencontré."
+ },
+ {
+  "id": "aab108c9",
+  "reponse": "oui",
+  "justification": "« le livre des Juges » : livre de l'Ancien Testament ; « Juges » seul est courant en citation."
+ },
+ {
+  "id": "ab38fb8b",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« paragraphe » : section d'un texte ; le point de détail (« sous ce rapport ») se dit « égard » ou « rapport »."
+ },
+ {
+  "id": "31c47340",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« chambranle » : encadrement d'une porte ou fenêtre ; l'ossature se dit « ossature » ou « squelette »."
+ },
+ {
+  "id": "8a77f185",
+  "reponse": "non",
+  "motif": "mot_absent",
+  "justification": "« légumes verts » est un pluriel ; l'entrée est « légume vert », non remplacée selon la règle 4 ; doute : emploi courant au pluriel."
+ },
+ {
+  "id": "f5f6e3f2",
+  "reponse": "oui",
+  "justification": "« un h grec correspond à un s latin » : être équivalent ou parallèle."
+ },
+ {
+  "id": "e2053def",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« contrôler » : vérifier, maîtriser ; mettre en échec se dit « mettre en échec »."
+ },
+ {
+  "id": "5cc617ed",
+  "reponse": "oui",
+  "justification": "« le wattage de l'ampoule » : puissance électrique en watts ; anglicisme employé, doute."
+ },
+ {
+  "id": "a25e14ff",
+  "reponse": "oui",
+  "justification": "« l'abc du métier » : rudiments, principes fondamentaux."
+ },
+ {
+  "id": "8868b31c",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« conférence » : exposé public, réunion ; la manière de parler se dit « élocution » ou « diction »."
+ },
+ {
+  "id": "2d7912ea",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« loin » est un adverbe (ou nom) ; l'adjectif est « lointain »."
+ },
+ {
+  "id": "41c256ed",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« coulisse » : rainure de glissement ou espace de scène ; le sillon anatomique se dit « sillon » ou « gouttière » ; doute."
+ }
+]

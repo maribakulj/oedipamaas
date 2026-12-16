@@ -1,0 +1,15 @@
+[
+ {"id":"fa9e1533","reponse":"non","motif":"autre_sens_du_mot_anglais","justification":"Course maximale d'une came : sens technique de « throw », sans rapport avec le jet comme action de jeter."},
+ {"id":"7de19a57","reponse":"non","motif":"autre_sens_du_mot_anglais","justification":"Code postal américain (ZIP code) : autre sens de « zip », sans rapport avec la fermeture à glissière."},
+ {"id":"6b279bee","reponse":"non","motif":"autre_sens_du_mot_anglais","justification":"« Have one's day » (heure de gloire, occasion) est un sens anglais ; « jour » n'a pas ce sens courant."},
+ {"id":"9b90ada9","reponse":"oui","justification":"Pignouf = rustre, individu grossier et balourd ; « oaf, lout » le traduit. Doute léger : grossièreté plus marquée que la maladresse, simple nuance."},
+ {"id":"6be59166","reponse":"oui","justification":"Antipathie = aversion vive, spontanée ; « repugnance, intense aversion » désigne ce sens."},
+ {"id":"dad4dca1","reponse":"non","motif":"autre_sens_du_mot_anglais","justification":"Vivacité d'esprit : sens intellectuel de « quickness » ; « rapidité » traduit la vitesse. Doute : sens_voisin possible, « rapidité d'esprit » existant seulement avec complément."},
+ {"id":"3b0ee30c","reponse":"oui","justification":"Porte comme ouverture d'entrée dans un mur (« doorway, door ») : sens courant de « porte »."},
+ {"id":"7d46cc1a","reponse":"oui","justification":"Le chardonneret, petit passereau Carduelis carduelis : « goldfinch » le traduit exactement."},
+ {"id":"3a2d6998","reponse":"oui","justification":"Vaticinateur : celui qui prophétise, devin ; « vaticinator » (littéraire) est son équivalent exact."},
+ {"id":"089e0043","reponse":"oui","justification":"Calotte glaciaire : masse de glace recouvrant en permanence une vaste zone ; « ice cap » la traduit."},
+ {"id":"b6440c79","reponse":"non","motif":"sens_voisin","justification":"Le synset est le coup donné avec un fouet ; la cravache est l'instrument. Sens lié mais distinct. Doute : motif autre_sens_du_mot_anglais possible."}
+ ,
+ {"id":"36c025d1","reponse":"oui","justification":"Patrimoine = biens reçus en héritage ; « patrimony, inheritance by birth » en est le sens. Doute léger : le sens usuel actuel est plus large (culturel)."}
+]

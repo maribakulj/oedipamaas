@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12F92(SAECULARES LUDI)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/bd13671c.json",
+  "empreinte": "56a6b614ae77b31fb77e875db11f22a05da098cb538048055d4c6cc26ea9c25d"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/bd13671c/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/bd13671c/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "'Saeculares Ludi' : référent de sorte processus",
+   "valeur_Y": "'Saeculares Ludi' : référent de sorte individu",
+   "valeur_premiere": "processus",
+   "decision": "point de sorte : processus",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« plays and games in honour of the Roman gods (with NAME) » : le nom remplit le gabarit de jeux, des événements",
+     "notation": "12F92(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Ludi Romani', in honour of Jupiter » : même gabarit, un nom de jeux",
+     "notation": "12F92(LUDI ROMANI)"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Règle A9-1 (extension de R-10) : le nom propre d'un rite, d'une fête ou de jeux, que le parent range parmi des événements, est porté par un référent de sorte processus, même sans nom d'action apposé. Le nom ne désigne pas une chose figurée au singulier.",
+   "regles": [
+    "R-10"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/bd13671c.json",
+ "regles_creees": []
+}

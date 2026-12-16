@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d93fef28",
+  "notation": "11Q21",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "une personne en prière",
+   "precisions": {
+    "role_apparence": [
+     "autre_entite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom (D5 lexical, 2.1)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« one person praying » : un participe"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "citation": "« prière (intime) » : « prière » est le nom d'une activité, non un rôle ou une apparence",
+     "notation": "11Q2"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q2",
+   "mots": "prière (intime)",
+   "description": "le parent est la prière (intime) ; le libellé précise : une seule personne en prière"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne qui est en prière",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "personne",
+      "sorte": "individu",
+      "type": "lex:personne"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "prière",
+      "sorte": "concept",
+      "type": "lex:prière"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "en",
+      "de": "e1",
+      "relation": "lex:en",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), personne), type(v(e2), 'prière'), relation(v(e1), en, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Le « en » + nom est un D5 lexical, mais « en prière » est un état (« praying ») : je lis `autre_entite` (une relation lex:en vers un concept) par défaut de mieux ; un événement lex:prière dont la personne est agent serait aussi plausible. Le guide ne règle pas ce cas : doute sur la fonction et sur Φ."
+}

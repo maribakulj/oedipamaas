@@ -1,0 +1,250 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "068fbe36",
+  "notation": "11I62(ISH-BOSHETH)5",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Ishbaal (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11I62(ISH-BOSHETH)5"
+    },
+    {
+     "source": "parent",
+     "notation": "11I62(ISH-BOSHETH)",
+     "citation": "« Ishbaal (hors du contexte biblique) »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "(hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "marque d'exclusion entre parenthèses, après le nom"
+    },
+    {
+     "source": "parent",
+     "notation": "11I62(ISH-BOSHETH)",
+     "citation": "« Ishbaal (hors du contexte biblique) » : la même exclusion"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "adjonctions légendaires/historiques (hors du contexte biblique)",
+   "precisions": {
+    "exclusion": [
+     "hors_contexte"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "marque d'exclusion qui suit le groupe nominal « adjonctions légendaires/historiques »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "légendaires/historiques",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« legendary/historical » : même coordination"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« histoire », « légende » : deux mots dérivés, qui ne comptent pas"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une adjonction légendaire ou historique, hors du contexte biblique, à la vie d'Ishbaal (hors du contexte biblique), personnage masculin de l'Ancien Testament",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Ishbaal",
+      "sorte": "individu",
+      "nom": [
+       "ISH-BOSHETH",
+       "ISHBAAL"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "exclusion",
+      "marque": "non_distinctif",
+      "mots": "(hors du contexte biblique)",
+      "portee": [
+       "e1"
+      ],
+      "description": "Ishbaal hors du contexte biblique"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "personnages",
+      "porte_sur": "e1",
+      "type": "lex:personnage"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "masculins",
+      "porte_sur": "e1",
+      "propriete": "lex:masculin"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Ancien Testament",
+      "sorte": "concept",
+      "type": "lex:ancien_testament"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "adjonctions",
+      "sorte": "concept",
+      "type": "lex:adjonction"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "légendaires/historiques",
+      "porte_sur": "e7",
+      "propriete": {
+       "union": [
+        "lex:légendaire",
+        "lex:historique"
+       ]
+      }
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vie",
+      "sorte": "concept",
+      "type": "lex:vie"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "à",
+      "de": "e7",
+      "relation": "lex:à",
+      "vers": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "exclusion",
+      "marque": "difference",
+      "mots": "(hors du contexte biblique) à la vie",
+      "portee": [
+       "e7"
+      ],
+      "description": "les adjonctions hors du contexte biblique"
+     },
+     {
+      "id": "e12",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "adjonctions légendaires/historiques",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e9",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2",
+       "e11"
+      ],
+      "limite": "L4",
+      "description": "la négation, ou ce que ne couvrent pas les sœurs"
+     },
+     {
+      "elements": [
+       "e12"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux marques « (hors du contexte biblique) » : la première répète le parent (non distinctive), la seconde, après « adjonctions », porte sur les adjonctions (étendue avec le groupe nominal, 2.2) ; deux D10 de même déclencheur ne peuvent avoir la même étendue. « adjonctions … à la vie » : mots de rubrique : `theme`. Gabarit : « personnages masculins de l'Ancien Testament » reprend Ishbaal."
+}

@@ -1,0 +1,88 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71L122",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/98305b41.json",
+    "empreinte": "7a38b7104429abc28462d65f8a7a3fe46361d7f3c445bc1e6abd629f5eb61bbd"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/98305b41/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/98305b41/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 possession_parente « Abijah's war » (D4)",
+      "valeur_Y": "aucune construction sur « Abijah's war »",
+      "valeur_premiere": "c1 possession_parente « Abijah's war » (D4)",
+      "decision": "D4 relevé sur « Abijah's war »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Abijah's war » : un « 's »"
+        }
+      ],
+      "motif": "Le 2.1 compte « 's » parmi les déclencheurs D4 sans condition ; la réserve du nom d'action ne vise que « of », « de ». La liste est fermée : le déclencheur oublié est une erreur (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« Abijah's war against Jeroboam of Israel »",
+      "valeur_Y": "« Abijah's war against Jeroboam »",
+      "valeur_premiere": "« Abijah's war against Jeroboam »",
+      "decision": "« Abijah's war against Jeroboam »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« of Israel » : le lieu d'origine de Jéroboam, non un participant"
+        }
+      ],
+      "motif": "Le 2.2 donne au D2 l'étendue du premier participant nommé au dernier, verbe compris ; le dernier participant est Jéroboam, et « of Israel » est un complément de lieu (3.7), non un participant.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Abiam agent de la guerre, et relation lex:'s de la guerre vers Abiam",
+      "valeur_Y": "Abiam agent de la guerre, sans relation",
+      "valeur_premiere": "Abiam agent de la guerre, sans relation",
+      "decision": "Abiam agent de la guerre ; pas de relation de possession",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« guerre d'Abiam » : « de » après un nom d'action"
+        },
+        {
+          "source": "libelle",
+          "citation": "« war » : un nom d'action, dont Abiam est l'agent"
+        }
+      ],
+      "motif": "L'autre langue rend le génitif par « de » après un nom d'action, pour lequel le 3.7 exclut la possession (un événement et le rôle du complément). Le « 's » devant un nom d'action ne donne donc que le rôle (règle A6-1) ; la relation de X ajoute une condition que le libellé ne dit pas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/98305b41.json",
+  "regles_creees": []
+}

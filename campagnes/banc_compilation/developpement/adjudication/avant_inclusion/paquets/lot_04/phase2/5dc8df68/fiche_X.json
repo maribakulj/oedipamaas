@@ -1,0 +1,137 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5dc8df68",
+  "notation": "73F2632",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Philip meets the Eunuch",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« meets » : un verbe dont les participants sont deux figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F263",
+   "mots": "(Acts 8:26-40); usually represented as a negro",
+   "description": "le renvoi à Actes 8 et l'usage de figurer l'eunuque en noir ; le libellé ne les redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe rencontre l'eunuque, qui voyage dans un char",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHILIP",
+      "marque": "non_distinctif",
+      "mots": "Philip"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:eunuch",
+      "marque": "non_distinctif",
+      "mots": "Eunuch"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:meet",
+      "marque": "difference",
+      "mots": "meets"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Philip meets"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "the Eunuch"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "meets"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:travel",
+      "marque": "difference",
+      "mots": "travelling"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "who is travelling"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:chariot",
+      "marque": "difference",
+      "mots": "chariot"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "lieu",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "in a chariot"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['PHILIP']), type(v(e2), eunuch), evenement(v(e3), meet), role(v(e3), agent, v(e1)), role(v(e3), patient, v(e2)), distincts(v(e1), v(e2)), evenement(v(e7), travel), role(v(e7), agent, v(e2)), type(v(e9), chariot), role(v(e7), lieu, v(e9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 sur « meets » ; la relative est un événement à une figure (rôle lieu pour le char). Philippe est dans toutes les sœurs et l'eunuque dans le parent : non distinctifs ; la rencontre et le voyage distinguent."
+}

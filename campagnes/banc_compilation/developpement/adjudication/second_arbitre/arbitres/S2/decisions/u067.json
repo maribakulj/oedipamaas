@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12L13(THOR)",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u067.json",
+  "empreinte": "7c242a69ddd74ece2f7986bbc50edce27c57eeeb28afd6d054cb91d57e6311c4"
+ },
+ "fiches": {
+  "X": "paquets/u067/fiche_X.json",
+  "Y": "paquets/u067/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un type en conjonction lex:dieu_de_la_guerre et lex:dieu_du_tonnerre",
+   "valeur_Y": "l1 : type lex:dieu et union guerre/tonnerre ; l2 : deux relations de",
+   "valeur_premiere": "type lex:dieu sur Thor, deux relations lex:de vers les concepts guerre et tonnerre, toutes deux exigées (D1 autre)",
+   "decision": "un élément type en conjonction lex:dieu_de_la_guerre / lex:dieu_du_tonnerre sur Thor (lecture restituée du D13 tete_elidee, 3.12)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Thor, dieu de la guerre et du tonnerre » : deux qualités coordonnées d'une même figure nommée"
+    }
+   ],
+   "motif": "« du tonnerre » a perdu sa tête (3.11, tete_elidee : « dieu du tonnerre ») ; les deux termes sont des qualités d'une seule figure (3.12) : un type en conjonction, sur la lecture restituée (modèle 45C14 pour les termes composés). L'union de Y (l1) fait de Thor le dieu de l'un ou de l'autre, contre le « et » ; son ambiguïté n'a pas de source. Y l2 dit la même lecture que X.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première relevait un D1 autre et décomposait les qualités ; le 3.11 (tete_elidee) et le 3.12 décrivent la construction. La lecture (les deux qualités exigées) est la même ; l'écriture retenue est celle de X."
+ },
+ "fiche_adjugee": "adjugees/u067.json",
+ "regles_creees": []
+}

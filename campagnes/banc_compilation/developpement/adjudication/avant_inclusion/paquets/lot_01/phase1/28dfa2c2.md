@@ -1,0 +1,29 @@
+### 28dfa2c2 — 33C9 (fr)
+
+- **Libellé (fr)** : l'Amour : 'Frau Minne' et autres allégories
+- **Libellé (en)** : Love: 'Frau Minne' and other allegories
+- **Parent(s)** :
+  - 33C — en : relations between the sexes ; fr : relations entre les sexes
+- **Sœurs** :
+  - 33C1 — en : pernicious influence of women, 'femmes fatales' ; fr : influence pernicieuse des femmes, 'femmes fatales'
+  - 33C2 — en : lovers; courting, flirting ; fr : amoureux; faire la cour, flirter
+  - 33C3 — en : one-sided courting; pursuit; difficult choice ; fr : amour non réciproque; poursuite; choix difficile
+  - 33C4 — en : coitus, cohabiting, sexual intercourse ; fr : coït, accouplement, relation sexuelle
+  - 33C5 — en : prostitution ; fr : prostitution
+  - 33C6 — en : homosexual love ; fr : amour homosexuel
+  - 33C7 — en : potency and impotency ; fr : puissance et impuissance sexuelle
+  - 33C8 — en : amorousness, desire ; fr : inclinaison amoureuse, désir
+- **Enfants** :
+  - 33C91 — en : Love personified ; fr : l'Amour personnifié
+  - 33C92 — en : castle of Love ; fr : le château d'Amour
+  - 33C93 — en : garden of Love, court of Love, 'fête galante' ; fr : jardin d'Amour, la cour d'Amour, fêtes galantes
+  - 33C94 — en : 'Ile de Cythère' ; fr : L'île de Cythère
+  - 33C95 — en : origin of Love; 'Origine d'amore' (Ripa) ; fr : origine de l'Amour; 'Origine d'amore' (Ripa)
+  - 33C96 — en : self-sacrificing love ; fr : amour se sacrifiant
+  - 33C97 — en : Love torturing lover ; fr : l'Amour torturant l'amant(e)
+  - 33C99 — en : Love vanquished; 'Amor Domato' (Ripa) ; fr : l'Amour vaincu; 'Amor Domato' (Ripa)
+- **Mots-clés (en)** :
+  - Love
+- **Mots-clés (fr)** :
+  - Amour
+- **Notes** : non disponibles dans la base

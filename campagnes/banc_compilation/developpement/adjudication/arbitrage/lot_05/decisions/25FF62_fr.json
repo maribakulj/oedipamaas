@@ -1,0 +1,85 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF62",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/77bc78c5.json",
+    "empreinte": "aaabafc7a9b0133c9f19cafb540da19e24c4c6f2e111892c995d68c5707f0c37"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/77bc78c5/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/77bc78c5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.fonctions",
+      "valeur_X": "epithetes_coordonnees",
+      "valeur_Y": "autre",
+      "valeur_premiere": "epithetes_coordonnees",
+      "decision": "autre",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (monstre hybride mythologique) » : un hybride fait de parties de cheval et de poisson ; « cheval », « poisson » sont des noms d'espèces, non des qualités"
+        }
+      ],
+      "motif": "Le 3.12 reconnaît les épithètes coordonnées à des noms de qualité, de fonction ou d'état d'une même figure (vierge, martyr, roi). « cheval/poisson » nomme les composantes d'un hybride, que le libellé dit hybride : aucune fonction du § 3 ne le décrit, d'où `autre` (4.8). La conjonction de types dirait que la figure est un cheval et un poisson, ce que « hybride » dément. Je change d'avis sur ce point.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "type conjonction (cheval & poisson) sur le référent",
+      "valeur_Y": "élément autre « composantes de l'hybride : cheval et poisson »",
+      "valeur_premiere": "type conjonction (cheval & poisson)",
+      "decision": "élément autre (écriture de Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« monstre hybride » : la figure n'est ni un cheval ni un poisson entiers"
+        }
+      ],
+      "motif": "Conséquence du point c2.fonctions : la composition de l'hybride n'a pas d'écriture dans le langage ; elle va dans un élément autre (4.8, 7.3).",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (autre)",
+      "valeur_premiere": "representable_equivalente",
+      "decision": "non_representable",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (cheval/poisson) (monstre hybride mythologique) »"
+        }
+      ],
+      "motif": "Un élément autre marqué difference n'a pas d'expression : la lecture est non représentable (7.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait des épithètes coordonnées (conjonction) ; le 3.12 ne les reconnaît qu'à des noms de qualité, de fonction ou d'état, et « hybride » dément la conjonction : je retiens `autre` (Y)."
+  },
+  "fiche_adjugee": "adjugees/77bc78c5.json",
+  "regles_creees": []
+}

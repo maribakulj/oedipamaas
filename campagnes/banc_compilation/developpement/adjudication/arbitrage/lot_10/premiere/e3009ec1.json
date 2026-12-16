@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3009ec1",
+  "notation": "11G25",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11G2",
+   "mots": "(au ciel)",
+   "description": "les activités des anges au ciel"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ou des anges en adoration (qui adorent)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ange",
+      "marque": "non_distinctif",
+      "mots": "ange(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:adoration",
+      "marque": "difference",
+      "mots": "adoration"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "en adoration"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), ange), evenement(v(e), adoration), role(v(e), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« en adoration » n'est pas le « en » d'apparence du D5 (« Christ en femme ») : c'est un « en » d'état ou d'activité, que l'anglais rend par « in », non déclencheur ; pas de construction (2.1, 3.9 contre-indices par analogie avec le « as » de temps). Le nom d'action est un événement dont l'ange est l'agent (5.6). Les anges sont dans le parent et toutes les sœurs : non distinctifs. Sorte individu pour « ange(s) » (R-8)."
+}

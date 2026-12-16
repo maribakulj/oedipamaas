@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ddb3a703",
+    "notation": "73B3",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "circumcision of the Christ-child by the priest",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« circumcision » : un nom d'action dont l'enfant (« of ») et le prêtre (« by ») sont les participants"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Luke 2:21)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Luke 02 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la circoncision de l'enfant Jésus par le prêtre, dans le temple",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:circumcision",
+            "marque": "difference",
+            "mots": "circumcision"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Christ"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e2",
+            "type": "lex:child",
+            "marque": "difference",
+            "mots": "child"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "circumcision of the Christ-child"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:priest",
+            "marque": "difference",
+            "mots": "priest"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "by the priest"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "by"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:temple",
+            "marque": "difference",
+            "mots": "temple"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e8",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(c), circumcision), nom(v(x), ['CHRIST']), type(v(x), child), role(v(c), patient, v(x)), type(v(p), priest), role(v(c), agent, v(p)), distincts(v(x), v(p)), type(v(t), temple), relation(v(c), in, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D2 sur « circumcision » (enfant patient, prêtre agent, 5.6) ; renvoi hors de Φ. « Christ-child » : le nom CHRIST et le type child (5.13). « in the temple » situe la scène : relation de l'événement (5.6). Conflit : l'enfant 73B31 « circumcision of the Christ-child by Mary » relève de la notation sans prêtre ; par le 8.2, il rendrait Φ trop étroit, mais aucune lecture du libellé n'omet le prêtre. Je garde Φ, et je le signale. Le Christ vient du parent."
+}

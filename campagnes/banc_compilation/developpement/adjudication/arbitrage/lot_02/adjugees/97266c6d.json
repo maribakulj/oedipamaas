@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "97266c6d",
+    "notation": "73C7423",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Luc 12:15)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre biblique entre parenthèses, suivi de numéros, après le texte cité"
+        },
+        {
+          "source": "soeurs",
+          "citation": "73C7421",
+          "notation": "« (Matthieu 6:19; Luc 12:21) » : même gabarit"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73C742",
+      "mots": "doctrine de Jésus-Christ ~ les possessions",
+      "description": "le parent : la doctrine du Christ sur les possessions ; le libellé ne reprend pas le « ~ »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jésus-Christ dit, à propos d'un partage d'héritage, de se garder de toute convoitise",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JESUS-CHRIST",
+            "marque": "non_distinctif",
+            "mots": "Jésus-Christ"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:dire",
+            "marque": "difference",
+            "mots": "dit"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Jésus-Christ"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:se_garder_de_toute_espèce_de_convoitise",
+            "marque": "difference",
+            "mots": "gardez-vous de toute espèce de convoitise"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "dit"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:partage",
+            "marque": "difference",
+            "mots": "partage"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:héritage",
+            "marque": "difference",
+            "mots": "héritage"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "partage d'héritage"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:à_propos_de",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "à propos"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['JESUS-CHRIST']), evenement(v(y), dire), role(v(y), agent, v(x)), type(v(z), 'se_garder_de_toute_espèce_de_convoitise'), role(v(y), theme, v(z)), evenement(v(u), partage), type(v(v), 'héritage'), role(v(u), patient, v(v)), relation(v(y), 'à_propos_de', v(u))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : discours rapporté (5.6) : la parole, son agent, le contenu en concept de rôle theme ; le « : » de « dit : » appartient au discours rapporté, pas de D9. Seul D6 : le renvoi (Luc 12:15), hors de Φ. « à propos d' » : relation de la parole vers le partage."
+}

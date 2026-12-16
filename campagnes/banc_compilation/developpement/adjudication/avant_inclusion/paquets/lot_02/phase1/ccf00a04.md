@@ -1,0 +1,44 @@
+### ccf00a04 — 25G21(ORANGE) (en)
+
+- **Libellé (en)** : fruits: orange
+- **Libellé (fr)** : fruits : orange
+- **Parent(s)** :
+  - 25G21(...) — en : fruits (with NAME) ; fr : fruits (avec NOM)
+- **Sœurs** :
+  - 25G21(ACORN) — en : fruits: acorn ; fr : fruits : gland
+  - 25G21(ALMOND) — en : fruits: almond ; fr : fruits : amande
+  - 25G21(APPLE) — en : fruits: apple ; fr : fruits : pomme
+  - 25G21(BEANS) — en : fruits: beans ; fr : fruits : haricots
+  - 25G21(BILBERRY) — en : fruits: bilberry ; fr : fruits : myrtille
+  - 25G21(BLACKBERRY) — en : fruits: blackberry ; fr : fruits : ronce
+  - 25G21(CHERRY) — en : fruits: cherry ; fr : fruits : cérise
+  - 25G21(CHESTNUT) — en : fruits: chestnut ; fr : fruits : châtaigne
+  - 25G21(FIG) — en : fruits: fig ; fr : fruits : figue
+  - 25G21(GOURD) — en : fruits: gourd ; fr : fruits : gourde
+  - 25G21(HAZELNUT) — en : fruits: hazelnut ; fr : fruits: noisette
+  - 25G21(KAKI PERSIMMON) — en : fruits: kaki persimmon ; fr : fruits : plaqueminier
+  - 25G21(LEMON) — en : fruits: lemon ; fr : fruits : citron
+  - 25G21(MEDLAR) — en : fruits: medlar ; fr : fruits : nefle
+  - 25G21(MELON) — en : fruits: melon ; fr : fruits : melon
+  - 25G21(MULBERRY) — en : fruits: mulberry ; fr : fruits: mûre
+  - 25G21(NUTS) — en : fruits: nuts ; fr : fruits : noix
+  - 25G21(OLIVE) — en : fruits: olive ; fr : fruits : olive
+  - 25G21(PEACH) — en : fruits: peach ; fr : fruits : pêche
+  - 25G21(PEAR) — en : fruits: pear ; fr : fruits : poire
+  - 25G21(PINEAPPLE) — en : fruits: pineapple ; fr : fruits : ananas
+  - 25G21(PINE-CONE) — en : fruits: pine-cone ; fr : fruits : pomme de pin
+  - 25G21(PLUM) — en : fruits: plum ; fr : fruits : prune
+  - 25G21(POMEGRANATE) — en : fruits: pomegranate ; fr : fruits : grenade
+  - 25G21(PUMPKIN) — en : fruits: pumpkin ; fr : fruits : citrouille
+  - 25G21(QUINCE) — en : fruits: quince ; fr : fruits : coing
+  - 25G21(RASPBERRY) — en : fruits: raspberry ; fr : fruits: framboise
+  - 25G21(SPRUCE-CONE) — en : fruits: spruce-cone ; fr : fruits : pin d'épicéa
+  - 25G21(STRAWBERRY) — en : fruits: strawberry ; fr : fruits : fraise
+  - 25G21(WALNUT) — en : fruits: walnut ; fr : fruits : noix
+  - 25GG21(...) — en : fruits of fabulous plants (with NAME) ; fr : fruits de plantes fantastiques (avec NOM)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - orange
+- **Mots-clés (fr)** :
+  - orange
+- **Notes** : non disponibles dans la base

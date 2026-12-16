@@ -1,0 +1,130 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2d2f26fc",
+  "notation": "73D82(COCK ON COLUMN)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "cock on column ~ instruments of the Passion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« single instruments of the Passion (with NAME) »",
+     "notation": "73D82(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« cross ~ instruments of the Passion » : le même « ~ »",
+     "notation": "73D82(CROSS)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un coq sur une colonne, sous l'aspect des instruments de la Passion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:cock",
+      "marque": "difference",
+      "mots": "cock"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:column",
+      "marque": "difference",
+      "mots": "column"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "on"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:instrument",
+      "marque": "non_distinctif",
+      "mots": "instruments"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:passion",
+      "marque": "non_distinctif",
+      "mots": "Passion"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e7",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 : pas de suffixe. Le libellé redit le nom de la notation (« cock on column ») : il n'est pas hérité. « on » : une relation de lieu ; « of the Passion » : un événement, non une figure, pas de D4. Le « ~ » est commun au parent et à toutes les sœurs : non distinctif, la lecture reste non représentable (4.3). Les mots-clés ne donnent pas « cock on column » entier : décomposé."
+}

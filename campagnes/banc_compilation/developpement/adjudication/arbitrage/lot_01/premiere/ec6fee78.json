@@ -1,0 +1,87 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ec6fee78",
+    "notation": "25G21(FIG)",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "fruits : figue",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« fruits (avec NOM) » : « figue » remplit la place du nom, une espèce de fruit",
+          "notation": "25G21(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« fruits : pomme » : le même gabarit",
+          "notation": "25G21(APPLE)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une figue, un fruit",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:fruit",
+            "marque": "non_distinctif",
+            "mots": "fruits"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:figue",
+            "marque": "difference",
+            "mots": "figue"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), fruit), type(v(x), figue)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des fruits, et une figue distincte d'eux (deux référents)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« fruits (avec NOM) » : le nom de la notation est l'espèce du fruit, non un objet de plus",
+          "notation": "25G21(...)"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« : » de catégorie (4.3) : la figue est un type de plus sur le même référent. « fruits » est dans le parent et toutes les sœurs : non distinctif. Pas de D8 : la notation n'a pas de suffixe."
+}

@@ -1,0 +1,40 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8393cca2",
+  "notation": "54EE1",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la non-coopération",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:non_co_operation",
+      "marque": "difference",
+      "mots": "Non co-operation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x1), non_co_operation)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « Non » est le préfixe d'un nom de notion (comme « non- » devant un adjectif, 4.4), non une exclusion ; mot-clé entier « non co-operation » : un seul type. Rien dans le parent ni les sœurs ne le contient."
+}

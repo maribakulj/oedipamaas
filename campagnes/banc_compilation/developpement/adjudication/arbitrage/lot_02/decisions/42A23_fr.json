@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "42A23",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/1518f37a.json",
+    "empreinte": "cb9caf855d50864c2b616d65d0364e6cbbeb049c41d7d4a25ec68e943d2dad48"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/1518f37a/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/1518f37a/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D4 d'étendue « la maison d'une femme »",
+      "valeur_Y": "D4 d'étendue « la maison d'une femme en couches »",
+      "valeur_premiere": "D4 d'étendue « la maison d'une femme »",
+      "decision": "Étendue du D4 : « la maison d'une femme » (le possédé, la marque, le possesseur).",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "la maison d'une femme en couches"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue d'un D4 au possédé, à la marque et au possesseur (« the paw of a lion ») ; « en couches » n'est pas le possesseur, et X et Y en font chacun un D5 à part (« femme en couches »). Désaccord non signalé par le relevé (constructions appariées), tranché par le § 4.2 bis.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "femme : élément type lex:couche ; distincts maison/femme",
+      "valeur_Y": "femme : élément type lex:couches ; pas de distincts entre la maison et la femme",
+      "valeur_premiere": "femme : propriété lex:en_couches (sans D5) ; distincts maison/femme",
+      "decision": "Φ de X : la femme porte le type lex:couche (D5 meme_figure, nom au singulier) et la maison et la femme sont distinctes.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "la maison d'une femme en couches"
+        }
+      ],
+      "motif": "Le D4 « d'une femme » impose distincts entre possédé et possesseur (3.7, 5.8), que Y omet ; le 5.2 met les noms au singulier (lex:couche, non lex:couches). Le D5, sur lequel X et Y s'accordent, donne un type de plus sur la femme (3.9).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D5 pour « en couches » (critère C3) et l'écrivait en propriété lex:en_couches, la femme non distinctive. X et Y s'accordent sur le D5 role_apparence, que la liste fermée du 2.1 donne (« en » suivi d'un nom, hors du « en » de résultat) : l'accord n'est pas rouvert (O-9), et Φ suit le 3.9 (type de plus sur la femme). Le marquage, accordé en X et Y, n'est pas rouvert non plus."
+  },
+  "fiche_adjugee": "adjugees/1518f37a.json"
+}

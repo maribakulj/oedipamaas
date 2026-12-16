@@ -1,0 +1,11 @@
+{
+  "id": "f823d66f",
+  "notation": "71F215",
+  "langue": "fr",
+  "annotateur": "J",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/J/fiches.json"
+}

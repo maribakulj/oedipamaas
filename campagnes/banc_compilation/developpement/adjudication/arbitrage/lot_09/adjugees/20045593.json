@@ -1,0 +1,88 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "20045593",
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« andouille » : un seul des termes coordonnés, tel quel ; « pantalon » n'est pas un terme du libellé (3.2, source 2)"
+    },
+    {
+     "source": "parent",
+     "citation": "« rivalité entre hommes pour l'amour d'une femme; se disputer les faveurs d'une femme; 'Rivalità' (Ripa) » : le même gabarit de désignations d'un même sujet",
+     "notation": "33C321"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:andouille",
+   "glose": "le sujet désigné par le terme cité « andouille » (la rivalité des femmes pour un homme), non la charcuterie au sens littéral",
+   "mots": "'andouille'",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "les guillemets de « 'andouille' »"
+    },
+    {
+     "source": "parent",
+     "citation": "« 'Rivalità' (Ripa) » : le terme cité qui nomme le sujet, dans le même gabarit",
+     "notation": "33C321"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la rivalité de femmes pour l'amour d'un homme, dite aussi « lutte pour la culotte » ou « andouille »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:rivalité_entre_femmes_pour_l_amour_d_un_homme",
+        "lex:lutte_pour_la_culotte",
+        "oc:andouille"
+       ]
+      },
+      "marque": "difference",
+      "mots": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(e), 'rivalité_entre_femmes_pour_l_amour_d_un_homme'), evenement(v(e), lutte_pour_la_culotte), evenement(v(e), 'oc:andouille')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Adjugée : la lecture première, qui égale Y sans son D2. D1 « ; » : synonymes (mot-clé « andouille » seul des termes). Un événement dont le prédicat est l'union des trois termes, chacun un type composé (5.2) ; « 'andouille' » : sens marqué par les guillemets, concept oc:andouille (5.4). Pas de D2 : « rivalité » n'a qu'un participant nommé, les femmes."
+}

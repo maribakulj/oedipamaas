@@ -1,0 +1,21 @@
+{
+  "id": "7d2828ca",
+  "notation": "12A6363",
+  "langue": "en",
+  "annotateur": "H",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "card and dice",
+      "fonction": "enumeration",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e1 dont les mots « card and dice games » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « card and dice games » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+}

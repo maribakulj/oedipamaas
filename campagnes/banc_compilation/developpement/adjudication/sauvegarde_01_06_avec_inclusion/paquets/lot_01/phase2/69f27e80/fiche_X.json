@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69f27e80",
+  "notation": "25KK13",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "tropical and sub-tropical",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« tropicales et subtropicales » : même coordination"
+    },
+    {
+     "source": "parent",
+     "notation": "25KK1",
+     "citation": "« tropical and sub-tropical regions » : deux sortes de régions"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "ideal landscapes",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« landscapes » : mot de genre (4.1)"
+    },
+    {
+     "source": "parent",
+     "notation": "25KK1",
+     "citation": "« landscapes in tropical and sub-tropical regions - KK - ideal landscapes » : genre de l'œuvre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des paysages idéaux dont le sujet est une côte, en région tropicale ou subtropicale",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "coast",
+      "sorte": "individu",
+      "type": "lex:coast"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "regions",
+      "sorte": "entite",
+      "type": "lex:region"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "tropical and sub-tropical",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:tropical",
+        "lex:sub-tropical"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "in",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "mots": "ideal landscapes",
+      "genre": "lex:ideal_landscape"
+     },
+     {
+      "id": "e6",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "mots": "ideal landscapes",
+      "sujets": [
+       "e1"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L3",
+      "description": "un lien entre l'œuvre et ce qu'elle représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (25K13 : la côte ; 25KK1 : le genre) : tout est non distinctif. Même choix que 25KK18 pour « ideal landscapes » en un genre composé. « in … regions » : cadre de lieu, pas un D5."
+}

@@ -1,0 +1,49 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses XIII:429-480)",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/d4525625.json",
+  "empreinte": "ac9eaf6c3c00f2d2bf535eeb3fb20d3acd9b39e6d8fed97b3ea2f86cec0e2ef8"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/d4525625/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/d4525625/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un seul événement lex:death dont Polydorus et Polyxena sont tous deux patients",
+   "valeur_Y": "deux événements lex:death, un par figure, chacune patient du sien",
+   "valeur_premiere": "deux événements lex:death, un par figure (comme Y)",
+   "decision": "un événement par figure (Y) ; rien ne distingue les deux événements, qui peuvent se confondre",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« The deaths of Polydorus and Polyxena » : un nom d'action au pluriel, dit de deux figures"
+    }
+   ],
+   "motif": "Φ_X implique Φ_Y, non l'inverse : X exige une seule mort commune, que le libellé ne dit pas ; une image des deux morts séparées relève de la notation (« deaths »). Par R-5, un événement par figure ; les variables d'événement ne sont pas distinctes, la mort commune reste couverte.",
+   "regles": [
+    "R-5"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait pas le D2 « deaths of Polydorus and Polyxena » (un nom d'action à deux figures nommées, 2.1), que les deux fiches relèvent, et marquait Polyxena comme différence, que les deux fiches marquent non distinctive (le parent la nomme) ; ces deux points ne sont pas en désaccord entre X et Y."
+ },
+ "fiche_adjugee": "adjugees/d4525625.json",
+ "regles_creees": [
+  "R-5"
+ ]
+}

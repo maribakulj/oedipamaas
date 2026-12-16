@@ -1,0 +1,17 @@
+[
+ {"id":"f0f9046d","reponse":"non","motif":"sans_rapport","justification":"« effort » (peine, tension) ne traduit aucun sens de « requête » (demande, pétition, requête informatique)."},
+ {"id":"baf46aaf","reponse":"oui","justification":"« jet » au sens d'action de jeter se traduit « throw » (un jet de pierre, a stone's throw)."},
+ {"id":"69fdd1ac","reponse":"oui","justification":"Équivalent usuel de « porte » (ouverture, battant)."},
+ {"id":"8536c032","reponse":"oui","justification":"Chardonneret = goldfinch, équivalent usuel."},
+ {"id":"f6763061","reponse":"oui","justification":"Doute : « vaticinator » est un mot anglais rare mais attesté (celui qui prophétise), calque exact de « vaticinateur »."},
+ {"id":"22416764","reponse":"oui","justification":"« zip » (britannique ; zipper en américain) est l'équivalent usuel de « fermeture Éclair »."},
+ {"id":"180ff9a7","reponse":"oui","justification":"« quickness » traduit « rapidité » (vitesse, promptitude), même si « speed » est plus courant."},
+ {"id":"adfbc46c","reponse":"oui","justification":"Doute : « antipathy » est l'équivalent habituel ; « repugnance » (aversion, dégoût) est plus fort mais peut désigner la même chose dans la même phrase."},
+ {"id":"ce595e25","reponse":"oui","justification":"« ice cap » est l'équivalent usuel de « calotte glaciaire »."},
+ {"id":"0442091a","reponse":"oui","justification":"« pignouf » (rustre, malotru) se traduit « oaf », « boor », « lout » ; « oaf » est reconnu."},
+ {"id":"c8095f90","reponse":"oui","justification":"Doute : « riding crop » est plus précis, mais « whip » est souvent donné pour « cravache »."},
+ {"id":"7684cad9","reponse":"oui","justification":"« jour » = « day », équivalent usuel."},
+ {"id":"3f18f399","reponse":"non","motif":"sans_rapport","justification":"« exertion » (effort physique) n'a aucun rapport avec « requête » (demande)."},
+ {"id":"0c189d49","reponse":"non","motif":"sens_voisin","justification":"Doute : « génie » = genie, spirit, genius ; « angel » n'apparaît que dans « bon génie » (guardian angel), pas comme équivalent du mot seul."},
+ {"id":"36d35e44","reponse":"oui","justification":"« patrimoine » (biens hérités) se traduit « patrimony » ; « heritage » est l'autre équivalent courant."}
+]

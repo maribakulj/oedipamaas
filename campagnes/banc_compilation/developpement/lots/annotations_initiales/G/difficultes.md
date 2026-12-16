@@ -1,0 +1,46 @@
+# Difficultés de l'annotateur G (guide 2.1)
+
+Une ligne par point où le guide ne m'a pas permis de trancher ; chaque ligne dit l'unité et ce que j'ai fait.
+
+- `170f1d7f` 98B(AQUILIUS, M'.)1 (en) : Clé de notation « AQUILIUS, M'. » : la virgule est refusée par le schéma (cle_nom). Écrite « AQUILIUS M'. ».
+- `2ce8dd4d` 11H(GERVASE & PROTASE)36 (en) : Clé de notation « GERVASE & PROTASE » : le « & » est refusé par le schéma. Deux référents, clés GERVASE et PROTASE ; le guide ne traite pas une notation qui nomme deux personnes (le générique « male saint » est lu comme les deux saints, d'où un second D2 sur « penitence »).
+- `170f1d7f` 98B(AQUILIUS, M'.)1 (en) : Générique d'un gabarit (« person from classical history ») marqué non_distinctif alors que la sœur « suffering, misfortune of Manius Aquilius » ne le redit pas ; même choix pour 98B(ANACREON)4, 98B(TARQUIN THE ELDER)9, 98C(LIVIA)3 et 11I62(JESUS SIRACH)5. Le guide ne dit pas si « implique » inclut le rattachement par la hiérarchie.
+- `7cd0775a` 98B(ANACREON)4 (fr) : Rôle de X dans « relations agressives » : le guide ne donne pas de rôle pour un nom de relation ; agent par défaut.
+- `6fe487d0` 11HH(THERESA)34 (en) : Rôle de X dans « visions of St. Theresa » : pas de rôle « expérient » (limite L5) ; patient par défaut (elle subit l'état), lecture jugée équivalente.
+- `2e24755e` 33B13 (fr) : Notion nue (« calomnie ») : le guide ne dit pas si c'est un événement ou un type ; écrite comme événement sans participant (nom d'action). Même choix pour 46A511 « malentendu ».
+- `b2bc7c10` 11HH(CECILIA)0 (fr) : « groupe de saintes » : « groupe » n'est pas dans la liste des mots de rubrique (4.9) ; écrit en theme (L1), « saintes » étant le générique de X. Confiance basse.
+- `5a81ee43` 11HH(VERONICA)82 (fr) : « miracles ayant lieu pendant le maniement des reliques » : relation d'événement à événement (lex:pendant) ; le guide ne dit pas si le langage des requêtes l'admet ; jugée équivalente. Aussi « des reliques de la sainte » : « de » + générique, pas de D4, relation lex:de gardée dans Φ.
+- `cfc5ee14` 42B122 (fr) : Parenthèse « (amour maternel) » (reprise du parent) : aucun déclencheur, pas de règle ; écrite en theme (L1) non_distinctif, donc non représentable.
+- `d532922d` 71G (en) : « story of Saul » : D4 par la lettre (of + figure, tête non action) mais « story » est un mot de rubrique ; Φ écrit à la possession (histoire referent concept, relation lex:of). Lecture theme (L1) défendable, non retenue. Confiance basse. Même doute pour 71Q « histoire d'Esther ».
+- `3a18804c` 71Q (fr) : Voir 71G : « histoire d'Esther », D4 par la lettre, doute theme/possession.
+- `cd163eb0` 71E1134 (en) : « Moses' marriage with Zipporah » : « 's » devant un nom d'action. Le guide cite « 's » comme D4 sans l'exception du nom d'action (qu'il donne pour « of ») ; pas de D4 retenu, D2 par le « with » régi par le nom (co_agent, plus forte). Même choix pour 83(OVID II:633-675) « Chariclo’s prophecies ».
+- `2c1c4d09` 71C3146 (fr) : « mariage de Jacob et de Rachel » : réciprocité du mariage non dite ; j'ai suivi l'analogie de 3.5 (deux agents, élément autre L5, lecture plus forte).
+- `2d260145` 31AA2628 (fr) : D3 « avec » entre la figure (hors étendue, après « - AA - ») et une partie du corps : étendue prise sur la description. « l'autre jambe » sans première jambe nommée : un seul référent jambe, pas de distincts.
+- `b79fcc3a` 71F271 (en) : Trois numéraux ambigus (cardinalité/ensemble) : 2^3 mélanges ; j'écris seulement les deux lectures uniformes. Possession d'Abdon étendue aux neveux sans source ; la portée de « who ride » est tranchée par l'autre langue (écartée).
+- `6575b95b` 73F25214 (en) : Numéral « seven dog-shaped demons » : aucune source ne tranche entre nombre figuré et nombre du récit ; deux lectures.
+- `8b30e6ee` 71P31 (fr) : « trois présidents … dont Daniel » : numéral ambigu (deux lectures) ; « dont » écrit par une relation lex:dont, sans règle du guide ; pas de D2 (un seul groupe de figures).
+- `14e5d965` 71E222 (fr) : Rattachement de « sur l'autel » (aux offrandes ou à la consomption) : aucune source ne tranche ; deux lectures.
+- `73ed61b9` 71C3183 (fr) : Portée de « pendant que » (le départ seul, ou aussi le vol de Rachel) : deux lectures. Le « ; » entre deux propositions : D1, fonction coordination_entites (designation_d_episode) faute de fonction pour deux propositions. Quatre D4 relevés (ses brebis, ses femmes, son père, les idoles de son père).
+- `1d4db624` 83(OVID, Metamorphoses II:301-328) (en) : « Jupiter intervenes and Phaethon dies » : D1 entre deux propositions à sujets distincts ; aucune fonction exacte ; coordination_entites (designation_d_episode). Confiance basse.
+- `f5038ecc` 12A634 (en) : « 'Rosh Ha-Shanah', Jewish New Year » : synonymes (un mot-clé) ; un nom entre guillemets et un type ne peuvent pas partager un référent : écrit comme union de deux types.
+- `7d2828ca` 12A6363 (en) : « card and dice games » : ellipse « tête élidée » comme l'exemplaire ; la lecture « jeux à cartes et à dés à la fois » n'est pas écartée par une source, mais non retenue (point de portée possible).
+- `92514278` 11Q611 (en) : Deux D1 imbriqués (virgule et « or ») et une ellipse sur « votive » ; la virgule relève de l'énumération par la règle de 3.2 (aucune source ne montre des synonymes), alors que « 'ex voto', votive image or object » se lit comme une glose.
+- `90315b94` 92E51 (fr) : Point-virgule entre deux désignations du même dieu (« Borée (Aquilo), le vent du nord ; 'Boreo overo Aquilone' ») : D1, énumération par le départage de 3.2 ; fonction peu naturelle, même Φ qu'un synonyme.
+- `2a539b8e` 49D35 (en) : « ~ » entre parenthèses : D9 sans autre effet ; rien à signaler hors la lecture non représentable.
+- `fb851a43` 25FF24(WINGED HORSE) (en) : « X ~ Y: Z » : le « : » est rattaché à X (animaux fabuleux) comme dans l'exemplaire 47D8(PLANE), alors que les sœurs de ce parent montrent aussi « hoofed animals: X - FF - fabulous animals » (rattachement à Y).
+- `15840695` 71W64(Job 41) (fr) : Citation entre guillemets avant le « ~ » : référent concept de type le contenu, sans figurer Léviathan, bien que les mots-clés (Léviathan, canne à pêche) suggèrent une image figurée ; le guide interdit d'écrire le contenu.
+- `1dcbbc64` 71L24361 (fr) : « pour la libération » : complément de but, écrit comme événement relié par lex:pour ; pas de règle. Même écriture pour « à propos de » (73C7423) et « sets out to » (83 Ovide III:253-272).
+- `1518f37a` 42A23 (fr) : « femme en couches » : D5 (« en » + nom, liste fermée) alors qu'il s'agit d'une locution d'état (« in child-bed ») ; écrit comme type de plus sur la femme. Confiance basse.
+- `0dc6a400` 43C716 (en) : « imitating adults » dans une union de trois termes : pas de D2 (un seul participant figuré) ; écrit comme un type composé.
+- `d7634902` 23F (en) : « represented by landscapes » : D7 genre_et_sujet ; tout marqué difference faute de gabarit commun à toutes les sœurs.
+- `53e1d971` 11H(JOSEPH) (en) : « the foster-father of Christ, Joseph of Nazareth, husband of Mary » : le nom propre est au milieu des épithètes ; D1 en épithètes (3.12) ; le possédé des D4 est la figure elle-même (relation lex:of de Joseph vers Christ et Marie).
+- `995a74ff` 11H(LAMBERT) (fr) : « martyr évêque de Maastricht et patron de Liège » : une apposition double coordonnée à une autre ; une seule conjonction de trois types.
+- `6458a3c3` 71Z141 (en) : « appointed leader of the Maccabees » : pas de « as », pas de D5 ; D4 sur « leader of » où le possédé est la figure elle-même ; « the Maccabees » écrit comme nom de groupe.
+- `7be5863f` 73C861 (fr) : Titre de parabole (« le bon Samaritain ») traité comme titre d'œuvre (3.10, précision titre_d_oeuvre) : le guide ne cite que des contes ; la lecture « un Samaritain figuré » est écartée par les enfants.
+- `ab5bb713` 25F29(KANGAROO) (en) : « other mammals: kangaroo » : D11 autres ; le « sauf » nomme les sœurs comme le veut 4.5, bien qu'elles soient des espèces de la même classe.
+- `6ac35733` 11H(SIMEON)4 (fr) : « activités et événements non-miraculeux ~ saint » : l'adjectif postposé ; l'anglais (adjectif antéposé) écarte sa portée limitée à « événements » ; le « ~ saint » lu comme le générique de X (sujet du theme).
+- `f28e52a5` 11I62(JESUS SIRACH)5 (fr) : Deux D10 de même texte « (hors du contexte biblique) » : étendues différentes (avec le groupe qui précède) pour éviter une même étendue ; « adjonctions … à la vie de … » écrit en theme ; portée de la seconde exclusion choisie.
+- `dcb49e8b` 25F72(SQUID) (en) : Anomalie de la feuille : le libellé « autre langue » et les mots-clés français de cette unité appartiennent à une autre notation (Persès) ; non utilisés.
+- `409fb7e2` 11H(BONIFACE) (en) : Guillemets de 'apostle of Germany' : concept (sens non littéral, 5.4) plutôt que surnom ; même choix pour 11H(BONIFACE) fr et 11H(WILLIBRORD) fr.
+- `4943b961` 44BB1271 (fr) : Lettres doublées : « souverains » et « souveraine » sur le même référent ; tout non_distinctif ; pas de D2 (une seule figure, les marques d'honneur sont des objets).
+- `9644bd1b` 11H(DIONYSIUS THE AREOPAGITE)3 (fr) : « l'Aréopagite » traité comme surnom (pas de clé propre), comme « le Grand » et « l'Ancien » ; le guide donne « the Elder » comme surnom mais pas ce cas.

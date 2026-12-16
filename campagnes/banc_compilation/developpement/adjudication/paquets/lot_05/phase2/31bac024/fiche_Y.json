@@ -1,0 +1,169 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "31bac024",
+  "notation": "11P341",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "dignitaires, religieux et autres préposés du culte",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« functionaries and dignitaries » : deux termes pour trois (3.2)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« dignitaires » et « religieux » ne sont pas des synonymes au sens ordinaire : je suis la règle mécanique"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres préposés du culte",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« autres » : la marque d'une classe résiduelle (4.5)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "la seule sœur 11P342 (organisations, assemblées) ne couvre pas des personnes : le « sauf » des sœurs est vide",
+     "notation": "11P342"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "dignitaires, religieux et autres préposés du culte ~ Églises protestantes",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« structure ~ Églises protestantes » : le même « ~ »",
+     "notation": "11P34"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "dignitaires, religieux et autres préposés du culte, traités sous l'aspect des Églises protestantes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:dignitaire",
+        "lex:religieux",
+        "lex:préposé_du_culte"
+       ]
+      },
+      "mots": "dignitaires, religieux et autres préposés du culte"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les dignitaires et les religieux, nommés dans le même libellé",
+      "mots": "autres"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:église",
+      "mots": "Églises protestantes"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e3",
+      "propriete": "lex:protestant",
+      "mots": "protestantes"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "la classe résiduelle « autres »"
+     },
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique avec les Églises protestantes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« autres » est un déclencheur lexical (D11) ; je l'écris en residu, mais ici il signifie « et les autres » dans une liste, non la classe résiduelle des sœurs : doute. La règle de départage (l'anglais a deux termes) donne des synonymes, bien que trois termes soient distincts. Le « ~ Églises protestantes » est celui du parent : non distinctif."
+}

@@ -1,0 +1,162 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "38df9919",
+  "notation": "25KK1",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "landscapes in tropical and sub-tropical regions",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« landscapes in … regions » : un genre et son sujet"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« tropical landscape », « sub-tropical landscape »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "ideal landscapes",
+   "precisions": {
+    "genre": [
+     "genre_pur"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ideal landscapes » après le tiret « - KK - » : un genre"
+    },
+    {
+     "source": "parent",
+     "citation": "landscapes in the non-temperate zone, exotic landscapes - KK - ideal landscapes : la qualification",
+     "notation": "25KK"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "tropical and sub-tropical regions",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« sub-tropical landscape », « tropical landscape » : deux mots-clés entiers, séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« régions tropicales ou subtropicales » : deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "tropical",
+   "precisions": {
+    "ellipse": [
+     "tete_elidee"
+    ]
+   },
+   "restitution": "tropical regions and sub-tropical regions",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« tropicales ou subtropicales » : même élision de « régions »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des paysages (genre) de régions tropicales ou subtropicales, paysages idéaux",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "mots": "landscapes",
+      "genre": "lex:landscape"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "tropical and sub-tropical regions",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:tropical_region",
+        "lex:sub_tropical_region"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "mots": "in",
+      "sujets": [
+       "e2"
+      ]
+     },
+     {
+      "id": "e4",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "mots": "ideal landscapes",
+      "genre": "lex:ideal_landscape"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L3",
+      "description": "le sujet du genre : un lien entre l'œuvre et ce qu'elle représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : tout est non distinctif. Deux D7 (landscapes ; ideal landscapes) : la qualification est un genre de plus, écrit comme genre lex:ideal_landscape (doute). Les régions sont le sujet : le référent figuré, avec un sujet_oeuvre."
+}

@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F2236",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/45080d52.json",
+    "empreinte": "1a42f0d3b83308ed3c092d11d4fa6049b77b85674dc77af1c5795b0e1df639ae"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/45080d52/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/45080d52/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« in Jerusalem » : rôle lieu de l'événement",
+      "valeur_Y": "« in Jerusalem » : relation lex:in de l'événement vers Jérusalem",
+      "valeur_premiere": "« in Jerusalem » : relation lex:in de Paul vers Jérusalem",
+      "decision": "relation lex:in de Paul vers Jérusalem",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the proceedings against Paul in Jerusalem » : la figure, Paul, est dite"
+        }
+      ],
+      "motif": "Un complément de lieu s'écrit par une relation de la figure vers le lieu, et ne part de l'événement que si le libellé ne dit pas la figure ; il ne s'écrit pas par le rôle lieu (R-3). La figure est dite : Paul.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/45080d52.json",
+  "regles_creees": []
+}

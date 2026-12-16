@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(PETRONILLA)82",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/43e02903.json",
+  "empreinte": "997dcb105a6b54a94e02614bc4b8c53db4651c7d0ceed7bd4903dc4d9a7d1458"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/43e02903/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/43e02903/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "relation lex:during (« occurring » non écrit)",
+   "valeur_Y": "relation lex:occurring_during",
+   "valeur_premiere": "relation lex:occurring_during",
+   "decision": "lex:occurring_during",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« miracles occurring during handling »"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : un participe et sa préposition qui portent une relation s'écrivent ensemble (« dotés de » : lex:doté_de).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "type lex:saint et propriété lex:female",
+   "valeur_Y": "type lex:saint et propriété lex:female",
+   "valeur_premiere": "type lex:female_saint",
+   "decision": "type lex:female_saint",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« des reliques de la sainte » : « female saint » se dit d'un seul mot"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : le 4.9 écrit le générique comme un type de plus, et le 5.2 fait d'un groupe de mots un seul type quand l'autre langue le dit d'un mot.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Lemme lex:handle de la lecture première (R-16) non retenu : X et Y s'accordent sur lex:handling, accord contraire à une règle née après lui, non rouvert (O-10)."
+ },
+ "fiche_adjugee": "adjugees/43e02903.json",
+ "regles_creees": []
+}

@@ -1,0 +1,491 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b79fcc3a",
+    "notation": "71F271",
+    "langue": "en"
+  },
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Abdon's forty sons and thirty nephews",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« 's » : les fils et les neveux sont ceux d'Abdon (D4) ; le génitif porte sur toute la coordination"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Abdon's sons »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "forty sons and thirty nephews",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux groupes de figures, sujets d'un verbe commun (« who ride ») : coprésence (3.4) ; « seventy » = quarante + trente"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« les quarante fils et les trente petits-fils » : chaque terme a son article (R-9)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "forty sons and thirty nephews who ride on seventy ass colts",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ride » : un verbe dont les participants sont des figures (les fils, les neveux, les ânons)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "forty sons",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« Abdon's forty sons » : un nombre, ou l'ensemble connu des fils d'Abdon"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« forty », « Abdon's sons »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "thirty nephews",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« thirty »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c6",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "seventy ass colts",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "soixante-dix = quarante + trente : un ânon par cavalier"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71F27",
+      "mots": "the time of Abdon (Judges 12:13-15)",
+      "description": "la période d'Abdon, et le renvoi aux Juges, que le libellé ne redit que par Abdon"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les quarante fils et les trente neveux d'Abdon, au nombre figuré, montés sur soixante-dix ânons",
+      "choix": {
+        "c4": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        },
+        "c5": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        },
+        "c6": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ABDON",
+            "marque": "non_distinctif",
+            "mots": "Abdon"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:son",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:nephew",
+            "marque": "difference",
+            "mots": "nephews"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": "lex:ride",
+            "marque": "difference",
+            "mots": "ride"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "nephews who ride"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:ass_colt",
+            "marque": "difference",
+            "mots": "ass colts"
+          },
+          {
+            "id": "e13",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:on",
+            "vers": "e12",
+            "marque": "difference",
+            "mots": "on"
+          },
+          {
+            "id": "e14",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:on",
+            "vers": "e12",
+            "marque": "difference",
+            "mots": "on"
+          },
+          {
+            "id": "e15",
+            "nature": "nombre",
+            "porte_sur": "e2",
+            "valeur": 40,
+            "marque": "difference",
+            "mots": "forty"
+          },
+          {
+            "id": "e16",
+            "nature": "nombre",
+            "porte_sur": "e5",
+            "valeur": 30,
+            "marque": "difference",
+            "mots": "thirty"
+          },
+          {
+            "id": "e17",
+            "nature": "nombre",
+            "porte_sur": "e12",
+            "valeur": 70,
+            "marque": "difference",
+            "mots": "seventy"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ABDON']), type(v(s), son), relation(v(s), '\\'s', v(a)), distincts(v(a), v(s)), type(v(n), nephew), relation(v(n), '\\'s', v(a)), distincts(v(a), v(n)), distincts(v(s), v(n)), evenement(v(e), ride), role(v(e), agent, v(s)), role(v(e), agent, v(n)), type(v(c), ass_colt), relation(v(s), on, v(c)), relation(v(n), on, v(c)), nombre(v(s), 40), nombre(v(n), 30), nombre(v(c), 70)])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "les fils et les neveux d'Abdon (ensembles connus, quarante et trente, sans exiger leur nombre dans l'image), montés sur les ânons",
+      "choix": {
+        "c4": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        },
+        "c5": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        },
+        "c6": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ABDON",
+            "marque": "non_distinctif",
+            "mots": "Abdon"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:son",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e4",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:nephew",
+            "marque": "difference",
+            "mots": "nephews"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:'s",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "'s"
+          },
+          {
+            "id": "e8",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "and"
+          },
+          {
+            "id": "e9",
+            "nature": "evenement",
+            "predicat": "lex:ride",
+            "marque": "difference",
+            "mots": "ride"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e11",
+            "nature": "role",
+            "evenement": "e9",
+            "role": "agent",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "nephews who ride"
+          },
+          {
+            "id": "e12",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:ass_colt",
+            "marque": "difference",
+            "mots": "ass colts"
+          },
+          {
+            "id": "e13",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:on",
+            "vers": "e12",
+            "marque": "difference",
+            "mots": "on"
+          },
+          {
+            "id": "e14",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:on",
+            "vers": "e12",
+            "marque": "difference",
+            "mots": "on"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ABDON']), type(v(s), son), relation(v(s), '\\'s', v(a)), distincts(v(a), v(s)), type(v(n), nephew), relation(v(n), '\\'s', v(a)), distincts(v(a), v(n)), distincts(v(s), v(n)), evenement(v(e), ride), role(v(e), agent, v(s)), role(v(e), agent, v(n)), type(v(c), ass_colt), relation(v(s), on, v(c)), relation(v(n), on, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "les fils ou les neveux d'Abdon (un seul des deux groupes suffit)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c2": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« les quarante fils et les trente petits-fils » : chaque terme porte un article, ce qui exclut l'énumération (R-9)"
+        },
+        {
+          "source": "libelle",
+          "citation": "« seventy ass colts » : soixante-dix montures pour quarante et trente cavaliers, les deux groupes ensemble"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "D4 (« Abdon's » sur les deux termes), D1 de coprésence (verbe commun, 3.4), D2 (ride), trois D12. Aucune source ne tranche entre un nombre figuré et l'ensemble connu des fils et neveux d'Abdon (4.6, comme « twenty-two thousand Israelites ») : deux lectures. Les trois numéraux vont ensemble (70 = 40 + 30) : je n'écris pas de lecture mixte. « ride on » : relations on des cavaliers vers les montures (R-3). « ass colts » : un type, le français le dit d'un mot (« ânons »)."
+}

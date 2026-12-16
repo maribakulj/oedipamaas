@@ -1,0 +1,11 @@
+{
+  "id": "702a10c4",
+  "notation": "11H(WILLIAM OF MALEVAL)",
+  "langue": "fr",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

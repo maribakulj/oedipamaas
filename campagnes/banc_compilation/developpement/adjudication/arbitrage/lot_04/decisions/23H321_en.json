@@ -1,0 +1,77 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "23H321",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/bf5c262e.json",
+    "empreinte": "ce325946f31c262ccb39e2046090d53661e27dcc05ae28554bf117738717153d"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/bf5c262e/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/bf5c262e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "intrinseque (cardinalite_figuree ou epithete_d_un_ensemble)",
+      "valeur_Y": "aucune (epithete_d_un_ensemble)",
+      "valeur_premiere": "aucune (epithete_d_un_ensemble ; cardinalité écartée)",
+      "decision": "aucune : l'ensemble connu ; la lecture du nombre figuré est écartée",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« April - July ~ other concepts (e.g. biblical scenes) (year divided into three seasons) » : chaque notation couvre une seule des trois saisons",
+          "notation": "23H322"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« August - November ~ … (year divided into three seasons) »",
+          "notation": "23H323"
+        }
+      ],
+      "motif": "Une source exclut la lecture de X l1 : chaque sœur est une seule saison du découpage, et l'image de décembre-mars n'a pas à montrer les trois. Il reste une lecture (4.6, 8.3).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : aspect [concepts, résidu] ; année et saisons hors du theme ; concepts en entite ; lex:three_season en l2",
+      "valeur_Y": "theme : aspect [concepts, résidu, année, saisons, relation]",
+      "valeur_premiere": "décembre et mars séparés, un élément autre d'intervalle ; aspect [concepts]",
+      "decision": "theme d'aspect [concepts, résidu] ; année divisée en saisons (lex:season) hors du theme ; concepts en concept",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« year divided into three seasons ~ other concepts (e.g. biblical scenes) (second series) » : l'année est du côté des sujets, non de l'aspect",
+          "notation": "23H32"
+        },
+        {
+          "source": "libelle",
+          "citation": "« ~ other concepts (e.g. biblical scenes) (year divided into three seasons) » : la parenthèse finale dit le découpage de l'année"
+        }
+      ],
+      "motif": "Y met la parenthèse de l'année dans l'aspect, alors que le parent la place avant le « ~ » ; X garde lex:three_season (le numéral dans le type) dans la lecture retenue et donne aux concepts de l'aspect la sorte entite (5.13 : concept). La nouvelle écriture garde lex:december_march et lex:divided_into, communs aux deux fiches.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait décembre et mars en deux référents reliés par un élément autre d'intervalle ; les deux fiches s'accordent sur un seul type lex:december_march : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/bf5c262e.json",
+  "regles_creees": []
+}

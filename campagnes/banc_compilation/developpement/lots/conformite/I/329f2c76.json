@@ -1,0 +1,11 @@
+{
+  "id": "329f2c76",
+  "notation": "46E61",
+  "langue": "fr",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

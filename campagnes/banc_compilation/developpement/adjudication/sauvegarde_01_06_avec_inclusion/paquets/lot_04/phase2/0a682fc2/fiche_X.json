@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0a682fc2",
+  "notation": "41AA196",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "caverne, habitation rupestre",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« cave-dwelling » : un seul terme pour deux"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« caverne » seul, sans « habitation rupestre »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "caverne, habitation rupestre - AA - architecture civique : intérieur",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« autres types d'habitations - AA - architecture civique : intérieur » : le même « : »",
+     "notation": "41AA19"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une caverne ou habitation rupestre, relevant de l'architecture civique, vue de l'intérieur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:caverne",
+        "lex:habitation_rupestre"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "caverne, habitation rupestre"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:architecture",
+      "marque": "non_distinctif",
+      "mots": "architecture"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:civique",
+      "marque": "non_distinctif",
+      "mots": "civique"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:intérieur",
+      "marque": "non_distinctif",
+      "mots": "intérieur"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(e1), caverne), type(v(e1), habitation_rupestre)]), type(v(e1), architecture), propriete(v(e2), civique), propriete(v(e1), 'intérieur')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées (4.10) : « - AA - » sans construction ; deux parents, tout est non distinctif. D1 synonymes (autre langue, mot-clé). « : » : D9 ; précision `categorie` choisie, `contexte_restrictif` possible : le guide ne tranche pas pour une qualification AA ; Φ ne change pas. « architecture » en tête + `civique` (aucune source ne donne le groupe entier)."
+}

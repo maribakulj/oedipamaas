@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ec9cac73",
+  "notation": "43C1144",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un chasseur sonne du cor de chasse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "hunter",
+      "herite": true,
+      "sorte": "individu",
+      "type": "lex:hunter"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "blowing",
+      "predicat": "lex:blow"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "herite": true,
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "hunting horn",
+      "sorte": "individu",
+      "type": "lex:hunting_horn"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "blowing the hunting horn",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), hunter), evenement(v(ev2), blow), role(v(ev2), agent, v(x1)), type(v(x3), hunting_horn), role(v(ev2), patient, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur. Le sujet de « blowing » n'est pas dit : le chasseur est hérité du parent 43C114 « hunter » (5.11), non distinctif. « hunting horn » : un seul type (le mot-clé « hunting-horn » le donne entier, 5.2)."
+}

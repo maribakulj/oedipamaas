@@ -1,0 +1,74 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(IGNATIUS)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/e3860801.json",
+  "empreinte": "2873d45557b08a67e0307016e62f5edfa03166db7bb004a375ab2059e31eb56b"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/e3860801/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/e3860801/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "référent individu lex:order et propriété lex:jesuit",
+   "valeur_Y": "référent entite, nom JESUIT ORDER",
+   "valeur_premiere": "référent individu lex:order et propriété lex:jesuit",
+   "decision": "nom de groupe JESUIT ORDER (entite)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« fondateur de la Compagnie de Jésus » : majuscules, sans article indéfini"
+    },
+    {
+     "source": "libelle",
+     "citation": "« the founder of the Jesuit Order »"
+    }
+   ],
+   "motif": "5.3 : un groupe de figures est un nom, sorte entite, si le libellé et l'autre langue l'écrivent tous deux avec une majuscule et sans article indéfini (« the Jesuit Order », « la Compagnie de Jésus »).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "clés IGNATIUS, IGNATIUS OF LOYOLA",
+   "valeur_Y": "clés IGNATIUS, IGNATIUS OF LOYOLA",
+   "valeur_premiere": "clé IGNATIUS ; relation lex:of vers le lieu LOYOLA",
+   "decision": "clé IGNATIUS et relation vers Loyola",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Ignatius (St.) » : le nom seul"
+    },
+    {
+     "source": "libelle",
+     "citation": "« Ignatius of Loyola »"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : 5.3, une origine (« of Rheims ») n'est pas une clé mais une relation vers un lieu ; les mots-clés nomment le saint « Ignatius ».",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "L'Ordre : la lecture première le décomposait (lex:order, lex:jesuit) ; le 5.3 en fait un nom de groupe."
+ },
+ "fiche_adjugee": "adjugees/e3860801.json",
+ "regles_creees": []
+}

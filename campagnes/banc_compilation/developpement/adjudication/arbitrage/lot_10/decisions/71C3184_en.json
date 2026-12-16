@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71C3184",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/d6fce74b.json",
+  "empreinte": "d3477cb40291eadb7b101445fcf6a59b3289ee08396beee3c0f64ac9ea0d324f"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/d6fce74b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/d6fce74b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "distincts : Jacob et chacun des quatre groupes ; deux à deux entre la famille, les troupeaux, les chameaux",
+   "valeur_Y": "distincts : Jacob et chaque groupe ; deux à deux entre les quatre termes, biens compris",
+   "valeur_premiere": "les distincts de X",
+   "decision": "les distincts de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« with his family, his flocks, camels and all his possessions »"
+    }
+   ],
+   "motif": "Le 5.8 pose distincts entre des référents que le libellé présente comme deux figures (termes d'une coprésence, possesseur et possédé, figure et compagnon). Les biens sont des objets : distincts seulement avec Jacob, leur possesseur (« his possessions ») ; Y en pose aussi avec la famille, les troupeaux et les chameaux.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d6fce74b.json",
+ "regles_creees": []
+}

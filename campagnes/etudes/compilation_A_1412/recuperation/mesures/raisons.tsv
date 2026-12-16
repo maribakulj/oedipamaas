@@ -1,0 +1,72 @@
+statut	compilee	en	9244
+statut	compilee	fr	9009
+statut	partielle	en	23244
+statut	partielle	fr	23451
+statut	non_prise_en_charge	en	7997
+statut	non_prise_en_charge	fr	8090
+statut	invalide	en	226
+statut	invalide	fr	133
+raison	partielle	aspect_non_lie_a_la_personne	en	12167	5578
+raison	partielle	aspect_non_lie_a_la_personne	fr	12231	5859
+raison	partielle	aspect_non_lu	en	2	2
+raison	partielle	aspect_non_lu	fr	2	2
+raison	partielle	evenement_sans_participant	en	2206	86
+raison	partielle	evenement_sans_participant	fr	1614	80
+raison	partielle	genre_du_gabarit_incompatible	en	381	381
+raison	partielle	genre_du_gabarit_incompatible	fr	360	293
+raison	partielle	gerondif_non_reecrit	en	203	0
+raison	partielle	gerondif_non_reecrit	fr	0	0
+raison	partielle	gerondif_reecrit	en	181	2
+raison	partielle	gerondif_reecrit	fr	0	0
+raison	partielle	lemme_corrige	en	495	0
+raison	partielle	lemme_corrige	fr	0	0
+raison	partielle	metalangage	en	1205	150
+raison	partielle	metalangage	fr	1190	166
+raison	partielle	nom_sans_traduction	en	0	0
+raison	partielle	nom_sans_traduction	fr	1561	1494
+raison	partielle	non_couvert	en	2514	1033
+raison	partielle	non_couvert	fr	1535	387
+raison	partielle	non_lie	en	12963	3061
+raison	partielle	non_lie	fr	12211	3136
+raison	partielle	parenthese_non_lue	en	2137	1121
+raison	partielle	parenthese_non_lue	fr	2367	1227
+raison	partielle	personne_heritee_non_liee	en	4565	543
+raison	partielle	personne_heritee_non_liee	fr	3823	542
+raison	partielle	pluralite	en	41	3
+raison	partielle	pluralite	fr	61	18
+raison	non_prise_en_charge	aspect_non_lie_a_la_personne	en	286	0
+raison	non_prise_en_charge	aspect_non_lie_a_la_personne	fr	306	0
+raison	non_prise_en_charge	construction_modale	en	506	7
+raison	non_prise_en_charge	construction_modale	fr	604	8
+raison	non_prise_en_charge	construction_negative	en	136	7
+raison	non_prise_en_charge	construction_negative	fr	139	3
+raison	non_prise_en_charge	evenement_sans_participant	en	133	0
+raison	non_prise_en_charge	evenement_sans_participant	fr	182	0
+raison	non_prise_en_charge	gabarit_a_remplir	en	1184	1184
+raison	non_prise_en_charge	gabarit_a_remplir	fr	1183	1183
+raison	non_prise_en_charge	gerondif_reecrit	en	1	0
+raison	non_prise_en_charge	gerondif_reecrit	fr	0	0
+raison	non_prise_en_charge	lemme_corrige	en	18	0
+raison	non_prise_en_charge	lemme_corrige	fr	0	0
+raison	non_prise_en_charge	lettres_doublees	en	4782	4782
+raison	non_prise_en_charge	lettres_doublees	fr	4777	4777
+raison	non_prise_en_charge	metalangage	en	15	0
+raison	non_prise_en_charge	metalangage	fr	12	0
+raison	non_prise_en_charge	non_couvert	en	91	0
+raison	non_prise_en_charge	non_couvert	fr	94	0
+raison	non_prise_en_charge	non_lie	en	322	0
+raison	non_prise_en_charge	non_lie	fr	668	0
+raison	non_prise_en_charge	parenthese_non_lue	en	18	0
+raison	non_prise_en_charge	parenthese_non_lue	fr	29	0
+raison	non_prise_en_charge	personne_heritee_non_liee	en	139	0
+raison	non_prise_en_charge	personne_heritee_non_liee	fr	150	0
+raison	non_prise_en_charge	pluralite	en	2	0
+raison	non_prise_en_charge	pluralite	fr	2	0
+raison	non_prise_en_charge	type	en	1443	1443
+raison	non_prise_en_charge	type	fr	1438	1438
+raison	invalide	echec	en	225	225
+raison	invalide	echec	fr	133	133
+raison	invalide	mal_formee	en	1	0
+raison	invalide	mal_formee	fr	0	0
+raison	invalide	non_couvert	en	1	0
+raison	invalide	non_couvert	fr	0	0

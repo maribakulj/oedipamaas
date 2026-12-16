@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G3(POPLAR)",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/d7c09ebd.json",
+    "empreinte": "6158c81fe5f1b78e56ce82a9433d4e1f3496074bb50a034e8e478d8b56889f76"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/d7c09ebd/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/d7c09ebd/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : l'arbre de sorte individu",
+      "valeur_Y": "point de sorte : l'arbre de sorte entite",
+      "valeur_premiere": "sorte individu",
+      "decision": "point de sorte : sorte individu, que donne le mot de l'espèce au singulier",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« trees: poplar » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : la sorte est celle que donne le mot de l'espèce.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/d7c09ebd.json",
+  "regles_creees": []
+}

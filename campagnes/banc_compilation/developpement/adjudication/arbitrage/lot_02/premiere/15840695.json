@@ -1,0 +1,52 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "15840695", "notation": "71W64(Job 41)", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["deux_points_aspects"],
+      "etendue": "'Peux-tu tirer Léviathan' ~ Dieu parle à Job",
+      "precisions": {"deux_points_aspects": ["aspect"]},
+      "indices": [
+        {"source": "soeurs", "notation": "71W64(Job 40:15-24)", "citation": "« 'voici Béhémoth' ~ Dieu parle à Job » : le même gabarit, une citation puis « ~ » et la scène commune"},
+        {"source": "parent", "notation": "71W64(...)", "citation": "« Dieu au milieu d'une tornade parle à Job (avec LIVRE CHAPITRE:VERSET) »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "71W64(...)", "mots": "au milieu d'une tornade", "description": "la tornade d'où Dieu parle, que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les paroles « Peux-tu tirer Léviathan », traitées sous l'aspect de Dieu qui parle à Job",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "concept", "type": "lex:pouvoir_tirer_léviathan", "marque": "difference", "mots": "Peux-tu tirer Léviathan"},
+          {"id": "e2", "nature": "referent", "sorte": "individu", "nom": "DIEU", "marque": "non_distinctif", "mots": "Dieu"},
+          {"id": "e3", "nature": "evenement", "predicat": "lex:parler", "marque": "non_distinctif", "mots": "parle"},
+          {"id": "e4", "nature": "role", "evenement": "e3", "role": "agent", "participant": "e2", "marque": "non_distinctif", "mots": "Dieu parle"},
+          {"id": "e5", "nature": "referent", "sorte": "individu", "nom": "JOB", "marque": "non_distinctif", "mots": "Job"},
+          {"id": "e6", "nature": "role", "evenement": "e3", "role": "destinataire", "participant": "e5", "marque": "non_distinctif", "mots": "à Job"},
+          {"id": "e7", "nature": "distincts", "entre": ["e2", "e5"], "marque": "non_distinctif", "mots": "parle à"},
+          {"id": "e8", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3", "e4", "e5", "e6", "e7"], "marque": "non_distinctif", "mots": "~"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e8"], "limite": "L1", "description": "le « ~ » : un lien « au sujet de » entre la citation et la scène où Dieu parle à Job"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Pas de D8 : la notation n'a pas de suffixe après la parenthèse (Job 41). D9 aspect : theme (4.3), sujets X (la citation), aspect Y (la scène), L1. La citation entre guillemets est une parole de Dieu : contenu non figuré, référent concept de type le contenu, sans écrire Léviathan ni le tirage (5.6). Le guide ne dit pas comment écrire une citation qui sert de sujet sans verbe de parole. « Dieu parle à Job » est dans le parent et toutes les sœurs : non distinctif."
+}

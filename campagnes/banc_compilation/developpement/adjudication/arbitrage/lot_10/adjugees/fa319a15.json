@@ -1,0 +1,160 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fa319a15",
+  "notation": "11H(ANSELM)2",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the Benedictine monk Anselm, archbishop of Canterbury; possible attributes: book, pen, ship - early life of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ANSELM)2 : un nom entre parenthèses suivi du suffixe 2"
+    },
+    {
+     "source": "parent",
+     "citation": "« the Benedictine monk Anselm, archbishop of Canterbury; possible attributes… » : le libellé du parent est repris en tête",
+     "notation": "11H(ANSELM)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - post-mortem occurrences ~ male saint » : le même gabarit tiret + rubrique + générique",
+     "notation": "11H(ANSELM)8"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le moine bénédictin Anselme, archevêque de Cantorbéry, saint : sa jeunesse",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANSELM",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Anselm"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:monk",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "monk"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:benedictine",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "Benedictine"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:archbishop",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "archbishop"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CANTERBURY",
+      "id": "e5",
+      "marque": "non_distinctif",
+      "mots": "Canterbury"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "of Canterbury"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "id": "e7",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "male"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:early_life",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "early life"
+     },
+     {
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e9"
+      ],
+      "id": "e11",
+      "marque": "difference",
+      "mots": "early life"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: book, pen, ship",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L1",
+      "description": "« early life of male saint » : un lien « au sujet de » entre l'image et la jeunesse du saint (mot de rubrique)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : gabarit d'une notation à nom (D8, nom répété) ; « early life » est une rubrique (R-34) : theme, aspect le concept composé lex:early_life (5.2, « jeunesse »), L1. « of male saint » reprend Anselme. Les attributs possibles sont facultatifs (5.9). « of Canterbury » : un lieu, relation lex:of (3.7)."
+}

@@ -1,0 +1,864 @@
+{
+ "accord_e3": {
+  "fr": {
+   "n": 152,
+   "accord_brut": 129,
+   "kappa_ternaire": 0.709,
+   "AC1_ternaire": 0.796,
+   "PABAK_ternaire": 0.773,
+   "kappa_binaire_oui_vs_reste": 0.773,
+   "accord_binaire_oui_vs_reste": 137,
+   "kappa_sans_incertain": 0.898,
+   "n_sans_incertain": 133,
+   "marges_A": {
+    "oui": 48,
+    "non": 90,
+    "incertain": 14
+   },
+   "marges_B": {
+    "oui": 49,
+    "non": 96,
+    "incertain": 7
+   },
+   "matrice_A_B": {
+    "incertain|incertain": 2,
+    "incertain|non": 6,
+    "incertain|oui": 6,
+    "non|incertain": 2,
+    "non|non": 86,
+    "non|oui": 2,
+    "oui|incertain": 3,
+    "oui|non": 4,
+    "oui|oui": 41
+   },
+   "reference_finale": {
+    "oui": 59,
+    "non": 91,
+    "incertain": 2
+   },
+   "adjudication_e3": {
+    "desaccords": 23,
+    "decision": {
+     "oui": 18,
+     "non": 5
+    },
+    "decision_hors_des_deux_avis": 4,
+    "desaccords_avec_incertain": 17
+   }
+  },
+  "en": {
+   "n": 136,
+   "accord_brut": 118,
+   "kappa_ternaire": 0.766,
+   "AC1_ternaire": 0.816,
+   "PABAK_ternaire": 0.801,
+   "kappa_binaire_oui_vs_reste": 0.847,
+   "accord_binaire_oui_vs_reste": 126,
+   "kappa_sans_incertain": 0.965,
+   "n_sans_incertain": 117,
+   "marges_A": {
+    "oui": 56,
+    "non": 74,
+    "incertain": 6
+   },
+   "marges_B": {
+    "oui": 52,
+    "non": 68,
+    "incertain": 16
+   },
+   "matrice_A_B": {
+    "incertain|incertain": 3,
+    "incertain|non": 2,
+    "incertain|oui": 1,
+    "non|incertain": 6,
+    "non|non": 66,
+    "non|oui": 2,
+    "oui|incertain": 7,
+    "oui|oui": 49
+   },
+   "reference_finale": {
+    "oui": 64,
+    "non": 69,
+    "incertain": 3
+   },
+   "adjudication_e3": {
+    "desaccords": 18,
+    "decision": {
+     "oui": 15,
+     "non": 3
+    },
+    "decision_hors_des_deux_avis": 5,
+    "desaccords_avec_incertain": 16
+   }
+  }
+ },
+ "croise_elements": {
+  "fr": {
+   "E3xE1": {
+    "oui|oui": 31,
+    "non|oui": 19,
+    "non|non": 59,
+    "incertain|non": 1,
+    "non|incertain": 13,
+    "oui|non": 22,
+    "oui|incertain": 6,
+    "incertain|incertain": 1
+   },
+   "E3xE2": {
+    "oui|oui": 17,
+    "non|non": 31,
+    "non|absent": 59,
+    "incertain|absent": 1,
+    "oui|incertain": 2,
+    "oui|absent": 22,
+    "oui|non": 18,
+    "non|incertain": 1,
+    "incertain|non": 1
+   },
+   "E3x(E1&E2 oui)": {
+    "oui|oui": 17,
+    "non|autre": 91,
+    "incertain|autre": 2,
+    "oui|autre": 42
+   }
+  },
+  "en": {
+   "E3xE1": {
+    "oui|oui": 62,
+    "non|oui": 67,
+    "oui|incertain": 2,
+    "non|non": 2,
+    "incertain|oui": 3
+   },
+   "E3xE2": {
+    "oui|non": 26,
+    "non|non": 66,
+    "oui|oui": 36,
+    "oui|incertain": 2,
+    "non|absent": 2,
+    "non|oui": 1,
+    "incertain|non": 3
+   },
+   "E3x(E1&E2 oui)": {
+    "oui|autre": 28,
+    "non|autre": 68,
+    "oui|oui": 36,
+    "non|oui": 1,
+    "incertain|autre": 3
+   }
+  }
+ },
+ "appuis": {
+  "prudente": {
+   "fr": {
+    "n_appuis": 183,
+    "n_ok": 16,
+    "n_erreurs": 167,
+    "fiches": 64,
+    "fiches_avec_ok": 11,
+    "E3_oui_parmi_ok": [
+     16,
+     16,
+     [
+      0.8064,
+      1.0
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     61,
+     167,
+     [
+      0.296,
+      0.4406
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     104,
+     167,
+     [
+      0.5473,
+      0.6927
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 1.0,
+    "specificite(E3 non ou incertain | erreur)": 0.6347,
+    "boot_fiche_sens_IC95": [
+     1.0,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.5035,
+     0.75
+    ],
+    "RV+": 2.74,
+    "RV-": 0.0,
+    "OR_haldane": 57.1,
+    "phi": 0.363,
+    "precision_de_E3_oui_comme_filtre": [
+     16,
+     77,
+     [
+      0.1321,
+      0.3112
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|incertain": 2,
+     "E1|non": 84,
+     "E1|oui": 42,
+     "E2|non": 20,
+     "E2|oui": 16,
+     "K|oui": 3,
+     "ok|oui": 16
+    }
+   },
+   "en": {
+    "n_appuis": 159,
+    "n_ok": 38,
+    "n_erreurs": 121,
+    "fiches": 66,
+    "fiches_avec_ok": 23,
+    "E3_oui_parmi_ok": [
+     37,
+     38,
+     [
+      0.865,
+      0.9953
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     36,
+     121,
+     [
+      0.2233,
+      0.3842
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     79,
+     121,
+     [
+      0.5645,
+      0.7318
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 0.9737,
+    "specificite(E3 non ou incertain | erreur)": 0.7025,
+    "boot_fiche_sens_IC95": [
+     0.9057,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.6168,
+     0.7823
+    ],
+    "RV+": 3.27,
+    "RV-": 0.037,
+    "OR_haldane": 58.6,
+    "phi": 0.579,
+    "precision_de_E3_oui_comme_filtre": [
+     37,
+     73,
+     [
+      0.3947,
+      0.6183
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|non": 2,
+     "E1|oui": 2,
+     "E2|incertain": 6,
+     "E2|non": 77,
+     "E2|oui": 27,
+     "K|oui": 7,
+     "ok|non": 1,
+     "ok|oui": 37
+    }
+   },
+   "tous": {
+    "n_appuis": 342,
+    "n_ok": 54,
+    "n_erreurs": 288,
+    "fiches": 130,
+    "fiches_avec_ok": 34,
+    "E3_oui_parmi_ok": [
+     53,
+     54,
+     [
+      0.9023,
+      0.9967
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     97,
+     288,
+     [
+      0.2847,
+      0.3932
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     183,
+     288,
+     [
+      0.5784,
+      0.6889
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 0.9815,
+    "specificite(E3 non ou incertain | erreur)": 0.6632,
+    "boot_fiche_sens_IC95": [
+     0.9348,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.5825,
+     0.7415
+    ],
+    "RV+": 2.91,
+    "RV-": 0.028,
+    "OR_haldane": 70.1,
+    "phi": 0.474,
+    "precision_de_E3_oui_comme_filtre": [
+     53,
+     150,
+     [
+      0.2814,
+      0.4326
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|incertain": 2,
+     "E1|non": 86,
+     "E1|oui": 44,
+     "E2|incertain": 6,
+     "E2|non": 97,
+     "E2|oui": 43,
+     "K|oui": 10,
+     "ok|non": 1,
+     "ok|oui": 53
+    }
+   },
+   "x_justesse_code": {
+    "fr": {
+     "fausse|E1|incertain": 2,
+     "fausse|E1|non": 70,
+     "fausse|E1|oui": 36,
+     "fausse|E2|non": 16,
+     "fausse|E2|oui": 11,
+     "fausse|K|oui": 2,
+     "fausse|ok|oui": 9,
+     "juste|E1|non": 14,
+     "juste|E1|oui": 6,
+     "juste|E2|non": 4,
+     "juste|E2|oui": 5,
+     "juste|K|oui": 1,
+     "juste|ok|oui": 7
+    },
+    "fr_E3oui_par_justesse": {
+     "juste": [
+      19,
+      37
+     ],
+     "fausse": [
+      58,
+      146
+     ]
+    },
+    "fr_erreurs_E3oui_par_justesse": {
+     "juste": [
+      12,
+      30
+     ],
+     "fausse": [
+      49,
+      137
+     ]
+    },
+    "en": {
+     "fausse|E1|non": 2,
+     "fausse|E1|oui": 1,
+     "fausse|E2|incertain": 6,
+     "fausse|E2|non": 72,
+     "fausse|E2|oui": 24,
+     "fausse|K|oui": 6,
+     "fausse|ok|non": 1,
+     "fausse|ok|oui": 20,
+     "juste|E1|oui": 1,
+     "juste|E2|non": 5,
+     "juste|E2|oui": 3,
+     "juste|K|oui": 1,
+     "juste|ok|oui": 17
+    },
+    "en_E3oui_par_justesse": {
+     "juste": [
+      22,
+      27
+     ],
+     "fausse": [
+      51,
+      132
+     ]
+    },
+    "en_erreurs_E3oui_par_justesse": {
+     "juste": [
+      5,
+      10
+     ],
+     "fausse": [
+      31,
+      111
+     ]
+    }
+   }
+  },
+  "indulgente": {
+   "fr": {
+    "n_appuis": 183,
+    "n_ok": 21,
+    "n_erreurs": 162,
+    "fiches": 64,
+    "fiches_avec_ok": 15,
+    "E3_oui_parmi_ok": [
+     20,
+     21,
+     [
+      0.7733,
+      0.9915
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     57,
+     162,
+     [
+      0.2825,
+      0.428
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     103,
+     162,
+     [
+      0.5594,
+      0.706
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 0.9524,
+    "specificite(E3 non ou incertain | erreur)": 0.6481,
+    "boot_fiche_sens_IC95": [
+     0.8235,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.5065,
+     0.771
+    ],
+    "RV+": 2.71,
+    "RV-": 0.073,
+    "OR_haldane": 25.1,
+    "phi": 0.388,
+    "precision_de_E3_oui_comme_filtre": [
+     20,
+     77,
+     [
+      0.1749,
+      0.3674
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|incertain": 1,
+     "E1|non": 70,
+     "E1|oui": 35,
+     "E2|incertain": 1,
+     "E2|non": 33,
+     "E2|oui": 21,
+     "K|oui": 1,
+     "ok|non": 1,
+     "ok|oui": 20
+    }
+   },
+   "en": {
+    "n_appuis": 159,
+    "n_ok": 43,
+    "n_erreurs": 116,
+    "fiches": 66,
+    "fiches_avec_ok": 26,
+    "E3_oui_parmi_ok": [
+     42,
+     43,
+     [
+      0.8794,
+      0.9959
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     31,
+     116,
+     [
+      0.1951,
+      0.3543
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     79,
+     116,
+     [
+      0.5916,
+      0.7589
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 0.9767,
+    "specificite(E3 non ou incertain | erreur)": 0.7328,
+    "boot_fiche_sens_IC95": [
+     0.9149,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.6422,
+     0.8087
+    ],
+    "RV+": 3.65,
+    "RV-": 0.032,
+    "OR_haldane": 76.9,
+    "phi": 0.632,
+    "precision_de_E3_oui_comme_filtre": [
+     42,
+     73,
+     [
+      0.461,
+      0.6822
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|non": 2,
+     "E2|incertain": 6,
+     "E2|non": 77,
+     "E2|oui": 27,
+     "K|oui": 4,
+     "ok|non": 1,
+     "ok|oui": 42
+    }
+   },
+   "tous": {
+    "n_appuis": 342,
+    "n_ok": 64,
+    "n_erreurs": 278,
+    "fiches": 130,
+    "fiches_avec_ok": 41,
+    "E3_oui_parmi_ok": [
+     62,
+     64,
+     [
+      0.893,
+      0.9914
+     ]
+    ],
+    "E3_oui_parmi_erreurs": [
+     88,
+     278,
+     [
+      0.2647,
+      0.3734
+     ]
+    ],
+    "E3_non_strict_parmi_erreurs": [
+     182,
+     278,
+     [
+      0.597,
+      0.7081
+     ]
+    ],
+    "sensibilite(E3 oui | ok)": 0.9688,
+    "specificite(E3 non ou incertain | erreur)": 0.6835,
+    "boot_fiche_sens_IC95": [
+     0.9167,
+     1.0
+    ],
+    "boot_fiche_spec_IC95": [
+     0.5949,
+     0.7623
+    ],
+    "RV+": 3.06,
+    "RV-": 0.046,
+    "OR_haldane": 53.8,
+    "phi": 0.513,
+    "precision_de_E3_oui_comme_filtre": [
+     62,
+     150,
+     [
+      0.3377,
+      0.4933
+     ]
+    ],
+    "classes_x_e3": {
+     "E1|incertain": 1,
+     "E1|non": 72,
+     "E1|oui": 35,
+     "E2|incertain": 7,
+     "E2|non": 110,
+     "E2|oui": 48,
+     "K|oui": 5,
+     "ok|non": 2,
+     "ok|oui": 62
+    }
+   },
+   "x_justesse_code": {
+    "fr": {
+     "fausse|E1|incertain": 1,
+     "fausse|E1|non": 58,
+     "fausse|E1|oui": 30,
+     "fausse|E2|incertain": 1,
+     "fausse|E2|non": 27,
+     "fausse|E2|oui": 16,
+     "fausse|K|oui": 1,
+     "fausse|ok|non": 1,
+     "fausse|ok|oui": 11,
+     "juste|E1|non": 12,
+     "juste|E1|oui": 5,
+     "juste|E2|non": 6,
+     "juste|E2|oui": 5,
+     "juste|ok|oui": 9
+    },
+    "fr_E3oui_par_justesse": {
+     "juste": [
+      19,
+      37
+     ],
+     "fausse": [
+      58,
+      146
+     ]
+    },
+    "fr_erreurs_E3oui_par_justesse": {
+     "juste": [
+      10,
+      28
+     ],
+     "fausse": [
+      47,
+      134
+     ]
+    },
+    "en": {
+     "fausse|E1|non": 2,
+     "fausse|E2|incertain": 6,
+     "fausse|E2|non": 72,
+     "fausse|E2|oui": 23,
+     "fausse|K|oui": 4,
+     "fausse|ok|non": 1,
+     "fausse|ok|oui": 24,
+     "juste|E2|non": 5,
+     "juste|E2|oui": 4,
+     "juste|ok|oui": 18
+    },
+    "en_E3oui_par_justesse": {
+     "juste": [
+      22,
+      27
+     ],
+     "fausse": [
+      51,
+      132
+     ]
+    },
+    "en_erreurs_E3oui_par_justesse": {
+     "juste": [
+      4,
+      9
+     ],
+     "fausse": [
+      27,
+      107
+     ]
+    }
+   }
+  }
+ },
+ "codes_x_e3": {
+  "en|fausse|aucune_preuve_toute_E3_oui|aucune_preuve_saine": 43,
+  "en|fausse|preuve_toute_E3_oui|aucune_preuve_saine": 20,
+  "en|fausse|preuve_toute_E3_oui|preuve_saine": 16,
+  "en|juste|aucune_preuve_toute_E3_oui|aucune_preuve_saine": 4,
+  "en|juste|preuve_toute_E3_oui|aucune_preuve_saine": 4,
+  "en|juste|preuve_toute_E3_oui|preuve_saine": 13,
+  "fr|fausse|aucune_preuve_toute_E3_oui|aucune_preuve_saine": 46,
+  "fr|fausse|preuve_toute_E3_oui|aucune_preuve_saine": 28,
+  "fr|fausse|preuve_toute_E3_oui|preuve_saine": 7,
+  "fr|juste|aucune_preuve_toute_E3_oui|aucune_preuve_saine": 7,
+  "fr|juste|preuve_toute_E3_oui|aucune_preuve_saine": 7,
+  "fr|juste|preuve_toute_E3_oui|preuve_saine": 5
+ },
+ "codes_x_e3_justesse": {
+  "en|fausse|E3_toute_preuve": 36,
+  "en|fausse|non": 43,
+  "en|juste|E3_toute_preuve": 17,
+  "en|juste|non": 4,
+  "fr|fausse|E3_toute_preuve": 35,
+  "fr|fausse|non": 46,
+  "fr|juste|E3_toute_preuve": 12,
+  "fr|juste|non": 7
+ },
+ "halo": {
+  "fr": {
+   "e1": {
+    "n": 152,
+    "phi_intra": [
+     0.372,
+     0.428
+    ],
+    "phi_inter": [
+     0.41,
+     0.391
+    ],
+    "desaccord_sur_q": {
+     "n": 0,
+     "E3_plus_favorable_chez_celui_qui_dit_oui": 0,
+     "E3_moins_favorable": 0,
+     "E3_egal": 0
+    },
+    "P(desaccord E3 | accord sur q)": [
+     20,
+     136
+    ],
+    "P(desaccord E3 | desaccord sur q)": [
+     3,
+     16
+    ]
+   },
+   "e2": {
+    "n": 64,
+    "phi_intra": [
+     0.588,
+     0.614
+    ],
+    "phi_inter": [
+     0.548,
+     0.588
+    ],
+    "desaccord_sur_q": {
+     "n": 0,
+     "E3_plus_favorable_chez_celui_qui_dit_oui": 0,
+     "E3_moins_favorable": 0,
+     "E3_egal": 0
+    },
+    "P(desaccord E3 | accord sur q)": [
+     7,
+     54
+    ],
+    "P(desaccord E3 | desaccord sur q)": [
+     1,
+     10
+    ]
+   }
+  },
+  "en": {
+   "e1": {
+    "n": 136,
+    "phi_intra": [
+     0.005,
+     0.096
+    ],
+    "phi_inter": [
+     0.102,
+     0.073
+    ],
+    "desaccord_sur_q": {
+     "n": 0,
+     "E3_plus_favorable_chez_celui_qui_dit_oui": 0,
+     "E3_moins_favorable": 0,
+     "E3_egal": 0
+    },
+    "P(desaccord E3 | accord sur q)": [
+     17,
+     133
+    ],
+    "P(desaccord E3 | desaccord sur q)": [
+     1,
+     3
+    ]
+   },
+   "e2": {
+    "n": 134,
+    "phi_intra": [
+     0.675,
+     0.786
+    ],
+    "phi_inter": [
+     0.704,
+     0.756
+    ],
+    "desaccord_sur_q": {
+     "n": 0,
+     "E3_plus_favorable_chez_celui_qui_dit_oui": 0,
+     "E3_moins_favorable": 0,
+     "E3_egal": 0
+    },
+    "P(desaccord E3 | accord sur q)": [
+     16,
+     126
+    ],
+    "P(desaccord E3 | desaccord sur q)": [
+     2,
+     8
+    ]
+   }
+  }
+ },
+ "coherence_par_sens": {
+  "fr": {
+   "sens_distincts": 139,
+   "sens_avec_>=2_elements": 12,
+   "elements_dans_ces_sens": 25,
+   "sens_E3_constant": 12,
+   "paires": 14,
+   "paires_E3_identique": 14,
+   "accord_attendu_au_hasard": 0.509,
+   "sens_a_E2_variable": 0,
+   "dont_E3_constant": 0,
+   "exemples_incoherents": []
+  },
+  "en": {
+   "sens_distincts": 124,
+   "sens_avec_>=2_elements": 11,
+   "elements_dans_ces_sens": 23,
+   "sens_E3_constant": 11,
+   "paires": 13,
+   "paires_E3_identique": 13,
+   "accord_attendu_au_hasard": 0.479,
+   "sens_a_E2_variable": 0,
+   "dont_E3_constant": 0,
+   "exemples_incoherents": []
+  },
+  "tous": {
+   "sens_distincts": 252,
+   "sens_avec_>=2_elements": 27,
+   "elements_dans_ces_sens": 63,
+   "sens_E3_constant": 26,
+   "paires": 47,
+   "paires_E3_identique": 45,
+   "accord_attendu_au_hasard": 0.491,
+   "sens_a_E2_variable": 0,
+   "dont_E3_constant": 0,
+   "exemples_incoherents": [
+    {
+     "s0": "102737833",
+     "e3": [
+      [
+       "non",
+       "absent"
+      ],
+      [
+       "oui",
+       "non"
+      ],
+      [
+       "non",
+       "absent"
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

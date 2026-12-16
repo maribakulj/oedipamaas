@@ -1,0 +1,63 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5f96e092",
+  "notation": "43C21",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "43C2",
+   "mots": "sports, jeux et performances physiques ~ vitesse",
+   "description": "le domaine des sports et jeux, aspect vitesse ; le libellé ne redit ni « jeux » ni « vitesse »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des sports, au sol",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "sports",
+      "sorte": "entite",
+      "type": "lex:sport"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "sol",
+      "sorte": "individu",
+      "type": "lex:sol"
+     },
+     {
+      "nature": "relation",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "au",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), sport), type(v(x2), sol), relation(v(x1), 'à', v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur retenu : « , etc. » n'est ni un D1 (pas deux termes de même nature) ni une ellipse listée ; l'ouverture de la liste n'est pas écrite dans Φ (aucun élément ne la porte sans la rendre non représentable). « au sol » : cadre de lieu, relation lex:à. « sports » vient du parent : non distinctif."
+}

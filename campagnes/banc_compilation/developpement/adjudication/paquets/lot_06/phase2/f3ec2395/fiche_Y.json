@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f3ec2395",
+  "notation": "31A26212",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "une jambe devant l'autre, un genou plié",
+   "description": "traits d'une même posture, juxtaposés par une virgule, qui s'ajoutent (conjonction), sans union ni coprésence de figures",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "virgule entre deux groupes nominaux"
+    },
+    {
+     "source": "parent",
+     "citation": "« une jambe devant l'autre » : le premier trait seul",
+     "notation": "31A2621"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une jambe devant l'autre, un genou plié, et l'acte d'allonger une botte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:jambe",
+      "mots": "une jambe"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:jambe",
+      "mots": "l'autre"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:devant",
+      "vers": "e2",
+      "mots": "devant"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "l'autre"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:genou",
+      "mots": "un genou"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "propriete": "lex:plié",
+      "mots": "plié"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:allonger_une_botte",
+      "mots": "allonge une botte"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), jambe), type(v(x2), jambe), relation(v(x), devant, v(x2)), distincts(v(x), v(x2)), type(v(x3), genou), propriete(v(x3), 'plié'), evenement(v(e1), allonger_une_botte)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : D1 par la virgule (deux groupes nominaux), fonction autre faute d'une meilleure ; à signaler pour le guide. « qui allonge une botte » n'a pas d'antécédent dans le libellé : événement sans agent (rien n'est inventé, 5.8). « l'autre » : second référent jambe, distinct."
+}

@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a0e4fe16",
+  "notation": "47C5",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "smoothing, polishing, etc.",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« lisser, polir, etc. » : pas moins de termes ; aucun mot-clé (3.2)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« smoothing, flattening » et « sharpening, grinding » : les termes repris séparément",
+     "notation": "47C51"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "etc.",
+   "precisions": {
+    "ellipse": [
+     "autre"
+    ]
+   },
+   "restitution": "smoothing, polishing, and other processes of the same kind",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« etc. » en fin de liste (R-23)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« consolidating », « blunting » : d'autres procédés que les termes nommés",
+     "notation": "47C52"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un procédé industriel : lisser, polir, ou un autre procédé du même genre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "processus",
+      "type": "lex:process",
+      "marque": "non_distinctif",
+      "mots": "processes"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:industrial",
+      "marque": "non_distinctif",
+      "mots": "industrial"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:smooth",
+        "lex:polish"
+       ]
+      },
+      "marque": "difference",
+      "mots": "smoothing, polishing"
+     },
+     {
+      "id": "e4",
+      "nature": "autre",
+      "description": "un autre procédé du même genre que lisser, polir (« etc. », R-23)",
+      "porte_sur": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "etc."
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3"
+       ],
+       [
+        "e4"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([type(v(x), process), propriete(v(x), industrial), ou([type(v(x), smooth), type(v(x), polish)])])",
+    "ajout": "l'un des procédés nommés (lisser, polir), non un autre procédé du même genre",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "autre",
+      "description": "« etc. » : la classe ouverte des procédés du même genre"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« etc. » : D13 et disjonction avec un élément autre (R-23), lecture plus forte. Gérondifs à l'infinitif (R-16), union (5.2). « (industrial processes) » : glose sans « or », pas un déclencheur ; elle répète le parent : dans Φ, non distinctive (5.10). Les procédés sont écrits en référent de sorte processus pour porter la glose (R-10, R-44) ; doute sur cette écriture."
+}

@@ -1,0 +1,186 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c0418a8e",
+  "notation": "98B(PYTHAGORAS)8",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Pythagoras, the philosopher - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(PYTHAGORAS)8 : nom entre parenthèses + suffixe 8 ; le libellé nomme « Pythagoras »"
+    },
+    {
+     "source": "parent",
+     "citation": "« Pythagoras, the philosopher » : même personne",
+     "notation": "98B(PYTHAGORAS)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« fabuleuses, manifestement légendaires » : deux termes aussi ; « fable », « legend » sont des dérivés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Pythagoras, the philosopher - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - post-mortem occurrences ~ person from classical history » : même forme",
+     "notation": "98B(PYTHAGORAS)7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pythagore, philosophe, personnage de l'histoire classique, traité sous l'aspect des adjonctions fabuleuses ou manifestement légendaires",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PYTHAGORAS",
+      "mots": "Pythagoras"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:philosopher",
+      "mots": "philosopher"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "person"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:history",
+      "mots": "classical history"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:classical",
+      "mots": "classical"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e4",
+      "mots": "from"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:extension",
+      "mots": "extensions"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e7",
+      "propriete": {
+       "union": [
+        "lex:fabulous",
+        "lex:clearly_legendary"
+       ]
+      },
+      "mots": "fabulous, clearly legendary"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e8"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et son sujet"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « ~ » après un mot de rubrique est écrit en theme (sujet : la figure, que le générique « person from classical history » reprend, 4.9 ; aspect : les extensions) : lecture du guide pour les gabarits, non la répartition X/Y littérale du 4.3. Le générique est non distinctif : toutes les sœurs l'ont. « clearly legendary » : un seul terme d'union (5.2)."
+}

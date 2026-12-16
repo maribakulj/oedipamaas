@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0302ac2d",
+  "notation": "43C751",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "calling names, hooting",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« calling names » et « hooting » : les deux termes (3.2, critère 2 non rempli)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« traiter de tous les noms, pousser des huées » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "children's mischief",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » devant un nom d'action (R-30)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "calling names, hooting ~ children's mischief",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« mischief-making play »",
+     "notation": "43C75"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "traiter de tous les noms ou huer, sous l'aspect des polissonneries d'enfants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:call_names",
+        "lex:hoot"
+       ]
+      },
+      "marque": "difference",
+      "mots": "calling names, hooting"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:mischief",
+      "marque": "non_distinctif",
+      "mots": "mischief"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:child",
+      "marque": "difference",
+      "mots": "children"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "children's"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec les polissonneries d'enfants"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération : mots-clés et autre langue gardent les deux termes (3.2). Gérondifs à l'infinitif (R-16), dans une union d'événements sans participant, sujets du theme (R-48). « children's » devant un nom d'action : D4 relevé, l'agent sans possession (R-30). « mischief » est dit par le parent : non distinctif ; les enfants et le « ~ » ne sont ni dans le parent ni dans toutes les sœurs."
+}

@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b3e65947",
+  "notation": "83(OVID, Metamorphoses II:496-507)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Arcas and Callisto",
+   "precisions": {
+    "coordination_entites": [
+     "designation_d_episode"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres d'individus, sans prédicat qui les lie hors du verbe commun"
+    },
+    {
+     "source": "parent",
+     "citation": "« Phaethon’s fall, Callisto, Coronis, Aglauros, Europa » : le parent est une suite de récits ; la notation désigne un passage (II:496-507)",
+     "notation": "83(OVID, Metamorphoses II)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« copresence » : serait possible, mais le parent est un recueil de récits (3.3)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Arcas and Callisto become constellations",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« become » : un événement dont Arcas et Callisto sont deux participants figures (déclencheur formel D2)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les deux figures subissent le même changement : aucune relation entre elles n'est dite"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses II)",
+   "mots": "Phaethon’s fall, Callisto, Coronis, Aglauros, Europa",
+   "description": "le passage appartient au livre II des Métamorphoses d'Ovide (II:496-507) ; la référence est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Arcas et Callisto, deux figures distinctes, deviennent des constellations",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "ARCAS",
+      "mots": "Arcas",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CALLISTO",
+      "mots": "Callisto",
+      "id": "e2"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "and",
+      "id": "e3"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:become",
+      "mots": "become",
+      "id": "e4"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Arcas",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "Callisto",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:constellation",
+      "mots": "constellations",
+      "id": "e7"
+     },
+     {
+      "nature": "autre",
+      "marque": "difference",
+      "description": "résultat de la transformation",
+      "porte_sur": [
+       "e4",
+       "e7"
+      ],
+      "mots": "become",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L5"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y. Callisto est dans le parent (§ 6)."
+}

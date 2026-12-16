@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(IGNATIUS)",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/04a926ae.json",
+    "empreinte": "4fada8db9a4c46b80a4b30a634499403596050f9eac9649ac8c60a2a0d2daca2"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/04a926ae/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/04a926ae/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "nom ['IGNATIUS', 'IGNACE'], relation lex:de vers un référent nommé LOYOLA",
+      "valeur_Y": "nom ['IGNATIUS', 'IGNACE DE LOYOLA']",
+      "valeur_premiere": "nom ['IGNATIUS', 'IGNACE'], relation lex:de vers LOYOLA",
+      "decision": "nom ['IGNATIUS', 'IGNACE DE LOYOLA'] (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« Ignace de Loyola (St) » : le nom entier"
+        },
+        {
+          "source": "libelle",
+          "citation": "rien dans la feuille ne fait de Loyola un lieu"
+        }
+      ],
+      "motif": "Même figure dans les deux fiches. Le 5.3 fait d'une origine (« d'Égypte ») une relation vers un lieu, mais seul un savoir hors de la feuille fait de Loyola un lieu ; les mots-clés donnent « Ignace de Loyola » comme un nom. Le 4.2 retient alors l'écriture la plus simple : un nom (clés de la notation et du libellé).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première faisait de « de Loyola » une origine (critère G-4) ; la feuille ne dit nulle part que Loyola est un lieu, et les mots-clés donnent le nom entier : j'abandonne ce critère."
+  },
+  "fiche_adjugee": "adjugees/04a926ae.json",
+  "regles_creees": []
+}

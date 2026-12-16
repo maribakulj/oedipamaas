@@ -1,0 +1,177 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "43e02903",
+  "notation": "11HH(PETRONILLA)82",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the virgin and martyr Petronilla - miracles occurring during handling of relics of female saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(PETRONILLA)82 : un nom entre parenthèses suivi du suffixe 82"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - finding, transportation of relics of female saint » : le même gabarit, où « female saint » reprend X",
+     "notation": "11HH(PETRONILLA)81"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "virgin and martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de qualité coordonnés, en apposition au nom d'une seule figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Pétronille, vierge et martyre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(PETRONILLA)8",
+   "mots": "post-mortem occurrences",
+   "description": "la rubrique des événements posthumes, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des miracles qui ont lieu pendant le maniement des reliques de Pétronille, vierge et martyre, sainte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PETRONILLA",
+      "marque": "non_distinctif",
+      "mots": "Petronilla"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:virgin",
+        "lex:martyr"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "virgin and martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "marque": "non_distinctif",
+      "mots": "female"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:miracle",
+      "marque": "difference",
+      "mots": "miracles"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:handling",
+      "marque": "difference",
+      "mots": "handling"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:relic",
+      "marque": "difference",
+      "mots": "relics"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "handling of relics"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e10",
+      "nature": "autre",
+      "description": "simultanéité : les miracles ont lieu pendant le maniement",
+      "porte_sur": [
+       "e5",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "occurring during"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "autre",
+      "description": "un lien temporel entre deux événements figurés (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). « virgin and martyr » : épithètes coordonnées (3.12), une conjonction en un élément type. « female saint » reprend X (4.9) : pas de D4, un type et une propriété sur X, et la relation des reliques vers X. Le lien « occurring during » entre le miracle et le maniement, deux événements figurés, s'écrit par un élément autre (R-31) : lecture non représentable. Le parent (événements posthumes) n'est pas repris : contexte. Les reliques manquent à deux sœurs : différence."
+}

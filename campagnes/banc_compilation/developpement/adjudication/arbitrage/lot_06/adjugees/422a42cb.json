@@ -1,0 +1,164 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "422a42cb",
+    "notation": "33CC333",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "choix entre richesse et jeunesse",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« entre X et Y » : déclencheur de D2 ; richesse et jeunesse comme participants du choix"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "richesse et jeunesse sont des notions : leur statut de figures n'est pas dit (doute)"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "richesse et jeunesse",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« entre richesse et jeunesse » : deux noms de notion sans déterminant, les deux options du choix ; ni espèces (3.1), ni individus (3.3)"
+        }
+      ],
+      "contre_indices": [],
+      "description": "les deux options entre lesquelles porte un choix (« entre … et … ») : toutes deux exigées, distinctes, sans être des figures"
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "son choix",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« son » : antécédent « femme »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "33CC33",
+      "mots": "le choix (difficile) ~ faire la cour",
+      "description": "le parent qualifié dit un choix en rapport avec la cour amoureuse, un « ~ » que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une femme fait son choix entre la richesse et la jeunesse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:choix",
+            "marque": "non_distinctif",
+            "mots": "choix"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:richesse",
+            "marque": "non_distinctif",
+            "mots": "richesse"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:jeunesse",
+            "marque": "non_distinctif",
+            "mots": "jeunesse"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "theme",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "entre richesse"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "theme",
+            "participant": "e3",
+            "marque": "non_distinctif",
+            "mots": "et jeunesse"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "richesse et jeunesse"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:femme",
+            "marque": "non_distinctif",
+            "mots": "femme"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e7",
+            "marque": "non_distinctif",
+            "mots": "femme faisant"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e7",
+            "marque": "non_distinctif",
+            "mots": "son"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(ev1), choix), type(v(x2), richesse), type(v(x3), jeunesse), role(v(ev1), theme, v(x2)), role(v(ev1), theme, v(x3)), distincts(v(x2), v(x3)), type(v(x7), femme), role(v(ev1), agent, v(x7)), relation(v(ev1), de, v(x7))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Deux parents (4.10) : 33C333 donne le choix et ses options, 33CC33 la femme qui choisit : tout non distinctif. Le D1 « richesse et jeunesse » n'a pas de fonction de la liste : autre. Les options sont des participants du choix (rôle theme), distinctes, de sorte individu faute de marque de non-figuration (R-25). Le D2 et la relation de « son », communs aux deux fiches, ne sont pas rouverts."
+}

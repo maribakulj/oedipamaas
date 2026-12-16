@@ -1,0 +1,202 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0ff294c1",
+  "notation": "11Q7326",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mariage à l'église ~ le sixième des sept sacrements",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « mariage à l'église ~ le sixième des sept sacrements »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« la Confirmation ~ le deuxième des sept sacrements » : le même « ~ »",
+     "notation": "11Q7322"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "sept sacrements",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« les sept Sacrements de l'Église catholique » : un ensemble connu, nommé par son nombre",
+     "notation": "11Q732"
+    },
+    {
+     "source": "enfants",
+     "citation": "« le couple entrant dans l'église ~ mariage » : une image d'un enfant ne montre pas sept sacrements",
+     "notation": "11Q73261"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q732",
+   "mots": "les sept Sacrements de l'Église catholique",
+   "description": "le cadre des sacrements de l'Église catholique"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le mariage à l'église, traité comme le sixième des sept sacrements",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:mariage",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "mariage"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:église",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "église"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e2",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "à"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:sacrement",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "le sixième"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:sixième",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "sixième"
+     },
+     {
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:sacrement",
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "sept sacrements"
+     },
+     {
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:sept",
+      "id": "e7",
+      "marque": "non_distinctif",
+      "mots": "sept"
+     },
+     {
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "id": "e8",
+      "marque": "non_distinctif",
+      "mots": "des"
+     },
+     {
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2"
+      ],
+      "aspect": [
+       "e4",
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "id": "e9",
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre le mariage à l'église et le sacrement"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "sept sacrements doivent tous être figurés (cardinalité)",
+   "point_structurel": "portee",
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« le couple entrant dans l'église ~ mariage » relève de la notation sans montrer sept sacrements",
+     "notation": "11Q73261"
+    },
+    {
+     "source": "enfants",
+     "citation": "« échange d'alliances ~ mariage » : de même",
+     "notation": "11Q73263"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (« ~ », theme L1) et D12 (« sept », ensemble connu : la cardinalité figurée est écartée par les enfants). « sixième » est un ordinal : un modificateur, non un D12. « à l'église » : cadre de lieu, relation lex:à. Je lis « le sixième des sept sacrements » en deux référents (le sacrement, l'ensemble)."
+}

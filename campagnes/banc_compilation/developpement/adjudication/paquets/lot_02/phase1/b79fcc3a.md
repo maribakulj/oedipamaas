@@ -1,0 +1,21 @@
+### b79fcc3a — 71F271 (en)
+
+- **Libellé (en)** : Abdon's forty sons and thirty nephews who ride on seventy ass colts
+- **Libellé (fr)** : les quarante fils et les trente petits-fils d'Abdôn montent soixante-dix ânons
+- **Parent(s)** :
+  - 71F27 — en : the time of Abdon (Judges 12:13-15) ; fr : la période d'Abdôn (Juges 12:13-15)
+- **Sœurs** : aucun
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Abdon's sons
+  - ass
+  - forty
+  - nephew
+  - thirty
+- **Mots-clés (fr)** :
+  - fils d'Abdôn (les)
+  - neveu
+  - quarante
+  - trente
+  - âne
+- **Notes** : non disponibles dans la base

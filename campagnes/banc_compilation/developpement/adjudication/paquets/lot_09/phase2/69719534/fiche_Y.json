@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69719534",
+  "notation": "31E23331",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31E2333",
+   "mots": "mort violente causée par poison",
+   "description": "le parent : mort violente par poison"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une mort violente causée par l'absorption de nourriture empoisonnée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "mort",
+      "predicat": "lex:mort"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "violente",
+      "porte_sur": "e1",
+      "propriete": "lex:violent"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "absorption",
+      "predicat": "lex:absorption"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "causée par",
+      "de": "e1",
+      "relation": "lex:causé_par",
+      "vers": "e3"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "nourriture",
+      "sorte": "individu",
+      "type": "lex:nourriture"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "empoisonnée",
+      "porte_sur": "e5",
+      "propriete": "lex:empoisonné"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de nourriture",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), mort), propriete(v(e1), violent), evenement(v(e2), absorption), relation(v(e1), 'causé_par', v(e2)), type(v(x), nourriture), propriete(v(x), 'empoisonné'), role(v(e2), patient, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : aucune figure nommée (pas de D2). « causée par » : relation de la mort vers l'absorption (événement) ; « absorption de » + chose : patient. Mort violente : parent."
+}

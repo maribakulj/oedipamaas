@@ -1,0 +1,88 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11HH(GENEVIEVE)81",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/da56f995.json",
+  "empreinte": "508299bdf351248b3e74654f6b4be21d62bad4af98bb38b3e5e02dc6ba9a3bfd"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/da56f995/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/da56f995/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "variante_alternative (synonymes)",
+   "valeur_Y": "enumeration",
+   "valeur_premiere": "variante_alternative (synonymes)",
+   "decision": "variante_alternative, précision synonymes",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« finding » seul des deux termes"
+    }
+   ],
+   "motif": "Φ est la même union chez X et Y : désaccord de forme (R-11). Par le départage du 3.2, les mots-clés ne contiennent que « finding » des deux termes : synonymes.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme de sujet Geneviève, d'aspect « post-mortem occurrences » ; l'événement après le tiret hors du theme",
+   "valeur_Y": "un theme de sujet « occurrences », d'aspect Geneviève et tout ce qui suit le tiret",
+   "valeur_premiere": "l'écriture de X",
+   "decision": "l'écriture de X",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« post-mortem occurrences ~ St. Genevieve - finding, transportation … »"
+    }
+   ],
+   "motif": "« R ~ X » d'une notation à nom : un seul theme, de sujet X (Geneviève), d'aspect les éléments de R ; le 4.3 littéral ne s'applique pas (R-28). Y en fait le sujet la rubrique et range dans l'aspect la figure et la scène du gabarit, que le tiret donne comme la subdivision elle-même (4.9).",
+   "regles": [
+    "R-28"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« occurrences » : sorte concept",
+   "valeur_Y": "« occurrences » : sorte entite",
+   "valeur_premiere": "sorte concept",
+   "decision": "sorte concept (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … ~ St. Genevieve » : la rubrique, aspect du theme"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). « post-mortem occurrences » est l'aspect d'un theme : le libellé le marque comme non figuré, sorte concept (R-25).",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/da56f995.json",
+ "regles_creees": []
+}

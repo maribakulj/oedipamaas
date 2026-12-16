@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(JUDOC)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/459c9758.json",
+    "empreinte": "83cfd65a5db89446b52b841bb8427bfbd938c21bf6cca496515f37c90010320d"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/459c9758/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/459c9758/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "conjonction (ermite, pèlerin, prince) et propriété breton",
+      "valeur_Y": "conjonction (ermite, pèlerin, prince_breton)",
+      "valeur_premiere": "types ermite, pèlerin, prince et propriété breton",
+      "decision": "« prince breton » décomposé : type prince, propriété breton",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« erstwhile prince of Brittany » : pas un seul mot"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« prince » seul, non « prince breton »"
+        }
+      ],
+      "motif": "Deux écritures d'une même lecture (4.2), départagées par la normalisation du 5.2 : il n'écrit en un seul type composé, hors d'une union, qu'un groupe qu'une source montre comme un mot : l'autre langue ne le dit pas d'un seul mot et les mots-clés ne le donnent pas entier. La conjonction des épithètes n'est pas une union : la règle générale vaut.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D1 (R-15 : titres d'une même figure séparés par des virgules) et écrivait trois éléments type. X et Y s'accordent sur un D1 épithètes coordonnées (3.12) et une conjonction ; l'accord, contraire à R-15 mais non à un texte explicite du guide, n'est pas rouvert (O-9, O-10). Le Φ est le même."
+  },
+  "fiche_adjugee": "adjugees/459c9758.json",
+  "regles_creees": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "f9545584",
+  "notation": "11H(ATHANASIUS)83",
+  "langue": "fr",
+  "annotateur": "Y",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "actions posthumes, apparitions",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:action_posthume, lex:apparition) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:action_posthume",
+          "lex:apparition"
+        ],
+        "element": "e6"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (variante_alternative, lecture l1) : union de 2 termes (lex:action_posthume, lex:apparition) portée par e6, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Y/fiches.json"
+}

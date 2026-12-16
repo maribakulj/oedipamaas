@@ -1,0 +1,173 @@
+{
+ "fr": {
+  "codes_par_texte_positif": {
+   "moy": 257.13,
+   "med": 263,
+   "p90": 358,
+   "max": 524
+  },
+  "textes_positif": 99,
+  "codes_par_texte_negatif": {
+   "moy": 242.56,
+   "med": 243,
+   "p90": 344,
+   "max": 494
+  },
+  "textes_negatif": 99,
+  "codes_par_texte_indetermine": {
+   "moy": 213.7,
+   "med": 200.5,
+   "p90": 336,
+   "max": 506
+  },
+  "textes_indetermine": 96,
+  "fiches_avec_les_trois_textes_mesures": 94,
+  "rapport_codes_negatif_sur_positif_par_fiche": {
+   "moy": 1.02,
+   "med": 0.9755,
+   "p90": 1.475,
+   "max": 3.095,
+   "moyenne_des_rapports": 1.02
+  },
+  "correlation_nombre_de_codes_positif_negatif": 0.523,
+  "fiches_ou_negatif_a_plus_de_codes_que_positif": 41,
+  "jaccard_positif_negatif_meme_fiche": {
+   "moy": 0.54,
+   "med": 0.483,
+   "p90": 0.884,
+   "max": 1.0,
+   "moyenne": 0.536
+  },
+  "part_des_codes_du_positif_aussi_conclus_dans_negatif": {
+   "moyenne": 0.676,
+   "mediane": 0.685
+  },
+  "rapport_codes_indetermine_sur_positif_par_fiche": {
+   "moy": 0.96,
+   "med": 0.77,
+   "p90": 1.796,
+   "max": 5.708,
+   "moyenne_des_rapports": 0.96
+  },
+  "correlation_nombre_de_codes_positif_indetermine": 0.241,
+  "fiches_ou_indetermine_a_plus_de_codes_que_positif": 29,
+  "jaccard_positif_indetermine_meme_fiche": {
+   "moy": 0.42,
+   "med": 0.4085,
+   "p90": 0.663,
+   "max": 0.975,
+   "moyenne": 0.417
+  },
+  "part_des_codes_du_positif_aussi_conclus_dans_indetermine": {
+   "moyenne": 0.55,
+   "mediane": 0.534
+  },
+  "temoin_jaccard_positif_fiche_i_negatif_fiche_j_different": {
+   "paires": 8742,
+   "moyenne": 0.226,
+   "mediane": 0.24
+  },
+  "visee_conclue_(positif,negatif,indetermine)_nombre_de_fiches": {
+   "(False, False, False)": 80,
+   "(False, False, True)": 2,
+   "(True, False, False)": 8,
+   "(True, True, False)": 3,
+   "(True, True, True)": 1
+  },
+  "visee_conclue_par_genre": {
+   "positif": 12,
+   "negatif": 4,
+   "indetermine": 3
+  },
+  "codes_distincts_conclus_dans_la_langue": 2720,
+  "textes_de_la_langue": 294,
+  "part_des_codes_des_positifs_conclus_dans_au_moins_10_pct_des_textes": 0.753,
+  "part_des_codes_des_positifs_conclus_dans_au_moins_5_textes": 0.968,
+  "part_des_codes_des_positifs_conclus_dans_un_seul_texte": 0.008
+ },
+ "en": {
+  "codes_par_texte_positif": {
+   "moy": 69.61,
+   "med": 69.0,
+   "p90": 105,
+   "max": 137
+  },
+  "textes_positif": 100,
+  "codes_par_texte_negatif": {
+   "moy": 64.17,
+   "med": 64.0,
+   "p90": 97,
+   "max": 136
+  },
+  "textes_negatif": 100,
+  "codes_par_texte_indetermine": {
+   "moy": 53.41,
+   "med": 50.5,
+   "p90": 82,
+   "max": 121
+  },
+  "textes_indetermine": 100,
+  "fiches_avec_les_trois_textes_mesures": 100,
+  "rapport_codes_negatif_sur_positif_par_fiche": {
+   "moy": 1.03,
+   "med": 0.9784999999999999,
+   "p90": 1.559,
+   "max": 3.545,
+   "moyenne_des_rapports": 1.033
+  },
+  "correlation_nombre_de_codes_positif_negatif": 0.28,
+  "fiches_ou_negatif_a_plus_de_codes_que_positif": 47,
+  "jaccard_positif_negatif_meme_fiche": {
+   "moy": 0.41,
+   "med": 0.3805,
+   "p90": 0.716,
+   "max": 0.972,
+   "moyenne": 0.412
+  },
+  "part_des_codes_du_positif_aussi_conclus_dans_negatif": {
+   "moyenne": 0.564,
+   "mediane": 0.568
+  },
+  "rapport_codes_indetermine_sur_positif_par_fiche": {
+   "moy": 0.88,
+   "med": 0.7404999999999999,
+   "p90": 1.417,
+   "max": 3.042,
+   "moyenne_des_rapports": 0.877
+  },
+  "correlation_nombre_de_codes_positif_indetermine": 0.275,
+  "fiches_ou_indetermine_a_plus_de_codes_que_positif": 28,
+  "jaccard_positif_indetermine_meme_fiche": {
+   "moy": 0.37,
+   "med": 0.37,
+   "p90": 0.582,
+   "max": 0.843,
+   "moyenne": 0.366
+  },
+  "part_des_codes_du_positif_aussi_conclus_dans_indetermine": {
+   "moyenne": 0.481,
+   "mediane": 0.468
+  },
+  "temoin_jaccard_positif_fiche_i_negatif_fiche_j_different": {
+   "paires": 9900,
+   "moyenne": 0.151,
+   "mediane": 0.145
+  },
+  "visee_conclue_(positif,negatif,indetermine)_nombre_de_fiches": {
+   "(False, False, False)": 88,
+   "(True, False, False)": 10,
+   "(True, False, True)": 1,
+   "(True, True, True)": 1
+  },
+  "visee_conclue_par_genre": {
+   "positif": 12,
+   "negatif": 1,
+   "indetermine": 2
+  },
+  "codes_distincts_conclus_dans_la_langue": 1599,
+  "textes_de_la_langue": 300,
+  "part_des_codes_des_positifs_conclus_dans_au_moins_10_pct_des_textes": 0.585,
+  "part_des_codes_des_positifs_conclus_dans_au_moins_5_textes": 0.88,
+  "part_des_codes_des_positifs_conclus_dans_un_seul_texte": 0.025
+ }
+}

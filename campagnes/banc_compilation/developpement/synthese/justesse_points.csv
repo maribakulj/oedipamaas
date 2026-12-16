@@ -1,0 +1,6 @@
+variante,points,points_en_erreur,taux,ic_bas,ic_haut
+tous les points,893,749,0.838746,0.813182,0.861408
+hors marquage (mineur),769,625,0.812744,0.783641,0.838737
+décisions fondées sur le texte du guide seul (O-11),608,502,0.825658,0.793481,0.853746
+"hors accords rouverts (O-9, O-4, O-14)",839,698,0.831943,0.805141,0.855719
+hors dépendances à une question ouverte,841,702,0.834721,0.808106,0.858291

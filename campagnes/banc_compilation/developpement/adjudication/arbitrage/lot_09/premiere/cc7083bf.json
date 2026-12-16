@@ -1,0 +1,49 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cc7083bf",
+  "notation": "92E41",
+  "langue": "fr"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92E4",
+   "mots": "l'étoile du soir et du matin",
+   "description": "Hespérus comme étoile du soir, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hespérus, aussi appelé Vesper",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "HESPERUS",
+       "VESPER"
+      ],
+      "marque": "difference",
+      "mots": "Hespérus (Vesper)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(h), ['HESPERUS', 'VESPER'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : la variante entre parenthèses est une clé (2.1, 5.3). Le parent « Hespérus et Phosphorus » est une coordination que les enfants reprennent un à un : il n'implique pas Hespérus (R-32) ; la sœur ne le nomme pas : différence."
+}

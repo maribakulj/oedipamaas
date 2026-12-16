@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G41(ORCHID)",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u097.json",
+    "empreinte": "bdd7bae15fd382357d0a70f328c30c57355b0bf64d935c7b34f61582e807c0d2"
+  },
+  "fiches": {
+    "X": "paquets/u097/fiche_X.json",
+    "Y": "paquets/u097/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sorte de e1 (« fleurs », type lex:fleur, plus le type lex:orchidée) : individu",
+      "valeur_Y": "sorte de e1 : entite",
+      "valeur_premiere": "référent e1 de sorte individu",
+      "decision": "point de sorte : individu",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fleurs : orchidée » : catégorie au pluriel de gabarit, espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-4 : la sorte suit le mot de l'espèce, individu au singulier.",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u097.json",
+  "regles_creees": []
+}

@@ -1,0 +1,56 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4386ae04",
+  "notation": "46C5131",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "demander le chemin",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:demander",
+      "marque": "difference",
+      "mots": "demander"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:chemin",
+      "marque": "difference",
+      "mots": "chemin"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "le chemin"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), demander), type(v(e2), chemin), role(v(e1), theme, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : verbe à l'infinitif et son objet (le chemin n'est pas une figure) ; rôle theme (ce qu'on demande). Ni le parent (voyageur en route) ni les sœurs ne portent la demande. Aucun agent dit."
+}

@@ -1,0 +1,193 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "422f0595",
+  "notation": "11H(VINCENT DE PAUL)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "the Vincentian (Lazarist) Congregation (of Mission Priests) and of the Sisters of Charity",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux compléments coordonnés de « founder », sans prédicat entre eux"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« congrégation des prêtres de la Mission … congrégation des filles de la Charité » : deux institutions, non deux figures de l'image"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Congregation (of Mission Priests)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« of » suivi de « Mission Priests », des personnes, après « Congregation » (non nom d'action)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Mission Priests » est un mot-clé séparé"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« congrégation des prêtres de la Mission » : « de la Mission » pourrait nommer un ordre, non des personnes"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "le gabarit du parent : saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Vincent de Paul, fondateur de la congrégation vincentienne (lazariste) des Mission Priests et de la congrégation des Sisters of Charity",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "VINCENT DE PAUL"
+      ],
+      "mots": "Vincent de Paul"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "mots": "founder"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:congregation",
+      "mots": "Congregation"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e3",
+      "propriete": {
+       "union": [
+        "lex:vincentian",
+        "lex:lazarist"
+       ]
+      },
+      "mots": "Vincentian (Lazarist)"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of the Vincentian"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:mission_priest",
+      "mots": "Mission Priests"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e3",
+      "relation": "lex:of",
+      "vers": "e6",
+      "mots": "of Mission Priests"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e3",
+       "e6"
+      ],
+      "mots": "Congregation (of Mission Priests)"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:sister_of_charity",
+      "mots": "Sisters of Charity"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e9",
+      "mots": "of the Sisters of Charity"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e3",
+       "e9"
+      ],
+      "mots": "and"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: infant",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['VINCENT DE PAUL']), type(v(x1), founder), type(v(x3), congregation), ou([propriete(v(x3), vincentian), propriete(v(x3), lazarist)]), relation(v(x1), of, v(x3)), type(v(x6), mission_priest), relation(v(x3), of, v(x6)), distincts(v(x3), v(x6)), type(v(x9), sister_of_charity), relation(v(x1), of, v(x9)), distincts(v(x3), v(x9))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Libellé d'identification d'un saint. Doutes : fonction du « and » (coprésence faute de mieux) ; D4 sur « Congregation (of Mission Priests) » (glose ou possession ?) ; « Sisters of Charity » lu comme institution (autre langue : « congrégation »), donc pas de D4. « male saints (with NAME) » du parent hors de Φ. Tout est différence : le nom vient de la notation."
+}

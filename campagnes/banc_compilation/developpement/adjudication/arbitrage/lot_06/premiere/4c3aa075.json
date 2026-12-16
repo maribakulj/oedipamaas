@@ -1,0 +1,49 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4c3aa075",
+    "notation": "92E41",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "92E4",
+      "mots": "evening and morning star",
+      "description": "Hespérus comme étoile du soir, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Hespérus, aussi nommé Vesper",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "HESPERUS",
+              "VESPER"
+            ],
+            "marque": "difference",
+            "mots": "Hesperus (Vesper)"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(x), ['HESPERUS', 'VESPER'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Une variante de nom entre parenthèses : une clé (5.3), pas de construction. Le parent « Hesperus and Phosphorus » est une énumération que ses enfants partagent (92E41 Hesperus, 92E42 Phosphorus) : il n'implique pas Hespérus seul, qui reste une différence."
+}

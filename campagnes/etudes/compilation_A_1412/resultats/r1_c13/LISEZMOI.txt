@@ -1,0 +1,4 @@
+Mesure R1 à R5, C10 à C13 (chantier A, 14/12). Index avant = code de e9a6d73 (C1 à C9), recompilé sur copie de la base (81 394 lignes, compte identique au § 5 du document).
+Index après = code du worktree claude/compilation-fidelite (spécification 34757de), même procédure (outils/requetes/compiler_tout.pl, charger_base, copie de la base).
+Après la compilation de l'index, seule la forme du contexte de l'exception R5 a changé (context(compiler/3, _)) ; elle n'a pas d'effet sur l'index.
+Fichiers : transitions.tsv, classification_changements.txt, violations.tsv, devenues_compilee.tsv, raisons_par_langue.tsv, unites_par_raison.tsv, temoins.tsv, effets_par_branche.txt.

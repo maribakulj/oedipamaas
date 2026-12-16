@@ -1,0 +1,153 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "b93d67c1",
+    "notation": "91E12",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Cura making man",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe avec deux figures : Cura (agent) et l'homme (patient)"
+        },
+        {
+          "source": "parent",
+          "citation": "« creation of man by some creative force »",
+          "notation": "91E1"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Cura façonnant l'homme au moyen d'une motte de terre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CURA",
+            "marque": "difference",
+            "mots": "Cura"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:make",
+            "marque": "difference",
+            "mots": "making"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Cura making"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:man",
+            "marque": "non_distinctif",
+            "mots": "man"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "making man"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "making"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:clod",
+            "marque": "difference",
+            "mots": "clod"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "instrument",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "with"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:earth",
+            "marque": "difference",
+            "mots": "earth"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:of",
+            "vers": "e9",
+            "marque": "difference",
+            "mots": "of"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CURA']), evenement(v(e), make), role(v(e), agent, v(c)), type(v(m), man), role(v(e), patient, v(m)), distincts(v(c), v(m)), type(v(k), clod), role(v(e), instrument, v(k)), type(v(t), earth), relation(v(k), of, v(t))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Cura accompagnée d'une motte de terre (« with » de D3, relation de la figure vers l'objet)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« with a clod of earth » suit le verbe « making » : il est régi par lui et dit l'instrument"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« modelling », « clay » : la matière qu'on façonne"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "« with » régi par le verbe : l'instrument du façonnage, pas de D3 (3.5). « of earth » : une matière, pas de D4 ; décomposé, faute de source (5.2). L'homme est dans le parent et la sœur : non distinctif ; le verbe « make » n'est pas le nom « creation » du parent : différence, comme son rôle."
+}

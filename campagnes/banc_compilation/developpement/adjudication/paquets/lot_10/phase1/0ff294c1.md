@@ -1,0 +1,27 @@
+### 0ff294c1 — 11Q7326 (fr)
+
+- **Libellé (fr)** : mariage à l'église ~ le sixième des sept sacrements
+- **Libellé (en)** : marriage in church ~ the sixth of the seven sacraments
+- **Parent(s)** :
+  - 11Q732 — en : the seven Sacraments of the Roman Catholic Church ; fr : les sept Sacrements de l'Église catholique
+- **Sœurs** :
+  - 11Q7320 — en : the seven sacraments symbolized ; fr : les sept sacrements symbolisés
+  - 11Q7321 — en : baptism, christening ceremony ~ the first of the seven sacraments ; fr : baptême, cérémonie du baptême ~ le premier des sept sacrements
+  - 11Q7322 — en : confirmation ~ the second of the seven sacraments ; fr : la Confirmation ~ le deuxième des sept sacrements
+  - 11Q7323 — en : confession; 'Confessione Sacramentale' (Ripa) ~ the third of the seven sacraments ; fr : la Confession; 'Confessione Sacramentale' (Ripa) ~ le troisième des sept sacrements
+  - 11Q7324 — en : the Eucharist ~ the fourth of the seven sacraments ; fr : l'Eucharistie ~ le quatrième des sept sacrements
+  - 11Q7325 — en : 'Ordinatio', ordination ~ the fifth of the seven sacraments ; fr : 'Ordinatio', ordination ~ le cinquième des sept sacrements
+  - 11Q7327 — en : extreme unction ~ the last of the seven sacraments ; fr : Extrême Onction ~ le dernier des sept sacrements
+- **Enfants** :
+  - 11Q73261 — en : couple entering the church ~ marriage ; fr : le couple entrant dans l'église ~ mariage
+  - 11Q73262 — en : couple before the priest ~ marriage ; fr : le couple devant le prêtre ~ mariage
+  - 11Q73263 — en : exchange of rings ~ marriage ; fr : échange d'alliances ~ mariage
+  - 11Q73264 — en : blessing the married couple ; fr : bénédiction des nouveaux mariés
+  - 11Q73265 — en : married couple leaving the church ; fr : les nouveaux mariés quittant l'église
+- **Mots-clés (en)** :
+  - ceremony
+  - marriage
+- **Mots-clés (fr)** :
+  - cérémonie
+  - mariage
+- **Notes** : non disponibles dans la base

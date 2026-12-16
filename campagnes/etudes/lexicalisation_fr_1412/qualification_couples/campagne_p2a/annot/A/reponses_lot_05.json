@@ -1,0 +1,590 @@
+[
+ {
+  "id": "55c70fbc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« instrumentality » = rôle d'instrument, moyen ; utilité = usefulness ; apparenté seulement."
+ },
+ {
+  "id": "512b5e4a",
+  "reponse": "oui",
+  "justification": "Crique = cove, creek, inlet ; « inlet » acceptable."
+ },
+ {
+  "id": "3f2e6d9a",
+  "reponse": "oui",
+  "justification": "Équivalent direct."
+ },
+ {
+  "id": "dd356e7f",
+  "reponse": "oui",
+  "justification": "Pierre = stone."
+ },
+ {
+  "id": "b80f4c00",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Intention = intention, purpose ; « plan » plus concret ; doute (« plans » = intentions)."
+ },
+ {
+  "id": "70d5bcb2",
+  "reponse": "oui",
+  "justification": "Député = deputy, representative (États-Unis)."
+ },
+ {
+  "id": "ff73d170",
+  "reponse": "oui",
+  "justification": "Marin = sailor."
+ },
+ {
+  "id": "a641a749",
+  "reponse": "oui",
+  "justification": "« provocateur » existe en anglais (agent provocateur) ; doute, emploi limité."
+ },
+ {
+  "id": "ccf84f51",
+  "reponse": "oui",
+  "justification": "Avril = April."
+ },
+ {
+  "id": "24c18935",
+  "reponse": "oui",
+  "justification": "Épistolier = letter writer."
+ },
+ {
+  "id": "5d0d8dfc",
+  "reponse": "oui",
+  "justification": "Bide familier = belly, paunch."
+ },
+ {
+  "id": "5aaed7f4",
+  "reponse": "oui",
+  "justification": "La météo = meteorology ; doute, « weather forecast » plus fréquent."
+ },
+ {
+  "id": "95a30fce",
+  "reponse": "oui",
+  "justification": "Enquêteur = investigator."
+ },
+ {
+  "id": "b729fe75",
+  "reponse": "oui",
+  "justification": "Conspirateur = conspirator."
+ },
+ {
+  "id": "fc921897",
+  "reponse": "oui",
+  "justification": "Curry = curry."
+ },
+ {
+  "id": "0bdc2cf4",
+  "reponse": "oui",
+  "justification": "Notation financière = credit rating."
+ },
+ {
+  "id": "587dbbc8",
+  "reponse": "oui",
+  "justification": "Lutte = struggle."
+ },
+ {
+  "id": "b86c8738",
+  "reponse": "oui",
+  "justification": "Voilement = warp (déformation d'une plaque) ; doute léger, « buckling » aussi."
+ },
+ {
+  "id": "b572328f",
+  "reponse": "oui",
+  "justification": "« a smoke » : cigarette (familier)."
+ },
+ {
+  "id": "6ca26e4f",
+  "reponse": "oui",
+  "justification": "Bois (matériau) = timber (britannique) ; doute, « wood » plus courant."
+ },
+ {
+  "id": "f8f83b00",
+  "reponse": "oui",
+  "justification": "Poule = hen."
+ },
+ {
+  "id": "2b6d2ed8",
+  "reponse": "oui",
+  "justification": "« intromission » existe (introduction, insertion) ; terme rare, doute."
+ },
+ {
+  "id": "bf97f6d2",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« ward » = salle d'hôpital, pupille ; pièce = room ; apparenté seulement."
+ },
+ {
+  "id": "4bf42668",
+  "reponse": "oui",
+  "justification": "« derby » = chapeau melon (américain)."
+ },
+ {
+  "id": "58f857ac",
+  "reponse": "oui",
+  "justification": "Mante religieuse = praying mantis."
+ },
+ {
+  "id": "de08384f",
+  "reponse": "oui",
+  "justification": "Bunker = bunker (golf, militaire)."
+ },
+ {
+  "id": "b2ebe75e",
+  "reponse": "oui",
+  "justification": "Automate = automaton."
+ },
+ {
+  "id": "4f6f33bc",
+  "reponse": "oui",
+  "justification": "Limier = bloodhound."
+ },
+ {
+  "id": "f1f67bb3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Rond = circle, ring ; « round » seulement apparenté ; doute (objet rond)."
+ },
+ {
+  "id": "09871772",
+  "reponse": "oui",
+  "justification": "Plinthe = plinth (architecture)."
+ },
+ {
+  "id": "5639de5b",
+  "reponse": "oui",
+  "justification": "Épicéa = spruce."
+ },
+ {
+  "id": "88b50e94",
+  "reponse": "oui",
+  "justification": "Charge (juridique) = charge, accusation."
+ },
+ {
+  "id": "9a414adb",
+  "reponse": "oui",
+  "justification": "Équivalent direct."
+ },
+ {
+  "id": "23e26735",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Localité = locality, town ; « abode » = demeure, apparenté seulement."
+ },
+ {
+  "id": "66d0a7e5",
+  "reponse": "oui",
+  "justification": "Crasse = grime, dirt."
+ },
+ {
+  "id": "e2a3ee1d",
+  "reponse": "oui",
+  "justification": "Colophane = rosin."
+ },
+ {
+  "id": "f32659e3",
+  "reponse": "oui",
+  "justification": "Langage Python ou genre ; majuscule anglaise de convention ; doute sur la casse."
+ },
+ {
+  "id": "804a8426",
+  "reponse": "oui",
+  "justification": "Commerçant = shopkeeper, tradesman."
+ },
+ {
+  "id": "99d7dd31",
+  "reponse": "oui",
+  "justification": "Collège = secondary school (premier cycle)."
+ },
+ {
+  "id": "80721733",
+  "reponse": "oui",
+  "justification": "Distribution (théâtre) = cast."
+ },
+ {
+  "id": "5a51c96a",
+  "reponse": "oui",
+  "justification": "Castor = beaver."
+ },
+ {
+  "id": "a43e5ae3",
+  "reponse": "oui",
+  "justification": "« buckaroo » = cow-boy (américain)."
+ },
+ {
+  "id": "36b072a1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Abîme = abyss, chasm ; « black hole » au sens de gouffre financier est figuré, non un équivalent ; doute."
+ },
+ {
+  "id": "8f5ad17e",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Gaule = perche, canne à pêche ; « stave » = barre, douelle, portée ; apparenté seulement ; doute."
+ },
+ {
+  "id": "495ee67f",
+  "reponse": "oui",
+  "justification": "Abîme = gulf, chasm (figuré) ; doute, « abyss » plus courant."
+ },
+ {
+  "id": "0fa42dea",
+  "reponse": "oui",
+  "justification": "Simulation = simulation."
+ },
+ {
+  "id": "c415e366",
+  "reponse": "oui",
+  "justification": "Courge = squash (américain)."
+ },
+ {
+  "id": "a785e521",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Divergence = divergence, difference of opinion ; « separation » seulement apparenté."
+ },
+ {
+  "id": "ef2bfff0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Bois (bosquet) = woods ; « timberland » = forêt exploitable, plus spécifique ; doute."
+ },
+ {
+  "id": "80d5aad7",
+  "reponse": "oui",
+  "justification": "Face = face."
+ },
+ {
+  "id": "6c8e6181",
+  "reponse": "oui",
+  "justification": "« big cheese » = gros bonnet."
+ },
+ {
+  "id": "9bfbf1c8",
+  "reponse": "oui",
+  "justification": "Gorge (ravin) = gorge."
+ },
+ {
+  "id": "d33e1e9e",
+  "reponse": "oui",
+  "justification": "« jab » = piqûre, vaccin (britannique familier) ; doute, sens métonymique."
+ },
+ {
+  "id": "d0efa5d0",
+  "reponse": "oui",
+  "justification": "Camarilla = camarilla."
+ },
+ {
+  "id": "11028b15",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Outrage = insult, outrage ; « contempt » (mépris) apparenté seulement ; doute (contempt of court)."
+ },
+ {
+  "id": "9cbc4707",
+  "reponse": "oui",
+  "justification": "Won = won (monnaie coréenne)."
+ },
+ {
+  "id": "e15590ff",
+  "reponse": "oui",
+  "justification": "Dysharmonie = disharmony."
+ },
+ {
+  "id": "05636e93",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Argument (math, fonction) = argument ; « inverse » ne traduit pas ce sens."
+ },
+ {
+  "id": "143161e8",
+  "reponse": "oui",
+  "justification": "Valet (carte) = jack."
+ },
+ {
+  "id": "d3455676",
+  "reponse": "oui",
+  "justification": "Av, mois hébraïque = Ab ; doute sur la casse, rare."
+ },
+ {
+  "id": "6341bc1d",
+  "reponse": "oui",
+  "justification": "« teeter-totter » = balançoire à bascule (américain)."
+ },
+ {
+  "id": "0a738f27",
+  "reponse": "oui",
+  "justification": "Couverture = cover (livre, identité)."
+ },
+ {
+  "id": "a0c57327",
+  "reponse": "oui",
+  "justification": "Puits = well."
+ },
+ {
+  "id": "dfd9e193",
+  "reponse": "oui",
+  "justification": "Papillon (vanne) = butterfly valve."
+ },
+ {
+  "id": "f47b2ac5",
+  "reponse": "oui",
+  "justification": "Dinde = turkey."
+ },
+ {
+  "id": "61040130",
+  "reponse": "oui",
+  "justification": "Délit = misdemeanor (américain, équivalent juridique approché)."
+ },
+ {
+  "id": "3a631a47",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Choix = choice ; « call » (décision) familier, non donné par un dictionnaire ; doute."
+ },
+ {
+  "id": "5200d3e3",
+  "reponse": "oui",
+  "justification": "Croisé = crusader."
+ },
+ {
+  "id": "6e8a3902",
+  "reponse": "oui",
+  "justification": "Collège = middle school, junior high."
+ },
+ {
+  "id": "6930c1cc",
+  "reponse": "oui",
+  "justification": "Transfert = transfer."
+ },
+ {
+  "id": "35f024c1",
+  "reponse": "oui",
+  "justification": "Découpe = cutting."
+ },
+ {
+  "id": "a0e9b1cb",
+  "reponse": "oui",
+  "justification": "Épisode = episode."
+ },
+ {
+  "id": "cc32f0fe",
+  "reponse": "oui",
+  "justification": "Chambre noire = darkroom."
+ },
+ {
+  "id": "997877d0",
+  "reponse": "oui",
+  "justification": "Crochet = hook (boxe aussi)."
+ },
+ {
+  "id": "37af5b20",
+  "reponse": "oui",
+  "justification": "Arcane = arcanum, mystère."
+ },
+ {
+  "id": "c1c88a2a",
+  "reponse": "oui",
+  "justification": "Culte = cult, worship ; « cult » rend culte au sens de secte ou admiration."
+ },
+ {
+  "id": "2ec1fe54",
+  "reponse": "oui",
+  "justification": "Député = congressman (États-Unis) ; doute, équivalence politique approchée."
+ },
+ {
+  "id": "6052d7f4",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Épiscopal est adjectif ; « episcopalian » traduit épiscopalien ; doute sur l'emploi nominal."
+ },
+ {
+  "id": "307dd528",
+  "reponse": "oui",
+  "justification": "Crasse = filth."
+ },
+ {
+  "id": "76c1e2f2",
+  "reponse": "oui",
+  "justification": "Épiphanie = epiphany."
+ },
+ {
+  "id": "5bd660d6",
+  "reponse": "oui",
+  "justification": "Déficience (mentale, etc.) = disability ; doute, « impairment » plus précis."
+ },
+ {
+  "id": "b83efd5b",
+  "reponse": "oui",
+  "justification": "Axe = axis."
+ },
+ {
+  "id": "9525ae02",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Plume (oiseau) = feather ; « plume » anglais = grande plume ornementale, faux ami ; doute."
+ },
+ {
+  "id": "8ba44997",
+  "reponse": "oui",
+  "justification": "Fête religieuse = Epiphany."
+ },
+ {
+  "id": "54eb478c",
+  "reponse": "indecidable",
+  "justification": "Mot français « doric » inconnu en français courant (dorique) ; je ne sais pas s'il désigne le dialecte écossais."
+ },
+ {
+  "id": "eac1a534",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Sursaut = start, jolt ; « spike » = pic, apparenté seulement."
+ },
+ {
+  "id": "046b77a5",
+  "reponse": "oui",
+  "justification": "Nouvelle lune = new moon."
+ },
+ {
+  "id": "b179be4c",
+  "reponse": "oui",
+  "justification": "Plantation = plantation."
+ },
+ {
+  "id": "95e4e6ff",
+  "reponse": "oui",
+  "justification": "Artifice = trickery, artifice."
+ },
+ {
+  "id": "6cbd3e48",
+  "reponse": "oui",
+  "justification": "« the blue devils » = accès de mélancolie, dépression légère (vieilli) ; doute."
+ },
+ {
+  "id": "cd13e844",
+  "reponse": "oui",
+  "justification": "Éclairement = illuminance."
+ },
+ {
+  "id": "83325c26",
+  "reponse": "oui",
+  "justification": "Couverture = blanket."
+ },
+ {
+  "id": "08f53d9b",
+  "reponse": "oui",
+  "justification": "Verre = glass."
+ },
+ {
+  "id": "c2835a8c",
+  "reponse": "oui",
+  "justification": "Koudou = kudu."
+ },
+ {
+  "id": "29fc4486",
+  "reponse": "oui",
+  "justification": "Antécédent = antecedent."
+ },
+ {
+  "id": "f9349337",
+  "reponse": "oui",
+  "justification": "Spire = turn, coil de spirale ; doute léger."
+ },
+ {
+  "id": "b9a95b0e",
+  "reponse": "oui",
+  "justification": "Abat-jour = lampshade, shade."
+ },
+ {
+  "id": "ed6cbe0f",
+  "reponse": "oui",
+  "justification": "Mimétisme = mimicry."
+ },
+ {
+  "id": "e3947c5a",
+  "reponse": "oui",
+  "justification": "Tasse = cup."
+ },
+ {
+  "id": "f4adfeb3",
+  "reponse": "oui",
+  "justification": "Manche (tennis) = set."
+ },
+ {
+  "id": "961b893d",
+  "reponse": "oui",
+  "justification": "Piège = trap."
+ },
+ {
+  "id": "ff7baa31",
+  "reponse": "oui",
+  "justification": "Enquête = inquiry."
+ },
+ {
+  "id": "36d574c3",
+  "reponse": "oui",
+  "justification": "Robert (argot) = sein ; « tit » = sein vulgaire ; doute, argot."
+ },
+ {
+  "id": "044b2c3a",
+  "reponse": "oui",
+  "justification": "Squash (sport) = squash."
+ },
+ {
+  "id": "fbdaaaea",
+  "reponse": "oui",
+  "justification": "Impression = impression."
+ },
+ {
+  "id": "cf170a32",
+  "reponse": "non",
+  "motif": "sans_rapport",
+  "justification": "Aucun équivalent connu entre « Mat » et « AB » ; doute, forme inconnue."
+ },
+ {
+  "id": "67d600a9",
+  "reponse": "oui",
+  "justification": "Étudiant = student."
+ },
+ {
+  "id": "710072ee",
+  "reponse": "non",
+  "motif": "autre",
+  "justification": "« locating » n'est pas un nom français ; terme anglais de mécanique (locating pin) ; doute."
+ },
+ {
+  "id": "bdb02247",
+  "reponse": "oui",
+  "justification": "Infection = infection."
+ },
+ {
+  "id": "42e73eac",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Office (fonction) = function, post, office ; « job » (emploi) apparenté seulement ; doute."
+ },
+ {
+  "id": "c0c741c3",
+  "reponse": "oui",
+  "justification": "Scandale (sens biblique) = stumbling block."
+ },
+ {
+  "id": "4aaed029",
+  "reponse": "oui",
+  "justification": "Girafe = giraffe."
+ },
+ {
+  "id": "b1003be3",
+  "reponse": "oui",
+  "justification": "Sigle identique dans les deux langues ; doute, sigle rare."
+ },
+ {
+  "id": "b96a1195",
+  "reponse": "oui",
+  "justification": "« l'abc du métier » = the basics."
+ }
+]

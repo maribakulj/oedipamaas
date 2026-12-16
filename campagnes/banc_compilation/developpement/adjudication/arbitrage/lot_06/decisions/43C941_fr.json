@@ -1,0 +1,68 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "43C941",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/5645ea4f.json",
+    "empreinte": "cc4cc56de091ddd12db544b7daf7871d056588e6fa5e7255107c51ff3ab9d5b4"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/5645ea4f/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/5645ea4f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« en groupe » : propriété lex:en_groupe de l'événement",
+      "valeur_Y": "« en groupe » : relation lex:en de l'événement vers un référent groupe",
+      "valeur_premiere": "« en groupe » : relation lex:en de l'événement vers un référent groupe",
+      "decision": "relation lex:en vers un référent groupe",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« danses en groupe » : une préposition et son complément"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« group dancing » : pas un seul mot"
+        }
+      ],
+      "motif": "Les deux écritures disent la même chose. Le 5.2 décompose un groupe de mots qu'aucune source ne donne pour un seul mot : la tête en type, les compléments en relation, au mot du libellé (lex:en) ; une préposition n'est pas une propriété.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "niveau : sorte individu",
+      "valeur_Y": "niveau : sorte concept",
+      "valeur_premiere": "niveau : sorte individu",
+      "decision": "niveau : sorte individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« de niveau social supérieur » : ni « ~ », ni parole, ni but"
+        }
+      ],
+      "motif": "Point de sorte. Rien ne marque le niveau social comme non figuré : un nom au singulier sans marque est individu (R-25).",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5645ea4f.json",
+  "regles_creees": []
+}

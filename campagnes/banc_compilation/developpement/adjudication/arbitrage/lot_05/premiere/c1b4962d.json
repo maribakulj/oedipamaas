@@ -1,0 +1,133 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c1b4962d",
+    "notation": "73C7476",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Matthew 10:34-36; Luke 12:51-53)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "des livres suivis de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73C747",
+      "mots": "sayings of Christ ~ himself or his purpose in coming on earth (part I)",
+      "description": "les paroles du Christ sur lui-même ou le but de sa venue"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le Christ apporte la division sur la terre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Christ",
+            "sorte": "individu",
+            "nom": "CHRIST"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "brings",
+            "predicat": "lex:bring"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "Christ brings",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "division",
+            "sorte": "individu",
+            "type": "lex:division"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "brings division",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "earth",
+            "sorte": "individu",
+            "type": "lex:earth"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "on",
+            "de": "e4",
+            "relation": "lex:on",
+            "vers": "e6"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['CHRIST']), evenement(v(e2), bring), role(v(e2), agent, v(e1)), type(v(e4), division), role(v(e2), patient, v(e4)), type(v(e6), earth), relation(v(e4), on, v(e6))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la teneur d'une parole du Christ, non figurée (le Christ dit qu'il apporte la division)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "ni verbe de parole, ni guillemets : le libellé dit l'action"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Christ declaring himself to be the true judge (John 8:14-18) » : quand une parole est visée, un verbe de parole la dit ; les autres sœurs citent la parole entre guillemets",
+          "notation": "73C7477"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le parent range la notation parmi les paroles du Christ ; cette condition n'est pas redite et va dans contexte_ancetres. Φ dit ce que dit le libellé : l'action. Pas de D2 (une figure). « on earth » : relation du patient déplacé vers le lieu (R-3, adaptée : ce n'est pas le Christ qui est sur la terre). La terre est dans le parent."
+}

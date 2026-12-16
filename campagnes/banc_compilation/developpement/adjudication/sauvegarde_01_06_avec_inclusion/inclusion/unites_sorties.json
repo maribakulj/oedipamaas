@@ -1,0 +1,3158 @@
+[
+ {
+  "lot": "01",
+  "unite": "e26fa5fe",
+  "notation": "11Q7441",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "conforme",
+   "Y": "conforme"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "ou([type(v(x1), office_nocturne), type(v(x1), vigile), type(v(x1), matines)])",
+    "q_ref_Y": "ou([type(v(x1), office_nocturne), type(v(x1), vigile), type(v(x1), matines)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "ou(type(?x1):lex:office_nocturne, type(?x1):lex:vigile, type(?x1):lex:matines)",
+    "traduction_Y": "ou(type(?x1):lex:office_nocturne, type(?x1):lex:vigile, type(?x1):lex:matines)",
+    "traduction_X_json": {
+     "ou": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:office_nocturne"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:vigile"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:matines"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "ou": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:office_nocturne"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:vigile"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:matines"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "ec6fee78",
+  "notation": "25G21(FIG)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), fruit), type(v(x1), figue)])",
+    "q_ref_Y": "et([type(v(x1), fruit), type(v(x1), figue)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:fruit, type(?x1):lex:figue)",
+    "traduction_Y": "et(type(?x1):lex:fruit, type(?x1):lex:figue)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:figue"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:figue"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "505149f1",
+  "notation": "25G3(AVOCADO)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), arbre), type(v(x1), avocatier)])",
+    "q_ref_Y": "et([type(v(x1), arbre), type(v(x1), avocatier)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:arbre, type(?x1):lex:avocatier)",
+    "traduction_Y": "et(type(?x1):lex:arbre, type(?x1):lex:avocatier)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:arbre"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:avocatier"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:arbre"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:avocatier"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "e16abbfb",
+  "notation": "25G41(ORCHID)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), fleur), type(v(x1), 'orchidée')])",
+    "q_ref_Y": "et([type(v(x1), fleur), type(v(x1), 'orchidée')])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:fleur, type(?x1):lex:orchidée)",
+    "traduction_Y": "et(type(?x1):lex:fleur, type(?x1):lex:orchidée)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fleur"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:orchidée"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fleur"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:orchidée"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "53acb21d",
+  "notation": "45B621",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), soldier), type(v(x2), company), propriete(v(x2), gay), relation(v(x1), in, v(x2))])",
+    "q_ref_Y": "et([type(v(x1), soldier), type(v(x2), company), propriete(v(x2), gay), relation(v(x1), in, v(x2))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:soldier, type(?x2):lex:company, propriete(?x2):lex:gay, relation(?x1,?x2):lex:in)",
+    "traduction_Y": "et(type(?x1):lex:soldier, type(?x2):lex:company, propriete(?x2):lex:gay, relation(?x1,?x2):lex:in)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:soldier"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x2"
+       ],
+       "type": "lex:company"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x2"
+       ],
+       "type": "lex:gay"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x1",
+        "?x2"
+       ],
+       "type": "lex:in"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:soldier"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x2"
+       ],
+       "type": "lex:company"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x2"
+       ],
+       "type": "lex:gay"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x1",
+        "?x2"
+       ],
+       "type": "lex:in"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite",
+     "x2": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite",
+     "x2": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "1412059f",
+  "notation": "57AA61",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "conforme",
+   "Y": "conforme"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "ou([type(v(x1), dishonesty), type(v(x1), falsety)])",
+    "q_ref_Y": "ou([type(v(x1), dishonesty), type(v(x1), falsety)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "ou(type(?x1):lex:dishonesty, type(?x1):lex:falsety)",
+    "traduction_Y": "ou(type(?x1):lex:dishonesty, type(?x1):lex:falsety)",
+    "traduction_X_json": {
+     "ou": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:dishonesty"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:falsety"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "ou": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:dishonesty"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:falsety"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "01",
+  "unite": "bace1f9b",
+  "notation": "92N4",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "nom(v(x1), ['KER', 'KERES'])",
+    "q_ref_Y": "nom(v(x1), ['KER', 'KERES'])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "ou(nom(?x1)=KER, nom(?x1)=KERES)",
+    "traduction_Y": "ou(nom(?x1)=KER, nom(?x1)=KERES)",
+    "traduction_X_json": {
+     "ou": [
+      {
+       "pred": "nom",
+       "args": [
+        "?x1"
+       ],
+       "valeur": "KER"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?x1"
+       ],
+       "valeur": "KERES"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "ou": [
+      {
+       "pred": "nom",
+       "args": [
+        "?x1"
+       ],
+       "valeur": "KER"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?x1"
+       ],
+       "valeur": "KERES"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "409fb7e2",
+  "notation": "11H(BONIFACE)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([nom(v(e1), ['BONIFACE']), type(v(e1), martyr), et([type(v(e1), apostle_of_germany), type(v(e1), archbishop)]), nom(v(e4), ['MAINZ']), relation(v(e1), of, v(e4))])",
+    "q_ref_Y": "et([nom(v(x), ['BONIFACE']), type(v(x), martyr), et([type(v(x), apostle_of_germany), type(v(x), archbishop)]), nom(v(y), ['MAINZ']), relation(v(x), of, v(y))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(nom(?e1)=BONIFACE, type(?e1):lex:martyr, et(type(?e1):lex:apostle_of_germany, type(?e1):lex:archbishop), nom(?e4)=MAINZ, relation(?e1,?e4):lex:of)",
+    "traduction_Y": "et(nom(?x)=BONIFACE, type(?x):lex:martyr, et(type(?x):lex:apostle_of_germany, type(?x):lex:archbishop), nom(?y)=MAINZ, relation(?x,?y):lex:of)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?e1"
+       ],
+       "valeur": "BONIFACE"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:martyr"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:apostle_of_germany"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:archbishop"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?e4"
+       ],
+       "valeur": "MAINZ"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e4"
+       ],
+       "type": "lex:of"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?x"
+       ],
+       "valeur": "BONIFACE"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:martyr"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:apostle_of_germany"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:archbishop"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?y"
+       ],
+       "valeur": "MAINZ"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x",
+        "?y"
+       ],
+       "type": "lex:of"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e4": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite",
+     "y": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": false,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [
+      "type:oc:apostle_of_germany"
+     ],
+     "q_ref_sans_phi": [
+      "type:apostle_of_germany"
+     ]
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "995a74ff",
+  "notation": "11H(LAMBERT)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([nom(v(e1), ['LAMBERT']), type(v(e1), martyr), et([type(v(e1), 'évêque'), type(v(e1), patron)]), nom(v(e4), ['MAASTRICHT']), relation(v(e1), de, v(e4)), nom(v(e6), ['LIEGE']), relation(v(e1), de, v(e6))])",
+    "q_ref_Y": "et([nom(v(x), ['LAMBERT']), et([type(v(x), martyr), type(v(x), 'évêque'), type(v(x), patron)]), nom(v(y), ['MAASTRICHT']), relation(v(x), de, v(y)), nom(v(z), ['LIEGE']), relation(v(x), de, v(z))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(nom(?e1)=LAMBERT, type(?e1):lex:martyr, et(type(?e1):lex:évêque, type(?e1):lex:patron), nom(?e4)=MAASTRICHT, relation(?e1,?e4):lex:de, nom(?e6)=LIEGE, relation(?e1,?e6):lex:de)",
+    "traduction_Y": "et(nom(?x)=LAMBERT, et(type(?x):lex:martyr, type(?x):lex:évêque, type(?x):lex:patron), nom(?y)=MAASTRICHT, relation(?x,?y):lex:de, nom(?z)=LIEGE, relation(?x,?z):lex:de)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?e1"
+       ],
+       "valeur": "LAMBERT"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:martyr"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:évêque"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:patron"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?e4"
+       ],
+       "valeur": "MAASTRICHT"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e4"
+       ],
+       "type": "lex:de"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?e6"
+       ],
+       "valeur": "LIEGE"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e6"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "nom",
+       "args": [
+        "?x"
+       ],
+       "valeur": "LAMBERT"
+      },
+      {
+       "et": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:martyr"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:évêque"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:patron"
+        }
+       ]
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?y"
+       ],
+       "valeur": "MAASTRICHT"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x",
+        "?y"
+       ],
+       "type": "lex:de"
+      },
+      {
+       "pred": "nom",
+       "args": [
+        "?z"
+       ],
+       "valeur": "LIEGE"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?x",
+        "?z"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e4": "entite",
+     "e6": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite",
+     "y": "entite",
+     "z": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": false,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "53ea3afc",
+  "notation": "25F711(BUTTERFLY)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x), insect), type(v(x), butterfly)])",
+    "q_ref_Y": "et([type(v(e1), insect), type(v(e1), butterfly)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x):lex:insect, type(?x):lex:butterfly)",
+    "traduction_Y": "et(type(?e1):lex:insect, type(?e1):lex:butterfly)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:insect"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:butterfly"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:insect"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:butterfly"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "dcb49e8b",
+  "notation": "25F72(SQUID)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), mollusc), type(v(e1), squid)])",
+    "q_ref_Y": "et([type(v(x), mollusc), type(v(x), squid)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:mollusc, type(?e1):lex:squid)",
+    "traduction_Y": "et(type(?x):lex:mollusc, type(?x):lex:squid)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:mollusc"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:squid"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:mollusc"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:squid"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "e0f25228",
+  "notation": "25G21(GOURD)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), fruit), type(v(e1), gourd)])",
+    "q_ref_Y": "et([type(v(x), fruit), type(v(x), gourd)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:fruit, type(?e1):lex:gourd)",
+    "traduction_Y": "et(type(?x):lex:fruit, type(?x):lex:gourd)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:gourd"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:gourd"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "ccf00a04",
+  "notation": "25G21(ORANGE)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), fruit), type(v(e1), orange)])",
+    "q_ref_Y": "et([type(v(x), fruit), type(v(x), orange)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:fruit, type(?e1):lex:orange)",
+    "traduction_Y": "et(type(?x):lex:fruit, type(?x):lex:orange)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:orange"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:fruit"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:orange"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "313f7f4e",
+  "notation": "25G31(BUCKTHORN)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x), shrub), type(v(x), buckthorn)])",
+    "q_ref_Y": "et([type(v(e1), shrub), type(v(e1), buckthorn)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x):lex:shrub, type(?x):lex:buckthorn)",
+    "traduction_Y": "et(type(?e1):lex:shrub, type(?e1):lex:buckthorn)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:shrub"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:buckthorn"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:shrub"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:buckthorn"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "ba9216d2",
+  "notation": "31A22232",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), breast), evenement(v(e2), give), role(v(e2), agent, v(e1)), type(v(e4), milk), role(v(e2), patient, v(e4))])",
+    "q_ref_Y": "et([type(v(x), breast), type(v(y), milk), evenement(v(z), give), role(v(z), agent, v(x)), role(v(z), patient, v(y))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:breast, type(?e2):evt:lex:give, role(?e2,?e1)=agent, type(?e4):lex:milk, role(?e2,?e4)=patient)",
+    "traduction_Y": "et(type(?x):lex:breast, type(?y):lex:milk, type(?z):evt:lex:give, role(?z,?x)=agent, role(?z,?y)=patient)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:breast"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e2"
+       ],
+       "type": "evt:lex:give"
+      },
+      {
+       "pred": "role",
+       "args": [
+        "?e2",
+        "?e1"
+       ],
+       "valeur": "agent"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e4"
+       ],
+       "type": "lex:milk"
+      },
+      {
+       "pred": "role",
+       "args": [
+        "?e2",
+        "?e4"
+       ],
+       "valeur": "patient"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:breast"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?y"
+       ],
+       "type": "lex:milk"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?z"
+       ],
+       "type": "evt:lex:give"
+      },
+      {
+       "pred": "role",
+       "args": [
+        "?z",
+        "?x"
+       ],
+       "valeur": "agent"
+      },
+      {
+       "pred": "role",
+       "args": [
+        "?z",
+        "?y"
+       ],
+       "valeur": "patient"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e2": "processus",
+     "e4": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite",
+     "y": "entite",
+     "z": "processus"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "02",
+  "unite": "563b719d",
+  "notation": "47I15(SCYTHE)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), 'matériel'), propriete(v(e1), agricole), type(v(e1), faux)])",
+    "q_ref_Y": "et([type(v(x), 'matériel'), propriete(v(x), agricole), type(v(x), faux)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:matériel, propriete(?e1):lex:agricole, type(?e1):lex:faux)",
+    "traduction_Y": "et(type(?x):lex:matériel, propriete(?x):lex:agricole, type(?x):lex:faux)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:matériel"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:agricole"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:faux"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:matériel"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:agricole"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:faux"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "03",
+  "unite": "9349db25",
+  "notation": "32A11",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "type(v(e1), 'tempérament_colérique')",
+    "q_ref_Y": "type(v(e1), 'tempérament_colérique')",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "type(?e1):lex:tempérament_colérique",
+    "traduction_Y": "type(?e1):lex:tempérament_colérique",
+    "traduction_X_json": {
+     "pred": "type",
+     "args": [
+      "?e1"
+     ],
+     "type": "lex:tempérament_colérique"
+    },
+    "traduction_Y_json": {
+     "pred": "type",
+     "args": [
+      "?e1"
+     ],
+     "type": "lex:tempérament_colérique"
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "03",
+  "unite": "079594c9",
+  "notation": "48CC73512",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "conforme",
+   "Y": "conforme"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([ou([type(v(e1), clarinet), type(v(e1), bassoon), type(v(e1), oboe), type(v(e1), shawm)]), type(v(e2), door), relation(v(e1), out_of, v(e2))])",
+    "q_ref_Y": "et([ou([type(v(e1), clarinet), type(v(e1), bassoon), type(v(e1), oboe), type(v(e1), shawm)]), type(v(e2), door), relation(v(e1), out_of, v(e2))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(ou(type(?e1):lex:clarinet, type(?e1):lex:bassoon, type(?e1):lex:oboe, type(?e1):lex:shawm), type(?e2):lex:door, relation(?e1,?e2):lex:out_of)",
+    "traduction_Y": "et(ou(type(?e1):lex:clarinet, type(?e1):lex:bassoon, type(?e1):lex:oboe, type(?e1):lex:shawm), type(?e2):lex:door, relation(?e1,?e2):lex:out_of)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:clarinet"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:bassoon"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:oboe"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:shawm"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e2"
+       ],
+       "type": "lex:door"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e2"
+       ],
+       "type": "lex:out_of"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:clarinet"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:bassoon"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:oboe"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?e1"
+         ],
+         "type": "lex:shawm"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e2"
+       ],
+       "type": "lex:door"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e2"
+       ],
+       "type": "lex:out_of"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e2": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite",
+     "e2": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "03",
+  "unite": "e57f54ad",
+  "notation": "73D431",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), station), propriete(v(e1), franciscain), type(v(e3), chemin_de_la_croix), relation(v(e1), de, v(e3))])",
+    "q_ref_Y": "et([type(v(e1), station), propriete(v(e1), franciscain), type(v(e3), chemin_de_la_croix), relation(v(e1), de, v(e3))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:station, propriete(?e1):lex:franciscain, type(?e3):lex:chemin_de_la_croix, relation(?e1,?e3):lex:de)",
+    "traduction_Y": "et(type(?e1):lex:station, propriete(?e1):lex:franciscain, type(?e3):lex:chemin_de_la_croix, relation(?e1,?e3):lex:de)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:station"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:franciscain"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e3"
+       ],
+       "type": "lex:chemin_de_la_croix"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e3"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:station"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:franciscain"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e3"
+       ],
+       "type": "lex:chemin_de_la_croix"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e3"
+       ],
+       "type": "lex:de"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e3": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite",
+     "e3": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "04",
+  "unite": "d7155901",
+  "notation": "31A26252",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), figure), propriete(v(e1), debout), type(v(e3), jambe), relation(v(e1), sur, v(e3)), type(v(e5), jambe), distincts(v(e3), v(e5)), propriete(v(e5), tenu), propriete(v(e5), 'courbé'), type(v(e9), 'arrière'), relation(v(e5), 'à', v(e9))])",
+    "q_ref_Y": "et([type(v(e1), figure), propriete(v(e1), debout), type(v(e3), jambe), relation(v(e1), sur, v(e3)), type(v(e5), jambe), distincts(v(e3), v(e5)), propriete(v(e5), tenu), propriete(v(e5), 'courbé'), type(v(e9), 'arrière'), relation(v(e5), 'à', v(e9))])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:figure, propriete(?e1):lex:debout, type(?e3):lex:jambe, relation(?e1,?e3):lex:sur, type(?e5):lex:jambe, distinct(?e3,?e5), propriete(?e5):lex:tenu, propriete(?e5):lex:courbé, type(?e9):lex:arrière, relation(?e5,?e9):lex:à)",
+    "traduction_Y": "et(type(?e1):lex:figure, propriete(?e1):lex:debout, type(?e3):lex:jambe, relation(?e1,?e3):lex:sur, type(?e5):lex:jambe, distinct(?e3,?e5), propriete(?e5):lex:tenu, propriete(?e5):lex:courbé, type(?e9):lex:arrière, relation(?e5,?e9):lex:à)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:figure"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:debout"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e3"
+       ],
+       "type": "lex:jambe"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e3"
+       ],
+       "type": "lex:sur"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:jambe"
+      },
+      {
+       "pred": "distinct",
+       "args": [
+        "?e3",
+        "?e5"
+       ]
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:tenu"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:courbé"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e9"
+       ],
+       "type": "lex:arrière"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e5",
+        "?e9"
+       ],
+       "type": "lex:à"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:figure"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:debout"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e3"
+       ],
+       "type": "lex:jambe"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e1",
+        "?e3"
+       ],
+       "type": "lex:sur"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:jambe"
+      },
+      {
+       "pred": "distinct",
+       "args": [
+        "?e3",
+        "?e5"
+       ]
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:tenu"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e5"
+       ],
+       "type": "lex:courbé"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e9"
+       ],
+       "type": "lex:arrière"
+      },
+      {
+       "pred": "relation",
+       "args": [
+        "?e5",
+        "?e9"
+       ],
+       "type": "lex:à"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite",
+     "e3": "entite",
+     "e5": "entite",
+     "e9": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite",
+     "e3": "entite",
+     "e5": "entite",
+     "e9": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "04",
+  "unite": "7557f13d",
+  "notation": "41C27(SKIMMER)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), ustensile_de_cuisine), type(v(e1), 'écumoire')])",
+    "q_ref_Y": "et([type(v(e1), ustensile_de_cuisine), type(v(e1), 'écumoire')])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:ustensile_de_cuisine, type(?e1):lex:écumoire)",
+    "traduction_Y": "et(type(?e1):lex:ustensile_de_cuisine, type(?e1):lex:écumoire)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:ustensile_de_cuisine"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:écumoire"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:ustensile_de_cuisine"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:écumoire"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "04",
+  "unite": "83751167",
+  "notation": "47I15(HOE)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(e1), implement), propriete(v(e1), agricultural), type(v(e1), hoe)])",
+    "q_ref_Y": "et([type(v(e1), implement), propriete(v(e1), agricultural), type(v(e1), hoe)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?e1):lex:implement, propriete(?e1):lex:agricultural, type(?e1):lex:hoe)",
+    "traduction_Y": "et(type(?e1):lex:implement, propriete(?e1):lex:agricultural, type(?e1):lex:hoe)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:implement"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:agricultural"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:hoe"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:implement"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:agricultural"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?e1"
+       ],
+       "type": "lex:hoe"
+      }
+     ]
+    },
+    "sortes_X": {
+     "e1": "entite"
+    },
+    "sortes_Y": {
+     "e1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "06",
+  "unite": "fe657b4e",
+  "notation": "25F37(TROCHILUS)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "conforme",
+   "Y": "conforme"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([ou([type(v(x), 'échassier'), type(v(x), oiseau_riverain)]), type(v(x), trochile)])",
+    "q_ref_Y": "et([ou([type(v(x1), 'échassier'), type(v(x1), oiseau_riverain)]), type(v(x1), trochile)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(ou(type(?x):lex:échassier, type(?x):lex:oiseau_riverain), type(?x):lex:trochile)",
+    "traduction_Y": "et(ou(type(?x1):lex:échassier, type(?x1):lex:oiseau_riverain), type(?x1):lex:trochile)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:échassier"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:oiseau_riverain"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:trochile"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:échassier"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:oiseau_riverain"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:trochile"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "06",
+  "unite": "6da1b61d",
+  "notation": "25F38(BUSTARD)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "conforme",
+   "Y": "conforme"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([ou([type(v(x1), oiseau_coureur), type(v(x1), 'gallinacé')]), type(v(x1), outarde)])",
+    "q_ref_Y": "et([ou([type(v(x), oiseau_coureur), type(v(x), 'gallinacé')]), type(v(x), outarde)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(ou(type(?x1):lex:oiseau_coureur, type(?x1):lex:gallinacé), type(?x1):lex:outarde)",
+    "traduction_Y": "et(ou(type(?x):lex:oiseau_coureur, type(?x):lex:gallinacé), type(?x):lex:outarde)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:oiseau_coureur"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:gallinacé"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:outarde"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:oiseau_coureur"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:gallinacé"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:outarde"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "06",
+  "unite": "4e1db6a1",
+  "notation": "25FF24(BISON)",
+  "langue": "en",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x), animal), propriete(v(x), hoofed), type(v(x), bison), propriete(v(x), fabulous)])",
+    "q_ref_Y": "et([type(v(x1), animal), propriete(v(x1), hoofed), type(v(x1), bison), propriete(v(x1), fabulous)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x):lex:animal, propriete(?x):lex:hoofed, type(?x):lex:bison, propriete(?x):lex:fabulous)",
+    "traduction_Y": "et(type(?x1):lex:animal, propriete(?x1):lex:hoofed, type(?x1):lex:bison, propriete(?x1):lex:fabulous)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:animal"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:hoofed"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:bison"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:fabulous"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:animal"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:hoofed"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:bison"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fabulous"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x": "entite"
+    },
+    "sortes_Y": {
+     "x1": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "06",
+  "unite": "3e88a7b6",
+  "notation": "25FF26(WOMBAT)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), rongeur), ou([type(v(x1), wombat), type(v(x1), phascolome)]), type(v(x1), animal), propriete(v(x1), fabuleux)])",
+    "q_ref_Y": "et([type(v(x), rongeur), ou([type(v(x), wombat), type(v(x), phascolome)]), type(v(x), animal), propriete(v(x), fabuleux)])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:rongeur, ou(type(?x1):lex:wombat, type(?x1):lex:phascolome), type(?x1):lex:animal, propriete(?x1):lex:fabuleux)",
+    "traduction_Y": "et(type(?x):lex:rongeur, ou(type(?x):lex:wombat, type(?x):lex:phascolome), type(?x):lex:animal, propriete(?x):lex:fabuleux)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:rongeur"
+      },
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:wombat"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x1"
+         ],
+         "type": "lex:phascolome"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:animal"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:fabuleux"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:rongeur"
+      },
+      {
+       "ou": [
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:wombat"
+        },
+        {
+         "pred": "type",
+         "args": [
+          "?x"
+         ],
+         "type": "lex:phascolome"
+        }
+       ]
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:animal"
+      },
+      {
+       "pred": "propriete",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:fabuleux"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ },
+ {
+  "lot": "06",
+  "unite": "dd279819",
+  "notation": "25G31(JUNIPER)",
+  "langue": "fr",
+  "motifs_avant_inclusion": [
+   "lectures"
+  ],
+  "motifs_apres": [],
+  "conformite": {
+   "X": "sans_objet",
+   "Y": "sans_objet"
+  },
+  "ecart_cle_E3": false,
+  "lectures_phi_identique": [],
+  "lectures_equivalentes_par_inclusion": [
+   {
+    "X": "l1",
+    "Y": "l1"
+   }
+  ],
+  "paires_evaluees": [
+   {
+    "q_ref_X": "et([type(v(x1), arbuste), type(v(x1), 'genévrier')])",
+    "q_ref_Y": "et([type(v(x), arbuste), type(v(x), 'genévrier')])",
+    "classe_X": "representable_equivalente",
+    "classe_Y": "representable_equivalente",
+    "traduction_X": "et(type(?x1):lex:arbuste, type(?x1):lex:genévrier)",
+    "traduction_Y": "et(type(?x):lex:arbuste, type(?x):lex:genévrier)",
+    "traduction_X_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:arbuste"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x1"
+       ],
+       "type": "lex:genévrier"
+      }
+     ]
+    },
+    "traduction_Y_json": {
+     "et": [
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:arbuste"
+      },
+      {
+       "pred": "type",
+       "args": [
+        "?x"
+       ],
+       "type": "lex:genévrier"
+      }
+     ]
+    },
+    "sortes_X": {
+     "x1": "entite"
+    },
+    "sortes_Y": {
+     "x": "entite"
+    },
+    "inclusion_X_dans_Y": "oui",
+    "raison_X_dans_Y": "",
+    "inclusion_Y_dans_X": "oui",
+    "raison_Y_dans_X": "",
+    "statut": "equivalente_par_inclusion",
+    "code": "inclusion_mutuelle",
+    "raison": "inclusion mutuelle démontrée",
+    "sens": null,
+    "phi_identique_hors_sorte": true,
+    "ecart_vocabulaire_X": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "ecart_vocabulaire_Y": {
+     "phi_sans_q_ref": [],
+     "q_ref_sans_phi": []
+    },
+    "lecture_X": "l1",
+    "lecture_Y": "l1",
+    "appariee": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "abe589af",
+  "notation": "71F21882",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71F2188",
+   "mots": "the tower of Thebez; death of Abimelech",
+   "description": "la tour de Tébèç et la mort d'Abimélek, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek frappé à la tête par une meule, que lance une femme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABIMELECH",
+      "marque": "non_distinctif",
+      "mots": "Abimelech"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:strike",
+      "marque": "difference",
+      "mots": "struck"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Abimelech is struck"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:head",
+      "marque": "difference",
+      "mots": "head"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:on",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "on"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:millstone",
+      "marque": "difference",
+      "mots": "millstone"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "by a millstone"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:throw",
+      "marque": "difference",
+      "mots": "thrown"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "millstone thrown"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:woman",
+      "marque": "difference",
+      "mots": "woman"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e10",
+      "marque": "difference",
+      "mots": "thrown by a woman"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "marque": "difference"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ABIMELECH']), evenement(v(e), strike), role(v(e), patient, v(a)), type(v(h), head), relation(v(e), on, v(h)), type(v(m), millstone), role(v(e), agent, v(m)), evenement(v(t), throw), role(v(t), patient, v(m)), type(v(w), woman), role(v(t), agent, v(w)), distincts(v(a), v(w))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de construction : aucun verbe n'a deux figures pour participants (« struck » : Abimélek et la meule ; « thrown » : la meule et la femme). Passif : le complément d'agent est l'agent (5.6). « on the head » : relation de l'événement vers la tête (R-42), la tête n'étant ni un lieu de déplacement ni rattachée à Abimélek par le libellé (5.8). distincts entre Abimélek et la femme, deux figures (5.8, R-17). Doute : un D2 sur la chaîne entière, la femme frappant Abimélek par la meule."
+}

@@ -1,0 +1,58 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48C8548",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/4eb46a7e.json",
+  "empreinte": "ab015f6e95c31a818f6bf0894e42055ec98e4115a1388aa6d5cda1e0be0dc6be"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/4eb46a7e/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/4eb46a7e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« autres genres de la littérature théâtrale »",
+   "valeur_Y": "« autres genres »",
+   "valeur_premiere": "« autres genres de la littérature théâtrale »",
+   "decision": "le groupe nominal entier",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« autres genres de la littérature théâtrale » : un seul groupe nominal, de tête « genres » et de complément « de la littérature théâtrale »"
+    }
+   ],
+   "motif": "2.2 : l'étendue d'un D11 est la marque et le groupe nominal qu'elle modifie ; ce groupe comprend le complément du nom. Erreur sur l'étendue seule (GUIDE_ADJUDICATION 4.2 bis), sans effet sur la fonction.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "mots : residu « autres », littérature « littérature », relation « de la littérature théâtrale »",
+   "valeur_Y": "mots : residu « autres genres », littérature « littérature théâtrale », relation « de la »",
+   "valeur_premiere": "littérature de sorte individu (R-25) ; mots proches de X",
+   "decision": "même Φ : désaccord de forme, écriture de X",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ont les mêmes éléments, les mêmes types et le même résidu ; seuls les mots diffèrent. Le residu prend la marque « autres » (5.13), le référent son nom. La sorte concept de « littérature », commune aux deux fiches, n'est pas rouverte (O-10, R-25).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait à « littérature » la sorte individu (R-25 : aucune marque de non-figuré) ; X et Y s'accordent sur concept : accord antérieur à R-25, non rouvert (O-10)."
+ },
+ "fiche_adjugee": "adjugees/4eb46a7e.json",
+ "regles_creees": []
+}

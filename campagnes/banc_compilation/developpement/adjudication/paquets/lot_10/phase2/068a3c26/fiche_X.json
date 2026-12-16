@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "068a3c26",
+  "notation": "11Q7112",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "d'église (ou de chapelle)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (ou de chapelle) » : « ou » entre deux compléments de même niveau"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« church (or chapel) » : la même alternative"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q711",
+   "mots": "construction d'une église",
+   "description": "le cadre de la construction d'une église"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un protecteur qui remet un modèle d'église ou de chapelle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:protecteur",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "protecteur"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:remettre",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "remettant"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "protecteur remettant"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:modèle",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "modèle"
+     },
+     {
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "un modèle"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:église",
+        "lex:chapelle"
+       ]
+      },
+      "id": "e6",
+      "marque": "non_distinctif",
+      "mots": "église (ou de chapelle)"
+     },
+     {
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "d'église"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(p),protecteur), evenement(v(e),remettre), role(v(e),agent,v(p)), type(v(m),'modèle'), role(v(e),patient,v(m)), ou([type(v(c),'église'), type(v(c),chapelle)]), relation(v(m),de,v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Seul D1 : « ou ». « remettant » n'est pas un mot de D3 (tenant, portant…) et le modèle est un objet : pas de D2 ; l'événement s'écrit dans Φ. « d'église » : une chose, relation lex:de, pas de D4. L'alternative église/chapelle porte sur le même rôle : union de types (3.2). Le type église (union) est impliqué par le parent « construction d'une église »."
+}

@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b5c4c3f2",
+  "notation": "92C5911",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92C591",
+   "mots": "vierge(s) vouée(s) à la chasteté",
+   "description": "la glose du parent sur les Vestales"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une Vestale enterrée vivante, à cause de relations charnelles",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:vestale",
+      "marque": "non_distinctif",
+      "mots": "Vestale"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:enterrer_vivant",
+      "marque": "difference",
+      "mots": "enterrée vivante"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "enterrée"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:relation",
+      "marque": "difference",
+      "mots": "relations"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:charnel",
+      "marque": "difference",
+      "mots": "charnelles"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:pour",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "pour"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(v), vestale), evenement(v(e), enterrer_vivant), role(v(e), patient, v(v)), type(v(r), relation), propriete(v(r), charnel), relation(v(e), pour, v(r))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « enterrée » n'a qu'une figure (qui l'enterre n'est pas dit). « enterrer vivant » en un type : les mots-clés le donnent entier (5.2). La cause (« pour relations charnelles ») n'est pas figurée : un référent concept, relié par lex:pour ; ce choix de sorte n'est pas réglé par le guide. La Vestale est dans le parent."
+}

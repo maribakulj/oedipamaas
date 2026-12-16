@@ -1,0 +1,206 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "98ef44df",
+  "notation": "11H(ZENO)32",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - baptism, consecration, taking vows of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ZENO)32 : nom entre parenthèses + suffixe 32 ; le libellé nomme « Zeno »"
+    },
+    {
+     "source": "parent",
+     "citation": "« the bishop of Verona, Zeno; … - personal devotion of male saint » : même gabarit",
+     "notation": "11H(ZENO)3"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "baptism, consecration, taking vows",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« consecration » : un seul terme, tel quel ; « baptizing » et « vowing » sont des dérivés qui ne comptent pas (3.2, source 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« baptême, consécration, prononciation des voeux » : trois termes aussi (ne contredit pas)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ZENO)3",
+   "mots": "personal devotion",
+   "description": "la rubrique de la dévotion personnelle du saint ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Zénon, saint, évêque de Vérone : son baptême, sa consécration (subis) ou sa prononciation de voeux (accomplie)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ZENO",
+      "mots": "Zeno"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "VERONA",
+      "mots": "Verona"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:baptism",
+      "mots": "baptism"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "baptism"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:consecration",
+      "mots": "consecration"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "consecration"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:take_vow",
+      "mots": "taking vows"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e11",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "taking vows"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e7",
+        "e8"
+       ],
+       [
+        "e9",
+        "e10"
+       ],
+       [
+        "e11",
+        "e12"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ZENO']), type(v(e1), bishop), nom(v(e3), ['VERONA']), relation(v(e1), of, v(e3)), type(v(e1), saint), propriete(v(e1), male), ou([et([evenement(v(e7), baptism), role(v(e7), patient, v(e1))]), et([evenement(v(e9), consecration), role(v(e9), patient, v(e1))]), et([evenement(v(e11), take_vow), role(v(e11), agent, v(e1))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Synonymes par la règle mécanique du 3.2 (mot-clé « consecration »), alors que baptême, consécration et prise de voeux sont trois événements ; Φ doit alors séparer les rôles (le saint subit les deux premiers, accomplit le troisième) : disjonction de trois groupes."
+}

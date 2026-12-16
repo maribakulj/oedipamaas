@@ -1,0 +1,81 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(VESPASIAN)7",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/9610e15d.json",
+  "empreinte": "62ecf418b20db5b5334eda0bf993de8534d55f6cdf60cb794498c62f579cf5f4"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/9610e15d/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/9610e15d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme : sujets Vespasien et les événements posthumes ; aspect le générique et l'antiquité",
+   "valeur_Y": "theme : sujets les événements posthumes ; aspect Vespasien, le générique et l'antiquité",
+   "valeur_premiere": "theme : sujet Vespasien (générique en type conjoint) ; aspect les événements posthumes",
+   "decision": "un seul theme, de sujet Vespasien, conjoint avec son générique ; d'aspect les événements posthumes",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« (histoire de) l'empereur Vespasien » : la figure de la notation",
+     "notation": "98B(VESPASIAN)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - souffrance, mésaventures d'un personnage de l'antiquité classique » : le générique reprend Vespasien",
+     "notation": "98B(VESPASIAN)6"
+    }
+   ],
+   "motif": "R-28 : « R ~ G », où G est le générique qui reprend X, suit le 4.9 : un seul theme, de sujet X avec G en type, et d'aspect R. X garde le générique dans l'aspect et la rubrique dans les sujets ; Y met Vespasien dans l'aspect, où il ne serait pas exigé figuré.",
+   "regles": [
+    "R-28"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« événements posthumes » : élément evenement",
+   "valeur_Y": "« événements posthumes » : référent de sorte concept",
+   "valeur_premiere": "référent de sorte concept",
+   "decision": "point de sorte : un référent concept, aspect du theme",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« événements posthumes ~ personnage de l'antiquité classique » : la rubrique précède le « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique » : même gabarit de rubrique",
+     "notation": "98B(VESPASIAN)8"
+    }
+   ],
+   "motif": "Point de sorte (O-8). Par R-28, « événements posthumes » est l'aspect du theme ; le 5.13 donne la sorte concept à l'aspect d'un thème. Écrit comme un événement, il serait une scène figurée que le gabarit ne dit pas.",
+   "regles": [
+    "R-28"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première marquait le générique « personnage » non_distinctif (impliqué par « empereur » du parent) ; X et Y s'accordent sur difference : accord non rouvert (O-9)."
+ },
+ "fiche_adjugee": "adjugees/9610e15d.json",
+ "regles_creees": []
+}

@@ -1,0 +1,60 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12A913",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/2da2e0e8.json",
+    "empreinte": "fc5d666ba3a016e1201c17790121d876f719e91860542f51e7f69e7e68b8fb81"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/2da2e0e8/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/2da2e0e8/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujets du theme : l'événement et les reliques",
+      "valeur_Y": "sujets du theme : les reliques",
+      "valeur_premiere": "sujets : l'événement et les reliques",
+      "decision": "même lecture ; les sujets s'écrivent par les référents de X",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "L'événement est conjoint dans les deux écritures : même lecture. 4.3 : les sujets sont les référents de X ; l'écriture de Y suit la lettre.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « insinuations » de sorte entite",
+      "valeur_Y": "point de sorte : « insinuations » de sorte concept",
+      "valeur_premiere": "« insinuations » de sorte concept",
+      "decision": "point de sorte : l'aspect, de sorte concept",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ~ insinuations antisémites » : les insinuations sont dans l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première mettait l'événement parmi les sujets ; je retiens la lettre du 4.3 (les référents de X), même lecture."
+  },
+  "fiche_adjugee": "adjugees/2da2e0e8.json",
+  "regles_creees": []
+}

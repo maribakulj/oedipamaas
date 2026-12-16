@@ -1,0 +1,64 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "329f2c76",
+  "notation": "46E61",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "46E6",
+   "mots": "moyens électriques et électroniques",
+   "description": "le caractère électrique du moyen de communication"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la télégraphie (le morse)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:télégraphie",
+        "lex:morse"
+       ]
+      },
+      "marque": "difference",
+      "mots": "télégraphie (morse)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), 'télégraphie'), type(v(x), morse)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "seulement la télégraphie morse : « (morse) » restreindrait la télégraphie à ce système",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« télex » : une image du télex relève de la notation, sans être du morse",
+     "notation": "46E611"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« (morse) » : un nom entre parenthèses, sans « ou » : pas de déclencheur. Le 2.1 n'offre que deux écritures : un synonyme (une union) ou un sens marqué (un concept). Le concept restreint au morse est trop étroit (enfant télex) ; l'union est retenue, faute d'autre écriture, bien que « morse » ne soit pas un synonyme. Doute réel."
+}

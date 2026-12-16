@@ -1,0 +1,52 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "54EE1",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u086.json",
+    "empreinte": "5b9ee652941f8d49763eb1608f05901e62efb32a6f51a75f4d650a97b8b2debb"
+  },
+  "fiches": {
+    "X": "paquets/u086/fiche_X.json",
+    "Y": "paquets/u086/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sorte concept",
+      "valeur_Y": "sorte individu",
+      "valeur_premiere": "pas de référent : un événement lex:non_co_operation (nom d'action, 5.6)",
+      "decision": "point de sorte : le référent « non co-operation », tel que les deux fiches l'écrivent, est de sorte individu",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Non co-operation » : un nom au singulier, sans marque de non-figuré"
+        },
+        {
+          "source": "parent",
+          "citation": "« Reciprocal Action (opposing concepts) » : une marque du parent, non du libellé",
+          "notation": "54EE"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : la sorte concept demande une marque du libellé (aspect, contenu de parole, cause ou but) ; sinon un singulier est individu. Le « concepts » du parent n'est pas une marque du libellé. Dépendance nommée : l'écriture d'un nom d'action en référent (R-25 contre 5.6) est un point ouvert ; l'accord des fiches sur le référent n'est pas rouvert ici.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « Non co-operation » en événement (5.6), sans référent ; la décision garde l'écriture en référent des deux fiches (point ouvert R-25 contre 5.6, non tranché ici) et lui donne la sorte individu."
+  },
+  "fiche_adjugee": "adjugees/u086.json",
+  "regles_creees": []
+}

@@ -1,0 +1,82 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "83751167",
+    "notation": "47I15(HOE)",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "agricultural implements: hoe",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« agricultural implements (with NAME) » : « hoe » remplit la place du nom, une espèce de ces instruments",
+          "notation": "47I15(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« agricultural implements: rake » : le même gabarit",
+          "notation": "47I15(RAKE)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une houe, instrument agricole",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:implement",
+            "marque": "non_distinctif",
+            "mots": "implements"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:agricultural",
+            "marque": "non_distinctif",
+            "mots": "agricultural"
+          },
+          {
+            "id": "e3",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:hoe",
+            "marque": "difference",
+            "mots": "hoe"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), implement), propriete(v(x), agricultural), type(v(x), hoe)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Pas de D8 (aucun suffixe). Un D9 categorie : « hoe » est un type de plus sur le même référent (4.3, 5.13). Sorte individu, d'après l'espèce au singulier (R-4). « agricultural implements » se décompose : aucune source d'un seul mot (5.2). La catégorie vient du parent et de toutes les sœurs : non distinctive ; la houe distingue."
+}

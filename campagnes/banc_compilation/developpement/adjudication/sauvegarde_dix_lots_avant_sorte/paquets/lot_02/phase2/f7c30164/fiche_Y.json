@@ -1,0 +1,76 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f7c30164",
+  "notation": "92N1",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Pluton (Hadès), Dis Pater, Orcus",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pluton » seul est mot-clé (le terme sans sa variante) : un seul terme, 3.2 règle 2"
+    },
+    {
+     "source": "enfants",
+     "notation": "92N12",
+     "citation": "« les amours de Pluton » : une seule figure, désignée par ses noms"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92N",
+   "mots": "dieux des Enfers",
+   "description": "Pluton est un dieu des Enfers ; le libellé ne le dit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le dieu Pluton, aussi nommé Hadès, Dis Pater, Orcus",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "PLUTON",
+       "HADES",
+       "DIS PATER",
+       "ORCUS"
+      ],
+      "marque": "difference",
+      "mots": "Pluton (Hadès), Dis Pater, Orcus"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(e1), ['PLUTON', 'HADES', 'DIS PATER', 'ORCUS'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le préfixe « (histoire de » est un gabarit (4.9), sans construction. La liste de noms est un D1 de noms d'une même figure : une seule clé de nom à plusieurs variantes. Doute : synonymes retenus par le mot-clé « Pluton » seul ; sinon énumération, même Φ."
+}

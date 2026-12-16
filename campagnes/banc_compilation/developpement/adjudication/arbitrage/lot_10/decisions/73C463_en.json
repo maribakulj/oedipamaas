@@ -1,0 +1,66 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73C463",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/aa52f74b.json",
+  "empreinte": "ff06ec750c56222314f0937c2fa12760ccdd01436c781e19e81cbdc0cbc5f027"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/aa52f74b/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/aa52f74b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D3 « a man with dropsy »",
+   "valeur_Y": "un D3 « a man with dropsy »",
+   "valeur_premiere": "pas de D3",
+   "decision": "pas de D3",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« hydropique » : un seul mot pour « a man with dropsy »"
+    }
+   ],
+   "motif": "Accord rouvert (O-9 : contraire à un texte explicite). Le 2.1 exclut des constructions « un nom à complément qui nomme un seul objet » (un seul type, 5.2), et le 5.2 en donne le critère : l'autre langue le dit d'un seul mot. Ici « hydropique » nomme le malade d'un mot. De plus, le D3 lie une figure à une entité qui l'accompagne (objet, animal, figure) ; X et Y notent tous deux que la maladie n'en est pas une.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« dropsy » : référent de sorte individu, lié à l'homme par lex:with",
+   "valeur_Y": "« dropsy » : référent de sorte concept, lié à l'homme par lex:with",
+   "valeur_premiere": "pas de référent « dropsy » : un type composé lex:man_with_dropsy",
+   "decision": "un seul référent, de type lex:man_with_dropsy",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« hydropique » : un seul mot"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8), sans objet : par le 5.2 (« un mot ou plusieurs ? »), l'autre langue disant le groupe d'un seul mot, « man with dropsy » est un seul type composé, et « dropsy » n'est pas un référent. L'accord sur la relation et le second référent est rouvert (O-9), comme le D3 dont il découle.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/aa52f74b.json",
+ "regles_creees": []
+}

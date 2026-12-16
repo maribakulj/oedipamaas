@@ -1,0 +1,27 @@
+{
+  "id": "6ac35733",
+  "notation": "11H(SIMEON)4",
+  "langue": "fr",
+  "annotateur": "H",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "activités et événements",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:activité, lex:événement) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:activité",
+          "lex:événement"
+        ],
+        "element": "e3"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (enumeration, lecture l1) : union de 2 termes (lex:activité, lex:événement) portée par e3, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+}

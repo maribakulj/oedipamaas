@@ -1,0 +1,122 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c54a711f",
+  "notation": "11H(BONIFACE)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "martyr, 'apôtre de Germanie' et archevêque de Mayence",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois qualités de Boniface, en apposition, coordonnées par la virgule et « et »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the martyr Boniface, 'apostle of Germany', and archbishop of Mainz » : mêmes qualités"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:apotre_de_germanie",
+   "glose": "titre honorifique de Boniface, missionnaire de la Germanie ; non l'un des Apôtres",
+   "mots": "'apôtre de Germanie'",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« 'apôtre de Germanie' » entre guillemets"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'apostle of Germany' » entre guillemets"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« apôtre de Germanie »"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "la figure est un saint ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Boniface, martyr, « apôtre de Germanie » et archevêque de Mayence",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BONIFACE",
+      "marque": "difference",
+      "mots": "Boniface"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:martyr",
+        "oc:apotre_de_germanie",
+        "lex:archevêque"
+       ]
+      },
+      "marque": "difference",
+      "mots": "martyr, 'apôtre de Germanie' et archevêque"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MAYENCE",
+      "marque": "difference",
+      "mots": "Mayence"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "hache enfoncée dans les racines d'un arbre, livre transpercé d'une épée, fontaine (jaillissant sous sa crosse), fouet",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BONIFACE']), et([type(v(x), martyr), type(v(x), apotre_de_germanie), type(v(x), 'archevêque')]), nom(v(y), ['MAYENCE']), relation(v(x), de, v(y))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 : trois épithètes coordonnées (3.12). Les guillemets de « 'apôtre de Germanie' » marquent un sens non littéral : concept (5.4), les mots-clés le donnent entier. « de Mayence » : origine (3.7). Liste d'attributs facultative. En anglais « the martyr » est prénominal, hors de la coordination : la fonction y est la même, non le D1."
+}

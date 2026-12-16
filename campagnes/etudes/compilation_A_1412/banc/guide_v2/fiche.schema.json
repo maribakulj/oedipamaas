@@ -1,0 +1,2104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:oedipamaas:banc-definitions:fiche:2",
+  "title": "Fiche d'annotation du banc indépendant des définitions Iconclass (version 2)",
+  "description": "Une fiche par unité (notation × langue) et par annotateur. Le sens de chaque champ est donné par GUIDE_ANNOTATION.md, version 2. Les contrôles que JSON Schema ne peut pas exprimer (références entre identifiants, étendue sous-chaîne du libellé, variables liées) sont listés au § 10 du guide et se font par un script.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_schema",
+    "version_guide",
+    "unite",
+    "annotateur",
+    "constructions",
+    "contexte_ancetres",
+    "lectures",
+    "lectures_ecartees",
+    "ambiguite",
+    "confiance",
+    "commentaire"
+  ],
+  "properties": {
+    "version_schema": {
+      "const": "fiche-banc-definitions/2"
+    },
+    "version_guide": {
+      "const": "2"
+    },
+    "unite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "notation",
+        "langue"
+      ],
+      "properties": {
+        "id": {
+          "description": "L'identifiant de l'unité, copié de la feuille.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "langue": {
+          "enum": [
+            "en",
+            "fr"
+          ]
+        }
+      }
+    },
+    "annotateur": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "constructions": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/construction"
+      }
+    },
+    "concepts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/concept"
+      }
+    },
+    "contexte_ancetres": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contexte_ancetre"
+      }
+    },
+    "lectures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/lecture"
+      }
+    },
+    "lectures_ecartees": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lecture_ecartee"
+      }
+    },
+    "ambiguite": {
+      "$ref": "#/$defs/ambiguite"
+    },
+    "confiance": {
+      "$ref": "#/$defs/confiance"
+    },
+    "commentaire": {
+      "type": "string",
+      "maxLength": 600
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "ambiguite": {
+            "const": "aucune"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lectures": {
+            "maxItems": 1
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "ambiguite": {
+            "const": "intrinseque"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "lectures": {
+            "minItems": 2
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "fonction": {
+      "description": "Liste fermée : les onze fonctions de TYPOLOGIE § 3.1 à 3.11, puis les constructions voisines du PROTOCOLE § 4, la paire lexicalisée (DECISIONS_V1, point 7) et les épithètes coordonnées d'un même individu (guide v2, 3.12).",
+      "enum": [
+        "enumeration",
+        "variante_alternative",
+        "coordination_entites",
+        "composition_scene",
+        "relation_personnages",
+        "relation_personnage_objet",
+        "possession_parente",
+        "rubrique_thematique",
+        "role_apparence",
+        "reference_texte",
+        "ellipse",
+        "genre",
+        "subdivision",
+        "deux_points_aspects",
+        "exclusion",
+        "residuel",
+        "numeral",
+        "paire_lexicalisee",
+        "epithetes_coordonnees",
+        "autre"
+      ]
+    },
+    "representabilite": {
+      "enum": [
+        "representable_equivalente",
+        "representable_seulement_plus_forte",
+        "non_representable"
+      ]
+    },
+    "limite": {
+      "enum": [
+        "L1",
+        "L2",
+        "L3",
+        "L4",
+        "L5",
+        "L6",
+        "L7",
+        "L8",
+        "L9",
+        "autre"
+      ]
+    },
+    "ambiguite": {
+      "enum": [
+        "aucune",
+        "intrinseque"
+      ]
+    },
+    "source": {
+      "enum": [
+        "libelle",
+        "autre_langue",
+        "parent",
+        "soeurs",
+        "enfants",
+        "mots_cles",
+        "notes"
+      ]
+    },
+    "confiance": {
+      "enum": [
+        "haute",
+        "moyenne",
+        "basse"
+      ]
+    },
+    "marque": {
+      "enum": [
+        "difference",
+        "non_distinctif"
+      ]
+    },
+    "point_structurel": {
+      "enum": [
+        "fonction",
+        "rattachement",
+        "portee",
+        "ellipse",
+        "forme_du_libelle"
+      ]
+    },
+    "id_construction": {
+      "type": "string",
+      "pattern": "^c[0-9]+$"
+    },
+    "id_element": {
+      "type": "string",
+      "pattern": "^e[0-9]+$"
+    },
+    "appui": {
+      "description": "Une source citée : sa sorte, l'extrait ou le fait exact, et la notation de la feuille d'où il vient (pour le parent, les sœurs, les enfants).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "citation"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "citation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "notation": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fonctions",
+        "etendue"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_construction"
+        },
+        "fonctions": {
+          "description": "Une seule fonction, sauf si la fonction est le point structurel d'une ambiguïté intrinsèque : alors toutes les fonctions admissibles.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/fonction"
+          }
+        },
+        "etendue": {
+          "description": "Les mots de la construction, sous-chaîne exacte du libellé de l'unité.",
+          "type": "string",
+          "minLength": 1
+        },
+        "precisions": {
+          "description": "Pour chaque fonction, la liste de ses précisions (guide § 10).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "variante_alternative": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "synonymes",
+                  "alternative_explicite"
+                ]
+              },
+              "maxItems": 1
+            },
+            "coordination_entites": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "copresence",
+                  "designation_d_episode"
+                ]
+              },
+              "maxItems": 1
+            },
+            "role_apparence": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "meme_figure",
+                  "autre_entite"
+                ]
+              },
+              "maxItems": 1
+            },
+            "reference_texte": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "libelle_entier",
+                  "renvoi_entre_parentheses",
+                  "titre_d_oeuvre"
+                ]
+              },
+              "maxItems": 1
+            },
+            "ellipse": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "tete_seule",
+                  "parallelisme",
+                  "respectivement",
+                  "autre"
+                ]
+              },
+              "maxItems": 1
+            },
+            "genre": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "genre_pur",
+                  "genre_et_sujet"
+                ]
+              },
+              "maxItems": 1
+            },
+            "subdivision": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "nom_repete",
+                  "nom_herite"
+                ]
+              },
+              "maxItems": 1
+            },
+            "deux_points_aspects": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "categorie",
+                  "contexte_restrictif",
+                  "aspect"
+                ]
+              },
+              "description": "Une valeur par marque « : » ou « ~ », dans l'ordre du libellé."
+            },
+            "exclusion": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "negation",
+                  "hors_contexte",
+                  "sauf"
+                ]
+              },
+              "maxItems": 1
+            },
+            "residuel": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "autres",
+                  "en_general"
+                ]
+              },
+              "maxItems": 1
+            },
+            "numeral": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "enum": [
+                  "cardinalite_figuree",
+                  "epithete_d_un_ensemble",
+                  "numeral_de_portee"
+                ]
+              },
+              "maxItems": 1
+            }
+          }
+        },
+        "restitution": {
+          "description": "Pour une ellipse : le libellé avec la partie élidée restituée.",
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "description": "Obligatoire pour « autre » : ce qu'est la construction.",
+          "type": "string",
+          "minLength": 1
+        },
+        "indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/appui"
+          }
+        },
+        "contre_indices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/appui"
+          }
+        },
+        "precisions_en_alternative": {
+          "description": "Ambiguïté entre précisions d'une même fonction (guide 4.6) : au moins deux valeurs ; chaque lecture choisit la sienne dans `choix`.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "variante_alternative": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "synonymes",
+                  "alternative_explicite"
+                ]
+              }
+            },
+            "coordination_entites": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "copresence",
+                  "designation_d_episode"
+                ]
+              }
+            },
+            "role_apparence": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "meme_figure",
+                  "autre_entite"
+                ]
+              }
+            },
+            "reference_texte": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "libelle_entier",
+                  "renvoi_entre_parentheses",
+                  "titre_d_oeuvre"
+                ]
+              }
+            },
+            "ellipse": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "tete_seule",
+                  "parallelisme",
+                  "respectivement",
+                  "autre"
+                ]
+              }
+            },
+            "genre": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "genre_pur",
+                  "genre_et_sujet"
+                ]
+              }
+            },
+            "subdivision": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "nom_repete",
+                  "nom_herite"
+                ]
+              }
+            },
+            "deux_points_aspects": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "categorie",
+                  "contexte_restrictif",
+                  "aspect"
+                ]
+              }
+            },
+            "exclusion": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "negation",
+                  "hors_contexte",
+                  "sauf"
+                ]
+              }
+            },
+            "residuel": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "autres",
+                  "en_general"
+                ]
+              }
+            },
+            "numeral": {
+              "type": "array",
+              "minItems": 2,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "cardinalite_figuree",
+                  "epithete_d_un_ensemble",
+                  "numeral_de_portee"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "fonctions": {
+                "contains": {
+                  "const": "autre"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "description"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fonctions": {
+                "contains": {
+                  "const": "ellipse"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "restitution"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fonctions": {
+                "contains": {
+                  "const": "paire_lexicalisee"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "indices"
+            ],
+            "properties": {
+              "indices": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "concept": {
+      "description": "Un sens que le libellé marque explicitement (guillemets, terme technique, glose) et qu'aucun lemme du libellé ne donne.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "glose",
+        "mots",
+        "appuis"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^oc:[a-z0-9_]+$"
+        },
+        "glose": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mots": {
+          "type": "string",
+          "minLength": 1
+        },
+        "appuis": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/appui"
+          }
+        }
+      }
+    },
+    "contexte_ancetre": {
+      "description": "Une condition d'un ancêtre que le libellé ne reprend pas. Hors de Φ.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "notation",
+        "mots",
+        "description"
+      ],
+      "properties": {
+        "notation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "mots": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "facultatif": {
+      "description": "Une partie du libellé marquée comme facultative ou comme exemple. Hors de Φ.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mots",
+        "marqueur"
+      ],
+      "properties": {
+        "mots": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marqueur": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "paraphrase",
+        "phi",
+        "elements_facultatifs",
+        "representabilite"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^l[0-9]+$"
+        },
+        "paraphrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choix": {
+          "description": "Pour chaque construction à plusieurs fonctions ou à précisions en alternative : la fonction, et la précision, retenues dans cette lecture.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id_construction"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/choix_construction"
+          }
+        },
+        "phi": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/phi_nr1"
+            },
+            {
+              "$ref": "#/$defs/phi_schema"
+            }
+          ]
+        },
+        "elements_facultatifs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/facultatif"
+          }
+        },
+        "representabilite": {
+          "$ref": "#/$defs/bloc_representabilite"
+        }
+      }
+    },
+    "lecture_ecartee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "paraphrase",
+        "point_structurel",
+        "sources"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^x[0-9]+$"
+        },
+        "paraphrase": {
+          "type": "string",
+          "minLength": 1
+        },
+        "point_structurel": {
+          "$ref": "#/$defs/point_structurel"
+        },
+        "choix": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/id_construction"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/choix_construction"
+          },
+          "description": "Pour chaque construction à plusieurs fonctions ou à précisions en alternative : la fonction, et la précision, retenues dans cette lecture."
+        },
+        "sources": {
+          "description": "Au moins une source qui exclut cette lecture.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/appui"
+          }
+        }
+      }
+    },
+    "bloc_representabilite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "classe"
+      ],
+      "properties": {
+        "classe": {
+          "$ref": "#/$defs/representabilite"
+        },
+        "q_ref": {
+          "description": "La requête, dans la syntaxe de NOYAU.md § 3, écrite comme un terme Prolog.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ajout": {
+          "type": "string",
+          "minLength": 1
+        },
+        "elements_hors_langage": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/hors_langage"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "classe": {
+                "const": "representable_equivalente"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "q_ref"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "ajout"
+                  ]
+                },
+                {
+                  "required": [
+                    "elements_hors_langage"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classe": {
+                "const": "representable_seulement_plus_forte"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "q_ref",
+              "ajout",
+              "elements_hors_langage"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "classe": {
+                "const": "non_representable"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "elements_hors_langage"
+            ],
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "q_ref"
+                  ]
+                },
+                {
+                  "required": [
+                    "ajout"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "hors_langage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elements",
+        "limite"
+      ],
+      "properties": {
+        "elements": {
+          "description": "Les identifiants d'éléments de Φ (forme schema_controle), ou les mots du libellé (forme nr1).",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "limite": {
+          "$ref": "#/$defs/limite"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "if": {
+        "properties": {
+          "limite": {
+            "const": "autre"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "description"
+        ]
+      }
+    },
+    "type_lex": {
+      "description": "Un type : lex:<lemme> (le mot du libellé, son sens laissé ouvert), oc:<id> (un sens marqué, déclaré dans concepts), ou une union, une conjonction.",
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^(lex|oc):[^\\s:]+$"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "union"
+          ],
+          "properties": {
+            "union": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/type_lex"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "conjonction"
+          ],
+          "properties": {
+            "conjonction": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/type_lex"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terme": {
+      "type": "string",
+      "pattern": "^\\?[a-z][a-z0-9_]*$"
+    },
+    "sorte": {
+      "enum": [
+        "individu",
+        "collection",
+        "entite",
+        "concept",
+        "etat",
+        "processus",
+        "changement"
+      ]
+    },
+    "variable_declaree": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        {
+          "$ref": "#/$defs/sorte"
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "phi_nr1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forme",
+        "variables",
+        "formule"
+      ],
+      "properties": {
+        "forme": {
+          "const": "nr1"
+        },
+        "variables": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/variable_declaree"
+          }
+        },
+        "formule": {
+          "$ref": "#/$defs/formule"
+        }
+      }
+    },
+    "formule": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/atome"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "et"
+          ],
+          "properties": {
+            "et": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/formule"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ou"
+          ],
+          "properties": {
+            "ou": {
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "$ref": "#/$defs/formule"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "non",
+            "marque"
+          ],
+          "properties": {
+            "non": {
+              "$ref": "#/$defs/formule"
+            },
+            "marque": {
+              "$ref": "#/$defs/marque"
+            },
+            "mots": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "existe"
+          ],
+          "properties": {
+            "existe": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "variables",
+                "corps"
+              ],
+              "properties": {
+                "variables": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/variable_declaree"
+                  }
+                },
+                "corps": {
+                  "$ref": "#/$defs/formule"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "compte",
+            "marque"
+          ],
+          "properties": {
+            "compte": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "quant",
+                "variable",
+                "restriction"
+              ],
+              "properties": {
+                "quant": {
+                  "enum": [
+                    "au_moins",
+                    "exactement",
+                    "aucun",
+                    "tous",
+                    "seul"
+                  ]
+                },
+                "n": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "variable": {
+                  "$ref": "#/$defs/variable_declaree"
+                },
+                "restriction": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/atome"
+                  }
+                },
+                "portee": {
+                  "$ref": "#/$defs/formule"
+                },
+                "membres": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/terme"
+                  }
+                }
+              }
+            },
+            "marque": {
+              "$ref": "#/$defs/marque"
+            },
+            "mots": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
+    "atome": {
+      "description": "Un atome nr-1, plus trois clés d'annotation (marque, mots, herite), retirées à la conversion.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pred",
+        "args",
+        "marque"
+      ],
+      "properties": {
+        "pred": {
+          "enum": [
+            "type",
+            "propriete",
+            "role",
+            "relation",
+            "nom",
+            "nombre",
+            "distinct",
+            "meme",
+            "dans",
+            "succede",
+            "ancrage"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/terme"
+          }
+        },
+        "type": {
+          "$ref": "#/$defs/type_lex"
+        },
+        "valeur": {
+          "type": [
+            "string",
+            "integer"
+          ]
+        },
+        "marque": {
+          "$ref": "#/$defs/marque"
+        },
+        "mots": {
+          "type": "string",
+          "minLength": 1
+        },
+        "herite": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "enum": [
+                  "type",
+                  "propriete"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "args": {
+                "maxItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "const": "relation"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "args": {
+                "minItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "const": "role"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valeur"
+            ],
+            "properties": {
+              "args": {
+                "minItems": 2
+              },
+              "valeur": {
+                "enum": [
+                  "agent",
+                  "patient",
+                  "theme",
+                  "instrument",
+                  "destinataire",
+                  "lieu",
+                  "porteur",
+                  "co_agent"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "const": "nom"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valeur"
+            ],
+            "properties": {
+              "args": {
+                "maxItems": 1
+              },
+              "valeur": {
+                "$ref": "#/$defs/nom"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "const": "nombre"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "valeur"
+            ],
+            "properties": {
+              "args": {
+                "maxItems": 1
+              },
+              "valeur": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "pred": {
+                "enum": [
+                  "distinct",
+                  "meme",
+                  "dans",
+                  "succede"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "args": {
+                "minItems": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "phi_schema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forme",
+        "elements"
+      ],
+      "properties": {
+        "forme": {
+          "const": "schema_controle"
+        },
+        "elements": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        },
+        "disjonctions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "branches"
+            ],
+            "properties": {
+              "branches": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "$ref": "#/$defs/id_element"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "required": [
+        "id",
+        "nature",
+        "marque"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id_element"
+        },
+        "nature": {
+          "enum": [
+            "referent",
+            "evenement",
+            "role",
+            "type",
+            "relation",
+            "propriete",
+            "nombre",
+            "quantification",
+            "distincts",
+            "meme",
+            "genre",
+            "sujet_oeuvre",
+            "theme",
+            "source_texte",
+            "exclusion",
+            "residu",
+            "position_image",
+            "symbole",
+            "autre"
+          ]
+        },
+        "marque": {
+          "$ref": "#/$defs/marque"
+        },
+        "mots": {
+          "type": "string",
+          "minLength": 1
+        },
+        "herite": {
+          "type": "boolean"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "referent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "sorte": {
+                "$ref": "#/$defs/sorte"
+              },
+              "type": {
+                "$ref": "#/$defs/type_lex"
+              },
+              "nom": {
+                "$ref": "#/$defs/nom"
+              }
+            },
+            "required": [
+              "sorte"
+            ],
+            "anyOf": [
+              {
+                "required": [
+                  "type"
+                ]
+              },
+              {
+                "required": [
+                  "nom"
+                ]
+              }
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "evenement"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "predicat": {
+                "$ref": "#/$defs/type_lex"
+              }
+            },
+            "required": [
+              "predicat"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "role"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "evenement": {
+                "$ref": "#/$defs/id_element"
+              },
+              "role": {
+                "enum": [
+                  "agent",
+                  "patient",
+                  "theme",
+                  "instrument",
+                  "destinataire",
+                  "lieu",
+                  "porteur",
+                  "co_agent"
+                ]
+              },
+              "participant": {
+                "$ref": "#/$defs/id_element"
+              }
+            },
+            "required": [
+              "evenement",
+              "role",
+              "participant"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "relation"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "de": {
+                "$ref": "#/$defs/id_element"
+              },
+              "relation": {
+                "$ref": "#/$defs/type_lex"
+              },
+              "vers": {
+                "$ref": "#/$defs/id_element"
+              }
+            },
+            "required": [
+              "de",
+              "relation",
+              "vers"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "type"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "porte_sur": {
+                "$ref": "#/$defs/id_element"
+              },
+              "type": {
+                "$ref": "#/$defs/type_lex"
+              }
+            },
+            "required": [
+              "porte_sur",
+              "type"
+            ],
+            "additionalProperties": false,
+            "description": "Un type de plus sur un référent déjà posé (guide § 5.13)."
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "propriete"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "porte_sur": {
+                "$ref": "#/$defs/id_element"
+              },
+              "propriete": {
+                "$ref": "#/$defs/type_lex"
+              }
+            },
+            "required": [
+              "porte_sur",
+              "propriete"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "nombre"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "porte_sur": {
+                "$ref": "#/$defs/id_element"
+              },
+              "valeur": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "porte_sur",
+              "valeur"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "quantification"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "quant": {
+                "enum": [
+                  "au_moins",
+                  "exactement",
+                  "aucun",
+                  "tous",
+                  "seul"
+                ]
+              },
+              "n": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "porte_sur": {
+                "$ref": "#/$defs/id_element"
+              }
+            },
+            "required": [
+              "quant",
+              "porte_sur"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "enum": [
+                  "distincts",
+                  "meme"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "entre": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              }
+            },
+            "required": [
+              "entre"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "genre"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "genre": {
+                "$ref": "#/$defs/type_lex"
+              }
+            },
+            "required": [
+              "genre"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "sujet_oeuvre"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "sujets": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              }
+            },
+            "required": [
+              "sujets"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "theme"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "sujets": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              },
+              "aspect": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              }
+            },
+            "required": [
+              "sujets",
+              "aspect"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "source_texte"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "reference": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "reference"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "exclusion"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "portee": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "residu"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "classe": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              },
+              "sauf": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "classe",
+              "sauf"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "position_image"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "porte_sur": {
+                "$ref": "#/$defs/id_element"
+              },
+              "repere": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "porte_sur",
+              "repere"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "symbole"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "symbole": {
+                "$ref": "#/$defs/id_element"
+              },
+              "symbolise": {
+                "$ref": "#/$defs/id_element"
+              }
+            },
+            "required": [
+              "symbole",
+              "symbolise"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nature": {
+                "const": "autre"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "id": true,
+              "nature": true,
+              "marque": true,
+              "mots": true,
+              "herite": true,
+              "porte_sur": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id_element"
+                }
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "description"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ]
+    },
+    "valeur_precision": {
+      "description": "Toutes les valeurs de précision ; l'appartenance d'une valeur à sa fonction est vérifiée par les propriétés de `precisions` et, pour `choix`, par le script de contrôle.",
+      "enum": [
+        "alternative_explicite",
+        "aspect",
+        "autre",
+        "autre_entite",
+        "autres",
+        "cardinalite_figuree",
+        "categorie",
+        "contexte_restrictif",
+        "copresence",
+        "designation_d_episode",
+        "en_general",
+        "epithete_d_un_ensemble",
+        "genre_et_sujet",
+        "genre_pur",
+        "hors_contexte",
+        "libelle_entier",
+        "meme_figure",
+        "negation",
+        "nom_herite",
+        "nom_repete",
+        "numeral_de_portee",
+        "parallelisme",
+        "renvoi_entre_parentheses",
+        "respectivement",
+        "sauf",
+        "synonymes",
+        "tete_seule",
+        "titre_d_oeuvre"
+      ]
+    },
+    "choix_construction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fonction"
+      ],
+      "properties": {
+        "fonction": {
+          "$ref": "#/$defs/fonction"
+        },
+        "precision": {
+          "$ref": "#/$defs/valeur_precision"
+        }
+      }
+    },
+    "cle_nom": {
+      "type": "string",
+      "pattern": "^[A-Z0-9][A-Z0-9 .'-]*$"
+    },
+    "nom": {
+      "description": "Une clé, ou la liste ordonnée des clés (guide 5.3). À la conversion vers nr-1, la première clé est la clé du nom, les suivantes sont ses alias (un nom s'appuie « à alias près »).",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/cle_nom"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/cle_nom"
+          }
+        }
+      ]
+    }
+  }
+}

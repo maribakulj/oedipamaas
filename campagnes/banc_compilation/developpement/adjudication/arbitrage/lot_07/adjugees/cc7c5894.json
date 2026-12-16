@@ -1,0 +1,185 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cc7c5894",
+    "notation": "11F42122",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "Madonna (or Mary alone)",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (or Mary alone) » : « or » entre deux constituants de même niveau"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Madone (ou Marie seule) »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the throne of Solomon",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (Solomon), la tête « throne » n'étant pas un nom d'action"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Solomon's throne »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11F4212",
+      "mots": "Mary sitting or enthroned, the Christ-child in front of her",
+      "description": "Marie assise avec l'enfant Jésus devant elle"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la Madone, ou Marie seule, sur le trône de Salomon",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:madonna",
+            "mots": "Madonna"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "MARY",
+            "mots": "Mary"
+          },
+          {
+            "id": "e3",
+            "nature": "quantification",
+            "marque": "difference",
+            "quant": "seul",
+            "porte_sur": "e2",
+            "mots": "alone"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:throne",
+            "mots": "throne"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "SOLOMON",
+            "mots": "Solomon"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e4",
+            "relation": "lex:of",
+            "vers": "e5",
+            "mots": "of"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "marque": "difference",
+            "entre": [
+              "e4",
+              "e5"
+            ],
+            "mots": "throne of Solomon"
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e4",
+            "mots": "on"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e2",
+            "relation": "lex:on",
+            "vers": "e4",
+            "mots": "on"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1",
+                "e8"
+              ],
+              [
+                "e2",
+                "e3",
+                "e9"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "sometimes surrounded by virtues",
+          "marqueur": "sometimes"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L8",
+            "description": "« alone » : une quantification exclusive (seule)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Disjonction de groupes d'éléments (3.2) : la Madone, ou Marie seule. « alone » est une quantification (L8), donc non représentable. « sometimes surrounded by virtues » est facultatif. « Madonna » est un type (mot-clé du parent « Madonna (Mary with Christ-child) » vu en d'autres unités), Marie et la Madone sont non distinctives (parent). Le mot-clé « Solomon's throne » ne l'emporte pas sur le D4."
+}

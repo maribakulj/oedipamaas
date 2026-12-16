@@ -1,0 +1,171 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "613fc969",
+  "notation": "73F2147",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Herod Agrippa condemns the gaolers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« condemns » : agent Herod Agrippa, patient les geôliers : deux figures"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« gaoler », « verdict »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Peter's escape",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : génitif saxon, déclencheur D4 (2.1), même après un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F214",
+   "mots": "Peter persecuted in Jerusalem (Acts 12:1-23)",
+   "description": "la persécution de Pierre à Jérusalem, Actes 12:1-23"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "après la découverte de l'évasion de Pierre, Hérode Agrippa condamne les geôliers",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "HEROD AGRIPPA",
+      "marque": "difference",
+      "mots": "Herod Agrippa"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:condemn",
+      "marque": "difference",
+      "mots": "condemns"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Herod Agrippa condemns"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:gaoler",
+      "marque": "difference",
+      "mots": "gaolers"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "condemns the gaolers"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "Herod Agrippa condemns the gaolers"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:discovery",
+      "marque": "difference",
+      "mots": "discovery"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:escape",
+      "marque": "difference",
+      "mots": "escape"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PETER",
+      "marque": "non_distinctif",
+      "mots": "Peter"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e8",
+      "relation": "lex:'s",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "'s"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:after",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "after"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HEROD AGRIPPA']), evenement(v(ev2), condemn), role(v(ev2), agent, v(x1)), type(v(x4), gaoler), role(v(ev2), patient, v(x4)), distincts(v(x1), v(x4)), evenement(v(ev7), discovery), evenement(v(ev8), escape), nom(v(x9), ['PETER']), relation(v(ev8), '\\'s', v(x9)), relation(v(ev7), of, v(ev8)), relation(v(ev2), after, v(ev7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« after … » : préposition de temps, pas une construction (2.1) ; Φ : relation « after » de la condamnation vers la découverte. « Peter's escape » : D4 lexical après un nom d'action, relation « 's » sans rôle ; « discovery of … escape » : de + événement, relation « of ». Choix d'écriture non réglés par le guide. Pierre est dans le parent."
+}

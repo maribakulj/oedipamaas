@@ -1,0 +1,28 @@
+{
+  "id": "16dad2a5",
+  "notation": "46C57",
+  "langue": "fr",
+  "annotateur": "F",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "voyage imaginaire; voyage vers un autre monde, accès à un autre monde",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:voyage_imaginaire, lex:voyage_vers_un_autre_monde, lex:accès_à_un_autre_monde) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:voyage_imaginaire",
+          "lex:voyage_vers_un_autre_monde",
+          "lex:accès_à_un_autre_monde"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes (lex:voyage_imaginaire, lex:voyage_vers_un_autre_monde, lex:accès_à_un_autre_monde) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/F/fiches.json"
+}

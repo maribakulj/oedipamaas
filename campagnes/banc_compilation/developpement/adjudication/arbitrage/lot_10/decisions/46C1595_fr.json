@@ -1,0 +1,76 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "46C1595",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/d8d489e7.json",
+  "empreinte": "c51c70391f102dc29046d1cb4f187dbef80aabaf89ea1506bb9bb563cdee6cf9"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/d8d489e7/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/d8d489e7/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "les deux lieux : une union de types (gare, abri) sur un seul référent, rôle lieu de l'accident",
+   "valeur_Y": "une disjonction de deux branches : gare avec lex:dans, abri avec lex:à, relations partant de l'événement",
+   "valeur_premiere": "une conjonction des deux lieux (R-9 écartant l'énumération)",
+   "decision": "la disjonction de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« dans une gare, à un abri » : deux prépositions"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« in station; shelter (railways) »"
+    }
+   ],
+   "motif": "X et Y s'accordent sur l'énumération ; R-9, telle qu'écrite (O-17), l'exclurait pour des groupes prépositionnels à article, mais l'accord n'est pas rouvert (O-10). Je doute de cette portée de R-9 : l'autre langue donne deux cas. Dans l'énumération, les termes ont des prépositions différentes : deux branches (Y), non un référent à deux types. Un complément de lieu est une relation, non le rôle lieu ; elle part de l'événement, faute de figure (R-3).",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« (chemin de fer) » : une propriété du lieu",
+   "valeur_Y": "une propriété de l'accident",
+   "valeur_premiere": "un concept oc:abri_de_chemin_de_fer, type de l'abri",
+   "decision": "le type de l'abri est le concept oc:abri_de_chemin_de_fer",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« à un abri (chemin de fer) »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« shelter (railways) »"
+    }
+   ],
+   "motif": "Le 2.1 ne connaît que deux valeurs d'une glose entre parenthèses sans « ou » : un synonyme (union) ou un terme qui marque un sens (un concept, 5.4). Ni l'une ni l'autre n'est une propriété. « (chemin de fer) » suit « abri » et dit de quel abri il s'agit ; l'autre langue l'attache aussi à « shelter ».",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait la conjonction des deux lieux par R-9 et l'accident en référent. L'énumération et l'événement sont l'accord de X et Y, gardé (O-10 ; O-9)."
+ },
+ "fiche_adjugee": "adjugees/d8d489e7.json",
+ "regles_creees": []
+}

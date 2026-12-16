@@ -1,0 +1,43 @@
+{
+  "id": "6057d0d6",
+  "notation": "12A943",
+  "langue": "en",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "confiscation, burning and desecration",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12).",
+      "appui": {
+        "disjonction": 1,
+        "branches": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "'Torah' and other books",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:torah, lex:book) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:torah",
+          "lex:book"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : disjonction n°1 : les branches 1, 2, 3 contiennent chacune un élément dont les mots sont dans l'étendue (§ 3.2, § 5.12). | c2 (enumeration, lecture l1) : union de 2 termes (lex:torah, lex:book) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

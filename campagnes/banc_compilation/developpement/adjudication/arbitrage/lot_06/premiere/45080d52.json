@@ -1,0 +1,99 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "45080d52",
+    "notation": "73F2236",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Acts 21:17 - 26)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "73F223",
+      "mots": "missionary journeys",
+      "description": "les voyages missionnaires de Paul, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une procédure engagée contre Paul, à Jérusalem",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:proceeding",
+            "marque": "difference",
+            "mots": "proceedings"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PAUL",
+            "marque": "non_distinctif",
+            "mots": "Paul"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "patient",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "against"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JERUSALEM",
+            "marque": "difference",
+            "mots": "Jerusalem"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:in",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), proceeding), nom(v(p), ['PAUL']), role(v(e), patient, v(p)), nom(v(j), ['JERUSALEM']), relation(v(p), in, v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Un nom d'action à un seul participant figure (pas de D2) ; l'adversaire est patient (R-14) ; le lieu est une relation de la figure (R-3). Le renvoi (D6) est hors de Φ. Doute : des enfants (73F22361 « Paul tells the congregation about his journey ») ne sont pas des procédures ; aucune lecture admise par le guide (le renvoi hors de Φ, « proceedings » hors des mots de rubrique) ne les couvre, ils n'excluent donc rien (pratique de R-19). Paul est dans le parent."
+}

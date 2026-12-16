@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D682",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/5072a5b0.json",
+  "empreinte": "ee6013c33953de5abc074bc5f38d8581f1a93fcb1c2af689cb04e3097f62a0b0"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/5072a5b0/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/5072a5b0/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "le theme a pour sujets les trois événements (trembler, s'ouvrir, ressusciter)",
+   "valeur_Y": "le theme a pour sujets les trois référents (la terre, les tombes, les morts)",
+   "valeur_premiere": "le theme a pour sujets les référents et les événements",
+   "decision": "sujets du theme : les référents de X (la terre, les tombes, les morts)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« la terre tremble, les tombes s'ouvrent et les morts ressuscitent ~ mort de Jésus-Christ »"
+    }
+   ],
+   "motif": "Le 4.3 est explicite : un « ~ » s'écrit par un theme dont les sujets sont « les référents de X » et l'aspect les éléments de Y. X y met les événements ; ma lecture première y mettait aussi les événements.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écartait l'énumération par R-9 (trois propositions) et écrivait une conjonction, fonction autre. X et Y s'accordent sur l'énumération et la disjonction : R-9, appliquée telle qu'écrite (O-17), l'exclurait, mais l'accord n'est pas l'objet du relevé et une règle ne rétroagit pas (O-10) : il est gardé et listé. Les sujets du theme de la lecture première comprenaient à tort les événements."
+ },
+ "fiche_adjugee": "adjugees/5072a5b0.json",
+ "regles_creees": []
+}

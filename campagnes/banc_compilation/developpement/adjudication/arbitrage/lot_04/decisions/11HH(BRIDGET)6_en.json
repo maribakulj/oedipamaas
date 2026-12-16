@@ -1,0 +1,115 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(BRIDGET)6",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/3f6fc71d.json",
+    "empreinte": "cd161339eec0ce2245606becb4de34bd2c2195c76a8266d8680591efa723b1a3"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/3f6fc71d/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/3f6fc71d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Bri(d)gettines » : référent entite, clés BRIGETTINES, BRIDGETTINES",
+      "valeur_Y": "« Bri(d)gettines » : référent entite, type lex:bridgettine",
+      "valeur_premiere": "nom BRIGETTINES, BRIDGETTINES (apposition à l'ordre)",
+      "decision": "un nom de groupe, clés BRIGETTINES, BRIDGETTINES",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Order of Bri(d)gettines » : majuscule, article défini, lettres entre parenthèses"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« l'ordre du Saint-Sauveur (Brigittins) » : majuscule, sans article indéfini"
+        }
+      ],
+      "motif": "Le 5.3 fait un nom d'un groupe que le libellé et l'autre langue écrivent avec une majuscule, sans article indéfini ; les lettres entre parenthèses donnent deux clés.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Order » : sorte individu",
+      "valeur_Y": "« Order » : sorte entite",
+      "valeur_premiere": "« Order » : type d'un référent entite",
+      "decision": "point de sorte : « Order », entite",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Order » : un ordre religieux, nom collectif"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne entite à un nom collectif (« army », « armée ») ; un ordre religieux en est un.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "type lex:female_saint",
+      "valeur_Y": "type lex:saint et propriété lex:female",
+      "valeur_premiere": "type lex:saint et propriété lex:female",
+      "decision": "un type lex:female_saint",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« mort d'une sainte » : « female saint » dit d'un seul mot"
+        }
+      ],
+      "motif": "Le 5.2 compose le type quand l'autre langue le dit d'un seul mot ; « sainte » le fait. Décomposé, le générique change de mots (« saint », « female ») que le libellé ne sépare pas.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e10",
+      "valeur_X": "difference",
+      "valeur_Y": "non_distinctif (type saint et propriété female)",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … - female saint represented in a group », « … - portrait of female saint » : le générique",
+          "notation": "11HH(BRIDGET)0"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« specific aspects ~ St. Bridget » : sainte Brigitte, une sainte",
+          "notation": "11HH(BRIDGET)1"
+        }
+      ],
+      "motif": "Le § 6 rend non distinctif ce que toutes les sœurs contiennent ou impliquent : les unes disent « female saint », les autres « St. Bridget », qui l'implique.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait l'ordre en apposition (un référent nommé et typé « order ») et décomposait « female saint » ; les deux fiches s'accordent sur deux référents reliés par « of » : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/3f6fc71d.json",
+  "regles_creees": []
+}

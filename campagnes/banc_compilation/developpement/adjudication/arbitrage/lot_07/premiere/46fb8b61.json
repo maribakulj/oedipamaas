@@ -1,0 +1,105 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "46fb8b61",
+    "notation": "83(OVID, Metamorphoses XIII:1-122)",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Le débat sur les armes : l'Ajax parle",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de scène (« Le débat sur les armes ») suivi de « : » et d'une description (4.3)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Le débat sur les armes : Ulysse parle » : la même scène, une autre partie",
+          "notation": "83(OVID, Metamorphoses XIII:123-381)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le débat sur les armes : Ajax parle",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:débat",
+            "marque": "difference",
+            "mots": "débat"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:arme",
+            "marque": "difference",
+            "mots": "armes"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:sur",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "sur"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "AJAX",
+            "marque": "non_distinctif",
+            "mots": "Ajax"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:parler",
+            "marque": "difference",
+            "mots": "parle"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e5",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "l'Ajax parle"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(d), 'débat'), type(v(a), arme), relation(v(d), sur, v(a)), nom(v(j), ['AJAX']), evenement(v(p), parler), role(v(p), agent, v(j))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Nom de scène suivi de « : » : précision categorie, le nom de scène en événement, sans rôle que le libellé ne dit pas, et la description entière (4.3). Pas de D6 : le libellé ne cite pas le texte ; la référence à Ovide n'est que dans la notation (hors de Φ). Ajax est dans le parent : non distinctif ; le débat n'est que dans une sœur sur quatorze : différence."
+}

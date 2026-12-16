@@ -1,0 +1,147 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cc7c5894",
+    "notation": "11F42122",
+    "langue": "en"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "Madonna (or Mary alone)",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« (or Mary alone) » : une alternative dite entre deux structures (3.2)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la Madone, ou bien Marie seule, sur le trône de Salomon",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:madonna",
+            "marque": "difference",
+            "mots": "Madonna"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MARY",
+            "marque": "non_distinctif",
+            "mots": "Mary"
+          },
+          {
+            "id": "e3",
+            "nature": "quantification",
+            "quant": "seul",
+            "porte_sur": "e2",
+            "marque": "difference",
+            "mots": "alone"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:throne_of_solomon",
+            "marque": "difference",
+            "mots": "throne of Solomon"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "on"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:on",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "on"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1",
+                "e5"
+              ],
+              [
+                "e2",
+                "e3",
+                "e6"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "surrounded by virtues",
+          "marqueur": "sometimes"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L8",
+            "description": "« alone » : Marie seule, une quantification exclusive"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la Madone et Marie, présentes ensemble",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "coordination_entites"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« or » et « alone » : Marie seule est l'autre branche, non une figure de plus"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Disjonction de deux groupes (3.2, exemple même du guide). « throne of Solomon » : un nom à complément qui nomme un seul objet, que les mots-clés donnent entier (« Solomon's throne », « trône de Salomon ») : un seul type, sans D4 (2.1, 5.2) ; sinon Salomon devrait être figuré. Non représentable : une branche contient « seul » (L8) ; la branche de la Madone seule serait une Q plus forte, mais elle n'exprime pas l'élément « seul » (7.2). « Madonna » : nom commun à majuscule, un type."
+}

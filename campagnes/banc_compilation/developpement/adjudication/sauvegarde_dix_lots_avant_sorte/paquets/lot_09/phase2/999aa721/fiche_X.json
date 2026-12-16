@@ -1,0 +1,130 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "999aa721",
+  "notation": "31A32",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "hearing, listening",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« l'ouïe, entendre » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« hearing » et « listening » : les deux termes séparés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "five senses",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« the (five) senses » : un ensemble connu",
+     "notation": "31A3"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking (one of the five senses) » : même gabarit",
+     "notation": "31A31"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31A3",
+   "mots": "the (five) senses",
+   "description": "le parent : les cinq sens ; le libellé le reprend dans sa parenthèse"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'ouïe ou l'écoute, comme l'un des cinq sens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "hearing, listening",
+      "predicat": {
+       "union": [
+        "lex:hearing",
+        "lex:listening"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "senses",
+      "sorte": "concept",
+      "type": "lex:sense"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "one of the five senses",
+      "de": "e1",
+      "relation": "lex:one_of",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([evenement(v(e1), hearing), evenement(v(e1), listening)]), type(v(x1), sense), relation(v(e1), one_of, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "cinq sens figurés ensemble (cardinalité figurée)",
+   "point_structurel": "portee",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« hearing-aid », « eavesdropper » : une image qui relève de ces enfants ne montre pas cinq sens",
+     "notation": "31A321"
+    }
+   ],
+   "choix": {
+    "c2": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Énumération : les deux mots-clés sont séparés. La parenthèse n'est ni facultative ni un renvoi : « one of the five senses » est écrit dans Φ ; « five » donne un D12 de type ensemble connu (pas d'élément nombre), la cardinalité étant exclue par les enfants. La relation lex:one_of part d'un événement : écriture non réglée."
+}

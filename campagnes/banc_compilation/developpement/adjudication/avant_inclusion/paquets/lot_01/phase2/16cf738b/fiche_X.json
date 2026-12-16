@@ -1,0 +1,80 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16cf738b",
+  "notation": "42AA511",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "learning to walk, the first steps",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« apprendre à marcher, les premiers pas » : deux termes, comme en anglais"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« step » n'est qu'un mot d'un terme ; « walking » aucun terme : pas de terme seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une fille qui apprend à marcher ou fait ses premiers pas",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:girl",
+      "mots": "girl"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": {
+       "union": [
+        "lex:learning_to_walk",
+        "lex:first_step"
+       ]
+      },
+      "mots": "learning to walk, the first steps"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "learning to walk"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), girl), ou([evenement(v(ev2), learning_to_walk), evenement(v(ev2), first_step)]), role(v(ev2), agent, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : 42A511 donne l'événement, 42AA51 « toddler - AA - girl » la fille. Pas de construction pour « - AA - ». Le rôle d'agent relie les deux parents : je le marque non distinctif par la règle des deux parents, sans que 42AA51 le fixe nettement (doute). Les termes sont lus comme une énumération par la règle 3.2."
+}

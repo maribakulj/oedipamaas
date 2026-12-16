@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "23R32",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/e040a6b9.json",
+    "empreinte": "31e5b3537a81e12efb7ff019b5be8dcd28ba092fc7a5f14ebdd212bce91fb072"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/e040a6b9/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/e040a6b9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e1",
+      "valeur_X": "non_distinctif (l1 et l2)",
+      "valeur_Y": "difference (l1 et l2)",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif (dans les deux lectures)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« les 24 heures du jour et de la nuit » : les heures",
+          "notation": "23R3"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« les premières douze heures du jour » : les heures",
+          "notation": "23R31"
+        }
+      ],
+      "motif": "§ 6 : le parent implique les heures (et la sœur unique les contient) : non distinctif, dans les deux lectures (même e1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/e040a6b9.json",
+  "regles_creees": []
+}

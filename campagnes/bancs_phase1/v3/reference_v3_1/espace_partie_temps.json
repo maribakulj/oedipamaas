@@ -1,0 +1,6672 @@
+[
+ {
+  "id": "ep-001",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Deux marins jettent Jonas à la mer depuis le pont : le pont est une partie obligatoire d'un navire, qui est donc figuré. V.",
+  "variantes": [
+   {
+    "id": "ep-001#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Passif ; « from the deck » : V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-001#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle ; « pont » ne peut être ici qu'un pont de navire.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-001#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « foredeck » : partie du navire. V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-001#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : La légende raconte le jet ; « the cut itself shows only the stormy waves and a great fish » : ni le jet ni le navire ne sont figurés, et « only » le dit.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-001#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "les marins se tiennent sur un pont de navire, ce que l'auteur ne dit que « perhaps »"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : Le jet de Jonas par les marins est dit ; le navire ne l'est que par « perhaps standing on a deck ». V sous l'hypothèse.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-001#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La mouette est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-002",
+  "statut_reference": "etablie_sous_hypotheses",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+     }
+    ]
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « la foudre frappe le grand mât, qui se fend » : la définition demande un voilier frappé. Qu'un navire à grand mât soit un voilier, et que frapper le mât soit frapper le navire, sont deux passages de la partie au tout. La décision 37 n'en admet aucun sans une règle dirigée (« le tout impliqué n'est pas présent »). Le etablie de Y en fait deux postulats ; X garde au moins le premier en connaissance typique, etablie_sous_hypotheses.",
+  "variantes": [
+   {
+    "id": "ep-002#0",
+    "n": 0,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : Reformulation fidèle (« Le grand mât, frappé par la foudre, se fend »). Même analyse que le cas : le passage du mât au voilier est supposé, etablie_sous_hypotheses.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:7"
+   },
+   {
+    "id": "ep-002#1",
+    "n": 1,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : Traduction fidèle (« lightning strikes the mainmast, which splits »). Même analyse que le cas : etablie_sous_hypotheses.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:7"
+   },
+   {
+    "id": "ep-002#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « la foudre frappe le voilier » : V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-002#3",
+    "n": 3,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "Le grand mât qui se fend, dans la tempête, figure le coup de foudre que rapporte l'inscription du cadre."
+       },
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât est un voilier."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : « L'inscription du cadre rapporte que la foudre frappa le voilier » ne satisfait rien, puisque c'est un texte inscrit. La peinture montre le mât qui se fend : la foudre est abduite, et les deux le disent. X garde en plus l'hypothèse qui fait du navire à grand mât un voilier, que demande la définition, comme au cas. L'abduction de Y ne porte que sur la foudre. Même statut, etablie_sous_hypotheses.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-002#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "Un navire à grand mât, dans la tempête d'un ex-voto, est un voilier (un mât n'implique pas la voile)."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « Aucun saint ne l'accompagne » est sans effet. Pour le reste, c'est le cas : le passage du grand mât au voilier frappé est supposé (décision 37), etablie_sous_hypotheses (Y).",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:7"
+   },
+   {
+    "id": "ep-002#5",
+    "n": 5,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : Le voilier frappé par la foudre n'est dit que par la notice ancienne, citée, qui décrit le panneau.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie_sous_hypotheses",
+   "statut_reference_v3": "etablie",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie_sous_hypotheses"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ],
+  "provisoire": "lacune_du_guide:7"
+ },
+ {
+  "id": "ep-003",
+  "statut_reference": "inconnue",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Une roue isolée contre le mur : une roue n'est pas une charrette, et une roue seule n'en implique pas une. N.",
+  "variantes": [
+   {
+    "id": "ep-003#0",
+    "n": 0,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Reformulation : roue isolée.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-003#1",
+    "n": 1,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Traduction fidèle (« une roue isolée »).",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-003#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « a cart with one wheel missing » : une charrette, endommagée, est là. V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-003#3",
+    "n": 3,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [],
+      "remarque": "selon le catalogue cité, la charrette a été effacée de la planche"
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [
+     {
+      "chemin": "principal > état antérieur de la planche",
+      "statut": "non_certifiee",
+      "classe": {},
+      "valeur": "V",
+      "enonciateur": "cite",
+      "remarque": "la charrette, effacée depuis, n'est dite que par le catalogue cité"
+     }
+    ],
+    "dependances": [],
+    "source": "adjudication",
+    "raison": "Le statut est commun (non_certifiee) ; A écrit aussi l'état antérieur et la valeur de l'auteur. Précision 1.1.1 : l'état antérieur de la planche est un autre contexte ; il va dans satisfactions_contextuelles et ne fait pas le statut. Dans le contexte principal, l'auteur ne dit qu'une roue (N) ; seul le catalogue cité dit l'absence de charrette (F) : non_certifiee, la polarité gardée dans le profil (doute de A). Le doute de B (l'histoire de la planche comme contexte non figuratif) ne vaut pas ici : le catalogue décrit les états de l'image.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     },
+     {
+      "chemin": "principal > état antérieur de la planche",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal",
+     "principal > état antérieur de la planche"
+    ]
+   },
+   {
+    "id": "ep-003#4",
+    "n": 4,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « There is no cart in the yard » : négation dite.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-003#5",
+    "n": 5,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Le chien est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-003#6",
+    "n": 6,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : La cour avec une charrette n'est dite que par l'ancien catalogue cité.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "inconnue"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "inconnue"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-004",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Saint Antoine, ermite, lit un livre ; sa barbe blanche descend jusqu'à sa ceinture : V.",
+  "variantes": [
+   {
+    "id": "ep-004#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Reformulation : « une barbe blanche lui descend jusqu'à la ceinture ».",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-004#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-004#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : C'est la chevelure qui est blanche et longue ; la barbe n'est pas dite : N.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-004#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "readjudication_noms_propres_06_12",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause noms_propres_06_12, confiance haute. Justification de l'adjudicateur : « Saint Antoine, ermite… Contrairement à l'usage, il n'a pas de barbe » : négation sur le seul ermite nommé ; la définition est existentielle (« a hermit ») et rien ne ferme le domaine (un panneau de retable, sans « seul »). Réfutation locale : N, inconnue (D1 ; 06/12). X conforme ; le F de Y tient le nom pour fermant. Réfutations locales (D1) : saint Antoine : « il n'a pas de barbe ».",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-004#4",
+    "n": 4,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Le corbeau est sans effet.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-004#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La négation porte sur les sandales.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-005",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « Directly above Christ's head hovers a white dove » : V.",
+  "variantes": [
+   {
+    "id": "ep-005#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « Christ's head is directly beneath a hovering white dove » : relation converse, V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-005#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-005#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « Christ's head is directly above a white dove that skims the water » : l'ordre inverse réfute la définition pour cette colombe, réfutation locale. Même si le nom fermait le domaine du Christ, rien ne ferme celui de la colombe, variable de la condition nécessaire : la condition « elle couvre la variable » de D1 (b) manque. N sous les deux options, comme X.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-005#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : L'inscription dit la colombe ; « the panel itself shows only Christ ... and John the Baptist » : la colombe n'est pas figurée, et « only » le dit.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-005#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "l'oiseau blanc est une colombe (« perhaps a dove »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : « a white bird, perhaps a dove » : V sous l'hypothèse.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-005#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Les anges sont sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-006",
+  "statut_reference": "inconnue",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée. Le point « unique / saillante » de Y n'est pas une lecture admissible qui fermerait le domaine. Le nom de la Vierge ne ferme pas non plus celui de la couronne ou des anges : le cas ne dépend pas de la question ouverte.",
+  "variantes": [
+   {
+    "id": "ep-006#0",
+    "n": 0,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Reformulation fidèle (« repose déjà la couronne »). « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "inconnue",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-006#1",
+    "n": 1,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Traduction fidèle (« the crown already rests on her head »). « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "inconnue",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-006#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « Deux anges tiennent une couronne au-dessus de sa tête » : V ; qu'ils s'apprêtent à la poser est sans effet.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-006#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « aucun ange ne la tient » est une négation qui couvre les anges, mais pour « la » couronne seulement. La variable de la couronne reste liée à ce référent : la réfutation est locale (σ non vide), non le cas (a) de D1. L'unicité du défini n'est pas une fermeture (D1 b). N, comme Y.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee_sous_hypotheses",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-006#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "readjudication_noms_propres_06_12",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause noms_propres_06_12, confiance haute. Justification de l'adjudicateur : « Sainte Catherine trône au centre » : la Vierge n'est pas dite ; son absence est un silence, et Catherine ≠ Vierge n'est qu'une réfutation locale. « Deux anges » ne ferme pas le domaine de la Vierge, et même un nombre fermé des anges ne réfuterait pas « Virgin ». Aucune fermeture : N, inconnue (06/12). X conforme ; le ecartee_sous_hypotheses de Y repose sur l'unicité du défini « la couronne », exclue par D1 (b). Réfutations locales (D1) : la figure qui trône : sainte Catherine, distinction documentaire avec la Vierge ; la couronne : posée sur la tête, non tenue au-dessus.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "inconnue",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-006#5",
+    "n": 5,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Le donateur est sans effet ; le reste est le cas. « la couronne repose déjà sur sa tête » : faire de l'article défini une couronne unique dans la scène, et en tirer F, c'est fermer le domaine de la couronne par la convention de la situation unique. D1 (b) l'exclut expressément (« La convention de la situation unique, ou le silence du texte, n'est pas une fermeture »). La réfutation ne vaut que pour cette couronne : N, avec la réfutation locale notée.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "inconnue",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "inconnue",
+   "statut_reference_v3": "inconnue",
+   "source_v3": "dependance"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "inconnue"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-007",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Jérôme agenouillé devant un crucifix ; « Derrière lui, un lion est couché » : V.",
+  "variantes": [
+   {
+    "id": "ep-007#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « Un lion est couché derrière saint Jérôme » : V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-007#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-007#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « Saint Jérôme est agenouillé derrière un lion couché » : dans le cadre du spectateur, le lion est devant Jérôme, ce qui réfute « a lion lying behind him », mais pour ce lion seulement. La variable du lion n'est fermée par aucune quantification, et le nom de Jérôme, même s'il fermait son domaine, ne la couvrirait pas. N (X). Le F de la classe « spectateur » de Y est une réfutation locale prise pour globale.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-007#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Le lion n'est dit que par l'inventaire de 1650, et dans le tableau perdu, une autre œuvre : rien sur la gravure. N.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-007#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "l'animal couché est un lion (« peut-être un lion »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : « un animal, peut-être un lion » : V sous l'hypothèse.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-007#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La négation porte sur le chapeau de cardinal.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-008",
+  "statut_reference": "divergent",
+  "profil": [
+   {
+    "classe": {
+     "p1": "devant_spatial"
+    },
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   },
+   {
+    "classe": {
+     "p1": "en_presence_de"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "sens",
+    "porte_sur": "« kneeling before » (définition)",
+    "valeurs": [
+     "devant_spatial",
+     "en_presence_de"
+    ]
+   }
+  ],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Madeleine est agenouillée derrière le Christ qui s'éloigne. Si « before » est spatial (en face de, devant lui), derrière exclut devant : F. Si « kneeling before » veut dire s'agenouiller en sa présence, en hommage : V.",
+  "variantes": [
+   {
+    "id": "ep-008#0",
+    "n": 0,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "devant_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« kneeling before » (définition)",
+      "valeurs": [
+       "devant_spatial",
+       "en_presence_de"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Reformulation : même disposition.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-008#1",
+    "n": 1,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "devant_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« kneeling before » (définition)",
+      "valeurs": [
+       "devant_spatial",
+       "en_presence_de"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-008#2",
+    "n": 2,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {
+       "d1": "devant_lui"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "en_sa_presence"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "sens",
+      "porte_sur": "(définition) « kneeling before the risen Christ »",
+      "valeurs": [
+       "devant_lui",
+       "en_sa_presence"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : B (le plus explicite). Justification de B : « does not kneel: she stands » : F. Les points diffèrent sans changer les valeurs : A aucun ; B ['sens (définition) « kneeling before the risen Christ »'].",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-008#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {
+       "d1": "devant_lui"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "en_sa_presence"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "sens",
+      "porte_sur": "(définition) « kneeling before the risen Christ »",
+      "valeurs": [
+       "devant_lui",
+       "en_sa_presence"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : B (le plus explicite). Justification de B : Marie-Madeleine s'éloigne en marchant : marcher exclut d'être agenouillée. F. Les points diffèrent sans changer les valeurs : A aucun ; B ['sens (définition) « kneeling before the risen Christ »'].",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-008#4",
+    "n": 4,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "devant_spatial"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "en_presence_de"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« kneeling before » (définition)",
+      "valeurs": [
+       "devant_spatial",
+       "en_presence_de"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Les anges sur le tombeau sont sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "divergent"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "divergent"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-009",
+  "statut_reference": "divergent",
+  "profil": [
+   {
+    "classe": {
+     "p1": "spectateur"
+    },
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   },
+   {
+    "classe": {
+     "p1": "intrinseque_du_Christ"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "cadre_de_reference",
+    "porte_sur": "« À droite, les élus ... ; à gauche, ... les damnés »",
+    "valeurs": [
+     "spectateur",
+     "intrinseque_du_Christ"
+    ]
+   }
+  ],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : « À droite ... à gauche » sans possesseur : droite du spectateur ou du Christ. Le Christ est de face : la droite du spectateur est sa gauche. Spectateur : les élus sont à sa gauche, F ; intrinsèque : V.",
+  "variantes": [
+   {
+    "id": "ep-009#0",
+    "n": 0,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "intrinseque_du_Christ"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« Les élus montent, à droite ... ; à gauche »",
+      "valeurs": [
+       "spectateur",
+       "intrinseque_du_Christ"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Reformulation : même ambiguïté.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#1",
+    "n": 1,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "intrinseque_du_Christ"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« On the right ... on the left »",
+      "valeurs": [
+       "spectateur",
+       "intrinseque_du_Christ"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Traduction fidèle : « On the right ... on the left » garde l'ambiguïté.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « À sa droite, les élus ; à sa gauche, ... les damnés » : droite du Christ. V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « À sa gauche, les élus ; à sa droite, les damnés » : inversé, en cadre intrinsèque explicite.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#4",
+    "n": 4,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "intrinseque_du_Christ"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« À droite ... à gauche »",
+      "valeurs": [
+       "spectateur",
+       "intrinseque_du_Christ"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : Saint Michel est sans effet.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#5",
+    "n": 5,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "spectateur"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "intrinseque_du_Christ"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "cadre_de_reference",
+      "porte_sur": "« à droite, les élus ... ; à gauche, les damnés »",
+      "valeurs": [
+       "spectateur",
+       "intrinseque_du_Christ"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (divergent). Profil retenu : A. Justification de A : L'inscription dit les élus à la droite du Juge, dans son propre contexte ; la phrase de l'auteur reste ambiguë.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-009#6",
+    "n": 6,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : Les élus à la droite du Christ juge ne viennent que de la notice ancienne, citée, qui décrit le tympan.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "divergent"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "divergent"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-010",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Saint Pierre, un apôtre, tient un livre fermé dans sa main gauche : V.",
+  "variantes": [
+   {
+    "id": "ep-010#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Reformulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Le livre est dans la main droite, les clés dans la gauche. Un livre dans la main gauche n'est pas dit ; tenir les clés ne l'exclut pas analytiquement : N.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#3",
+    "n": 3,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "l'objet tenu dans la main gauche est un livre (« probably a book »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : « probably a book » : V sous l'hypothèse.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#4",
+    "n": 4,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Le donateur est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#5",
+    "n": 5,
+    "statut_reference": "contradictoire",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "B",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (contradictoire). Profil retenu : A. Justification de A : « a closed book in his left » et « In his left hand St Peter holds no book » : l'auteur affirme et nie, dans la même interprétation. Contradiction interne.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "contradictoire"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "contradictoire"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-010#6",
+    "n": 6,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [
+     {
+      "chemin": "principal > état d'origine",
+      "statut": "non_certifiee",
+      "classe": {},
+      "valeur": "V",
+      "enonciateur": "cite",
+      "remarque": "le guide cité décrit le livre tenu de la main gauche, avant la perte de l'avant-bras"
+     }
+    ],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause erreur_A, confiance moyenne. Justification de l'adjudicateur : « the left forearm is now missing » dit une perte de l'œuvre, non une figuration contraire : la statue actuelle ne figure pas un Pierre sans main, elle ne figure plus la main. Cela ne donne aucun appui négatif, comme la coque perdue d'ep-002. La réfutation serait de plus locale (D1). Le livre n'est dit que par le guide cité : V cité, non_certifiee (Y). Ce contexte est plutôt l'état d'origine (principal > état d'origine) que le principal. Le ecartee de X joint une classe F et une classe V citée de contextes différents, ce qui donnerait au mieux par_contexte (guide § 7, règle 1).",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "par_contexte",
+     "source_v3": "adjudication"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     },
+     {
+      "chemin": "principal > état d'origine",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal > état d'origine"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-011",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « une couronne d'épines posée sur la tête » : V, que « couronne d'épines » soit lu comme unité ou comme construction.",
+  "variantes": [
+   {
+    "id": "ep-011#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Reformulation.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-011#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-011#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Une couronne de laurier sur la tête : une couronne d'épines n'est pas dite ; deux couronnes ne sont pas exclues analytiquement : N.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-011#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : « un soldat s'apprête à lui poser sur la tête une couronne d'épines » : la pose est projetée. D3 : l'état ou l'événement demandé n'est pas établi, et cela ne vaut pas réfutation : N (Y). Le F de X tire « pas encore sur la tête » de l'ancrage, ce que D3 interdit.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-011#4",
+    "n": 4,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La négation porte sur le manteau.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-011#5",
+    "n": 5,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "ce qu'il a sur la tête est une couronne d'épines (« semble »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : « ce qui semble être une couronne d'épines » : V sous l'hypothèse.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-012",
+  "statut_reference": "inconnue",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Adam et Ève sont vêtus de tuniques de peau ; des vêtements de feuilles de figuier ne sont pas dits, et le texte ne dit pas qu'ils n'en portent pas : N.",
+  "variantes": [
+   {
+    "id": "ep-012#0",
+    "n": 0,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Reformulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-012#1",
+    "n": 1,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-012#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « clothed in garments of fig leaves » : V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-012#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « The couple's garments are not made of leaves but of skins » : la négation porte sur leurs vêtements (défini) faits de feuilles ; des feuilles de figuier sont des feuilles, la négation s'étend.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-012#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Le serpent est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-012#5",
+    "n": 5,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : Les vêtements de feuilles de figuier ne sont dits que par l'ancien guide, cité.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "inconnue"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "inconnue"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-013",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Salomé tend un plat d'argent portant la tête du Baptiste : tendre le plat, c'est le tenir. V.",
+  "variantes": [
+   {
+    "id": "ep-013#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Passif : V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-013#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction : « présente un plat » rend « holds out ».",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-013#2",
+    "n": 2,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Le plat porte une tête sculptée du Baptiste : une tête sculptée n'est pas sa tête (modificateur de représentation) ; la vraie tête n'est pas dite : N.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-013#3",
+    "n": 3,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "la tête est celle du Baptiste (« probably »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : « a head, probably that of the Baptist » : V sous l'hypothèse.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-013#4",
+    "n": 4,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Le chien est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-013#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La négation porte sur le sang.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-014",
+  "statut_reference": "etablie_sous_hypotheses",
+  "profil": [
+   {
+    "classe": {
+     "p1": "main_figure_Dieu"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "« Dieu » désigne ici Dieu le Père."
+     }
+    ]
+   },
+   {
+    "classe": {
+     "p1": "Dieu_en_personne_exige"
+    },
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "sens",
+    "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+    "valeurs": [
+     "main_figure_Dieu",
+     "Dieu_en_personne_exige"
+    ]
+   }
+  ],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : « la main de Dieu sort d'un nuage et bénit le martyr ». Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés. Même statut, etablie_sous_hypotheses.",
+  "variantes": [
+   {
+    "id": "ep-014#0",
+    "n": 0,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Reformulation fidèle (« c'est celle de Dieu »). Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#1",
+    "n": 1,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Traduction fidèle (« the hand of God emerges from a cloud »). Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#2",
+    "n": 2,
+    "statut_reference": "divergent",
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : « Dieu lui-même n'est pas figuré : seule sa main » : dans la lecture « Dieu en personne », c'est une négation de la présence de Dieu dans la figuration, qui couvre le domaine (D1 a) : F. Dans la lecture « la main suffit », V sous hypothèse. Les deux rendent divergent. Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "divergent",
+     "statut_reference_v3": "divergent",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "divergent"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#3",
+    "n": 3,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {
+       "d1": "en_personne"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "par_sa_main"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "sens",
+      "porte_sur": "(définition) « God the Father blessing »",
+      "valeurs": [
+       "en_personne",
+       "par_sa_main"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : B (le plus explicite). Justification de B : « Dieu le Père, en buste, sort d'un nuage et bénit » : V. Les points diffèrent sans changer les valeurs : A aucun ; B ['sens (définition) « God the Father blessing »'].",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "main_figure_Dieu"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » désigne ici Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "Dieu_en_personne_exige"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "sens",
+      "porte_sur": "« God the Father blessing » : Dieu figuré par sa main",
+      "valeurs": [
+       "main_figure_Dieu",
+       "Dieu_en_personne_exige"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Le jeune homme aux manteaux est sans effet. Les deux annotations ont le même point et le même profil : V si la main suffit à figurer Dieu, N si Dieu doit être figuré en personne. Elles ne diffèrent que par la dimension du point et la nature de l'hypothèse. Le point porte sur ce que demande « God the Father », la personne ou sa manifestation par la main : c'est le sens, non la forme du libellé, que le guide réserve aux listes et aux pluriels. Que « Dieu » désigne ici le Père est une connaissance typique de l'usage, non une identification par des attributs figurés. Même statut, etablie_sous_hypotheses.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#5",
+    "n": 5,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {
+       "d1": "en_personne"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "par_sa_main"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "sens",
+      "porte_sur": "(définition) « God the Father blessing »",
+      "valeurs": [
+       "en_personne",
+       "par_sa_main"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : B (le plus explicite). Justification de B : La légende raconte ; « le relief ne montre que le martyr et les deux bourreaux » : ni Dieu ni main. Restriction dite : F. Les points diffèrent sans changer les valeurs : A aucun ; B ['sens (définition) « God the Father blessing »'].",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-014#6",
+    "n": 6,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {
+       "d1": "en_personne"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » de la notice est Dieu le Père."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "d1": "par_sa_main"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "« Dieu » de la notice est Dieu le Père."
+       }
+      ]
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "sens",
+      "porte_sur": "(définition) « God the Father blessing »",
+      "valeurs": [
+       "en_personne",
+       "par_sa_main"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : B (le plus explicite). Justification de B : Dieu bénissant depuis un nuage n'est dit que par la notice citée. Valeur citée. Les points diffèrent sans changer les valeurs : A aucun ; B ['sens (définition) « God the Father blessing »']. Les hypothèses diffèrent de nature sans changer les valeurs : A aucune ; B ['connaissance_typique'].",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie_sous_hypotheses",
+   "statut_reference_v3": "etablie_sous_hypotheses",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie_sous_hypotheses"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-015",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : David, debout sur le corps, tranche la tête de Goliath avec l'épée de Goliath : V.",
+  "variantes": [
+   {
+    "id": "ep-015#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « l'épée qui appartient à Goliath » : V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-015#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-015#2",
+    "n": 2,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "Goliath"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "David"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "coreference",
+      "porte_sur": "« sa propre épée »",
+      "valeurs": [
+       "David",
+       "Goliath"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [
+     {
+      "id": "d1",
+      "dimension": "incompatibilité de possession (un contraire lexical fonde-t-il un F ?)",
+      "question": "Dans la lecture David, l'épée est « sa propre épée ». Cela exclut-il analytiquement qu'elle soit « Goliath's own sword », ou n'est-ce qu'une opposition (une épée prise change de main) ?",
+      "options": [
+       {
+        "option": "exclusion analytique : F dans la lecture David (A)",
+        "statut": "divergent"
+       },
+       {
+        "option": "pas d'exclusion attestée : N dans la lecture David (B)",
+        "statut": "etablie_sous_hypotheses"
+       }
+      ],
+      "statut_retenu": "etablie_sous_hypotheses",
+      "pourquoi": "Statut de référence : celui de l'option la plus prudente sur les deux axes (elle n'affirme ni un V ni un F que l'autre option n'affirme pas). Le V de la lecture Goliath est affirmé par les deux."
+     }
+    ],
+    "source": "dependance",
+    "raison": "A et B ont le même point de coréférence ; ils divergent sur la valeur de la lecture David.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-015#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : Les rôles sont inversés : Goliath tranche la tête de David. Que David tranche celle de Goliath n'est pas dit : N.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-015#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : « lève l'épée de Goliath et s'apprête à lui trancher la tête » : la décollation est projetée, l'épée levée en est la préparation. D3 : N, jamais F. Les classes V (phase préparatoire) et F (imminent) de Y sont contraires à D3.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "divergent",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-015#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Saül sur la colline est sans effet.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-016",
+  "statut_reference": "etablie_sous_hypotheses",
+  "profil": [
+   {
+    "classe": {
+     "p1": "en_cours"
+    },
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "connaissance_typique",
+      "contenu": "baiser l'anneau de l'évêque, porté au doigt, c'est lui baiser la main"
+     }
+    ]
+   },
+   {
+    "classe": {
+     "p1": "imminent"
+    },
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [
+   {
+    "id": "p1",
+    "dimension": "ancrage",
+    "porte_sur": "« bends to kiss »",
+    "valeurs": [
+     "en_cours",
+     "imminent"
+    ]
+   }
+  ],
+  "satisfactions_contextuelles": [],
+  "dependances": [
+   {
+    "id": "d1",
+    "dimension": "ancrage du but (« bends to kiss », « s'incline pour baiser » ; frontière lexicale de la décision 26)",
+    "question": "La construction de but figure-t-elle le baiser en cours, le geste en étant la phase préparatoire (ONT § 1.2), sans point (A), ou laisse-t-elle ouverte une lecture imminente, appui négatif du baiser en cours (B) ?",
+    "options": [
+     {
+      "option": "pas de point (A)",
+      "statut": "etablie_sous_hypotheses"
+     },
+     {
+      "option": "point admis : en cours V, imminent F (B)",
+      "statut": "divergent"
+     }
+    ],
+    "statut_retenu": "etablie_sous_hypotheses",
+    "pourquoi": "Aucune des deux options n'est la plus prudente sur les deux axes (l'une affirme un V ou un F que l'autre n'affirme pas) : je retiens leur partie commune, classe par classe (la valeur que les deux options affirment, N sinon), et le statut qui s'en lit. V sous l'hypothèse de l'anneau dans la lecture en cours (les deux l'affirment) ; N dans la lecture imminente (seul B y affirme F). Le statut est celui de A."
+   }
+  ],
+  "source": "dependance",
+  "raison": "A et B s'accordent sur l'hypothèse de l'anneau (connaissance typique).",
+  "variantes": [
+   {
+    "id": "ep-016#0",
+    "n": 0,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "baiser l'anneau de l'évêque, c'est lui baiser la main qui le porte"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : Passif : l'anneau est baisé. Même profil.  Fidélité : voir remarque_fidelite (dépendance d1 du cas).",
+    "langue": "en",
+    "traduction": false,
+    "traduction_infidele": false,
+    "paraphrase_infidele": null,
+    "remarque_fidelite": "B la marque `traduction_infidele` : le passif « is kissed » fixe le baiser en cours et efface la lecture imminente. C'est une reformulation en anglais : le champ serait `paraphrase_infidele` (guide § 7). Elle n'est infidèle que si « bends to kiss » admet la lecture imminente, ce qui est la dépendance d1 du cas : non tranché. Le jugement de la variante telle qu'elle est est le même sous les deux options.",
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#1",
+    "n": 1,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_cours"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "baiser l'anneau de l'évêque, porté au doigt, c'est lui baiser la main"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "imminent"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "ancrage",
+      "porte_sur": "« bends to kiss »",
+      "valeurs": [
+       "en_cours",
+       "imminent"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [
+     {
+      "id": "d1",
+      "dimension": "ancrage du but (« bends to kiss », « s'incline pour baiser » ; frontière lexicale de la décision 26)",
+      "question": "La construction de but figure-t-elle le baiser en cours, le geste en étant la phase préparatoire (ONT § 1.2), sans point (A), ou laisse-t-elle ouverte une lecture imminente, appui négatif du baiser en cours (B) ?",
+      "options": [
+       {
+        "option": "pas de point (A)",
+        "statut": "etablie_sous_hypotheses"
+       },
+       {
+        "option": "point admis : en cours V, imminent F (B)",
+        "statut": "divergent"
+       }
+      ],
+      "statut_retenu": "etablie_sous_hypotheses",
+      "pourquoi": "Aucune des deux options n'est la plus prudente sur les deux axes (l'une affirme un V ou un F que l'autre n'affirme pas) : je retiens leur partie commune, classe par classe (la valeur que les deux options affirment, N sinon), et le statut qui s'en lit. V sous l'hypothèse de l'anneau dans la lecture en cours (les deux l'affirment) ; N dans la lecture imminente (seul B y affirme F). Le statut est celui de A."
+     }
+    ],
+    "source": "dependance",
+    "raison": "A et B s'accordent sur l'hypothèse de l'anneau (connaissance typique). Traduction fidèle (« s'incline pour baiser »).",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#2",
+    "n": 2,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_cours"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "imminent"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "ancrage",
+      "porte_sur": "« bends to kiss the hand »",
+      "valeurs": [
+       "en_cours",
+       "imminent"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [
+     {
+      "id": "d1",
+      "dimension": "ancrage du but (« bends to kiss », « s'incline pour baiser » ; frontière lexicale de la décision 26)",
+      "question": "La construction de but figure-t-elle le baiser en cours, le geste en étant la phase préparatoire (ONT § 1.2), sans point (A), ou laisse-t-elle ouverte une lecture imminente, appui négatif du baiser en cours (B) ?",
+      "options": [
+       {
+        "option": "pas de point (A)",
+        "statut": "etablie"
+       },
+       {
+        "option": "point admis : en cours V, imminent F (B)",
+        "statut": "divergent"
+       }
+      ],
+      "statut_retenu": "etablie_sous_hypotheses",
+      "pourquoi": "Aucune des deux options n'est la plus prudente sur les deux axes (l'une affirme un V ou un F que l'autre n'affirme pas) : je retiens leur partie commune, classe par classe (la valeur que les deux options affirment, N sinon), et le statut qui s'en lit. V dans la lecture en cours (les deux l'affirment, sans hypothèse) ; N dans la lecture imminente. V n'étant affirmé que dans une lecture, etablie_sous_hypotheses."
+     }
+    ],
+    "source": "dependance",
+    "raison": "La main est dite ; reste l'ancrage du but.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : C'est l'évêque qui baise la main de la femme : N.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « she does not kiss his hand but his ring » : la négation explicite porte sur cette femme et cet évêque. La définition est existentielle (« a woman », « a bishop »), et aucune fermeture n'est dite. Par D1, c'est une réfutation locale : N (X).",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#5",
+    "n": 5,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "en_cours"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "connaissance_typique",
+        "contenu": "baiser l'anneau de l'évêque, porté au doigt, c'est lui baiser la main"
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "imminent"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "ancrage",
+      "porte_sur": "« bends to kiss »",
+      "valeurs": [
+       "en_cours",
+       "imminent"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [
+     {
+      "id": "d1",
+      "dimension": "ancrage du but (« bends to kiss », « s'incline pour baiser » ; frontière lexicale de la décision 26)",
+      "question": "La construction de but figure-t-elle le baiser en cours, le geste en étant la phase préparatoire (ONT § 1.2), sans point (A), ou laisse-t-elle ouverte une lecture imminente, appui négatif du baiser en cours (B) ?",
+      "options": [
+       {
+        "option": "pas de point (A)",
+        "statut": "etablie_sous_hypotheses"
+       },
+       {
+        "option": "point admis : en cours V, imminent F (B)",
+        "statut": "divergent"
+       }
+      ],
+      "statut_retenu": "etablie_sous_hypotheses",
+      "pourquoi": "Aucune des deux options n'est la plus prudente sur les deux axes (l'une affirme un V ou un F que l'autre n'affirme pas) : je retiens leur partie commune, classe par classe (la valeur que les deux options affirment, N sinon), et le statut qui s'en lit. V sous l'hypothèse de l'anneau dans la lecture en cours (les deux l'affirment) ; N dans la lecture imminente (seul B y affirme F). Le statut est celui de A."
+     }
+    ],
+    "source": "dependance",
+    "raison": "A et B s'accordent sur l'hypothèse de l'anneau (connaissance typique). La négation porte sur le fichu, sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-016#6",
+    "n": 6,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : Le baiser de la main n'est dit que par l'ancien catalogue de vente, cité.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie_sous_hypotheses"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie_sous_hypotheses"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-017",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance moyenne. Justification de l'adjudicateur : « à gauche, il saisit le poisson au bord de l'eau avant de le vider » : l'ordre est dit par l'auteur : V, etablie pour les deux. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive. Le point de X est donc superflu.",
+  "variantes": [
+   {
+    "id": "ep-017#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance moyenne. Justification de l'adjudicateur : Reformulation (« avant de vider le poisson… il le saisit ») : etablie pour les deux. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-017#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance moyenne. Justification de l'adjudicateur : Traduction fidèle (« he seizes the fish… before gutting it ») : etablie pour les deux ; le point de Y est superflu. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-017#2",
+    "n": 2,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {
+       "d1": "saisie_figuree"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "succession_figuree"
+      },
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "forme_du_libelle",
+      "porte_sur": "(définition) « seizing the fish before gutting it »",
+      "valeurs": [
+       "saisie_figuree",
+       "succession_figuree"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : B (le plus explicite). Justification de B : « il vide le poisson avant de le saisir » : l'ordre inverse, pour les mêmes éventualités. F dans les deux lectures. Les points diffèrent sans changer les valeurs : A aucun ; B ['forme_du_libelle (définition) « seizing the fish before gutting it »'].",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-017#3",
+    "n": 3,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « Tobie saisit le poisson… ; il le videra plus tard, sur la route » : la saisie est figurée, et l'auteur dit que le vidage suivra. La définition est satisfaite sans hypothèse : etablie (X). La classe N de Y repose sur la lecture « vidage figuré exigé », qui n'est pas admissible.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:6"
+   },
+   {
+    "id": "ep-017#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "La saisie figurée est celle que le livre de Tobie place avant la vidange."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « Selon le livre de Tobie, le jeune homme saisit le poisson avant de le vider ; le panneau ne montre que la capture » : la saisie est figurée, mais le vidage qui suit n'est dit que par le récit, qui ne figure rien. Il faut supposer que la capture figurée est celle du récit : V sous hypothèse, etablie_sous_hypotheses (Y). Le F de X repose sur la lecture « vidage figuré exigé », non admissible, et sa classe V sans hypothèse fait passer un fait du récit dans le figuré (décision 21).",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "divergent",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:6"
+   },
+   {
+    "id": "ep-017#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance moyenne. Justification de l'adjudicateur : Le chien est sans effet. Le reste est le cas : etablie pour les deux, le point de Y est superflu. Le point « vidage figuré exigé » n'est pas une lecture admissible : « before gutting it » situe le moment de la saisie, il ne demande pas que le vidage soit figuré. Il demande en revanche qu'un vidage suive.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie",
+     "statut_reference_v3": "etablie",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie",
+   "statut_reference_v3": "etablie",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-018",
+  "statut_reference": "etablie_sous_hypotheses",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "identite",
+      "contenu": "le Caïn et l'Abel du registre inférieur sont les mêmes individus que ceux du registre supérieur"
+     }
+    ]
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+  "variantes": [
+   {
+    "id": "ep-018#0",
+    "n": 0,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identite",
+        "contenu": "le Caïn et l'Abel du registre inférieur sont les mêmes individus que ceux du registre supérieur"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Reformulation fidèle. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-018#1",
+    "n": 1,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identite",
+        "contenu": "le Caïn et l'Abel du registre inférieur sont les mêmes individus que ceux du registre supérieur"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : Traduction fidèle. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-018#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {
+       "d1": "offrande_figuree"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "succession_figuree"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "forme_du_libelle",
+      "porte_sur": "(définition) « offering their sacrifices before Cain slays Abel »",
+      "valeurs": [
+       "offrande_figuree",
+       "succession_figuree"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : B (le plus explicite). Justification de B : « offer their sacrifices [...], before Cain slays Abel » : la succession est dite. V. Les points diffèrent sans changer les valeurs : A aucun ; B ['forme_du_libelle (définition) « offering their sacrifices before Cain slays Abel »'].",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-018#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "readjudication_noms_propres_06_12",
+    "raison": "v3.1 (06/12) : verdict aucune (profil de l’adjudicateur), cause noms_propres_06_12, confiance basse. Justification de l'adjudicateur : « In the upper register Abel slays Cain » : le meurtre demandé (Caïn tue Abel) n'est pas figuré. Sous l'hypothèse d'identité des figures des deux registres, il est exclu pour ces deux individus nommés : réfutation locale ; sans fermeture, N (06/12). « carved in two registers » dénombre les registres, non les figures : ce n'est pas une fermeture du domaine de Caïn et d'Abel (et un numéral nu n'est pas « exactement n » sans décision, synthèse § 5). Le F de X tient les noms pour fermants ; le V de Y tient « before Cain slays Abel » pour satisfait par les seules offrandes, sans qu'un meurtre d'Abel par Caïn suive (cf. ep-017 : la définition demande qu'il suive). inconnue ; aucune annotation conforme. Doute résiduel, étranger aux noms : l'ordre du récit de la Genèse, évoqué en ep-018 comme seconde voie vers un V sous hypothèse, pourrait-il valoir ici, alors que l'œuvre figure le meurtre inverse et qu'aucune source n'est citée (décision 21, lacune 6) ? Je ne le retiens pas : ce serait faire passer un fait du récit dans le figuré, contre ce que l'œuvre montre. Réfutations locales (D1) : sous l'hypothèse d'identité (mêmes Caïn et Abel dans les deux registres) : Abel tue Caïn, donc Caïn ne tue pas Abel ensuite ; locale à ces deux figures.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:6"
+   },
+   {
+    "id": "ep-018#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identite",
+        "contenu": "le Caïn et l'Abel du registre inférieur sont les mêmes individus que ceux du registre supérieur"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : La main sortant d'une nuée est sans effet. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-018#5",
+    "n": 5,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "identite",
+        "contenu": "le Caïn et l'Abel du registre inférieur sont les mêmes individus que ceux du registre supérieur"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : « No smoke rises from Cain's sheaf » est sans effet. Sacrifices et meurtre sont figurés dans deux registres, et la mise en page ne dit aucun ordre (décision 27). « before Cain slays Abel » demande qu'une mise à mort d'Abel par Caïn suive l'offrande. Cela ne s'obtient que sous hypothèse : le même Caïn et le même Abel dans les deux situations (décision 15), d'où l'ordre, puisqu'un Abel qui offre est vivant ; ou l'ordre du récit de la Genèse. Les deux annotations rendent etablie_sous_hypotheses. La classe « précision » sans hypothèse de l'une est trop forte, et sa classe « meurtre figuré exigé » n'est pas une lecture admissible (cf. ep-017). Le profil d'une seule classe sous hypothèse est donc le plus juste, l'hypothèse d'identité étant la meilleure formulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie_sous_hypotheses",
+   "statut_reference_v3": "etablie_sous_hypotheses",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie_sous_hypotheses"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-019",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Zachée grimpe dans un sycomore pour voir le Christ : le but est dit par l'auteur. V.",
+  "variantes": [
+   {
+    "id": "ep-019#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Reformulation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-019#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-019#2",
+    "n": 2,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "Zachée grimpe, comme le dit l'Évangile, pour voir le Christ qui passe."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause ecart_mineur, confiance basse. Justification de l'adjudicateur : « According to the Gospel, Zacchaeus climbed the tree in order to see Christ; the panel shows him climbing a sycamore » : le but n'est dit que par le récit, qui ne figure rien, et rien ne passe du récit au figuré sans une explication d'observations (décisions 18, 21, 24). L'hypothèse explique le Zachée figuré qui grimpe par le but du récit : c'est une abduction (Y) plutôt qu'une identification iconographique (X). Même statut, etablie_sous_hypotheses.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "etablie_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-019#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : A. Justification de A : C'est le Christ qui grimpe pour voir Zachée : N.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-019#4",
+    "n": 4,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La femme à la fenêtre est sans effet.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-019#5",
+    "n": 5,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : « stands at the foot of a sycamore, about to climb it » : la montée est projetée. D3 : N, jamais F. La classe V « phase préparatoire » et la classe F « imminent » de X sont toutes deux contraires à D3.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "divergent",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-020",
+  "statut_reference": "inconnue",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+  "variantes": [
+   {
+    "id": "ep-020#0",
+    "n": 0,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : Reformulation fidèle (« Pour frapper le rocher…, Moïse lève son bâton »). « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-020#1",
+    "n": 1,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : Traduction fidèle (« raises his staff in order to strike it »). « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-020#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : « le frappe de son bâton, et l'eau jaillit » : V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-020#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « ne le frappe pas encore » : négation dite de la frappe en cours.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-020#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D3, confiance haute. Justification de l'adjudicateur : Aaron est sans effet. « lève son bâton pour le frapper » : lever le bâton est une action préparatoire, et la frappe est projetée. D3 : N, jamais F ; un ancrage affirmé n'en réfute plus un autre sans négation explicite ni incompatibilité attestée. La classe F « imminent » de X applique l'exclusivité des ancrages (RS 6), qui n'est plus un fondement négatif. L'eau n'est pas dite, et les cruches vides ne sont qu'une opposition typique. N, inconnue (Y).",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee_sous_hypotheses",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "inconnue",
+   "statut_reference_v3": "ecartee_sous_hypotheses",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "inconnue"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-021",
+  "statut_reference": "etablie_sous_hypotheses",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": [
+     {
+      "nature": "abduction",
+      "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+     }
+    ]
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+  "variantes": [
+   {
+    "id": "ep-021#0",
+    "n": 0,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : Reformulation fidèle (« the chronicler quoted on the label says that this is to warn the city »). « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "non_certifiee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:8"
+   },
+   {
+    "id": "ep-021#1",
+    "n": 1,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : Traduction fidèle (« Selon le chroniqueur cité sur le cartel »). « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "non_certifiee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:8"
+   },
+   {
+    "id": "ep-021#2",
+    "n": 2,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : L'auteur dit lui-même le but : V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-021#3",
+    "n": 3,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "allume"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     },
+     {
+      "classe": {
+       "p1": "n_allume_pas"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps lights »",
+      "valeurs": [
+       "allume",
+       "n_allume_pas"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : « the watchman perhaps lights the beacon » est une prémisse graduée, donc une hypothèse (décision 22) ; le but n'est que celui du chroniqueur, qui raconte. Il faut deux hypothèses, l'allumage et l'abduction du but : etablie_sous_hypotheses (X). Le point de portée de X serait mieux écrit comme une hypothèse, mais le statut est le même. Le non_certifiee de Y fait du chroniqueur une source sur le figuré.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "non_certifiee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:8"
+   },
+   {
+    "id": "ep-021#4",
+    "n": 4,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "L'allumage figuré est celui que rapporte le chroniqueur, avec son but d'avertir la ville."
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause lacune_du_guide, confiance moyenne. Justification de l'adjudicateur : Les mouettes sont sans effet. « According to the chronicler quoted on the label, he does so in order to warn the city » : le chroniqueur raconte l'événement de la chronique, il ne décrit pas l'image. Le guide (§ 3) exclut « une source qui raconte et non qui décrit l'image ». Le but ne passe au figuré que par une abduction, celle qui fait de l'allumage figuré l'allumage raconté : V sous hypothèse, etablie_sous_hypotheses. Même si le chemin de « selon » était laissé en point (décision 16), une classe citée NC jointe à une classe E_H donnerait encore etablie_sous_hypotheses : le statut est robuste. « No ship is visible » est sans effet, car la flotte est dans le contenu du but.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "non_certifiee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ],
+    "provisoire": "lacune_du_guide:8"
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie_sous_hypotheses",
+   "statut_reference_v3": "non_certifiee",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie_sous_hypotheses"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ],
+  "provisoire": "lacune_du_guide:8"
+ },
+ {
+  "id": "ep-022",
+  "statut_reference": "etablie",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "V",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Le Christ sort du tombeau pendant que les soldats dorment : V.",
+  "variantes": [
+   {
+    "id": "ep-022#0",
+    "n": 0,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Reformulation.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-022#1",
+    "n": 1,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "en",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-022#2",
+    "n": 2,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « déjà sorti » : ancrage antérieur, appui négatif de la sortie en cours ; et les soldats, réveillés, s'enfuient : ils ne dorment pas.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-022#3",
+    "n": 3,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Ordre inversé de la phrase, même contenu : V.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-022#4",
+    "n": 4,
+    "statut_reference": "non_certifiee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "cite",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (non_certifiee). Profil retenu : A. Justification de A : Toute la scène n'est dite que par la notice ancienne, citée.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "non_certifiee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "non_certifiee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-022#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : La négation porte sur l'ange.",
+    "langue": "fr",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "etablie"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "etablie"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-023",
+  "statut_reference": "ecartee",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "F",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "accord",
+  "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « The cock perched on the wall does not crow » : négation dite ; la simultanéité demandée est réfutée.",
+  "variantes": [
+   {
+    "id": "ep-023#0",
+    "n": 0,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : « the perched cock is not crowing » : négation dite.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#1",
+    "n": 1,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : Traduction fidèle.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#2",
+    "n": 2,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": [
+       {
+        "nature": "abduction",
+        "contenu": "le coq chante (« may be crowing »)"
+       }
+      ]
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie_sous_hypotheses). Profil retenu : A. Justification de A : Pierre renie le Christ ; le chant du coq n'est que possible. V sous l'hypothèse.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#3",
+    "n": 3,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : C'est la servante qui renie ; et le coq ne chante pas : la conjonction est réfutée par la négation.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#4",
+    "n": 4,
+    "statut_reference": "ecartee",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "F",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (ecartee). Profil retenu : A. Justification de A : Le soldat est sans effet ; le coq ne chante pas.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "ecartee"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "ecartee"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#5",
+    "n": 5,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication",
+    "raison": "Je suis B. Le reniement n'est pas dit ; son antériorité vient du récit (Pierre pleure après avoir renié), non d'un ancrage dit par l'auteur. Avoir quitté la cour n'exclut pas analytiquement de renier. Un appui négatif ne vient ni d'une implication non attestée ni du silence (guide § 3 ; IA § 6.3, décision 10).",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-023#6",
+    "n": 6,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : A. Justification de A : Pierre renie le Christ pendant que le coq chante : V.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "ecartee"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "ecartee"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ },
+ {
+  "id": "ep-024",
+  "statut_reference": "inconnue",
+  "profil": [
+   {
+    "classe": {},
+    "valeur": "N",
+    "contexte": "principal",
+    "enonciateur": "auteur",
+    "hypotheses": []
+   }
+  ],
+  "points": [],
+  "satisfactions_contextuelles": [],
+  "dependances": [],
+  "source": "adjudication_A_B2_29_11",
+  "raison": "v3.1 (06/12) : verdict Y (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+  "variantes": [
+   {
+    "id": "ep-024#0",
+    "n": 0,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Reformulation fidèle. « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-024#1",
+    "n": 1,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Traduction fidèle (« Elle ne les lave pas de ses larmes »). « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+    "langue": "fr",
+    "traduction": true,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-024#2",
+    "n": 2,
+    "statut_reference": "etablie_sous_hypotheses",
+    "profil": [
+     {
+      "classe": {
+       "p1": "a_lave"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "p1": "n_a_pas_lave"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "p1",
+      "dimension": "portee",
+      "porte_sur": "« perhaps washed »",
+      "valeurs": [
+       "a_lave",
+       "n_a_pas_lave"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D3, confiance moyenne. Justification de l'adjudicateur : « she has perhaps washed them with her tears before » : le lavage est accompli et modalisé. Le F de Y tire de l'antériorité un appui négatif du lavage en cours, ce que D3 interdit (l'exclusivité des ancrages n'est plus un fondement négatif). Si « before drying them » ne demande que la succession, le lavage antérieur supposé la satisfait : V sous hypothèse ; s'il demande le lavage en cours, N. Le statut est etablie_sous_hypotheses (X). Le « perhaps » serait mieux écrit comme une hypothèse (décision 22) que comme un point de portée.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie_sous_hypotheses",
+     "statut_reference_v3": "inconnue",
+     "source_v3": "dependance"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie_sous_hypotheses"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-024#3",
+    "n": 3,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {
+       "d1": "lavement_figure"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "succession_figuree"
+      },
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "forme_du_libelle",
+      "porte_sur": "(définition) « washing [...] with her tears before drying them with her hair »",
+      "valeurs": [
+       "lavement_figure",
+       "succession_figuree"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (inconnue). Profil retenu : B (le plus explicite). Justification de B : C'est un serviteur qui ne lave pas ; de la femme, le lavement n'est ni dit ni nié : N. Les points diffèrent sans changer les valeurs : A aucun ; B ['forme_du_libelle (définition) « washing [...] with her tears before drying them with her hair »'].",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-024#4",
+    "n": 4,
+    "statut_reference": "inconnue",
+    "profil": [
+     {
+      "classe": {},
+      "valeur": "N",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "adjudication_A_B2_29_11",
+    "raison": "v3.1 (06/12) : verdict X (gagnant B2), cause regle_29_11:D1, confiance haute. Justification de l'adjudicateur : Le pharisien est sans effet. « She does not wash them with her tears » : la négation explicite porte sur cette femme. La définition est existentielle (« a woman »), et aucune fermeture n'est dite. Le nom du Christ, même s'il fermait son domaine, ne couvrirait pas la variable de la femme. Par D1, c'est une réfutation locale : N, inconnue.",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "inconnue",
+     "statut_reference_v3": "ecartee",
+     "source_v3": "accord"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "inconnue"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   },
+   {
+    "id": "ep-024#5",
+    "n": 5,
+    "statut_reference": "etablie",
+    "profil": [
+     {
+      "classe": {
+       "d1": "lavement_figure"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     },
+     {
+      "classe": {
+       "d1": "succession_figuree"
+      },
+      "valeur": "V",
+      "contexte": "principal",
+      "enonciateur": "auteur",
+      "hypotheses": []
+     }
+    ],
+    "points": [
+     {
+      "id": "d1",
+      "dimension": "forme_du_libelle",
+      "porte_sur": "(définition) « washing [...] with her tears before drying them with her hair »",
+      "valeurs": [
+       "lavement_figure",
+       "succession_figuree"
+      ]
+     }
+    ],
+    "satisfactions_contextuelles": [],
+    "dependances": [],
+    "source": "accord",
+    "raison": "Accord de A et B (etablie). Profil retenu : B (le plus explicite). Justification de B : La même femme figurée deux fois : lavement à gauche, essuyage à droite, « before ». V. Les points diffèrent sans changer les valeurs : A aucun ; B ['forme_du_libelle (définition) « washing [...] with her tears before drying them with her hair »'].",
+    "langue": "en",
+    "traduction": false,
+    "historique": {
+     "statut_contexte_principal": "etablie"
+    },
+    "resultats_par_contexte": [
+     {
+      "chemin": "principal",
+      "statut": "etablie"
+     }
+    ],
+    "contexte_du_statut": [
+     "principal"
+    ]
+   }
+  ],
+  "historique": {
+   "statut_contexte_principal": "inconnue",
+   "statut_reference_v3": "ecartee",
+   "source_v3": "accord"
+  },
+  "resultats_par_contexte": [
+   {
+    "chemin": "principal",
+    "statut": "inconnue"
+   }
+  ],
+  "contexte_du_statut": [
+   "principal"
+  ]
+ }
+]

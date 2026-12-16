@@ -1,0 +1,89 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8b1e8ed1",
+  "notation": "97F",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "97",
+   "mots": "~ mythologie de l'antiquité classique",
+   "description": "le domaine de la mythologie classique, du parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses d'hommes en pierre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:métamorphose",
+      "marque": "non_distinctif",
+      "mots": "métamorphoses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:homme",
+      "marque": "difference",
+      "mots": "hommes"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "métamorphoses d'hommes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:pierre",
+      "marque": "difference",
+      "mots": "pierre"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "description": "résultat de la transformation : les hommes deviennent de la pierre",
+      "porte_sur": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "en"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Comme 97I : le « en » de résultat n'est pas un D5 ; le résultat par un élément autre (5.6, L5). « d'hommes » après un nom d'action, un seul participant : pas de D4 ; les hommes subissent le changement : patients (5.6). Doute : l'enfant 97F4 (les ossements de Sciron) n'a pas d'homme pour patient. Les métamorphoses sont dans le parent."
+}

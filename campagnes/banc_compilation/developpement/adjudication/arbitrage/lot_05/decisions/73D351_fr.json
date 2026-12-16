@@ -1,0 +1,70 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73D351",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/21e6b2da.json",
+    "empreinte": "fc74bacfe0f94487085888eb4bacec8be7ab576e90b07dc485d9c53964e40e59"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/21e6b2da/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/21e6b2da/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "le Christ patient de la flagellation",
+      "valeur_Y": "pas de Christ dans Φ (proposition facultative)",
+      "valeur_premiere": "le Christ patient de la flagellation",
+      "decision": "le Christ dans Φ, patient (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Jésus-Christ est généralement attaché à une colonne » : « généralement » porte sur « attaché à une colonne »"
+        },
+        {
+          "source": "parent",
+          "citation": "« le supplice de Jésus-Christ »",
+          "notation": "73D35"
+        }
+      ],
+      "motif": "Le 5.9 ne rend facultative que la partie que le marqueur introduit : « attaché à une colonne ». Le Christ, nommé par le libellé et que le parent donne pour le supplicié, reste dans Φ.",
+      "regles": []
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D2",
+      "valeur_Y": "pas de D2",
+      "valeur_premiere": "D2 « flagellation par des soldats, Jésus-Christ »",
+      "decision": "D2 relevé",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« la flagellation par des soldats, Jésus-Christ » : deux participants figurés nommés"
+        }
+      ],
+      "motif": "Accord rouvert contre un texte explicite (O-9) : le 2.1 fait un D2 d'un nom d'action dont au moins deux participants sont des figures nommées dans le libellé ; avec le Christ patient (point l1.phi), c'est le cas.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/21e6b2da.json",
+  "regles_creees": []
+}

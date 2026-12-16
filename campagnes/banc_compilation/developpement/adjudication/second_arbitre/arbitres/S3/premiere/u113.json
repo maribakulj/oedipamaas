@@ -1,0 +1,137 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5dc8df68",
+  "notation": "73F2632",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Philip meets the Eunuch",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« meets » : deux figures participantes, Philippe et l'eunuque"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F263",
+   "mots": "Ethiopian",
+   "description": "l'eunuque éthiopien, que le libellé ne qualifie pas ainsi"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe rencontre l'eunuque, qui voyage dans un char",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHILIP",
+      "marque": "non_distinctif",
+      "mots": "Philip"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:meet",
+      "marque": "difference",
+      "mots": "meets"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Philip meets"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:eunuch",
+      "marque": "non_distinctif",
+      "mots": "Eunuch"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "meets the Eunuch"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "Philip meets the Eunuch"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:travel",
+      "marque": "difference",
+      "mots": "travelling"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "who"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:chariot",
+      "marque": "difference",
+      "mots": "chariot"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:in",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "in"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(p), ['PHILIP']), evenement(v(e), meet), role(v(e), agent, v(p)), type(v(u), eunuch), role(v(e), patient, v(u)), distincts(v(p), v(u)), evenement(v(t), travel), role(v(t), agent, v(u)), type(v(c), chariot), relation(v(u), in, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D2 (rencontrer : Philippe, l'eunuque). La relative n'a qu'une figure : pas de D2 ; « in a chariot » : relation de la figure vers le lieu (R-3). « the Eunuch » : nom commun à majuscule, un type (5.3 ; l'autre langue l'écrit en minuscule). L'eunuque vient du parent, Philippe de toutes les sœurs : non distinctifs."
+}

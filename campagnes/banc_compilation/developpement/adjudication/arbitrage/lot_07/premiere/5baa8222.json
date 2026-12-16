@@ -1,0 +1,69 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5baa8222",
+    "notation": "31A4629(ERGOTISM)",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "empoisonnement : ergotisme",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« empoisonnement (avec NOM) » : « ergotisme » remplit la place du nom, une espèce d'empoisonnement",
+          "notation": "31A4629(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un empoisonnement qui est l'ergotisme",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:empoisonnement",
+            "marque": "non_distinctif",
+            "mots": "empoisonnement"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:ergotisme",
+            "marque": "difference",
+            "mots": "ergotisme"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), empoisonnement), type(v(x), ergotisme)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Notation à nom sans suffixe : pas de D8. La catégorie et l'espèce sont un seul référent (4.3, 5.13). J'écris le nom d'action comme le type d'un référent, et non comme un événement, parce qu'un élément type ne peut porter que sur un référent ; la sorte (individu) est un choix. L'empoisonnement vient du parent : non distinctif."
+}

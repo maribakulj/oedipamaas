@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(JASON)1",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/725bc7f2.json",
+  "empreinte": "568850631d67514b24c67f02e073d46d6e56c5b1c217c89700015b72ae724d01"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/725bc7f2/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/725bc7f2/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un événement union (lex:early_life, lex:infancy, lex:upbringing) dont Jason est patient ; contexte 98B(JASON)",
+   "valeur_Y": "un concept union des trois termes, aspect d'un theme dont Jason est le sujet",
+   "valeur_premiere": "comme X, sans contexte",
+   "decision": "l'événement et le rôle patient de Jason (4.9, 5.6) ; pas de contexte",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation d'un personnage de l'antiquité classique » : des noms d'état ou d'action, aucun mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "« early life » n'est pas un mot de rubrique de la liste du 4.9 ; l'autre langue le rend par « petite enfance », un nom d'état : un événement dont X est patient. La lecture en theme de Y est exclue. Le parent, que le libellé répète, est dans Φ et non en contexte (5.10) : le contexte de X est retiré.",
+   "regles": []
+  },
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "non_representable (L1)",
+   "valeur_premiere": "representable_equivalente",
+   "decision": "representable_equivalente",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation d'un personnage de l'antiquité classique » : des noms d'état ou d'action, aucun mot de rubrique (« vie », « histoire »)"
+    }
+   ],
+   "motif": "Conséquence du point l1.phi : sans theme, la lecture s'écrit exactement (q_ref de X).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/725bc7f2.json",
+ "regles_creees": []
+}

@@ -1,0 +1,115 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "21d7f59d",
+  "notation": "31AA4512",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "animals with human head",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe : des animaux et une tête humaine"
+    },
+    {
+     "source": "parent",
+     "citation": "« animals with human head » : le parent",
+     "notation": "31A4512"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA451",
+   "mots": "monsters ~ animals in general (of undetermined kind)",
+   "description": "le parent qualifié : monstres ~ animaux en général ; sa qualification est reprise par le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des animaux à tête humaine, et une figure humaine féminine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "animals",
+      "sorte": "entite",
+      "type": "lex:animal"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "head",
+      "sorte": "individu",
+      "type": "lex:head"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "human",
+      "porte_sur": "e2",
+      "propriete": "lex:human"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "with",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "female human figure",
+      "sorte": "individu",
+      "type": "lex:figure"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "female",
+      "porte_sur": "e5",
+      "propriete": "lex:female"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "human",
+      "porte_sur": "e5",
+      "propriete": "lex:human"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), animal), type(v(y), head), propriete(v(y), human), relation(v(x), with, v(y)), type(v(z), figure), propriete(v(z), female), propriete(v(z), human)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 (« with »). « - AA - » : pas de construction ; la qualification est un référent séparé, sans relation (5.8, 4.10 : le libellé n'en dit pas). Deux parents : l'un donne les animaux à tête humaine, l'autre la figure humaine féminine : aucun élément n'est une différence (cas permis)."
+}

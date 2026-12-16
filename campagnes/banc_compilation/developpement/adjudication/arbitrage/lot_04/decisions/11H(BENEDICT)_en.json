@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BENEDICT)",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/1039b8cf.json",
+    "empreinte": "136e7b73f71c84aafa78c42fc7caf10aea3382d82ab40305867aefbdddabf212"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/1039b8cf/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/1039b8cf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clé BENEDICT ; relation lex:of vers Nurcia",
+      "valeur_Y": "clés BENEDICT, BENEDICT OF NURCIA ; pas de Nurcia",
+      "valeur_premiere": "clé BENEDICT ; relation lex:of vers Nurcia",
+      "decision": "clé BENEDICT ; origine en relation",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Benedict of Nurcia » : un nom et une origine"
+        }
+      ],
+      "motif": "Le 5.3 : une origine (« of Rheims ») n'est pas une clé, c'est une relation vers un lieu ; la clé de la notation (BENEDICT) n'a pas l'origine.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Order » : sorte individu",
+      "valeur_Y": "« Order » : sorte entite",
+      "valeur_premiere": "« Order » : sorte entite",
+      "decision": "point de sorte : « Order », entite",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the Benedictine Order » : un ordre religieux, nom collectif"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne entite à un nom collectif ; un ordre religieux en est un (même décision qu'en 11HH(BRIDGET)6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/1039b8cf.json",
+  "regles_creees": []
+}

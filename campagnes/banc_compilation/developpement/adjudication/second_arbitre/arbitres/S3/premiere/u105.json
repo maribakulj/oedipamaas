@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4df475d9",
+  "notation": "26C6",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "wind as a human face",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier : le vent sous l'apparence d'un visage"
+    },
+    {
+     "source": "enfants",
+     "citation": "« with wings attached to the head » : une seule figure, le visage du vent",
+     "notation": "26C61"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le vent figuré en visage humain, qui souffle avec des joues arrondies",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:wind",
+      "marque": "non_distinctif",
+      "mots": "wind"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:face",
+      "marque": "difference",
+      "mots": "face"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:human",
+      "marque": "difference",
+      "mots": "human"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:blow",
+      "marque": "difference",
+      "mots": "blowing"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "blowing"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:cheek",
+      "marque": "difference",
+      "mots": "cheeks"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:rounded",
+      "marque": "difference",
+      "mots": "rounded"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "instrument",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), wind), type(v(x), face), propriete(v(x), human), evenement(v(e), blow), role(v(e), agent, v(x)), type(v(c), cheek), propriete(v(c), rounded), role(v(e), instrument, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le vent et un visage humain distinct de lui, liés par « as »",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c1": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« blowing » a pour sujet le visage, qui fait l'action du vent : une seule figure"
+    },
+    {
+     "source": "enfants",
+     "citation": "« with wings attached to the head » : la tête est celle de la figure du vent",
+     "notation": "26C61"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D5 meme_figure : un référent, le visage en type (3.9, 5.13). « with » régi par « blowing » : pas de D3 ; rôle instrument (R-36). Les joues ne sont pas rattachées au visage par une possession que le libellé ne dit pas (5.8). Le vent est dans le parent : non distinctif."
+}

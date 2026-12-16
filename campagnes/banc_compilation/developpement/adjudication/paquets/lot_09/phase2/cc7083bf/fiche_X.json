@@ -1,0 +1,49 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cc7083bf",
+  "notation": "92E41",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "92E4",
+   "mots": "l'étoile du soir et du matin",
+   "description": "glose du parent (Hespérus et Phosphorus) : que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la figure nommée Hespérus, aussi appelée Vesper",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Hespérus (Vesper)",
+      "sorte": "individu",
+      "nom": [
+       "HESPERUS",
+       "VESPER"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['HESPERUS', 'VESPER'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « (Vesper) » est une variante de nom (clé), pas D8 (la notation n'a pas de suffixe). Marque : le parent « Hespérus et Phosphorus, … » ne l'implique pas sur toute lecture (une énumération admettrait Phosphorus seul) et la sœur nomme Phosphorus : difference ; doute noté."
+}

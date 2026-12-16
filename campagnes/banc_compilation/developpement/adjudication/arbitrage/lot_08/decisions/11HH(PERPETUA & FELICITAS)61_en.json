@@ -1,0 +1,48 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(PERPETUA & FELICITAS)61",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/90d99bb4.json",
+    "empreinte": "5185a8027aaa58be51010b10874f04c8ef3e6d6d074033e21d63a06ea0d7e41b"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/90d99bb4/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/90d99bb4/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "relations lex:in de chaque sainte vers l'arène ; pas de distincts entre les saintes et le taureau",
+      "valeur_Y": "arène en rôle lieu de l'événement ; distincts entre chaque sainte et le taureau",
+      "valeur_premiere": "relations lex:in de chaque sainte vers l'arène ; pas de distincts avec le taureau",
+      "decision": "relations lex:in de chaque sainte vers l'arène (R-3), et distincts entre chaque sainte et le taureau (5.8)",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« are thrown before a wild bull in the arena » : le taureau, un animal, est une seconde figure ; « in the arena » est un complément de lieu prépositionnel"
+        }
+      ],
+      "motif": "R-3 : un complément de lieu prépositionnel est une relation de la figure vers le lieu, non un rôle lieu (Y). 5.8 : distincts entre deux référents présentés comme deux figures ; X les omet entre les saintes et le taureau.",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première omettait les distincts entre les saintes et le taureau, figure animale que le D2 lui-même compte : je retiens le 5.8."
+  },
+  "fiche_adjugee": "adjugees/90d99bb4.json",
+  "regles_creees": []
+}

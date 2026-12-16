@@ -1,0 +1,113 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "cc5b55f2",
+    "notation": "92N7",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "residuel"
+      ],
+      "etendue": "other gods of the underworld",
+      "precisions": {
+        "residuel": [
+          "autres"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« other » : la classe résiduelle"
+        },
+        {
+          "source": "soeurs",
+          "citation": "dieux et déesses précis des Enfers (Pluto, Hecate, Furies, Ker(es), Hypnos et Thanatos, dieux des rêves) : les cas des sœurs",
+          "notation": "92N1"
+        },
+        {
+          "source": "enfants",
+          "citation": "« other gods of the underworld (with NAME) »",
+          "notation": "92N7(...)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92N",
+      "mots": "gods of the underworld",
+      "description": "les dieux des Enfers"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des dieux des Enfers autres que ceux des sœurs",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "entite",
+            "type": "lex:god",
+            "mots": "gods"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:underworld",
+            "mots": "underworld"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "de": "e1",
+            "relation": "lex:of",
+            "vers": "e2",
+            "mots": "of"
+          },
+          {
+            "id": "e4",
+            "nature": "residu",
+            "marque": "difference",
+            "classe": [
+              "e1",
+              "e2",
+              "e3"
+            ],
+            "sauf": "les cas des sœurs 92N1, 92N2, 92N3, 92N4, 92N5, 92N6",
+            "mots": "other"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L4",
+            "description": "classe résiduelle : « ce que ne couvrent pas les sœurs »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lecture résiduelle (4.5) : les sœurs sont des dieux précis des Enfers, et « other » est dit; la lecture « en général » n'a aucune source. « of the underworld » : « of » + lieu, relation sans construction. La classe est héritée du parent : non distinctive."
+}

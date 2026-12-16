@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(STEPHEN)9",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/78ac5c73.json",
+  "empreinte": "ace7377848ab1d9a885dd66804ee5d7280573b038f8c6aafcae21cf407a2e9af"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/78ac5c73/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/78ac5c73/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e4",
+   "valeur_X": "« male » : difference",
+   "valeur_Y": "« male » : non_distinctif",
+   "valeur_premiere": "non_distinctif (dans le type male_saint)",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … of male saint » dans toutes les sœurs"
+    }
+   ],
+   "motif": "« male saint », générique du gabarit, est dans toutes les sœurs : non distinctif (§ 6). Le portrait distingue.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/78ac5c73.json",
+ "regles_creees": []
+}

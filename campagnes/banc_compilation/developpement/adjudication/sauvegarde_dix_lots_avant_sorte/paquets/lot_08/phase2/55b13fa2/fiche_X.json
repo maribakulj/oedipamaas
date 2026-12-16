@@ -1,0 +1,63 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "55b13fa2",
+  "notation": "41B123",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "41B12",
+   "mots": "mode de combustion",
+   "description": "la combustion comme processus ; le libellé en reprend le mot"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "du gaz dégagé par la combustion",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(g),gaz), type(v(c),combustion), relation(v(g),'dégagé_par',v(c))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "gaz",
+      "sorte": "individu",
+      "type": "lex:gaz"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "combustion",
+      "sorte": "concept",
+      "type": "lex:combustion"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "dégagé par",
+      "de": "e1",
+      "relation": "lex:dégagé_par",
+      "vers": "e2"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« gaz dégagé par la combustion » : participe + préposition porté en relation (5.2) ; la combustion n'est pas une figure : pas de D2. Le parent dit « mode de combustion » : la combustion est non distinctive."
+}

@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "45B13",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/59108093.json",
+  "empreinte": "894bc361e6d54bb758c91d0b41ec40947ab5a2513e472120e73e9578d82d399a"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/59108093/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/59108093/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e3 : relation lex:at de l'événement « arrival » vers le poste (mots « at »)",
+   "valeur_Y": "e3 : rôle lieu de « arrival » tenu par le poste (mots « at company station »)",
+   "valeur_premiere": "comme X",
+   "decision": "relation lex:at de l'événement vers le poste de la compagnie",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« arrival at company station » : un complément de lieu introduit par « at », l'arrivant n'étant pas dit"
+    }
+   ],
+   "motif": "Le lieu où l'on arrive est le but d'un déplacement : une relation vers le lieu (3.6), qui prend la préposition (5.2) ; l'arrivant n'est pas dit, la relation part de l'événement (R-3). Le rôle lieu de Y est contraire à cette écriture. Les mots de e4 (« service » ou « military service ») ne changent pas Φ.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/59108093.json",
+ "regles_creees": []
+}

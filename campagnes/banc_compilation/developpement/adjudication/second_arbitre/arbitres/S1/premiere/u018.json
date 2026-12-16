@@ -1,0 +1,114 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "92514278",
+  "notation": "11Q611",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "'ex voto', votive image or object",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une virgule entre deux noms (« 'ex voto' », « votive image or object ») : un D1 (2.1)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'ex-voto', image votive ou objet votif » : autant de termes ; aucun mot-clé (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "votive image or object",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre deux noms de même niveau"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "object",
+   "precisions": {
+    "ellipse": [
+     "tete_seule"
+    ]
+   },
+   "restitution": "votive image or votive object",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« image votive ou objet votif » : l'adjectif porte sur les deux termes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11Q61",
+   "mots": "giving",
+   "description": "le don d'un ex-voto, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ex-voto, une image votive ou un objet votif",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:ex_voto",
+        {
+         "union": [
+          "lex:votive_image",
+          "lex:votive_object"
+         ]
+        }
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "'ex voto', votive image or object"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), ex_voto), type(v(x), votive_image), type(v(x), votive_object)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La virgule entre deux noms est un D1 (2.1 ; l'apposition non déclencheuse est celle d'un nom propre et de sa désignation) ; aucune source de synonymes : énumération. « or » : alternative ; « votive » porte sur les deux termes (D13 tête seule, par l'autre langue). Une union de types composés (5.2). Le parent implique un ex-voto, donc l'union : non distinctif (pas de sœur). « 'ex voto' » : terme latin, non un sens marqué (lex:). Doute : une lecture en apposition (un ex-voto, qui est une image ou un objet votif) donnerait un Φ plus étroit."
+}

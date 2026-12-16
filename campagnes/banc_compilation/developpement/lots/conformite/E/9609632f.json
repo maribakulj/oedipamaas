@@ -1,0 +1,11 @@
+{
+  "id": "9609632f",
+  "notation": "73F26121",
+  "langue": "fr",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

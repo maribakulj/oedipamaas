@@ -1,0 +1,33 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "ba9216d2", "notation": "31A22232", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des seins qui donnent du lait",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "entite", "type": "lex:breast", "marque": "non_distinctif", "mots": "breasts"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:give", "marque": "difference", "mots": "giving"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "breasts giving"},
+          {"id": "e4", "nature": "referent", "sorte": "individu", "type": "lex:milk", "marque": "difference", "mots": "milk"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "patient", "participant": "e4", "marque": "difference", "mots": "giving milk"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(b), breast), evenement(v(e), give), role(v(e), agent, v(b)), type(v(m), milk), role(v(e), patient, v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : « giving » n'a aucune figure pour participant (des seins, du lait) ; un événement dans Φ, l'objet direct en patient (R-7). Les seins sont dans le parent : non distinctifs ; le lait et le don distinguent. Le guide ne dit pas la sorte d'un nom de matière (« milk ») : individu, le mot étant au singulier. Aucune appartenance à une figure n'est dite (5.8)."
+}

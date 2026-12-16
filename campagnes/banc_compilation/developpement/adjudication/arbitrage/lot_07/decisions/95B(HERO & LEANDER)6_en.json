@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "95B(HERO & LEANDER)6",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/658e5fda.json",
+    "empreinte": "0ea5d4d2a8d6d9c070ac6aeebfa10159138b60bf2680584471abe6c80e55d6bc"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/658e5fda/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/658e5fda/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D2",
+      "valeur_Y": "c3 relation_personnages (D2) « Hero and Leander - suffering, misfortune »",
+      "valeur_premiere": "pas de D2 (un événement par figure)",
+      "decision": "D2 « Hero and Leander - suffering, misfortune »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Hero and Leander - suffering, misfortune » : un nom d'action dont Héro et Léandre sont tous deux les patients"
+        }
+      ],
+      "motif": "2.1 : D2 pour un nom d'action dont au moins deux participants sont des figures « nommées dans le libellé ou héritées par le § 4.9 ». Les deux fiches écrivent un seul événement à deux patients figures. Adjudication § 4.2 bis : un déclencheur oublié est une erreur de la fiche qui l'oublie.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait un événement par figure (par analogie avec R-5, qui ne vise qu'un nom d'action au pluriel), donc sans D2 ; X et Y s'accordent sur un seul événement, accord non rouvert (O-9), et avec lui le D2 s'impose."
+  },
+  "fiche_adjugee": "adjugees/658e5fda.json",
+  "regles_creees": []
+}

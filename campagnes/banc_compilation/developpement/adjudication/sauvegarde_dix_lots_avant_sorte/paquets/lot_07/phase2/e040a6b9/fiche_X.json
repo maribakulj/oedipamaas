@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e040a6b9",
+  "notation": "23R32",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "12 dernières heures",
+   "precisions_en_alternative": {
+    "numeral": [
+     "cardinalite_figuree",
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« les 24 heures du jour et de la nuit » : un ensemble nommé de 24 heures, dont celle-ci est la moitié",
+     "notation": "23R3"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« les premières douze heures du jour » : même gabarit",
+     "notation": "23R31"
+    },
+    {
+     "source": "enfants",
+     "citation": "« 'Hore della notte' ('Hora prima', ... 'Hora duodecima') » : douze heures nommées",
+     "notation": "23R320"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23R3",
+   "mots": "les 24 heures du jour et de la nuit",
+   "description": "l'ensemble des 24 heures, dont les 12 dernières du jour sont une moitié"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "douze heures (au moins) figurées, les dernières du jour",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "cardinalite_figuree"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "collection",
+      "type": "lex:heure",
+      "marque": "non_distinctif",
+      "mots": "heures"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:dernier",
+      "marque": "difference",
+      "mots": "dernières"
+     },
+     {
+      "id": "e3",
+      "nature": "nombre",
+      "porte_sur": "e1",
+      "valeur": 12,
+      "marque": "non_distinctif",
+      "mots": "12"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:jour",
+      "marque": "non_distinctif",
+      "mots": "jour"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h), heure), propriete(v(h), dernier), nombre(v(h), 12), type(v(j), jour), relation(v(h), de, v(j))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les heures qui sont les douze dernières du jour, ensemble nommé, sans exiger douze figurations",
+   "choix": {
+    "c1": {
+     "fonction": "numeral",
+     "precision": "epithete_d_un_ensemble"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:heure",
+      "marque": "non_distinctif",
+      "mots": "heures"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:dernier",
+      "marque": "difference",
+      "mots": "dernières"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:jour",
+      "marque": "non_distinctif",
+      "mots": "jour"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(h), heure), propriete(v(h), dernier), type(v(j), jour), relation(v(h), de, v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Aucune source ne tranche entre cardinalité figurée et ensemble nommé (4.6) : le seul enfant liste douze heures, mais c'est une œuvre d'un auteur, non une exigence ; « douze » est mot-clé. « du jour » : « de » + chose, relation lex:de, pas de D4. Pas d'écartée."
+}

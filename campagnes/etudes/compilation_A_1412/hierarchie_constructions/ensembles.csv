@@ -1,0 +1,7 @@
+ensemble;constructions;lignes;lignes_ponderees;usage_brut;part_usage_gagnee;perdues
+defaut_top7_sans_A2;A1 A3 L11 L1b P3 R2 W1h;20041;20041.0;31106;0.1872;0
+defaut_top8;A1 A2 A3 L11 L1b P3 R2 W1h;24994;24994.0;36341;0.2187;75
+lecteur_scene;A3 L11 L1b R1 R2 R3;8628;8628.0;26095;0.1571;0
+lecteur_scene_plus_P3_W1h;A3 L11 L1b P3 R1 R2 R3 W1a W1h;12969;12969.0;44976;0.2707;24
+tables;A1 S1 S2 S6 S7 S8;17329;15019.9;10829;0.0652;1003
+tables_plus_lecteur;A1 A3 L1 L11 L1b L2 L3 P3 R1 R2 R3 S1 S2 S6 S7 S8 W1a W1h;33666;31356.9;61782;0.3719;2776

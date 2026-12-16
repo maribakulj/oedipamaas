@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71M54",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/fb969bef.json",
+    "empreinte": "7eb336d60b135d31aa1d7a411bb907fd66ed5e943aba757e3a6459c9b4c1a730"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/fb969bef/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/fb969bef/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« in a cave » : relation lex:in d'Élie vers la caverne",
+      "valeur_Y": "« in a cave » : rôle lieu de l'événement dwell",
+      "valeur_premiere": "« in a cave » : relation lex:in d'Élie vers la caverne",
+      "decision": "relation lex:in de la figure vers la caverne",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« he dwells in a cave » : la figure, Élie, est dite"
+        }
+      ],
+      "motif": "Un complément de lieu s'écrit par une relation de la figure vers le lieu ; il ne s'écrit pas par le rôle lieu (R-3).",
+      "regles": [
+        "R-3"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première n'écrivait pas « where » ; X et Y s'accordent sur une relation lex:where de la demeure vers le mont, accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/fb969bef.json",
+  "regles_creees": []
+}

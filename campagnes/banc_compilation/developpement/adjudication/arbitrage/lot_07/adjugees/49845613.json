@@ -1,0 +1,74 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "49845613",
+    "notation": "25G3(DATE-PALM)",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "trees: date-palm",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« trees (with NAME) » : « date-palm » remplit la place du nom",
+          "notation": "25G3(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« trees: acacia » : même gabarit",
+          "notation": "25G3(ACACIA)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un arbre, qui est un palmier-dattier",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:tree",
+            "mots": "trees"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:date_palm",
+            "mots": "date-palm"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x),tree), type(v(x),date_palm)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Catégorie : un type de plus sur le même référent. « date-palm » : un mot à trait d'union, et mot-clé entier : un seul type (5.2)."
+}

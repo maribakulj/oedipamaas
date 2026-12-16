@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5139a0e0",
+  "notation": "12L13(THOR)",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "war and thunder",
+   "description": "coordination des deux compléments d'un même nom (« god of war and thunder ») : les deux domaines d'un même dieu, en conjonction",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« dieu de la guerre et du tonnerre »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« war », « thunder », « thunderbolt »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12L13(...)",
+   "mots": "representations ~ gods, demi-gods, heroes etc. (with NAME) (Germanic and Scandinavian religions)",
+   "description": "les représentations des dieux, demi-dieux et héros des religions germanique et scandinave, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thor, dieu de la guerre et du tonnerre",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "THOR",
+      "marque": "difference",
+      "mots": "Thor"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:god",
+      "marque": "non_distinctif",
+      "mots": "god"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:war",
+      "marque": "difference",
+      "mots": "war"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:thunder",
+      "marque": "difference",
+      "mots": "thunder"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(t), ['THOR']), type(v(t), god), type(v(w), war), relation(v(t), of, v(w)), type(v(h), thunder), relation(v(t), of, v(h))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "Thor, dieu de la guerre ou bien du tonnerre (un seul domaine suffit)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« god of war and thunder » : les deux compléments d'un même nom, prédiqués d'un seul individu ; ce ne sont pas des espèces que la notation couvrirait une à une"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Thor, god of … » : apposition (R-15, R-29), pas de D1 pour la virgule ; « god » est un type, impliqué par le parent (« gods »). « war and thunder » : D1 entre deux compléments d'un même nom ; aucune fonction de la liste ne convient (autre) : les deux sont dits. « of war » : of + chose, relation (3.7). La guerre et le tonnerre en sorte individu (R-25 : pas de marque de non-figuration). Le nom et les domaines distinguent."
+}

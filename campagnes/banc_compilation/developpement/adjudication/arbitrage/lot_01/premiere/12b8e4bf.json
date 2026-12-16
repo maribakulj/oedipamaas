@@ -1,0 +1,100 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "12b8e4bf",
+    "notation": "11H(CHRISTOPHER)2",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "early life of St. Christopher",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(CHRISTOPHER)2 : un nom entre parenthèses suivi du suffixe 2"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« martyrdom, suffering, misfortune, death of St. Christopher » : la même forme",
+          "notation": "11H(CHRISTOPHER)6"
+        },
+        {
+          "source": "enfants",
+          "citation": "« St. Christopher serving a king who is afraid of Satan » : un épisode de sa jeunesse",
+          "notation": "11H(CHRISTOPHER)21"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(CHRISTOPHER)",
+      "mots": "the giant and martyr",
+      "description": "Christophe géant et martyr ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la jeunesse de saint Christophe",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHRISTOPHER",
+            "marque": "non_distinctif",
+            "mots": "Christopher"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "St."
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": "lex:early_life",
+            "marque": "difference",
+            "mots": "early life"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "early life of St. Christopher"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CHRISTOPHER']), type(v(c), saint), evenement(v(e), early_life), role(v(e), patient, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« early life » : un nom d'état, non un mot de rubrique de la liste (4.9) : un événement dont Christophe est patient (5.6), et pas de D4 (3.7). « St. » : un type (5.3). Le saint est dans toutes les sœurs (« St. » ou « male saint ») : non distinctif. Le géant et martyr du parent n'est pas redit : contexte. Si « early life » est une rubrique (« vie »), la lecture devient un theme : le guide ne tranche pas."
+}

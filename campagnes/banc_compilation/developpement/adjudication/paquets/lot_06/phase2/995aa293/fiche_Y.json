@@ -1,0 +1,125 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "995aa293",
+  "notation": "92LL7141",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "fighting centaurs, centauromachy",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« centauromachy » seul : un seul des termes, tel quel (3.2, critère 2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« combat de centaures, centauromachie » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "fighting centaurs, centauromachy (in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la classe générale (4.5)"
+    },
+    {
+     "source": "parent",
+     "citation": "« fighting centaurs, centauromachy (in general) »",
+     "notation": "92L7141"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "female centaurs (in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la classe générale (4.5)"
+    },
+    {
+     "source": "parent",
+     "citation": "« … - LL - female centaurs (in general) »",
+     "notation": "92LL714"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des centaures qui se battent, ou une centauromachie, centaures femelles (en général)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:fighting_centaur",
+        "lex:centauromachy"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "fighting centaurs, centauromachy"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:female",
+      "marque": "non_distinctif",
+      "mots": "female"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x1), fighting_centaur), type(v(x1), centauromachy)]), propriete(v(x1), female)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents : tout non distinctif. Les deux « (in general) » : classe générale, sans élément residu (4.5), sans étendue possible autre que le groupe qu'elles suivent. « female » : propriété du référent unique (une union ne se décompose pas) : écriture non réglée. Synonymes par le seul mot-clé « centauromachy » ; Φ identique en énumération."
+}

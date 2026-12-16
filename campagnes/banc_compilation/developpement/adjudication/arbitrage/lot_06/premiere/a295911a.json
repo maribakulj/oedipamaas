@@ -1,0 +1,401 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a295911a",
+    "notation": "98C(CORNELIA)51",
+    "langue": "en"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Cornelia produces her two young sons, Tiberius and Gaius S. Gracchus, to a Roman matron who had shown off her jewellery",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 98C(CORNELIA)51 : un nom entre parenthèses suivi du suffixe 51 ; le libellé nomme Cornélie"
+        },
+        {
+          "source": "parent",
+          "notation": "98C(CORNELIA)5",
+          "citation": "« non-aggressive activities of Cornelia »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Cornelia produces her two young sons, Tiberius and Gaius S. Gracchus, to a Roman matron",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« produces » : l'agent (Cornélie), les patients (ses fils) et la destinataire (la matrone) sont des figures"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "her two young sons",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« her » et un nom de parenté, antécédent Cornélie"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« mother and son »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "two young sons",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« two » est repris par deux noms apposés (Tiberius, Gaius) : les deux fils sont montrés"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "Tiberius and Gaius S. Gracchus",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms propres d'individus distincts, sans prédicat entre eux"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c6",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "Tiberius",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "Tiberius S. Gracchus and Gaius S. Gracchus",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« Tiberius Gracchus et Caius S.Gracchus » : le nom de famille est dit pour les deux"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Gracchus (Tiberius) »"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "« Tiberius » se lit seul ; la reprise du nom de famille est une lecture de portée (3.11)"
+        }
+      ]
+    },
+    {
+      "id": "c7",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "her jewellery",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« her », antécédent la matrone"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "98C(CORNELIA)5",
+      "mots": "non-aggressive activities",
+      "description": "la rubrique des activités non agressives, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Cornélie présente ses deux jeunes fils, Tiberius et Gaius Sempronius Gracchus, à une matrone romaine qui avait fait étalage de ses bijoux",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CORNELIA",
+            "marque": "non_distinctif",
+            "mots": "Cornelia"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:produce",
+            "marque": "difference",
+            "mots": "produces"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Cornelia produces"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "TIBERIUS S. GRACCHUS",
+            "marque": "difference",
+            "mots": "Tiberius"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e4",
+            "type": "lex:son",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:young",
+            "marque": "difference",
+            "mots": "young"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "her"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "GAIUS S. GRACCHUS",
+            "marque": "difference",
+            "mots": "Gaius S. Gracchus"
+          },
+          {
+            "id": "e9",
+            "nature": "type",
+            "porte_sur": "e8",
+            "type": "lex:son",
+            "marque": "difference",
+            "mots": "sons"
+          },
+          {
+            "id": "e10",
+            "nature": "propriete",
+            "porte_sur": "e8",
+            "propriete": "lex:young",
+            "marque": "difference",
+            "mots": "young"
+          },
+          {
+            "id": "e11",
+            "nature": "relation",
+            "de": "e8",
+            "relation": "lex:of",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "her"
+          },
+          {
+            "id": "e12",
+            "nature": "distincts",
+            "entre": [
+              "e4",
+              "e8"
+            ],
+            "marque": "difference",
+            "mots": "two"
+          },
+          {
+            "id": "e13",
+            "nature": "distincts",
+            "entre": [
+              "e4",
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "her"
+          },
+          {
+            "id": "e14",
+            "nature": "distincts",
+            "entre": [
+              "e8",
+              "e1"
+            ],
+            "marque": "difference",
+            "mots": "her"
+          },
+          {
+            "id": "e15",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "produces her two young sons"
+          },
+          {
+            "id": "e16",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e8",
+            "marque": "difference",
+            "mots": "produces her two young sons"
+          },
+          {
+            "id": "e17",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:matron",
+            "marque": "difference",
+            "mots": "matron"
+          },
+          {
+            "id": "e18",
+            "nature": "propriete",
+            "porte_sur": "e17",
+            "propriete": "lex:roman",
+            "marque": "difference",
+            "mots": "Roman"
+          },
+          {
+            "id": "e19",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "destinataire",
+            "participant": "e17",
+            "marque": "difference",
+            "mots": "to a Roman matron"
+          },
+          {
+            "id": "e20",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e17"
+            ],
+            "marque": "difference",
+            "mots": "to"
+          },
+          {
+            "id": "e21",
+            "nature": "evenement",
+            "predicat": "lex:show_off",
+            "marque": "difference",
+            "mots": "shown off"
+          },
+          {
+            "id": "e22",
+            "nature": "role",
+            "evenement": "e21",
+            "role": "agent",
+            "participant": "e17",
+            "marque": "difference",
+            "mots": "who had shown off"
+          },
+          {
+            "id": "e23",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:jewellery",
+            "marque": "difference",
+            "mots": "jewellery"
+          },
+          {
+            "id": "e24",
+            "nature": "role",
+            "evenement": "e21",
+            "role": "patient",
+            "participant": "e23",
+            "marque": "difference",
+            "mots": "shown off her jewellery"
+          },
+          {
+            "id": "e25",
+            "nature": "relation",
+            "de": "e23",
+            "relation": "lex:of",
+            "vers": "e17",
+            "marque": "difference",
+            "mots": "her"
+          },
+          {
+            "id": "e26",
+            "nature": "distincts",
+            "entre": [
+              "e23",
+              "e17"
+            ],
+            "marque": "difference",
+            "mots": "her"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['CORNELIA']), evenement(v(e), produce), role(v(e), agent, v(c)), nom(v(t), ['TIBERIUS S. GRACCHUS']), type(v(t), son), propriete(v(t), young), relation(v(t), of, v(c)), nom(v(g), ['GAIUS S. GRACCHUS']), type(v(g), son), propriete(v(g), young), relation(v(g), of, v(c)), distincts(v(t), v(g)), distincts(v(t), v(c)), distincts(v(g), v(c)), role(v(e), patient, v(t)), role(v(e), patient, v(g)), type(v(m), matron), propriete(v(m), roman), role(v(e), destinataire, v(m)), distincts(v(c), v(m)), evenement(v(s), show_off), role(v(s), agent, v(m)), type(v(j), jewellery), role(v(s), patient, v(j)), relation(v(j), of, v(m)), distincts(v(j), v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "« her two young sons, Tiberius and Gaius S. Gracchus » : les noms sont apposés aux deux fils (5.13, un référent par figure) ; « two » s'écrit par deux référents distincts (4.6), sans collection. Le nom de famille, dit une fois, est restitué pour Tiberius (D13 autre ; l'autre langue et les mots-clés l'appuient). La relative « who had shown off » décrit la matrone : écrite dans Φ (5.1), bien qu'au plus-que-parfait. Cornélie est dans le parent : non distinctive."
+}

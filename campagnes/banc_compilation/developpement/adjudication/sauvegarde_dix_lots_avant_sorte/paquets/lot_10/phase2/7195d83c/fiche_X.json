@@ -1,0 +1,45 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7195d83c",
+  "notation": "43C3963",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "43C396",
+   "mots": "(medieval) fighting contest",
+   "description": "un combat, médiéval"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un tournoi",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "predicat": "lex:tournament",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "tournament"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "evenement(v(e),tournament)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Classe simple. « tournament » est un nom d'événement : écrit comme événement ; le parent « (medieval) fighting contest » reste hors Φ (contexte). Choix événement ou référent non réglé par le guide."
+}

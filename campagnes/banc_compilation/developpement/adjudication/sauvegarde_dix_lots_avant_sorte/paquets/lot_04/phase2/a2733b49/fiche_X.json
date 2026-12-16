@@ -1,0 +1,56 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2733b49",
+  "notation": "46C285",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "manoeuvrer un navire",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:manoeuvrer",
+      "marque": "non_distinctif",
+      "mots": "manoeuvrer"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:navire",
+      "marque": "difference",
+      "mots": "navire"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "un navire"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), manoeuvrer), type(v(e2), navire), role(v(e1), patient, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Aucun déclencheur : verbe à l'infinitif, un seul complément (un objet). Le parent (« manoeuvre maritime ») donne la manoeuvre ; le navire n'y est pas dit : `difference`. Aucun agent n'est dit, aucun n'est écrit."
+}

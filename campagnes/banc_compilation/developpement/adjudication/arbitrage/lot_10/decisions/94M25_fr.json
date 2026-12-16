@@ -1,0 +1,65 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94M25",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/f20b4eca.json",
+  "empreinte": "e6fe274b4642765b5e3b087ce7906de8123b6085b93211849487ac1098a7cb78"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/f20b4eca/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/f20b4eca/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D2 « Thésée amoureux de Phèdre »",
+   "valeur_Y": "aucune construction sur « amoureux de Phèdre »",
+   "valeur_premiere": "un D4 « amoureux de Phèdre »",
+   "decision": "aucune construction sur « amoureux de Phèdre »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Thésée amoureux de Phèdre » : un adjectif et son complément"
+    }
+   ],
+   "motif": "Le D2 demande un verbe, un participe à complément ou un nom d'action (2.1) : « amoureux » est un adjectif. Le D4 par « de » ne vaut qu'« après un nom qui n'est pas un nom d'action » (3.7) : la tête est ici un adjectif. Aucun déclencheur ; Φ écrit la relation lex:amoureux_de (accord des fiches). Ma lecture première relevait à tort un D4.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e1",
+   "valeur_X": "Thésée : difference",
+   "valeur_Y": "Thésée : non_distinctif",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« les amours de Thésée »"
+    }
+   ],
+   "motif": "Thésée est dans le parent (« les amours de Thésée ») et dans toutes les sœurs : non distinctif (§ 6). X le dit dans son commentaire et le marque pourtant différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première relevait un D4 sur « amoureux de Phèdre » ; le 3.7 ne le permet qu'après un nom."
+ },
+ "fiche_adjugee": "adjugees/f20b4eca.json",
+ "regles_creees": []
+}

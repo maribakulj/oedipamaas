@@ -1,0 +1,40 @@
+### dcb49e8b — 25F72(SQUID) (en)
+
+- **Libellé (en)** : molluscs: squid
+- **Libellé (fr)** : Persès (+ apothéose, déification)
+- **Parent(s)** :
+  - 25F72(...) — en : molluscs (with NAME) ; fr : mollusques (avec NOM)
+- **Sœurs** :
+  - 25F72(CUTTLE-FISH) — en : molluscs: cuttle-fish ; fr : mollusques : seiche
+  - 25F72(MUREX) — en : molluscs: murex ; fr : mollusques : murex
+  - 25F72(MUSSEL) — en : molluscs: mussel ; fr : mollusques : moules
+  - 25F72(NAUTILUS) — en : molluscs: nautilus ; fr : mollusques : nautile
+  - 25F72(OCTOPUS) — en : molluscs: octopus ; fr : mollusques : pieuvre
+  - 25F72(OYSTER) — en : molluscs: oyster ; fr : mollusques : huitre
+  - 25F72(POLYP) — en : molluscs: polyp ; fr : mollusques : polype
+  - 25F72(SNAIL) — en : molluscs: snail ; fr : mollusques : escargot
+  - 25FF72(...) — en : fabulous animals ~ molluscs (with NAME) ; fr : animaux fabuleux ~ mollusques (avec NOM)
+- **Enfants** :
+  - 25FF72(SQUID) — en : molluscs: squid - FF - fabulous animals ; fr : mollusques : calmar (calamar) - FF - animaux fabuleux
+- **Mots-clés (en)** :
+  - squid
+- **Mots-clés (fr)** :
+  - Gaia
+  - Persès
+  - Titans
+  - Uranus
+  - antiquité classique
+  - apothéose
+  - cosmogonie
+  - création
+  - dieux
+  - déesse
+  - histoire
+  - histoire ancienne
+  - malchance
+  - malheur
+  - mythologie
+  - progéniture
+  - souffrance
+  - théogonie
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,68 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31AA2363",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/6202f0ee.json",
+  "empreinte": "9df751899e837c1c7eaba5f6690ee9bb53ae3cbc9b257ff50e20516f12209464"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/6202f0ee/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/6202f0ee/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.fonctions",
+   "valeur_X": "epithetes_coordonnees et enumeration (deux lectures)",
+   "valeur_Y": "epithetes_coordonnees",
+   "valeur_premiere": "epithetes_coordonnees",
+   "decision": "epithetes_coordonnees",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« couché sur un flanc, étendu » : deux participes d'état d'une même figure, non des groupes nominaux"
+    }
+   ],
+   "motif": "R-9 : des termes qui ne sont pas des groupes nominaux (des participes d'état d'une même figure, l'exemple même de la règle) excluent l'énumération.",
+   "regles": [
+    "R-9"
+   ]
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "intrinseque",
+   "valeur_Y": "aucune",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« couché sur un flanc, étendu » : deux participes d'état d'une même figure, non des groupes nominaux"
+    }
+   ],
+   "motif": "Conséquence : la lecture l2 de X (énumération) est écartée.",
+   "regles": [
+    "R-9"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/6202f0ee.json",
+ "regles_creees": []
+}

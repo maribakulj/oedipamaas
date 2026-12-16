@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25FF26(WOMBAT)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/3e88a7b6.json",
+    "empreinte": "3c27d679a7e242535a84546e2c0a938f82f4f59ede68031b09977ba1627bad17"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/3e88a7b6/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/3e88a7b6/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 : sorte individu",
+      "valeur_Y": "référent e1 : sorte entite",
+      "valeur_premiere": "référent e1 : sorte individu",
+      "decision": "sorte individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« rongeur : wombat (phascolome) » : la catégorie et l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« rongeur : castor - FF - animaux fabuleux » : « animaux fabuleux », pluriel du gabarit commun",
+          "notation": "25FF26(BEAVER)"
+        }
+      ],
+      "motif": "Point de sorte. Le référent est nommé au singulier (« rongeur », « wombat ») ; le pluriel « animaux fabuleux » est celui du gabarit de la qualification, commun aux sœurs. La sorte est celle de l'espèce au singulier : individu (5.13, R-4).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/3e88a7b6.json",
+  "regles_creees": []
+}

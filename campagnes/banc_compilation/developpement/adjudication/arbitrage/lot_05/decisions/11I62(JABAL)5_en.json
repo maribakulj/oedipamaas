@@ -1,0 +1,69 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I62(JABAL)5",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/8b871800.json",
+    "empreinte": "48c827ef56b761fd17cfae2f1bd2a1008d65e5afd243a714fad169e51f4ef0df"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/8b871800/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/8b871800/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c3.fonctions",
+      "valeur_X": "enumeration",
+      "valeur_Y": "variante_alternative (alternative_explicite)",
+      "valeur_premiere": "enumeration",
+      "decision": "enumeration",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« legendary/historical » : un « / », non un « or »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« history », « legend » : des mots dérivés, qui ne comptent pas (3.2)"
+        }
+      ],
+      "motif": "Même Φ (une union). Le départage du 3.2 donne la fonction : « / » n'y est pas « or », et aucune autre source ne montre des synonymes ; c'est une énumération (R-11).",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Old Testament » : référent concept de type lex:testament, propriété lex:old",
+      "valeur_Y": "« Old Testament » : référent concept nommé OLD TESTAMENT",
+      "valeur_premiere": "référent concept de type lex:old_testament",
+      "decision": "écriture de X (un type, non un nom)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Ancien Testament » : deux mots"
+        }
+      ],
+      "motif": "Le 5.3 le dit : un nom commun à majuscule est un type, non un nom. Y écrit « Old Testament » comme un nom propre. Faute de source qui le donne d'un seul mot (5.2), X le décompose ; ma lecture première (un seul type) n'avait pas de source.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait un D13 (R-26) et écrivait « Old Testament » en un seul type : l'accord de X et de Y sans D13 n'est pas rouvert (O-10), et aucune source ne donne « Old Testament » d'un seul mot (5.2)."
+  },
+  "fiche_adjugee": "adjugees/8b871800.json",
+  "regles_creees": []
+}

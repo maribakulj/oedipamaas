@@ -1,0 +1,95 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92I7117",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/9af1b315.json",
+    "empreinte": "9993af5685a43c82b934c07403f68b37ed8619daa4da993d3ce2b4cd39495c43"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/9af1b315/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/9af1b315/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "« specific aspects, allegorical aspects »",
+      "valeur_Y": "« specific aspects, allegorical aspects, as patron of »",
+      "valeur_premiere": "« specific aspects, allegorical aspects »",
+      "decision": "« specific aspects, allegorical aspects »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« as patron of » : un groupe prépositionnel en « as », non un nom comme les deux termes précédents"
+        }
+      ],
+      "motif": "Le 2.1 ne fait un D1 d'une virgule qu'entre termes de même nature ; « as patron of » n'est pas un nom, et fait son propre D5. L'étendue du D1 s'arrête au second terme (2.2), ce que confirme l'indétermination R-F1 de Y.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Gorgones : référent nommé GORGONS (entite), relation lex:one_of de Méduse vers elles",
+      "valeur_Y": "Gorgones : type gorgon sur Méduse",
+      "valeur_premiere": "Gorgones : référent nommé GORGONS, relation lex:of et distincts (D4)",
+      "decision": "les Gorgones en groupe nommé, relié à Méduse par lex:one_of",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (one of the Gorgons) » : à majuscule, sans article indéfini"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« (une des Gorgones) » : à majuscule"
+        }
+      ],
+      "motif": "Le 5.3 est explicite : un groupe de figures que le libellé et l'autre langue écrivent avec une majuscule et sans article indéfini est un nom (des clés, sorte entite), non un type.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme (aspects spécifiques ou allégoriques) et type patron sur Méduse, conjoints",
+      "valeur_Y": "theme dont l'aspect contient l'union des aspects et le type patron",
+      "valeur_premiere": "disjonction : le theme des aspects, ou le type patron sur Méduse",
+      "decision": "disjonction entre le theme des aspects et le type patron sur la figure",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« Medusa (one of the Gorgons) - triumph » relève de la notation sans montrer Méduse protectrice",
+          "notation": "92I71178"
+        },
+        {
+          "source": "libelle",
+          "citation": "« specific aspects, allegorical aspects, as patron of » : trois membres d'une rubrique, séparés par des virgules"
+        }
+      ],
+      "motif": "L'enfant « triumph » relève de la notation sans Méduse protectrice : la conjonction de X est trop étroite (8.2). Y range patron dans l'aspect, où il ne vaut plus pour la figure, contre le 3.9 (le type patron sur la figure), et exige lui aussi les deux membres. Seule la disjonction couvre l'enfant.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première relevait un D4 sur « one of the Gorgons » (« of » partitif suivi d'un groupe de figures) avec une relation lex:of et distincts ; X et Y s'accordent à n'en pas relever, et l'accord n'est pas rouvert (O-9). La relation retenue est celle de X (lex:one_of)."
+  },
+  "fiche_adjugee": "adjugees/9af1b315.json",
+  "regles_creees": []
+}

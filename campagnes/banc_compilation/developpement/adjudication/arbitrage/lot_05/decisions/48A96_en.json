@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "48A96",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/a2dc736d.json",
+    "empreinte": "4cfb619d23df8bcba22c913c7093f5c4d5280499778a727025b9552524fec480"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/a2dc736d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/a2dc736d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D13 « psychotic » (tete_elidee)",
+      "valeur_Y": "pas de D13",
+      "valeur_premiere": "D13 « psychotic » (et un D7)",
+      "decision": "D13 relevé",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« psychotic and psychiatric art » : « psychotic » n'a gardé que son modificateur"
+        }
+      ],
+      "motif": "Le 3.11 reconnaît tete_elidee à un segment qui n'a gardé que son modificateur : « psychotic » pour « psychotic art » ; X le relève, avec la restitution, comme « armes à manche et d'hast ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait aussi un D7 sur « art », qui n'est pas dans la liste du 4.1 ; X et Y s'accordent à ne pas le relever, et la liste des déclencheurs est fermée : j'abandonne ce D7."
+  },
+  "fiche_adjugee": "adjugees/a2dc736d.json",
+  "regles_creees": []
+}

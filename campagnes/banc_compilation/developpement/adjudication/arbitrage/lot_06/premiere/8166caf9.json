@@ -1,0 +1,194 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8166caf9",
+    "notation": "11H(HOMOBONUS)13",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(HOMOBONUS)13 : un nom entre parenthèses suivi du suffixe 13 ; le libellé nomme Hommebon"
+        },
+        {
+          "source": "parent",
+          "notation": "11H(HOMOBONUS)1",
+          "citation": "« aspects spécifiques ~ St Hommebon »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11H(HOMOBONUS)12",
+          "citation": "« … - saint écrivant, étudiant… » : le même gabarit, où « saint » reprend Hommebon"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "aspects spécifiques ~ St Hommebon - saint comme fondateur d'un Ordre",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "11H(HOMOBONUS)1",
+          "citation": "le même « ~ »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "saint comme fondateur d'un Ordre",
+      "precisions": {
+        "role_apparence": [
+          "meme_figure"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« comme » suivi d'un nom au singulier : le saint dans le rôle de fondateur"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« male saint as founder of Order »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "saint Hommebon, traité sous ses aspects spécifiques, en fondateur d'un ordre",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "HOMOBONUS",
+              "HOMMEBON"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Hommebon"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "St"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:aspect",
+            "marque": "non_distinctif",
+            "mots": "aspects"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:spécifique",
+            "marque": "non_distinctif",
+            "mots": "spécifiques"
+          },
+          {
+            "id": "e5",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3",
+              "e4"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          },
+          {
+            "id": "e6",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "saint comme"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:fondateur",
+            "marque": "difference",
+            "mots": "fondateur"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:ordre",
+            "marque": "difference",
+            "mots": "Ordre"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e8",
+            "marque": "difference",
+            "mots": "d'un"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e5"
+            ],
+            "limite": "L1",
+            "description": "« aspects spécifiques ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D8 (nom répété) ; « aspects spécifiques ~ St Hommebon » vient du parent : un theme, sujet Hommebon (je le garde conjoint, nommé), non distinctif mais non représentable (7.2). « saint » est le générique qui reprend Hommebon (4.9) ; « comme fondateur » : D5 même figure, type de plus. « d'un Ordre » : une institution, pas de D4. Seul le rôle de fondateur distingue."
+}

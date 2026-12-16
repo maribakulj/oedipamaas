@@ -1,0 +1,45 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8393cca2",
+  "notation": "54EE1",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "54EE",
+   "mots": "Reciprocal Action (opposing concepts)",
+   "description": "le domaine de l'action réciproque, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'absence de coopération (non-coopération)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:non_co_operation",
+      "marque": "difference",
+      "mots": "Non co-operation"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "evenement(v(e), non_co_operation)"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : « Non » est un préfixe de mot (4.4), non une exclusion ; le mot-clé « non co-operation » donne le terme entier, d'où un seul lemme composé (5.2). Nom d'action : un événement sans participant (5.6) ; le choix entre événement et référent n'est pas réglé par le guide pour un nom d'action seul. Le parent ne l'implique pas : différence."
+}

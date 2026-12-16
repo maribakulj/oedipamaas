@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16c1f3a7",
+  "notation": "71E325",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la vallée des Moabites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » (« des ») suivi d'une figure (un peuple), la tête « vallée » n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Nombres 21:10:20)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "livre + numéros entre parenthèses après un intitulé : renvoi, hors de Φ"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Nombres 21 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E32",
+   "mots": "Nombres (2ième part.) : le trajet de Qadesh à Moab",
+   "description": "la partie du livre des Nombres dont fait partie la scène ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Israélites, en route vers la vallée des Moabites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "mots": "Israélites"
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:en_route",
+      "mots": "en route"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:vallée",
+      "mots": "vallée"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:vers",
+      "vers": "e3",
+      "mots": "vers"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "MOABITES",
+      "mots": "Moabites"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e3",
+      "relation": "lex:de",
+      "vers": "e5",
+      "mots": "des"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e3",
+       "e5"
+      ],
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ISRAELITES']), propriete(v(e1), en_route), type(v(e3), 'vallée'), relation(v(e1), vers, v(e3)), nom(v(e5), ['MOABITES']), relation(v(e3), de, v(e5)), distincts(v(e3), v(e5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« en route » : locution de déplacement, non un D5 (« en » + nom, mais aucun rôle ni apparence) : écrit en propriété lex:en_route ; lacune du guide. Groupes nommés « Israélites », « Moabites » : majuscule dans les deux langues, sans article indéfini : noms (5.3). Le « : » de « 21:10:20 » est dans une référence, pas un D9."
+}

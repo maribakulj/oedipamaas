@@ -1,0 +1,174 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6a4bf4fd",
+  "notation": "73D682",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« la terre tremble, les tombes s'ouvrent et les morts ressuscitent » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« earthquake », « open tomb », « resurrection » : plusieurs termes, non un seul (3.2)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« the resurrected appear to their relatives ~ Christ's death » : un seul des phénomènes suffit",
+     "notation": "73D6821"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Christ's death",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : un génitif saxon, sur un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "earthquake, opened tombs and resurrection of the dead ~ Christ's death",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« the rending of the veil of the temple ~ Christ's death » : le même « ~ »",
+     "notation": "73D681"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73D68",
+   "mots": "in and around Jerusalem",
+   "description": "le lieu des événements, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un tremblement de terre, des tombes ouvertes ou la résurrection des morts, sous l'aspect de la mort du Christ",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:earthquake",
+        "lex:opened_tomb",
+        "lex:resurrection_of_the_dead"
+       ]
+      },
+      "marque": "difference",
+      "mots": "earthquake, opened tombs and resurrection of the dead"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "marque": "non_distinctif",
+      "mots": "Christ"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:death",
+      "marque": "non_distinctif",
+      "mots": "death"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "non_distinctif",
+      "mots": "Christ's"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » avec la mort du Christ"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les trois phénomènes ensemble dans l'image",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« the resurrected appear to their relatives » relève de la notation sans montrer ni séisme ni tombes : la lecture conjonctive serait trop étroite",
+     "notation": "73D6821"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Termes de plusieurs mots dans l'union : un type chacun (5.2). « Christ's death » : D4 lexical sur un nom d'action ; Φ suit le 5.6 (le Christ patient), non une possession. « ~ » : un theme (4.3), commun au parent et à la sœur unique : non distinctif, la lecture reste non représentable. La sorte du référent mixte (événements et tombes) n'est pas réglée."
+}

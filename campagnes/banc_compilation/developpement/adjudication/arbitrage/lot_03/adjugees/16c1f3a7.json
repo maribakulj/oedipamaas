@@ -1,0 +1,128 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16c1f3a7",
+  "notation": "71E325",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la vallée des Moabites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » (« des ») suivi d'une figure (les Moabites), tête « vallée » qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Nombres 21:10:20)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Nombres 21 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E32",
+   "mots": "Nombres (2ième part.) : le trajet de Qadesh à Moab",
+   "description": "l'épisode se place dans le trajet de Qadesh à Moab ; non repris"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Israélites en route vers la vallée des Moabites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "mots": "Israélites",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:vallée",
+      "mots": "vallée",
+      "id": "e2"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:en_route_vers",
+      "vers": "e2",
+      "mots": "en route vers",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "MOABITES",
+      "mots": "Moabites",
+      "id": "e4"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4",
+      "mots": "des",
+      "id": "e5"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e2",
+       "e4"
+      ],
+      "mots": "des",
+      "id": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['ISRAELITES']), type(v(e2), 'vallée'), relation(v(e1), en_route_vers, v(e2)), nom(v(e4), ['MOABITES']), relation(v(e2), de, v(e4)), distincts(v(e2), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche X. « en route vers » en une relation de la figure vers le but ; « la vallée », au singulier : individu."
+}

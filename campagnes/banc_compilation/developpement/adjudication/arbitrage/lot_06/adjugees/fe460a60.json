@@ -1,0 +1,173 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fe460a60",
+    "notation": "11H(GILES)1",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "notation 11H(GILES)1 : nom entre parenthèses puis suffixe 1"
+        },
+        {
+          "source": "parent",
+          "citation": "« Gilles (Aegidius), ermite et abbé bénédictin… » : le nom est répété",
+          "notation": "11H(GILES)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "ermite et abbé bénédictin",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de fonction coordonnés, en apposition au nom de la figure"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Gilles (Aegidius), ermite et abbé bénédictin; attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf) - aspects spécifiques ~ saint",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un seul « ~ » (le « : » de « attributs possibles : » est dans la partie facultative, le tiret n'est pas une marque)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "saint Gilles (Aegidius), ermite et abbé bénédictin, sous l'angle des aspects spécifiques",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": [
+              "GILES",
+              "GILLES",
+              "AEGIDIUS"
+            ],
+            "mots": "Gilles (Aegidius)"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:ermite",
+                "lex:abbé"
+              ]
+            },
+            "mots": "ermite et abbé"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "propriete": "lex:bénédictin",
+            "mots": "bénédictin"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "non_distinctif",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "mots": "saint"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": "lex:aspect",
+            "mots": "aspects"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e5",
+            "propriete": "lex:spécifique",
+            "mots": "spécifiques"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "marque": "difference",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e5",
+              "e6"
+            ],
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attributs possibles : (main ou poitrine percée d'une) flèche, des mendiants et des estropiés à ses pieds, lis, biche (ou cerf)",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : lien « au sujet de » entre la figure et les aspects spécifiques"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). D8 (nom répété). Les « : » et « ou » de la liste « attributs possibles » sont facultatifs (4.9, 5.9). « aspects spécifiques » est un mot de rubrique après le tiret (4.9) et le « ~ » un D9 aspect : un seul theme, sujet Gilles, aspect les aspects spécifiques (L1) ; « saint » est le générique qui reprend Gilles, type de plus (4.9). Tout le début est dans le parent : non distinctif."
+}

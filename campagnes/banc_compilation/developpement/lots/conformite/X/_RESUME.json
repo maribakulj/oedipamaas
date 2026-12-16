@@ -1,0 +1,32 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 18,
+    "non_conforme": 0,
+    "indetermine": 2,
+    "sans_objet": 80
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 21,
+    "indetermine": 2
+  },
+  "non_conformes": [],
+  "indetermines": [
+    {
+      "id": "23c93ab6",
+      "notation": "12S72",
+      "langue": "en",
+      "raison": "c3 (variante_alternative, lecture l1) : union de 3 termes sur e4 dont les mots « Australian and Polynesian/Melanesian » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    },
+    {
+      "id": "df168233",
+      "notation": "11H(MARTIAL)59",
+      "langue": "fr",
+      "raison": "c3 (enumeration, lecture l2) : union de 2 termes sur e1 dont les mots « activités et événements miraculeux » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    }
+  ]
+}

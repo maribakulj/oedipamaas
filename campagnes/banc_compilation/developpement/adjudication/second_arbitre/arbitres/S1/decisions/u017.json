@@ -1,0 +1,50 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(PETER CANISIUS)13",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u017.json",
+    "empreinte": "65443d4db95fc0c0a9c523c43a9223a401a19ffb05a15f82d19f38a8fbf5bf22"
+  },
+  "fiches": {
+    "X": "paquets/u017/fiche_X.json",
+    "Y": "paquets/u017/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "type lex:saint (fondu avec « St. ») et propriété lex:male",
+      "valeur_Y": "type lex:saint et propriété lex:male",
+      "valeur_premiere": "type lex:saint (« St. », le générique fondu avec lui) et propriété lex:male",
+      "decision": "deux éléments type sur Pierre Canisius : lex:saint (le titre « St. ») et lex:male_saint (le générique « male saint », un seul type composé) ; pas de propriété lex:male",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« St Pierre Canisius - saint comme fondateur d'un Ordre » : « male saint » dit d'un seul mot"
+        },
+        {
+          "source": "libelle",
+          "citation": "« St. Peter Canisius - male saint as founder of Order »"
+        }
+      ],
+      "motif": "5.2, texte explicite : hors d'une union, un groupe de mots est un seul type composé si l'autre langue le dit d'un seul mot (« saint ») ; 4.9 : le générique est un type de plus, dans un élément type. Le titre « St. » est un autre type (5.3, 5.13). Les deux fiches décomposent le générique et n'écrivent qu'un lex:saint ; ma lecture première aussi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "l1.phi : ma lecture première décomposait « male saint » (type et propriété) ; le 5.2 en fait un seul type composé (l'autre langue dit « saint »)."
+  },
+  "fiche_adjugee": "adjugees/u017.json",
+  "regles_creees": []
+}

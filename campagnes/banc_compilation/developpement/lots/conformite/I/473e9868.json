@@ -1,0 +1,11 @@
+{
+  "id": "473e9868",
+  "notation": "98C(CAMMA)7",
+  "langue": "en",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

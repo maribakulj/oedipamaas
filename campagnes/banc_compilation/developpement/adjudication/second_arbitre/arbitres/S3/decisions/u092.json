@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92LL7141",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u092.json",
+    "empreinte": "3bb61b19cb89611250ea377d2c8a47770ec9f67add946e80750c7e3c4618195a"
+  },
+  "fiches": {
+    "X": "paquets/u092/fiche_X.json",
+    "Y": "paquets/u092/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "second D11 c3 « female centaurs (in general) »",
+      "valeur_Y": "second D11 c3 « female centaurs (in general) »",
+      "valeur_premiere": "une seule construction D11 (residuel, en_general), d'étendue « (in general) »",
+      "decision": "un seul D11, d'étendue la marque seule « (in general) » ; pas de second D11 sur « female centaurs (in general) »",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fighting centaurs, centauromachy (in general) - LL - female centaurs (in general) » : la marque entre parenthèses répétée"
+        }
+      ],
+      "motif": "Le 2.2 donne à une marque entre parenthèses l'étendue de la marque seule (« (in general) ») : l'étendue des fiches contredit ce texte (O-9). Les deux occurrences auraient alors la même étendue ; R-12 n'en fait qu'une construction, Φ gardant chaque occurrence à sa place.",
+      "regles": [
+        "R-12"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u092.json",
+  "regles_creees": []
+}

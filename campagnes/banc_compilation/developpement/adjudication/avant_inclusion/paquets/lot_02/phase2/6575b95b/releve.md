@@ -1,0 +1,34 @@
+# Relevé des désaccords : unité 6575b95b (73F25214, en)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 2 construction(s) ; Y : 2 ; appariées : 2.
+
+Aucun désaccord.
+
+## 2. Ambiguïté
+
+Aucun désaccord (X : intrinseque ; Y : intrinseque).
+
+## 3. Lectures (le comparateur d'inclusion n'est pas branché : l'identité de Φ normalisé, sans marque, tient lieu d'équivalence)
+
+X : 2 lecture(s) ; Y : 2.
+
+- **À juger** : X l1 (« André chasse de Nicée exactement sept démons en forme de chiens (le nombre est figuré) » ; représentabilité : representable_equivalente) / Y l1 (« Andrew chasse de Nicea sept démons en forme de chiens, au nombre figuré de sept » ; représentabilité : representable_equivalente).
+- **À juger** : X l1 (« André chasse de Nicée exactement sept démons en forme de chiens (le nombre est figuré) » ; représentabilité : representable_equivalente) / Y l2 (« Andrew chasse de Nicea des démons en forme de chiens ; « seven » est le nombre du récit, sans être exigé de l'image » ; représentabilité : representable_equivalente).
+- **À juger** : X l2 (« André chasse de Nicée des démons en forme de chiens ; « sept » dit l'ensemble du récit, sans exiger le nombre » ; représentabilité : representable_equivalente) / Y l1 (« Andrew chasse de Nicea sept démons en forme de chiens, au nombre figuré de sept » ; représentabilité : representable_equivalente).
+- **À juger** : X l2 (« André chasse de Nicée des démons en forme de chiens ; « sept » dit l'ensemble du récit, sans exiger le nombre » ; représentabilité : representable_equivalente) / Y l2 (« Andrew chasse de Nicea des démons en forme de chiens ; « seven » est le nombre du récit, sans être exigé de l'image » ; représentabilité : representable_equivalente).
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+Aucun désaccord.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : sans_objet ; Y : sans_objet.

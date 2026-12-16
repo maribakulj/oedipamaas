@@ -1,0 +1,113 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9b318650",
+  "notation": "71S412",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Malachie 2:1-9)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Malachie 02 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Malachie condamne la corruption des prêtres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Malachie",
+      "sorte": "individu",
+      "nom": "MALACHIE"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "condamnant",
+      "predicat": "lex:condamner"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "Malachie condamnant",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "corruption",
+      "predicat": "lex:corruption"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "prêtres",
+      "sorte": "entite",
+      "type": "lex:prêtre"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "corruption des prêtres",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "condamnant la corruption",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['MALACHIE']), evenement(v(e1), condamner), role(v(e1), agent, v(x1)), evenement(v(e2), corruption), type(v(x2), 'prêtre'), role(v(e2), patient, v(x2)), role(v(e1), theme, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : « condamnant » a une seule figure (Malachie) ; les prêtres ne sont participants que de la corruption (nom d'action, 5.6). L'objet condamné est l'événement « corruption », mis en theme : je suppose qu'un rôle peut prendre un événement. Renvoi hors de Φ."
+}

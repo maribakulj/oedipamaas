@@ -1,0 +1,106 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9c3a7fe7",
+  "notation": "73E78",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son Couronnement",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« son » : un possessif (D4), d'antécédent « Marie »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« her coronation » : le couronnement de Marie"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73E7",
+   "mots": "la mort de Marie",
+   "description": "la mort de Marie, rubrique du parent, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Assomption de Marie, combinée dans l'image avec le Couronnement de Marie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARIE",
+      "marque": "non_distinctif",
+      "mots": "Marie"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:assomption",
+      "marque": "non_distinctif",
+      "mots": "Assomption"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Assomption de Marie"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:couronnement",
+      "marque": "non_distinctif",
+      "mots": "Couronnement"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "son"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:combiné_avec",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "combinée avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(m), ['MARIE']), evenement(v(a), assomption), role(v(a), patient, v(m)), evenement(v(c), couronnement), role(v(c), patient, v(m)), relation(v(a), 'combiné_avec', v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le D4 « son » est relevé (déclencheur lexical), mais il porte sur un nom d'action : Φ suit le 5.6 (Marie patient du couronnement), non une relation de possession ; le guide ne dit pas ce cas. « combinée avec » : un participe et sa préposition, une relation entre les deux événements (5.2), non un D3 (« avec » régi). Mort, assomption et couronnement de Marie sont dans le parent : seule la combinaison distingue."
+}

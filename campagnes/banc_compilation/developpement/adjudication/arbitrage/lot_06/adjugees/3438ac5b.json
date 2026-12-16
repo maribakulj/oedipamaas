@@ -1,0 +1,94 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3438ac5b",
+    "notation": "44G171",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "fire or heat",
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« or » entre deux noms de même niveau"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« fire » et « heat » : deux mots-clés séparés"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« épreuve du feu » : un seul terme : critère 1 du 3.2 pour des synonymes"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« feu » seul : le français ne garde qu'un terme"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une épreuve judiciaire par le feu ou par la chaleur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:ordeal",
+            "marque": "non_distinctif",
+            "mots": "ordeal"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:fire",
+                "lex:heat"
+              ]
+            },
+            "marque": "difference",
+            "mots": "fire or heat"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "instrument",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "by"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(ev1), ordeal), ou([type(v(x2), fire), type(v(x2), heat)]), role(v(ev1), instrument, v(x2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). « or » : variante_alternative, alternative_explicite ; Φ une union sur un même référent. « ordeal » est un nom d'action (une épreuve que l'on fait subir) : un événement (5.6) ; « by » en donne le moyen : rôle instrument. L'ordalie est dans le parent : non distinctive ; le feu ou la chaleur distingue des sœurs."
+}

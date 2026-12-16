@@ -1,0 +1,96 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E31211",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/48552508.json",
+    "empreinte": "3c16fea358c3911b47726b8239094f2f974b14213ae74903f4707576715c52cd"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/48552508/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/48552508/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "ambiguite",
+      "valeur_X": "intrinseque : deux lectures (cardinalité figurée, épithète d'un ensemble)",
+      "valeur_Y": "aucune : cardinalité figurée",
+      "valeur_premiere": "aucune : cardinalité figurée",
+      "decision": "aucune ; une lecture, en cardinalité figurée (élément nombre)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« deux trompettes d'argent sont faites » : un numéral de compte, sans article défini ni nom de groupe"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« two silver trumpets are made »"
+        }
+      ],
+      "motif": "4.6 : l'épithète d'un ensemble suppose un ensemble connu pris comme nom du groupe ; le libellé compte des objets fabriqués. La lecture l2 de X est exclue.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "événement lex:rassembler (trompettes instrument), sans lien de but avec l'usage",
+      "valeur_Y": "événement lex:rassembler, et un élément autre de finalité entre l'usage et le rassemblement",
+      "valeur_premiere": "concept lex:rassembler_le_peuple en theme de l'usage",
+      "decision": "le rassemblement figuré en événement, et un élément autre pour la finalité (non représentable)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« utilisées à rassembler le peuple »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« rassembler », « assembling » : le rassemblement est indexé, donc figuré"
+        }
+      ],
+      "motif": "R-31 : le but d'une action, quand l'action visée est un événement figuré, s'écrit par un élément autre ; X l'omet (5.1).",
+      "regles": [
+        "R-31"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "sujets du theme : trompettes, événements, peuple (sans l'argent)",
+      "valeur_Y": "sujets du theme : trompettes, peuple (sans l'argent)",
+      "valeur_premiere": "sujets du theme : tous les référents et événements avant le « ~ »",
+      "decision": "les sujets du theme comprennent l'argent, référent de la partie qui précède le « ~ »",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« deux trompettes d'argent … ~ le livre des Nombres »"
+        }
+      ],
+      "motif": "Accord rouvert (O-9) contre la lettre du 4.3 : les sujets sont les référents de X ; « argent » en est un.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait le but en concept (R-25 étendue à « à ») ; les mots-clés montrent le rassemblement figuré, d'où R-31 (Y). Le livre des Nombres : accord de X et Y non rouvert."
+  },
+  "fiche_adjugee": "adjugees/48552508.json",
+  "regles_creees": []
+}

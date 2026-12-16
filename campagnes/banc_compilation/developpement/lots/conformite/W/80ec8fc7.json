@@ -1,0 +1,11 @@
+{
+  "id": "80ec8fc7",
+  "notation": "31A62",
+  "langue": "en",
+  "annotateur": "W",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/W/fiches.json"
+}

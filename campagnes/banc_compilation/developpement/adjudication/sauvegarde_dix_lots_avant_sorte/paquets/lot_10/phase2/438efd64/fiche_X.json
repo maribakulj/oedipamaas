@@ -1,0 +1,190 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "438efd64",
+  "notation": "11H(BLAISE)8",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(BLAISE)8 : un nom entre parenthèses puis le suffixe 8 ; le libellé nomme Blaise"
+    },
+    {
+     "source": "parent",
+     "citation": "« the martyr Blaise (Blasius), bishop of Sebaste ; possible attributes … » : le même nom",
+     "notation": "11H(BLAISE)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "11H(BLAISE)9 « … - portrait of male saint » : le même gabarit",
+     "notation": "11H(BLAISE)9"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the martyr Blaise (Blasius), bishop of Sebaste; possible attributes: crossed candles, little boy, pig's head, wool-comb - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » (« post-mortem occurrences ~ male saint ») ; le « : » de « possible attributes: » n'est pas une marque (D9)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "11H(BLAISE)4 « non-miraculous activities and events ~ male saint » : le même gabarit",
+     "notation": "11H(BLAISE)4"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les événements posthumes de saint Blaise, évêque de Sébaste et martyr (rubrique thématique sur le saint)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BLAISE",
+       "BLASIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Blaise"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "marque": "non_distinctif",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "marque": "non_distinctif",
+      "mots": "bishop"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SEBASTE"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Sebaste"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "saint"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "marque": "difference",
+      "mots": "male"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:occurrence",
+      "marque": "difference",
+      "mots": "occurrences"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "porte_sur": "e8",
+      "propriete": "lex:post-mortem",
+      "marque": "difference",
+      "mots": "post-mortem"
+     },
+     {
+      "id": "e10",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e8",
+       "e9"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "possible attributes: crossed candles, little boy, pig's head, wool-comb",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e10"
+      ],
+      "limite": "L1",
+      "description": "« ~ male saint » : l'image traite du saint sous l'aspect des événements posthumes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 + D9. « male saint » est le générique du gabarit qui reprend Blaise (4.9) : types sur le même référent, pas de second référent. Choix d'écriture du « ~ » : theme(sujets = le saint, aspect = « post-mortem occurrences »), comme pour un mot de rubrique ; le guide ne dit pas si l'aspect doit contenir le générique. « male » n'est pas dans toutes les sœurs (« St. Blaise ») : différence."
+}

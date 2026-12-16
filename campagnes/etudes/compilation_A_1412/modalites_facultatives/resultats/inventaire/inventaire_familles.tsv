@@ -1,0 +1,17 @@
+langue	famille	libelle_famille	lignes	notations	div0	div1	div2	div3	div4	div5	div6	div7	div8	div9
+en	A	alternative	3098	3098	0	2043	115	177	193	1	4	180	1	384
+en	D	degré / approximation	16	16	0	1	0	6	0	0	0	7	0	2
+en	F	fréquence / typicité	326	326	0	168	10	2	6	0	0	102	0	38
+en	H	vraisemblance, possibilité, modal	188	188	0	61	0	2	2	1	0	62	0	60
+en	N	voisin non retenu	393	393	0	112	3	0	4	0	2	21	4	247
+en	O	option explicite	8	8	0	2	0	4	0	0	0	1	0	1
+en	P	« possible attributes »	5101	5101	0	5101	0	0	0	0	0	0	0	0
+en	X	exemplification / saillance	1477	1477	0	1045	67	31	198	0	6	37	7	86
+fr	A	alternative	2511	2511	0	1454	109	179	175	2	4	184	4	400
+fr	D	degré / approximation	13	13	0	1	0	6	0	0	0	6	0	0
+fr	F	fréquence / typicité	297	297	0	153	12	2	4	0	0	89	0	37
+fr	H	vraisemblance, possibilité, modal	279	279	0	103	2	2	5	2	2	77	0	86
+fr	N	voisin non retenu	582	582	0	135	3	19	12	1	0	91	3	318
+fr	O	option explicite	6	6	0	0	0	4	1	0	0	1	0	0
+fr	P	« possible attributes »	5099	5099	0	5099	0	0	0	0	0	0	0	0
+fr	X	exemplification / saillance	1452	1452	0	1031	58	28	199	0	6	37	7	86

@@ -1,0 +1,95 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "90315b94",
+  "notation": "92E51",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92E5",
+   "mots": "les dieux des vents",
+   "description": "la classe des dieux des vents, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Borée (Aquilon), le vent du nord, que Ripa nomme « Boreo overo Aquilone »",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BOREE",
+       "AQUILO",
+       "BOREO OVERO AQUILONE"
+      ],
+      "marque": "difference",
+      "mots": "Borée"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:vent_du_nord",
+      "marque": "difference",
+      "mots": "vent du nord"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(b), ['BOREE', 'AQUILO', 'BOREO OVERO AQUILONE']), type(v(b), vent_du_nord)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "deux désignations coordonnées par le « ; », deux figures ou deux termes d'une union (un D1)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« les amours de Borée » : les enfants ne traitent que d'une figure",
+     "notation": "92E512"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Borée », « Borea overo Aquilone » : les deux noms d'une même figure"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "R-21 : le « ; » sépare des appositions d'une même figure (enfants, mots-clés) : pas de D1 ; chaque nom est une clé (Aquilo, variante entre parenthèses ; le nom cité de Ripa, dont le « overo » interne ne compte pas). « (Ripa) » : un renvoi D6, hors de Φ. « vent du nord » : un seul type, que les mots-clés donnent entier (5.2). « (histoire de) » : gabarit. Le parent (dieux des vents) n'est pas repris : contexte. Rien n'est commun à toutes les sœurs : différence."
+}

@@ -1,0 +1,1 @@
+lignes dont le garde d'affaiblissement a échoué (N0 gardée, note garde_echoue) : 0

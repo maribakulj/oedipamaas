@@ -1,0 +1,48 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "1518f37a", "notation": "42A23", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["possession_parente"],
+      "etendue": "la maison d'une femme",
+      "indices": [
+        {"source": "libelle", "citation": "« de » suivi d'une figure (« une femme ») après un nom qui n'est pas un nom d'action (« la maison ») : D4 (3.7)"},
+        {"source": "autre_langue", "citation": "« the house of a woman in child-bed »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des marques qui annoncent la maison d'une femme en couches",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "entite", "type": "lex:marque", "marque": "difference", "mots": "marques"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:annoncer", "marque": "difference", "mots": "annonçant"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "marques annonçant"},
+          {"id": "e4", "nature": "referent", "sorte": "individu", "type": "lex:maison", "marque": "difference", "mots": "maison"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "patient", "participant": "e4", "marque": "difference", "mots": "annonçant la maison"},
+          {"id": "e6", "nature": "referent", "sorte": "individu", "type": "lex:femme", "marque": "non_distinctif", "mots": "femme"},
+          {"id": "e7", "nature": "propriete", "porte_sur": "e6", "propriete": "lex:en_couches", "marque": "non_distinctif", "mots": "en couches"},
+          {"id": "e8", "nature": "relation", "de": "e4", "relation": "lex:de", "vers": "e6", "marque": "difference", "mots": "d'"},
+          {"id": "e9", "nature": "distincts", "entre": ["e4", "e6"], "marque": "difference", "mots": "d'"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(m), marque), evenement(v(e), annoncer), role(v(e), agent, v(m)), type(v(h), maison), role(v(e), patient, v(h)), type(v(f), femme), propriete(v(f), en_couches), relation(v(h), de, v(f)), distincts(v(h), v(f))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Un seul déclencheur, le D4 « la maison d'une femme ». « annonçant » n'a qu'une figure possible (les marques et la maison sont des choses) : pas de D2, l'événement s'écrit dans Φ (objet direct en patient, R-7). « en couches » est une locution d'état (en : « in child-bed »), non le « en » d'un rôle : pas de D5 ; propriété lex:en_couches (critère non écrit au guide). La femme en couches est impliquée par le parent « accouchement » : non distinctif ; marques, annonce et maison distinguent."
+}

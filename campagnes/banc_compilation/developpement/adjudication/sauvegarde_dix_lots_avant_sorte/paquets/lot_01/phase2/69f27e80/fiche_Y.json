@@ -1,0 +1,137 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69f27e80",
+  "notation": "25KK13",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "tropical and sub-tropical",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« tropicales et subtropicales » : la même coordination"
+    },
+    {
+     "source": "parent",
+     "citation": "« landscapes in tropical and sub-tropical regions » : l'un ou l'autre",
+     "notation": "25KK1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "ideal landscapes",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« landscapes in tropical and sub-tropical regions - KK - ideal landscapes »",
+     "notation": "25KK1"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« paysage idéal »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un paysage idéal dont le sujet est une côte, en régions tropicales ou subtropicales",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:coast",
+      "mots": "coast"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:region",
+      "mots": "regions"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:tropical",
+        "lex:sub_tropical"
+       ]
+      },
+      "mots": "tropical and sub-tropical"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:in",
+      "vers": "e2",
+      "mots": "in"
+     },
+     {
+      "id": "e5",
+      "nature": "genre",
+      "marque": "non_distinctif",
+      "genre": "lex:ideal_landscape",
+      "mots": "ideal landscapes"
+     },
+     {
+      "id": "e6",
+      "nature": "sujet_oeuvre",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1"
+      ],
+      "mots": "ideal landscapes"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L3"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux parents (4.10) : 25K13 donne la côte et les régions, 25KK1 le genre ; tout non distinctif. « - KK - » n'est pas une construction. « in tropical… regions » : relation (pas de D5). « coast » ne fait pas de D1 (l'anglais n'a qu'un terme ; « côte, littoral » en français)."
+}

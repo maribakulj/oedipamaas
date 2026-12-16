@@ -1,0 +1,240 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I62(JESUS SIRACH)5",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/f28e52a5.json",
+    "empreinte": "9fe298c3f3b146e73e97230aa4529f296904d0255bc11de8a618b2a811f1b861"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/f28e52a5/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/f28e52a5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c3.fonctions",
+      "valeur_X": "D1 « légendaires/historiques » : variante_alternative (alternative_explicite)",
+      "valeur_Y": "D1 « légendaires/historiques » : enumeration",
+      "valeur_premiere": "enumeration",
+      "decision": "Fonction enumeration : le « / » n'est pas un « or », et aucune source de synonymie.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "histoire"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "légende"
+        }
+      ],
+      "motif": "La disjonction de deux propriétés (X) et la propriété union (Y) disent la même chose : désaccord de forme (R-11). La règle de départage du 3.2 donne enumeration : les mots-clés gardent les deux termes, l'autre langue aussi, et « / » n'est pas « or » (R-11).",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "constructions",
+      "valeur_X": "deux D10, d'étendues « Jésus Sirach (hors du contexte biblique) » et « adjonctions légendaires/historiques (hors du contexte biblique) »",
+      "valeur_Y": "deux D10, mêmes étendues que X",
+      "valeur_premiere": "un seul D10, d'étendue « (hors du contexte biblique) »",
+      "decision": "Accord rouvert (O-9) : un seul D10, d'étendue la marque entre parenthèses seule.",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament"
+        }
+      ],
+      "motif": "Le 2.2 donne pour étendue d'une marque d'exclusion entre parenthèses la marque seule (« (not in biblical context) ») : les deux fiches y joignent un groupe nominal, contre ce texte explicite. Ramenées à la marque, les deux constructions auraient la même étendue pour le même déclencheur, ce que le 2.1 et le 2.2 interdisent : une seule construction.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "exclusions de portée Jésus Sirach (e11) et les adjonctions (e12)",
+      "valeur_Y": "deux exclusions de portée le contexte biblique (e2, e3)",
+      "valeur_premiere": "deux exclusions de portée le contexte biblique",
+      "decision": "Sous-point exclusions : chaque exclusion nie le contexte biblique (portée e2, e3), non Jésus Sirach ni les adjonctions.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament"
+        }
+      ],
+      "motif": "Le libellé exige Jésus Sirach et les adjonctions, et met hors de l'image le contexte biblique ; le 4.4 met dans la portée d'une exclusion les éléments niés. Les portées de X nieraient la figure même de la notation et l'aspect.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : adjonction (e6) et vie (e9), référents de l'aspect, de sorte concept",
+      "valeur_Y": "point de sorte : adjonction (e10) entite, vie (e12) individu",
+      "valeur_premiere": "adjonction et vie de sorte concept",
+      "decision": "Point de sorte (O-5, O-8) : les référents de l'aspect du theme, adjonction et vie, sont de sorte concept.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne la sorte concept à ce qui n'est pas figuré, et cite l'aspect d'un thème ; « adjonctions » et « vie » sont des mots de rubrique (4.9), dans l'aspect.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : e6, e9 ; les propriétés (disjonction) et la relation lex:à hors de l'aspect",
+      "valeur_Y": "aspect : adjonction, sa propriété union, vie, relation lex:à, relation vie-de-Jésus Sirach",
+      "valeur_premiere": "aspect : adjonction, sa propriété union, l'exclusion répétée, vie, relation lex:à",
+      "decision": "Sous-point aspect : l'aspect comprend l'adjonction, sa propriété, la vie et la relation lex:à.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament"
+        }
+      ],
+      "motif": "Le 4.3 et le 4.9 mettent dans l'aspect les éléments du mot de rubrique ; un élément hors de l'aspect est conjoint au reste (5.12). X laisse hors de l'aspect la propriété des adjonctions et la relation lex:à, qui seraient exigées de l'image.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "pas de relation entre la vie et Jésus Sirach",
+      "valeur_Y": "relation lex:de de la vie vers Jésus Sirach (« de personnages »)",
+      "valeur_premiere": "pas de relation entre la vie et Jésus Sirach",
+      "decision": "Sous-point générique : pas de relation lex:de vers le générique ; le theme relie Jésus Sirach à l'aspect.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Jésus Sirach (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament"
+        }
+      ],
+      "motif": "Le 3.7 traite « de » suivi du générique qui reprend X après un mot de rubrique : pas de D4, et ce qui relie le générique au reste est dit par le theme (sujets : X), non par une relation.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« l'Ancien Testament » : un seul type lex:ancien_testament",
+      "valeur_Y": "« l'Ancien Testament » : type lex:testament et propriété lex:ancien",
+      "valeur_premiere": "« Ancien Testament » : référent concept nommé ANCIEN TESTAMENT",
+      "decision": "Sous-point écriture : « Ancien Testament » se décompose (type testament, propriété ancien).",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "Old Testament"
+        }
+      ],
+      "motif": "Même lecture. Le 5.2 n'écrit un groupe en un seul type que si une source le montre ; l'autre langue a deux mots et aucun mot-clé ne le donne entier : il se décompose. Un nom commun à majuscule est un type (5.3).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e2 type lex:personnage : non_distinctif",
+      "valeur_Y": "e5 type lex:personnage : difference",
+      "valeur_premiere": "type personnage : difference",
+      "decision": "Le type personnage (le générique) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "Jesus Sirach (not in biblical context) - founder, initiator ~ the Old Testament (not in biblical context)",
+          "notation": "11I62(JESUS SIRACH)1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "Jesus Sirach (not in biblical context) - patron, intercessor ~ the Old Testament (not in biblical context)",
+          "notation": "11I62(JESUS SIRACH)2"
+        }
+      ],
+      "motif": "Le parent ne dit pas le générique, et les sœurs 11I62(JESUS SIRACH)1 et 2 ne le contiennent pas : difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "e3 propriété lex:masculin : non_distinctif",
+      "valeur_Y": "e6 propriété lex:masculin : difference",
+      "valeur_premiere": "propriété masculin : difference",
+      "decision": "La propriété masculin est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "Jesus Sirach (not in biblical context) - founder, initiator ~ the Old Testament (not in biblical context)",
+          "notation": "11I62(JESUS SIRACH)1"
+        },
+        {
+          "source": "soeurs",
+          "citation": "Jesus Sirach (not in biblical context) - patron, intercessor ~ the Old Testament (not in biblical context)",
+          "notation": "11I62(JESUS SIRACH)2"
+        }
+      ],
+      "motif": "Le parent ne dit pas « masculins », et les sœurs 11I62(JESUS SIRACH)1 et 2 ne le contiennent pas : difference (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e15",
+      "valeur_X": "e12 seconde exclusion : difference",
+      "valeur_Y": "e15 seconde exclusion : non_distinctif",
+      "valeur_premiere": "seconde exclusion : non_distinctif",
+      "decision": "La seconde exclusion du contexte biblique est non_distinctif.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "Jésus Sirach (hors du contexte biblique)",
+          "notation": "11I62(JESUS SIRACH)"
+        }
+      ],
+      "motif": "Le parent exclut le contexte biblique ; la seconde occurrence répète cette condition (4.4 : une exclusion répétée du parent est non_distinctif ; § 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « Ancien Testament » par un nom, et mettait la seconde exclusion dans l'aspect (R-12) ; X et Y s'accordent à la laisser hors de l'aspect, avant R-12 : accord non rouvert (O-10), listé. Elle marquait aussi la relation de Jésus Sirach vers l'Ancien Testament comme difference ; X et Y, d'accord, la marquent non_distinctif : non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/f28e52a5.json"
+}

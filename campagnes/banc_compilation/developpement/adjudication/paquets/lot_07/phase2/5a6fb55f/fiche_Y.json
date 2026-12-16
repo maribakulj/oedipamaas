@@ -1,0 +1,166 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5a6fb55f",
+  "notation": "11H(LUKE)52",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "St Luc montrant le portrait à la Madone",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "participe « montrant » : St Luc (agent) et la Madone (destinataire) sont deux figures"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Luc »",
+     "notation": "11H(LUKE)5"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« St Luc peignant ou dessinant la Madone » : le portrait est une image peinte, un objet",
+     "notation": "11H(LUKE)51"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Luc montrant le portrait à la Madone",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LUKE)52 : nom entre parenthèses suivi du suffixe 52 ; le libellé nomme le saint"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Luc »",
+     "notation": "11H(LUKE)5"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(LUKE)5",
+   "mots": "activités et événements miraculeux ~ St Luc",
+   "description": "la rubrique des miracles du saint"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Luc montre le portrait à la Madone",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "LUKE",
+       "LUC"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Luc"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:montrer",
+      "marque": "difference",
+      "mots": "montrant"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "St Luc montrant"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:portrait",
+      "marque": "difference",
+      "mots": "le portrait"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e5",
+      "marque": "difference",
+      "mots": "le portrait"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:madone",
+      "marque": "difference",
+      "mots": "la Madone"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "à la Madone"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "St Luc montrant le portrait à la Madone"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(l), ['LUKE', 'LUC']), type(v(l), saint), evenement(v(e), montrer), role(v(e), agent, v(l)), type(v(p), portrait), role(v(e), theme, v(p)), type(v(m), madone), role(v(e), destinataire, v(m)), distincts(v(l), v(m))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« portrait » n'est pas un D7 : le libellé en fait l'objet montré (4.1, contre-indice prouvé par la phrase). Le libellé anglais dit « the portrait of the Madonna » (le portrait de la Madone) : lecture différente ; je juge le français (« à la Madone », destinataire). « la Madone » : nom commun à majuscule, un type (5.3)."
+}

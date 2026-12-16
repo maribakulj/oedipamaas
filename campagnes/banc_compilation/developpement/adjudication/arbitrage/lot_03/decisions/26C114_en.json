@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "26C114",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/5affb18b.json",
+  "empreinte": "7a79d5ca24674f3ad907dbd42950757cdd7967055022bc49f47f000216ffcb58"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/5affb18b/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/5affb18b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "types lex:direction et propriété lex:main sur le vent d'ouest",
+   "valeur_Y": "référent concept lex:direction (main), relation lex:one_of",
+   "valeur_premiere": "types sur le même référent",
+   "decision": "un référent, plusieurs types",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« west wind (one of the four main directions) »"
+    },
+    {
+     "source": "parent",
+     "citation": "« the four main directions of the wind »",
+     "notation": "26C11"
+    }
+   ],
+   "motif": "Même lecture. 5.13 : une catégorie et son espèce font un seul référent, avec plusieurs types.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/5affb18b.json",
+ "regles_creees": []
+}

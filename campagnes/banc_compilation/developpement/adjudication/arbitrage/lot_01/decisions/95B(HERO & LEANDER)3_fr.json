@@ -1,0 +1,60 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "95B(HERO & LEANDER)3",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/61e1918e.json",
+  "empreinte": "e19eece945eb36353061bd95786c5267411dc12dc178e71d83f022a11bab44c3"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/61e1918e/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/61e1918e/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D2",
+   "valeur_Y": "c3 : D2 relation_personnages « Héro et Léandre - exploits majeurs »",
+   "valeur_premiere": "pas de D2",
+   "decision": "un D2 relation_personnages, étendue « Héro et Léandre - exploits majeurs »",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Héro et Léandre - exploits majeurs » : un nom d'action dont les deux figures, lues par le tiret (4.9), sont agents"
+    }
+   ],
+   "motif": "Le D2 (2.1) : un nom d'action dont au moins deux participants sont des figures nommées ou reprises par le gabarit. Les deux fiches font de Héro et de Léandre les agents des exploits : X oublie le déclencheur (même jugement qu'en 95B(HERO & LEANDER)79).",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "clés [HERO], [LEANDRE]",
+   "valeur_Y": "clés HERO, [LEANDER, LEANDRE]",
+   "valeur_premiere": "clés HERO, [LEANDER, LEANDRE]",
+   "decision": "même lecture ; clés de Y",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Seul écart de Φ : les clés (E-3). La clé de notation « HERO & LEANDER » se partage entre les deux figures, chacune recevant sa part avant la forme du libellé (R-2).",
+   "regles": [
+    "R-2"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première n'avait pas le D2 (nom d'action à deux figures reprises par le gabarit), que Y relève."
+ },
+ "fiche_adjugee": "adjugees/61e1918e.json",
+ "regles_creees": []
+}

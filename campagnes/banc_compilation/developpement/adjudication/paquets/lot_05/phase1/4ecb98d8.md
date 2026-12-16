@@ -1,0 +1,27 @@
+### 4ecb98d8 — 71Z21 (en)
+
+- **Libellé (en)** : battle of the Maccabees against Bacchides (1 Maccabees 9:5-21)
+- **Libellé (fr)** : combat des Maccabées contre les Bacchidès (1 Maccabées 9:5-21)
+- **Parent(s)** :
+  - 71Z2 — en : first book of the Maccabees (part II) ; fr : premier livre des Maccabées (2e part.)
+- **Sœurs** :
+  - 71Z22 — en : Jonathan appointed leader of the Maccabees (1 Maccabees 9:28-31) ; fr : Jonathan est nommé chef des Maccabées (1 Maccabées 9:28-31)
+  - 71Z23 — en : battle of the Maccabees against the sons of Jambri (1 Maccabees 9:37-41) ; fr : combat des Maccabées contre les fils de Iambri (1 Maccabées 9:37-41)
+  - 71Z24 — en : treaty of Jonathan and Bacchides (1 Maccabees 9:70-73) ; fr : traité entre Jonathan et les Bachidès (1 Maccabées 9:70-73)
+  - 71Z25 — en : battle of the Maccabees against Apollonius, governor of Coelesyria (1 Maccabees 10:74-85) ; fr : combat des Maccabées contre Apollonius, le gouverneur de Coelé-Syrie (1 Maccabées 10:74-85)
+  - 71Z26 — en : battle of the Maccabees against Demetrius II Nikator of Syria in the valley of Asor (1 Maccabees 11:67-74) ; fr : combat entre les Maccabées et Démétrios II Nikator de Syrie dans la vallée d'Asôr (1 Maccabées 11:67-74)
+  - 71Z27 — en : Tryphon takes Jonathan prisoner by surprise (1 Maccabees 12:41-49) ; fr : Tryphon à l'improviste capture Jonathan (1 Maccabées 12:41-49)
+  - 71Z28 — en : Simon appointed leader of the Maccabees (1 Maccabees 13:9) ; fr : Simon est nommé chef des Maccabées (1 Maccabées 13:9)
+  - 71Z29 — en : other scenes ~ first book of the Maccabees ; fr : autres scènes ~ premier livre des Maccabées
+- **Enfants** :
+  - 71Z211 — en : death of Judas Maccabeus ; fr : mort de Judas Maccabée
+  - 71Z212 — en : the lament for Judas Maccabeus ; fr : lamentations sur Judas Maccabée
+- **Mots-clés (en)** :
+  - Bacchides
+  - Maccabees-1 09
+  - battle
+- **Mots-clés (fr)** :
+  - Bacchidès
+  - Maccabées-1 09
+  - combat
+- **Notes** : non disponibles dans la base

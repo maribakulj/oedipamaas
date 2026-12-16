@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11Q21",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/d93fef28.json",
+    "empreinte": "921f0d82a8a4660ee48c6d7c1be966bd86930e9d6c718241264d6c1a72e5998a"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/d93fef28/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/d93fef28/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "précision autre_entite : référent concept lex:prière, relation lex:en depuis la personne",
+      "valeur_Y": "précision meme_figure, mais Φ en événement lex:prière dont la personne est agent",
+      "valeur_premiere": "aucune construction ; événement lex:prière, la personne agent (5.6)",
+      "decision": "précision autre_entite ; deux référents et une relation lex:en (3.9)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« une personne en prière » : la prière n'est pas une apparence de la personne, c'est une autre entité"
+        }
+      ],
+      "motif": "Le D5 relevé par les deux fiches s'écrit par le « Dans Φ » du 3.9 : meme_figure ferait de la prière un type de la personne, autre_entite donne deux référents et une relation lex:en. La prière est une autre entité (contre-indice du 3.9) ; l'événement de Y ne suit aucune des deux précisions.",
+      "regles": []
+    },
+    {
+      "point": "c1.etendue",
+      "valeur_X": "« une personne en prière »",
+      "valeur_Y": "« en prière »",
+      "valeur_premiere": "aucune construction",
+      "decision": "« une personne en prière »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« une personne en prière » : X (« une personne ») est dans le libellé"
+        }
+      ],
+      "motif": "Le 2.2 donne au D5 l'étendue « X as Y » si X est dans le libellé, « as Y » sinon ; la personne est dans le libellé.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D5 (« en prière » lu comme un cadre d'état) et écrivait un événement. Les deux fiches s'accordent sur le D5, que la liste fermée donne pour « en » suivi d'un nom : l'accord n'est pas rouvert, et le Φ suit le 3.9."
+  },
+  "fiche_adjugee": "adjugees/d93fef28.json",
+  "regles_creees": []
+}

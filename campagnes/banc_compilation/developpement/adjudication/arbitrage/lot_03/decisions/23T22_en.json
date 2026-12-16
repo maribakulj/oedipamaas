@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23T22",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/82cb0cd1.json",
+  "empreinte": "31307ca6e24372cc1a7183e57e994d56046df10c5da6db95618ec5a4de55d112"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/82cb0cd1/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/82cb0cd1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "type lex:epoch et propriété lex:historical",
+   "valeur_Y": "type lex:historical_epoch",
+   "valeur_premiere": "type lex:epoch et propriété lex:historical",
+   "decision": "décomposé : lex:epoch, lex:historical",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« (époque historique) » : deux mots"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« ancient history » seul"
+    }
+   ],
+   "motif": "Même lecture. 5.2 : hors d'une union, un groupe n'est un seul type que si une source le montre (autre langue d'un mot, mots-clés entiers, mot de genre) ; aucune ne le fait : la tête en type, l'adjectif en propriété.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sorte de « ancient history » : individu dans la lecture première ; X et Y s'accordent sur concept, accord non rouvert."
+ },
+ "fiche_adjugee": "adjugees/82cb0cd1.json",
+ "regles_creees": []
+}

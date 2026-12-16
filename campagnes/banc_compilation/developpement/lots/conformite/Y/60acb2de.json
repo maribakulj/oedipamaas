@@ -1,0 +1,11 @@
+{
+  "id": "60acb2de",
+  "notation": "83(OVID, Metamorphoses III:115-137)",
+  "langue": "en",
+  "annotateur": "Y",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Y/fiches.json"
+}

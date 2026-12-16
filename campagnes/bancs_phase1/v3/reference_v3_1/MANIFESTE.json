@@ -1,0 +1,110 @@
+{
+ "version": "v3.1",
+ "date": "2026-12-06",
+ "role": "semantic-auditor (adjudicateur de référence)",
+ "algorithme": "sha256",
+ "entrees": {
+  "/home/user/donnees/bancs_phase1/v3/reference/reference_quantification.json": "51263fb581fbbb762142010ab7738980fe0a15a624503262babcf3c7f9b427ae",
+  "/home/user/donnees/bancs_phase1/v3/reference/reference_quantification.adjudication.md": "e937818211d0315e8a331395c1424a849d90980d4c498a8fb198f8b50787dbea",
+  "/home/user/donnees/bancs_phase1/v3/annotations/reference_quantification.A.json": "8fe2d31e19ae81107aa2115cf4f53658d3e107f8c6ab48f2a1a9b3c1acb50ba1",
+  "/home/user/donnees/bancs_phase1/v3/annotations_isolees/reference_quantification.B2.json": "6206c5c9441b742bf86fe861900c57ad2a0aa2d4682cd41e8670edcc1eb01e1e",
+  "/home/user/donnees/bancs_phase1/v3/comparaisons_isolees/reference_quantification.A_B2.json": "1e08579e30419ef2ca717a9fb54de2d499da663677c00dd40e13ad90ce280136",
+  "/home/user/donnees/bancs_phase1/v3/a_annoter/reference_quantification.json": "c4b5337dca92b65970782bb461fb1d4f0b2133aff0e6b41e977ee5c26ccc28da",
+  "/home/user/donnees/bancs_phase1/v3/reference/espace_partie_temps.json": "9564560209f3651346c7edec5af2a9b0f76081dbed1ca6ee02c9fcf09d31e0e6",
+  "/home/user/donnees/bancs_phase1/v3/reference/espace_partie_temps.adjudication.md": "48c2e4d323c8bef3ff9f88465c1591b0a2cf64f61ccb87abd2ef4514d2cbdbc2",
+  "/home/user/donnees/bancs_phase1/v3/annotations/espace_partie_temps.A.json": "083d9fd1597623b29d1d300b7cdfc2fcc3979db7ea94c0cc74b501d37948bce2",
+  "/home/user/donnees/bancs_phase1/v3/annotations_isolees/espace_partie_temps.B2.json": "84d00f646ea6a3049500dfd7024001aa05a378ba69a84d6b20c29bafc0b4a29a",
+  "/home/user/donnees/bancs_phase1/v3/comparaisons_isolees/espace_partie_temps.A_B2.json": "9b3a0dd86e13638d4f2174284aba0f238b5d306f12cc871c3d2057881c23e4df",
+  "/home/user/donnees/bancs_phase1/v3/a_annoter/espace_partie_temps.json": "031432a38246db505d485a9a44dcc876ead8698201457a2a9c3d8f23129fd0c9",
+  "/home/user/donnees/bancs_phase1/v3/reference/modalite_negation_contextes.json": "a0553ee3fc6396fc9c4508df548f13391f205e855a7067aa8ee68fb1156f7931",
+  "/home/user/donnees/bancs_phase1/v3/reference/modalite_negation_contextes.adjudication.md": "a8dbf51543a8a3c60788bffbf52fb6a86015fc7e088a36667264e45317dc660d",
+  "/home/user/donnees/bancs_phase1/v3/annotations/modalite_negation_contextes.A.json": "5cb5e1a5b58bcc121370e4cb0552789476bec0761cf9933dff113794894e8061",
+  "/home/user/donnees/bancs_phase1/v3/annotations_isolees/modalite_negation_contextes.B2.json": "4e6471a660fa8e154cebd7c56e85cd5b7a698a938ab6a58c5f8f5e6622883e98",
+  "/home/user/donnees/bancs_phase1/v3/comparaisons_isolees/modalite_negation_contextes.A_B2.json": "ee69e12ab33b6c9a6629a70e250811bd4a840a45e86edabe6bb4f1ab3da5eb9b",
+  "/home/user/donnees/bancs_phase1/v3/a_annoter/modalite_negation_contextes.json": "a83af466ed4d52bba7e655129b78cea4ec997b6cabd718067b00d03930157ce8",
+  "/home/user/donnees/bancs_phase1/v3/adjudication_A_B2/adjudication.json": "1694b779ba9133aa7a7d8178041069bb224d40c7b822e713846ce6a8347a8754",
+  "/home/user/donnees/bancs_phase1/v3/adjudication_A_B2/cle_X_Y.json": "4eb5cce72d9bcd249827187905508af29a6560fc5070a2a4c7b1968869df94c5",
+  "/home/user/donnees/bancs_phase1/v3/adjudication_A_B2/synthese.md": "c9400386b4720c522e3deed7f1baea8f5b79e5015c17006757d7a213554909dc",
+  "/home/user/donnees/bancs_phase1/v3/adjudication_A_B2/LISEZMOI.md": "d7af463a29334e0e6875dd5cd6651fe53f54a42d34202de5b39e387b37a1a813",
+  "/home/user/donnees/bancs_phase1/v3/adjudication_A_B2/entree.json": "301271bfb2239b43244094eeb5737345babfe2e3e5314db583c1feb78e9634ef",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_noms_propres/readjudication.json": "2cb6b5592912795fe74ee46a6a00aef7ccd887ff6b5ecef0eecbd07f50b1fef5",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_noms_propres/rapport.md": "fb05f510e392273bca9dcd13ce3355349002d72c0c133c23fefaa2ae09bde322"
+ },
+ "documents_origin_main": {
+  "commit": "e641452e8a622f0691c4364b6c04fb29d9124b61",
+  "sha256_du_contenu": {
+   "docs/ANNOTATION_REFERENCE.md": "ac30ace0924f3cb3443cd03c65d4589057065eb522965b6923a69cfbe6f632c6",
+   "docs/LANGAGE_REFERENCE.md": "ad999c5d3467280e1e6c33625a671d691373458754bd98977517375d21f69b96",
+   "docs/ONTOLOGIE_EVENTUALITES.md": "069f66ab74a09c3375788e927270e0362c61cac13264ec76f5f019d84b22642a",
+   "docs/DECISIONS_PHASE1.md": "b0158f44a412189db245644de28ac4b4ea0285e75803f2b261f2c6286a367d17",
+   "docs/INTERPRETATIONS_ADMISSIBLES.md": "69a2e518a0841a18bdab6529ca614679d6acf8e59a3e12b83150c340bd5e1005"
+  }
+ },
+ "sorties": {
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/reference_quantification.json": "88dbab5c80d48c03b5307333fa2ed1cafb2b18bac90aad7c04aef23c6a29a36b",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/espace_partie_temps.json": "33d67680902f343d8b29a6c469bdabad5ad3d5ce2f5f9fa3819594d0ec9c9889",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/modalite_negation_contextes.json": "89c709bdf039adc1b3171dcfe1cfbbc03d98de984f3e19d8b281d82f812c1875",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/JOURNAL.json": "44c20405a998cea36a8f58bf1391fbbf9a3e602072052c0dea982908bc6b58ad",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/JOURNAL.md": "c338c619fca2739b8a74885be7ac924b8fe0a9cda2fee89693e1c5da215f6e8d",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/a_revoir.md": "d97576814cb778d85121d9cfe90aefcf84cc954a73748433b65fc53c34324a5c",
+  "/home/user/donnees/bancs_phase1/v3/reference_v3_1/LISEZMOI.md": "1bd228a8ca7da28de202fee1a63c89f06a7adc767fbd293856d78b968a403cf8"
+ },
+ "reference_v3_inchangee": {
+  "/home/user/donnees/bancs_phase1/v3/reference/compositionnalite.json": {
+   "avant": "3ad951e355fb64065457c03ce6012b1fde8978e180eb33b1c0c489504c686c7a",
+   "apres": "3ad951e355fb64065457c03ce6012b1fde8978e180eb33b1c0c489504c686c7a",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/definitions_classification.json": {
+   "avant": "467755ad62382eb0cebeab2a4377d4946457f9fb457ebfc85053ae6dc69682e8",
+   "apres": "467755ad62382eb0cebeab2a4377d4946457f9fb457ebfc85053ae6dc69682e8",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/espace_partie_temps.json": {
+   "avant": "9564560209f3651346c7edec5af2a9b0f76081dbed1ca6ee02c9fcf09d31e0e6",
+   "apres": "9564560209f3651346c7edec5af2a9b0f76081dbed1ca6ee02c9fcf09d31e0e6",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/evenements_etats.json": {
+   "avant": "d0a37fb6ad7f2ade9f8039340d44516602fff523022e9b014f6e13e03c2a8049",
+   "apres": "d0a37fb6ad7f2ade9f8039340d44516602fff523022e9b014f6e13e03c2a8049",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/modalite_negation_contextes.json": {
+   "avant": "a0553ee3fc6396fc9c4508df548f13391f205e855a7067aa8ee68fb1156f7931",
+   "apres": "a0553ee3fc6396fc9c4508df548f13391f205e855a7067aa8ee68fb1156f7931",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/niveaux_representation.json": {
+   "avant": "169dba8f4504befa3ada8f89c2d3428c0daf18cc97970af14a5fe5f340ab5c2c",
+   "apres": "169dba8f4504befa3ada8f89c2d3428c0daf18cc97970af14a5fe5f340ab5c2c",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/phenomenes_iconographiques.json": {
+   "avant": "4cd84f43f0b1f8b891abffec81a10e9a331251a6e43a06b35e1bc22a9d707300",
+   "apres": "4cd84f43f0b1f8b891abffec81a10e9a331251a6e43a06b35e1bc22a9d707300",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/reference_quantification.json": {
+   "avant": "51263fb581fbbb762142010ab7738980fe0a15a624503262babcf3c7f9b427ae",
+   "apres": "51263fb581fbbb762142010ab7738980fe0a15a624503262babcf3c7f9b427ae",
+   "identique": true
+  },
+  "/home/user/donnees/bancs_phase1/v3/reference/structures_argumentales.json": {
+   "avant": "e04d93f1307c554f48ef956698ca50a327fa20d5c440f771203ecb50f920d4a3",
+   "apres": "e04d93f1307c554f48ef956698ca50a327fa20d5c440f771203ecb50f920d4a3",
+   "identique": true
+  }
+ },
+ "scripts_de_construction (brouillon de l'agent, hors dépôt)": {
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/analyse.py": "baff387b6ebf02ec348fe7e383c8b018d7661d43ba18043f4c008d8062f04f53",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/build.py": "0d504708e658833bcb4228a517a39145af52caf489829a7faee3ae718f834505",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/commun.py": "fe5d153b402273de9bd88318663928d8eeea954037e4b68f99687df3fdd29f1c",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/gen_journal_md.py": "632712a7b24de34116a7405f584b268eefda27afc0a850ffbd311f9783c3c372",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/manifeste.py": "e7bd08776637cbd9c79d3effea92d22682273794072cf5d37f0bc931232aea05",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/passe1.py": "4ec3dc2cc71ce4612d24fd50580d28d3ebb821c7e6830ef36d8fd97bd9000301",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/textes.py": "ba541c0b49ccd90a5aaf695acf5ef6e9a0e53ab9d28fae3a9f1b5c02364b076f",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/verif_regle.py": "56f1dd9d020bd24abc0c718838e1c04ef0de2857f634c5f93e9d2334e23e9991",
+  "/tmp/claude-0/-home-user-oedipamaas/d0859811-5c3e-5c8f-a763-617b9258ee72/scratchpad/semantic-auditor_v3_1/voir.py": "e067ddbe77af61b2a53d0b3033507c8d57b9656328fb081e97e25f6b80f3017b"
+ }
+}

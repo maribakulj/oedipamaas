@@ -1,0 +1,74 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dd279819",
+  "notation": "25G31(JUNIPER)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "arbustes : genévrier",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« arbustes (avec NOM) » : « genévrier » remplit la place du nom, un arbuste",
+     "notation": "25G31(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« arbustes : buis »",
+     "notation": "25G31(BOX)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un genévrier, arbuste",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:arbuste",
+      "marque": "non_distinctif",
+      "mots": "arbustes"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:genévrier",
+      "marque": "difference",
+      "mots": "genévrier"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), arbuste), type(v(x1), 'genévrier')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Pas de D8 (notation à nom sans suffixe). « arbustes » : le genre, dans le parent et toutes les sœurs : non distinctif ; « genévrier » : la différence."
+}

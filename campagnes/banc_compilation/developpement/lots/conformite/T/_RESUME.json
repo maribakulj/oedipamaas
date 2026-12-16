@@ -1,0 +1,32 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/T/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 21,
+    "non_conforme": 0,
+    "indetermine": 2,
+    "sans_objet": 77
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 23,
+    "indetermine": 2
+  },
+  "non_conformes": [],
+  "indetermines": [
+    {
+      "id": "ec91069e",
+      "notation": "11I72(MALEFACTORS)7",
+      "langue": "fr",
+      "raison": "c4 (enumeration, lecture l1) : union de 2 termes sur e10 dont les mots « activités, relations » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "4c8ff123",
+      "notation": "12H13(VISHNU)9",
+      "langue": "fr",
+      "raison": "c3 (enumeration, lecture l1) : union de 3 termes sur e7 dont les mots « descendants, compagnons, suite » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    }
+  ]
+}

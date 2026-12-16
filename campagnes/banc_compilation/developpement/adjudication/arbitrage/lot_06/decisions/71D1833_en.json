@@ -1,0 +1,61 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71D1833",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/dcd7f4da.json",
+    "empreinte": "00e2d6b00dff0e58423826e4f61fd7fadf857d3ae49ce0750a034cfd9c5f6e14"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/dcd7f4da/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/dcd7f4da/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "lectures",
+      "valeur_X": "l1 (« at » rattaché au banquet) et l2 (« at » rattaché aux préparatifs)",
+      "valeur_Y": "l1 seule (« at » rattaché au banquet)",
+      "valeur_premiere": "une lecture : « at » rattaché aux préparatifs (= X l2)",
+      "decision": "les deux lectures sont gardées",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« préparatifs du banquet dans la maison de Joseph » : le complément de lieu suit les deux noms, comme en anglais"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Joseph fait préparer dans sa maison un banquet pour ses frères » : préparatifs et banquet dans la maison, compatible avec les deux rattachements",
+          "notation": "71D1831"
+        }
+      ],
+      "motif": "Point de rattachement : aucune des sept sources n'exclut ni le rattachement au banquet ni le rattachement aux préparatifs. La lecture de Y et la lecture première en sont chacune une ; les deux restent (4.1).",
+      "regles": []
+    },
+    {
+      "point": "ambiguite",
+      "valeur_X": "intrinseque",
+      "valeur_Y": "aucune",
+      "valeur_premiere": "aucune",
+      "decision": "intrinseque",
+      "retenue": "les_deux",
+      "classement": "intrinseque",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Conséquence du point lectures : deux lectures admissibles, qu'aucune source n'exclut.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne gardait que le rattachement aux préparatifs ; le rattachement au banquet, lu par X et Y, n'est exclu par aucune source, et l'unité est intrinsèquement ambiguë. La lecture première donnait au festin la sorte concept (R-25, but de « for ») ; X et Y s'accordent sur individu, accord contraire à R-25 non rouvert (O-10)."
+  },
+  "fiche_adjugee": "adjugees/dcd7f4da.json",
+  "regles_creees": []
+}

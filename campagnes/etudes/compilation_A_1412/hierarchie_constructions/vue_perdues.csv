@@ -1,0 +1,14 @@
+code;nom;E;R;perdues;perdues_iso;perdues_paquet;usage_perdues_brut
+V;Voisinage seul (aucune raison propre) : adjudication;J;0;3126;3126;3126;10297.0
+S6;Subdivision d'une notation à nom (différence non lue);0;2;1181;1003;1180;256.0
+L1;Coordination de termes de classe (énumération, paire, ellipse);0;2;1045;853;995;5782.0
+L2;Possession, parenté (possessif);0;1;641;323;615;1029.5
+L13;Sujet du genre (« portraits of X »);1;1;396;385;395;2180.0
+L3;Nombres, quantité, pluralité, groupe;0;1;353;270;322;432.0
+L5;Exclusion, classe résiduelle, « specific aspects »;1;2;182;159;173;595.0
+W2;Mot non couvert : nom propre, étiquette douteuse;0;0;166;124;165;871.5
+W3;Mot non couvert : adverbe;1;1;144;108;140;386.0
+A2;Contexte ou thème : queue « ~ », « (~ …) », contexte avant « : »;1;2;125;75;117;1779.0
+W4;Mot non couvert : autre;0;1;91;76;87;218.5
+W1a;Mot non couvert : adjectif non lu;0;1;32;24;31;468.0
+L14;Référence textuelle (livre + numéros);1;1;14;14;14;2.0

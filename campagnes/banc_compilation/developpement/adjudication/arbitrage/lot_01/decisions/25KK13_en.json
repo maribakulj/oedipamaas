@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "25KK13",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/69f27e80.json",
+  "empreinte": "a394fa430a5d280652016f4ec74e3523b19a541616a38c7465227d93a665e6ab"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/69f27e80/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/69f27e80/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e3 : union (lex:tropical, lex:sub-tropical)",
+   "valeur_Y": "e3 : union (lex:tropical, lex:sub_tropical)",
+   "valeur_premiere": "comme Y",
+   "decision": "même lecture ; le lemme s'écrit lex:sub_tropical",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Seul écart : le trait d'union du lemme. La normalisation du § 5.2 est fixe : un trait d'union devient un souligné.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/69f27e80.json",
+ "regles_creees": []
+}

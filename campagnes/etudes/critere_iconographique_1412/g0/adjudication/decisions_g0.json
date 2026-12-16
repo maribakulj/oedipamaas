@@ -1,0 +1,245 @@
+[
+ {
+  "id": "3e81e818",
+  "representable": "oui",
+  "representable_motif": "une illustration dans un livre est un objet visible ; la consigne n'exclut pas un sens qui désigne lui-même une image",
+  "usuel": "incertain",
+  "usuel_motif": "le sens sert aux renvois « fig. » des catalogues ; la consigne ne dit pas si l'appareil éditorial d'une notice compte comme description d'œuvre",
+  "e3_global": "non",
+  "e3_global_motif": "sens de l'appareil de publication, ni du contenu de l'œuvre ni du vocabulaire iconographique"
+ },
+ {
+  "id": "4360576e",
+  "usuel": "oui",
+  "usuel_motif": "« l'ennemi » collectif est courant dans les notices de scènes de bataille, genre fréquent",
+  "e3_global": "oui",
+  "e3_global_motif": "terme ordinaire des descriptions de batailles"
+ },
+ {
+  "id": "322110d2",
+  "usuel": "non",
+  "usuel_motif": "l'estampe est un domaine traité, mais la machine elle-même est rarement nommée ; les notices nomment le procédé, pas la presse"
+ },
+ {
+  "id": "b8083fdb",
+  "usuel": "oui",
+  "usuel_motif": "« ses petits », « jeune animal » reviennent couramment dans les notices d'animaux ; la généralité n'est pas un critère de rareté",
+  "e3_global": "oui",
+  "e3_global_motif": "les petits des animaux sont un objet ordinaire des descriptions (animal et ses petits)"
+ },
+ {
+  "id": "b832d986",
+  "litteral": "non",
+  "litteral_motif": "« cours », « ligne » des événements : métaphore lexicalisée sans référent visible ; l'exemple anchor montre que la lexicalisation ne rend pas le sens littéral"
+ },
+ {
+  "id": "5bd9bacc",
+  "representable": "oui",
+  "representable_motif": "l'acte d'appuyer est un geste visible (presser un bouton, comprimer une plaie) ; la consigne compte gestes et actions visibles"
+ },
+ {
+  "id": "df248054",
+  "e3_global": "oui",
+  "e3_global_motif": "forme de relief concrète, du vocabulaire du paysage de montagne, même si le mot est peu fréquent"
+ },
+ {
+  "id": "9d9e3f2d",
+  "usuel": "oui",
+  "usuel_motif": "croisillons, quadrillage, croix : motif courant dans les notices d'arts décoratifs",
+  "e3_global": "oui",
+  "e3_global_motif": "vocabulaire des motifs décoratifs"
+ },
+ {
+  "id": "9036d347",
+  "litteral": "incertain",
+  "litteral_motif": "la glose mêle une étendue physique (portée d'un avion) et des domaines abstraits (orbit, compass) ; la consigne ne dit pas comment juger un sens qui couvre les deux"
+ },
+ {
+  "id": "f8773033",
+  "usuel": "oui",
+  "usuel_motif": "« décorateur », « ornemaniste » sont des mentions courantes des notices d'arts décoratifs et d'estampes d'ornement",
+  "e3_global": "oui",
+  "e3_global_motif": "vocabulaire courant des descriptions d'objets d'art"
+ },
+ {
+  "id": "53605926",
+  "representable": "oui",
+  "representable_motif": "le geste de placer, d'ajuster (son chapeau) est une action visible"
+ },
+ {
+  "id": "3cd00aca",
+  "representable": "oui",
+  "representable_motif": "la glose désigne les deux choses elles-mêmes (une paire), visibles, non le nombre abstrait ; l'hyperonyme numérique ne change pas le référent"
+ },
+ {
+  "id": "d16d436b",
+  "representable": "oui",
+  "representable_motif": "la glose dit « la partie de quelque chose » : partie d'une chose, explicitement admise par la consigne, non une relation"
+ },
+ {
+  "id": "52346639",
+  "e3_global": "oui",
+  "e3_global_motif": "nom d'espèce animale concrète, de la nomenclature iconographique des animaux, même si rare dans les notices"
+ },
+ {
+  "id": "db24d2c9",
+  "representable": "incertain",
+  "representable_motif": "la personne se montre, la parenté ne se distingue pas sans texte : cas analogue à l'exemple regiment, que la consigne laisse incertain"
+ },
+ {
+  "id": "46d9350f",
+  "usuel": "oui",
+  "usuel_motif": "le maître d'école est un sujet récurrent des scènes de genre et se nomme couramment dans leurs notices",
+  "e3_global": "oui",
+  "e3_global_motif": "sujet de scène de genre établi"
+ },
+ {
+  "id": "a3be0742",
+  "representable": "oui",
+  "representable_motif": "la déférence exprimée « by deed » (révérence, agenouillement devant le souverain) est un geste visible et couramment figuré",
+  "usuel": "oui",
+  "usuel_motif": "« rendre hommage » (marque de respect) est courant dans les notices, ce qui correspond à la glose"
+ },
+ {
+  "id": "97de1954",
+  "usuel": "oui",
+  "usuel_motif": "valets de ferme, journaliers et ouvriers agricoles sont des figures fréquentes des scènes rurales et sont nommés comme tels ; ni technique ni très rare",
+  "e3_global": "oui",
+  "e3_global_motif": "figure courante de la peinture de genre rurale"
+ },
+ {
+  "id": "3bbcb6a7",
+  "representable": "oui",
+  "representable_motif": "une course à pied est une action visible (vases grecs, scènes sportives) ; le domaine sportif ne joue que sur usuel"
+ },
+ {
+  "id": "e77239c9",
+  "representable": "oui",
+  "representable_motif": "la glose dit « la partie la plus basse » : partie d'une chose ou d'un lieu, admise par la consigne"
+ },
+ {
+  "id": "8cb12c90",
+  "litteral": "non",
+  "litteral_motif": "métonymie (house pour l'assemblée) sans référent visible : c'est le cas que la consigne nomme expressément"
+ },
+ {
+  "id": "36dc1012",
+  "representable": "oui",
+  "representable_motif": "traité écrit (document) et conclusion de la paix (signature, ratification) se montrent ; sujet d'histoire figuré",
+  "usuel": "oui",
+  "usuel_motif": "« paix de … » (traité) est courant dans les notices de peinture d'histoire, de médailles et d'allégories commémoratives",
+  "e3_global": "oui",
+  "e3_global_motif": "sujet historique et commémoratif fréquent"
+ },
+ {
+  "id": "86a5e04e",
+  "representable": "oui",
+  "representable_motif": "la glose désigne la face supérieure d'un objet : partie d'une chose, visible"
+ },
+ {
+  "id": "afe2cd8e",
+  "representable": "oui",
+  "representable_motif": "la glose désigne la face avant d'un objet : partie d'une chose, visible"
+ },
+ {
+  "id": "f59c2018",
+  "usuel": "oui",
+  "usuel_motif": "sceau et matrice de sceau sont des catégories d'objets courantes dans les notices (antiquités, sigillographie, documents)"
+ },
+ {
+  "id": "66c37c98",
+  "litteral": "oui",
+  "litteral_motif": "la glose décrit l'acte en termes propres ; seul un lemme (head) est argotique, et la consigne juge le sens, pas le mot"
+ },
+ {
+  "id": "da0cf310",
+  "usuel": "oui",
+  "usuel_motif": "« les malades » est courant dans les notices (guérisons, œuvres de miséricorde)"
+ },
+ {
+  "id": "ec79c204",
+  "usuel": "oui",
+  "usuel_motif": "« marchand » est très fréquent dans les notices (scènes de marché, de genre, marchands du Temple)",
+  "e3_global": "oui",
+  "e3_global_motif": "figure courante des descriptions"
+ },
+ {
+  "id": "2f259916",
+  "usuel": "oui",
+  "usuel_motif": "l'acte de regarder s'écrit couramment « regard » dans les notices ; on juge le sens, pas les lemmes anglais (vue au sens de paysage est un autre sens)",
+  "e3_global": "oui",
+  "e3_global_motif": "le regard est du vocabulaire descriptif et iconographique courant"
+ },
+ {
+  "id": "3da21f8d",
+  "usuel": "oui",
+  "usuel_motif": "métier courant des scènes de genre et de métiers ; ni technique ni rare",
+  "e3_global": "oui",
+  "e3_global_motif": "figure de métier usuelle"
+ },
+ {
+  "id": "66e34982",
+  "litteral": "non",
+  "litteral_motif": "« course » (route) pour « mode d'action » : métaphore lexicalisée sans référent visible, traitée comme l'exemple anchor"
+ },
+ {
+  "id": "83265a5c",
+  "representable": "oui",
+  "representable_motif": "une pointe de flèche dessinée est une marque visible ; la consigne n'exige la fréquence que pour les réalités abstraites"
+ },
+ {
+  "id": "903b8077",
+  "usuel": "non",
+  "usuel_motif": "statut juridique rarement employé dans les notices, hors titres révolutionnaires ; attesté, sans être courant",
+  "e3_global": "non",
+  "e3_global_motif": "statut politique, pas du vocabulaire iconographique"
+ },
+ {
+  "id": "565db21d",
+  "usuel": "oui",
+  "usuel_motif": "« coupe » d'un vêtement est courante dans les notices de costume et de portrait (datation) ; le costume est un domaine traité",
+  "e3_global": "oui",
+  "e3_global_motif": "vocabulaire du costume"
+ },
+ {
+  "id": "17288582",
+  "representable": "oui",
+  "representable_motif": "le sillon est un objet physique visible, partie d'une chose ; la rareté ne joue que sur usuel"
+ },
+ {
+  "id": "f472312c",
+  "litteral": "oui",
+  "litteral_motif": "le sens désigne des personnes (les siens) ; le registre familier n'est ni figuré ni argotique au sens de la consigne"
+ },
+ {
+  "id": "16e0284f",
+  "litteral": "incertain",
+  "litteral_motif": "les lemmes sont métaphoriques (pour, stream, swarm), mais le référent (une foule qui se déplace) est visible ; tout dépend de la portée de « sans référent qu'on puisse voir », que la consigne ne fixe pas"
+ },
+ {
+  "id": "5f8220a1",
+  "representable": "oui",
+  "representable_motif": "le repos est un état visible (figures étendues, endormies, au repos)",
+  "usuel": "oui",
+  "usuel_motif": "« repos » est fréquent dans les notices (repos pendant la fuite en Égypte, paysans au repos)",
+  "e3_global": "oui",
+  "e3_global_motif": "thème iconographique courant"
+ },
+ {
+  "id": "92096e18",
+  "usuel": "oui",
+  "usuel_motif": "« assemblée » (des dieux, des fidèles, de saints) est fréquent dans les notices",
+  "e3_global": "oui",
+  "e3_global_motif": "sens usuel du vocabulaire descriptif"
+ },
+ {
+  "id": "fe605b7c",
+  "litteral": "incertain",
+  "litteral_motif": "terme familier ou argotique, mais le référent (un homme) est visible ; tout dépend de la portée de « sans référent qu'on puisse voir », que la consigne ne fixe pas"
+ },
+ {
+  "id": "13581802",
+  "e3_global": "oui",
+  "e3_global_motif": "partie du corps du vocabulaire du portrait (la main à la tempe, tempes grisonnantes), même si rare"
+ }
+]

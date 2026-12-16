@@ -1,0 +1,141 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "170f1d7f",
+  "notation": "98B(AQUILIUS, M'.)1",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Manius Aquilius - early life, infancy, upbringing of person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(AQUILIUS, M'.)1 : nom entre parenthèses puis suffixe 1 ; le libellé nomme la personne"
+    },
+    {
+     "source": "parent",
+     "notation": "98B(AQUILIUS, M'.)",
+     "citation": "« (story of) Manius Aquilius » : même nom"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "early life, infancy, upbringing",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« petite enfance, enfance, éducation » : trois termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« infancy » et « upbringing » sont mots-clés tous deux : pas de synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la première période de la vie, l'enfance ou l'éducation de Manius Aquilius, personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AQUILIUS M'.",
+       "MANIUS AQUILIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Manius Aquilius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:history",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classical",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:early_life",
+        "lex:infancy",
+        "lex:upbringing"
+       ]
+      },
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "early life, infancy, upbringing of person"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['AQUILIUS M'.', 'MANIUS AQUILIUS']), type(v(e1), person), type(v(e3), history), propriete(v(e3), classical), relation(v(e1), from, v(e3)), ou([evenement(v(e6), early_life), evenement(v(e6), infancy), evenement(v(e6), upbringing)]), role(v(e6), patient, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D1 (énumération). Pas de D4 : « of person » reprend X (4.9). Clé de la notation : la virgule de « AQUILIUS, M'. » est refusée par le schéma, je l'écris « AQUILIUS M'. ». Événements d'état à prédicat union, X en patient (comme « death of X »). « person… » est une différence : la sœur …6 ne le dit pas."
+}

@@ -1,0 +1,85 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "43C715",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/fedfa01a.json",
+  "empreinte": "0f560793034faa132676e078b7d91978111d367993517d132c11b23e4da084e8"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/fedfa01a/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/fedfa01a/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D13",
+   "valeur_Y": "un D13 « de poings », tete_elidee, restitution « jeux de doigts et jeux de poings »",
+   "valeur_premiere": "un D13 « de poings », tete_elidee",
+   "decision": "le D13 de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« jeux de doigts et de poings » : le second terme sans sa tête"
+    }
+   ],
+   "motif": "« de poings » n'a gardé que son complément : sa tête « jeux » est élidée. C'est le cas exact du 3.11 (« armes à manche et d'hast » : D13 sur « d'hast », tete_elidee) et de la fiche exemplaire 45C14(LANCE). X dit « jeux » commun, mais un terme réduit à son complément est précisément une tête élidée.",
+   "regles": []
+  },
+  {
+   "point": "c1.etendue",
+   "valeur_X": "« doigts et de poings »",
+   "valeur_Y": "« de doigts et de poings »",
+   "valeur_premiere": "« jeux de doigts et de poings »",
+   "decision": "« jeux de doigts et de poings »",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« jeux de doigts » : le premier terme, avec sa tête"
+    }
+   ],
+   "motif": "L'étendue d'un D1 va du premier mot du premier terme au dernier mot du dernier (2.2). Le premier terme est « jeux de doigts », dont la tête n'est pas un complément commun mais la tête que le second terme a perdue : la fiche exemplaire 45C14(LANCE) prend de même « armes à manche et d'hast » entier.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte entite",
+   "valeur_Y": "sorte individu",
+   "valeur_premiere": "sorte entite",
+   "decision": "sorte entite (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« jeux » : un pluriel"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). Le 5.13 donne la sorte entite à un pluriel : « jeux ». Rien ne fait de « jeux » un pluriel de gabarit (R-4 ne s'applique pas : pas de catégorie).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/fedfa01a.json",
+ "regles_creees": []
+}

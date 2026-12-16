@@ -1,0 +1,11 @@
+{
+  "id": "db41f939",
+  "notation": "94F41",
+  "langue": "fr",
+  "annotateur": "R",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/R/fiches.json"
+}

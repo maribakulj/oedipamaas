@@ -1,0 +1,101 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "81735781",
+  "notation": "31A35",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "touch, feeling",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« le toucher » : un seul mot pour les deux termes (3.2, critère 1)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« feeling » seul des deux termes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "five senses",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the five senses » : un seul des cinq est figuré, les cinq forment un ensemble connu (pas de nombre exigé)"
+    },
+    {
+     "source": "parent",
+     "citation": "« the (five) senses »",
+     "notation": "31A3"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le toucher ou le sentir, l'un des cinq sens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "touch, feeling",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:touch",
+        "lex:feeling"
+       ]
+      }
+     },
+     {
+      "nature": "type",
+      "id": "e2",
+      "marque": "non_distinctif",
+      "mots": "senses",
+      "porte_sur": "e1",
+      "type": "lex:sense"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x1), touch), type(v(x1), feeling)]), type(v(x1), sense)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 synonymes (autre langue : un seul mot) et D12 « five » : ensemble connu, aucun nombre exigé (« one of »). « (one of the five senses) » écrit comme type lex:sense, « one of » et « five » n'ont pas d'élément. Les enfants (31A351 etc.) montrent que la notation couvre plus qu'une personnification."
+}

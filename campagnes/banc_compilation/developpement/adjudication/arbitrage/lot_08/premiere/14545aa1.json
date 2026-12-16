@@ -1,0 +1,273 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "14545aa1",
+    "notation": "71Y2(Eccles. 1:4)",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "'a generation goes and a generation comes ...' ~ the three ages of man",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » entre la citation et la scène"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "three ages",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "mots_cles",
+          "citation": "« three » est un mot-clé : indice de cardinalité, qui n'exclut pas l'ensemble connu"
+        },
+        {
+          "source": "libelle",
+          "citation": "« the three ages of man » : article défini, ensemble connu ; indice d'épithète, qui n'exclut pas la cardinalité"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "the three ages of man",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« of » suivi d'une figure (« man ») après un nom qui n'est pas un nom d'action (« ages »)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71Y2(...)",
+      "mots": "book of Ecclesiastes, the Preacher",
+      "description": "le livre de l'Ecclésiaste, que le libellé ne nomme pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le verset « une génération s'en va et une génération vient », au sujet des trois âges de l'homme, figurés tous trois",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "'a generation goes and a generation comes ...'",
+            "marque": "difference",
+            "mots": "'a generation goes and a generation comes ...'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "collection",
+            "type": "lex:age",
+            "marque": "difference",
+            "mots": "ages"
+          },
+          {
+            "id": "e3",
+            "nature": "nombre",
+            "porte_sur": "e2",
+            "valeur": 3,
+            "marque": "difference",
+            "mots": "three"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:man",
+            "marque": "difference",
+            "mots": "man"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "le texte cité, que la scène illustre"
+          },
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "le verset « une génération s'en va et une génération vient », au sujet des « trois âges de l'homme », ensemble connu dont tous ne sont pas exigés",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "source_texte",
+            "reference": "'a generation goes and a generation comes ...'",
+            "marque": "difference",
+            "mots": "'a generation goes and a generation comes ...'"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:age",
+            "marque": "difference",
+            "mots": "ages"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:man",
+            "marque": "difference",
+            "mots": "man"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:of",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "of"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e4"
+            ],
+            "marque": "difference"
+          },
+          {
+            "id": "e7",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e4",
+              "e5",
+              "e6"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e1"
+            ],
+            "limite": "L2",
+            "description": "le texte cité, que la scène illustre"
+          },
+          {
+            "elements": [
+              "e7"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "La citation désigne le texte : un source_texte (3.10), sans D6 (ni livre ni numéros dans le libellé) ; sa coordination interne ne compte pas (texte cité, comme un titre). « ~ » : theme littéral (4.3), sujet le texte. Ambiguïté du 4.6 : rien ne tranche entre trois âges figurés et l'ensemble connu (mot-clé « three », article défini : indices). « ages of man » : D4 à la lettre. Doute sur l'ordre du theme : R-28 ne vise que les notations à nom de figure."
+}

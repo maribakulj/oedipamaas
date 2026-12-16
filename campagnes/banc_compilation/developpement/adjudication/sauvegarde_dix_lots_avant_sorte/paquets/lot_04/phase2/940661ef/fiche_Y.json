@@ -1,0 +1,84 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "940661ef",
+  "notation": "92L314",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "autres types de nymphe(s)",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "92L311 (Hama)dryades, 92L312 Naïades, 92L313 Oréades : les types nommés que la notation ne couvre pas",
+     "notation": "92L311"
+    },
+    {
+     "source": "enfants",
+     "citation": "« autres types de nymphe(s) (avec NOM) »",
+     "notation": "92L314(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des nymphes d'un type que ne couvrent pas les dryades, naïades et oréades",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:nymphe",
+      "marque": "non_distinctif",
+      "mots": "nymphe(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "92L311, 92L312, 92L313",
+      "marque": "difference",
+      "mots": "autres types de nymphe(s)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "négation ou défaut : absent du langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D11 `autres` : élément `residu` (classe : les nymphes ; sauf les sœurs 92L311-313), non représentable (L4). « types de » est la rubrique du parent : la figure est la nymphe. « (s) » marque le nombre, pas une ellipse."
+}

@@ -1,0 +1,150 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2b8695e9",
+  "notation": "31A262321",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "bent and drawn up",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux états coordonnés de « the other leg »"
+    },
+    {
+     "source": "parent",
+     "citation": "« … the other leg forward, bent » : « bent and drawn up » précise le parent",
+     "notation": "31A26232"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les termes décrivent une jambe, non une figure : fonction la plus proche"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "debout sur une jambe, l'autre jambe en avant, à la fois pliée et relevée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "herite": true
+     },
+     {
+      "id": "e2",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:standing",
+      "mots": "standing"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:leg",
+      "mots": "one leg"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:on",
+      "vers": "e3",
+      "mots": "on"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:leg",
+      "mots": "the other leg"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e3",
+       "e5"
+      ],
+      "mots": "the other leg"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e5",
+      "propriete": "lex:forward",
+      "mots": "forward"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e5",
+      "propriete": "lex:bent",
+      "mots": "bent"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e5",
+      "propriete": "lex:drawn_up",
+      "mots": "drawn up"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), figure), propriete(v(x1), standing), type(v(x3), leg), relation(v(x1), on, v(x3)), type(v(x5), leg), distincts(v(x3), v(x5)), propriete(v(x5), forward), propriete(v(x5), bent), propriete(v(x5), drawn_up)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "« bent or drawn up » : l'un ou l'autre état suffit (énumération)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« … the other leg forward, bent » : la notation est plus étroite que son parent ; un « ou » la rendrait plus large",
+     "notation": "31A26232"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 `epithetes_coordonnees` par défaut de mieux (les termes décrivent une jambe) ; l'énumération est exclue par le parent (la notation est plus étroite). Le sujet de « standing » n'est nommé ni ici ni au parent : référent hérité (figure), faute de mieux. « one leg » : pas un D12 (« one » n'est pas un numéral du guide). « the other leg » : second référent distinct (5.8)."
+}

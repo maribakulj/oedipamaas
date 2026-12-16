@@ -1,0 +1,139 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0a615356",
+  "notation": "83(OVID, Metamorphoses II:596-611)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "Coronis is betrayed and Phoebus kills her",
+   "description": "coordination de deux propositions : deux événements successifs du même épisode, dits tous les deux",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux propositions ; aucune fonction du guide ne décrit une coordination de propositions"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Coronis est trahie et Phoebus la tue » : la même coordination"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Phoebus kills her",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« kills » : Phoebus et Coronis (« her »), deux figures"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses II)",
+   "mots": "Phaethon’s fall, Callisto, Coronis, Aglauros, Europa",
+   "description": "le passage appartient au livre II des Métamorphoses d'Ovide (II:596-611) ; la référence est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Coronis est trahie, et Phoebus la tue (les deux événements)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CORONIS",
+      "mots": "Coronis",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:betray",
+      "mots": "betrayed",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Coronis is betrayed",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "PHOEBUS",
+      "mots": "Phoebus",
+      "id": "e4"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:kill",
+      "mots": "kills",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "Phoebus kills",
+      "id": "e6"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "her",
+      "id": "e7"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e1"
+      ],
+      "mots": "kills",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['CORONIS']), evenement(v(e2), betray), role(v(e2), patient, v(e1)), nom(v(e4), ['PHOEBUS']), evenement(v(e5), kill), role(v(e5), agent, v(e4)), role(v(e5), patient, v(e1)), distincts(v(e4), v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« and » entre deux propositions : fonction autre (aucune ne convient) ; Φ en conjonction, mais « l'un ou l'autre » n'est pas exclu par une source : doute (le parent est un recueil de récits). D2 relevé seulement sur « kills » (une seule figure dans « is betrayed »)."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "1c39fe45",
+  "notation": "91B135",
+  "langue": "fr",
+  "annotateur": "F",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/F/fiches.json"
+}

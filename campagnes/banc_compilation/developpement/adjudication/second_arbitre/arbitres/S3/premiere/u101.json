@@ -1,0 +1,244 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "22847b7f",
+  "notation": "71E13852",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la gloire du Seigneur",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« du » suivi d'une figure après un nom de qualité possédée, non un nom d'action (R-39)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exode 40:34-38; Nombres 9:15-23)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des références entre parenthèses après l'intitulé : un renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E1385",
+   "mots": "Moïse y place l'arche avec les tables",
+   "description": "le Tabernacle dressé, Moïse et l'arche, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une nuée couvre le tabernacle, qui se remplit ensuite de la gloire du Seigneur ; quand la nuée s'élève, les Israélites lèvent le camp",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:nuée",
+      "marque": "difference",
+      "mots": "une nuée"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:couvrir",
+      "marque": "difference",
+      "mots": "couvre"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "une nuée couvre"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tabernacle",
+      "marque": "non_distinctif",
+      "mots": "tabernacle"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "couvre le tabernacle"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:se_remplir",
+      "marque": "difference",
+      "mots": "se remplit"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "qui"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:gloire",
+      "marque": "difference",
+      "mots": "gloire"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "de la gloire"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:seigneur",
+      "marque": "difference",
+      "mots": "Seigneur"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e8",
+      "relation": "lex:de",
+      "vers": "e10",
+      "marque": "difference",
+      "mots": "du"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "entre": [
+       "e8",
+       "e10"
+      ],
+      "marque": "difference",
+      "mots": "du"
+     },
+     {
+      "id": "e13",
+      "nature": "autre",
+      "description": "succession : le tabernacle se remplit de la gloire après que la nuée l'a couvert",
+      "porte_sur": [
+       "e2",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "alors"
+     },
+     {
+      "id": "e14",
+      "nature": "evenement",
+      "predicat": "lex:s_élever",
+      "marque": "difference",
+      "mots": "s'élève"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "la nuée s'élève"
+     },
+     {
+      "id": "e16",
+      "nature": "referent",
+      "sorte": "entite",
+      "nom": "ISRAELITES",
+      "marque": "difference",
+      "mots": "Israélites"
+     },
+     {
+      "id": "e17",
+      "nature": "evenement",
+      "predicat": "lex:lever_le_camp",
+      "marque": "difference",
+      "mots": "lèvent le camp"
+     },
+     {
+      "id": "e18",
+      "nature": "role",
+      "evenement": "e17",
+      "role": "agent",
+      "participant": "e16",
+      "marque": "difference",
+      "mots": "les Israélites lèvent"
+     },
+     {
+      "id": "e19",
+      "nature": "autre",
+      "description": "lien temporel : les Israélites lèvent le camp quand la nuée s'élève",
+      "porte_sur": [
+       "e14",
+       "e17"
+      ],
+      "marque": "difference",
+      "mots": "quand"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e13",
+       "e19"
+      ],
+      "limite": "autre",
+      "description": "liens de succession et de temps entre événements figurés (R-31) : le langage n'a ni ordre ni lien temporel"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« se remplit », « s'élève » : verbes pronominaux, pronom gardé (R-43). « alors » et « quand » : liens entre événements figurés, éléments autre (R-31), d'où non représentable. La parenthèse « (quand … camp) » n'a aucun marqueur de facultatif (5.9) : dans Φ. « de la gloire » : complément sans rôle, relation de l'événement (R-42). D4 « la gloire du Seigneur » (R-39) ; « le Seigneur » : nom commun à majuscule, un type (5.3). L'enfant 71E138521 ne relève d'aucune lecture fidèle : il n'exclut rien. Tabernacle : parent et sœur, non distinctif."
+}

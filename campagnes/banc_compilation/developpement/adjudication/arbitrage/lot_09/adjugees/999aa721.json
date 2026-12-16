@@ -1,0 +1,130 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "999aa721",
+  "notation": "31A32",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "hearing, listening",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« hearing » et « listening » : deux mots-clés séparés (règle 3.2 : pas de synonymes)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« l'ouïe, entendre » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "numeral"
+   ],
+   "etendue": "five senses",
+   "precisions": {
+    "numeral": [
+     "epithete_d_un_ensemble"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking (one of the five senses) » : chaque sœur représente un seul sens",
+     "notation": "31A31"
+    },
+    {
+     "source": "parent",
+     "citation": "« the (five) senses » : l'ensemble nommé",
+     "notation": "31A3"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« one of the five senses » : un seul des cinq est montré : pas de nombre figuré"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:sens_parmi_les_cinq",
+   "glose": "« hearing, listening » pris au sens de l'un des cinq sens (la faculté de l'ouïe), marqué par la glose entre parenthèses",
+   "mots": "(one of the five senses)",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« (one of the five senses) » : la glose marque le sens"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« sight, looking (one of the five senses) » : même glose chez les sœurs",
+     "notation": "31A31"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« (un des cinq sens) »"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "31A3",
+   "mots": "the (five) senses",
+   "description": "les cinq sens : le parent"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'ouïe, l'écoute : l'un des cinq sens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "hearing, listening",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:hearing",
+        "lex:listening"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "(one of the five senses)",
+      "porte_sur": "e1",
+      "type": "oc:sens_parmi_les_cinq"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x), hearing), type(v(x), listening)]), type(v(x), 'oc:sens_parmi_les_cinq')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche Y. « hearing, listening » : énumération (deux mots-clés), sur un référent que la glose fait un sens ; la glose « (one of the five senses) » marque ce sens : concept déclaré (5.4). « five » : D12, ensemble connu. Le lemme lex:listening est un accord de X et Y antérieur à R-16, non rouvert (O-10)."
+}

@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71L3234",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/4e45f1f3.json",
+  "empreinte": "0eef1be101b592c542f02979bd852430e8acba23baff13b9b93ac680e05acc3c"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/4e45f1f3/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/4e45f1f3/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« personnes haut placées » : un type composé lex:personne_haut_placée",
+   "valeur_Y": "type lex:personne et propriété lex:haut_placé",
+   "valeur_premiere": "un type composé lex:personne_haut_placée",
+   "decision": "un seul type composé",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« all the officials » : un seul mot"
+    }
+   ],
+   "motif": "5.2 : hors d'une union, un groupe de mots s'écrit en un seul type composé quand l'autre langue le dit d'un seul mot ; « officials » le fait (les mots-clés donnent aussi « officiel »). La décomposition est exclue par cette source.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/4e45f1f3.json",
+ "regles_creees": []
+}

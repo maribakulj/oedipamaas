@@ -1,0 +1,266 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "023f9ee0",
+  "notation": "83(OVID, Metamorphoses III:638-691)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "ship and crew",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de choses ou de personnes coordonnés, sans autre relation entre eux"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "pas de complément commun de lieu : pas composition_scene"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Acoetes’s ship and crew",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ’s » après un nom de figure (Acoetes)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le livre III des Métamorphoses ; la référence (OVID, Metamorphoses III:638-691) est dans la notation, non dans le libellé"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le navire et l'équipage d'Acoetes (le génitif porte sur les deux termes) sont transformés",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Acoetes",
+      "sorte": "individu",
+      "nom": "ACOETES"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "ship",
+      "sorte": "individu",
+      "type": "lex:ship"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "crew",
+      "sorte": "entite",
+      "type": "lex:crew"
+     },
+     {
+      "nature": "distincts",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "ship and crew",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "nature": "relation",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "’s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1"
+     },
+     {
+      "nature": "relation",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "’s",
+      "de": "e3",
+      "relation": "lex:'s",
+      "vers": "e1"
+     },
+     {
+      "nature": "distincts",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "Acoetes’s ship",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "nature": "distincts",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "Acoetes’s ship and crew",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "nature": "evenement",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "transformed",
+      "predicat": "lex:transform"
+     },
+     {
+      "nature": "role",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "ship and crew are transformed",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "nature": "role",
+      "id": "e11",
+      "marque": "difference",
+      "mots": "crew are transformed",
+      "evenement": "e9",
+      "role": "patient",
+      "participant": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ACOETES']), type(v(x2), ship), type(v(x3), crew), distincts(v(x2), v(x3)), relation(v(x2), '\\'s', v(x1)), relation(v(x3), '\\'s', v(x1)), distincts(v(x1), v(x2)), distincts(v(x1), v(x3)), evenement(v(e1), transform), role(v(e1), patient, v(x2)), role(v(e1), patient, v(x3))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le navire d'Acoetes, et l'équipage (sans lien dit avec Acoetes), sont transformés",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Acoetes",
+      "sorte": "individu",
+      "nom": "ACOETES"
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "ship",
+      "sorte": "individu",
+      "type": "lex:ship"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "crew",
+      "sorte": "entite",
+      "type": "lex:crew"
+     },
+     {
+      "nature": "distincts",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "ship and crew",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     },
+     {
+      "nature": "relation",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "’s",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1"
+     },
+     {
+      "nature": "distincts",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "Acoetes’s ship",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "nature": "evenement",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "transformed",
+      "predicat": "lex:transform"
+     },
+     {
+      "nature": "role",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "ship and crew are transformed",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "nature": "role",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "crew are transformed",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e3"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ACOETES']), type(v(x2), ship), type(v(x3), crew), distincts(v(x2), v(x3)), relation(v(x2), '\\'s', v(x1)), distincts(v(x1), v(x2)), evenement(v(e1), transform), role(v(e1), patient, v(x2)), role(v(e1), patient, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Portée du génitif « Acoetes’s » : sur « ship » seul, ou sur « ship and crew ». Aucune source de la feuille ne tranche (sœurs et parent sans gabarit ; l'autre langue « Le navire et l'équipage d'Acoetes » a la même ambiguïté). La lecture 1 est la plus naturelle (préférence, non exclusion). Pas de D2 : une seule figure possible."
+}

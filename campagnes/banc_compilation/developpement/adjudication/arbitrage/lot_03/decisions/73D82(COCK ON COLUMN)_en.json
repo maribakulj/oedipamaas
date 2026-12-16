@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D82(COCK ON COLUMN)",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/2d2f26fc.json",
+  "empreinte": "4a29811b977f4039e0f05e2ade3f9da46d7fc01d7df978267c2f383c28e45d98"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/2d2f26fc/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/2d2f26fc/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e5 « Passion » concept",
+   "valeur_Y": "point de sorte : e5 « Passion » individu",
+   "valeur_premiere": "e5 événement (lex:passion), e4 entite",
+   "decision": "e5 concept (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« cock on column ~ instruments of the Passion » : la Passion est dans ce qui suit le « ~ »"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : concept pour ce qui n'est pas figuré, dont l'aspect d'un thème ; 4.3 : les éléments de l'aspect ne sont pas exigés figurés.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait les instruments en entite et la Passion en événement ; dans l'aspect d'un theme, le 5.13 donne concept."
+ },
+ "fiche_adjugee": "adjugees/2d2f26fc.json",
+ "regles_creees": []
+}

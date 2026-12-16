@@ -1,0 +1,21 @@
+### ab5bb713 — 25F29(KANGAROO) (en)
+
+- **Libellé (en)** : other mammals: kangaroo
+- **Libellé (fr)** : autres mammifères : kangourou
+- **Parent(s)** :
+  - 25F29(...) — en : other mammals (with NAME) ; fr : autres mammifères (avec NOM)
+- **Sœurs** :
+  - 25F29(ARMADILLO) — en : other mammals: armadillo ; fr : autres mammifères : tatou
+  - 25F29(HEDGEHOG) — en : other mammals: hedgehog ; fr : autres mammifères : hérisson
+  - 25F29(MOLE) — en : other mammals: mole ; fr : autres mammifères : taupe
+  - 25F29(PORCUPINE) — en : other mammals: porcupine ; fr : autres mammifères : porc-épic
+  - 25F29(SLOTH) — en : other mammals: sloth ; fr : autres mammifères : paresseux
+  - 25FF29(...) — en : fabulous animals ~ other mammals not meant or mentioned above (with NAME) ; fr : animaux fabuleux ~ autres mammifères non mentionnés ou impliqués ci-dessus (avec NOM)
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - kangaroo
+  - marsupial
+- **Mots-clés (fr)** :
+  - kangourou
+  - marsupiale
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(ATHANASIUS)83",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/f9545584.json",
+  "empreinte": "83baf9104bc31e35840c36762b1461e309eb31171cefb5061fcd68a98ab68aac"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/f9545584/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/f9545584/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c2.fonctions",
+   "valeur_X": "enumeration",
+   "valeur_Y": "variante_alternative (synonymes)",
+   "valeur_premiere": "variante_alternative (synonymes)",
+   "decision": "variante_alternative, précision synonymes",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« apparition » : un seul des deux termes"
+    }
+   ],
+   "motif": "Φ est la même union dans les deux fiches : un désaccord de fonction d'un D1 sans effet sur Φ est de forme (R-11). La règle de départage du 3.2 donne synonymes : les mots-clés de l'unité contiennent un seul des termes, « apparition ».",
+   "regles": [
+    "R-11"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/f9545584.json",
+ "regles_creees": []
+}

@@ -1,0 +1,291 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "96975e2e",
+    "notation": "11HH(MYRRHOPHORES)82",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "les trois (parfois quatre) saintes Maries, représentées ensemble; attributs possibles : portant chacune un vase d'onguents - miracles ayant lieu pendant le maniement des reliques de la sainte",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11HH(MYRRHOPHORES)82 : un nom entre parenthèses suivi du suffixe 82"
+        },
+        {
+          "source": "parent",
+          "citation": "« les trois (parfois quatre) saintes Maries, représentées ensemble; ... - événements ayant lieu après la mort de la sainte » : le même gabarit",
+          "notation": "11HH(MYRRHOPHORES)8"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "trois (parfois quatre) saintes Maries",
+      "precisions_en_alternative": {
+        "numeral": [
+          "cardinalite_figuree",
+          "epithete_d_un_ensemble"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« représentées ensemble » : plusieurs Maries figurées ensemble, indice de nombre figuré"
+        },
+        {
+          "source": "libelle",
+          "citation": "« les trois … saintes Maries » avec l'article défini : le nom d'un groupe connu, que la notation porte (MYRRHOPHORES)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11HH(MYRRHOPHORES)8",
+      "mots": "événements ayant lieu après la mort",
+      "description": "les événements posthumes, cadre que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les trois saintes Maries, figurées ensemble à trois, et des miracles pendant le maniement de leurs reliques",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "cardinalite_figuree"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "collection",
+            "nom": [
+              "MYRRHOPHORES",
+              "MARIES"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Maries"
+          },
+          {
+            "id": "e4",
+            "nature": "nombre",
+            "porte_sur": "e1",
+            "valeur": 3,
+            "marque": "non_distinctif",
+            "mots": "trois"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:sainte",
+            "marque": "non_distinctif",
+            "mots": "saintes"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:ensemble",
+            "marque": "non_distinctif",
+            "mots": "ensemble"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:miracle",
+            "marque": "difference",
+            "mots": "miracles"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:maniement",
+            "marque": "difference",
+            "mots": "maniement"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:relique",
+            "marque": "difference",
+            "mots": "reliques"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "maniement des reliques"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "de la sainte"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:pendant",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "pendant"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "(parfois quatre)",
+          "marqueur": "parfois"
+        },
+        {
+          "mots": "portant chacune un vase d'onguents",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(m), ['MYRRHOPHORES', 'MARIES']), type(v(m), sainte), propriete(v(m), ensemble), nombre(v(m), 3), evenement(v(e), miracle), evenement(v(h), maniement), type(v(r), relique), role(v(h), patient, v(r)), relation(v(r), de, v(m)), relation(v(e), pendant, v(h))])"
+      }
+    },
+    {
+      "id": "l2",
+      "paraphrase": "le groupe nommé des trois saintes Maries (sans exiger les trois), représentées ensemble, et des miracles pendant le maniement de leurs reliques",
+      "choix": {
+        "c2": {
+          "fonction": "numeral",
+          "precision": "epithete_d_un_ensemble"
+        }
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": [
+              "MYRRHOPHORES",
+              "MARIES"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Maries"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:sainte",
+            "marque": "non_distinctif",
+            "mots": "saintes"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:ensemble",
+            "marque": "non_distinctif",
+            "mots": "ensemble"
+          },
+          {
+            "id": "e5",
+            "nature": "evenement",
+            "predicat": "lex:miracle",
+            "marque": "difference",
+            "mots": "miracles"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:maniement",
+            "marque": "difference",
+            "mots": "maniement"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:relique",
+            "marque": "difference",
+            "mots": "reliques"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e7",
+            "marque": "difference",
+            "mots": "maniement des reliques"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e7",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "de la sainte"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e5",
+            "relation": "lex:pendant",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "pendant"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "(parfois quatre)",
+          "marqueur": "parfois"
+        },
+        {
+          "mots": "portant chacune un vase d'onguents",
+          "marqueur": "attributs possibles"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(m), ['MYRRHOPHORES', 'MARIES']), type(v(m), sainte), propriete(v(m), ensemble), evenement(v(e), miracle), evenement(v(h), maniement), type(v(r), relique), role(v(h), patient, v(r)), relation(v(r), de, v(m)), relation(v(e), pendant, v(h))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "intrinseque",
+  "confiance": "basse",
+  "commentaire": "Le numéral : aucune source ne tranche entre le nombre figuré (« représentées ensemble ») et le nom du groupe connu (notation MYRRHOPHORES, article défini) ; « (parfois quatre) » montre seulement que le nombre varie (4.6, deux lectures). Groupe nommé par la notation : clés MYRRHOPHORES puis MARIES ; « saintes » est un titre (type). « de la sainte » est le générique qui reprend X : pas de D4, même type lex:sainte. « représentées » n'est pas un mot de genre de la liste (4.1) : pas de D7. Attributs et « parfois » facultatifs."
+}

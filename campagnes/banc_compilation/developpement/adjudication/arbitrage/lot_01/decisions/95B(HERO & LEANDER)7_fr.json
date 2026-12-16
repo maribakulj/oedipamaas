@@ -1,0 +1,47 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "95B(HERO & LEANDER)7",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/c52968b2.json",
+  "empreinte": "bb78b76f1c748c74284030a304714e037cbdeaf80a186fa9e76ae8d2455eabfc"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/c52968b2/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/c52968b2/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« protecteur » sur Héro, sur Léandre ou sur les deux (disjonction) ; clés [HERO], [LEANDRE]",
+   "valeur_Y": "« protecteur » sur les deux figures, dans l'aspect ; clés HERO, [LEANDER, LEANDRE]",
+   "valeur_premiere": "« protecteur » sur les deux ; clés de Y ; mais en disjonction avec les « aspects » (union des trois termes)",
+   "decision": "« protecteur » sur les deux figures, dans l'aspect du theme ; clés de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (histoire d') Héro et Léandre - … en tant que protecteur de » : le tiret fait lire l'aspect avec X, le couple, pour participant"
+    }
+   ],
+   "motif": "Le 4.9 lit l'aspect d'un tiret avec X pour participant ; X est ici le couple que nomme la notation, et le singulier est celui du gabarit (comme « de la sainte »). La disjonction de X (l'un ou l'autre) n'a pas de source. Clés : la clé de notation se partage (R-2).",
+   "regles": [
+    "R-2"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première mettait « en tant que protecteur de » en disjonction avec les deux « aspects » (une union des trois termes). Aucun D1 ne couvre le troisième terme (il n'est pas de même nature, ce que les deux fiches admettent aussi) : sans construction, Φ est la conjonction, comme les deux fiches l'écrivent."
+ },
+ "fiche_adjugee": "adjugees/c52968b2.json",
+ "regles_creees": []
+}

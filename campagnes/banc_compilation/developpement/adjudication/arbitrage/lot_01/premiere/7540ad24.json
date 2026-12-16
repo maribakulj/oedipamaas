@@ -1,0 +1,115 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7540ad24",
+    "notation": "71H72",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Bathsheba sends a message to David",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe, « sends », et deux figures, Bethsabée (agent) et David (destinataire)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Bethsabée envoie un message à David",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "BATHSHEBA",
+            "marque": "non_distinctif",
+            "mots": "Bathsheba"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "DAVID",
+            "marque": "non_distinctif",
+            "mots": "David"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "sends a message to"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:send",
+            "marque": "difference",
+            "mots": "sends"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Bathsheba sends"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:message",
+            "marque": "difference",
+            "mots": "message"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e6",
+            "marque": "difference",
+            "mots": "a message"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "destinataire",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "to David"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(b), ['BATHSHEBA']), nom(v(d), ['DAVID']), distincts(v(b), v(d)), evenement(v(e), send), role(v(e), agent, v(b)), type(v(m), message), role(v(e), patient, v(m)), role(v(e), destinataire, v(d))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2 : un verbe, deux figures. Le message est un objet, non une figure. David, Bethsabée et leur distinction sont dans le parent « David and Bathsheba » : non distinctifs ; l'envoi du message distingue. Le renvoi du parent (2 Samuel 11-12) n'entre pas dans Φ."
+}

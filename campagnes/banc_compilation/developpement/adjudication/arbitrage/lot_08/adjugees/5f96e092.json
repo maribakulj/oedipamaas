@@ -1,0 +1,130 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5f96e092",
+    "notation": "43C21",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "sports, etc.",
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« sports, jeux et performances physiques ~ vitesse » : « etc. » reprend les autres termes de la liste du parent",
+          "notation": "43C2"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "etc.",
+      "precisions": {
+        "ellipse": [
+          "autre"
+        ]
+      },
+      "restitution": "sports et autres activités du même genre au sol",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« etc. » en fin de liste : traité comme « and others » (R-23)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "43C2",
+      "mots": "~ vitesse",
+      "description": "l'aspect de la vitesse, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des sports pratiqués au sol, ou une autre activité du même genre (jeux, performances physiques)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:sport",
+            "marque": "non_distinctif",
+            "mots": "sports"
+          },
+          {
+            "id": "e2",
+            "nature": "autre",
+            "description": "une autre activité du même genre que les sports (« etc. » ; le parent nomme les jeux et les performances physiques), au sol",
+            "marque": "non_distinctif",
+            "mots": "etc."
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:sol",
+            "marque": "difference",
+            "mots": "sol"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:à",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "au"
+          }
+        ],
+        "disjonctions": [
+          {
+            "branches": [
+              [
+                "e1",
+                "e3",
+                "e4"
+              ],
+              [
+                "e2"
+              ]
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "et([type(v(e1), sport), type(v(e3), sol), relation(v(e1), 'à', v(e3))])",
+        "ajout": "un sport au sol, et non une autre activité du même genre",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "autre",
+            "description": "la classe ouverte de « etc. » : une autre activité du même genre, que le langage ne peut nommer"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "R-23 : « etc. » fait un D13 (autre) et une disjonction ; « sports, etc. » se lit comme « sports and others » (3.1) : un D1. Le parent nomme ce que couvre « etc. » (jeux, performances physiques) : dit dans la description, non ajouté à Φ (5.1). « au sol » (au = à + le) : relation lex:à (5.6), la différence ; les sœurs disent l'eau, l'air, l'hiver. Plus forte que représentable."
+}

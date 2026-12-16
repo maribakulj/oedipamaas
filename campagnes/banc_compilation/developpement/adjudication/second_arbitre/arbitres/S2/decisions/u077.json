@@ -1,0 +1,43 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "53A22",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u077.json",
+  "empreinte": "63a2f108fc2a028dd4e4d1fe5e551154eb747d6e8ba4dffc9fbd55b22b768135"
+ },
+ "fiches": {
+  "X": "paquets/u077/fiche_X.json",
+  "Y": "paquets/u077/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D1 (enumeration) sur « 'Fermezza', 'Stabilimento', 'Stabilità' »",
+   "valeur_Y": "le même D1 (enumeration)",
+   "valeur_premiere": "pas de D1 sur les noms de Ripa : des clés d'un même nom (R-15)",
+   "decision": "accord maintenu : un D1 (enumeration) sur « 'Fermezza', 'Stabilimento', 'Stabilità' » ; Φ commun (un référent à trois clés)",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'Fermezza', 'Stabilimento', 'Stabilità' » : trois noms séparés par des virgules"
+    }
+   ],
+   "motif": "Le 2.1 compte comme D1 une virgule entre deux noms : l'accord suit sa lettre. R-15 en fait une chaîne d'appositions, sans D1 ; c'est une règle, non un texte du guide, et O-9 ne rouvre un accord que contre un texte explicite (accord à lister pour la v2.2, O-10). Φ est le même dans les trois fiches. accord maintenu (O-9) ; classé desaccord_de_forme faute d'une valeur pour un accord maintenu, sans erreur.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première suivait R-15 (pas de D1 sur les noms de Ripa) ; la décision maintient l'accord des fiches par O-9, sans juger R-15."
+ },
+ "fiche_adjugee": "adjugees/u077.json",
+ "regles_creees": []
+}

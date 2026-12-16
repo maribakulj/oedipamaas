@@ -1,0 +1,170 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "39721c31",
+  "notation": "83(OVID, Metamorphoses III:165-205)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Actaeon sees Diana naked and is turned into a stag",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sees » : Actaeon et Diana sont deux figures participantes ; « is turned into a stag » : Actaeon et le cerf"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "sees Diana naked and is turned into a stag",
+   "description": "coordination de deux groupes verbaux de même sujet (Actaeon) : deux événements",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » relie deux verbes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses III)",
+   "mots": "Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus",
+   "description": "le parent est le livre III des Métamorphoses d'Ovide, auquel renvoie la notation ; le libellé ne cite aucun texte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Actéon voit Diane nue et est transformé en cerf",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Actaeon",
+      "sorte": "individu",
+      "nom": "ACTAEON"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Diana",
+      "sorte": "individu",
+      "nom": "DIANA"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "naked",
+      "porte_sur": "e2",
+      "propriete": "lex:naked"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "sees",
+      "predicat": "lex:see"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Actaeon sees",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "sees Diana",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "sees Diana",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "turned",
+      "predicat": "lex:turn"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "is turned",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "stag",
+      "sorte": "individu",
+      "type": "lex:stag"
+     },
+     {
+      "id": "e11",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "into",
+      "description": "résultat de la transformation : Actaeon est transformé en cerf",
+      "porte_sur": [
+       "e8",
+       "e10"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L5",
+      "description": "un rôle ou une relation que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D6 : la référence à Ovide est dans la notation, non dans le libellé. « turned into » : le « into » de résultat n'est pas un D5 (5.6) ; résultat en élément `autre` (L5). « sees » : agent/patient, faute du rôle expérient (L5) : approximation. D1 : `autre` comme pour deux verbes de même sujet."
+}

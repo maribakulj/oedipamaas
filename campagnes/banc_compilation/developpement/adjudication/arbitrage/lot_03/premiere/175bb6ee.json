@@ -1,0 +1,184 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "175bb6ee",
+  "notation": "71H1531",
+  "langue": "fr"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Saül jette contre lui",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« jette ... contre lui » : Saül et David (« lui »), deux figures participantes"
+    },
+    {
+     "source": "parent",
+     "citation": "« Saül jette sa lance contre David »",
+     "notation": "71H153"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H153",
+   "mots": "pour le roi",
+   "description": "David joue devant le roi, du parent ; le renvoi (1 Samuel 18:11) aussi"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "David, qui joue de la harpe, évite la lance que Saül jette contre lui",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DAVID",
+      "marque": "non_distinctif",
+      "mots": "David"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:jouer",
+      "marque": "non_distinctif",
+      "mots": "jouant"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "David, jouant"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:harpe",
+      "marque": "non_distinctif",
+      "mots": "harpe"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "non_distinctif",
+      "mots": "de la harpe"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:éviter",
+      "marque": "difference",
+      "mots": "évite"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "David"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:lance",
+      "marque": "non_distinctif",
+      "mots": "lance"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e8",
+      "marque": "difference",
+      "mots": "évite la lance"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SAUL",
+      "marque": "non_distinctif",
+      "mots": "Saül"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "predicat": "lex:jeter",
+      "marque": "non_distinctif",
+      "mots": "jette"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "agent",
+      "participant": "e10",
+      "marque": "non_distinctif",
+      "mots": "Saül jette"
+     },
+     {
+      "id": "e13",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e8",
+      "marque": "non_distinctif",
+      "mots": "que"
+     },
+     {
+      "id": "e14",
+      "nature": "role",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "contre lui"
+     },
+     {
+      "id": "e15",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e10"
+      ],
+      "marque": "non_distinctif",
+      "mots": "contre lui"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(d), ['DAVID']), evenement(v(j), jouer), role(v(j), agent, v(d)), type(v(h), harpe), role(v(j), patient, v(h)), evenement(v(v), 'éviter'), role(v(v), agent, v(d)), type(v(l), lance), role(v(v), patient, v(l)), nom(v(s), ['SAUL']), evenement(v(e), jeter), role(v(e), agent, v(s)), role(v(e), patient, v(l)), role(v(e), patient, v(d)), distincts(v(d), v(s))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« évite » et « jouant » n'ont qu'une figure : pas de D2 ; « jette contre lui » en a deux. Objets directs patients (R-7), l'adversaire (« contre lui ») patient (R-14). Le parent dit la harpe, la lance et le jet : non distinctifs ; l'esquive distingue."
+}

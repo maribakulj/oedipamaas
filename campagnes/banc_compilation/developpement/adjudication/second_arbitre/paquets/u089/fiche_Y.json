@@ -1,0 +1,184 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2cd3ddd5",
+  "notation": "94L3322",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Hercule abat Ladon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe (abat) dont les participants sont deux figures : Hercule et Ladon"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "l'arbre des Hespérides",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (les Hespérides, des nymphes) après un nom qui n'est pas un nom d'action"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the tree of the Hesperides »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Hercule abat Ladon, le dragon qui gardait l'arbre des Hespérides",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "HERCULE",
+      "mots": "Hercule"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:abattre",
+      "mots": "abat"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Hercule abat"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "LADON",
+      "mots": "Ladon"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "type": "lex:dragon",
+      "mots": "dragon"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "abat Ladon"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:garder",
+      "mots": "gardait"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "qui gardait"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:arbre",
+      "mots": "arbre"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e9",
+      "mots": "l'arbre"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": "HESPERIDES",
+      "mots": "Hespérides"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:de",
+      "vers": "e11",
+      "mots": "des"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "abat"
+     },
+     {
+      "id": "e14",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e9",
+       "e11"
+      ],
+      "mots": "des"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['HERCULE']), evenement(v(e1), abattre), role(v(e1), agent, v(x)), nom(v(x2), ['LADON']), type(v(x2), dragon), role(v(e1), patient, v(x2)), evenement(v(e2), garder), role(v(e2), agent, v(x2)), type(v(x3), arbre), role(v(e2), patient, v(x3)), nom(v(x4), ['HESPERIDES']), relation(v(x3), de, v(x4)), distincts(v(x), v(x2)), distincts(v(x3), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« le dragon qui gardait l'arbre » : apposition à Ladon + relative à une seule figure (le dragon) : pas de D2. « Hespérides » : nom de groupe (majuscule dans les deux langues), D4 retenu parce que ce sont des figures (doute sur leur statut de figure). Hercule vient du parent."
+}

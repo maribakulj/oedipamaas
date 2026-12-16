@@ -1,0 +1,185 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "f065f1a9",
+  "notation": "98C(SULPICIA)8",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98C(SULPICIA)8 : nom entre parenthèses puis suffixe 8 ; le libellé nomme Sulpicia"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Sulpicia »",
+     "notation": "98C(SULPICIA)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "98C(SULPICIA)7 « … - post-mortem occurrences ~ person from classical history » : le même gabarit",
+     "notation": "98C(SULPICIA)7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "fabulous, clearly legendary",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« fable », « legend » : dérivés, ne comptent pas (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« fabuleuses, manifestement légendaires » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(story of) Sulpicia - fabulous, clearly legendary extensions ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "98C(SULPICIA)7 « … ~ person from classical history » : le même « ~ »",
+     "notation": "98C(SULPICIA)7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les adjonctions fabuleuses ou manifestement légendaires à l'histoire de Sulpicia",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "SULPICIA"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Sulpicia"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:extension",
+      "marque": "difference",
+      "mots": "extensions"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:fabulous",
+        "lex:clearly_legendary"
+       ]
+      },
+      "marque": "difference",
+      "mots": "fabulous, clearly legendary"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:history",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "porte_sur": "e5",
+      "propriete": "lex:classical",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : l'image traite de Sulpicia sous l'aspect des extensions légendaires"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Gabarit 4.9 : « person from classical history » reprend Sulpicia (type de plus, pas de second référent). « - … extensions ~ … » : un seul theme (sujets : Sulpicia, aspect : les extensions), le « ~ » portant le D9 ; le guide ne dit pas comment combiner tiret et « ~ » : doute. « clearly legendary » : un seul terme d'union."
+}

@@ -1,0 +1,11 @@
+{
+  "id": "a5b3a994",
+  "notation": "11H(ANDREW)35",
+  "langue": "en",
+  "annotateur": "U",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/U/fiches.json"
+}

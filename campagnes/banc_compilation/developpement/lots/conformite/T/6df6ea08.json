@@ -1,0 +1,27 @@
+{
+  "id": "6df6ea08",
+  "notation": "11S714",
+  "langue": "en",
+  "annotateur": "T",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c2",
+      "lecture": "l1",
+      "etendue": "freedom, 'Libertas'",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:freedom, lex:libertas) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:freedom",
+          "lex:libertas"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c2 (enumeration, lecture l1) : union de 2 termes (lex:freedom, lex:libertas) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/T/fiches.json"
+}

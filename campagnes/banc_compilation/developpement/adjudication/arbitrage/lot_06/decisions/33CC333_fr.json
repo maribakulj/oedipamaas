@@ -1,0 +1,109 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "33CC333",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/422a42cb.json",
+    "empreinte": "756bc24809689ad31b2973bddf513fa08ffcc6d3e28e56175778417d75272332"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/422a42cb/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/422a42cb/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.fonctions",
+      "valeur_X": "coordination_entites (copresence)",
+      "valeur_Y": "autre",
+      "valeur_premiere": "autre",
+      "decision": "autre",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« choix entre richesse et jeunesse » : deux noms de notion sans déterminant, régis par « entre »"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« choice between wealth and youth » : mêmes noms de notion"
+        }
+      ],
+      "motif": "Le 3.3 demande des noms qui désignent des individus et renvoie « between » au 3.5 ; richesse et jeunesse sont des notions, options d'un choix, sans être des espèces d'un genre (3.1). Aucune fonction de la liste ne convient : autre (2.1).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "richesse, jeunesse : sorte individu",
+      "valeur_Y": "richesse, jeunesse : sorte concept",
+      "valeur_premiere": "richesse, jeunesse : sorte individu",
+      "decision": "sorte individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« choix entre richesse et jeunesse » : deux noms de notion sans déterminant, régis par « entre »"
+        }
+      ],
+      "motif": "Point de sorte. Rien dans le libellé ne marque les options du choix comme non figurées (ni « ~ », ni parole, ni but) : un nom au singulier sans marque est individu (R-25).",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "options du choix en rôle theme de l'événement",
+      "valeur_Y": "options reliées par une relation lex:entre de l'événement",
+      "valeur_premiere": "options en rôle theme",
+      "decision": "rôle theme",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« choix entre richesse et jeunesse » : deux noms de notion sans déterminant, régis par « entre »"
+        }
+      ],
+      "motif": "Les deux écritures disent la même scène : les options sont celles du choix. Le 5.6 donne un rôle à chaque participant d'un événement et réserve la relation à ce qui n'en a pas (compagnon, lieu) : l'écriture par rôle est retenue.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts entre richesse et jeunesse",
+      "valeur_Y": "pas de distincts",
+      "valeur_premiere": "distincts entre richesse et jeunesse",
+      "decision": "distincts entre les deux options",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« choix entre richesse et jeunesse » : deux noms de notion sans déterminant, régis par « entre »"
+        }
+      ],
+      "motif": "« entre … et … » présente deux options : sans distincts, un seul référent à la fois richesse et jeunesse satisferait Φ (5.8, 3.3 : rien n'est distinct par défaut). La lecture sans distincts est plus large que ce que dit le libellé.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait pas de D2 sur « choix entre richesse et jeunesse » et n'écrivait pas de relation pour « son » ; X et Y s'accordent sur les deux, et l'accord n'est pas rouvert (O-9 : aucun texte explicite du guide ne le contredit, le 2.1 citant « entre X et Y » parmi les D2)."
+  },
+  "fiche_adjugee": "adjugees/422a42cb.json",
+  "regles_creees": []
+}

@@ -1,0 +1,68 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BENEDICT)531",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/3a2fcbb7.json",
+    "empreinte": "5346380545ad499688a8beee2a0dfdb9b672759d3f8ae3c1723ec53326196003"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/3a2fcbb7/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/3a2fcbb7/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D8",
+      "valeur_Y": "c1 D8 subdivision (nom_repete)",
+      "valeur_premiere": "c1 D8 subdivision (nom_repete)",
+      "decision": "un D8 : la notation a la forme Racine(NOM)Suffixe",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St Benoît bénit une coupe … », sous la notation 11H(BENEDICT)531 (suffixe 531)"
+        }
+      ],
+      "motif": "2.1, D8 : une notation Racine(NOM)Suffixe déclenche la subdivision ; X l'oublie (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« contenant » : événement lex:contenir, coupe agent, vin theme",
+      "valeur_Y": "« contenant » : relation lex:contenant de la coupe vers le vin",
+      "valeur_premiere": "« contenant » : relation lex:contenant",
+      "decision": "un événement lex:contenir, la coupe agent, le vin patient",
+      "retenue": "nouvelle",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« une coupe contenant du vin empoisonné » : un participe à objet direct, sans préposition"
+        }
+      ],
+      "motif": "5.6 : un participe qui a des participants est un événement ; la relation du 5.2 ne vaut que pour un participe suivi de sa préposition (« dotés de »), d'où l'erreur de Y. R-7 : l'objet direct est patient, non theme (X).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « contenant » en relation, que le 5.2 ne couvre pas sans préposition ; elle écrivait aussi lex:se_briser, alors que X et Y s'accordent sur lex:briser (accord non rouvert, A8-7 née après l'annotation)."
+  },
+  "fiche_adjugee": "adjugees/3a2fcbb7.json",
+  "regles_creees": []
+}

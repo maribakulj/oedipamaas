@@ -1,0 +1,22 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/scripts/mesure_pref.pl",
+  "paires",
+  "/home/user/donnees/base_pref",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/entree_paires_c5.json",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/paires_H_complet",
+  "--k",
+  "/home/user/donnees/k/iconclass_04",
+  "--preference",
+  "historique",
+  "--reglage",
+  "complet"
+ ],
+ "code": 0,
+ "duree_s": 117.4,
+ "cpu_utilisateur_s": 119.2,
+ "cpu_systeme_s": 4.4,
+ "pic_memoire_residente_Go": 3.18
+}

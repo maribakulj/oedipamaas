@@ -1,0 +1,486 @@
+{
+ "titre": "Feuille d'annotation lexicale, jugement 1 : le mot français et ce sens",
+ "question": "« Le mot français donné a-t-il ce sens, dans cette catégorie grammaticale ? »",
+ "regles": [
+  "Juge d'après ta connaissance du français. Les mots anglais et la glose ne servent qu'à décrire le sens ; ils ne prouvent rien.",
+  "oui : le mot est employé en français avec ce sens (même spécialisé, rare ou vieilli, mais attesté).",
+  "non : le mot n'a pas ce sens. Donne un motif.",
+  "indecidable : tu ne peux pas trancher après réflexion (mot trop rare, sens trop vague). Ne l'emploie pas par prudence.",
+  "Les majuscules et les minuscules comptent : la ou les formes données sont celles à juger."
+ ],
+ "motifs_si_non": {
+  "autre_sens": "le mot existe dans cette catégorie, mais avec d'autres sens (pas celui-ci)",
+  "sens_voisin": "le mot a un sens proche (plus général, plus précis ou apparenté), mais pas exactement celui-ci",
+  "autre_categorie": "le mot existe en français, mais pas dans cette catégorie grammaticale",
+  "autre_casse": "ce sens est celui d'une forme écrite avec une autre casse (nom propre, sigle, majuscule), pas du mot tel qu'il est écrit en minuscules",
+  "mot_absent": "le mot n'existe pas en français sous cette forme",
+  "autre": "autre (préciser)"
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, reponse, motif (seulement si reponse vaut non), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "oui | non | indecidable",
+   "motif": "un des codes de motifs_si_non ; absent si la réponse n'est pas non",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "oui",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "non",
+    "motif": "autre_sens",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "8f48dc56",
+   "mot": "consacrer",
+   "categorie": "verbe",
+   "sens": {
+    "lemmes_en": [
+     "enshrine",
+     "shrine"
+    ],
+    "glose_en": "enclose in a shrine; \"the saint's bones were enshrined in the cathedral\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "enclose",
+       "close in",
+       "inclose",
+       "shut in"
+      ],
+      "glose_en": "surround completely; \"Darkness enclosed him\"; \"They closed in the porch with a fence\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "1925e6d1",
+   "mot": "patrimoine",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "birthright",
+     "patrimony"
+    ],
+    "glose_en": "an inheritance coming by right of birth (especially by primogeniture)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "inheritance",
+       "heritage"
+      ],
+      "glose_en": "that which is inherited; a title or property or estate that passes by law to the heir on the death of the owner"
+     }
+    ]
+   }
+  },
+  {
+   "id": "7b38e75a",
+   "mot": "frisquet",
+   "categorie": "adjectif",
+   "sens": {
+    "lemmes_en": [
+     "cool"
+    ],
+    "glose_en": "neither warm nor very cold; giving relief from heat; \"a cool autumn day\"; \"a cool room\"; \"cool summer dresses\"; \"cool drinks\"; \"a cool breeze\"",
+    "hyperonymes": [
+     {
+      "relation": "sens voisin (adjectif proche)",
+      "lemmes_en": [
+       "air-conditioned"
+      ],
+      "glose_en": "cooled by air conditioning"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c166504a",
+   "mot": "affectation",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "appropriation"
+    ],
+    "glose_en": "a deliberate act of acquisition of something, often without the permission of the owner; \"the necessary funds were obtained by the government's appropriation of the company's operating unit\"; \"a person's appropriation of property belonging to another is dishonest\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "acquiring",
+       "getting"
+      ],
+      "glose_en": "the act of acquiring something; \"I envied his talent for acquiring\"; \"he's much more interested in the getting than in the giving\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "293ef611",
+   "mot": "porte",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "doorway",
+     "door",
+     "room access",
+     "threshold"
+    ],
+    "glose_en": "the entrance (the space in a wall) through which you enter or leave a room or building; the space that a door can close; \"he stuck his head in the doorway\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "entrance",
+       "entranceway",
+       "entryway",
+       "entry",
+       "entree"
+      ],
+      "glose_en": "something that provides access (to get in or get out); \"they waited at the entrance to the garden\"; \"beggars waited just outside the entryway to the cathedral\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "9ee9dc1c",
+   "mot": "anoure",
+   "categorie": "adjectif",
+   "sens": {
+    "lemmes_en": [
+     "anurous",
+     "tailless"
+    ],
+    "glose_en": "not having a tail; \"anurous toads and frogs\"",
+    "hyperonymes": [
+     {
+      "relation": "sens voisin (adjectif proche)",
+      "lemmes_en": [
+       "acaudate",
+       "acaudal"
+      ],
+      "glose_en": "lacking a tail or taillike appendage"
+     }
+    ]
+   }
+  },
+  {
+   "id": "16f45389",
+   "mot": "calotte glaciaire",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "icecap",
+     "ice cap"
+    ],
+    "glose_en": "a mass of ice and snow that permanently covers a large area of land (e.g., the polar regions or a mountain peak)",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "ice mass"
+      ],
+      "glose_en": "a large mass of ice"
+     }
+    ]
+   }
+  },
+  {
+   "id": "d37edc78",
+   "mot": "jour",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "day"
+    ],
+    "glose_en": "a period of opportunity; \"he deserves his day in court\"; \"every dog has his day\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "opportunity",
+       "chance"
+      ],
+      "glose_en": "a possibility due to a favorable combination of circumstances; \"the holiday gave us the opportunity to visit Washington\"; \"now is your chance\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "9adfb70e",
+   "mot": "cravache",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "whip",
+     "lash",
+     "whiplash"
+    ],
+    "glose_en": "a quick blow delivered with a whip or whiplike object; \"the whip raised a red welt\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "blow"
+      ],
+      "glose_en": "a powerful stroke with the fist or a weapon; \"a blow on the head\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "35078cc5",
+   "mot": "vaticinateur",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "prophet",
+     "prophesier",
+     "oracle",
+     "seer",
+     "vaticinator"
+    ],
+    "glose_en": "an authoritative person who divines the future",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "diviner"
+      ],
+      "glose_en": "someone who claims to discover hidden knowledge with the aid of supernatural powers"
+     }
+    ]
+   }
+  },
+  {
+   "id": "ab855a98",
+   "mot": "rapidité",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "mental quickness",
+     "quickness",
+     "quick-wittedness"
+    ],
+    "glose_en": "intelligence as revealed by an ability to give correct responses without delay",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "intelligence"
+      ],
+      "glose_en": "the ability to comprehend; to understand and profit from experience"
+     }
+    ]
+   }
+  },
+  {
+   "id": "64305f0a",
+   "mot": "faîte",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "Crown"
+    ],
+    "glose_en": "the Crown (or the reigning monarch) as the symbol of the power and authority of a monarchy; \"the colonies revolted against the Crown\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "symbol"
+      ],
+      "glose_en": "an arbitrary sign (written or printed) that has acquired a conventional significance"
+     }
+    ]
+   }
+  },
+  {
+   "id": "19e890e7",
+   "mot": "requête",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "effort",
+     "elbow grease",
+     "exertion",
+     "travail",
+     "sweat"
+    ],
+    "glose_en": "use of physical or mental energy; hard work; \"he got an A for effort\"; \"they managed only with great exertion\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "labor",
+       "labour",
+       "toil"
+      ],
+      "glose_en": "productive work (especially physical work done for wages); \"his labor did not require a great deal of skill\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "08d4ba17",
+   "mot": "chardonneret",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "goldfinch",
+     "Carduelis carduelis"
+    ],
+    "glose_en": "small European finch having a crimson face and yellow-and-black wings",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "finch"
+      ],
+      "glose_en": "any of numerous small songbirds with short stout bills adapted for crushing seeds"
+     }
+    ]
+   }
+  },
+  {
+   "id": "d9952e0b",
+   "mot": "fermeture Éclair",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "ZIP code",
+     "ZIP",
+     "postcode",
+     "postal code"
+    ],
+    "glose_en": "a code of letters and digits added to a postal address to aid in the sorting of mail",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "code"
+      ],
+      "glose_en": "a coding system used for transmitting messages requiring brevity or secrecy"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09100b7c",
+   "mot": "jet",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "throw",
+     "stroke",
+     "cam stroke"
+    ],
+    "glose_en": "the maximum movement available to a pivoted or reciprocating piece by a cam",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "movement",
+       "motion"
+      ],
+      "glose_en": "a natural event that involves a change in the position or location of something"
+     }
+    ]
+   }
+  },
+  {
+   "id": "60ee1761",
+   "mot": "pignouf",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "lout",
+     "clod",
+     "stumblebum",
+     "goon",
+     "oaf",
+     "lubber",
+     "lummox",
+     "lump",
+     "gawk"
+    ],
+    "glose_en": "an awkward stupid person",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "clumsy person"
+      ],
+      "glose_en": "a person with poor motor coordination"
+     }
+    ]
+   }
+  },
+  {
+   "id": "cd264a63",
+   "mot": "dame",
+   "categorie": "verbe",
+   "sens": {
+    "lemmes_en": [
+     "queen"
+    ],
+    "glose_en": "become a queen; \"her pawn queened\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "promote"
+      ],
+      "glose_en": "be changed for a superior chess or checker piece"
+     }
+    ]
+   }
+  },
+  {
+   "id": "84c32821",
+   "mot": "antipathie",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "repugnance",
+     "repulsion",
+     "revulsion",
+     "horror"
+    ],
+    "glose_en": "intense aversion",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "disgust"
+      ],
+      "glose_en": "strong feelings of dislike"
+     }
+    ]
+   }
+  },
+  {
+   "id": "c4876400",
+   "mot": "génie",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "Angel",
+     "Angel Falls"
+    ],
+    "glose_en": "the highest waterfall; has more than one leap; flow varies seasonally",
+    "hyperonymes": []
+   }
+  }
+ ]
+}

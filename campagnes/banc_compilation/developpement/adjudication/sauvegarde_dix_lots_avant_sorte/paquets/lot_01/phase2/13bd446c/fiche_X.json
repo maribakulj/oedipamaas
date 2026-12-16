@@ -1,0 +1,197 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "13bd446c",
+  "notation": "73F2911",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Jésus-Christ apparaît à Thomas et l'encourage à aller en mission en Inde",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "Jésus-Christ et Thomas sont deux figures participantes (apparaît à, encourage)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "apparaît à Thomas et l'encourage à aller en mission en Inde",
+   "description": "coordination de deux groupes verbaux de même sujet (Jésus-Christ) : deux événements",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » relie deux verbes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus-Christ apparaît à Thomas et l'encourage à aller en mission en Inde",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Jésus-Christ",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Thomas",
+      "sorte": "individu",
+      "nom": "THOMAS"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "apparaît",
+      "predicat": "lex:apparaître"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Jésus-Christ apparaît",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "à Thomas",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e2"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "l'encourage",
+      "predicat": "lex:encourager"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Jésus-Christ",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "l'",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e9",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "aller",
+      "predicat": "lex:aller"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "encourage à aller",
+      "evenement": "e6",
+      "role": "theme",
+      "participant": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "aller",
+      "evenement": "e9",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "mission",
+      "sorte": "individu",
+      "type": "lex:mission"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "mots": "en mission",
+      "de": "e2",
+      "relation": "lex:en",
+      "vers": "e12"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Inde",
+      "sorte": "individu",
+      "nom": "INDE"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "en Inde",
+      "de": "e12",
+      "relation": "lex:en",
+      "vers": "e14"
+     },
+     {
+      "id": "e16",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "à Thomas",
+      "entre": [
+       "e1",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['JESUS-CHRIST']), nom(v(x2), ['THOMAS']), evenement(v(ev3), 'apparaître'), role(v(ev3), agent, v(x1)), role(v(ev3), destinataire, v(x2)), evenement(v(ev6), encourager), role(v(ev6), agent, v(x1)), role(v(ev6), patient, v(x2)), evenement(v(ev9), aller), role(v(ev6), theme, v(ev9)), role(v(ev9), agent, v(x2)), type(v(x12), mission), relation(v(x2), en, v(x12)), nom(v(x14), ['INDE']), relation(v(x12), en, v(x14)), distincts(v(x1), v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« en mission », « en Inde » : le « en » est ici une destination, non une apparence : pas de D5, bien que le guide liste « en » (point noté). « encourage à aller » : l'événement d'aller est écrit avec Thomas agent (comme pour 71I232). D1 `autre` (deux verbes de même sujet). Thomas et la mission viennent du parent."
+}

@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "95A(ANCHISES)4",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/b4741b6b.json",
+  "empreinte": "fdde7d58af722936934b93e50614af3cc536e7b7a9df053dbde23dd5a0a9959f"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/b4741b6b/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/b4741b6b/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "lectures",
+   "valeur_X": "une lecture (adjectifs sur les deux noms)",
+   "valeur_Y": "deux lectures, plus la portée sur « activities » seul",
+   "valeur_premiere": "une lecture",
+   "decision": "une lecture",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations agressives, hostiles » : adjectifs postposés au second nom"
+    }
+   ],
+   "motif": "L'anglais, antéposé, pourrait ne qualifier que le premier nom ; le français, postposé, que le second. Seule la portée sur les deux noms est commune aux deux libellés : la portée étroite de Y est exclue.",
+   "regles": []
+  },
+  {
+   "point": "ambiguite",
+   "valeur_X": "aucune",
+   "valeur_Y": "intrinseque",
+   "valeur_premiere": "aucune",
+   "decision": "aucune",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« activités et relations agressives, hostiles » : adjectifs postposés au second nom"
+    }
+   ],
+   "motif": "Conséquence du point lectures.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/b4741b6b.json",
+ "regles_creees": []
+}

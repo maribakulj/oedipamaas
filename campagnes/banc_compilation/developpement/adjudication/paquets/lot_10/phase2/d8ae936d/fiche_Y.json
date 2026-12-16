@@ -1,0 +1,117 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8ae936d",
+  "notation": "92E55",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Aeolus, guardian of the winds; 'Eolo'",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Éole, maître des vents; 'Eolo' » : même structure"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Aeolus », « Eolo » : deux mots-clés, aucun seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Notus (Auster), the south wind; 'Austro' (Ripa) » : même gabarit",
+     "notation": "92E52"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92E5",
+   "mots": "gods of the winds",
+   "description": "la catégorie des dieux des vents"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Aeolus (Eolo), gardien des vents",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AEOLUS",
+       "EOLO"
+      ],
+      "id": "e1",
+      "marque": "non_distinctif",
+      "mots": "Aeolus"
+     },
+     {
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:guardian",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "guardian"
+     },
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:wind",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "winds"
+     },
+     {
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['AEOLUS','EOLO']), type(v(x),guardian), type(v(w),wind), relation(v(x),of,v(w))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : le « ; » entre « Aeolus, guardian of the winds » et « 'Eolo' » est relevé comme D1 (deux désignations du même dieu) ; par le départage 3.2 c'est une énumération, Φ la rend par deux clés de nom. « of the winds » : je ne tiens pas les vents pour des figures (pas de D4) : relation lex:of ; doute. « (story of) » : préfixe sans élément. « (Ripa) » : renvoi, hors Φ."
+}

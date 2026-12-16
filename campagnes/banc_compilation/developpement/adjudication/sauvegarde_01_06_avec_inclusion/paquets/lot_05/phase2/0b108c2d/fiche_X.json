@@ -1,0 +1,138 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0b108c2d",
+  "notation": "11H(JOHN THE BAPTIST)1",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN THE BAPTIST)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "parent",
+     "citation": "« Jean Baptiste; attributs possibles : … » : la personne",
+     "notation": "11H(JOHN THE BAPTIST)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Jean Baptiste; attributs possibles : livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton - aspects spécifiques ~ saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « aspects spécifiques » et « saint »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - activités et événements non-miraculeux ~ saint » : le « ~ » du gabarit",
+     "notation": "11H(JOHN THE BAPTIST)4"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le « : » de « attributs possibles : » n'est pas une marque (partie facultative, 5.9)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jean Baptiste, saint, considéré sous l'aspect des aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "JOHN THE BAPTIST",
+       "JEAN BAPTISTE"
+      ],
+      "mots": "Jean Baptiste"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:aspect_spécifique",
+      "mots": "aspects spécifiques"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "livre, croix de roseau, coupe baptismale, rayon de miel, agneau, bâton",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre l'image et les aspects spécifiques du saint"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Gabarit des aspects (4.9) : « aspects spécifiques » est un mot de rubrique, donc un theme dont le sujet est le saint (« saint » reprend X) ; le « ~ » est le D9 unique. Non représentable (règle fixe). Un seul référent, le générique « saint » en type de plus."
+}

@@ -1,0 +1,38 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "41A3914",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/09e564f7.json",
+  "empreinte": "8c9590fdb021468e43c982c8e671a200934e523392cf55a1b697a97240465b68"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/09e564f7/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/09e564f7/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "union (lex:toilettes, lex:cabinets) ; contexte 41A391",
+   "valeur_Y": "union (lex:toilette, lex:cabinet) ; pas de contexte",
+   "valeur_premiere": "union (lex:toilettes, lex:cabinets) ; pas de contexte",
+   "decision": "même lecture ; lemmes au singulier (Y) ; le contexte du parent, non redit, en contexte_ancetres (X)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "La normalisation du 5.2 est fixe : les noms au singulier ; le sens reste ouvert, et la polysémie de « toilette » n'est pas une lecture. Garder le pluriel pour viser un sens, c'est en choisir un. Le parent n'est pas redit : il va en contexte (5.1), que Y omet.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première gardait le pluriel des lemmes (lex:toilettes, lex:cabinets) pour viser le sens du libellé ; la normalisation fixe du 5.2 donne le singulier, le sens restant ouvert."
+ },
+ "fiche_adjugee": "adjugees/09e564f7.json",
+ "regles_creees": []
+}

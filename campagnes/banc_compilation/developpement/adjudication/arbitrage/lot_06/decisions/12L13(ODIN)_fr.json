@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12L13(ODIN)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/0c678dbf.json",
+    "empreinte": "139b0f75ccafe0d4546de0be903486133f44862a3fefa38d9ea98d926ddf15f2"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/0c678dbf/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/0c678dbf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e2",
+      "valeur_X": "dieu (type) : non_distinctif",
+      "valeur_Y": "dieu (type) : difference",
+      "valeur_premiere": "dieu (type) : difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« représentations ~ dieux, demi-dieux, héros, etc. (avec NOM) » : une énumération de catégories",
+          "notation": "12L13(...)"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« … - première période de la vie, petite enfance d'une divinité non-chrétienne » / « of non-Christian god or goddess » : une alternative, non « dieu »",
+          "notation": "12L13(...)1"
+        }
+      ],
+      "motif": "Le parent énumère des catégories (dieux, demi-dieux, héros) : il n'implique que leur union, non « dieu » (règle A6-3) ; les sœurs disent « god or goddess », qui n'implique pas non plus « dieu ». Le type est donc une différence (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au D1 l'étendue « de la sagesse et de la magie » et la sorte individu à l'union (R-25) ; X et Y s'accordent sur « la sagesse et de la magie » et sur la sorte concept. Ces accords ne sont pas rouverts (O-9 ; O-10 pour R-25)."
+  },
+  "fiche_adjugee": "adjugees/0c678dbf.json",
+  "regles_creees": []
+}

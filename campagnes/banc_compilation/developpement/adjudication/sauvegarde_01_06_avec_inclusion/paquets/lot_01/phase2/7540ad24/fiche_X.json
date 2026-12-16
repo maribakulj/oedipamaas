@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7540ad24",
+  "notation": "71H72",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Bathsheba sends a message to David",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sends … to » : deux figures, Bethsabée et David"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« messenger », « letter (epistle) »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71H7",
+   "mots": "David and Bathsheba (2 Samuel 11-12)",
+   "description": "l'épisode de David et Bethsabée et son renvoi biblique"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bethsabée envoie un message à David",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "BATHSHEBA"
+      ],
+      "mots": "Bathsheba"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:send",
+      "mots": "sends"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Bathsheba sends"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:message",
+      "mots": "message"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "mots": "a message"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "DAVID"
+      ],
+      "mots": "David"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "destinataire",
+      "participant": "e6",
+      "mots": "to David"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BATHSHEBA']), evenement(v(ev2), send), role(v(ev2), agent, v(x1)), type(v(x4), message), role(v(ev2), theme, v(x4)), nom(v(x6), ['DAVID']), role(v(ev2), destinataire, v(x6)), distincts(v(x1), v(x6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Un D2. Le message est un objet (pas une figure). Les noms et leur distinction viennent du parent « David and Bathsheba » : non distinctifs ; l'envoi et le message distinguent."
+}

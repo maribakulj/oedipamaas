@@ -1,0 +1,105 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "459c9758",
+  "notation": "11H(JUDOC)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "ermite, pèlerin, prince breton",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois noms de fonction ou d'état, en apposition au nom de la figure"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« hermit », « pilgrim », « prince » : qualités d'un même saint"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "gabarit des saints nommés : un saint masculin ; le libellé ne dit pas « saint »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Josse (Judocus) de Ponthieu, à la fois ermite, pèlerin et prince breton",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "JUDOC",
+       "JOSSE",
+       "JUDOCUS"
+      ],
+      "mots": "Josse (Judocus)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:ermite",
+        "lex:pèlerin",
+        "lex:prince_breton"
+       ]
+      },
+      "mots": "ermite, pèlerin, prince breton"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "PONTHIEU",
+      "mots": "Ponthieu"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "mots": "de"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attribut possible : couronne en main ou aux pieds",
+     "marqueur": "attribut possible"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JUDOC', 'JOSSE', 'JUDOCUS']), type(v(x), ermite), type(v(x), 'pèlerin'), type(v(x), prince_breton), nom(v(x2), ['PONTHIEU']), relation(v(x), de, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« prince breton » gardé comme un seul type dans la conjonction (5.2 par analogie avec l'union ; le guide ne traite pas ce cas). Le français porte « ermite, pèlerin, prince » : l'anglais dit « hermit, pilgrim, and erstwhile prince » ; je n'utilise pas « erstwhile ». « de Ponthieu » : origine, relation."
+}

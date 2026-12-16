@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "280c787b",
+  "notation": "71Z41",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Judas Maccabeus praying for the dead",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "participe « praying » avec complément « for the dead » : deux figures (Judas et les morts)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(2 Maccabees 12:43-45)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Maccabees-2 12 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Maccabée prie pour les morts",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "JUDAS MACCABEUS"
+      ],
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:pray",
+      "marque": "difference",
+      "mots": "praying"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "praying"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:dead",
+      "marque": "difference",
+      "mots": "the dead"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:for",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "for"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "for"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['JUDAS MACCABEUS']), evenement(v(e2), pray), role(v(e2), agent, v(x1)), type(v(x3), dead), relation(v(x1), for, v(x3)), distincts(v(x1), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 : le bénéficiaire (« for the dead ») n'est pas un rôle du langage (L5 bénéficiaire) : je l'écris en relation lex:for de Judas vers les morts, sans rôle. Jugement : les morts sont des figures. Renvoi hors de Φ."
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C1321",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/17b797e4.json",
+    "empreinte": "436298777e36b00b6df66484349bc77b30715f119846e6f515b9c6b364e782a8"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/17b797e4/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/17b797e4/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sépulture : rôle patient",
+      "valeur_Y": "sépulture : rôle theme",
+      "valeur_premiere": "sépulture : rôle patient",
+      "decision": "la sépulture, objet direct de « négociant », tient le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« négociant une sépulture » : objet direct du participe"
+        }
+      ],
+      "motif": "R-7 : l'objet direct d'un verbe transitif est patient ; le theme est réservé au contenu d'une parole (5.6). Point de rôle, compté à part (O-15) ; R-20 ne vise que le complément prépositionnel de la langue de l'unité.",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/17b797e4.json",
+  "regles_creees": []
+}

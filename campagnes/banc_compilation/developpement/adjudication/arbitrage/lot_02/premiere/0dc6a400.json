@@ -1,0 +1,42 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "0dc6a400", "notation": "43C716", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["enumeration"],
+      "etendue": "trade games, imitative games, imitating adults",
+      "indices": [
+        {"source": "autre_langue", "citation": "« jeux de commerce, jeux d'imitation, imitation d'adultes » : trois termes aussi"},
+        {"source": "mots_cles", "citation": "« adult », « dressing up », « imitation », « trade » : aucun n'est un terme entier ; pas de source de synonymes (3.2)"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "43C71", "mots": "without play material", "description": "des jeux sans objets de jeu, condition que le libellé ne redit pas"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des jeux de commerce, ou des jeux d'imitation, ou l'imitation d'adultes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "entite", "type": {"union": ["lex:trade_game", "lex:imitative_game", "lex:imitate_adult"]}, "marque": "difference", "mots": "trade games, imitative games, imitating adults"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "ou([type(v(x), trade_game), type(v(x), imitative_game), type(v(x), imitate_adult)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Un D1 de trois termes, en énumération : aucune des sources du 3.2 ne montre des synonymes. Dans l'union, chaque terme est un seul type composé (5.2) ; le gérondif « imitating » se lemmatise à l'infinitif (R-16), le nom au singulier. « imitating adults » n'a qu'une figure nommée (les adultes) : pas de D2. Le parent dit seulement « games » : les termes distinguent. Sorte entite (pluriel)."
+}

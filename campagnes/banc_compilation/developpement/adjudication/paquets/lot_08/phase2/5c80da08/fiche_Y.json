@@ -1,0 +1,78 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "5c80da08",
+  "notation": "42D119",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "42D11",
+   "mots": "demande en mariage, déclaration d'amour",
+   "description": "la demande en mariage ou la déclaration d'amour ; le libellé reprend la « proposition »"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "essuyer un refus ; la proposition rejetée",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e),essuyer), type(v(r),refus), role(v(e),patient,v(r)), type(v(p),proposition), propriete(v(p),'rejeté')])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "essuyer",
+      "predicat": "lex:essuyer"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "refus",
+      "sorte": "concept",
+      "type": "lex:refus"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "un refus",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "proposition",
+      "sorte": "concept",
+      "type": "lex:proposition"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "rejetée",
+      "porte_sur": "e4",
+      "propriete": "lex:rejeté"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute de déclencheur : la virgule sépare un groupe verbal et un groupe nominal (natures différentes) : pas de D1. Aucune figure n'est nommée : pas de D2 ; la personne qui essuie le refus n'est pas dite. « proposition » est dans le parent."
+}

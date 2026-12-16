@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C1291",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/8b600958.json",
+    "empreinte": "e1baa7c99750555454ab04c940683fb01392639da050c04fd99ebbfd1d54de84"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/8b600958/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/8b600958/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "« his army commander (Phichol) »",
+      "valeur_Y": "« his army commander »",
+      "valeur_premiere": "« his army »",
+      "decision": "étendue du D4 : « his army commander », sans le nom entre parenthèses",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« his army commander (Phichol) » : le nom entre parenthèses est une clé du possédé"
+        }
+      ],
+      "motif": "2.2, D4 : le possédé avec la marque ; le nom entre parenthèses est une clé (5.3), hors de l'étendue. Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e12",
+      "valeur_X": "distincts Abimélek / Abraham : difference",
+      "valeur_Y": "distincts Abimélek / Abraham : non_distinctif",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« the treaty of Abraham and Abimelech (Genesis 21:22-34) » : les deux figures, coordonnées",
+          "notation": "71C129"
+        }
+      ],
+      "motif": "§ 6 : la règle vaut pour les contraintes prises avec leurs termes ; le parent implique Abraham et Abimélek comme deux figures.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première décomposait « army commander » (l'armée en référent, D4 « his army ») et écrivait « to Abraham » en relation (R-3) ; X et Y s'accordent sur un seul référent et le rôle destinataire : accords non rouverts (O-9, O-10)."
+  },
+  "fiche_adjugee": "adjugees/8b600958.json",
+  "regles_creees": []
+}

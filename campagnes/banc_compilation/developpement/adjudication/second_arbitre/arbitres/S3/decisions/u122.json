@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ZENO)32",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u122.json",
+    "empreinte": "b83cf06b2f660fa43ff52cba253ef436c2b07c1722e4b9d38d70cc9813bf06a3"
+  },
+  "fiches": {
+    "X": "paquets/u122/fiche_X.json",
+    "Y": "paquets/u122/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "type lex:saint et propriété lex:male",
+      "valeur_Y": "type lex:saint et propriété lex:male",
+      "valeur_premiere": "un seul type composé lex:male_saint",
+      "decision": "« male saint » : un seul type composé lex:male_saint sur Zénon ; ni type lex:saint ni propriété lex:male séparés",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« … prononciation des voeux du saint » : un seul mot pour « male saint »"
+        }
+      ],
+      "motif": "Le 5.2 : hors d'une union, un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot ; « saint » rend « male saint ». Le 4.9 compte « male saint » parmi les génériques, écrit comme un type. L'accord sur la décomposition contredit le 5.2 (O-9) : accord rouvert, compté à part.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u122.json",
+  "regles_creees": []
+}

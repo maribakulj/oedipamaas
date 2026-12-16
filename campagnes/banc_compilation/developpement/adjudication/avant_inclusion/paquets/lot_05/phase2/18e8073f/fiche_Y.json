@@ -1,0 +1,231 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "18e8073f",
+  "notation": "11H(BARLAAM & JOSAPHAT)8",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the conversion of the young prince Josaphat by the hermit Barlaam - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_herite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BARLAAM & JOSAPHAT)8 : un nom entre parenthèses suivi du suffixe 8"
+    },
+    {
+     "source": "parent",
+     "citation": "« the conversion of the young prince Josaphat by the hermit Barlaam » : le libellé du parent tient lieu de nom",
+     "notation": "11H(BARLAAM & JOSAPHAT)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "the conversion of the young prince Josaphat by the hermit Barlaam",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom d'action et deux figures, Josaphat (patient) et Barlaam (agent, « by »)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "the conversion of the young prince Josaphat by the hermit Barlaam - post-mortem occurrences ~ male saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre « post-mortem occurrences » et « male saint »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - specific aspects ~ male saint », « … - miraculous activities and events ~ male saint »",
+     "notation": "11H(BARLAAM & JOSAPHAT)1"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la conversion du jeune prince Josaphat par l'ermite Barlaam, saints, sous l'aspect des événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "JOSAPHAT",
+      "mots": "Josaphat"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:prince",
+      "mots": "prince"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:young",
+      "mots": "young"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "BARLAAM",
+      "mots": "Barlaam"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "type": "lex:hermit",
+      "mots": "hermit"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:conversion",
+      "mots": "conversion"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "conversion of the young prince Josaphat"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e4",
+      "mots": "by the hermit Barlaam"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "by"
+     },
+     {
+      "id": "e10",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e11",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e12",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e13",
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e4",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:post_mortem_occurrence",
+      "mots": "post-mortem occurrences"
+     },
+     {
+      "id": "e15",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1",
+       "e4"
+      ],
+      "aspect": [
+       "e14"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e15"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien thématique entre les saints et les événements posthumes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "La notation porte « BARLAAM & JOSAPHAT » : « & » est refusé par cle_nom ; je n'écris pas de clé pour le couple, seulement JOSAPHAT et BARLAAM. Le libellé du parent tient lieu du nom : subdivision nom_herite (choix). « male saint » reprend X, ici deux personnes : je pose le type sur les deux (lacune). « male » : pas dans toutes les sœurs (« St. » seul)."
+}

@@ -1,0 +1,96 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d643ec03",
+    "notation": "71E1112",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "71E111",
+      "mots": "en Égypte",
+      "description": "le cadre de l'Égypte, que le libellé ne redit pas (le renvoi Exode 1 est hors de Φ)"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le Pharaon donne l'ordre de harceler le peuple juif (l'ordre est figuré, non le harcèlement)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:pharaon",
+            "marque": "difference",
+            "mots": "Pharaon"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:ordonner",
+            "marque": "difference",
+            "mots": "ordonne"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "le Pharaon ordonne"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:harcèlement_du_peuple_juif",
+            "marque": "difference",
+            "mots": "le harcèlement du peuple juif"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "ordonne le harcèlement"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(p), pharaon), evenement(v(e), ordonner), role(v(e), agent, v(p)), type(v(c), 'harcèlement_du_peuple_juif'), role(v(e), theme, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le Pharaon, et le peuple juif harcelé, figurés ensemble (le harcèlement est montré)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ordonne le harcèlement » : l'objet d'un verbe d'ordre est le contenu de l'ordre, non figuré (5.6, R-13, R-25)"
+        },
+        {
+          "source": "soeurs",
+          "notation": "71E1113",
+          "citation": "« les Israélites sont mis aux travaux forcés » : l'oppression figurée relève d'une sœur"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : « ordonne » n'a qu'une figure pour participant, et « harcèlement du peuple juif » est un nom d'action à un seul participant. Le contenu de l'ordre s'écrit comme un discours rapporté (R-13 étendu à un objet nominal, R-25) : un concept d'un seul type, sans ses participants. « le Pharaon », avec l'article, est un titre : type. Le Pharaon n'est pas dans toutes les sœurs : différence."
+}

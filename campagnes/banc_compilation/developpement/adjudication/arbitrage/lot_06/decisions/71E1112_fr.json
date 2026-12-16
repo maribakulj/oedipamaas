@@ -1,0 +1,54 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E1112",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/d643ec03.json",
+    "empreinte": "081d3556439a2dd43d2434138493ea74378c30d2ba74e4b8773482f57fd931ce"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/d643ec03/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/d643ec03/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "harcèlement figuré : événement, peuple juif patient",
+      "valeur_Y": "contenu de l'ordre : référent concept harcèlement_du_peuple_juif, rôle theme",
+      "valeur_premiere": "contenu de l'ordre : référent concept harcèlement_du_peuple_juif, rôle theme",
+      "decision": "le contenu de l'ordre est un concept, rôle theme, sans événement ni participants",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« ordonne le harcèlement du peuple juif » : l'objet d'un verbe d'ordre"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« le Pharaon ordonne à Shiphra et Pua … de tuer tous les enfants mâles », « les Israélites sont mis aux travaux forcés » : l'ordre et l'oppression figurée sont des scènes distinctes",
+          "notation": "71E1114"
+        }
+      ],
+      "motif": "Le contenu d'un ordre n'est pas figuré : R-13 l'écrit comme un discours rapporté (5.6), R-27 étend ce traitement à l'objet nominal d'un verbe de parole, et R-25 donne à ce contenu la sorte concept. L'écriture de X figure le harcèlement et son patient.",
+      "regles": [
+        "R-13",
+        "R-25",
+        "R-27"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait le Pharaon par un type (lex:pharaon, titre avec article) ; X et Y s'accordent sur un nom (clé PHARAON). L'accord n'est pas rouvert (O-9) : le 5.3 ne tranche pas expressément le cas d'un titre employé comme nom."
+  },
+  "fiche_adjugee": "adjugees/d643ec03.json",
+  "regles_creees": []
+}

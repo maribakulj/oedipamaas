@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "422a42cb",
+  "notation": "33CC333",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "choix entre richesse et jeunesse",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« entre X et Y » : déclencheur D2 ; mais X et Y sont des notions, non des figures (contre-indice 3.5)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "richesse et jeunesse ne sont pas des figures"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "richesse et jeunesse",
+   "description": "deux notions, options du choix, toutes deux exigées (ni espèces d'un genre, ni figures)",
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« choix entre richesse et jeunesse »",
+     "notation": "33C333"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son choix",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« son » a pour antécédent « femme »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le choix, entre richesse et jeunesse, que fait une femme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:choix",
+      "mots": "choix"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:richesse",
+      "mots": "richesse"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:jeunesse",
+      "mots": "jeunesse"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:entre",
+      "vers": "e2",
+      "mots": "entre"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:entre",
+      "vers": "e3",
+      "mots": "entre"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "mots": "femme"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e6",
+      "mots": "femme faisant"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e6",
+      "mots": "son"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), choix), type(v(x), richesse), type(v(x2), jeunesse), relation(v(e1), entre, v(x)), relation(v(e1), entre, v(x2)), type(v(x3), femme), role(v(e1), agent, v(x3)), relation(v(e1), de, v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Deux parents (4.10) : 33C333 donne le choix et ses deux options, 33CC33 la femme qui choisit : tout non distinctif. Doute : D2 relevé par « entre X et Y » bien que X, Y soient des notions ; D1 en `autre`. Le « - CC - » n'est pas une construction."
+}

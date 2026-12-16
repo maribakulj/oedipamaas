@@ -1,0 +1,82 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ddcdde56",
+  "notation": "73A2354",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "Anna's pregnancy",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » : génitif saxon, déclencheur D4 de la table (2.1)"
+    },
+    {
+     "source": "parent",
+     "citation": "« meeting of Anna and Joachim … (immaculate conception of Mary) »",
+     "notation": "73A235"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73A235",
+   "mots": "meeting of Anna and Joachim at the Golden Gate (immaculate conception of Mary)",
+   "description": "le parent est la rencontre d'Anne et de Joachim à la porte dorée ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la grossesse d'Anne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANNA",
+      "marque": "non_distinctif",
+      "mots": "Anna"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:pregnancy",
+      "marque": "difference",
+      "mots": "pregnancy"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:'s",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "'s"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ANNA']), evenement(v(ev2), pregnancy), relation(v(ev2), '\\'s', v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : « 's » est lexicalement un D4 ; « pregnancy » est un nom d'état, et le 3.7 écrirait pour « of » un événement et un rôle : ici, la relation « 's » de l'événement vers Anna, sans rôle (aucune source). « Anna » est dans le parent : non distinctif."
+}

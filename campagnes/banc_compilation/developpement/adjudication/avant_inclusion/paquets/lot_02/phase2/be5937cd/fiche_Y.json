@@ -1,0 +1,173 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "be5937cd",
+  "notation": "71Z18",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Alcimus makes accusations about Judas Maccabeus to King Demetrius",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe, « makes accusations », et trois figures : Alcimus, Judas Maccabeus, King Demetrius"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(1 Maccabees 7:5-7)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre biblique entre parenthèses, suivi de numéros, après un intitulé"
+    },
+    {
+     "source": "soeurs",
+     "citation": "71Z11",
+     "notation": "« (1 Maccabees 1:21-23) » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z1",
+   "mots": "first book of the Maccabees (part I)",
+   "description": "le parent : le premier livre des Maccabées ; le renvoi donne le passage"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Alcimus accuse Judas Maccabée devant le roi Démétrius",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ALCIMUS",
+      "marque": "difference",
+      "mots": "Alcimus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "marque": "difference",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DEMETRIUS",
+      "marque": "difference",
+      "mots": "Demetrius"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e3",
+      "type": "lex:king",
+      "marque": "difference",
+      "mots": "King"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:make_accusation",
+      "marque": "difference",
+      "mots": "makes accusations"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Alcimus makes"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "about Judas Maccabeus"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "destinataire",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "to King Demetrius"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "about"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "to"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ALCIMUS']), nom(v(y), ['JUDAS MACCABEUS']), nom(v(z), ['DEMETRIUS']), type(v(z), king), evenement(v(u), make_accusation), role(v(u), agent, v(x)), role(v(u), patient, v(y)), role(v(u), destinataire, v(z)), distincts(v(x), v(y)), distincts(v(x), v(z)), distincts(v(y), v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (trois figures) et D6 : le renvoi entre parenthèses n'entre pas dans Φ (3.10). « makes accusations » : locution verbale gardée entière (5.2) ; rôles : Alcimus agent, Judas patient, le roi destinataire (choix). Aucun élément n'est dans le parent ou toutes les sœurs."
+}

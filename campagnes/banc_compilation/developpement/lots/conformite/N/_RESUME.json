@@ -1,0 +1,29 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/N/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 22,
+    "non_conforme": 1,
+    "indetermine": 0,
+    "sans_objet": 77
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 23,
+    "non_conforme": 1,
+    "sans_objet": 2
+  },
+  "non_conformes": [
+    {
+      "id": "52d70331",
+      "notation": "24D1(POLARIS)",
+      "langue": "en",
+      "constructions": [
+        "c2@l1"
+      ]
+    }
+  ],
+  "indetermines": []
+}

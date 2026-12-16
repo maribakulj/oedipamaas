@@ -1,0 +1,72 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4bec324f",
+    "notation": "83(OVID, Metamorphoses II:90-110)",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Phaéton insiste pour conduire le char",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "PHAETHON",
+            "marque": "difference",
+            "mots": "Phaethon"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:insist",
+            "marque": "difference",
+            "mots": "insists"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:drive_the_chariot",
+            "marque": "difference",
+            "mots": "driving the chariot"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "theme",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "on"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['PHAETHON']), evenement(v(e2), insist), role(v(e2), agent, v(e1)), type(v(e4), drive_the_chariot), role(v(e2), theme, v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (pas de suffixe) ni de D2 (une seule figure). Ce sur quoi Phaéton insiste est le contenu d'une demande, non figuré : un concept, rôle theme (R-13, R-27) ; le gérondif au lemme de l'infinitif (R-16). Le parent est une liste de noms (R-32) : il n'implique pas Phaéton, et les sœurs ne le nomment pas toutes : tout est différence."
+}

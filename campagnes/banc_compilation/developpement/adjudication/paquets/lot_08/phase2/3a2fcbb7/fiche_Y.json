@@ -1,0 +1,171 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3a2fcbb7",
+  "notation": "11H(BENEDICT)531",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Benoît bénit une coupe contenant du vin empoisonné; la coupe se brise",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(BENEDICT)531 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« des moines de Vicovare envieux de St Benoît cherchent à l'empoisonner » : la scène parente, dont celle-ci est un épisode",
+     "notation": "11H(BENEDICT)53"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "St Benoît bénit une coupe contenant du vin empoisonné; la coupe se brise",
+   "description": "point-virgule entre deux propositions : deux événements d'une même scène, tous deux exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » entre deux propositions à verbe (« bénit », « se brise »)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(BENEDICT)53",
+   "mots": "des moines de Vicovare envieux de St Benoît cherchent à l'empoisonner",
+   "description": "l'épisode de la tentative d'empoisonnement par les moines ; le libellé précise la coupe bénie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Benoît bénit une coupe contenant du vin empoisonné, et la coupe se brise",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['BENEDICT','BENOIT']), type(v(x),saint), evenement(v(e),'bénir'), role(v(e),agent,v(x)), type(v(c),coupe), role(v(e),patient,v(c)), type(v(w),vin), relation(v(c),contenant,v(w)), propriete(v(w),'empoisonné'), evenement(v(f),briser), role(v(f),patient,v(c))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Benoît",
+      "sorte": "individu",
+      "nom": [
+       "BENEDICT",
+       "BENOIT"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "bénit",
+      "predicat": "lex:bénir"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "St Benoît bénit",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "coupe",
+      "sorte": "individu",
+      "type": "lex:coupe"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "une coupe",
+      "evenement": "e3",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "vin",
+      "sorte": "individu",
+      "type": "lex:vin"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "contenant",
+      "de": "e5",
+      "relation": "lex:contenant",
+      "vers": "e7"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "empoisonné",
+      "porte_sur": "e7",
+      "propriete": "lex:empoisonné"
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "se brise",
+      "predicat": "lex:briser"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "la coupe se brise",
+      "evenement": "e10",
+      "role": "patient",
+      "participant": "e5"
+     }
+    ]
+   },
+   "elements_facultatifs": []
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute : le « ; » entre deux propositions est relevé comme D1 `autre` (« deux verbes » ; aucune des onze fonctions ne le décrit) : à signaler pour le guide. Une seule figure : pas de D2 ni D3 (« contenant » n'est pas dans D3). « se brise » : patient."
+}

@@ -1,0 +1,137 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3138bc92",
+    "notation": "71C11822",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Abraham chasse les oiseaux",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« chasse » : un verbe dont Abraham et les oiseaux (des animaux) sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71C1182",
+      "mots": "la promesse de Dieu à Abraham est garantie par un sacrifice",
+      "description": "le sacrifice qui garantit la promesse, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Abraham chasse les oiseaux qui s'abattent sur les carcasses",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "ABRAHAM",
+            "marque": "non_distinctif",
+            "mots": "Abraham"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:chasser",
+            "marque": "difference",
+            "mots": "chasse"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Abraham chasse"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:oiseau",
+            "marque": "difference",
+            "mots": "oiseaux"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "chasse les oiseaux"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e4"
+            ],
+            "marque": "difference",
+            "mots": "chasse"
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "predicat": "lex:s_abattre",
+            "marque": "difference",
+            "mots": "s'abattent"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e4",
+            "marque": "difference",
+            "mots": "qui s'abattent"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:carcasse",
+            "marque": "difference",
+            "mots": "carcasses"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:sur",
+            "vers": "e9",
+            "marque": "difference",
+            "mots": "sur"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(a), ['ABRAHAM']), evenement(v(c), chasser), role(v(c), agent, v(a)), type(v(o), oiseau), role(v(c), patient, v(o)), distincts(v(a), v(o)), evenement(v(b), s_abattre), role(v(b), agent, v(o)), type(v(k), carcasse), relation(v(o), sur, v(k))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Un D2 (Abraham et les oiseaux). La relative n'a qu'une figure (les oiseaux) : pas de D2 ; le lieu de leur descente est une relation de la figure vers le lieu (R-3). L'objet direct est patient (R-7). Abraham est dans le parent et toutes les sœurs : non distinctif. Le sacrifice et la promesse du parent ne sont pas repris : contexte."
+}

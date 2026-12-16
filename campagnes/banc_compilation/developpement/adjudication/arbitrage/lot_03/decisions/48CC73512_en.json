@@ -1,0 +1,44 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48CC73512",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/079594c9.json",
+  "empreinte": "e58a824f2a997042ef04a1205453a576926408dfac8f0f5198f369c43a5674ff"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/079594c9/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/079594c9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "point de sorte : e2 « door » entite",
+   "valeur_Y": "point de sorte : e2 « door » individu",
+   "valeur_premiere": "e2 entite",
+   "decision": "e2 entite (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« out of doors » : un pluriel"
+    }
+   ],
+   "motif": "Point de sorte. 5.13 : entite pour un pluriel.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/079594c9.json",
+ "regles_creees": []
+}

@@ -1,0 +1,405 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "573b5ce4",
+  "notation": "11HH(MARY MAGDALENE)41",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Mary Magdalene, Martha and Lazarus, with other companions, are set in a boat without sails, oars or rudder (expulsion from Judea)",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11HH(MARY MAGDALENE)41 : nom entre parenthèses suivi du suffixe 41 ; le libellé nomme la sainte"
+    },
+    {
+     "source": "parent",
+     "citation": "« non-miraculous activities and events ~ St. Mary Magdalene »",
+     "notation": "11HH(MARY MAGDALENE)4"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "composition_scene"
+   ],
+   "etendue": "Mary Magdalene, Martha and Lazarus",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois figures coordonnées, suivies de « with other companions » et du verbe : compléments communs aux trois"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Martha (St.) », « Lazarus (St.) », « companion »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le verbe commun « are set » n'est pas un complément commun (3.4) : la coprésence resterait possible ; « with other companions » est, lui, un complément commun"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Mary Magdalene, Martha and Lazarus, with other companions",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with other companions » : « with » non régi par un verbe, entre les figures et leurs compagnons"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« companion »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "exclusion"
+   ],
+   "etendue": "without sails, oars or rudder",
+   "precisions": {
+    "exclusion": [
+     "negation"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« without » : négation de trois éléments d'une barque"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "sails, oars or rudder",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« or » entre trois noms de même niveau, sous « without » : aucun des trois"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11HH(MARY MAGDALENE)4",
+   "mots": "non-miraculous activities and events ~ St. Mary Magdalene",
+   "description": "la rubrique des activités non miraculeuses de la sainte"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Marie Madeleine, Marthe et Lazare, avec d'autres compagnons, sont mis dans une barque sans voiles, avirons ni gouvernail (expulsion de Judée)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARY MAGDALENE",
+      "marque": "non_distinctif",
+      "mots": "Mary Magdalene"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARTHA",
+      "marque": "difference",
+      "mots": "Martha"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LAZARUS",
+      "marque": "difference",
+      "mots": "Lazarus"
+     },
+     {
+      "id": "e4",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "Mary Magdalene, Martha"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "Mary Magdalene, Martha and Lazarus"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "Martha and Lazarus"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:companion",
+      "marque": "difference",
+      "mots": "other companions"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:with",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:with",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e7",
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "other companions"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "entre": [
+       "e7",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "other companions"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e7",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "other companions"
+     },
+     {
+      "id": "e14",
+      "nature": "evenement",
+      "predicat": "lex:set",
+      "marque": "difference",
+      "mots": "are set"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Mary Magdalene"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Martha"
+     },
+     {
+      "id": "e17",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "Lazarus"
+     },
+     {
+      "id": "e18",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:boat",
+      "marque": "difference",
+      "mots": "a boat"
+     },
+     {
+      "id": "e19",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "lieu",
+      "participant": "e18",
+      "marque": "difference",
+      "mots": "in"
+     },
+     {
+      "id": "e20",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:sail",
+      "marque": "difference",
+      "mots": "sails"
+     },
+     {
+      "id": "e21",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:oar",
+      "marque": "difference",
+      "mots": "oars"
+     },
+     {
+      "id": "e22",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:rudder",
+      "marque": "difference",
+      "mots": "rudder"
+     },
+     {
+      "id": "e23",
+      "nature": "relation",
+      "de": "e18",
+      "relation": "lex:without",
+      "vers": "e20",
+      "marque": "difference",
+      "mots": "without"
+     },
+     {
+      "id": "e24",
+      "nature": "exclusion",
+      "portee": [
+       "e20",
+       "e21",
+       "e22",
+       "e23"
+      ],
+      "description": "la barque n'a ni voiles, ni avirons, ni gouvernail",
+      "marque": "difference",
+      "mots": "without sails, oars or rudder"
+     },
+     {
+      "id": "e25",
+      "nature": "evenement",
+      "predicat": "lex:expulsion",
+      "marque": "difference",
+      "mots": "expulsion"
+     },
+     {
+      "id": "e26",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JUDEA",
+      "marque": "difference",
+      "mots": "Judea"
+     },
+     {
+      "id": "e27",
+      "nature": "relation",
+      "de": "e25",
+      "relation": "lex:from",
+      "vers": "e26",
+      "marque": "difference",
+      "mots": "from"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e20"
+       ],
+       [
+        "e21"
+       ],
+       [
+        "e22"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e24"
+      ],
+      "limite": "L4",
+      "description": "« without » : négation que le langage n'a pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Nombreux choix non réglés : « other companions » n'est pas un D11 (pas de classe résiduelle de sœurs) ; « are set » n'a qu'un patient collectif (pas de D2) ; la glose « (expulsion from Judea) » est un événement et une origine, sans rôle ; l'exclusion d'un « or » sous « without » vise les trois éléments ; relations « with » une par figure (3.6). Un seul parent malgré les lettres doublées."
+}

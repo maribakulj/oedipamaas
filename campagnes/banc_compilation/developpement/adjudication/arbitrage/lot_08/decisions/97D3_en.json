@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "97D3",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/4e756de5.json",
+    "empreinte": "92005eb8c5ff9f70d8d1c041273f2b4ea9c4978632d12babd8eab26fa7ad809f"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/4e756de5/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/4e756de5/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« male persons » : un type lex:male_person",
+      "valeur_Y": "« male persons » : type lex:person et propriété lex:male",
+      "valeur_premiere": "un type lex:male_person",
+      "decision": "un seul type composé lex:male_person",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« autres métamorphoses d'hommes en oiseaux » : l'autre langue dit « hommes », un seul mot"
+        }
+      ],
+      "motif": "5.2 : un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot ; Y le décompose.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première ne mettait que l'événement dans la classe du résidu ; X et Y s'accordent sur l'événement et les référents : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/4e756de5.json",
+  "regles_creees": []
+}

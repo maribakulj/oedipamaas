@@ -1,0 +1,27 @@
+{
+  "id": "9af1b315",
+  "notation": "92I7117",
+  "langue": "en",
+  "annotateur": "Q",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "specific aspects, allegorical aspects",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:specific_aspect, lex:allegorical_aspect) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:specific_aspect",
+          "lex:allegorical_aspect"
+        ],
+        "element": "e5"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:specific_aspect, lex:allegorical_aspect) portée par e5, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+}

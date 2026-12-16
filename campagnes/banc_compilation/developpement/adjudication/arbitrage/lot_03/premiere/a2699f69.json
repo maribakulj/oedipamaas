@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a2699f69",
+  "notation": "92L71",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(in general)",
+   "precisions_en_alternative": {
+    "residuel": [
+     "en_general",
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la marque de la classe générale (4.5)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« single named centaurs » : la sœur couvre les centaures nommés, ce qui suggère la lecture résiduelle",
+     "notation": "92L72"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des centaures, la classe générale",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "en_general"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "marque": "non_distinctif",
+      "mots": "centaurs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "type(v(x), centaur)"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "des centaures, sauf les centaures nommés qu'une sœur couvre",
+   "choix": {
+    "c1": {
+     "fonction": "residuel",
+     "precision": "autres"
+    }
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:centaur",
+      "marque": "non_distinctif",
+      "mots": "centaurs"
+     },
+     {
+      "id": "e2",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les centaures nommés de la sœur 92L72 (single named centaurs)",
+      "marque": "difference",
+      "mots": "(in general)"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "L4",
+      "description": "« ce que ne couvrent pas les sœurs »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "4.5 : la lecture résiduelle s'écrit si une source la suggère, et ne remplace la générale que si une source exclut celle-ci. La sœur « single named centaurs » la suggère ; rien n'exclut la générale (les enfants « centaurs (in general) - ... » ne disent rien des centaures nommés). Les deux restent. Les centaures sont dans le parent : non distinctifs ; la marque n'a d'élément que dans la lecture résiduelle."
+}

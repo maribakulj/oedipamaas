@@ -1,0 +1,118 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "ed83d575",
+    "notation": "31A4413",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "numeral"
+      ],
+      "etendue": "un seul oeil",
+      "precisions": {
+        "numeral": [
+          "cardinalite_figuree"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« un seul oeil » : l'image doit montrer un oeil"
+        },
+        {
+          "source": "parent",
+          "citation": "êtres anthropomorphes ayant des parties qui font défaut : le nombre de parties est ce qui varie",
+          "notation": "31A441"
+        },
+        {
+          "source": "soeurs",
+          "citation": "êtres à une seule jambe : le même type de nombre",
+          "notation": "31A4412"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "31A441",
+      "mots": "anthropomorphes",
+      "description": "le parent dit « êtres anthropomorphes » ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des êtres ayant un oeil, et un seul",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "êtres",
+            "sorte": "entite",
+            "type": "lex:être"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "oeil",
+            "sorte": "collection",
+            "type": "lex:oeil"
+          },
+          {
+            "id": "e3",
+            "nature": "nombre",
+            "marque": "difference",
+            "mots": "un seul",
+            "porte_sur": "e2",
+            "valeur": 1
+          },
+          {
+            "id": "e4",
+            "nature": "quantification",
+            "marque": "difference",
+            "mots": "qu'un seul",
+            "quant": "seul",
+            "porte_sur": "e2",
+            "n": 1
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "ayant",
+            "de": "e1",
+            "relation": "lex:avoir",
+            "vers": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L8",
+            "description": "« n'ayant qu'un seul » : exclusivité, que le langage ne dit pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) : la fiche Y (« seul » est une quantification L8, 4.6)."
+}

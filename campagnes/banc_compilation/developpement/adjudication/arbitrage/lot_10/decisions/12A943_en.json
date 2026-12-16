@@ -1,0 +1,66 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12A943",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/6057d0d6.json",
+  "empreinte": "3ab5bab18ecee4bef3538a51bfa20e59e3f1891c7ec2babc8b49215a3a161cbf"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/6057d0d6/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/6057d0d6/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "la Torah en type lex:torah, dans une union avec lex:book ; trois événements en disjonction, chacun avec son rôle",
+   "valeur_Y": "la Torah un nom (clé TORAH), les autres livres un second référent, leurs rôles en disjonction ; un événement à prédicat union",
+   "valeur_premiere": "l'écriture de Y (lecture énumérative)",
+   "decision": "l'écriture de Y",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« confiscation, burning and desecration of 'Torah' and other books »"
+    }
+   ],
+   "motif": "Un nom propre d'objet entre guillemets est un nom (5.3), non un type : X le note et le met en type pour l'unir aux livres. Un nom n'entrant pas dans une union, l'énumération s'écrit par une disjonction de deux référents (Y). Les trois noms d'action en énumération sont un événement de prédicat union (5.2), sur un même patient.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "sujets du theme : les trois événements",
+   "valeur_Y": "sujet du theme : l'événement",
+   "valeur_premiere": "sujets : l'événement, la Torah et les livres",
+   "decision": "sujets : les référents de X, la Torah et les autres livres",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« … of 'Torah' and other books ~ anti-semitism »"
+    }
+   ],
+   "motif": "Les sujets d'un theme sont « les référents de X » (4.3) : la Torah et les livres. L'événement n'en est que lorsque X ne nomme aucun participant (règle A10-3, a contrario) ; ici les patients sont nommés. X et Y n'écrivent que des événements ; ma lecture première ajoutait l'événement aux référents.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première marquait une ambiguïté intrinsèque (énumération ou coprésence) que X et Y ne retiennent pas ; cet accord n'est pas rouvert (O-9). Ses sujets du theme comprenaient à tort l'événement."
+ },
+ "fiche_adjugee": "adjugees/6057d0d6.json",
+ "regles_creees": []
+}

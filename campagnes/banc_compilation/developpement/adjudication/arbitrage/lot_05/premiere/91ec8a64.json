@@ -1,0 +1,250 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "91ec8a64",
+    "notation": "11I62(JABAL)5",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Jabal (hors du contexte biblique) - adjonctions légendaires/historiques (hors du contexte biblique) à la vie de personnages masculins de l'Ancien Testament",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11I62(JABAL)5 : un nom entre parenthèses suivi du suffixe 5"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« Jabal (hors du contexte biblique) - dévotion personnelle de personnages masculins de l'Ancien Testament… » : « personnages masculins de l'Ancien Testament » tient la place du nom dans le gabarit",
+          "notation": "11I62(JABAL)4"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "exclusion"
+      ],
+      "etendue": "(hors du contexte biblique)",
+      "precisions": {
+        "exclusion": [
+          "hors_contexte"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« Jabal (hors du contexte biblique) »",
+          "notation": "11I62(JABAL)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "adjonctions légendaires/historiques",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« legendary/historical addition » : deux termes aussi"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« histoire », « légende » : des mots dérivés, qui ne comptent pas pour le départage (3.2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "historiques",
+      "precisions": {
+        "ellipse": [
+          "tete_elidee"
+        ]
+      },
+      "restitution": "adjonctions légendaires/adjonctions historiques",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« historiques » n'a pas de tête : « adjonctions » est élidé (R-26)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jabal, hors du contexte biblique, personnage masculin de l'Ancien Testament, traité sous l'aspect des adjonctions légendaires ou historiques à sa vie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Jabal",
+            "sorte": "individu",
+            "nom": "JABAL"
+          },
+          {
+            "id": "e2",
+            "nature": "exclusion",
+            "marque": "non_distinctif",
+            "mots": "(hors du contexte biblique)",
+            "portee": [
+              "e1"
+            ],
+            "description": "Jabal hors du contexte biblique"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "adjonctions légendaires/historiques",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:adjonction_légendaire",
+                "lex:adjonction_historique"
+              ]
+            }
+          },
+          {
+            "id": "e4",
+            "nature": "exclusion",
+            "marque": "difference",
+            "mots": "(hors du contexte biblique)",
+            "portee": [
+              "e3"
+            ],
+            "description": "les adjonctions hors du contexte biblique"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "vie",
+            "sorte": "concept",
+            "type": "lex:vie"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "à",
+            "de": "e3",
+            "relation": "lex:à",
+            "vers": "e5"
+          },
+          {
+            "id": "e7",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "personnages",
+            "porte_sur": "e1",
+            "type": "lex:personnage"
+          },
+          {
+            "id": "e8",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "masculins",
+            "porte_sur": "e1",
+            "propriete": "lex:masculin"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Ancien Testament",
+            "sorte": "concept",
+            "type": "lex:ancien_testament"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e9"
+          },
+          {
+            "id": "e11",
+            "nature": "theme",
+            "marque": "difference",
+            "mots": "adjonctions",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e3",
+              "e4",
+              "e5",
+              "e6"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e11"
+            ],
+            "limite": "L1",
+            "description": "le mot de rubrique « adjonctions … à la vie » : un lien « au sujet de »"
+          },
+          {
+            "elements": [
+              "e2",
+              "e4"
+            ],
+            "limite": "L4",
+            "description": "« hors du contexte biblique »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Jabal, et d'autres personnages masculins de l'Ancien Testament, distincts de lui",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« … dévotion personnelle de personnages masculins de l'Ancien Testament » : le même gabarit, où le générique désigne Jabal",
+          "notation": "11I62(JABAL)4"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Gabarit (4.9) : « personnages masculins » est Jabal (un référent) ; « adjonctions… à la vie » est un mot de rubrique (theme, L1). « légendaires/historiques » : D1 + D13 tête élidée (R-26), union de types composés ; énumération par le départage (R-11). Deux D10 identiques : une construction, deux éléments (R-12), le second dans l'aspect. Ancien Testament en concept, comme « antiquité » dans la fiche exemplaire, malgré R-25."
+}

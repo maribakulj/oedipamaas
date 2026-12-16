@@ -1,0 +1,68 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "170f1d7f", "notation": "98B(AQUILIUS, M'.)1", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["subdivision"],
+      "etendue": "(story of) Manius Aquilius - early life, infancy, upbringing of person from classical history",
+      "precisions": {"subdivision": ["nom_repete"]},
+      "indices": [
+        {"source": "libelle", "citation": "la notation 98B(AQUILIUS, M'.)1 : un nom entre parenthèses suivi du suffixe 1"},
+        {"source": "soeurs", "notation": "98B(AQUILIUS, M'.)2", "citation": "« (story of) Manius Aquilius - love-affairs of person from classical history » : le gabarit où le générique tient la place du nom"},
+        {"source": "parent", "notation": "98B(AQUILIUS, M'.)", "citation": "« (story of) Manius Aquilius »"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["enumeration"],
+      "etendue": "early life, infancy, upbringing",
+      "indices": [
+        {"source": "autre_langue", "citation": "« petite enfance, enfance, éducation » : trois termes aussi"},
+        {"source": "mots_cles", "citation": "« infancy » et « upbringing » : deux des termes, non un seul (3.2) ; aucune source de synonymes"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la jeunesse, l'enfance ou l'éducation de Manius Aquilius, personne de l'histoire classique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": ["AQUILIUS M'.", "MANIUS AQUILIUS"], "marque": "non_distinctif", "mots": "Manius Aquilius"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:person", "marque": "difference", "mots": "person"},
+          {"id": "e3", "nature": "referent", "sorte": "concept", "type": "lex:history", "marque": "difference", "mots": "history"},
+          {"id": "e4", "nature": "propriete", "porte_sur": "e3", "propriete": "lex:classical", "marque": "difference", "mots": "classical"},
+          {"id": "e5", "nature": "relation", "de": "e1", "relation": "lex:from", "vers": "e3", "marque": "difference", "mots": "from"},
+          {"id": "e6", "nature": "evenement", "predicat": {"union": ["lex:early_life", "lex:infancy", "lex:upbringing"]}, "marque": "difference", "mots": "early life, infancy, upbringing"},
+          {"id": "e7", "nature": "role", "evenement": "e6", "role": "patient", "participant": "e1", "marque": "difference", "mots": "upbringing of person"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['AQUILIUS M\\'.', 'MANIUS AQUILIUS']), type(v(x), person), type(v(h), history), propriete(v(h), classical), relation(v(x), from, v(h)), ou([evenement(v(e), early_life), evenement(v(e), infancy), evenement(v(e), upbringing)]), role(v(e), patient, v(x))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Manius Aquilius, et une autre personne de l'histoire classique, distincte de lui, dont on figure la jeunesse",
+      "point_structurel": "rattachement",
+      "sources": [
+        {"source": "soeurs", "notation": "98B(AQUILIUS, M'.)4", "citation": "« (story of) Manius Aquilius - aggressive relationships of person from classical history » : le gabarit où le générique désigne Aquilius"},
+        {"source": "parent", "notation": "98B(AQUILIUS, M'.)", "citation": "« (story of) Manius Aquilius »"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D8 et D1 en énumération : un événement au prédicat en union (4.9, nom d'état ou d'action), X patient (5.6). Clé : le motif cle_nom refuse la virgule de « AQUILIUS, M'. » (E-3) ; je retire la virgule (« AQUILIUS M'. »), puis le nom du libellé (MANIUS AQUILIUS). Le générique est Aquilius (4.9), sans D4 ; « from classical history » se décompose. Le générique manque à la sœur 6 : différence."
+}

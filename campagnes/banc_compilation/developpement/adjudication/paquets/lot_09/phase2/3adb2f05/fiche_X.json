@@ -1,0 +1,134 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3adb2f05",
+  "notation": "11H(NORBERT)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "fondateur de l'ordre des Prémontrés et archevêque de Magdebourg",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« fondateur » et « archevêque » : deux qualités d'un seul individu, en apposition à Norbert"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« the founder …, and archbishop of Magdeburg, Norbert » : deux qualités"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "saints (avec NOM)",
+   "description": "la figure est un saint ; le libellé ne le dit pas, le parent le fixe"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Norbert, fondateur de l'ordre des Prémontrés et archevêque de Magdebourg",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Norbert",
+      "sorte": "individu",
+      "nom": "NORBERT"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "fondateur de l'ordre des Prémontrés et archevêque de Magdebourg",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:fondateur",
+        "lex:archevêque"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "l'ordre",
+      "sorte": "individu",
+      "type": "lex:ordre"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Prémontrés",
+      "sorte": "entite",
+      "nom": "PREMONTRES"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de l'ordre",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "des",
+      "de": "e3",
+      "relation": "lex:de",
+      "vers": "e4"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Magdebourg",
+      "sorte": "individu",
+      "nom": "MAGDEBOURG"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de Magdebourg",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e7"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles: calice (surmonté d'une araignée), foulant le diable aux pieds, ostensoir, l'hérésiarque Tanchelin",
+     "marqueur": "attributs possibles"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['NORBERT']), et([type(v(x), fondateur), type(v(x), 'archevêque')]), type(v(y), ordre), nom(v(z), ['PREMONTRES']), relation(v(x), de, v(y)), relation(v(y), de, v(z)), nom(v(u), ['MAGDEBOURG']), relation(v(x), de, v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 épithètes coordonnées (fondateur, archevêque). Pas de D8 (aucun suffixe). « de l'ordre des Prémontrés » : chose puis groupe nommé (majuscule dans les deux langues) : pas de D4 ; « de Magdebourg » : lieu. Attributs facultatifs."
+}

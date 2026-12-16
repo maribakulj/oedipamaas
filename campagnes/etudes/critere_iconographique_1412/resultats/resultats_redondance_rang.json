@@ -1,0 +1,51 @@
+{
+ "appuis_sans_rang": 0,
+ "rang 1": {
+  "ok": {
+   "oui": 25,
+   "non": 0,
+   "incertain": 0
+  },
+  "erreur": {
+   "oui": 8,
+   "non": 2,
+   "incertain": 1
+  }
+ },
+ "rang 2-3": {
+  "ok": {
+   "oui": 9,
+   "non": 0,
+   "incertain": 0
+  },
+  "erreur": {
+   "oui": 14,
+   "non": 27,
+   "incertain": 0
+  }
+ },
+ "rang >= 4": {
+  "ok": {
+   "oui": 3,
+   "non": 0,
+   "incertain": 0
+  },
+  "erreur": {
+   "oui": 14,
+   "non": 50,
+   "incertain": 5
+  }
+ },
+ "rang inconnu": {
+  "ok": {
+   "oui": 0,
+   "non": 0,
+   "incertain": 0
+  },
+  "erreur": {
+   "oui": 0,
+   "non": 0,
+   "incertain": 0
+  }
+ }
+}

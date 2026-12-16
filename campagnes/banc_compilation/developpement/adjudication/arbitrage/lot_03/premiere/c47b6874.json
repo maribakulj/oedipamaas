@@ -1,0 +1,108 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c47b6874",
+  "notation": "11H(BERNARD)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "Cistercian monk and abbot",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« Bernard of Clairvaux, Cistercian monk and abbot » : deux fonctions d'une seule figure, en apposition"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« moine cistercien et abbé »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints",
+   "description": "un saint (homme), gabarit du parent que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Bernard de Clairvaux, moine cistercien et abbé",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "BERNARD",
+      "marque": "difference",
+      "mots": "Bernard"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CLAIRVAUX",
+      "marque": "difference",
+      "mots": "Clairvaux"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:monk",
+        "lex:abbot"
+       ]
+      },
+      "marque": "difference",
+      "mots": "monk and abbot"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:cistercian",
+      "marque": "difference",
+      "mots": "Cistercian"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "beehive, chained dragon, crucifix, cross with instruments of the Passion, (three) mitre at his feet, white dog",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['BERNARD']), nom(v(c), ['CLAIRVAUX']), relation(v(x), of, v(c)), type(v(x), monk), type(v(x), abbot), propriete(v(x), cistercian)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« of Clairvaux » : une origine, une relation vers un lieu, non une clé (5.3). Épithètes coordonnées (3.12) : la conjonction des têtes ; « Cistercian » en propriété de la figure, ce qui rend sans effet sur Φ la question de sa portée sur « abbot ». Les attributs possibles sont facultatifs (« his » y compris). Le « male saint » du parent n'est pas redit."
+}

@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "44BB195",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/e66c901f.json",
+    "empreinte": "8e6d735dcafd8ff801b88b99e0c1da75e4895ee01264636b7eb0346e967ccd97"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/e66c901f/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/e66c901f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "concept oc:sceau_insigne_de_souverainete (sens marqué par la glose)",
+      "valeur_Y": "type lex:sceau, type lex:insigne, relation lex:de vers un concept « souveraineté »",
+      "valeur_premiere": "concept oc:sceau_insigne_de_souverainete",
+      "decision": "un concept oc: déclaré pour le sens que marque la glose",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« sceau (insigne de souveraineté) » : une glose entre parenthèses qui fixe le sens de « sceau »"
+        }
+      ],
+      "motif": "2.1 et 5.4 : une glose entre parenthèses qui marque un sens donne un concept ; 4.3 de l'adjudication. Y en fait des types et une relation, comme une description figurée.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/e66c901f.json",
+  "regles_creees": []
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(CROESUS)51",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/ce2bdc0b.json",
+    "empreinte": "f616c8a90a17890940e933f4107680be6463bfc86094baa784d6ae638e112609"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/ce2bdc0b/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/ce2bdc0b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "trésors : rôle patient",
+      "valeur_Y": "trésors : rôle theme",
+      "valeur_premiere": "trésors : rôle patient",
+      "decision": "les trésors, objet direct de « displays », tiennent le rôle patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« displays his treasures to Solon » : objet direct"
+        }
+      ],
+      "motif": "R-7 : objet direct d'un verbe transitif, patient. Point de rôle, compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ce2bdc0b.json",
+  "regles_creees": []
+}

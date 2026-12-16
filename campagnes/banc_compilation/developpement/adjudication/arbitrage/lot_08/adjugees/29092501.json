@@ -1,0 +1,159 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "29092501",
+    "notation": "11H(JOHN GUALBERTO)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "epithetes_coordonnees"
+      ],
+      "etendue": "moine bénédictin, fondateur de la congrégation bénédictine de Valombreuse",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms de fonction séparés par une virgule (« moine bénédictin », « fondateur de … »), en apposition à Jean Gualbert"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« John Gualberto, the Benedictine monk, founder of the Order of Vallombrosa » : mêmes appositions, portées sur le saint"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(...)",
+      "mots": "saints (avec NOM)",
+      "description": "le saint : le libellé nomme la figure et ne redit pas « saint »"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Jean Gualbert, à la fois moine bénédictin et fondateur de la congrégation bénédictine de Valombreuse",
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['JOHN GUALBERTO', 'JEAN GUALBERT']), type(v(e1), moine), type(v(e1), fondateur), propriete(v(e1), 'bénédictin'), type(v(e4), 'congrégation'), propriete(v(e4), 'bénédictin'), relation(v(e1), de, v(e4)), nom(v(e7), ['VALOMBREUSE']), relation(v(e4), de, v(e7))])"
+      },
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Jean Gualbert",
+            "sorte": "individu",
+            "nom": [
+              "JOHN GUALBERTO",
+              "JEAN GUALBERT"
+            ]
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "moine bénédictin, fondateur",
+            "porte_sur": "e1",
+            "type": {
+              "conjonction": [
+                "lex:moine",
+                "lex:fondateur"
+              ]
+            }
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "bénédictin",
+            "porte_sur": "e1",
+            "propriete": "lex:bénédictin"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "congrégation",
+            "sorte": "entite",
+            "type": "lex:congrégation"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "bénédictine",
+            "porte_sur": "e4",
+            "propriete": "lex:bénédictin"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de la congrégation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e4"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Valombreuse",
+            "sorte": "individu",
+            "nom": [
+              "VALOMBREUSE"
+            ]
+          },
+          {
+            "id": "e8",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de Valombreuse",
+            "de": "e4",
+            "relation": "lex:de",
+            "vers": "e7"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "attributs possibles: livre, crucifix, foulant aux pieds le diable (ou un hérétique), tau",
+          "marqueur": "attributs possibles"
+        }
+      ]
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Jean Gualbert est moine, ou bien fondateur (chaque qualité suffit seule)",
+      "point_structurel": "fonction",
+      "choix": {
+        "c1": {
+          "fonction": "enumeration"
+        }
+      },
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "les deux groupes nominaux qualifient la même figure nommée Jean Gualbert"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« John Gualberto, the Benedictine monk, founder of the Order of Vallombrosa » : les deux appositions portent sur le même saint"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Doute de déclencheur : deux appositions de noms communs séparées par une virgule (« moine bénédictin, fondateur de … »). Je les relève comme D1 (virgule entre deux noms), épithètes coordonnées (3.12). « de Valombreuse » : lieu."
+}

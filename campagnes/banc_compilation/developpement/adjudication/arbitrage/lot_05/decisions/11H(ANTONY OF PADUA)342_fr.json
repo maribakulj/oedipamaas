@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ANTONY OF PADUA)342",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/f6001511.json",
+    "empreinte": "e43a70bc2b2076850c68655ae301eab0c3e93850c6ffa6fc96c44c9e78b74365"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/f6001511/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/f6001511/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "deux D2, « embrasse » et « adore »",
+      "valeur_Y": "un seul D2 pour « embrasse … ou l'adore »",
+      "valeur_premiere": "deux D2",
+      "decision": "un D2 par verbe (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« qui embrasse l'enfant ou l'adore » : deux verbes, chacun avec Antoine et l'enfant"
+        }
+      ],
+      "motif": "Le 2.1 : un déclencheur donne une construction ; chaque verbe à deux figures participantes est un D2. Y fond les deux verbes en un seul.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "l'enfant agent de « apparaître »",
+      "valeur_Y": "l'enfant theme de « apparaître »",
+      "valeur_premiere": "l'enfant agent",
+      "decision": "agent (écriture de X)",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« l'enfant Jésus apparaît à St Antoine » : l'enfant fait l'action d'apparaître"
+        }
+      ],
+      "motif": "Point de rôle (O-15). Même scène ; le rôle theme est réservé au contenu d'une parole (5.6, R-20), et le sujet qui accomplit l'action d'un verbe intransitif est agent (5.6, par le modèle des noms d'action).",
+      "regles": [
+        "R-20"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première faisait de « de Padoue » une origine (critère G-4, abandonné : cf. 04a926ae) ; X et Y s'accordent sur les clés ANTONY OF PADUA, ANTOINE DE PADOUE."
+  },
+  "fiche_adjugee": "adjugees/f6001511.json",
+  "regles_creees": []
+}

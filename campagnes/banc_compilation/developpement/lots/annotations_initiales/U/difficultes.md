@@ -1,0 +1,24 @@
+# Difficultés de l'annotateur U
+
+- 11H(COSMAS & DAMIAN)35 (05bd3907) : la clé de notation « COSMAS & DAMIAN » est refusée par le motif `cle_nom` (« & »). J'ai écrit deux référents, COSMAS et DAMIAN/DAMIANUS, sans clé de notation ; le guide ne dit pas si la paire est un « groupe nommé » (5.3) ou deux individus : j'ai pris deux individus.
+- 11H(COSMAS & DAMIAN)35 (05bd3907) : « male saint » (singulier) reprend X qui est deux personnes : un type lex:male_saint sur chacun des deux, et les deux patients de la tentation (guide muet).
+- 3a2fcbb7 (11H(BENEDICT)531) : un « ; » entre deux propositions : D1 de fonction `autre` (aucune fonction de la liste ne convient) ; le guide ne dit pas si deux propositions sont « de même nature » (D1).
+- Rôles d'un verbe d'état à deux participants (« contenant du vin » ; 3a2fcbb7) et de « draped with » (ec0d1fc0), « désobéir à » (4704db8c), « confirmed with » (ed761252) : guide muet ; j'ai pris sujet = agent, objet = theme/patient, « with » = instrument.
+- 0e0d2552 (11P110) : « (or Religion) » : le départage du 3.2 (critère 3 : « or ») pousse vers `synonymes`, la reconnaissance vers `alternative_explicite` ; j'ai pris alternative_explicite. Même Φ (union).
+- ed761252 (71E133) : « God's covenant with Moses » : « covenant » chose ou nom d'action ? J'ai pris une chose (D4 + relation lex:with), pas de D2 ; aucune source ne tranche.
+- 0220e8ff (11HH(SOPHIA)7) : « (Foi, Espérance et Charité) » contient une coordination, mais c'est une glose de variantes de noms : traitée en clés (5.3), pas de D1 ; le guide ne le dit pas. « trois filles » nommées : écrit par trois référents distincts (4.6) plutôt qu'une collection avec `nombre`.
+- Plus généralement : la `propriete` d'un apposé du type « first bishop of Rome » (71E, 42e9235f) : propriete `first` portée par la figure (guide muet).
+- Clés de notation refusées par `cle_nom` (« & », virgule, point) : 11H(COSMAS & DAMIAN)35, 11HH(PERPETUA & FELICITAS)61 (« & »), 98B(AQUILIUS, M'.)8 (05bd3907, 90d99bb4, 8d339fd6), 98B(SABINUS, J.)61 (21d3c13e). Je n'ai pas écrit la clé de la notation ; pour AQUILIUS j'ai écrit AQUILIUS puis MOENIUS AQUILIUS, pour Sabinus seulement JULIUS SABINUS, pour les deux couples deux référents.
+- Règle générale des rôles : pour les verbes à deux participants non figurés ou d'état (contenir, drape with, confirmed with, désobéir à, bear to, come to), le guide ne dit pas quel rôle (agent/theme/patient/instrument/destinataire) : choix d'annotateur, dit en commentaire.
+- « etc. » (43C21 5f96e092, 41C6122 3399fee5) : ni un D1 ni une ellipse de la liste ; l'ouverture de la liste n'est pas écrite dans Φ (aucun élément ne la porte sans rendre la lecture non représentable).
+- « story of X » sans parenthèses (71B23 fdea0909) : D4 lexical (« of » + figure) ou gabarit de rubrique ? J'ai pris le D4 (confiance basse).
+- Un « en » suivi d'un nom qui est un état (« Rama en exile », 12H13(RAMA)61 d8e6818f) : D5 lexical gardé, meme_figure ; la lecture « en exil » comme état n'a pas de place dans le guide.
+- Nom d'une chose-geste entre guillemets (« 'immixtio manuum' », 31AA25433 628e70c7) : le guide donne un nom pour une figure ou un objet ; pour un événement j'ai écrit un référent de sorte processus (nom + type + rôles sur lui) : hors schéma strict.
+- Un nom d'action avec complément en « de/of » et un adjectif (« relationships », « relations agressives » ; 98C(SPARTAN WOMEN)4, 98B(EPICURUS)4) : événement avec propriete portée par l'événement, rôle agent ; le guide ne dit pas si « relationships » est un nom d'action (D4 sinon).
+- Un « ~ » dont le Y est le générique qui reprend X (98B(PAETUS)8, 98B(AQUILIUS, M'.)8) : theme dont l'aspect contient les éléments du générique (hors conjonction), plus un theme pour le mot de rubrique « extensions/adjonctions » : aucune règle écrite. L'adverbe « clearly / manifestement » n'est pas écrit.
+- Un D1 de deux descriptions de forme différente (« essuyer un refus, la proposition rejetée », 42D119 5c80da08) : D1 gardé, disjonction ; « de même nature » non tranché.
+- Passif ou verbe avec complément d'agent non figuré (« gaz dégagé par la combustion », 41B123 55b13fa2) : rôle agent pour une cause non animée ; le guide ne prévoit pas.
+- Verbes de volonté (« Phaethon insists on driving the chariot », 4bec324f) : traités comme un discours rapporté (contenu en concept) par analogie ; le guide ne parle que du discours.
+- Glose entre parenthèses de forme hyperonyme (« sceau (insigne de souveraineté) », 44BB195 e66c901f) : écrite comme type de plus + relation, non comme union de synonymes (5.4/3.2 muets sur ce cas).
+- « together », « (sometimes four) » (22e9d437) : « together » non écrit ; « (sometimes four) » en facultatif.
+- Deux lectures gardées pour 5 unités : numéral (4704db8c, 22e9d437, 48552508, 14545aa1) et portée du génitif (023f9ee0). Ailleurs aucune source n'a permis d'exclure une lecture sérieuse.

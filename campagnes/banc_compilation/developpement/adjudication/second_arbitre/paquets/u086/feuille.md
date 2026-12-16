@@ -1,0 +1,21 @@
+### 8393cca2 — 54EE1 (en)
+
+- **Libellé (en)** : Non co-operation
+- **Libellé (fr)** : Absence de Coopération
+- **Parent(s)** :
+  - 54EE — en : Reciprocal Action (opposing concepts) ; fr : Action Réciproque (concepts opposés)
+- **Sœurs** :
+  - 54EE2 — en : Hindrance, Obstruction ; fr : Entrave, Obstruction
+  - 54EE3 — en : Conflict; 'Contrasto' (Ripa) ; fr : Conflit; 'Contrasto' (Ripa)
+  - 54EE4 — en : Attack ; fr : Attaque
+- **Enfants** :
+  - 54EE11 — en : Opposition, Counteraction, Resistance ; fr : Opposition, Neutralisation, Résistance
+- **Mots-clés (en)** :
+  - action
+  - non co-operation
+  - reciprocal action
+- **Mots-clés (fr)** :
+  - absence de coopération
+  - action
+  - action réciproque
+- **Notes** : non disponibles dans la base

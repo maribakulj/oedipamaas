@@ -1,0 +1,100 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0c678dbf",
+    "notation": "12L13(ODIN)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "la sagesse et de la magie",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« god of occult wisdom » : un seul terme pour deux (3.2, source 1)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« sagesse » seul parmi les deux termes"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "12L13(...)",
+      "mots": "representations ~ gods, demi-gods, heroes etc. (with NAME) (Germanic and Scandinavian religions)",
+      "description": "le cadre des dieux, demi-dieux et héros des religions germanique et scandinave"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Odin, dieu de la sagesse ou de la magie",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "nom": "ODIN",
+            "mots": "Odin"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "porte_sur": "e1",
+            "type": "lex:dieu",
+            "mots": "dieu"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "concept",
+            "type": {
+              "union": [
+                "lex:sagesse",
+                "lex:magie"
+              ]
+            },
+            "mots": "la sagesse et de la magie"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(x), ['ODIN']), type(v(x), dieu), ou([type(v(x2), sagesse), type(v(x2), magie)]), relation(v(x), de, v(x2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Pas de D8. « dieu de … » : une apposition, type de plus. Le D1 est départagé en synonymes par l'anglais à un seul terme et le mot-clé seul « sagesse » (3.2) : une union sur un même référent, relié au dieu par lex:de (« de » suit une notion, pas de D4). Le parent énumère « dieux, demi-dieux, héros, etc. » et les sœurs disent « god or goddess » : ni l'un ni les autres n'impliquent « dieu » (règle A6-3) : différence. Sorte concept de l'union, commune aux deux fiches (accord non rouvert, O-10 : R-25 donnerait individu)."
+}

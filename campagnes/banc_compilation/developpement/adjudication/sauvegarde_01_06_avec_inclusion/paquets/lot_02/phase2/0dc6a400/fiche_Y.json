@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0dc6a400",
+  "notation": "43C716",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "trade games, imitative games, imitating adults",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« jeux de commerce, jeux d'imitation, imitation d'adultes » : trois termes, comme en anglais"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« adult », « dressing up », « imitation », « trade » : aucun terme entier (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C71",
+   "mots": "games without play material",
+   "description": "le parent : les jeux sans objets ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un jeu de commerce, un jeu d'imitation, ou l'imitation des adultes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:trade_game",
+        "lex:imitative_game",
+        "lex:imitating_adults"
+       ]
+      },
+      "marque": "difference",
+      "mots": "trade games, imitative games, imitating adults"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), trade_game), type(v(x), imitative_game), type(v(x), imitating_adults)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Virgules entre trois groupes nominaux : D1, énumération (aucune source de 3.2 ne montre des synonymes). « imitating adults » : un seul participant figuré (adults), le sujet imitateur n'est pas nommé : pas de D2 ; écrit comme un type composé de l'union (5.2)."
+}

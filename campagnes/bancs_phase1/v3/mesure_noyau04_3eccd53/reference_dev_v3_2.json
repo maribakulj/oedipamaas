@@ -1,0 +1,8399 @@
+{
+ "sa-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-002": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "sa-003": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-004": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "sa-005": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-006": {
+  "statut_synthetique": "non_certifiee",
+  "variantes": {
+   "0": "non_certifiee",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "non_certifiee",
+   "4": "non_certifiee",
+   "5": "non_certifiee"
+  },
+  "axes": [
+   1,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    1,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "sa-007": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-008": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "non_certifiee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "sa-009": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-010": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "ecartee",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "sa-011": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "etablie_sous_hypotheses",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "sa-012": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "sa-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-014": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "sa-015": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-016": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "non_certifiee",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    1,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "sa-017": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "ecartee",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "non_certifiee",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "sa-018": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "sa-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-020": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "sa-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-022": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "sa-023": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "sa-024": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "ecartee_sous_hypotheses",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    2
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "ee-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-002": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "par_contexte",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    2,
+    3
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-003": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "ecartee",
+   "6": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ],
+   "6": [
+    0,
+    3
+   ]
+  }
+ },
+ "ee-004": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "ee-005": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "inconnue",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-006": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-007": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "ecartee",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-008": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "inconnue",
+   "6": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    2,
+    0
+   ]
+  }
+ },
+ "ee-009": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "ee-010": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "inconnue",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-011": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "divergent",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "inconnue",
+   "6": "divergent"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    2,
+    2
+   ]
+  }
+ },
+ "ee-012": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "ee-013": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "divergent",
+   "5": "etablie_sous_hypotheses",
+   "6": "etablie_sous_hypotheses",
+   "7": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    2
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    2,
+    0
+   ],
+   "7": [
+    1,
+    0
+   ]
+  }
+ },
+ "ee-014": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "par_contexte",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    3,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-015": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "divergent",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    2
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "ee-016": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "etablie_sous_hypotheses",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-017": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "ee-018": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "ecartee",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-019": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "ee-020": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "ee-021": {
+  "statut_synthetique": "non_certifiee",
+  "variantes": {
+   "0": "non_certifiee",
+   "1": "non_certifiee",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "non_certifiee"
+  },
+  "axes": [
+   1,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    1,
+    0
+   ],
+   "1": [
+    1,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "ee-022": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ee-023": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "ee-024": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "ep-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-002": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "non_certifiee"
+  },
+  "axes_variantes": {
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-003": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "non_certifiee",
+   "4": "ecartee",
+   "5": "inconnue",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-004": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-005": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-006": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "ep-007": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-008": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes_variantes": {}
+ },
+ "ep-009": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses",
+   "6": "non_certifiee"
+  },
+  "axes_variantes": {
+   "2": [
+    3,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-010": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "contradictoire",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    1,
+    1
+   ]
+  }
+ },
+ "ep-011": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "ep-012": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "non_certifiee"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-014": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "divergent",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses",
+   "5": "ecartee",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    2,
+    2
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-015": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-016": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "ep-017": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-018": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "ep-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-020": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes_variantes": {
+   "2": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-021": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes_variantes": {
+   "2": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-022": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "non_certifiee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-023": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue",
+   "6": "etablie"
+  },
+  "axes_variantes": {
+   "2": [
+    2,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "ep-024": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes_variantes": {
+   "3": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-002": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-003": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "ecartee_sous_hypotheses",
+   "4": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    2
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "nr-004": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-005": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-006": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "nr-007": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-008": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-009": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-010": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-011": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-012": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "nr-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-014": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-015": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "nr-016": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "ecartee",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "nr-017": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "ecartee_sous_hypotheses",
+   "3": "ecartee",
+   "4": "etablie"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    0,
+    2
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-018": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie_sous_hypotheses",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "ecartee_sous_hypotheses"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    2
+   ]
+  }
+ },
+ "nr-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "nr-020": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "ecartee"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "nr-022": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "nr-023": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "nr-024": {
+  "statut_synthetique": "non_certifiee",
+  "variantes": {
+   "0": "non_certifiee",
+   "1": "etablie",
+   "2": "non_certifiee",
+   "3": "non_certifiee",
+   "4": "non_certifiee"
+  },
+  "axes": [
+   1,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    1,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    1,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ]
+  }
+ },
+ "dc-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-002": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-003": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-004": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-005": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "divergent",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "divergent",
+   "5": "divergent",
+   "6": "etablie"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    2
+   ],
+   "5": [
+    2,
+    2
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-006": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "ecartee",
+   "3": "contradictoire",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    1,
+    1
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "dc-007": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "ecartee",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-008": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "dc-009": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-010": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "non_certifiee",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-011": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-012": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "non_certifiee",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "dc-013": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-014": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie_sous_hypotheses",
+   "3": "divergent",
+   "4": "divergent",
+   "5": "divergent"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    2
+   ],
+   "4": [
+    2,
+    2
+   ],
+   "5": [
+    2,
+    2
+   ]
+  }
+ },
+ "dc-015": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "par_contexte",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    3
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-016": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "dc-017": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-018": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "dc-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-020": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "inconnue",
+   "6": "etablie"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-021": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "ecartee",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "dc-022": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "dc-023": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "dc-024": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "pi-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "pi-002": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-003": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "etablie",
+   "5": "ecartee"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-004": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "divergent",
+   "3": "par_contexte",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    2
+   ],
+   "3": [
+    1,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-005": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "pi-006": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-007": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "pi-008": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "pi-009": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "pi-010": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "pi-011": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "pi-012": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "etablie",
+   "5": "ecartee_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    2
+   ]
+  }
+ },
+ "pi-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "ecartee"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-014": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "divergent",
+   "2": "divergent",
+   "3": "etablie",
+   "4": "divergent",
+   "5": "ecartee"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    2,
+    2
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    2
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-015": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-016": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-017": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "non_certifiee",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    1,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-018": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "pi-020": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "ecartee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "ecartee"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-022": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses",
+   "6": "ecartee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    0,
+    3
+   ]
+  }
+ },
+ "pi-023": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "pi-024": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "non_certifiee",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    1,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-002": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "rq-003": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-004": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses",
+   "6": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-005": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "inconnue",
+   "6": "non_certifiee"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ],
+   "6": [
+    1,
+    0
+   ]
+  }
+ },
+ "rq-006": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "non_certifiee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-007": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie",
+   "4": "non_certifiee",
+   "5": "inconnue"
+  },
+  "axes_variantes": {
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ]
+  }
+ },
+ "rq-008": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "divergent",
+   "5": "inconnue",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-009": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses",
+   "6": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-010": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-011": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "ecartee_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses",
+   "6": "etablie_sous_hypotheses",
+   "7": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    2
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    2,
+    0
+   ],
+   "7": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-012": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie",
+   "6": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    0,
+    0
+   ]
+  }
+ },
+ "rq-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-014": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue",
+   "6": "inconnue"
+  },
+  "axes_variantes": {
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ]
+  }
+ },
+ "rq-015": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-016": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-017": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-018": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-019": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "rq-020": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses",
+   "6": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    2,
+    0
+   ]
+  }
+ },
+ "rq-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "contradictoire",
+   "5": "etablie_sous_hypotheses",
+   "6": "inconnue"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    1,
+    1
+   ],
+   "5": [
+    2,
+    0
+   ],
+   "6": [
+    0,
+    0
+   ]
+  }
+ },
+ "rq-022": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "rq-023": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "rq-024": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie",
+   "6": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ],
+   "6": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-001": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "mn-002": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "mn-003": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie",
+   "2": "etablie_sous_hypotheses",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "mn-004": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "ecartee",
+   "4": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    3
+   ]
+  }
+ },
+ "mn-005": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes_variantes": {
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-006": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-007": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-008": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-009": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-010": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-011": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-012": {
+  "statut_synthetique": "non_certifiee",
+  "variantes": {
+   "0": "non_certifiee",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "non_certifiee"
+  },
+  "axes": [
+   1,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    1,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    1,
+    0
+   ]
+  }
+ },
+ "mn-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-014": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-015": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-016": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-017": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes_variantes": {
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-018": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ]
+  }
+ },
+ "mn-019": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "mn-020": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-022": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-023": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "inconnue",
+   "2": "non_certifiee",
+   "3": "etablie",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    1,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "mn-024": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "etablie_sous_hypotheses",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-001": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-002": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ]
+  }
+ },
+ "co-003": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "non_certifiee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    1,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-004": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "ecartee",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    3
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "co-005": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie_sous_hypotheses",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-006": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "par_contexte",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-007": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "ecartee_sous_hypotheses",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    2
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "co-008": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "divergent",
+   "2": "etablie",
+   "3": "etablie_sous_hypotheses",
+   "4": "divergent",
+   "5": "divergent"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    2,
+    2
+   ],
+   "5": [
+    2,
+    2
+   ]
+  }
+ },
+ "co-009": {
+  "statut_synthetique": "ecartee_sous_hypotheses",
+  "variantes": {
+   "0": "ecartee_sous_hypotheses",
+   "1": "ecartee_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "ecartee_sous_hypotheses"
+  },
+  "axes": [
+   0,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    2
+   ],
+   "1": [
+    0,
+    2
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    2
+   ]
+  }
+ },
+ "co-010": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "etablie_sous_hypotheses",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    2,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "co-011": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "co-012": {
+  "statut_synthetique": "inconnue",
+  "variantes": {
+   "0": "inconnue",
+   "1": "inconnue",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "inconnue"
+  },
+  "axes": [
+   0,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    0
+   ],
+   "1": [
+    0,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    0
+   ]
+  }
+ },
+ "co-013": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "non_certifiee",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    1,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-014": {
+  "statut_synthetique": "par_contexte",
+  "variantes": {
+   "0": "par_contexte",
+   "1": "par_contexte",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "par_contexte",
+   "5": "par_contexte"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-015": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "co-016": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-017": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "inconnue",
+   "4": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-018": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "inconnue",
+   "3": "etablie",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-019": {
+  "statut_synthetique": "etablie_sous_hypotheses",
+  "variantes": {
+   "0": "etablie_sous_hypotheses",
+   "1": "etablie_sous_hypotheses",
+   "2": "etablie_sous_hypotheses",
+   "3": "inconnue",
+   "4": "etablie",
+   "5": "etablie_sous_hypotheses"
+  },
+  "axes": [
+   2,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    0
+   ],
+   "1": [
+    2,
+    0
+   ],
+   "2": [
+    2,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    3,
+    0
+   ],
+   "5": [
+    2,
+    0
+   ]
+  }
+ },
+ "co-020": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "ecartee",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "co-021": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-022": {
+  "statut_synthetique": "ecartee",
+  "variantes": {
+   "0": "ecartee",
+   "1": "ecartee",
+   "2": "etablie",
+   "3": "etablie",
+   "4": "inconnue",
+   "5": "ecartee"
+  },
+  "axes": [
+   0,
+   3
+  ],
+  "axes_variantes": {
+   "0": [
+    0,
+    3
+   ],
+   "1": [
+    0,
+    3
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    3,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    0,
+    3
+   ]
+  }
+ },
+ "co-023": {
+  "statut_synthetique": "etablie",
+  "variantes": {
+   "0": "etablie",
+   "1": "etablie",
+   "2": "ecartee",
+   "3": "etablie_sous_hypotheses",
+   "4": "ecartee",
+   "5": "etablie"
+  },
+  "axes": [
+   3,
+   0
+  ],
+  "axes_variantes": {
+   "0": [
+    3,
+    0
+   ],
+   "1": [
+    3,
+    0
+   ],
+   "2": [
+    0,
+    3
+   ],
+   "3": [
+    2,
+    0
+   ],
+   "4": [
+    0,
+    3
+   ],
+   "5": [
+    3,
+    0
+   ]
+  }
+ },
+ "co-024": {
+  "statut_synthetique": "divergent",
+  "variantes": {
+   "0": "divergent",
+   "1": "divergent",
+   "2": "etablie",
+   "3": "inconnue",
+   "4": "inconnue",
+   "5": "divergent"
+  },
+  "axes": [
+   2,
+   2
+  ],
+  "axes_variantes": {
+   "0": [
+    2,
+    2
+   ],
+   "1": [
+    2,
+    2
+   ],
+   "2": [
+    3,
+    0
+   ],
+   "3": [
+    0,
+    0
+   ],
+   "4": [
+    0,
+    0
+   ],
+   "5": [
+    2,
+    2
+   ]
+  }
+ }
+}

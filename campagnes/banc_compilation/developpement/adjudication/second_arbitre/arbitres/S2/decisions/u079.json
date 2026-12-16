@@ -1,0 +1,53 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "47C5",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u079.json",
+  "empreinte": "d5beb06bd9d5c3c94654fba7ab471e75be4a6608df453dca11ef03926ffc5967"
+ },
+ "fiches": {
+  "X": "paquets/u079/fiche_X.json",
+  "Y": "paquets/u079/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.representabilite",
+   "valeur_X": "representable_equivalente",
+   "valeur_Y": "representable_equivalente",
+   "valeur_premiere": "representable_seulement_plus_forte (« etc. » : disjonction avec un élément autre, R-23)",
+   "decision": "representable_seulement_plus_forte : Φ contient « etc. » (disjonction des termes nommés et d'un élément autre) ; Q exige l'un des termes nommés",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« consolidating (industrial process) » relève de la notation sans être un lissage ni un polissage",
+     "notation": "47C52"
+    },
+    {
+     "source": "enfants",
+     "citation": "« blunting (industrial process) » : de même",
+     "notation": "47C56"
+    }
+   ],
+   "motif": "Accord rouvert (O-9) : Φ doit contenir tout ce que dit le libellé (5.1), donc « etc. » ; les enfants 47C52 et 47C56 relèvent de la notation sans satisfaire « smoothing or polishing », et une lecture qui l'omet est trop étroite (8.2). R-23 écrit « etc. » par une disjonction avec un élément autre : la lecture n'est représentable que plus forte.",
+   "regles": [
+    "R-23"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u079.json",
+ "regles_creees": []
+}

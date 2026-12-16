@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "49N3",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/47b9ab99.json",
+  "empreinte": "2f36a66f6689b7b3900e6cb923b215b15684d9f6e5c75da631667912836f0a2b"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/47b9ab99/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/47b9ab99/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "sorte individu",
+   "valeur_Y": "sorte concept",
+   "valeur_premiere": "sorte individu",
+   "decision": "sorte individu (point de sorte)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« literacy » : un nom seul, sans marque"
+    }
+   ],
+   "motif": "Point de sorte (O-5, O-8). Le libellé ne marque pas « literacy » comme non figuré (ni aspect d'un theme, ni contenu d'une parole, ni cause ou but) : un nom au singulier est individu (R-25).",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/47b9ab99.json",
+ "regles_creees": []
+}

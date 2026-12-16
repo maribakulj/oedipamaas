@@ -1,0 +1,45 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u081.json",
+  "empreinte": "caf65f00cc1a4012d39f29acd6e408526e94bf768c72e0484e995906325e1aff"
+ },
+ "fiches": {
+  "X": "paquets/u081/fiche_X.json",
+  "Y": "paquets/u081/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un référent de sorte individu, de type l'union des trois termes",
+   "valeur_Y": "un événement, de prédicat l'union des trois termes",
+   "valeur_premiere": "une disjonction de trois groupes décomposés (la rivalité et ses participants ; la lutte pour la culotte ; le nom 'andouille'), lecture représentable seulement plus forte",
+   "decision": "un événement, de prédicat l'union des trois termes, chacun un seul type composé",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte » : des noms d'action"
+    }
+   ],
+   "motif": "Les trois termes sont des synonymes (3.2) : l'union des termes sur un même référent, chacun un seul type composé, sans décomposition (5.2). Les termes sont des noms d'action : le 5.6 en fait un événement de prédicat le nom. Un référent individu (X) écrit une rivalité comme une chose.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première décomposait les termes en une disjonction de groupes ; le 5.2 interdit de décomposer un terme d'union, et la disjonction de groupes est réservée à une alternative entre structures (3.2)."
+ },
+ "fiche_adjugee": "adjugees/u081.json",
+ "regles_creees": []
+}

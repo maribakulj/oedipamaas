@@ -1,0 +1,38 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98B(BRUTUS, L.J.)68",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/05eb695f.json",
+  "empreinte": "9d1fa75070e8a08a53c12f864bca8a76b7b2e4f23d1ea3460153e56997f2a780"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/05eb695f/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/05eb695f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "Φ : mort de Brutus ; meurtre réciproque dans un combat singulier (relation lex:dans) ; mots des rôles « Brutus et Arruns se tuent »",
+   "valeur_Y": "même Φ (mots des rôles « Brutus et Arruns », « Arruns »)",
+   "valeur_premiere": "le lien « dans » écrit par un élément autre (R-31), non représentable",
+   "decision": "même lecture : désaccord de forme, écriture de X",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ ont les mêmes éléments et la même requête plus forte ; seuls les mots d'éléments diffèrent. La lecture première écrivait le lien entre le meurtre et le combat par un élément autre (R-31) : X et Y s'accordent sur une relation, accord antérieur à la règle, non rouvert (O-10).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait le lien « dans un combat singulier » entre deux événements par un élément autre (R-31), d'où une lecture non représentable ; X et Y s'accordent sur la relation lex:dans : accord non rouvert (O-10)."
+ },
+ "fiche_adjugee": "adjugees/05eb695f.json",
+ "regles_creees": []
+}

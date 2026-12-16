@@ -1,0 +1,115 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "25082dfd",
+    "notation": "48CC7523",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une personne qui joue d'un instrument à clavier, en plein air",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:personne",
+            "marque": "non_distinctif",
+            "mots": "personne"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:jouer",
+            "marque": "non_distinctif",
+            "mots": "jouant"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "non_distinctif",
+            "mots": "jouant"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:instrument",
+            "marque": "non_distinctif",
+            "mots": "instrument"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "non_distinctif",
+            "mots": "jouant un instrument"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:clavier",
+            "marque": "non_distinctif",
+            "mots": "clavier(s)"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e4",
+            "relation": "lex:à",
+            "vers": "e6",
+            "marque": "non_distinctif",
+            "mots": "à"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:air",
+            "marque": "non_distinctif",
+            "mots": "air"
+          },
+          {
+            "id": "e9",
+            "nature": "propriete",
+            "porte_sur": "e8",
+            "propriete": "lex:plein",
+            "marque": "non_distinctif",
+            "mots": "plein"
+          },
+          {
+            "id": "e10",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e8",
+            "marque": "non_distinctif",
+            "mots": "en"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(p), personne), evenement(v(e), jouer), role(v(e), agent, v(p)), type(v(i), instrument), role(v(e), patient, v(i)), type(v(c), clavier), relation(v(i), 'à', v(c)), type(v(a), air), propriete(v(a), plein), relation(v(p), en, v(a))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : une seule figure (pas de D2), « - CC - » sans construction (4.10), « en » de lieu, non un D5. Deux parents : la scène vient de 48C7523, le plein air de 48CC752, qui fixe aussi le rattachement à la personne : tout est non distinctif (§ 6). « en plein air » : cadre de lieu (5.6), décomposé faute de source pour un seul type (5.2). « une personne » (en : « one person ») : article, non numéral."
+}

@@ -1,0 +1,120 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "a335ca51",
+    "notation": "71E121",
+    "langue": "fr"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Exode 13:17-20)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un livre suivi de numéros, entre parenthèses, après l'intitulé"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Exode 13 »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71E12",
+      "mots": "vers le mont Sinaï",
+      "description": "la marche vers le Sinaï (Exode, 2e partie), que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le déplacement des Israélites de Sukkot à la mer Rouge",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:déplacement",
+            "marque": "non_distinctif",
+            "mots": "déplacement"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "nom": "ISRAELITES",
+            "marque": "non_distinctif",
+            "mots": "Israélites"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e1",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "déplacement des Israélites"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "SUKKOT",
+            "marque": "difference",
+            "mots": "Sukkot"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:de",
+            "vers": "e4",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "MER ROUGE",
+            "marque": "difference",
+            "mots": "mer Rouge"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e2",
+            "relation": "lex:à",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "à"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e), 'déplacement'), nom(v(i), ['ISRAELITES']), role(v(e), agent, v(i)), nom(v(s), ['SUKKOT']), relation(v(i), de, v(s)), nom(v(m), ['MER ROUGE']), relation(v(i), 'à', v(m))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Nom d'action et un seul participant : pas de D2 ; les Israélites accomplissent le déplacement, agent (5.6). Origine et but : des relations de la figure vers des lieux nommés (3.6). Groupe nommé : majuscule et article défini dans les deux langues (5.3). Le parent « la marche d'Israël » implique le déplacement des Israélites : non distinctifs (doute sur Israël = Israélites). Le renvoi est hors de Φ."
+}

@@ -1,0 +1,159 @@
+{
+ "prudente": {
+  "appuis": {
+   "fr": {
+    "ok": 16,
+    "K": 3,
+    "E2": 36,
+    "E1": 128
+   },
+   "en": {
+    "E2": 110,
+    "ok": 38,
+    "E1": 4,
+    "K": 7
+   }
+  },
+  "appuis_x_e3": {
+   "fr": {
+    "ok/oui": 16,
+    "K/oui": 3,
+    "E2/non": 20,
+    "E1/non": 84,
+    "E1/incertain": 2,
+    "E2/oui": 16,
+    "E1/oui": 42
+   },
+   "en": {
+    "E2/oui": 27,
+    "E2/non": 77,
+    "ok/oui": 37,
+    "E1/oui": 2,
+    "K/oui": 7,
+    "E1/non": 2,
+    "ok/non": 1,
+    "E2/incertain": 6
+   }
+  },
+  "codes": {
+   "en|fausse|S1": {
+    "une_preuve_sans_defaut_de_sens": 9,
+    "defauts_E2_ou_K_seulement": 14
+   },
+   "en|fausse|S2": {
+    "defauts_E2_ou_K_seulement": 47,
+    "mixte": 1,
+    "une_preuve_sans_defaut_de_sens": 7,
+    "toutes_preuves_avec_E1": 1
+   },
+   "en|juste|S1": {
+    "une_preuve_sans_defaut_de_sens": 9,
+    "defauts_E2_ou_K_seulement": 7,
+    "toutes_preuves_avec_E1": 1
+   },
+   "en|juste|S2": {
+    "une_preuve_sans_defaut_de_sens": 4
+   },
+   "fr|fausse|S1": {
+    "mixte": 5,
+    "defauts_E2_ou_K_seulement": 5,
+    "toutes_preuves_avec_E1": 12,
+    "une_preuve_sans_defaut_de_sens": 1
+   },
+   "fr|fausse|S2": {
+    "une_preuve_sans_defaut_de_sens": 6,
+    "mixte": 3,
+    "toutes_preuves_avec_E1": 42,
+    "defauts_E2_ou_K_seulement": 7
+   },
+   "fr|juste|S1": {
+    "mixte": 2,
+    "une_preuve_sans_defaut_de_sens": 4,
+    "defauts_E2_ou_K_seulement": 4,
+    "toutes_preuves_avec_E1": 7
+   },
+   "fr|juste|S2": {
+    "une_preuve_sans_defaut_de_sens": 1,
+    "defauts_E2_ou_K_seulement": 1
+   }
+  }
+ },
+ "indulgente": {
+  "appuis": {
+   "fr": {
+    "ok": 21,
+    "E2": 55,
+    "E1": 106,
+    "K": 1
+   },
+   "en": {
+    "E2": 110,
+    "ok": 43,
+    "K": 4,
+    "E1": 2
+   }
+  },
+  "appuis_x_e3": {
+   "fr": {
+    "ok/oui": 20,
+    "E2/non": 33,
+    "E1/non": 70,
+    "E1/incertain": 1,
+    "E1/oui": 35,
+    "E2/oui": 21,
+    "ok/non": 1,
+    "K/oui": 1,
+    "E2/incertain": 1
+   },
+   "en": {
+    "E2/oui": 27,
+    "E2/non": 77,
+    "ok/oui": 42,
+    "K/oui": 4,
+    "E1/non": 2,
+    "ok/non": 1,
+    "E2/incertain": 6
+   }
+  },
+  "codes": {
+   "en|fausse|S1": {
+    "une_preuve_sans_defaut_de_sens": 9,
+    "defauts_E2_ou_K_seulement": 14
+   },
+   "en|fausse|S2": {
+    "defauts_E2_ou_K_seulement": 45,
+    "une_preuve_sans_defaut_de_sens": 10,
+    "toutes_preuves_avec_E1": 1
+   },
+   "en|juste|S1": {
+    "une_preuve_sans_defaut_de_sens": 9,
+    "defauts_E2_ou_K_seulement": 8
+   },
+   "en|juste|S2": {
+    "une_preuve_sans_defaut_de_sens": 4
+   },
+   "fr|fausse|S1": {
+    "mixte": 4,
+    "defauts_E2_ou_K_seulement": 9,
+    "toutes_preuves_avec_E1": 8,
+    "une_preuve_sans_defaut_de_sens": 2
+   },
+   "fr|fausse|S2": {
+    "une_preuve_sans_defaut_de_sens": 8,
+    "mixte": 5,
+    "toutes_preuves_avec_E1": 35,
+    "defauts_E2_ou_K_seulement": 10
+   },
+   "fr|juste|S1": {
+    "mixte": 2,
+    "une_preuve_sans_defaut_de_sens": 5,
+    "defauts_E2_ou_K_seulement": 4,
+    "toutes_preuves_avec_E1": 6
+   },
+   "fr|juste|S2": {
+    "une_preuve_sans_defaut_de_sens": 1,
+    "defauts_E2_ou_K_seulement": 1
+   }
+  }
+ }
+}

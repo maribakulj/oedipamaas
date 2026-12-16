@@ -1,0 +1,191 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "f2408b7c",
+    "notation": "71H26662",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "David rejette les objections : tous les hommes reçoivent la même part du butin",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un nom de scène (« David rejette les objections ») suivi de « : » et d'une description (4.3)"
+        },
+        {
+          "source": "parent",
+          "citation": "« David partage le butin des Amalécites » : la scène générale",
+          "notation": "71H2666"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "libelle",
+          "citation": "la suite explique la décision de David : lecture « contexte_restrictif » non exclue par une source"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71H2666",
+      "mots": "David partage le butin des Amalécites",
+      "description": "le partage du butin des Amalécites"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "David rejette les objections ; tous les hommes reçoivent la même part du butin",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "nom": "DAVID",
+            "mots": "David"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:rejeter",
+            "mots": "rejette"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "mots": "David rejette"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:objection",
+            "mots": "objections"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "mots": "rejette les objections"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "marque": "difference",
+            "predicat": "lex:recevoir",
+            "mots": "reçoivent"
+          },
+          {
+            "id": "e7",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "entite",
+            "type": "lex:homme",
+            "mots": "les hommes"
+          },
+          {
+            "id": "e8",
+            "nature": "quantification",
+            "marque": "difference",
+            "quant": "tous",
+            "porte_sur": "e7",
+            "mots": "tous"
+          },
+          {
+            "id": "e9",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e6",
+            "role": "destinataire",
+            "participant": "e7",
+            "mots": "les hommes reçoivent"
+          },
+          {
+            "id": "e10",
+            "nature": "referent",
+            "marque": "difference",
+            "sorte": "individu",
+            "type": "lex:part",
+            "mots": "part"
+          },
+          {
+            "id": "e11",
+            "nature": "propriete",
+            "marque": "difference",
+            "porte_sur": "e10",
+            "propriete": "lex:même",
+            "mots": "la même"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "marque": "difference",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e10",
+            "mots": "reçoivent la même part"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "sorte": "individu",
+            "type": "lex:butin",
+            "mots": "butin"
+          },
+          {
+            "id": "e14",
+            "nature": "relation",
+            "marque": "difference",
+            "de": "e10",
+            "relation": "lex:de",
+            "vers": "e13",
+            "mots": "du"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L8",
+            "description": "« tous » : une quantification universelle"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Fiche adjugée (arbitre A5) d'après la fiche X : les hommes destinataires de « recevoir » ; la part patiente (R-7) ; « même » en propriété (5.2)."
+}

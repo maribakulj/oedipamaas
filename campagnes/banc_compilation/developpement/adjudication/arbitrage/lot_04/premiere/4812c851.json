@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "4812c851",
+    "notation": "31A140",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "genre"
+      ],
+      "etendue": "représentation allégorique de figure humaine de proportions idéales",
+      "precisions": {
+        "genre": [
+          "genre_et_sujet"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« représentation », mot de genre (4.1), suivi de son sujet « de figure humaine de proportions idéales »"
+        },
+        {
+          "source": "parent",
+          "citation": "« figure humaine de proportions idéales, p.ex. nu académique » : le sujet, repris du parent",
+          "notation": "31A14"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« allégorie »"
+        },
+        {
+          "source": "enfants",
+          "citation": "« représentation allégorique de figure humaine de proportions idéales - AA - figure féminine de proportions idéales; 'Bellezza feminile' (Ripa) »",
+          "notation": "31AA140"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une représentation allégorique dont le sujet est une figure humaine de proportions idéales",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "genre",
+            "genre": "lex:représentation",
+            "marque": "difference",
+            "mots": "représentation"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:allégorique",
+            "marque": "difference",
+            "mots": "allégorique"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:figure",
+            "marque": "non_distinctif",
+            "mots": "figure"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:humain",
+            "marque": "non_distinctif",
+            "mots": "humaine"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:proportion",
+            "marque": "non_distinctif",
+            "mots": "proportions"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:idéal",
+            "marque": "non_distinctif",
+            "mots": "idéales"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e3",
+            "relation": "lex:de",
+            "vers": "e5",
+            "marque": "non_distinctif",
+            "mots": "de proportions"
+          },
+          {
+            "id": "e8",
+            "nature": "sujet_oeuvre",
+            "sujets": [
+              "e3"
+            ],
+            "marque": "difference",
+            "mots": "de figure"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L3",
+            "description": "le lien entre l'œuvre (représentation) et son sujet"
+          },
+          {
+            "elements": [
+              "e2"
+            ],
+            "limite": "autre",
+            "description": "« allégorique » qualifie le genre ; genre(T) n'a pas de variable qui porterait une propriété"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« représentation » fait un D7 (4.1) : aucune source de la feuille ne lui donne un autre sens. Le sujet reprend le parent (non distinctif) ; le genre allégorique distingue. « allégorique » est une propriété du genre, que le langage ne porte pas. On pourrait y voir une personnification (L9, cf. l'enfant 'Bellezza feminile') ; le libellé ne dit pas ce qui serait symbolisé, je ne l'écris pas. « proportions » : sorte concept, non figuré. Lemmes des adjectifs au masculin (R-1 ne les vise pas)."
+}

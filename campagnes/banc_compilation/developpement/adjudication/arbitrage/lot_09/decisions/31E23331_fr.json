@@ -1,0 +1,90 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31E23331",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/69719534.json",
+  "empreinte": "9c8942d9c404dcf92243eda5c6e885e254db705f2ca58a56e6925faaa7761261"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/69719534/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/69719534/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "nourriture : référent de sorte entite",
+   "valeur_Y": "nourriture : référent de sorte individu",
+   "valeur_premiere": "individu",
+   "decision": "point de sorte : individu",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« absorption de nourriture empoisonnée » : un nom au singulier, sans pluriel ni nom collectif"
+    }
+   ],
+   "motif": "Point de sorte (O-8). 5.13 : individu pour une chose nommée au singulier ; entite pour un pluriel ou un nom collectif (« armée »). « nourriture » est un nom de matière au singulier, non un nom collectif de figures.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "nourriture : rôle theme de l'absorption",
+   "valeur_Y": "nourriture : rôle patient de l'absorption",
+   "valeur_premiere": "patient",
+   "decision": "rôle patient",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« absorption de nourriture » : nom d'action d'un verbe transitif, de complément son objet"
+    }
+   ],
+   "motif": "5.6 : le complément en « de » d'un nom d'action prend le rôle que lui donnerait le verbe ; « absorber la nourriture » en fait l'objet d'un verbe transitif : patient. Le theme est réservé au contenu d'une parole. Point de rôle (O-15).",
+   "regles": []
+  },
+  {
+   "point": "marquage:e6",
+   "valeur_X": "« empoisonnée » : non_distinctif (le parent dit « par poison »)",
+   "valeur_Y": "« empoisonnée » : difference",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« mort violente causée par poison » : ne dit pas la nourriture",
+     "notation": "31E2333"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« mort violente causée par une morsure ou piqûre d'un animal vénéneux » : pas de nourriture ni de chose empoisonnée",
+     "notation": "31E23333"
+    }
+   ],
+   "motif": "§ 6 : une propriété se juge avec son terme. Le parent ne parle d'aucune nourriture et n'implique donc pas qu'elle soit empoisonnée ; toutes les sœurs ne le contiennent pas. L'élément est une différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/69719534.json",
+ "regles_creees": []
+}

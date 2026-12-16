@@ -1,0 +1,116 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "587b567f",
+    "notation": "94B155",
+    "langue": "en"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Adrastus escapes on Arion",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un verbe et deux figures : Adraste, et Arion, un cheval, sa monture"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Arion (winged horse) »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "94B15",
+      "mots": "the siege of Thebes",
+      "description": "le siège de Thèbes, cadre de l'épisode"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Adraste s'échappe sur Arion, le cheval ailé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Adrastus",
+            "sorte": "individu",
+            "nom": "ADRASTUS"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "escapes",
+            "predicat": "lex:escape"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "Adrastus escapes",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Arion",
+            "sorte": "individu",
+            "nom": "ARION"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "winged horse",
+            "porte_sur": "e4",
+            "type": "lex:winged_horse"
+          },
+          {
+            "id": "e6",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "on",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e4"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "on",
+            "entre": [
+              "e1",
+              "e4"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['ADRASTUS']), evenement(v(e2), escape), role(v(e2), agent, v(e1)), nom(v(e4), ['ARION']), type(v(e4), winged_horse), relation(v(e1), on, v(e4)), distincts(v(e1), v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D2 : deux figures (Arion est un cheval). La monture est un complément de lieu en « on » : une relation d'Adraste vers Arion (R-3), non un rôle. « the winged horse » est une apposition : un type sur Arion, en un seul type, car les mots-clés le donnent entier (« Arion (winged horse) », 5.2). Le siège de Thèbes du parent reste hors de Φ."
+}

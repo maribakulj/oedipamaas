@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "12b8e4bf",
+  "notation": "11H(CHRISTOPHER)2",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "early life of St. Christopher",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 11H(CHRISTOPHER)2"
+    },
+    {
+     "source": "parent",
+     "notation": "11H(CHRISTOPHER)",
+     "citation": "« the giant and martyr Christophorus » : le saint de la notation"
+    },
+    {
+     "source": "soeurs",
+     "notation": "11H(CHRISTOPHER)6",
+     "citation": "« … of St. Christopher » : même forme"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(CHRISTOPHER)",
+   "mots": "the giant and martyr Christophorus; possible attributes: palm-tree (with bunches of dates, or withered), infant Christ",
+   "description": "le parent donne les épithètes et les attributs facultatifs, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la jeunesse de saint Christophe, traitée comme rubrique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Christopher",
+      "sorte": "individu",
+      "nom": "CHRISTOPHER"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St.",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "early life",
+      "sorte": "concept",
+      "type": "lex:early_life"
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "early life of",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "un lien « au sujet de » entre l'image et ce dont elle traite"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« early life » : « life » est un mot de rubrique (4.9, « vie »), d'où un `theme` (L1) et pas de D4 sur « of St. Christopher » ; le guide n'a pas de règle pour « of » + nom propre après un mot de rubrique. « early life » en un type : l'autre langue dit « jeunesse » d'un mot."
+}

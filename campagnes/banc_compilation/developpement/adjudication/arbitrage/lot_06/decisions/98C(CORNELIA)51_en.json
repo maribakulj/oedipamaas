@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98C(CORNELIA)51",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/a295911a.json",
+    "empreinte": "4dfb1136576148fbccbfd38198c17f3bb35bd433abf9ee8a38e164656bb72bbe"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/a295911a/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/a295911a/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c6.fonctions",
+      "valeur_X": "numeral, précision cardinalite_figuree (X c4)",
+      "valeur_Y": "numeral, précision epithete_d_un_ensemble (Y c6)",
+      "valeur_premiere": "numeral, précision cardinalite_figuree",
+      "decision": "précision cardinalite_figuree",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Cornelia produces her two young sons, Tiberius and Gaius S. Gracchus, to a Roman matron »"
+        }
+      ],
+      "motif": "Les deux fiches écrivent le même Φ (deux fils nommés, distincts, sans élément nombre) : la précision n'y change rien, et le désaccord est de forme (O-2). Les deux fils, nommés et coordonnés, sont tous deux exigés : ce n'est pas un ensemble connu dont tous ne seraient pas figurés (4.6).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "les fils : rôle theme",
+      "valeur_Y": "les fils : rôle patient",
+      "valeur_premiere": "les fils : rôle patient",
+      "decision": "rôle patient",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« produces her two young sons » : objet direct d'un verbe transitif"
+        }
+      ],
+      "motif": "Point de rôle (compté à part, O-15). L'objet direct d'un verbe transitif est patient (R-7) ; ce n'est pas le contenu d'une parole (R-27).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première restituait le nom de famille de Tiberius (D13, clé TIBERIUS S. GRACCHUS) ; X et Y s'accordent sur la clé TIBERIUS sans ellipse, et l'accord n'est pas rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/a295911a.json",
+  "regles_creees": []
+}

@@ -1,0 +1,127 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "7cd0775a",
+  "notation": "98B(ANACREON)4",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire d') Anacréon - relations agressives d'un personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(ANACREON)4 : un nom entre parenthèses suivi du suffixe 4"
+    },
+    {
+     "source": "parent",
+     "citation": "98B(ANACREON)",
+     "notation": "« (histoire d') Anacréon » : le libellé nomme la personne ; « un personnage de l'antiquité classique » tient la place du nom dans le gabarit des sœurs"
+    },
+    {
+     "source": "soeurs",
+     "citation": "98B(ANACREON)6",
+     "notation": "« … souffrance, mésaventures d'un personnage de l'antiquité classique » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les relations agressives d'Anacréon, personnage de l'antiquité classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANACREON",
+      "marque": "non_distinctif",
+      "mots": "Anacréon"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "non_distinctif",
+      "mots": "personnage"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "non_distinctif",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classique",
+      "marque": "non_distinctif",
+      "mots": "classique"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:relation",
+      "marque": "difference",
+      "mots": "relations"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": "lex:agressif",
+      "marque": "difference",
+      "mots": "agressives"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "relations agressives d"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['ANACREON']), type(v(x), personnage), type(v(y), 'antiquité'), propriete(v(y), classique), relation(v(x), de, v(y)), evenement(v(z), relation), propriete(v(z), agressif), role(v(z), agent, v(x))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 seul. « relations agressives » : lu comme un événement (5.6), X en agent ; le guide ne dit pas le rôle d'un nom de relation : doute. Générique « personnage de l'antiquité classique » = X (4.9), marqué non_distinctif bien que la sœur ...5 (« activités non agressives d'Anacréon ») ne le redise pas."
+}

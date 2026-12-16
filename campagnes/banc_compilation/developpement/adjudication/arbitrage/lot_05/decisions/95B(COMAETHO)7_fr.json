@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "95B(COMAETHO)7",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/2f8c4d84.json",
+    "empreinte": "995724326aa012c347ad288ce00601048cb7c32df0b3c3fdb528c0d3ad068e10"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/2f8c4d84/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/2f8c4d84/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "valeur_Y": "aspects spécifiques, aspects allégoriques",
+      "valeur_premiere": "aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+      "decision": "aspects spécifiques, aspects allégoriques",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« en tant que protecteur de » : un groupe prépositionnel, non un nom"
+        }
+      ],
+      "motif": "Le 2.1 ne fait un D1 de la virgule qu'entre des termes de même nature (deux noms) : « en tant que protecteur de » n'est pas un terme de l'énumération. Erreur sur l'étendue (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect : union de trois termes (dont lex:protecteur_de)",
+      "valeur_Y": "aspect : union des deux aspects et le type lex:protecteur de Comaetho",
+      "valeur_premiere": "disjonction : le theme des aspects, ou le type protecteur sur Comaetho",
+      "decision": "écriture de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« - aspects spécifiques, aspects allégoriques, en tant que protecteur de » : le gabarit de rubrique (4.9 : « specific aspects, allegorical aspects, as patron of »)"
+        }
+      ],
+      "motif": "Le 4.9 range ce gabarit parmi les mots de rubrique : un theme de sujet Comaetho ; le D5 tronqué donne le type lex:protecteur (3.9), cité dans l'aspect. X fait de « protecteur de » un terme d'union, ce que l'étendue exclut ; ma disjonction en dépendait aussi.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première faisait un D1 de trois termes et une disjonction ; le 2.1 (même nature) exclut le troisième terme : je retiens Y."
+  },
+  "fiche_adjugee": "adjugees/2f8c4d84.json",
+  "regles_creees": []
+}

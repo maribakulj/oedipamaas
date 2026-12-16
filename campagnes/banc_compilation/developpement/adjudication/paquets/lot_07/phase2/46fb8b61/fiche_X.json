@@ -1,0 +1,111 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "46fb8b61",
+  "notation": "83(OVID, Metamorphoses XIII:1-122)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Le débat sur les armes : l'Ajax parle",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène suivi de « : » et d'une description (4.3)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Le débat sur les armes : Ulysse parle » : même gabarit",
+     "notation": "83(OVID, Metamorphoses XIII:123-381)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "83(OVID, Metamorphoses XIII)",
+   "mots": "Ajax, Ulysses, Polyxena, Hecuba, Memnon, Galatea, Glaucus",
+   "description": "le livre XIII des Métamorphoses d'Ovide"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le débat sur les armes, où Ajax parle",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:débat",
+      "mots": "débat"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:arme",
+      "mots": "armes"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:sur",
+      "vers": "e2",
+      "mots": "sur"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:parler",
+      "mots": "parle"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "AJAX",
+      "mots": "l'Ajax"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e5",
+      "mots": "l'Ajax parle"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(d),'débat'), type(v(a),arme), relation(v(d),sur,v(a)), evenement(v(p),parler), nom(v(j),['AJAX']), role(v(p),agent,v(j))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Nom de scène + description (4.3) : deux événements (débat, parler); le guide ne dit pas comment lier le discours au débat, le lien n'est pas écrit. Clé de la notation refusée par cle_nom (virgule, minuscules, deux-points) : non utilisée. Pas de D6 : la référence est dans la notation. Ajax est dans le parent : non distinctif."
+}

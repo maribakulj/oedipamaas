@@ -1,0 +1,117 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "7fe66b24",
+    "notation": "94I32",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Telemachus in strife with the suitors",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« strife with » : un nom d'action, « with » régi par lui, deux figures : Telemachus et les suitors"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Télémaque en conflit avec les prétendants » : deux participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "94I3",
+      "mots": "Penelope, Telemachus, and the suitors (Homer, Odyssey I-IV)",
+      "description": "le parent : l'épisode d'Homère ; le renvoi n'est pas dans le libellé"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Télémaque en conflit avec les prétendants",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "TELEMACHUS",
+            "marque": "non_distinctif",
+            "mots": "Telemachus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:suitor",
+            "marque": "non_distinctif",
+            "mots": "suitors"
+          },
+          {
+            "id": "e3",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "non_distinctif",
+            "mots": "with"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:strife",
+            "marque": "difference",
+            "mots": "strife"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "Telemachus in strife"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "co_agent",
+            "participant": "e2",
+            "marque": "difference",
+            "mots": "with the suitors"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "et([nom(v(x), ['TELEMACHUS']), type(v(y), suitor), distincts(v(x), v(y)), evenement(v(e), strife), role(v(e), agent, v(x)), role(v(e), agent, v(y))])",
+        "ajout": "les suitors agents de l'événement, et non seulement co_agent",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L5"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication : D2 « Telemachus in strife with the suitors » (« with » régi par le nom d'action : co_agent, lecture plus forte, L5), accord des deux fiches. Télémaque, les prétendants et leur distinction sont impliqués par le parent 94I3 : non distinctifs ; le conflit distingue. Doute (lecture première) : trois enfants sans conflit (94I321, 94I323, 94I324) relèvent de la notation ; la scène pourrait être trop étroite (8.2). Non rouvert."
+}

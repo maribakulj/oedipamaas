@@ -1,0 +1,51 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 10,
+    "non_conforme": 2,
+    "indetermine": 2,
+    "sans_objet": 86
+  },
+  "comptes_constructions_evaluees": {
+    "sans_objet": 1,
+    "conforme": 11,
+    "non_conforme": 2,
+    "indetermine": 2
+  },
+  "non_conformes": [
+    {
+      "id": "f7c30164",
+      "notation": "92N1",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    },
+    {
+      "id": "90315b94",
+      "notation": "92E51",
+      "langue": "fr",
+      "constructions": [
+        "c1@l1"
+      ]
+    }
+  ],
+  "indetermines": [
+    {
+      "id": "92514278",
+      "notation": "11Q611",
+      "langue": "en",
+      "raison": "c2 (variante_alternative, lecture l1) : union de 3 termes sur e1 dont les mots « 'ex voto', votive image or object » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    },
+    {
+      "id": "7d2828ca",
+      "notation": "12A6363",
+      "langue": "en",
+      "raison": "c1 (enumeration, lecture l1) : union de 2 termes sur e1 dont les mots « card and dice games » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    }
+  ]
+}

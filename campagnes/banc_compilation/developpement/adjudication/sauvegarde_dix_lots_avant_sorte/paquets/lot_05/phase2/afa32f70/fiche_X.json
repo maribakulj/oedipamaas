@@ -1,0 +1,84 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "afa32f70",
+  "notation": "45C17",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "projectiles, explosifs",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« explosif » et « projectile » : deux mots-clés, aucun terme unique (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« projectiles, explosives, etc. » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des projectiles ou des explosifs, et d'autres de même sorte",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:projectile",
+        "lex:explosif"
+       ]
+      },
+      "mots": "projectiles, explosifs"
+     },
+     {
+      "id": "e2",
+      "nature": "autre",
+      "marque": "difference",
+      "description": "liste ouverte : « etc. » ajoute d'autres espèces, non nommées, de même sorte",
+      "porte_sur": [
+       "e1"
+      ],
+      "mots": "etc."
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "ou([type(v(e1), projectile), type(v(e1), explosif)])",
+    "ajout": "exige que la figure soit un projectile ou un explosif ; exclut les autres espèces que « etc. » laisse ouvertes",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "autre",
+      "description": "liste ouverte « etc. » : des espèces non nommées, sans expression dans le langage"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« etc. » n'est pas dans la liste fermée des déclencheurs : pas de construction ; je l'écris dans Φ par un élément autre. La requête (union des deux termes) est plus forte que Φ. Lacune du guide : le sort de « etc. » (D13 ou non)."
+}

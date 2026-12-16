@@ -1,0 +1,3368 @@
+{
+ "meta": {
+  "n_unites": 100,
+  "graine_bootstrap": 1412,
+  "tirages_bootstrap": 2000,
+  "entrees_sha256": {
+   "cle_lots.tsv": "9a9e2bce5650c45a297707ff7f8ed1edcf8e1a65733d54986a5888063e3a0234",
+   "annotations_initiales/E/fiches.json": "301b9097f6f3c3e3529462026768c3eb2c26917fcd533f270e9270fb148f3b40",
+   "annotations_initiales/F/fiches.json": "8ed36435ec7c25cac7acd8dcb7358df54c2a9131b30ab59b6870360f661ff327"
+  },
+  "exclues": [],
+  "exclues_presentes": [],
+  "schema": "fiche-banc-definitions/2.1",
+  "protocole": "PROTOCOLE_BANC.md § 5 ; CHANGEMENTS_V2.md § 8 (E5, E7, E8) ; CHANGEMENTS_V2_1.md § 3 ; ERRATA_GUIDE_V2_1.md E-3",
+  "scripts_importes_sha256": {
+   "accord_pilote_v2.py": "6e21c5817d4f6a69bcf9b2c8e01f0050f1944ef38711899f7c63583cff89c608",
+   "accord_pilote.py": "2c9dd6a30496c624573191f3120428d152f4109d1d81fde5bc1b16a0c06871c3"
+  }
+ },
+ "annotateurs": [
+  "E",
+  "F"
+ ],
+ "n_unites": 100,
+ "fonction": {
+  "avec_D8": {
+   "ensembles_egaux": {
+    "n_elements": 156,
+    "n_unites": 100,
+    "accord_brut": 0.9038461538461539,
+    "kappa": 0.8950719698668222,
+    "ic95_bootstrap_unites": {
+     "bas": 0.8377364991614568,
+     "haut": 0.9470747712006395,
+     "tirages": 2000,
+     "tirages_ecartes_kappa_indefini": 0
+    }
+   },
+   "recouvrement_non_vide": {
+    "n_elements": 156,
+    "n_unites": 100,
+    "accord_brut": 0.9166666666666666,
+    "kappa": 0.9089766606822262,
+    "ic95_bootstrap_unites": {
+     "bas": 0.8534152276920438,
+     "haut": 0.9595116462562849,
+     "tirages": 2000,
+     "tirages_ecartes_kappa_indefini": 0
+    }
+   }
+  },
+  "sans_D8": {
+   "ensembles_egaux": {
+    "n_elements": 135,
+    "n_unites": 100,
+    "accord_brut": 0.8888888888888888,
+    "kappa": 0.8782394323853046,
+    "ic95_bootstrap_unites": {
+     "bas": 0.8112566381826454,
+     "haut": 0.9384516818834047,
+     "tirages": 2000,
+     "tirages_ecartes_kappa_indefini": 0
+    }
+   },
+   "recouvrement_non_vide": {
+    "n_elements": 135,
+    "n_unites": 100,
+    "accord_brut": 0.9037037037037037,
+    "kappa": 0.8943407585791692,
+    "ic95_bootstrap_unites": {
+     "bas": 0.8303924845576631,
+     "haut": 0.9524517492461443,
+     "tirages": 2000,
+     "tirages_ecartes_kappa_indefini": 0
+    }
+   }
+  },
+  "alignement": {
+   "methode": "paire (déclencheur, étendue) (E8) : construction admissible si même ensemble de déclencheurs et au moins un mot d'étendue commun ; appariement un-à-un maximisant les mots communs puis la somme des Jaccard ; égalités : plus de paires, indices croissants",
+   "appariees": 147,
+   "non_appariees_1": 5,
+   "non_appariees_2": 4,
+   "constructions_1": 152,
+   "constructions_2": 151,
+   "appariees_dont_etendues_identiques": 136
+  },
+  "matrice_confusion_avec_D8": {
+   "etiquettes": [
+    "absente",
+    "autre",
+    "coordination_entites",
+    "coordination_entites+enumeration",
+    "deux_points_aspects",
+    "ellipse",
+    "enumeration",
+    "enumeration+epithetes_coordonnees",
+    "epithetes_coordonnees",
+    "exclusion",
+    "genre",
+    "numeral",
+    "possession_parente",
+    "reference_texte",
+    "relation_personnage_objet",
+    "relation_personnages",
+    "residuel",
+    "role_apparence",
+    "subdivision",
+    "variante_alternative"
+   ],
+   "lignes_A_colonnes_B": {
+    "absente": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 1,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 3,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "autre": {
+     "absente": 1,
+     "autre": 5,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "coordination_entites": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 13,
+     "coordination_entites+enumeration": 1,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "coordination_entites+enumeration": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "deux_points_aspects": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 18,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "ellipse": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 2,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "enumeration": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 17,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 1
+    },
+    "enumeration+epithetes_coordonnees": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 1,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "epithetes_coordonnees": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 6,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "exclusion": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 3,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "genre": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 5,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "numeral": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 4,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "possession_parente": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 9,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "reference_texte": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 6,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "relation_personnage_objet": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 2,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "relation_personnages": {
+     "absente": 3,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 14,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "residuel": {
+     "absente": 1,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 1,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "role_apparence": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 5,
+     "subdivision": 0,
+     "variante_alternative": 0
+    },
+    "subdivision": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 21,
+     "variante_alternative": 0
+    },
+    "variante_alternative": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 3,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "subdivision": 0,
+     "variante_alternative": 10
+    }
+   }
+  },
+  "matrice_confusion_sans_D8": {
+   "etiquettes": [
+    "absente",
+    "autre",
+    "coordination_entites",
+    "coordination_entites+enumeration",
+    "deux_points_aspects",
+    "ellipse",
+    "enumeration",
+    "enumeration+epithetes_coordonnees",
+    "epithetes_coordonnees",
+    "exclusion",
+    "genre",
+    "numeral",
+    "possession_parente",
+    "reference_texte",
+    "relation_personnage_objet",
+    "relation_personnages",
+    "residuel",
+    "role_apparence",
+    "variante_alternative"
+   ],
+   "lignes_A_colonnes_B": {
+    "absente": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 1,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 3,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "autre": {
+     "absente": 1,
+     "autre": 5,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "coordination_entites": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 13,
+     "coordination_entites+enumeration": 1,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "coordination_entites+enumeration": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "deux_points_aspects": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 18,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "ellipse": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 2,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "enumeration": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 17,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 1
+    },
+    "enumeration+epithetes_coordonnees": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 1,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "epithetes_coordonnees": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 6,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "exclusion": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 3,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "genre": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 5,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "numeral": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 4,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "possession_parente": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 9,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "reference_texte": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 6,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "relation_personnage_objet": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 2,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "relation_personnages": {
+     "absente": 3,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 14,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "residuel": {
+     "absente": 1,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 1,
+     "role_apparence": 0,
+     "variante_alternative": 0
+    },
+    "role_apparence": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 0,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 5,
+     "variante_alternative": 0
+    },
+    "variante_alternative": {
+     "absente": 0,
+     "autre": 0,
+     "coordination_entites": 0,
+     "coordination_entites+enumeration": 0,
+     "deux_points_aspects": 0,
+     "ellipse": 0,
+     "enumeration": 3,
+     "enumeration+epithetes_coordonnees": 0,
+     "epithetes_coordonnees": 0,
+     "exclusion": 0,
+     "genre": 0,
+     "numeral": 0,
+     "possession_parente": 0,
+     "reference_texte": 0,
+     "relation_personnage_objet": 0,
+     "relation_personnages": 0,
+     "residuel": 0,
+     "role_apparence": 0,
+     "variante_alternative": 10
+    }
+   }
+  },
+  "par_declencheur": {
+   "D1": {
+    "appariees": 57,
+    "non_appariees_1": 1,
+    "non_appariees_2": 0,
+    "fonction_accord": 51,
+    "total": 58
+   },
+   "D2": {
+    "appariees": 14,
+    "non_appariees_1": 3,
+    "non_appariees_2": 3,
+    "fonction_accord": 14,
+    "total": 20
+   },
+   "D3": {
+    "appariees": 2,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 2,
+    "total": 2
+   },
+   "D4": {
+    "appariees": 9,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 9,
+    "total": 9
+   },
+   "D5": {
+    "appariees": 5,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 5,
+    "total": 5
+   },
+   "D6": {
+    "appariees": 6,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 6,
+    "total": 6
+   },
+   "D7": {
+    "appariees": 5,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 5,
+    "total": 5
+   },
+   "D8": {
+    "appariees": 21,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 21,
+    "total": 21
+   },
+   "D9": {
+    "appariees": 18,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 18,
+    "total": 18
+   },
+   "D10": {
+    "appariees": 3,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 3,
+    "total": 3
+   },
+   "D11": {
+    "appariees": 1,
+    "non_appariees_1": 1,
+    "non_appariees_2": 0,
+    "fonction_accord": 1,
+    "total": 2
+   },
+   "D12": {
+    "appariees": 4,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_accord": 4,
+    "total": 4
+   },
+   "D13": {
+    "appariees": 2,
+    "non_appariees_1": 0,
+    "non_appariees_2": 1,
+    "fonction_accord": 2,
+    "total": 3
+   }
+  },
+  "sensibilite_alignement": {
+   "principal_declencheur_etendue": {
+    "appariees": 147,
+    "non_appariees_1": 5,
+    "non_appariees_2": 4,
+    "kappa_avec_D8": 0.8950719698668222,
+    "kappa_sans_D8": 0.8782394323853046,
+    "accord_brut_avec_D8": 0.9038461538461539,
+    "accord_brut_sans_D8": 0.8888888888888888
+   },
+   "sans_mots_vides": {
+    "appariees": 147,
+    "non_appariees_1": 5,
+    "non_appariees_2": 4,
+    "kappa_avec_D8": 0.8950719698668222,
+    "kappa_sans_D8": 0.8782394323853046,
+    "accord_brut_avec_D8": 0.9038461538461539,
+    "accord_brut_sans_D8": 0.8888888888888888
+   },
+   "seuil_jaccard_0.5": {
+    "appariees": 145,
+    "non_appariees_1": 7,
+    "non_appariees_2": 6,
+    "kappa_avec_D8": 0.8689483563976077,
+    "kappa_sans_D8": 0.8482481198624147,
+    "accord_brut_avec_D8": 0.879746835443038,
+    "accord_brut_sans_D8": 0.8613138686131386
+   },
+   "etendue_seule_(alignement_v1)": {
+    "appariees": 148,
+    "non_appariees_1": 4,
+    "non_appariees_2": 3,
+    "kappa_avec_D8": 0.8943085735066824,
+    "kappa_sans_D8": 0.8772144166157605,
+    "accord_brut_avec_D8": 0.9032258064516129,
+    "accord_brut_sans_D8": 0.8880597014925373
+   }
+  },
+  "precisions_paires_de_meme_fonction": {
+   "note": "paires appariées de même ensemble de fonctions dont au moins un côté porte une précision ; étiquette = précisions par fonction (D9 : ordre du libellé) et précisions en alternative",
+   "n_elements": 88,
+   "n_unites": 100,
+   "accord_brut": 0.9772727272727273,
+   "kappa": 0.9745517640254483
+  },
+  "seuil_protocole": {
+   "avec_D8": {
+    "seuil": 0.7,
+    "kappa": 0.8950719698668222,
+    "ic95": [
+     0.8377364991614568,
+     0.9470747712006395
+    ],
+    "atteint_estimation_ponctuelle": true,
+    "borne_basse_ic_au_dessus_du_seuil": true
+   },
+   "sans_D8": {
+    "seuil": 0.7,
+    "kappa": 0.8782394323853046,
+    "ic95": [
+     0.8112566381826454,
+     0.9384516818834047
+    ],
+    "atteint_estimation_ponctuelle": true,
+    "borne_basse_ic_au_dessus_du_seuil": true
+   }
+  },
+  "constructions_a_plusieurs_fonctions": [
+   {
+    "unite": "12F2123(SUOVETAURILIA)|en",
+    "annotateur": "F",
+    "construction": "c1",
+    "fonctions": [
+     "enumeration",
+     "coordination_entites"
+    ]
+   },
+   {
+    "unite": "31A2363|fr",
+    "annotateur": "E",
+    "construction": "c1",
+    "fonctions": [
+     "enumeration",
+     "epithetes_coordonnees"
+    ]
+   }
+  ]
+ },
+ "representabilite": {
+  "premiere_lecture": {
+   "n_elements": 100,
+   "n_unites": 100,
+   "accord_brut": 0.96,
+   "kappa": 0.8849252013808975,
+   "ic95_bootstrap_unites": {
+    "bas": 0.7603560424512156,
+    "haut": 0.9749257160565321,
+    "tirages": 2000,
+    "tirages_ecartes_kappa_indefini": 0
+   }
+  },
+  "multiensemble_des_classes": {
+   "n_elements": 100,
+   "n_unites": 100,
+   "accord_brut": 0.93,
+   "kappa": 0.8268612416522385,
+   "ic95_bootstrap_unites": {
+    "bas": 0.6893173466815119,
+    "haut": 0.9330678328286407,
+    "tirages": 2000,
+    "tirages_ecartes_kappa_indefini": 0
+   }
+  },
+  "matrice_confusion_premiere_lecture": {
+   "etiquettes": [
+    "non_representable",
+    "representable_equivalente",
+    "representable_seulement_plus_forte"
+   ],
+   "lignes_A_colonnes_B": {
+    "non_representable": {
+     "non_representable": 19,
+     "representable_equivalente": 1,
+     "representable_seulement_plus_forte": 0
+    },
+    "representable_equivalente": {
+     "non_representable": 3,
+     "representable_equivalente": 76,
+     "representable_seulement_plus_forte": 0
+    },
+    "representable_seulement_plus_forte": {
+     "non_representable": 0,
+     "representable_equivalente": 0,
+     "representable_seulement_plus_forte": 1
+    }
+   }
+  }
+ },
+ "ambiguite": {
+  "n_elements": 100,
+  "n_unites": 100,
+  "accord_brut": 0.97,
+  "kappa": 0.651162790697674,
+  "ic95_bootstrap_unites": {
+   "bas": -0.013513513513515794,
+   "haut": 1.0,
+   "tirages": 2000,
+   "tirages_ecartes_kappa_indefini": 1
+  },
+  "matrice_confusion": {
+   "etiquettes": [
+    "aucune",
+    "intrinseque"
+   ],
+   "lignes_A_colonnes_B": {
+    "aucune": {
+     "aucune": 94,
+     "intrinseque": 1
+    },
+    "intrinseque": {
+     "aucune": 2,
+     "intrinseque": 3
+    }
+   }
+  },
+  "unites_en_desaccord": [
+   {
+    "unite": "12F2123(SUOVETAURILIA)|en",
+    "id": "31b99c28",
+    "E": "aucune",
+    "F": "intrinseque",
+    "lectures_1": 1,
+    "lectures_2": 2
+   },
+   {
+    "unite": "31A2363|fr",
+    "id": "bd616288",
+    "E": "intrinseque",
+    "F": "aucune",
+    "lectures_1": 2,
+    "lectures_2": 1
+   },
+   {
+    "unite": "73G3261|fr",
+    "id": "7f077dd1",
+    "E": "intrinseque",
+    "F": "aucune",
+    "lectures_1": 4,
+    "lectures_2": 1
+   }
+  ]
+ },
+ "lecture_phi": {
+  "note": "Indicateur seulement (inclusion.pl non branché) : identité des formes normales, pas inclusion mutuelle. Normalisation v2 : voir 'normalisation'. Une unité dont les formes (nr1 / schema_controle) diffèrent entre les deux annotateurs n'est pas comparable : comptée non identique.",
+  "normalisation": "Comme la v1 (renommage canonique des identifiants/variables par empreintes itérées de type Weisfeiler-Lehman, atomes triés, mots/herite/id ignorés, Φ d'une unité = liste triée des formes normales de toutes ses lectures), plus E7 : (1) un élément `type` (porte_sur, type) est converti en type du référent visé, le type d'un référent étant l'ensemble trié de son type propre et de ceux de ces éléments ; (2) `nom` : une clé, ou une liste de clés = la première clé et l'ensemble trié de ses alias (variante 'ensemble' : l'ensemble trié de toutes les clés). Limite : le raffinement n'est pas un test complet d'isomorphisme de graphes ; types en conjonction non développés en atomes séparés.",
+  "sans_marque": {
+   "unites_identiques": 56,
+   "sur": 100,
+   "part": 0.56,
+   "unites_formes_differentes_non_comparables": 0,
+   "part_parmi_comparables": 0.56,
+   "liste_identiques": [
+    "11G24|fr",
+    "11H(ACHATIUS)6|en",
+    "11H(ALEXIS)|fr",
+    "11H(ANDREW)|fr",
+    "11H(BENEDICT)|fr",
+    "11H(GALL)11|en",
+    "11H(JOHN OF CAPESTRANO)|en",
+    "11H(JOHN)7|en",
+    "11H(MATTHEW)|en",
+    "11H(NICHOLAS OF TOLENTINO)|en",
+    "11H(WENCESLAS)|fr",
+    "11HH(JUSTINA & CYPRIAN)81|en",
+    "11HH(PETRONILLA)13|fr",
+    "11K4|en",
+    "11Q7591|en",
+    "12A23|fr",
+    "12L13(BALDER)|fr",
+    "24C14|en",
+    "24C18|fr",
+    "25KK18|fr",
+    "31A14|fr",
+    "31G361|fr",
+    "41C6261|en",
+    "41C721|fr",
+    "42B122|en",
+    "42D1421|en",
+    "44G5111|en",
+    "45L4|fr",
+    "46A631|en",
+    "47D8(DRILL)|en",
+    "47D8(DRILL)|fr",
+    "47I15(COULTER)|fr",
+    "48A98333|fr",
+    "48A9842|en",
+    "48C3532|fr",
+    "61BB11|fr",
+    "71E121|fr",
+    "71H72|en",
+    "71I33221|en",
+    "71I3322|en",
+    "71R31|fr",
+    "71W64(Job 40:15-24)|en",
+    "71Z32|fr",
+    "73C432|fr",
+    "73F2148|en",
+    "91B135|fr",
+    "92L16|en",
+    "92N63|fr",
+    "94I421|fr",
+    "94L5122|en",
+    "95A(PHRIXUS)68|fr",
+    "96A342|en",
+    "98B(ALEXANDER THE GREAT)513|fr",
+    "98B(AQUILIUS, M'.)4|en",
+    "98B(POMPEY)9|fr",
+    "98B(TRAJAN)5|fr"
+   ]
+  },
+  "avec_marque": {
+   "unites_identiques": 53,
+   "sur": 100,
+   "part": 0.53,
+   "unites_formes_differentes_non_comparables": 0,
+   "part_parmi_comparables": 0.53,
+   "liste_identiques": [
+    "11G24|fr",
+    "11H(ACHATIUS)6|en",
+    "11H(ALEXIS)|fr",
+    "11H(ANDREW)|fr",
+    "11H(BENEDICT)|fr",
+    "11H(GALL)11|en",
+    "11H(JOHN OF CAPESTRANO)|en",
+    "11H(JOHN)7|en",
+    "11H(MATTHEW)|en",
+    "11H(NICHOLAS OF TOLENTINO)|en",
+    "11H(WENCESLAS)|fr",
+    "11HH(JUSTINA & CYPRIAN)81|en",
+    "11HH(PETRONILLA)13|fr",
+    "11K4|en",
+    "11Q7591|en",
+    "12A23|fr",
+    "12L13(BALDER)|fr",
+    "24C14|en",
+    "24C18|fr",
+    "25KK18|fr",
+    "31A14|fr",
+    "31G361|fr",
+    "41C6261|en",
+    "41C721|fr",
+    "42D1421|en",
+    "44G5111|en",
+    "45L4|fr",
+    "46A631|en",
+    "47D8(DRILL)|en",
+    "47D8(DRILL)|fr",
+    "47I15(COULTER)|fr",
+    "48A98333|fr",
+    "48A9842|en",
+    "48C3532|fr",
+    "61BB11|fr",
+    "71I33221|en",
+    "71I3322|en",
+    "71R31|fr",
+    "71W64(Job 40:15-24)|en",
+    "71Z32|fr",
+    "73C432|fr",
+    "73F2148|en",
+    "91B135|fr",
+    "92L16|en",
+    "92N63|fr",
+    "94I421|fr",
+    "94L5122|en",
+    "95A(PHRIXUS)68|fr",
+    "96A342|en",
+    "98B(ALEXANDER THE GREAT)513|fr",
+    "98B(AQUILIUS, M'.)4|en",
+    "98B(POMPEY)9|fr",
+    "98B(TRAJAN)5|fr"
+   ]
+  },
+  "nom_ensemble_trie_sans_marque": {
+   "unites_identiques": 56,
+   "sur": 100,
+   "part": 0.56,
+   "unites_formes_differentes_non_comparables": 0,
+   "part_parmi_comparables": 0.56,
+   "liste_identiques": [
+    "11G24|fr",
+    "11H(ACHATIUS)6|en",
+    "11H(ALEXIS)|fr",
+    "11H(ANDREW)|fr",
+    "11H(BENEDICT)|fr",
+    "11H(GALL)11|en",
+    "11H(JOHN OF CAPESTRANO)|en",
+    "11H(JOHN)7|en",
+    "11H(MATTHEW)|en",
+    "11H(NICHOLAS OF TOLENTINO)|en",
+    "11H(WENCESLAS)|fr",
+    "11HH(JUSTINA & CYPRIAN)81|en",
+    "11HH(PETRONILLA)13|fr",
+    "11K4|en",
+    "11Q7591|en",
+    "12A23|fr",
+    "12L13(BALDER)|fr",
+    "24C14|en",
+    "24C18|fr",
+    "25KK18|fr",
+    "31A14|fr",
+    "31G361|fr",
+    "41C6261|en",
+    "41C721|fr",
+    "42B122|en",
+    "42D1421|en",
+    "44G5111|en",
+    "45L4|fr",
+    "46A631|en",
+    "47D8(DRILL)|en",
+    "47D8(DRILL)|fr",
+    "47I15(COULTER)|fr",
+    "48A98333|fr",
+    "48A9842|en",
+    "48C3532|fr",
+    "61BB11|fr",
+    "71E121|fr",
+    "71H72|en",
+    "71I33221|en",
+    "71I3322|en",
+    "71R31|fr",
+    "71W64(Job 40:15-24)|en",
+    "71Z32|fr",
+    "73C432|fr",
+    "73F2148|en",
+    "91B135|fr",
+    "92L16|en",
+    "92N63|fr",
+    "94I421|fr",
+    "94L5122|en",
+    "95A(PHRIXUS)68|fr",
+    "96A342|en",
+    "98B(ALEXANDER THE GREAT)513|fr",
+    "98B(AQUILIUS, M'.)4|en",
+    "98B(POMPEY)9|fr",
+    "98B(TRAJAN)5|fr"
+   ]
+  },
+  "sans_conversion_E7_(normalisation_v1)": {
+   "unites_identiques": 30,
+   "sur": 100,
+   "part": 0.3,
+   "note": "témoin : la normalisation de la v1 appliquée aux fiches v2, sans la conversion E7"
+  }
+ },
+ "confiance": {
+  "matrice_1_lignes_2_colonnes": {
+   "etiquettes": [
+    "haute",
+    "moyenne",
+    "basse"
+   ],
+   "lignes_A_colonnes_B": {
+    "haute": {
+     "haute": 33,
+     "moyenne": 14,
+     "basse": 0
+    },
+    "moyenne": {
+     "haute": 5,
+     "moyenne": 37,
+     "basse": 2
+    },
+    "basse": {
+     "haute": 0,
+     "moyenne": 5,
+     "basse": 4
+    }
+   }
+  },
+  "accord_brut": 0.74,
+  "kappa": 0.5435393258426966,
+  "1_plus_confiant_que_2": 16,
+  "2_plus_confiant_que_1": 10
+ },
+ "ventilation_strates": {
+  "strates": {
+   "S0": {
+    "unites": [
+     "31A2363|fr",
+     "41C6261|en",
+     "71I232|fr",
+     "71I33221|en",
+     "71I3322|en",
+     "73F2148|en",
+     "73F26121|fr",
+     "83(OVID, Metamorphoses III:165-205)|en",
+     "96B431|fr"
+    ],
+    "n_unites": 9,
+    "fonction_constructions_accord": 12,
+    "fonction_constructions_total": 17,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 9,
+    "ambiguite_accord": 8,
+    "phi_identique": 4,
+    "confiance_accord": 8,
+    "desaccords_fonction_representabilite_ambiguite": 7,
+    "part_des_desaccords": 0.28
+   },
+   "S1": {
+    "unites": [
+     "11H(MATTHEW)|en",
+     "11H(NICHOLAS OF TOLENTINO)|en",
+     "31A14|fr",
+     "41A3914|fr",
+     "47D8(DRILL)|en",
+     "47D8(DRILL)|fr"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 8,
+    "fonction_constructions_total": 8,
+    "fonction_unites_accord": 6,
+    "representabilite_accord": 6,
+    "ambiguite_accord": 6,
+    "phi_identique": 5,
+    "confiance_accord": 5,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S2": {
+    "unites": [
+     "11H(ALEXIS)|fr",
+     "11H(BENEDICT)|fr",
+     "11HH(LUCY)34|en",
+     "11Q7441|fr",
+     "12H13(VAMANA)11|en",
+     "23G2|en"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 13,
+    "fonction_constructions_total": 13,
+    "fonction_unites_accord": 6,
+    "representabilite_accord": 6,
+    "ambiguite_accord": 6,
+    "phi_identique": 2,
+    "confiance_accord": 3,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S3": {
+    "unites": [
+     "11H(VINCENT DE PAUL)|en",
+     "11HH(JUSTINA & CYPRIAN)81|en",
+     "12L13(BALDER)|fr",
+     "83(OVID, Metamorphoses XIII:429-480)|en",
+     "92L211|fr",
+     "98B(ALEXANDER THE GREAT)513|fr"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 12,
+    "fonction_constructions_total": 12,
+    "fonction_unites_accord": 6,
+    "representabilite_accord": 6,
+    "ambiguite_accord": 6,
+    "phi_identique": 3,
+    "confiance_accord": 5,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S4": {
+    "unites": [
+     "11H(JOHN OF CAPESTRANO)|en",
+     "11H(WENCESLAS)|fr",
+     "94I421|fr",
+     "98B(JASON)1|en",
+     "98B(TULLUS HOSTILIUS)1|en"
+    ],
+    "n_unites": 5,
+    "fonction_constructions_accord": 7,
+    "fonction_constructions_total": 7,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 3,
+    "ambiguite_accord": 5,
+    "phi_identique": 3,
+    "confiance_accord": 3,
+    "desaccords_fonction_representabilite_ambiguite": 2,
+    "part_des_desaccords": 0.08
+   },
+   "S5": {
+    "unites": [
+     "11H(JOHN)7|en",
+     "11HH(JUSTA & RUFINA)84|fr"
+    ],
+    "n_unites": 2,
+    "fonction_constructions_accord": 7,
+    "fonction_constructions_total": 7,
+    "fonction_unites_accord": 2,
+    "representabilite_accord": 2,
+    "ambiguite_accord": 2,
+    "phi_identique": 1,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S6": {
+    "unites": [
+     "11G24|fr",
+     "42B122|en",
+     "94L5122|en"
+    ],
+    "n_unites": 3,
+    "fonction_constructions_accord": 3,
+    "fonction_constructions_total": 3,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 3,
+    "ambiguite_accord": 3,
+    "phi_identique": 3,
+    "confiance_accord": 3,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S7": {
+    "unites": [
+     "11H(ACHATIUS)6|en",
+     "11H(CHRISTOPHER)2|en",
+     "11K4|en",
+     "48A9842|en",
+     "71E121|fr"
+    ],
+    "n_unites": 5,
+    "fonction_constructions_accord": 6,
+    "fonction_constructions_total": 6,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 4,
+    "ambiguite_accord": 5,
+    "phi_identique": 4,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 1,
+    "part_des_desaccords": 0.04
+   },
+   "S8": {
+    "unites": [
+     "11H(GALL)11|en",
+     "11HH(PETRONILLA)13|fr",
+     "33C9|fr",
+     "95B(HERO & LEANDER)3|fr",
+     "95B(HERO & LEANDER)79|en",
+     "95B(HERO & LEANDER)7|fr"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 17,
+    "fonction_constructions_total": 22,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 5,
+    "ambiguite_accord": 6,
+    "phi_identique": 2,
+    "confiance_accord": 4,
+    "desaccords_fonction_representabilite_ambiguite": 6,
+    "part_des_desaccords": 0.24
+   },
+   "S9": {
+    "unites": [
+     "11D511|fr",
+     "11H(ANDREW)|fr",
+     "48CC7523|fr",
+     "73F2911|fr"
+    ],
+    "n_unites": 4,
+    "fonction_constructions_accord": 4,
+    "fonction_constructions_total": 5,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 4,
+    "ambiguite_accord": 4,
+    "phi_identique": 1,
+    "confiance_accord": 4,
+    "desaccords_fonction_representabilite_ambiguite": 1,
+    "part_des_desaccords": 0.04
+   },
+   "S10": {
+    "unites": [
+     "12A23|fr",
+     "71E127|en",
+     "71R31|fr",
+     "71Z32|fr",
+     "73C432|fr"
+    ],
+    "n_unites": 5,
+    "fonction_constructions_accord": 6,
+    "fonction_constructions_total": 6,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 5,
+    "ambiguite_accord": 5,
+    "phi_identique": 4,
+    "confiance_accord": 5,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S11": {
+    "unites": [
+     "11I62(ISH-BOSHETH)5|en",
+     "11I62(ISH-BOSHETH)5|fr"
+    ],
+    "n_unites": 2,
+    "fonction_constructions_accord": 5,
+    "fonction_constructions_total": 7,
+    "fonction_unites_accord": 0,
+    "representabilite_accord": 2,
+    "ambiguite_accord": 2,
+    "phi_identique": 0,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 2,
+    "part_des_desaccords": 0.08
+   },
+   "S12": {
+    "unites": [
+     "25KK13|en",
+     "25KK18|fr",
+     "42D1421|en",
+     "61BB11|fr",
+     "98B(POMPEY)9|fr"
+    ],
+    "n_unites": 5,
+    "fonction_constructions_accord": 9,
+    "fonction_constructions_total": 9,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 5,
+    "ambiguite_accord": 5,
+    "phi_identique": 4,
+    "confiance_accord": 3,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S13": {
+    "unites": [
+     "95A(PHRIXUS)68|fr",
+     "98B(AQUILIUS, M'.)4|en",
+     "98B(TRAJAN)5|fr"
+    ],
+    "n_unites": 3,
+    "fonction_constructions_accord": 3,
+    "fonction_constructions_total": 3,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 3,
+    "ambiguite_accord": 3,
+    "phi_identique": 3,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S14": {
+    "unites": [
+     "25G21(FIG)|fr",
+     "25G3(AVOCADO)|fr",
+     "25G41(ORCHID)|fr",
+     "47I15(COULTER)|fr",
+     "73G325|en"
+    ],
+    "n_unites": 5,
+    "fonction_constructions_accord": 7,
+    "fonction_constructions_total": 7,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 5,
+    "ambiguite_accord": 5,
+    "phi_identique": 1,
+    "confiance_accord": 4,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S15": {
+    "unites": [
+     "31A262321|en",
+     "46C57|fr",
+     "92L71|fr"
+    ],
+    "n_unites": 3,
+    "fonction_constructions_accord": 3,
+    "fonction_constructions_total": 3,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 3,
+    "ambiguite_accord": 3,
+    "phi_identique": 0,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S16": {
+    "unites": [
+     "73G3261|fr"
+    ],
+    "n_unites": 1,
+    "fonction_constructions_accord": 4,
+    "fonction_constructions_total": 4,
+    "fonction_unites_accord": 1,
+    "representabilite_accord": 1,
+    "ambiguite_accord": 0,
+    "phi_identique": 0,
+    "confiance_accord": 0,
+    "desaccords_fonction_representabilite_ambiguite": 2,
+    "part_des_desaccords": 0.08
+   },
+   "S17": {
+    "unites": [
+     "41C721|fr",
+     "44G5111|en",
+     "45B621|en"
+    ],
+    "n_unites": 3,
+    "fonction_constructions_accord": 0,
+    "fonction_constructions_total": 0,
+    "fonction_unites_accord": 3,
+    "representabilite_accord": 3,
+    "ambiguite_accord": 3,
+    "phi_identique": 2,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S18": {
+    "unites": [
+     "11Q7591|en",
+     "31G361|fr",
+     "45L4|fr",
+     "46A631|en",
+     "71H72|en",
+     "92N63|fr"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 3,
+    "fonction_constructions_total": 3,
+    "fonction_unites_accord": 6,
+    "representabilite_accord": 6,
+    "ambiguite_accord": 6,
+    "phi_identique": 6,
+    "confiance_accord": 3,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S21": {
+    "unites": [
+     "24C14|en",
+     "24C18|fr",
+     "91B135|fr",
+     "92L16|en",
+     "92N4|en",
+     "96A342|en"
+    ],
+    "n_unites": 6,
+    "fonction_constructions_accord": 1,
+    "fonction_constructions_total": 2,
+    "fonction_unites_accord": 5,
+    "representabilite_accord": 6,
+    "ambiguite_accord": 6,
+    "phi_identique": 5,
+    "confiance_accord": 4,
+    "desaccords_fonction_representabilite_ambiguite": 1,
+    "part_des_desaccords": 0.04
+   },
+   "S22": {
+    "unites": [
+     "42AA511|en",
+     "57AA61|en"
+    ],
+    "n_unites": 2,
+    "fonction_constructions_accord": 2,
+    "fonction_constructions_total": 2,
+    "fonction_unites_accord": 2,
+    "representabilite_accord": 2,
+    "ambiguite_accord": 2,
+    "phi_identique": 0,
+    "confiance_accord": 2,
+    "desaccords_fonction_representabilite_ambiguite": 0,
+    "part_des_desaccords": 0.0
+   },
+   "S23": {
+    "unites": [
+     "12A43492|fr",
+     "12A751|en",
+     "12F2123(SUOVETAURILIA)|en",
+     "45B13|en",
+     "48A98333|fr",
+     "48C3532|fr",
+     "71W64(Job 40:15-24)|en"
+    ],
+    "n_unites": 7,
+    "fonction_constructions_accord": 9,
+    "fonction_constructions_total": 10,
+    "fonction_unites_accord": 6,
+    "representabilite_accord": 7,
+    "ambiguite_accord": 6,
+    "phi_identique": 3,
+    "confiance_accord": 6,
+    "desaccords_fonction_representabilite_ambiguite": 3,
+    "part_des_desaccords": 0.12
+   }
+  },
+  "classement_par_desaccords": [
+   "S0",
+   "S8",
+   "S23",
+   "S11",
+   "S16",
+   "S4",
+   "S21",
+   "S7",
+   "S9",
+   "S1",
+   "S10",
+   "S12",
+   "S13",
+   "S14",
+   "S15",
+   "S17",
+   "S18",
+   "S2",
+   "S22",
+   "S3",
+   "S5",
+   "S6"
+  ],
+  "total_desaccords_fonction_representabilite_ambiguite": 25
+ },
+ "desaccords": [
+  {
+   "unite": "11H(CHRISTOPHER)2|en",
+   "id": "12b8e4bf",
+   "strate": "S7",
+   "commentaire_E": "D8 seul ; « early life of St. Christopher » : nom d'état et un seul participant (patient, 5.6), pas de D4. « St. » : un type, non distinctif…",
+   "commentaire_F": "« early life » : « life » est un mot de rubrique (4.9, « vie »), d'où un `theme` (L1) et pas de D4 sur « of St. Christopher » ; le guide n'a…",
+   "dimension": "representabilite (1re lecture)",
+   "valeur_E": "representable_equivalente",
+   "valeur_F": "non_representable"
+  },
+  {
+   "unite": "11I62(ISH-BOSHETH)5|en",
+   "id": "469b7b8e",
+   "strate": "S11",
+   "commentaire_E": "D8, D10 (même exclusion que le parent : non distinctive), D1. « addition to life-story » : mots de rubrique, donc `theme` (4.9) ; le génériq…",
+   "commentaire_F": "Gabarit (4.9) : « male persons from the Old Testament » reprend Ish-bosheth (un référent) ; « addition to life-story » est un mot de rubriqu…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c3 [variante_alternative] « legendary/historical »",
+   "valeur_F": "c3 [enumeration] « legendary/historical »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "11I62(ISH-BOSHETH)5|fr",
+   "id": "068fbe36",
+   "strate": "S11",
+   "commentaire_E": "Deux D10 sur deux étendues distinctes (la marque est écrite deux fois : première occurrence liée à « Ishbaal », seconde aux « adjonctions »)…",
+   "commentaire_F": "Deux marques « (hors du contexte biblique) » : la première répète le parent (non distinctive), la seconde, après « adjonctions », porte sur…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c4 [variante_alternative] « légendaires/historiques »",
+   "valeur_F": "c4 [enumeration] « légendaires/historiques »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "12F2123(SUOVETAURILIA)|en",
+   "id": "31b99c28",
+   "strate": "S23",
+   "commentaire_E": "D1 (coprésence : articles indéfinis), D2 (nom d'action et animaux), D9. Le nom entre guillemets est un nom (5.3) ; il est apposé à « offerin…",
+   "commentaire_F": "Même structure que 11Q73213 : énumération (un des trois animaux) ou coprésence (les trois). Aucune source ne tranche : le rite unique « Taur…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c1 [coordination_entites] « a boar, a ram and a bull »",
+   "valeur_F": "c1 [enumeration+coordination_entites] « a boar, a ram and a bull »",
+   "recouvrement_non_vide": true
+  },
+  {
+   "unite": "12F2123(SUOVETAURILIA)|en",
+   "id": "31b99c28",
+   "strate": "S23",
+   "commentaire_E": "D1 (coprésence : articles indéfinis), D2 (nom d'action et animaux), D9. Le nom entre guillemets est un nom (5.3) ; il est apposé à « offerin…",
+   "commentaire_F": "Même structure que 11Q73213 : énumération (un des trois animaux) ou coprésence (les trois). Aucune source ne tranche : le rite unique « Taur…",
+   "dimension": "representabilite (multiensemble seulement)",
+   "valeur_E": "non_representable",
+   "valeur_F": "non_representable|non_representable"
+  },
+  {
+   "unite": "12F2123(SUOVETAURILIA)|en",
+   "id": "31b99c28",
+   "strate": "S23",
+   "commentaire_E": "D1 (coprésence : articles indéfinis), D2 (nom d'action et animaux), D9. Le nom entre guillemets est un nom (5.3) ; il est apposé à « offerin…",
+   "commentaire_F": "Même structure que 11Q73213 : énumération (un des trois animaux) ou coprésence (les trois). Aucune source ne tranche : le rite unique « Taur…",
+   "dimension": "ambiguite",
+   "valeur_E": "aucune",
+   "valeur_F": "intrinseque"
+  },
+  {
+   "unite": "31A2363|fr",
+   "id": "bd616288",
+   "strate": "S0",
+   "commentaire_E": "Aucune source n'exclut la lecture conjonctive ni la lecture disjonctive : les sœurs ne reprennent pas « étendu », l'enfant (lettres doublées…",
+   "commentaire_F": "La figure est héritée du parent « figure couchée » (5.11). D1 : deux états coordonnés d'une même figure, lus comme `epithetes_coordonnees` f…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c1 [enumeration+epithetes_coordonnees] « couché sur un flanc, étendu »",
+   "valeur_F": "c1 [epithetes_coordonnees] « couché sur un flanc, étendu »",
+   "recouvrement_non_vide": true
+  },
+  {
+   "unite": "31A2363|fr",
+   "id": "bd616288",
+   "strate": "S0",
+   "commentaire_E": "Aucune source n'exclut la lecture conjonctive ni la lecture disjonctive : les sœurs ne reprennent pas « étendu », l'enfant (lettres doublées…",
+   "commentaire_F": "La figure est héritée du parent « figure couchée » (5.11). D1 : deux états coordonnés d'une même figure, lus comme `epithetes_coordonnees` f…",
+   "dimension": "representabilite (multiensemble seulement)",
+   "valeur_E": "representable_equivalente|representable_equivalente",
+   "valeur_F": "representable_equivalente"
+  },
+  {
+   "unite": "31A2363|fr",
+   "id": "bd616288",
+   "strate": "S0",
+   "commentaire_E": "Aucune source n'exclut la lecture conjonctive ni la lecture disjonctive : les sœurs ne reprennent pas « étendu », l'enfant (lettres doublées…",
+   "commentaire_F": "La figure est héritée du parent « figure couchée » (5.11). D1 : deux états coordonnés d'une même figure, lus comme `epithetes_coordonnees` f…",
+   "dimension": "ambiguite",
+   "valeur_E": "intrinseque",
+   "valeur_F": "aucune"
+  },
+  {
+   "unite": "33C9|fr",
+   "id": "28dfa2c2",
+   "strate": "S8",
+   "commentaire_E": "Trois déclencheurs : D9 `categorie`, D1 (énumération : Frau Minne ou autres), D11 « autres ». Le « autres » est relatif à Frau Minne, non au…",
+   "commentaire_F": "Plusieurs lacunes. « 'Frau Minne' et autres allégories » : 3.1 demande énumération et ellipse ; « autres » n'est pas lu comme D11 (il ne s'o…",
+   "dimension": "fonction (construction sans correspondante chez F ; D11)",
+   "est_D8": false,
+   "valeur_E": "c3 [residuel] « autres allégories »",
+   "valeur_F": "absente",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "33C9|fr",
+   "id": "28dfa2c2",
+   "strate": "S8",
+   "commentaire_E": "Trois déclencheurs : D9 `categorie`, D1 (énumération : Frau Minne ou autres), D11 « autres ». Le « autres » est relatif à Frau Minne, non au…",
+   "commentaire_F": "Plusieurs lacunes. « 'Frau Minne' et autres allégories » : 3.1 demande énumération et ellipse ; « autres » n'est pas lu comme D11 (il ne s'o…",
+   "dimension": "fonction (construction sans correspondante chez E ; D13)",
+   "est_D8": false,
+   "valeur_E": "absente",
+   "valeur_F": "c3 [ellipse] « autres allégories »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "33C9|fr",
+   "id": "28dfa2c2",
+   "strate": "S8",
+   "commentaire_E": "Trois déclencheurs : D9 `categorie`, D1 (énumération : Frau Minne ou autres), D11 « autres ». Le « autres » est relatif à Frau Minne, non au…",
+   "commentaire_F": "Plusieurs lacunes. « 'Frau Minne' et autres allégories » : 3.1 demande énumération et ellipse ; « autres » n'est pas lu comme D11 (il ne s'o…",
+   "dimension": "representabilite (1re lecture)",
+   "valeur_E": "non_representable",
+   "valeur_F": "representable_equivalente"
+  },
+  {
+   "unite": "71I232|fr",
+   "id": "3e88ceea",
+   "strate": "S0",
+   "commentaire_E": "Aucun déclencheur : « ordonne d'abattre Joab » est une parole rapportée (5.6) ; Joab n'est pas participant de « ordonner », son nom reste da…",
+   "commentaire_F": "« ordonne d'abattre » ressemble au discours rapporté (5.6, « dit de prendre garde »), qui laisserait Joab hors de Φ ; le parent « Salomon et…",
+   "dimension": "fonction (construction sans correspondante chez E ; D2)",
+   "est_D8": false,
+   "valeur_E": "absente",
+   "valeur_F": "c1 [relation_personnages] « Salomon ordonne d'abattre Joab »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "73F2148|en",
+   "id": "d75019c5",
+   "strate": "S0",
+   "commentaire_E": "Quatre déclencheurs : « ; » et « and » (deux D1 `autre` : séquence d'événements, aucune fonction de la liste ne convient), deux D2. « he » r…",
+   "commentaire_F": "« he » reprend Herod (rattachement par l'accord et la proximité). D1 `autre` unique pour la suite des trois verbes. Le parent (Pierre perséc…",
+   "dimension": "fonction (construction sans correspondante chez F ; D1)",
+   "est_D8": false,
+   "valeur_E": "c2 [autre] « is smitten by an angel and dies »",
+   "valeur_F": "absente",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "73F2148|en",
+   "id": "d75019c5",
+   "strate": "S0",
+   "commentaire_E": "Quatre déclencheurs : « ; » et « and » (deux D1 `autre` : séquence d'événements, aucune fonction de la liste ne convient), deux D2. « he » r…",
+   "commentaire_F": "« he » reprend Herod (rattachement par l'accord et la proximité). D1 `autre` unique pour la suite des trois verbes. Le parent (Pierre perséc…",
+   "dimension": "fonction (construction sans correspondante chez F ; D2)",
+   "est_D8": false,
+   "valeur_E": "c4 [relation_personnages] « he is smitten by an angel »",
+   "valeur_F": "absente",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "73F26121|fr",
+   "id": "9609632f",
+   "strate": "S0",
+   "commentaire_E": "Aucune fonction de la liste ne décrit une coordination de deux verbes à sujet commun : `autre`. Le second D2 n'a qu'un participant nommé dan…",
+   "commentaire_F": "D1 entre deux groupes verbaux : aucune des fonctions listées ne le décrit, d'où `autre`. Lu comme conjonction des deux événements ; l'altern…",
+   "dimension": "fonction (construction sans correspondante chez F ; D2)",
+   "est_D8": false,
+   "valeur_E": "c3 [relation_personnages] « guérit des malades »",
+   "valeur_F": "absente",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "73F2911|fr",
+   "id": "13bd446c",
+   "strate": "S9",
+   "commentaire_E": "« en mission » et « en Inde » ne sont pas pris pour des D5 : « en » y est locatif ou de but, non « comme » (3.9 : X est un individu et Y une…",
+   "commentaire_F": "« en mission », « en Inde » : le « en » est ici une destination, non une apparence : pas de D5, bien que le guide liste « en » (point noté).…",
+   "dimension": "fonction (construction sans correspondante chez F ; D2)",
+   "est_D8": false,
+   "valeur_E": "c2 [relation_personnages] « Jésus-Christ apparaît à Thomas »",
+   "valeur_F": "absente",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "73G3261|fr",
+   "id": "7f077dd1",
+   "strate": "S16",
+   "commentaire_E": "Aucune source ne tranche le sens des deux numéraux (l'aspect « ~ » n'exige pas Y comme figuré, mais le guide n'en tire pas de règle) : quatr…",
+   "commentaire_F": "Deux numéraux pris comme noms d'un ensemble connu d'après le parent (le septuple) ; ils n'ont donc pas d'élément nombre. « troupe de cavalie…",
+   "dimension": "precision (numeral)",
+   "est_D8": false,
+   "valeur_E": "numeral~alt{cardinalite_figuree,epithete_d_un_ensemble}",
+   "valeur_F": "numeral=epithete_d_un_ensemble"
+  },
+  {
+   "unite": "73G3261|fr",
+   "id": "7f077dd1",
+   "strate": "S16",
+   "commentaire_E": "Aucune source ne tranche le sens des deux numéraux (l'aspect « ~ » n'exige pas Y comme figuré, mais le guide n'en tire pas de règle) : quatr…",
+   "commentaire_F": "Deux numéraux pris comme noms d'un ensemble connu d'après le parent (le septuple) ; ils n'ont donc pas d'élément nombre. « troupe de cavalie…",
+   "dimension": "precision (numeral)",
+   "est_D8": false,
+   "valeur_E": "numeral~alt{cardinalite_figuree,epithete_d_un_ensemble}",
+   "valeur_F": "numeral=epithete_d_un_ensemble"
+  },
+  {
+   "unite": "73G3261|fr",
+   "id": "7f077dd1",
+   "strate": "S16",
+   "commentaire_E": "Aucune source ne tranche le sens des deux numéraux (l'aspect « ~ » n'exige pas Y comme figuré, mais le guide n'en tire pas de règle) : quatr…",
+   "commentaire_F": "Deux numéraux pris comme noms d'un ensemble connu d'après le parent (le septuple) ; ils n'ont donc pas d'élément nombre. « troupe de cavalie…",
+   "dimension": "representabilite (multiensemble seulement)",
+   "valeur_E": "non_representable|non_representable|non_representable|non_representable",
+   "valeur_F": "non_representable"
+  },
+  {
+   "unite": "73G3261|fr",
+   "id": "7f077dd1",
+   "strate": "S16",
+   "commentaire_E": "Aucune source ne tranche le sens des deux numéraux (l'aspect « ~ » n'exige pas Y comme figuré, mais le guide n'en tire pas de règle) : quatr…",
+   "commentaire_F": "Deux numéraux pris comme noms d'un ensemble connu d'après le parent (le septuple) ; ils n'ont donc pas d'élément nombre. « troupe de cavalie…",
+   "dimension": "ambiguite",
+   "valeur_E": "intrinseque",
+   "valeur_F": "aucune"
+  },
+  {
+   "unite": "92L16|en",
+   "id": "d072781f",
+   "strate": "S21",
+   "commentaire_E": "« Bacchus (Dionysus), Liber » : aucune des trois sources du 3.2 ne fait des synonymes, donc `enumeration` (même Φ : les désignations sont le…",
+   "commentaire_F": "Les trois noms sont ceux d'un dieu : `synonymes` d'après le sens de 3.2 et les sœurs ; la règle de départage (autre langue, mots-clés, « or…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c1 [enumeration] « Bacchus (Dionysus), Liber »",
+   "valeur_F": "c1 [variante_alternative] « Bacchus (Dionysus), Liber »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)3|fr",
+   "id": "61e1918e",
+   "strate": "S8",
+   "commentaire_E": "D8 et D1 (désignation d'épisode : le parent est une histoire). Le parent français (« Ino ») contredit l'anglais : je suis l'anglais, cohéren…",
+   "commentaire_F": "Le libellé fr du parent (« Ino ») est inattendu ; j'ai suivi le libellé en (« story of Hero and Leander ») pour `designation_d_episode`. « e…",
+   "dimension": "fonction (construction sans correspondante chez E ; D2)",
+   "est_D8": false,
+   "valeur_E": "absente",
+   "valeur_F": "c3 [relation_personnages] « Héro et Léandre - exploits majeurs »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)79|en",
+   "id": "9f0a500b",
+   "strate": "S8",
+   "commentaire_E": "D8, D1 (épisode : le parent est une histoire), D1 synonymes (règle 2 appliquée à la lettre ; « honoured by » est tronqué : rien n'est restit…",
+   "commentaire_F": "« honoured by » est tronqué (aucun agent) : écrit comme événement « honour » dont les deux figures sont patients. Nom d'action « veneration…",
+   "dimension": "fonction (D1)",
+   "est_D8": false,
+   "valeur_E": "c3 [variante_alternative] « veneration, honoured by »",
+   "valeur_F": "c3 [enumeration] « veneration, honoured by »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)79|en",
+   "id": "9f0a500b",
+   "strate": "S8",
+   "commentaire_E": "D8, D1 (épisode : le parent est une histoire), D1 synonymes (règle 2 appliquée à la lettre ; « honoured by » est tronqué : rien n'est restit…",
+   "commentaire_F": "« honoured by » est tronqué (aucun agent) : écrit comme événement « honour » dont les deux figures sont patients. Nom d'action « veneration…",
+   "dimension": "fonction (construction sans correspondante chez E ; D2)",
+   "est_D8": false,
+   "valeur_E": "absente",
+   "valeur_F": "c4 [relation_personnages] « Hero and Leander - veneration, honoured by »",
+   "recouvrement_non_vide": false
+  },
+  {
+   "unite": "98B(JASON)1|en",
+   "id": "725bc7f2",
+   "strate": "S4",
+   "commentaire_E": "D8 et D1. « (story of) » n'est rien (4.9) ; le générique « person from classical history » reprend Jason : un référent. Il est marqué différ…",
+   "commentaire_F": "Même lecture que 98B(TULLUS HOSTILIUS)1 pour les aspects (mot de rubrique « life », thème, L1 : doute noté). Le générique « person from clas…",
+   "dimension": "representabilite (1re lecture)",
+   "valeur_E": "representable_equivalente",
+   "valeur_F": "non_representable"
+  },
+  {
+   "unite": "98B(TULLUS HOSTILIUS)1|en",
+   "id": "a5a40281",
+   "strate": "S4",
+   "commentaire_E": "D8 et D1, comme 98B(JASON)1. Ici toutes les sœurs portent le générique « person from classical history » : non distinctif. Le nom est dans l…",
+   "commentaire_F": "Les trois termes de l'aspect : « life » est un mot de rubrique (4.9, « vie »), d'où un `theme` (L1) ; infancy et upbringing seraient des nom…",
+   "dimension": "representabilite (1re lecture)",
+   "valeur_E": "representable_equivalente",
+   "valeur_F": "non_representable"
+  }
+ ],
+ "desaccords_phi": [
+  {
+   "unite": "11D511|fr",
+   "id": "d47cfbec",
+   "strate": "S9",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 5 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 5 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11H(CHRISTOPHER)2|en",
+   "id": "12b8e4bf",
+   "strate": "S7",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 4 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 4 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11H(VINCENT DE PAUL)|en",
+   "id": "422f0595",
+   "strate": "S3",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 10 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11HH(JUSTA & RUFINA)84|fr",
+   "id": "c464c93d",
+   "strate": "S5",
+   "valeur_E": "schema_controle ; 2 lecture(s) ; 14+15 éléments/atomes",
+   "valeur_F": "schema_controle ; 2 lecture(s) ; 15+14 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11HH(LUCY)34|en",
+   "id": "bfe56341",
+   "strate": "S2",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11I62(ISH-BOSHETH)5|en",
+   "id": "469b7b8e",
+   "strate": "S11",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 13 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11I62(ISH-BOSHETH)5|fr",
+   "id": "068fbe36",
+   "strate": "S11",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 16 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 12 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "11Q7441|fr",
+   "id": "e26fa5fe",
+   "strate": "S2",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "12A43492|fr",
+   "id": "f07cbd55",
+   "strate": "S23",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "12A751|en",
+   "id": "0251b6af",
+   "strate": "S23",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "12F2123(SUOVETAURILIA)|en",
+   "id": "31b99c28",
+   "strate": "S23",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 14 éléments/atomes",
+   "valeur_F": "schema_controle ; 2 lecture(s) ; 7+14 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "12H13(VAMANA)11|en",
+   "id": "c217dd8f",
+   "strate": "S2",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 10 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "23G2|en",
+   "id": "2f3282c9",
+   "strate": "S2",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "25G21(FIG)|fr",
+   "id": "ec6fee78",
+   "strate": "S14",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "25G3(AVOCADO)|fr",
+   "id": "505149f1",
+   "strate": "S14",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "25G41(ORCHID)|fr",
+   "id": "e16abbfb",
+   "strate": "S14",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 2 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "25KK13|en",
+   "id": "69f27e80",
+   "strate": "S12",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "31A2363|fr",
+   "id": "bd616288",
+   "strate": "S0",
+   "valeur_E": "schema_controle ; 2 lecture(s) ; 5+5 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 5 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "31A262321|en",
+   "id": "2b8695e9",
+   "strate": "S15",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 8 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "33C9|fr",
+   "id": "28dfa2c2",
+   "strate": "S8",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 5 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "41A3914|fr",
+   "id": "09e564f7",
+   "strate": "S1",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "42AA511|en",
+   "id": "16cf738b",
+   "strate": "S22",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 3 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 3 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "45B13|en",
+   "id": "59108093",
+   "strate": "S23",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "45B621|en",
+   "id": "53acb21d",
+   "strate": "S17",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 4 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 4 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "46C57|fr",
+   "id": "16dad2a5",
+   "strate": "S15",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "48CC7523|fr",
+   "id": "25082dfd",
+   "strate": "S9",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 9 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 10 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "57AA61|en",
+   "id": "1412059f",
+   "strate": "S22",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "71E127|en",
+   "id": "685d0db9",
+   "strate": "S10",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "71I232|fr",
+   "id": "3e88ceea",
+   "strate": "S0",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 5 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 8 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "73F26121|fr",
+   "id": "9609632f",
+   "strate": "S0",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 12 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "73F2911|fr",
+   "id": "13bd446c",
+   "strate": "S9",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 16 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "73G325|en",
+   "id": "080c0b53",
+   "strate": "S14",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 19 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 18 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "73G3261|fr",
+   "id": "7f077dd1",
+   "strate": "S16",
+   "valeur_E": "schema_controle ; 4 lecture(s) ; 10+9+9+8 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 8 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "83(OVID, Metamorphoses III:165-205)|en",
+   "id": "39721c31",
+   "strate": "S0",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "83(OVID, Metamorphoses XIII:429-480)|en",
+   "id": "d4525625",
+   "strate": "S3",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "92L211|fr",
+   "id": "a7057432",
+   "strate": "S3",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 3 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 3 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "92L71|fr",
+   "id": "69988e27",
+   "strate": "S15",
+   "valeur_E": "schema_controle ; 2 lecture(s) ; 1+2 éléments/atomes",
+   "valeur_F": "schema_controle ; 2 lecture(s) ; 1+2 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "92N4|en",
+   "id": "bace1f9b",
+   "strate": "S21",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 1 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)3|fr",
+   "id": "61e1918e",
+   "strate": "S8",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)79|en",
+   "id": "9f0a500b",
+   "strate": "S8",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 6 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "95B(HERO & LEANDER)7|fr",
+   "id": "c52968b2",
+   "strate": "S8",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "96B431|fr",
+   "id": "df117a4f",
+   "strate": "S0",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 11 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 12 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "98B(JASON)1|en",
+   "id": "725bc7f2",
+   "strate": "S4",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 10 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 10 éléments/atomes",
+   "formes_differentes": false
+  },
+  {
+   "unite": "98B(TULLUS HOSTILIUS)1|en",
+   "id": "a5a40281",
+   "strate": "S4",
+   "valeur_E": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "valeur_F": "schema_controle ; 1 lecture(s) ; 7 éléments/atomes",
+   "formes_differentes": false
+  }
+ ],
+ "e3": {
+  "definition": "Unité concernée : la clé de sa notation contient « , » ou « & » et n'a pas d'autre caractère refusé par `cle_nom` (ERRATA E-3). Normalisation « modulo la clé » : dans les `nom` de Φ des deux annotateurs, retrait des clés dérivées de la clé de la notation (ses parties séparées par « , » ou « & », et la clé jointe sans cette ponctuation) ; un `nom` vide est supprimé ; rien d'autre n'est changé. Écart de clé dû au schéma : Φ non identique en brut, identique après cette normalisation.",
+  "unites_concernees": 6,
+  "unites_avec_ecart_de_cle_du_au_schema": 1,
+  "phi_identique": {
+   "sans_marque": {
+    "sans_E3": 56,
+    "avec_E3": 57,
+    "sur": 100
+   },
+   "avec_marque": {
+    "sans_E3": 53,
+    "avec_E3": 54,
+    "sur": 100
+   }
+  },
+  "liste_ecarts_de_cle_dus_au_schema": [
+   {
+    "unite": "95B(HERO & LEANDER)3|fr",
+    "id": "61e1918e",
+    "cle_notation": "HERO & LEANDER",
+    "phi_identique_brut": false,
+    "phi_identique_apres_E3": true,
+    "noms_E": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDRE"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDER",
+       "LEANDRE"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     [
+      "HERO"
+     ]
+    ],
+    "cles_retirees_F": [
+     [
+      "HERO",
+      "LEANDER"
+     ]
+    ]
+   }
+  ],
+  "concernees_sans_ecart_de_cle": [
+   {
+    "unite": "11HH(JUSTINA & CYPRIAN)81|en",
+    "id": "15137589",
+    "cle_notation": "JUSTINA & CYPRIAN",
+    "phi_identique_brut": true,
+    "phi_identique_apres_E3": true,
+    "noms_E": [
+     [
+      [
+       "JUSTINA"
+      ],
+      [
+       "CYPRIAN",
+       "CYPRIANUS"
+      ],
+      [
+       "NICOMEDIA",
+       "ANTIOCH"
+      ]
+     ],
+     [
+      [
+       "JUSTINA"
+      ],
+      [
+       "CYPRIAN",
+       "CYPRIANUS"
+      ],
+      [
+       "NICOMEDIA",
+       "ANTIOCH"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "JUSTINA"
+      ],
+      [
+       "CYPRIAN",
+       "CYPRIANUS"
+      ],
+      [
+       "NICOMEDIA",
+       "ANTIOCH"
+      ]
+     ],
+     [
+      [
+       "JUSTINA"
+      ],
+      [
+       "CYPRIAN",
+       "CYPRIANUS"
+      ],
+      [
+       "NICOMEDIA",
+       "ANTIOCH"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     [
+      "JUSTINA",
+      "CYPRIAN"
+     ],
+     [
+      "JUSTINA",
+      "CYPRIAN"
+     ]
+    ],
+    "cles_retirees_F": [
+     [
+      "JUSTINA",
+      "CYPRIAN"
+     ],
+     [
+      "JUSTINA",
+      "CYPRIAN"
+     ]
+    ]
+   },
+   {
+    "unite": "98B(AQUILIUS, M'.)4|en",
+    "id": "7a665b9a",
+    "cle_notation": "AQUILIUS, M'.",
+    "phi_identique_brut": true,
+    "phi_identique_apres_E3": true,
+    "noms_E": [
+     [
+      [
+       "MANIUS AQUILIUS"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "MANIUS AQUILIUS"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     []
+    ],
+    "cles_retirees_F": [
+     []
+    ]
+   }
+  ],
+  "concernees_non_identiques_apres_E3": [
+   {
+    "unite": "11HH(JUSTA & RUFINA)84|fr",
+    "id": "c464c93d",
+    "cle_notation": "JUSTA & RUFINA",
+    "phi_identique_brut": false,
+    "phi_identique_apres_E3": false,
+    "noms_E": [
+     [
+      [
+       "JUSTE"
+      ],
+      [
+       "RUFINE"
+      ],
+      [
+       "SEVILLE"
+      ]
+     ],
+     [
+      [
+       "JUSTE"
+      ],
+      [
+       "RUFINE"
+      ],
+      [
+       "SEVILLE"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "JUSTA",
+       "JUSTE"
+      ],
+      [
+       "RUFINA",
+       "RUFINE"
+      ],
+      [
+       "SEVILLE"
+      ]
+     ],
+     [
+      [
+       "JUSTA",
+       "JUSTE"
+      ],
+      [
+       "RUFINA",
+       "RUFINE"
+      ],
+      [
+       "SEVILLE"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     [],
+     []
+    ],
+    "cles_retirees_F": [
+     [
+      "JUSTA",
+      "RUFINA"
+     ],
+     [
+      "JUSTA",
+      "RUFINA"
+     ]
+    ]
+   },
+   {
+    "unite": "95B(HERO & LEANDER)79|en",
+    "id": "9f0a500b",
+    "cle_notation": "HERO & LEANDER",
+    "phi_identique_brut": false,
+    "phi_identique_apres_E3": false,
+    "noms_E": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDER"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDER"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     [
+      "HERO",
+      "LEANDER"
+     ]
+    ],
+    "cles_retirees_F": [
+     [
+      "HERO",
+      "LEANDER"
+     ]
+    ]
+   },
+   {
+    "unite": "95B(HERO & LEANDER)7|fr",
+    "id": "c52968b2",
+    "cle_notation": "HERO & LEANDER",
+    "phi_identique_brut": false,
+    "phi_identique_apres_E3": false,
+    "noms_E": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDRE"
+      ]
+     ]
+    ],
+    "noms_F": [
+     [
+      [
+       "HERO"
+      ],
+      [
+       "LEANDER",
+       "LEANDRE"
+      ]
+     ]
+    ],
+    "cles_retirees_E": [
+     [
+      "HERO"
+     ]
+    ],
+    "cles_retirees_F": [
+     [
+      "HERO",
+      "LEANDER"
+     ]
+    ]
+   }
+  ]
+ },
+ "confusions_fonction": {
+  "avec_D8": {
+   "toutes": [
+    {
+     "fonctions": [
+      "absente",
+      "relation_personnages"
+     ],
+     "n": 6,
+     "detail": {
+      "absente -> relation_personnages": 3,
+      "relation_personnages -> absente": 3
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration",
+      "variante_alternative"
+     ],
+     "n": 4,
+     "detail": {
+      "enumeration -> variante_alternative": 1,
+      "variante_alternative -> enumeration": 3
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "autre"
+     ],
+     "n": 1,
+     "detail": {
+      "autre -> absente": 1
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "ellipse"
+     ],
+     "n": 1,
+     "detail": {
+      "absente -> ellipse": 1
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "residuel"
+     ],
+     "n": 1,
+     "detail": {
+      "residuel -> absente": 1
+     }
+    },
+    {
+     "fonctions": [
+      "coordination_entites",
+      "coordination_entites+enumeration"
+     ],
+     "n": 1,
+     "detail": {
+      "coordination_entites -> coordination_entites+enumeration": 1
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration+epithetes_coordonnees",
+      "epithetes_coordonnees"
+     ],
+     "n": 1,
+     "detail": {
+      "enumeration+epithetes_coordonnees -> epithetes_coordonnees": 1
+     }
+    }
+   ],
+   "paires_appariees_seulement": [
+    {
+     "fonctions": [
+      "enumeration",
+      "variante_alternative"
+     ],
+     "n": 4,
+     "detail": {
+      "enumeration -> variante_alternative": 1,
+      "variante_alternative -> enumeration": 3
+     }
+    },
+    {
+     "fonctions": [
+      "coordination_entites",
+      "coordination_entites+enumeration"
+     ],
+     "n": 1,
+     "detail": {
+      "coordination_entites -> coordination_entites+enumeration": 1
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration+epithetes_coordonnees",
+      "epithetes_coordonnees"
+     ],
+     "n": 1,
+     "detail": {
+      "enumeration+epithetes_coordonnees -> epithetes_coordonnees": 1
+     }
+    }
+   ]
+  },
+  "sans_D8": {
+   "toutes": [
+    {
+     "fonctions": [
+      "absente",
+      "relation_personnages"
+     ],
+     "n": 6,
+     "detail": {
+      "absente -> relation_personnages": 3,
+      "relation_personnages -> absente": 3
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration",
+      "variante_alternative"
+     ],
+     "n": 4,
+     "detail": {
+      "enumeration -> variante_alternative": 1,
+      "variante_alternative -> enumeration": 3
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "autre"
+     ],
+     "n": 1,
+     "detail": {
+      "autre -> absente": 1
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "ellipse"
+     ],
+     "n": 1,
+     "detail": {
+      "absente -> ellipse": 1
+     }
+    },
+    {
+     "fonctions": [
+      "absente",
+      "residuel"
+     ],
+     "n": 1,
+     "detail": {
+      "residuel -> absente": 1
+     }
+    },
+    {
+     "fonctions": [
+      "coordination_entites",
+      "coordination_entites+enumeration"
+     ],
+     "n": 1,
+     "detail": {
+      "coordination_entites -> coordination_entites+enumeration": 1
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration+epithetes_coordonnees",
+      "epithetes_coordonnees"
+     ],
+     "n": 1,
+     "detail": {
+      "enumeration+epithetes_coordonnees -> epithetes_coordonnees": 1
+     }
+    }
+   ],
+   "paires_appariees_seulement": [
+    {
+     "fonctions": [
+      "enumeration",
+      "variante_alternative"
+     ],
+     "n": 4,
+     "detail": {
+      "enumeration -> variante_alternative": 1,
+      "variante_alternative -> enumeration": 3
+     }
+    },
+    {
+     "fonctions": [
+      "coordination_entites",
+      "coordination_entites+enumeration"
+     ],
+     "n": 1,
+     "detail": {
+      "coordination_entites -> coordination_entites+enumeration": 1
+     }
+    },
+    {
+     "fonctions": [
+      "enumeration+epithetes_coordonnees",
+      "epithetes_coordonnees"
+     ],
+     "n": 1,
+     "detail": {
+      "enumeration+epithetes_coordonnees -> epithetes_coordonnees": 1
+     }
+    }
+   ]
+  }
+ },
+ "tableaux": {
+  "quota": {
+   "F11": {
+    "unites": 4,
+    "constructions_1": 2,
+    "constructions_2": 2,
+    "appariees": 2,
+    "non_appariees_1": 0,
+    "non_appariees_2": 0,
+    "fonction_avec_D8": {
+     "kappa": 0.3333333333333333,
+     "accord_brut": 0.5,
+     "n_elements": 2,
+     "ic95": [
+      0.0,
+      0.39999999999999997
+     ]
+    },
+    "fonction_sans_D8": {
+     "kappa": 0.0,
+     "accord_brut": 0.0,
+     "n_elements": 1,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "representabilite_premiere_lecture": {
+     "kappa": 0.0,
+     "accord_brut": 0.75,
+     "n_elements": 4,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "ambiguite": {
+     "kappa": 0.0,
+     "accord_brut": 0.75,
+     "n_elements": 4,
+     "ic95": [
+      0.0,
+      0.0
+     ]
+    },
+    "phi_identique_sans_E3": 1,
+    "phi_identique_avec_E3": 1
+   },
+   "strate": {
+    "unites": 96,
+    "constructions_1": 150,
+    "constructions_2": 149,
+    "appariees": 145,
+    "non_appariees_1": 5,
+    "non_appariees_2": 4,
+    "fonction_avec_D8": {
+     "kappa": 0.9007731958762886,
+     "accord_brut": 0.9090909090909091,
+     "n_elements": 154,
+     "ic95": [
+      0.845294435877209,
+      0.9492119934566711
+     ]
+    },
+    "fonction_sans_D8": {
+     "kappa": 0.885386119257087,
+     "accord_brut": 0.8955223880597015,
+     "n_elements": 134,
+     "ic95": [
+      0.820093569521346,
+      0.9418227811528578
+     ]
+    },
+    "representabilite_premiere_lecture": {
+     "kappa": 0.9112480739599383,
+     "accord_brut": 0.96875,
+     "n_elements": 96,
+     "ic95": [
+      0.7948470209339774,
+      1.0
+     ]
+    },
+    "ambiguite": {
+     "kappa": 0.7391304347826084,
+     "accord_brut": 0.9791666666666666,
+     "n_elements": 96,
+     "ic95": [
+      0.0,
+      1.0
+     ]
+    },
+    "phi_identique_sans_E3": 55,
+    "phi_identique_avec_E3": 56
+   }
+  },
+  "langue": {
+   "en": {
+    "unites": 48,
+    "constructions_1": 79,
+    "constructions_2": 78,
+    "appariees": 77,
+    "non_appariees_1": 2,
+    "non_appariees_2": 1,
+    "fonction_avec_D8": {
+     "kappa": 0.9028620988725065,
+     "accord_brut": 0.9125,
+     "n_elements": 80,
+     "ic95": [
+      0.8160664135395793,
+      0.9729555792320617
+     ]
+    },
+    "fonction_sans_D8": {
+     "kappa": 0.8848294217275587,
+     "accord_brut": 0.8970588235294118,
+     "n_elements": 68,
+     "ic95": [
+      0.7817878011036135,
+      0.9681432652180741
+     ]
+    },
+    "representabilite_premiere_lecture": {
+     "kappa": 0.8426229508196721,
+     "accord_brut": 0.9375,
+     "n_elements": 48,
+     "ic95": [
+      0.6278966637446501,
+      1.0
+     ]
+    },
+    "ambiguite": {
+     "kappa": 0.6571428571428563,
+     "accord_brut": 0.9791666666666666,
+     "n_elements": 48,
+     "ic95": [
+      0.0,
+      1.0
+     ]
+    },
+    "phi_identique_sans_E3": 26,
+    "phi_identique_avec_E3": 26
+   },
+   "fr": {
+    "unites": 52,
+    "constructions_1": 73,
+    "constructions_2": 73,
+    "appariees": 70,
+    "non_appariees_1": 3,
+    "non_appariees_2": 3,
+    "fonction_avec_D8": {
+     "kappa": 0.8860783211542065,
+     "accord_brut": 0.8947368421052632,
+     "n_elements": 76,
+     "ic95": [
+      0.8057209895490103,
+      0.956663054644427
+     ]
+    },
+    "fonction_sans_D8": {
+     "kappa": 0.8702493343016219,
+     "accord_brut": 0.8805970149253731,
+     "n_elements": 67,
+     "ic95": [
+      0.778809776985376,
+      0.9496864254085056
+     ]
+    },
+    "representabilite_premiere_lecture": {
+     "kappa": 0.9356435643564355,
+     "accord_brut": 0.9807692307692307,
+     "n_elements": 52,
+     "ic95": [
+      0.7678571428571428,
+      1.0
+     ]
+    },
+    "ambiguite": {
+     "kappa": 0.6486486486486489,
+     "accord_brut": 0.9615384615384616,
+     "n_elements": 52,
+     "ic95": [
+      0.0,
+      1.0
+     ]
+    },
+    "phi_identique_sans_E3": 30,
+    "phi_identique_avec_E3": 31
+   }
+  }
+ },
+ "tableau_ensemble": {
+  "unites": 100,
+  "constructions_1": 152,
+  "constructions_2": 151,
+  "appariees": 147,
+  "non_appariees_1": 5,
+  "non_appariees_2": 4,
+  "fonction_avec_D8": {
+   "kappa": 0.8950719698668222,
+   "accord_brut": 0.9038461538461539,
+   "n_elements": 156,
+   "ic95": [
+    0.8377364991614568,
+    0.9470747712006395
+   ]
+  },
+  "fonction_sans_D8": {
+   "kappa": 0.8782394323853046,
+   "accord_brut": 0.8888888888888888,
+   "n_elements": 135,
+   "ic95": [
+    0.8112566381826454,
+    0.9384516818834047
+   ]
+  },
+  "representabilite_premiere_lecture": {
+   "kappa": 0.8849252013808975,
+   "accord_brut": 0.96,
+   "n_elements": 100,
+   "ic95": [
+    0.7603560424512156,
+    0.9749257160565321
+   ]
+  },
+  "ambiguite": {
+   "kappa": 0.651162790697674,
+   "accord_brut": 0.97,
+   "n_elements": 100,
+   "ic95": [
+    -0.013513513513515794,
+    1.0
+   ]
+  },
+  "phi_identique_sans_E3": 56,
+  "phi_identique_avec_E3": 57
+ }
+}

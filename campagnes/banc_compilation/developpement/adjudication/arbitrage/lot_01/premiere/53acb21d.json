@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "53acb21d",
+    "notation": "45B621",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "45B62",
+      "mots": "leave ~ the soldier off duty",
+      "description": "la permission, le soldat qui n'est pas de service ; le libellé ne les redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des soldats dans une compagnie joyeuse",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:soldier",
+            "marque": "non_distinctif",
+            "mots": "soldiers"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:company",
+            "marque": "difference",
+            "mots": "company"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:gay",
+            "marque": "difference",
+            "mots": "gay"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:in",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "in"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(s), soldier), type(v(c), company), propriete(v(c), gay), relation(v(s), in, v(c))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : « in » n'est pas un D3. « gay company » se décompose : les mots-clés donnent « merry company », non ces mots, et le français a deux mots (5.2). Pas de distincts : les soldats font partie de la compagnie. Le soldat est dans le parent : non distinctif ; la permission et le hors-service ne sont pas redits : contexte."
+}

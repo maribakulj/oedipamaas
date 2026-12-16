@@ -1,0 +1,87 @@
+{
+ "appuis_par_couverture": {
+  "uniforme": 7563,
+  "mixte": 411,
+  "mixte_et_temoin_direct": 2
+ },
+ "conditions_de_la_preuve_contre_taille_de_clause": {
+  "egal_a_une_taille_de_clause": 136429,
+  "egal_a_une_taille_hors_meme": 119
+ },
+ "textes_reconstruits": 594,
+ "comptes_egaux_a_la_mesure_stockee": 592,
+ "comptes_differents": 0,
+ "absents_ou_interrompus_dans_la_mesure_stockee": 2,
+ "details_ecarts": [
+  [
+   "fr",
+   "indetermine",
+   28,
+   267,
+   "interrompu dans la mesure stockée"
+  ],
+  [
+   "fr",
+   "negatif",
+   142,
+   176,
+   "interrompu dans la mesure stockée"
+  ]
+ ],
+ "codes_etablis_total": 0,
+ "preuves_sans_aucune_hypothese": 0,
+ "statuts_de_requete_des_codes_conclus": {
+  "compilee": 43329,
+  "partielle": 45374
+ },
+ "natures_des_preuves": {
+  "connaissance_non_attestee+lecture_sens": 125921,
+  "inventaire_non_exhaustif": 2015,
+  "lecture_sens": 2948,
+  "connaissance_non_attestee+inventaire_non_exhaustif+lecture_sens": 2541,
+  "connaissance_non_attestee+inventaire_non_exhaustif": 3090,
+  "inventaire_non_exhaustif+lecture_sens": 33
+ },
+ "controle_formule_H_sur_64_preuves_exactes": {
+  "sans identite / egal / ecart = nb identite": 58,
+  "identite / different / ecart = nb identite": 6
+ },
+ "textes_interrompus_exclus": [
+  [
+   "fr",
+   "indetermine",
+   42,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   70,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   84,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "negatif",
+   126,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "positif",
+   156,
+   "interrompu"
+  ],
+  [
+   "fr",
+   "indetermine",
+   200,
+   "interrompu"
+  ]
+ ]
+}

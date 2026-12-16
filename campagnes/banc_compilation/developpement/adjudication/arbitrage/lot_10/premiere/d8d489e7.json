@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d8d489e7",
+  "notation": "46C1595",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "dans une gare, à un abri",
+   "description": "deux compléments de lieu juxtaposés, à article chacun, tous deux exigés : le second précise le premier",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des groupes prépositionnels à article, non des groupes nominaux nus : l'énumération est écartée (R-9)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« accident in station; shelter (railways) » : une liste, qui se lirait aussi comme deux cas"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:abri_de_chemin_de_fer",
+   "glose": "un abri de voyageurs sur une ligne de chemin de fer",
+   "mots": "abri (chemin de fer)",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« (chemin de fer) » après « abri »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« shelter (railways) »"
+    },
+    {
+     "source": "parent",
+     "citation": "« accident de chemin de fer »",
+     "notation": "46C159"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "46C159",
+   "mots": "de chemin de fer",
+   "description": "les accidents ferroviaires"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un accident dans une gare, à un abri de chemin de fer",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:accident",
+      "marque": "non_distinctif",
+      "mots": "accident"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:gare",
+      "marque": "difference",
+      "mots": "gare"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:dans",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "dans"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "oc:abri_de_chemin_de_fer",
+      "marque": "difference",
+      "mots": "abri (chemin de fer)"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:à",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "à"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(a), accident), type(v(g), gare), relation(v(a), dans, v(g)), type(v(b), 'oc:abri_de_chemin_de_fer'), relation(v(a), 'à', v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "énumération : un accident dans une gare, ou bien à un abri (un seul lieu suffit)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« dans une gare », « à un abri » : des termes qui portent chacun un article et une préposition, non des groupes nominaux nus (3.1, R-9)"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "La virgule entre deux compléments de lieu fait un D1. R-9 écarte l'énumération (termes à article) : il reste la conjonction, un accident à un abri dans une gare. L'anglais (« in station; shelter ») suggère deux cas : la portée de R-9 sur des groupes prépositionnels est douteuse (O-17), signalée. « (chemin de fer) » marque le sens de « abri » : un concept (5.4). L'accident, dans le parent et toutes les sœurs, est non distinctif ; c'est un référent (pas un nom d'action)."
+}

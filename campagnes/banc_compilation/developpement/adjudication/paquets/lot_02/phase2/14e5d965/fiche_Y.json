@@ -1,0 +1,234 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "14e5d965",
+  "notation": "71E222",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71E22",
+   "mots": "Aaron offre des sacrifices (Lévitique 9)",
+   "description": "le parent : les sacrifices d'Aaron ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Dieu envoie un feu qui consume les offrandes posées sur l'autel",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIEU",
+      "marque": "non_distinctif",
+      "mots": "Dieu"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:feu",
+      "marque": "difference",
+      "mots": "feu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:offrande",
+      "marque": "difference",
+      "mots": "offrandes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:autel",
+      "marque": "difference",
+      "mots": "l'autel"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:envoyer",
+      "marque": "difference",
+      "mots": "envoie"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Dieu envoie"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "envoie un feu"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:consumer",
+      "marque": "difference",
+      "mots": "consume"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "un feu qui consume"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "consume les offrandes"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:sur",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "sur"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['DIEU']), type(v(y), feu), type(v(z), offrande), type(v(u), autel), evenement(v(v), envoyer), role(v(v), agent, v(x)), role(v(v), patient, v(y)), evenement(v(w), consumer), role(v(w), agent, v(y)), role(v(w), patient, v(z)), relation(v(z), sur, v(u))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "Dieu envoie un feu qui, sur l'autel, consume les offrandes (l'autel est le lieu de la consomption)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIEU",
+      "marque": "non_distinctif",
+      "mots": "Dieu"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:feu",
+      "marque": "difference",
+      "mots": "feu"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:offrande",
+      "marque": "difference",
+      "mots": "offrandes"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:autel",
+      "marque": "difference",
+      "mots": "l'autel"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:envoyer",
+      "marque": "difference",
+      "mots": "envoie"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Dieu envoie"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "envoie un feu"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:consumer",
+      "marque": "difference",
+      "mots": "consume"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "un feu qui consume"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "consume les offrandes"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "lieu",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "sur"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['DIEU']), type(v(y), feu), type(v(z), offrande), type(v(u), autel), evenement(v(v), envoyer), role(v(v), agent, v(x)), role(v(v), patient, v(y)), evenement(v(w), consumer), role(v(w), agent, v(y)), role(v(w), patient, v(z)), role(v(w), lieu, v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : une seule figure (Dieu), le feu et les offrandes sont des choses : pas de D2. Le rattachement de « sur l'autel » (aux offrandes ou à la consomption) n'est tranché par aucune source : deux lectures. Dieu est dans la seule sœur : non_distinctif."
+}

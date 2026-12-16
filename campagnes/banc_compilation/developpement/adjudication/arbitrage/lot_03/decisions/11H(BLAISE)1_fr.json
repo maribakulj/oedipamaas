@@ -1,0 +1,51 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11H(BLAISE)1",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/8a56b7dc.json",
+  "empreinte": "31e52102fd5ab5451a76c7e0465ab9235d6e8ea03694472c82fdd0c3c7c71343"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/8a56b7dc/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/8a56b7dc/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme (Blaise ; aspects spécifiques) ; « saint » type de Blaise, hors de tout theme",
+   "valeur_Y": "deux themes, dont (Blaise ; un référent concept lex:saint)",
+   "valeur_premiere": "un theme (Blaise ; aspects spécifiques)",
+   "decision": "theme de rubrique et theme du « ~ » (sujets Blaise ; aspect : le type saint de Blaise)",
+   "retenue": "nouvelle",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« ... - jeunesse du saint » : « saint » est la place du nom dans le gabarit",
+     "notation": "11H(BLAISE)2"
+    },
+    {
+     "source": "libelle",
+     "citation": "« aspects spécifiques ~ saint »"
+    }
+   ],
+   "motif": "4.9 : le générique « saint » désigne X : un seul référent, jamais un second (Y). 4.3 : un « ~ » s'écrit toujours par un theme, sujets ce qui le précède, aspect ce qui le suit (X n'en écrit pas). Aspect = le type saint de Blaise.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première fondait la rubrique et le « ~ » en un seul theme ; le 4.3 en veut un pour le « ~ »."
+ },
+ "fiche_adjugee": "adjugees/8a56b7dc.json",
+ "regles_creees": []
+}

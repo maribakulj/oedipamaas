@@ -1,0 +1,146 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fd3cc35a",
+  "notation": "71W64(Job 41)",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Can you draw out Leviathan' ~ God speaks to Job",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Behold Behemoth' ~ God speaks to Job » : le même gabarit",
+     "notation": "71W64(Job 40:15-24)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71W64(...)",
+   "mots": "from out of the whirlwind",
+   "description": "Dieu parle du milieu de la tornade ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite des paroles « Peux-tu tirer Léviathan », sous l'aspect de Dieu parlant à Job",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:can_you_draw_out_leviathan",
+      "marque": "difference",
+      "mots": "'Can you draw out Leviathan'"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GOD",
+      "marque": "non_distinctif",
+      "mots": "God"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:speak",
+      "marque": "non_distinctif",
+      "mots": "speaks"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "non_distinctif",
+      "mots": "God speaks"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOB",
+      "marque": "non_distinctif",
+      "mots": "Job"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "destinataire",
+      "participant": "e5",
+      "marque": "non_distinctif",
+      "mots": "to Job"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e5"
+      ],
+      "marque": "non_distinctif"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5",
+       "e6",
+       "e7"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre les paroles citées et la scène où Dieu parle à Job"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Un D9 (aspect) : le « ~ » s'écrit par un theme (4.3), de sujet ce qui précède (les paroles citées) et d'aspect la scène (« Dieu parle à Job ») ; il est commun au parent et aux sœurs : non distinctif. Les paroles citées sont un contenu de parole, non figuré : un référent concept de type le contenu, sans son événement ni ses participants (5.6, R-25, R-27). Pas de D6 : la référence est dans la notation, non dans le libellé. Doute : les mots-clés (« Leviathan », « fishing-rod ») suggèrent que le passage est illustré, Léviathan figuré."
+}

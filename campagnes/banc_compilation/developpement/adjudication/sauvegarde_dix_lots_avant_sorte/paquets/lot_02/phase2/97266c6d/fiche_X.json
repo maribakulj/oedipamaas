@@ -1,0 +1,156 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "97266c6d",
+  "notation": "73C7423",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "Jésus-Christ, à propos d'un partage d'héritage, dit : '... gardez-vous de toute espèce de convoitise ...'(Luc 12:15)",
+   "precisions": {
+    "deux_points_aspects": [
+     "contexte_restrictif"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » qui introduit des paroles après un contexte (« à propos d'un partage d'héritage, dit »)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luc 12:15)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre biblique suivi de numéros, entre parenthèses, après des paroles citées"
+    },
+    {
+     "source": "soeurs",
+     "notation": "73C7421",
+     "citation": "« (Matthieu 6:19; Luc 12:21) » : le même renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C742",
+   "mots": "doctrine de Jésus-Christ ~ les possessions",
+   "description": "la doctrine du Christ sur les possessions, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jésus-Christ dit « gardez-vous de toute espèce de convoitise », à propos d'un partage d'héritage",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JESUS-CHRIST",
+      "marque": "non_distinctif",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:dire",
+      "marque": "difference",
+      "mots": "dit"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Jésus-Christ"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:se_garder_de_toute_espèce_de_convoitise",
+      "marque": "difference",
+      "mots": "gardez-vous de toute espèce de convoitise"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "theme",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "gardez-vous de toute espèce de convoitise"
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "predicat": "lex:partage",
+      "marque": "difference",
+      "mots": "partage"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:héritage",
+      "marque": "difference",
+      "mots": "héritage"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "partage d'héritage"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:à_propos_de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "à propos"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['JESUS-CHRIST']), evenement(v(e2), dire), role(v(e2), agent, v(e1)), type(v(e4), 'se_garder_de_toute_espèce_de_convoitise'), role(v(e2), theme, v(e4)), evenement(v(e6), partage), type(v(e7), 'héritage'), role(v(e6), patient, v(e7)), relation(v(e2), 'à_propos_de', v(e6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D9 : le « : » de discours rapporté ne tient dans aucune des trois valeurs ; j'ai pris contexte_restrictif (le contexte « partage d'héritage » est exigé). Une seule figure : pas de D2. Le contenu de la parole : concept, rôle theme (5.6). Le renvoi (Luc 12:15) est hors de Φ. Le mot « dit » est hors des attributs du guide."
+}

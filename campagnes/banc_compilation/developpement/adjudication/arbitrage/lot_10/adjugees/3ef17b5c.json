@@ -1,0 +1,94 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3ef17b5c",
+  "notation": "57A7",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Benevolence, Beneficence",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« beneficence » et « benevolence » : les deux termes, séparés (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Bienfaisance, Bienveillance » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après des noms cités (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la personnification de la Bienveillance ou de la Bienfaisance, désignée par les titres de Ripa",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BENEFICIO",
+       "BENEVOLENZA O AFFETTIONE"
+      ],
+      "marque": "difference",
+      "mots": "'Beneficio', 'Benevolenza o Affettione'"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:benevolence",
+        "lex:beneficence"
+       ]
+      },
+      "marque": "difference",
+      "mots": "Benevolence, Beneficence"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BENEFICIO', 'BENEVOLENZA O AFFETTIONE']), ou([type(v(x1), benevolence), type(v(x1), beneficence)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : D1 « Benevolence, Beneficence », énumération (3.2), des types en union. Les titres de Ripa sont des clés d'un même référent (5.3, R-15) ; le « o » italien n'est pas un déclencheur ; le « ; » sépare deux désignations (R-21). « (Ripa) » : renvoi hors de Φ. Rien n'est dans le parent ni toutes les sœurs : différence."
+}

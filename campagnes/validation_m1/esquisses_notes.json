@@ -1,0 +1,1202 @@
+[
+ {
+  "k": 1,
+  "notation": "42D21",
+  "ce_qui_distingue_le_negatif": "cérémonie civile en vêtements ordinaires (autre subdivision de 42D2) au lieu du couple en tenue de noces",
+  "ce_qui_manque_a_l_indetermine": "un seul personnage, occasion non identifiée ; le vêtement blanc peut relever d'autres rites"
+ },
+ {
+  "k": 2,
+  "notation": "45M2",
+  "ce_qui_distingue_le_negatif": "réfugiés seuls (45M sans militaires) : la présence des deux groupes est la condition décisive",
+  "ce_qui_manque_a_l_indetermine": "identité militaire non établie, contexte de conflit absent"
+ },
+ {
+  "k": 3,
+  "notation": "25I143",
+  "ce_qui_distingue_le_negatif": "rive naturelle hors de la ville (paysage fluvial) au lieu du bord maçonné urbain",
+  "ce_qui_manque_a_l_indetermine": "le bord de l'eau n'est pas visible"
+ },
+ {
+  "k": 4,
+  "notation": "24B5",
+  "ce_qui_distingue_le_negatif": "l'astre comme disque dans le ciel (24B parent) sans relief détaillé",
+  "ce_qui_manque_a_l_indetermine": "nature du sol non identifiée"
+ },
+ {
+  "k": 5,
+  "notation": "25GG22",
+  "ce_qui_distingue_le_negatif": "fruits d'une plante fabuleuse (25GG21) au lieu d'autres productions",
+  "ce_qui_manque_a_l_indetermine": "caractère merveilleux et nature de la production indéterminés"
+ },
+ {
+  "k": 6,
+  "notation": "42D36",
+  "ce_qui_distingue_le_negatif": "mauvais mari au lieu de la mauvaise épouse (rôles inversés)",
+  "ce_qui_manque_a_l_indetermine": "aucun des deux n'est désigné comme fautif"
+ },
+ {
+  "k": 7,
+  "notation": "25F27",
+  "ce_qui_distingue_le_negatif": "poissons au lieu de mammifères aquatiques",
+  "ce_qui_manque_a_l_indetermine": "animal non identifiable"
+ },
+ {
+  "k": 8,
+  "notation": "25F62(TUNNY)",
+  "ce_qui_distingue_le_negatif": "autre poisson nommé (espadon)",
+  "ce_qui_manque_a_l_indetermine": "espèce non identifiable"
+ },
+ {
+  "k": 9,
+  "notation": "25D4312",
+  "ce_qui_distingue_le_negatif": "forage à terre au lieu de la structure en mer",
+  "ce_qui_manque_a_l_indetermine": "nature de la structure indéterminée"
+ },
+ {
+  "k": 10,
+  "notation": "44BB15122",
+  "ce_qui_distingue_le_negatif": "enfant d'un souverain masculin (44B15122 sans BB)",
+  "ce_qui_manque_a_l_indetermine": "filiation et sexe du souverain inconnus"
+ },
+ {
+  "k": 11,
+  "notation": "46B355",
+  "ce_qui_distingue_le_negatif": "affiche de vente (autre moyen publicitaire)",
+  "ce_qui_manque_a_l_indetermine": "fonction commerciale non établie"
+ },
+ {
+  "k": 12,
+  "notation": "44B1171",
+  "ce_qui_distingue_le_negatif": "le seigneur féodal (44B117) au lieu de son subordonné",
+  "ce_qui_manque_a_l_indetermine": "nature du rapport non dite"
+ },
+ {
+  "k": 13,
+  "notation": "49B431",
+  "ce_qui_distingue_le_negatif": "un seul enseignant face à des élèves",
+  "ce_qui_manque_a_l_indetermine": "statut universitaire non établi"
+ },
+ {
+  "k": 14,
+  "notation": "41C7422",
+  "ce_qui_distingue_le_negatif": "tabatière au lieu du contenant à havanes",
+  "ce_qui_manque_a_l_indetermine": "contenu invisible"
+ },
+ {
+  "k": 15,
+  "notation": "46C15941",
+  "ce_qui_distingue_le_negatif": "poste d'aiguillage sans catastrophe",
+  "ce_qui_manque_a_l_indetermine": "fonction du bâtiment et lien avec la catastrophe non établis"
+ },
+ {
+  "k": 16,
+  "notation": "48C7326(...)",
+  "ce_qui_distingue_le_negatif": "instrument à archet (48C731)",
+  "ce_qui_manque_a_l_indetermine": "instrument non identifié"
+ },
+ {
+  "k": 17,
+  "notation": "25HH1191",
+  "ce_qui_distingue_le_negatif": "vue réaliste (sans HH)",
+  "ce_qui_manque_a_l_indetermine": "concrétions invisibles, caractère idéal non établi"
+ },
+ {
+  "k": 18,
+  "notation": "41A634",
+  "ce_qui_distingue_le_negatif": "autre tracé de parc, sans chemin égarant",
+  "ce_qui_manque_a_l_indetermine": "support et usage du tracé inconnus"
+ },
+ {
+  "k": 19,
+  "notation": "46D52",
+  "ce_qui_distingue_le_negatif": "typographe au lieu de celui qui recueille l'information",
+  "ce_qui_manque_a_l_indetermine": "profession non établie"
+ },
+ {
+  "k": 20,
+  "notation": "49BB4425",
+  "ce_qui_distingue_le_negatif": "étudiants masculins (sans BB)",
+  "ce_qui_manque_a_l_indetermine": "statut et période non établis"
+ },
+ {
+  "k": 21,
+  "notation": "41C67",
+  "ce_qui_distingue_le_negatif": "sel et poivre au lieu des condiments liquides",
+  "ce_qui_manque_a_l_indetermine": "contenu non identifié"
+ },
+ {
+  "k": 22,
+  "notation": "48CC7312",
+  "ce_qui_distingue_le_negatif": "intérieur (sans CC)",
+  "ce_qui_manque_a_l_indetermine": "instrument non identifié, pas de jeu"
+ },
+ {
+  "k": 23,
+  "notation": "43B613",
+  "ce_qui_distingue_le_negatif": "autre agrès (balançoire suspendue)",
+  "ce_qui_manque_a_l_indetermine": "dispositif incomplet et inutilisé"
+ },
+ {
+  "k": 24,
+  "notation": "26C21",
+  "ce_qui_distingue_le_negatif": "division par direction au lieu de l'intensité",
+  "ce_qui_manque_a_l_indetermine": "absence de graduation"
+ },
+ {
+  "k": 25,
+  "notation": "44B119",
+  "ce_qui_distingue_le_negatif": "souverain légitime",
+  "ce_qui_manque_a_l_indetermine": "nature du pouvoir non dite"
+ },
+ {
+  "k": 26,
+  "notation": "25FF6",
+  "ce_qui_distingue_le_negatif": "créature fabuleuse d'un autre type (oiseau/mammifère)",
+  "ce_qui_manque_a_l_indetermine": "caractère fabuleux non établi"
+ },
+ {
+  "k": 27,
+  "notation": "48A8311",
+  "ce_qui_distingue_le_negatif": "vente aux enchères",
+  "ce_qui_manque_a_l_indetermine": "rôle commercial non établi"
+ },
+ {
+  "k": 28,
+  "notation": "46AA612",
+  "ce_qui_distingue_le_negatif": "conseil masculin (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "fonction non attribuée"
+ },
+ {
+  "k": 29,
+  "notation": "23U23",
+  "ce_qui_distingue_le_negatif": "sablier au lieu de l'instrument à liquide",
+  "ce_qui_manque_a_l_indetermine": "fonction horaire non établie"
+ },
+ {
+  "k": 30,
+  "notation": "43A1452",
+  "ce_qui_distingue_le_negatif": "autre fête (jour des morts)",
+  "ce_qui_manque_a_l_indetermine": "date et coutume non établies"
+ },
+ {
+  "k": 31,
+  "notation": "47G3355",
+  "ce_qui_distingue_le_negatif": "menuiserie de la carcasse au lieu de la garniture",
+  "ce_qui_manque_a_l_indetermine": "action non montrée"
+ },
+ {
+  "k": 32,
+  "notation": "42A21194",
+  "ce_qui_distingue_le_negatif": "autre naissance inhabituelle (siège)",
+  "ce_qui_manque_a_l_indetermine": "aucun signe de la membrane"
+ },
+ {
+  "k": 33,
+  "notation": "46C151",
+  "ce_qui_distingue_le_negatif": "transport routier",
+  "ce_qui_manque_a_l_indetermine": "aucun véhicule, usage inconnu"
+ },
+ {
+  "k": 34,
+  "notation": "25F35(PEACOCK)",
+  "ce_qui_distingue_le_negatif": "autre oiseau nommé",
+  "ce_qui_manque_a_l_indetermine": "plume seule"
+ },
+ {
+  "k": 35,
+  "notation": "41A7212",
+  "ce_qui_distingue_le_negatif": "tabouret",
+  "ce_qui_manque_a_l_indetermine": "forme cachée"
+ },
+ {
+  "k": 36,
+  "notation": "25FF38(PHEASANT)",
+  "ce_qui_distingue_le_negatif": "animal réel (sans FF)",
+  "ce_qui_manque_a_l_indetermine": "caractère fabuleux non établi"
+ },
+ {
+  "k": 37,
+  "notation": "25GG4(HOP)",
+  "ce_qui_distingue_le_negatif": "plante réelle (sans GG)",
+  "ce_qui_manque_a_l_indetermine": "espèce et caractère merveilleux non établis"
+ },
+ {
+  "k": 38,
+  "notation": "42E33",
+  "ce_qui_distingue_le_negatif": "dalle funéraire",
+  "ce_qui_manque_a_l_indetermine": "fonction funéraire non établie"
+ },
+ {
+  "k": 39,
+  "notation": "48CC7562",
+  "ce_qui_distingue_le_negatif": "intérieur (sans CC)",
+  "ce_qui_manque_a_l_indetermine": "chant non établi"
+ },
+ {
+  "k": 40,
+  "notation": "44A3",
+  "ce_qui_distingue_le_negatif": "armoiries au lieu de l'étoffe",
+  "ce_qui_manque_a_l_indetermine": "valeur emblématique non établie"
+ },
+ {
+  "k": 41,
+  "notation": "31A454",
+  "ce_qui_distingue_le_negatif": "hybride à partie mammifère",
+  "ce_qui_manque_a_l_indetermine": "partie animale cachée"
+ },
+ {
+  "k": 42,
+  "notation": "31A4642",
+  "ce_qui_distingue_le_negatif": "folie furieuse",
+  "ce_qui_manque_a_l_indetermine": "trouble non établi"
+ },
+ {
+  "k": 43,
+  "notation": "31A2154",
+  "ce_qui_distingue_le_negatif": "os de la main",
+  "ce_qui_manque_a_l_indetermine": "os non identifiés"
+ },
+ {
+  "k": 44,
+  "notation": "41D11",
+  "ce_qui_distingue_le_negatif": "portrait",
+  "ce_qui_manque_a_l_indetermine": "destination de l'image inconnue"
+ },
+ {
+  "k": 45,
+  "notation": "31AA51111",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "image renvoyée non visible"
+ },
+ {
+  "k": 46,
+  "notation": "31A25231",
+  "ce_qui_distingue_le_negatif": "paumes jointes",
+  "ce_qui_manque_a_l_indetermine": "geste non visible"
+ },
+ {
+  "k": 47,
+  "notation": "31A215",
+  "ce_qui_distingue_le_negatif": "membre supérieur",
+  "ce_qui_manque_a_l_indetermine": "os non identifié"
+ },
+ {
+  "k": 48,
+  "notation": "31AA5349",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "sexe et caractère postiche non établis"
+ },
+ {
+  "k": 49,
+  "notation": "41D211(ROBE À LA POLONAISE)",
+  "ce_qui_distingue_le_negatif": "autre type nommé (chemise à la Reine)",
+  "ce_qui_manque_a_l_indetermine": "forme distinctive invisible"
+ },
+ {
+  "k": 50,
+  "notation": "31AA58",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "finalité de l'effort non établie"
+ },
+ {
+  "k": 51,
+  "notation": "31A4155",
+  "ce_qui_distingue_le_negatif": "béquilles sans appareil sur la jambe",
+  "ce_qui_manque_a_l_indetermine": "appareil invisible"
+ },
+ {
+  "k": 52,
+  "notation": "31AA22552",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "auteur et sexe inconnus"
+ },
+ {
+  "k": 53,
+  "notation": "31AA431",
+  "ce_qui_distingue_le_negatif": "jumeaux (naissance multiple ordinaire)",
+  "ce_qui_manque_a_l_indetermine": "lien et simultanéité non établis"
+ },
+ {
+  "k": 54,
+  "notation": "31A631",
+  "ce_qui_distingue_le_negatif": "vomissement (notation parente)",
+  "ce_qui_manque_a_l_indetermine": "phénomène non identifié"
+ },
+ {
+  "k": 55,
+  "notation": "41D2655",
+  "ce_qui_distingue_le_negatif": "bouquet tenu à la main",
+  "ce_qui_manque_a_l_indetermine": "nature de l'ornement inconnue"
+ },
+ {
+  "k": 56,
+  "notation": "41D211(CHEMISE À LA REINE)",
+  "ce_qui_distingue_le_negatif": "autre type nommé (robe à la polonaise)",
+  "ce_qui_manque_a_l_indetermine": "coupe invisible"
+ },
+ {
+  "k": 57,
+  "notation": "31AA345",
+  "ce_qui_distingue_le_negatif": "saveur douce",
+  "ce_qui_manque_a_l_indetermine": "saveur non indiquée"
+ },
+ {
+  "k": 58,
+  "notation": "31AA2256",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "sexe inconnu"
+ },
+ {
+  "k": 59,
+  "notation": "31AA223613",
+  "ce_qui_distingue_le_negatif": "corps masculin (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "nature et contexte inconnus"
+ },
+ {
+  "k": 60,
+  "notation": "31AA2121",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "sexe inconnu"
+ },
+ {
+  "k": 61,
+  "notation": "31A4623(...)",
+  "ce_qui_distingue_le_negatif": "maladie non transmissible",
+  "ce_qui_manque_a_l_indetermine": "maladie non nommée"
+ },
+ {
+  "k": 62,
+  "notation": "31A4121",
+  "ce_qui_distingue_le_negatif": "surdité seule",
+  "ce_qui_manque_a_l_indetermine": "handicap non établi"
+ },
+ {
+  "k": 63,
+  "notation": "31A2233",
+  "ce_qui_distingue_le_negatif": "foie",
+  "ce_qui_manque_a_l_indetermine": "organe non désigné"
+ },
+ {
+  "k": 64,
+  "notation": "31A2245",
+  "ce_qui_distingue_le_negatif": "pied",
+  "ce_qui_manque_a_l_indetermine": "extrémité cachée"
+ },
+ {
+  "k": 65,
+  "notation": "41D14",
+  "ce_qui_distingue_le_negatif": "tailleur exécutant",
+  "ce_qui_manque_a_l_indetermine": "rôle créateur non établi"
+ },
+ {
+  "k": 66,
+  "notation": "31AA5333",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "coiffure invisible"
+ },
+ {
+  "k": 67,
+  "notation": "31AA455",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "hybridité non établie"
+ },
+ {
+  "k": 68,
+  "notation": "31AA22611",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "nature de la tache inconnue"
+ },
+ {
+  "k": 69,
+  "notation": "41D2121(BOLERO)",
+  "ce_qui_distingue_le_negatif": "autre vêtement nommé",
+  "ce_qui_manque_a_l_indetermine": "vêtement caché"
+ },
+ {
+  "k": 70,
+  "notation": "31AA4524",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "hybridité non établie"
+ },
+ {
+  "k": 71,
+  "notation": "11I72(JUDAS ISCARIOT)1",
+  "ce_qui_distingue_le_negatif": "épisode évangélique (dans le récit)",
+  "ce_qui_manque_a_l_indetermine": "personnage non nommé, rôle d'origine non dit"
+ },
+ {
+  "k": 72,
+  "notation": "11H(ACHATIUS)37",
+  "ce_qui_distingue_le_negatif": "supplice",
+  "ce_qui_manque_a_l_indetermine": "identité et état intérieur non établis"
+ },
+ {
+  "k": 73,
+  "notation": "11H(PANTALEON)11",
+  "ce_qui_distingue_le_negatif": "supplice",
+  "ce_qui_manque_a_l_indetermine": "identité et rôle de protecteur non établis"
+ },
+ {
+  "k": 74,
+  "notation": "11H(MAURICE)34",
+  "ce_qui_distingue_le_negatif": "martyre au lieu de l'apparition",
+  "ce_qui_manque_a_l_indetermine": "objet de la vision absent"
+ },
+ {
+  "k": 75,
+  "notation": "11HH(MONICA)41",
+  "ce_qui_distingue_le_negatif": "autre épisode (départ de Carthage)",
+  "ce_qui_manque_a_l_indetermine": "personnages non identifiés"
+ },
+ {
+  "k": 76,
+  "notation": "11H(IGNATIUS OF ANTIOCH)131",
+  "ce_qui_distingue_le_negatif": "martyre",
+  "ce_qui_manque_a_l_indetermine": "identité et objet de l'acte inconnus"
+ },
+ {
+  "k": 77,
+  "notation": "11HH(SOPHIA)4",
+  "ce_qui_distingue_le_negatif": "martyre",
+  "ce_qui_manque_a_l_indetermine": "identité non établie"
+ },
+ {
+  "k": 78,
+  "notation": "11I63(EVE)3",
+  "ce_qui_distingue_le_negatif": "épisode biblique",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 79,
+  "notation": "11I62(ENOCH)5",
+  "ce_qui_distingue_le_negatif": "récit scripturaire",
+  "ce_qui_manque_a_l_indetermine": "personnage et source non identifiés"
+ },
+ {
+  "k": 80,
+  "notation": "11I62(OBADIAH)6",
+  "ce_qui_distingue_le_negatif": "épisode de son vivant",
+  "ce_qui_manque_a_l_indetermine": "défunt non identifié"
+ },
+ {
+  "k": 81,
+  "notation": "11H(MATTHEW)13",
+  "ce_qui_distingue_le_negatif": "vocation au lieu de la fondation",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 82,
+  "notation": "11H(GEREON)12",
+  "ce_qui_distingue_le_negatif": "martyre",
+  "ce_qui_manque_a_l_indetermine": "action d'enseigner non établie"
+ },
+ {
+  "k": 83,
+  "notation": "11HH(CUNERA)2",
+  "ce_qui_distingue_le_negatif": "mort au lieu de l'enfance",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 84,
+  "notation": "82AA(BRUNHILD)",
+  "ce_qui_distingue_le_negatif": "autre personnage de la même légende",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 85,
+  "notation": "11H(JOACHIM)12",
+  "ce_qui_distingue_le_negatif": "autre épisode (Porte dorée)",
+  "ce_qui_manque_a_l_indetermine": "personnage seul, non identifié"
+ },
+ {
+  "k": 86,
+  "notation": "11H(JOHN DAMASCENE)0",
+  "ce_qui_distingue_le_negatif": "scène individuelle",
+  "ce_qui_manque_a_l_indetermine": "identification impossible"
+ },
+ {
+  "k": 87,
+  "notation": "11H(COSMAS & DAMIAN)37",
+  "ce_qui_distingue_le_negatif": "miracle de guérison",
+  "ce_qui_manque_a_l_indetermine": "identité non établie"
+ },
+ {
+  "k": 88,
+  "notation": "11H(HUGH OF LINCOLN)33",
+  "ce_qui_distingue_le_negatif": "attribut au lieu de l'épisode ascétique",
+  "ce_qui_manque_a_l_indetermine": "personnage et renoncement non établis"
+ },
+ {
+  "k": 89,
+  "notation": "11H(STEPHEN)34",
+  "ce_qui_distingue_le_negatif": "lapidation (mort)",
+  "ce_qui_manque_a_l_indetermine": "objet de la vision absent"
+ },
+ {
+  "k": 90,
+  "notation": "11I62(THREE HEBREWS)4",
+  "ce_qui_distingue_le_negatif": "épisode biblique",
+  "ce_qui_manque_a_l_indetermine": "identité et geste non établis"
+ },
+ {
+  "k": 91,
+  "notation": "11H(QUINTIN)0",
+  "ce_qui_distingue_le_negatif": "scène individuelle",
+  "ce_qui_manque_a_l_indetermine": "identification impossible"
+ },
+ {
+  "k": 92,
+  "notation": "11H(GERVASE & PROTASE)2",
+  "ce_qui_distingue_le_negatif": "événement posthume",
+  "ce_qui_manque_a_l_indetermine": "personnages non identifiés"
+ },
+ {
+  "k": 93,
+  "notation": "11H(THOMAS)6",
+  "ce_qui_distingue_le_negatif": "incrédulité",
+  "ce_qui_manque_a_l_indetermine": "action et identité non établies"
+ },
+ {
+  "k": 94,
+  "notation": "12L13(THOR)2",
+  "ce_qui_distingue_le_negatif": "exploit guerrier",
+  "ce_qui_manque_a_l_indetermine": "relation non établie"
+ },
+ {
+  "k": 95,
+  "notation": "11HH(JUSTA & RUFINA)35",
+  "ce_qui_distingue_le_negatif": "destruction de l'idole",
+  "ce_qui_manque_a_l_indetermine": "contenu de l'échange non dit"
+ },
+ {
+  "k": 96,
+  "notation": "11H(ANTONY ABBOT)119",
+  "ce_qui_distingue_le_negatif": "tentation",
+  "ce_qui_manque_a_l_indetermine": "geste de protection et menace absents"
+ },
+ {
+  "k": 97,
+  "notation": "11H(SIXTUS II)32",
+  "ce_qui_distingue_le_negatif": "martyre",
+  "ce_qui_manque_a_l_indetermine": "identité et acte non établis"
+ },
+ {
+  "k": 98,
+  "notation": "11HH(WILGEFORTIS)13",
+  "ce_qui_distingue_le_negatif": "crucifixion",
+  "ce_qui_manque_a_l_indetermine": "identité et acte fondateur non établis"
+ },
+ {
+  "k": 99,
+  "notation": "12C13(AMON-RE)78",
+  "ce_qui_distingue_le_negatif": "union divine (amours)",
+  "ce_qui_manque_a_l_indetermine": "identité et victoire non établies"
+ },
+ {
+  "k": 100,
+  "notation": "11H(BLAISE)2",
+  "ce_qui_distingue_le_negatif": "martyre",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 101,
+  "notation": "42D254",
+  "ce_qui_distingue_le_negatif": "repas de noces le jour même au lieu de la célébration commémorative",
+  "ce_qui_manque_a_l_indetermine": "occasion non dite"
+ },
+ {
+  "k": 102,
+  "notation": "31B6235",
+  "ce_qui_distingue_le_negatif": "bâillement (autre expression de la bouche)",
+  "ce_qui_manque_a_l_indetermine": "activité de la bouche non établie"
+ },
+ {
+  "k": 103,
+  "notation": "44G36",
+  "ce_qui_distingue_le_negatif": "exposition publique devant la foule",
+  "ce_qui_manque_a_l_indetermine": "exécution non établie"
+ },
+ {
+  "k": 104,
+  "notation": "43C14",
+  "ce_qui_distingue_le_negatif": "jeu bienveillant avec l'animal",
+  "ce_qui_manque_a_l_indetermine": "intention non établie"
+ },
+ {
+  "k": 105,
+  "notation": "31E2362192",
+  "ce_qui_distingue_le_negatif": "plat au lieu de la pique",
+  "ce_qui_manque_a_l_indetermine": "objet non identifié"
+ },
+ {
+  "k": 106,
+  "notation": "46A637",
+  "ce_qui_distingue_le_negatif": "ouverture au lieu de la fin",
+  "ce_qui_manque_a_l_indetermine": "moment non établi"
+ },
+ {
+  "k": 107,
+  "notation": "31AA25161",
+  "ce_qui_distingue_le_negatif": "un seul bras",
+  "ce_qui_manque_a_l_indetermine": "geste caché"
+ },
+ {
+  "k": 108,
+  "notation": "48C149",
+  "ce_qui_distingue_le_negatif": "édifice intact",
+  "ce_qui_manque_a_l_indetermine": "nature de l'amas inconnue"
+ },
+ {
+  "k": 109,
+  "notation": "47G3",
+  "ce_qui_distingue_le_negatif": "travaux en sous-sol",
+  "ce_qui_manque_a_l_indetermine": "aucune activité"
+ },
+ {
+  "k": 110,
+  "notation": "31AA141",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "bas du corps hors champ"
+ },
+ {
+  "k": 111,
+  "notation": "46B3312",
+  "ce_qui_distingue_le_negatif": "l'instrument de pesée seul",
+  "ce_qui_manque_a_l_indetermine": "objets non identifiés"
+ },
+ {
+  "k": 112,
+  "notation": "43C415",
+  "ce_qui_distingue_le_negatif": "maillet au sol",
+  "ce_qui_manque_a_l_indetermine": "aucun joueur"
+ },
+ {
+  "k": 113,
+  "notation": "42D39",
+  "ce_qui_distingue_le_negatif": "époux fidèles",
+  "ce_qui_manque_a_l_indetermine": "lien entre les personnages inconnu"
+ },
+ {
+  "k": 114,
+  "notation": "31AA2341",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "posture cachée"
+ },
+ {
+  "k": 115,
+  "notation": "31A27631",
+  "ce_qui_distingue_le_negatif": "vol sans support",
+  "ce_qui_manque_a_l_indetermine": "support invisible"
+ },
+ {
+  "k": 116,
+  "notation": "31A523",
+  "ce_qui_distingue_le_negatif": "autre soin du corps",
+  "ce_qui_manque_a_l_indetermine": "action invisible"
+ },
+ {
+  "k": 117,
+  "notation": "49N1",
+  "ce_qui_distingue_le_negatif": "lecture silencieuse solitaire",
+  "ce_qui_manque_a_l_indetermine": "action non établie"
+ },
+ {
+  "k": 118,
+  "notation": "31B6263",
+  "ce_qui_distingue_le_negatif": "geste du front",
+  "ce_qui_manque_a_l_indetermine": "geste ambigu"
+ },
+ {
+  "k": 119,
+  "notation": "31AA2744",
+  "ce_qui_distingue_le_negatif": "homme (sans AA)",
+  "ce_qui_manque_a_l_indetermine": "objet frappé hors champ"
+ },
+ {
+  "k": 120,
+  "notation": "45A1411",
+  "ce_qui_distingue_le_negatif": "combat entre armées",
+  "ce_qui_manque_a_l_indetermine": "cause des morts inconnue"
+ },
+ {
+  "k": 121,
+  "notation": "47C35",
+  "ce_qui_distingue_le_negatif": "sciage au lieu de l'usinage de surface",
+  "ce_qui_manque_a_l_indetermine": "outil et geste invisibles"
+ },
+ {
+  "k": 122,
+  "notation": "45A231",
+  "ce_qui_distingue_le_negatif": "horreurs de la guerre",
+  "ce_qui_manque_a_l_indetermine": "lien avec la fin du conflit absent"
+ },
+ {
+  "k": 123,
+  "notation": "31EE2211",
+  "ce_qui_distingue_le_negatif": "issue fatale (sans EE)",
+  "ce_qui_manque_a_l_indetermine": "personne dans l'eau non visible"
+ },
+ {
+  "k": 124,
+  "notation": "31E15",
+  "ce_qui_distingue_le_negatif": "âme d'un défunt",
+  "ce_qui_manque_a_l_indetermine": "vivant ou mort, montée ou chute indéterminées"
+ },
+ {
+  "k": 125,
+  "notation": "44C41",
+  "ce_qui_distingue_le_negatif": "manifestation de rue d'une autre nature",
+  "ce_qui_manque_a_l_indetermine": "refus de travailler non établi"
+ },
+ {
+  "k": 126,
+  "notation": "49BB4429",
+  "ce_qui_distingue_le_negatif": "homme (sans BB)",
+  "ce_qui_manque_a_l_indetermine": "statut universitaire non établi"
+ },
+ {
+  "k": 127,
+  "notation": "32B3212",
+  "ce_qui_distingue_le_negatif": "pas de départ",
+  "ce_qui_manque_a_l_indetermine": "origine et destination inconnues"
+ },
+ {
+  "k": 128,
+  "notation": "47C621",
+  "ce_qui_distingue_le_negatif": "tournage manuel",
+  "ce_qui_manque_a_l_indetermine": "procédé invisible"
+ },
+ {
+  "k": 129,
+  "notation": "31A235",
+  "ce_qui_distingue_le_negatif": "debout",
+  "ce_qui_manque_a_l_indetermine": "posture cachée"
+ },
+ {
+  "k": 130,
+  "notation": "43C11121",
+  "ce_qui_distingue_le_negatif": "une seule espèce",
+  "ce_qui_manque_a_l_indetermine": "chasse non établie"
+ },
+ {
+  "k": 131,
+  "notation": "45E4",
+  "ce_qui_distingue_le_negatif": "usage agricole",
+  "ce_qui_manque_a_l_indetermine": "contexte militaire absent"
+ },
+ {
+  "k": 132,
+  "notation": "47I13",
+  "ce_qui_distingue_le_negatif": "élevage",
+  "ce_qui_manque_a_l_indetermine": "aucune activité"
+ },
+ {
+  "k": 133,
+  "notation": "41C72",
+  "ce_qui_distingue_le_negatif": "boissons alcoolisées",
+  "ce_qui_manque_a_l_indetermine": "contenu inconnu"
+ },
+ {
+  "k": 134,
+  "notation": "31A27111",
+  "ce_qui_distingue_le_negatif": "petits pas",
+  "ce_qui_manque_a_l_indetermine": "mouvement non établi"
+ },
+ {
+  "k": 135,
+  "notation": "41A735",
+  "ce_qui_distingue_le_negatif": "charnières",
+  "ce_qui_manque_a_l_indetermine": "détail invisible"
+ },
+ {
+  "k": 136,
+  "notation": "44G83",
+  "ce_qui_distingue_le_negatif": "libération légale",
+  "ce_qui_manque_a_l_indetermine": "sens du mouvement et auteur inconnus"
+ },
+ {
+  "k": 137,
+  "notation": "46C295",
+  "ce_qui_distingue_le_negatif": "aide aux navires",
+  "ce_qui_manque_a_l_indetermine": "intention non dite"
+ },
+ {
+  "k": 138,
+  "notation": "41A672",
+  "ce_qui_distingue_le_negatif": "végétation non façonnée",
+  "ce_qui_manque_a_l_indetermine": "forme non lisible"
+ },
+ {
+  "k": 139,
+  "notation": "31G33",
+  "ce_qui_distingue_le_negatif": "ascension de l'âme",
+  "ce_qui_manque_a_l_indetermine": "identités et action non établies"
+ },
+ {
+  "k": 140,
+  "notation": "31A2143",
+  "ce_qui_distingue_le_negatif": "phalanges",
+  "ce_qui_manque_a_l_indetermine": "os non identifiés"
+ },
+ {
+  "k": 141,
+  "notation": "71E3242",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (morsures), sans l'objet",
+  "ce_qui_manque_a_l_indetermine": "Moïse absent, identification incertaine"
+ },
+ {
+  "k": 142,
+  "notation": "95A(MELAMPUS)5211",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (vol et capture)",
+  "ce_qui_manque_a_l_indetermine": "personnages et motif non identifiés"
+ },
+ {
+  "k": 143,
+  "notation": "71V22",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (jeté à la mer)",
+  "ce_qui_manque_a_l_indetermine": "lien non établi"
+ },
+ {
+  "k": 144,
+  "notation": "71A4221",
+  "ce_qui_distingue_le_negatif": "geste simple, sans double échange",
+  "ce_qui_manque_a_l_indetermine": "aucun échange"
+ },
+ {
+  "k": 145,
+  "notation": "98C(CIMBRIAN WOMEN)68",
+  "ce_qui_distingue_le_negatif": "bataille",
+  "ce_qui_manque_a_l_indetermine": "action non dite"
+ },
+ {
+  "k": 146,
+  "notation": "73C7251",
+  "ce_qui_distingue_le_negatif": "baptême",
+  "ce_qui_manque_a_l_indetermine": "expéditeur inconnu"
+ },
+ {
+  "k": 147,
+  "notation": "98B(REGULUS, M.A.)68",
+  "ce_qui_distingue_le_negatif": "autre moment (départ de Rome)",
+  "ce_qui_manque_a_l_indetermine": "action et identité inconnues"
+ },
+ {
+  "k": 148,
+  "notation": "94Q683",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (piqûre)",
+  "ce_qui_manque_a_l_indetermine": "supplication absente"
+ },
+ {
+  "k": 149,
+  "notation": "71H513",
+  "ce_qui_distingue_le_negatif": "autre épisode (onction à Hébron)",
+  "ce_qui_manque_a_l_indetermine": "identité inconnue"
+ },
+ {
+  "k": 150,
+  "notation": "71C3255",
+  "ce_qui_distingue_le_negatif": "lutte avec l'ange",
+  "ce_qui_manque_a_l_indetermine": "parole et identité absentes"
+ },
+ {
+  "k": 151,
+  "notation": "71E11727",
+  "ce_qui_distingue_le_negatif": "calamité suivante (sauterelles)",
+  "ce_qui_manque_a_l_indetermine": "lien entre l'orage et le personnage absent"
+ },
+ {
+  "k": 152,
+  "notation": "73D55",
+  "ce_qui_distingue_le_negatif": "le moment où la croix est dressée",
+  "ce_qui_manque_a_l_indetermine": "action non accomplie"
+ },
+ {
+  "k": 153,
+  "notation": "94I18",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (chez Circé)",
+  "ce_qui_manque_a_l_indetermine": "voyage non identifié"
+ },
+ {
+  "k": 154,
+  "notation": "91E121",
+  "ce_qui_distingue_le_negatif": "autre récit (Prométhée)",
+  "ce_qui_manque_a_l_indetermine": "action absente"
+ },
+ {
+  "k": 155,
+  "notation": "95B(ERIGONE)61",
+  "ce_qui_distingue_le_negatif": "moment suivant (pendaison)",
+  "ce_qui_manque_a_l_indetermine": "tombe absente, personnage non nommé"
+ },
+ {
+  "k": 156,
+  "notation": "71A423",
+  "ce_qui_distingue_le_negatif": "Adam absent",
+  "ce_qui_manque_a_l_indetermine": "objet absent"
+ },
+ {
+  "k": 157,
+  "notation": "94O681",
+  "ce_qui_distingue_le_negatif": "moment précédent",
+  "ce_qui_manque_a_l_indetermine": "agentes absentes"
+ },
+ {
+  "k": 158,
+  "notation": "71P513",
+  "ce_qui_distingue_le_negatif": "les quatre bêtes",
+  "ce_qui_manque_a_l_indetermine": "seconde figure absente"
+ },
+ {
+  "k": 159,
+  "notation": "73F152",
+  "ce_qui_distingue_le_negatif": "châtiment d'Ananias",
+  "ce_qui_manque_a_l_indetermine": "contexte absent"
+ },
+ {
+  "k": 160,
+  "notation": "71H863",
+  "ce_qui_distingue_le_negatif": "épisode antérieur (malédiction)",
+  "ce_qui_manque_a_l_indetermine": "identités et paroles inconnues"
+ },
+ {
+  "k": 161,
+  "notation": "71O7315",
+  "ce_qui_distingue_le_negatif": "lamentation",
+  "ce_qui_manque_a_l_indetermine": "contenu du discours inconnu"
+ },
+ {
+  "k": 162,
+  "notation": "71O97(Ez. 13:18)",
+  "ce_qui_distingue_le_negatif": "autre scène (le rouleau)",
+  "ce_qui_manque_a_l_indetermine": "aucun lien"
+ },
+ {
+  "k": 163,
+  "notation": "73C8645",
+  "ce_qui_distingue_le_negatif": "retour au père",
+  "ce_qui_manque_a_l_indetermine": "identité inconnue"
+ },
+ {
+  "k": 164,
+  "notation": "94P215",
+  "ce_qui_distingue_le_negatif": "délivrance",
+  "ce_qui_manque_a_l_indetermine": "geste absent"
+ },
+ {
+  "k": 165,
+  "notation": "73C8412",
+  "ce_qui_distingue_le_negatif": "moment suivant (porte fermée)",
+  "ce_qui_manque_a_l_indetermine": "action inconnue"
+ },
+ {
+  "k": 166,
+  "notation": "71C3223",
+  "ce_qui_distingue_le_negatif": "lutte",
+  "ce_qui_manque_a_l_indetermine": "parole absente"
+ },
+ {
+  "k": 167,
+  "notation": "71M6",
+  "ce_qui_distingue_le_negatif": "autre épisode (ravissement)",
+  "ce_qui_manque_a_l_indetermine": "geste absent"
+ },
+ {
+  "k": 168,
+  "notation": "71H2262",
+  "ce_qui_distingue_le_negatif": "autre épisode du même désert",
+  "ce_qui_manque_a_l_indetermine": "sujet inconnu"
+ },
+ {
+  "k": 169,
+  "notation": "71N15",
+  "ce_qui_distingue_le_negatif": "autre miracle (le potage)",
+  "ce_qui_manque_a_l_indetermine": "repas absent"
+ },
+ {
+  "k": 170,
+  "notation": "94A441",
+  "ce_qui_distingue_le_negatif": "autre épisode (semailles)",
+  "ce_qui_manque_a_l_indetermine": "aucune action"
+ },
+ {
+  "k": 171,
+  "notation": "52EE11",
+  "ce_qui_distingue_le_negatif": "attitude opposée",
+  "ce_qui_manque_a_l_indetermine": "caractère allégorique non établi"
+ },
+ {
+  "k": 172,
+  "notation": "23I43",
+  "ce_qui_distingue_le_negatif": "autre mois",
+  "ce_qui_manque_a_l_indetermine": "mois non identifié"
+ },
+ {
+  "k": 173,
+  "notation": "51H42",
+  "ce_qui_distingue_le_negatif": "personnification contraire",
+  "ce_qui_manque_a_l_indetermine": "corne vide, allégorie non établie"
+ },
+ {
+  "k": 174,
+  "notation": "54A46",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "caractère allégorique non établi"
+ },
+ {
+  "k": 175,
+  "notation": "31D120",
+  "ce_qui_distingue_le_negatif": "autre âge",
+  "ce_qui_manque_a_l_indetermine": "caractère allégorique non établi"
+ },
+ {
+  "k": 176,
+  "notation": "51EE",
+  "ce_qui_distingue_le_negatif": "concept opposé (désordre)",
+  "ce_qui_manque_a_l_indetermine": "rangs non marqués"
+ },
+ {
+  "k": 177,
+  "notation": "57A6131",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "allégorie non établie"
+ },
+ {
+  "k": 178,
+  "notation": "51F51",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "allégorie non identifiée"
+ },
+ {
+  "k": 179,
+  "notation": "49C211",
+  "ce_qui_distingue_le_negatif": "autre discipline",
+  "ce_qui_manque_a_l_indetermine": "discipline non dite"
+ },
+ {
+  "k": 180,
+  "notation": "52B21",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "attitude non établie"
+ },
+ {
+  "k": 181,
+  "notation": "59CC22",
+  "ce_qui_distingue_le_negatif": "concept opposé (justice)",
+  "ce_qui_manque_a_l_indetermine": "balance illisible"
+ },
+ {
+  "k": 182,
+  "notation": "54B2",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "allégorie non identifiée"
+ },
+ {
+  "k": 183,
+  "notation": "57AA6142",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "arme invisible"
+ },
+ {
+  "k": 184,
+  "notation": "51K5",
+  "ce_qui_distingue_le_negatif": "concept opposé",
+  "ce_qui_manque_a_l_indetermine": "direction de la force inconnue"
+ },
+ {
+  "k": 185,
+  "notation": "23R110",
+  "ce_qui_distingue_le_negatif": "autre moment du jour",
+  "ce_qui_manque_a_l_indetermine": "figure non identifiée"
+ },
+ {
+  "k": 186,
+  "notation": "11F111(PULCHRA UT LUNA)",
+  "ce_qui_distingue_le_negatif": "autre emblème (Stella matutina)",
+  "ce_qui_manque_a_l_indetermine": "lien avec les invocations non établi"
+ },
+ {
+  "k": 187,
+  "notation": "11Q7121(TYMPANUM)",
+  "ce_qui_distingue_le_negatif": "autre partie",
+  "ce_qui_manque_a_l_indetermine": "provenance inconnue"
+ },
+ {
+  "k": 188,
+  "notation": "47D7(MILL-STONE)",
+  "ce_qui_distingue_le_negatif": "autre partie",
+  "ce_qui_manque_a_l_indetermine": "fonction non établie"
+ },
+ {
+  "k": 189,
+  "notation": "11QQ7121(CHAPEL)",
+  "ce_qui_distingue_le_negatif": "grand édifice (sans QQ)",
+  "ce_qui_manque_a_l_indetermine": "rattachement inconnu"
+ },
+ {
+  "k": 190,
+  "notation": "11Q7121(PORCH)",
+  "ce_qui_distingue_le_negatif": "autre partie",
+  "ce_qui_manque_a_l_indetermine": "édifice non identifié"
+ },
+ {
+  "k": 191,
+  "notation": "31A22111(NOSE)",
+  "ce_qui_distingue_le_negatif": "autre partie",
+  "ce_qui_manque_a_l_indetermine": "aucun détail"
+ },
+ {
+  "k": 192,
+  "notation": "11F111(STELLA MATUTINA)",
+  "ce_qui_distingue_le_negatif": "autre emblème",
+  "ce_qui_manque_a_l_indetermine": "lien non établi"
+ },
+ {
+  "k": 193,
+  "notation": "11F111(HORTUS CONCLUSUS)",
+  "ce_qui_distingue_le_negatif": "autre emblème",
+  "ce_qui_manque_a_l_indetermine": "lien non établi"
+ },
+ {
+  "k": 194,
+  "notation": "46C215(BOW)",
+  "ce_qui_distingue_le_negatif": "autre partie",
+  "ce_qui_manque_a_l_indetermine": "provenance inconnue"
+ },
+ {
+  "k": 195,
+  "notation": "91E68(BOX)",
+  "ce_qui_distingue_le_negatif": "autre épisode",
+  "ce_qui_manque_a_l_indetermine": "personnage non identifié"
+ },
+ {
+  "k": 196,
+  "notation": "11QQ7121(TRANSEPT)",
+  "ce_qui_distingue_le_negatif": "grand édifice (sans QQ)",
+  "ce_qui_manque_a_l_indetermine": "partie invisible"
+ },
+ {
+  "k": 197,
+  "notation": "11Q7121(SPIRE)",
+  "ce_qui_distingue_le_negatif": "tour sans flèche",
+  "ce_qui_manque_a_l_indetermine": "silhouette non identifiée"
+ },
+ {
+  "k": 198,
+  "notation": "46CC215(BOW)",
+  "ce_qui_distingue_le_negatif": "un seul vaisseau (sans CC)",
+  "ce_qui_manque_a_l_indetermine": "partie non lisible"
+ },
+ {
+  "k": 199,
+  "notation": "11QQ7121(WEST FACADE)",
+  "ce_qui_distingue_le_negatif": "grand édifice (sans QQ)",
+  "ce_qui_manque_a_l_indetermine": "orientation et fonction inconnues"
+ },
+ {
+  "k": 200,
+  "notation": "11QQ7121(TYMPANUM)",
+  "ce_qui_distingue_le_negatif": "grand édifice (sans QQ)",
+  "ce_qui_manque_a_l_indetermine": "provenance inconnue"
+ }
+]

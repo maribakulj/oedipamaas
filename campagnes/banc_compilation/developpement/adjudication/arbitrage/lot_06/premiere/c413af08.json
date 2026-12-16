@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "c413af08",
+    "notation": "25II155",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "tour, tour d'horloge",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« tower, clock tower » : deux termes, comme en français"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "aucun mot-clé : la règle de départage du 3.2 ne donne pas de synonymes"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "tour, tour d'horloge ~ décorations monumentales - II - cité idéale",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "25I155",
+          "citation": "« tour, tour d'horloge ~ décorations monumentales » : le même « ~ »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une tour ou une tour d'horloge, dans une cité idéale, traitée sous l'aspect des décorations monumentales",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:tour",
+                "lex:tour_d_horloge"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "tour, tour d'horloge"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:décoration",
+            "marque": "non_distinctif",
+            "mots": "décorations"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:monumental",
+            "marque": "non_distinctif",
+            "mots": "monumentales"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:cité",
+            "marque": "non_distinctif",
+            "mots": "cité"
+          },
+          {
+            "id": "e6",
+            "nature": "propriete",
+            "porte_sur": "e5",
+            "propriete": "lex:idéal",
+            "marque": "non_distinctif",
+            "mots": "idéale"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e5",
+            "marque": "non_distinctif",
+            "herite": true
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : la tour traitée au sujet des décorations monumentales"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées (4.10) : la base 25I155 donne la tour et le « ~ », le parent qualifié 25II15 « décorations monumentales (en ville) - II - cité idéale » situe la décoration dans la cité ; le rattachement (relation lex:en, mot du parent, héritée) est fixé par lui : tout est non distinctif (§ 6). Synonymes non montrés (3.2) : énumération. La relation sans mot du libellé est un choix que le guide ne règle pas."
+}

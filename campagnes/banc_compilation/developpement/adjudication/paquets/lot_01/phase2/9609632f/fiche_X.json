@@ -1,0 +1,161 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9609632f",
+  "notation": "73F26121",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Philippe ressuscite des morts et guérit des malades",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbes à deux participants figures : Philippe et des morts ; Philippe et des malades"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "ressuscite des morts et guérit des malades",
+   "description": "coordination de deux groupes verbaux de même sujet (Philippe) : deux événements du même agent",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » relie deux verbes conjugués de même sujet"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« ressusciter », « guérir » séparés : n'établit pas une énumération d'espèces (3.1 exige des groupes nominaux nus)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Philippe ressuscite des morts et guérit des malades (les deux événements)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Philippe",
+      "sorte": "individu",
+      "nom": "PHILIPPE"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "ressuscite",
+      "predicat": "lex:ressusciter"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "morts",
+      "sorte": "entite",
+      "type": "lex:mort"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "guérit",
+      "predicat": "lex:guérir"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "malades",
+      "sorte": "entite",
+      "type": "lex:malade"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Philippe",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "des morts",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Philippe",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "des malades",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "ressuscite des morts",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "guérit des malades",
+      "entre": [
+       "e1",
+       "e5"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['PHILIPPE']), evenement(v(ev2), ressusciter), type(v(x3), mort), evenement(v(ev4), 'guérir'), type(v(x5), malade), role(v(ev2), agent, v(x1)), role(v(ev2), patient, v(x3)), role(v(ev4), agent, v(x1)), role(v(ev4), patient, v(x5)), distincts(v(x1), v(x3)), distincts(v(x1), v(x5))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 entre deux groupes verbaux : aucune des fonctions listées ne le décrit, d'où `autre`. Lu comme conjonction des deux événements ; l'alternative n'a aucune source. Un seul D2 sur toute la phrase (deux verbes, un sujet) : point à confirmer."
+}

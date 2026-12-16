@@ -1,0 +1,65 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(SOCRATES)7",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/6a6d8cc9.json",
+    "empreinte": "d062213341520ed03cf420a598b3051b54f6c845bf139780dba531e908bd5ca9"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/6a6d8cc9/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/6a6d8cc9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un theme : sujet Socrate (type personnage), aspect les événements posthumes",
+      "valeur_Y": "deux themes : la rubrique, puis « ~ personnage de l'antiquité classique » dans l'aspect",
+      "valeur_premiere": "un theme : sujet Socrate, aspect la rubrique",
+      "decision": "un seul theme (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« souffrance, mésaventures de Socrate » : le nom à la place du générique des autres sœurs",
+          "notation": "98B(SOCRATES)6"
+        }
+      ],
+      "motif": "Le 4.9 écrit le générique comme un type de plus sur Socrate ; chez Y, il n'est que dans l'aspect d'un second theme. J'applique la règle A5-1 : dans le libellé d'une notation à nom, « R ~ X » ou « R ~ G » (G, le générique qui reprend X) est le gabarit du 4.9 : un seul theme, sujets X, aspect R.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "aspect du theme : l'événement seul (la propriété posthume hors de l'aspect)",
+      "valeur_Y": "aspect : l'événement et la propriété posthume",
+      "valeur_premiere": "aspect : l'événement et la propriété posthume",
+      "decision": "aspect : les deux éléments (écriture de Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« événements posthumes ~ … » : la rubrique entière"
+        }
+      ],
+      "motif": "Le 4.3 met dans l'aspect les éléments de la rubrique ; hors de l'aspect, « posthume » serait exigé comme figuré, sur un concept.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/6a6d8cc9.json",
+  "regles_creees": []
+}

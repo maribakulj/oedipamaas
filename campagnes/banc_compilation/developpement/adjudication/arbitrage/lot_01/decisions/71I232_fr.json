@@ -1,0 +1,86 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71I232",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/3e88ceea.json",
+  "empreinte": "686330168ef4fe4ec968854e9cccfc930362328c7a47e0414119fda6f8c2dd3c"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/3e88ceea/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/3e88ceea/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "aucune construction",
+   "valeur_Y": "un D2 « Salomon ordonne d'abattre Joab »",
+   "valeur_premiere": "aucune construction",
+   "decision": "aucune construction",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Salomon ordonne d'abattre Joab » : l'infinitif dit le contenu de l'ordre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Joab tué par Benaya » : la mise à mort est l'objet d'une autre notation",
+     "notation": "71I234"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Solomon orders Joab's death » : la mort de Joab est ce qui est ordonné"
+    }
+   ],
+   "motif": "Le contenu de l'ordre n'est pas figuré (R-13) : « ordonner » n'a qu'une figure pour participant, Salomon ; Joab n'est que dans le contenu. Sans deux figures, pas de D2 (2.1).",
+   "regles": [
+    "R-13"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "le contenu de l'ordre est un concept lex:abattre_joab, rôle theme ; Joab hors de Φ",
+   "valeur_Y": "un événement lex:abattre, theme de l'ordre, dont Joab est patient ; Joab figuré",
+   "valeur_premiere": "comme X",
+   "decision": "l'écriture de X : un contenu non figuré, rôle theme (5.6, R-13)",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Salomon ordonne d'abattre Joab » : l'infinitif dit le contenu de l'ordre"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Joab tué par Benaya » : la mise à mort est l'objet d'une autre notation",
+     "notation": "71I234"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Solomon orders Joab's death » : la mort de Joab est ce qui est ordonné"
+    }
+   ],
+   "motif": "Y exige une mise à mort figurée, avec Joab : c'est ce que couvre la sœur 71I234, et le libellé ne dit qu'un ordre. Le parent « Salomon et Joab » nomme le sujet de l'épisode, non les figures de cette scène. Le contenu d'un ordre s'écrit comme un discours rapporté (R-13).",
+   "regles": [
+    "R-13"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/3e88ceea.json",
+ "regles_creees": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ef9bb669",
+  "notation": "46B51",
+  "langue": "fr",
+  "annotateur": "W",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "transaction, opération monétaire",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:transaction_monétaire, lex:opération_monétaire) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:transaction_monétaire",
+          "lex:opération_monétaire"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes (lex:transaction_monétaire, lex:opération_monétaire) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/W/fiches.json"
+}

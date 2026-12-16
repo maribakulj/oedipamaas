@@ -1,0 +1,102 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "42B122",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/cfc5ee14.json",
+    "empreinte": "60e2dbcacbc3caec5bc21556e53562d1e3f26e8599b1319491f83a4ff6ae86e8"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/cfc5ee14/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/cfc5ee14/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "marquage:e3",
+      "valeur_X": "e3 la relation avec « avec » : non_distinctif",
+      "valeur_Y": "e3 la relation avec « avec » : difference",
+      "valeur_premiere": "la relation avec « avec » : difference",
+      "decision": "e3 (la relation avec) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "mère avec son (ses) fils (amour maternel)",
+          "notation": "42B121"
+        },
+        {
+          "source": "parent",
+          "citation": "amour maternel",
+          "notation": "42B12"
+        }
+      ],
+      "motif": "Le § 6 juge une relation ou une contrainte avec ses termes : la relation avec lie la mère à la fille ; la sœur 42B121 n'a que le fils, et le parent ne dit aucun enfant. Ni le parent ni toutes les sœurs n'impliquent l'élément : difference.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e4",
+      "valeur_X": "e4 la relation de (possession) « sa (ses) » : non_distinctif",
+      "valeur_Y": "e4 la relation de (possession) « sa (ses) » : difference",
+      "valeur_premiere": "la relation de (possession) « sa (ses) » : difference",
+      "decision": "e4 (la relation de (possession)) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "mère avec son (ses) fils (amour maternel)",
+          "notation": "42B121"
+        },
+        {
+          "source": "parent",
+          "citation": "amour maternel",
+          "notation": "42B12"
+        }
+      ],
+      "motif": "Le § 6 juge une relation ou une contrainte avec ses termes : la relation de (possession) lie la mère à la fille ; la sœur 42B121 n'a que le fils, et le parent ne dit aucun enfant. Ni le parent ni toutes les sœurs n'impliquent l'élément : difference.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e5",
+      "valeur_X": "e5 distincts mère/fille « avec » : non_distinctif",
+      "valeur_Y": "e5 distincts mère/fille « avec » : difference",
+      "valeur_premiere": "distincts mère/fille « avec » : difference",
+      "decision": "e5 (distincts mère/fille) est une difference.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "mère avec son (ses) fils (amour maternel)",
+          "notation": "42B121"
+        },
+        {
+          "source": "parent",
+          "citation": "amour maternel",
+          "notation": "42B12"
+        }
+      ],
+      "motif": "Le § 6 juge une relation ou une contrainte avec ses termes : distincts mère/fille lie la mère à la fille ; la sœur 42B121 n'a que le fils, et le parent ne dit aucun enfant. Ni le parent ni toutes les sœurs n'impliquent l'élément : difference.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Sur Φ, la lecture première écrivait la glose « (amour maternel) » par l'événement lex:amour et la propriété lex:maternel ; X et Y, d'accord, l'écrivent par un theme (L1). L'accord n'est contraire à aucun texte explicite du guide : il n'est pas rouvert (O-9). La sorte entite de « fille(s) » (X et Y) est contraire à R-8, née après les fiches : non rouverte (O-10)."
+  },
+  "fiche_adjugee": "adjugees/cfc5ee14.json"
+}

@@ -1,0 +1,431 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "741b354b",
+  "notation": "71N1342",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son retour",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un possessif devant un nom d'action : D4 relevé à la lettre (R-30) ; pas de possession dans Φ"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "la Shounamite va avec son fils",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« avec » non régi par le verbe : le compagnon d'un déplacement (3.6, « Térah va avec Abraham »)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son fils",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif et nom de parenté ; antécédent : la Shounamite"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "qu'elle trouve",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« trouver » a deux figures pour participants : elle (la Shounamite) et « qu' » (le roi)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "qu'elle trouve en conversation avec Élisée",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« conversation avec Élisée » : un nom d'action à deux figures, le roi et Élisée ; « avec » régi par le nom d'action (3.5)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c6",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "va avec son fils auprès du roi d'Israël, qu'elle trouve en conversation avec Élisée, et demande la restitution de sa maison et de sa terre",
+   "description": "coordination de deux verbes d'une même figure (« va … et demande ») : les deux actions sont exigées ; aucune fonction de la liste ne la décrit",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et » entre deux verbes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c7",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "sa maison et de sa terre",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la maison et la terre sont demandées ensemble ; elles sont dans le contenu d'une demande, non figuré (R-27)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c8",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "sa maison",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif ; antécédent : la Shounamite"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c9",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "sa terre",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif ; antécédent : la Shounamite"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c10",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "à son retour la Shounamite va avec son fils auprès du roi d'Israël, qu'elle trouve en conversation avec Élisée, et demande la restitution de sa maison et de sa terre; la requête est accordée",
+   "description": "point-virgule entre deux propositions : la scène de la demande et l'octroi de la requête, toutes deux exigées, sans lien dit",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » entre deux propositions verbales"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "au moment de son retour, la Shounamite, avec son fils, va auprès du roi d'Israël, qu'elle trouve conversant avec Élisée, et lui demande la restitution de sa maison et de sa terre ; la requête est accordée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "source_texte",
+      "reference": "à son retour",
+      "marque": "difference",
+      "mots": "à son retour"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:shounamite",
+      "marque": "non_distinctif",
+      "mots": "Shounamite"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "predicat": "lex:aller",
+      "marque": "difference",
+      "mots": "va"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "la Shounamite va"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:fils",
+      "marque": "difference",
+      "mots": "fils"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:de",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "son fils"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "avec son fils"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:avec",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:roi",
+      "marque": "difference",
+      "mots": "roi"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ISRAEL",
+      "marque": "difference",
+      "mots": "Israël"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e9",
+      "relation": "lex:de",
+      "vers": "e10",
+      "marque": "difference",
+      "mots": "d'Israël"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:auprès_de",
+      "vers": "e9",
+      "marque": "difference",
+      "mots": "auprès du"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e9"
+      ],
+      "marque": "difference",
+      "mots": "qu'elle trouve"
+     },
+     {
+      "id": "e14",
+      "nature": "evenement",
+      "predicat": "lex:trouver",
+      "marque": "difference",
+      "mots": "trouve"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "elle"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "evenement": "e14",
+      "role": "patient",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "qu'"
+     },
+     {
+      "id": "e17",
+      "nature": "evenement",
+      "predicat": "lex:conversation",
+      "marque": "difference",
+      "mots": "conversation"
+     },
+     {
+      "id": "e18",
+      "nature": "role",
+      "evenement": "e17",
+      "role": "agent",
+      "participant": "e9",
+      "marque": "difference",
+      "mots": "en conversation"
+     },
+     {
+      "id": "e19",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ELISEE",
+      "marque": "non_distinctif",
+      "mots": "Élisée"
+     },
+     {
+      "id": "e20",
+      "nature": "role",
+      "evenement": "e17",
+      "role": "co_agent",
+      "participant": "e19",
+      "marque": "difference",
+      "mots": "avec Élisée"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "entre": [
+       "e9",
+       "e19"
+      ],
+      "marque": "difference",
+      "mots": "conversation avec Élisée"
+     },
+     {
+      "id": "e22",
+      "nature": "evenement",
+      "predicat": "lex:demander",
+      "marque": "difference",
+      "mots": "demande"
+     },
+     {
+      "id": "e23",
+      "nature": "role",
+      "evenement": "e22",
+      "role": "agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "et demande"
+     },
+     {
+      "id": "e24",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:restitution_de_sa_maison_et_de_sa_terre",
+      "marque": "difference",
+      "mots": "la restitution de sa maison et de sa terre"
+     },
+     {
+      "id": "e25",
+      "nature": "role",
+      "evenement": "e22",
+      "role": "theme",
+      "participant": "e24",
+      "marque": "difference",
+      "mots": "demande la restitution"
+     },
+     {
+      "id": "e26",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:requête",
+      "marque": "difference",
+      "mots": "la requête"
+     },
+     {
+      "id": "e27",
+      "nature": "evenement",
+      "predicat": "lex:accorder",
+      "marque": "difference",
+      "mots": "accordée"
+     },
+     {
+      "id": "e28",
+      "nature": "role",
+      "evenement": "e27",
+      "role": "patient",
+      "participant": "e26",
+      "marque": "difference",
+      "mots": "la requête est accordée"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e1"
+      ],
+      "limite": "L2",
+      "description": "« à son retour » : une partie du récit désignée par le temps (3.10)"
+     },
+     {
+      "elements": [
+       "e20"
+      ],
+      "limite": "L5",
+      "description": "co_agent : Élisée, participant introduit par « avec » régi par le nom d'action"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« à son retour » : partie du récit désignée par le temps (3.10, R-31) : source_texte, L2 ; le D4 de « son » est relevé à la lettre (R-30). « en conversation » : activité, événement du roi (R-46) ; Élisée co_agent (3.5, L5). Contenu de « demande » : concept, sans ses participants (R-27) ; ses D1 et D4 sont relevés à la lettre, Φ les absorbe dans le type du contenu. Pas de D2 pour « va … auprès du roi » : le but d'un déplacement est une relation (3.6, R-3). Shounamite (parent) et Élisée (sœur unique) : non distinctifs."
+}

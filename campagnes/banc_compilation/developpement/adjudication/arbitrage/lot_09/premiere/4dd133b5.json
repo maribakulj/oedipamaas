@@ -1,0 +1,220 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4dd133b5",
+  "notation": "11H(SIMEON STYLITES)13",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(SIMEON STYLITES)13 : un nom entre parenthèses suivi du suffixe 13"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« specific aspects ~ St. Simeon Stylites - male saint writing, studying, … » : le générique « male saint » tient la place du nom",
+     "notation": "11H(SIMEON STYLITES)12"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. Simeon Stylites - male saint as founder of Order",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« specific aspects ~ St. Simeon Stylites » : mot de rubrique avant le « ~ » (R-33)",
+     "notation": "11H(SIMEON STYLITES)1"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "male saint as founder of Order",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier sans déterminant : le rôle de la figure elle-même"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "St Siméon Stylite, figuré comme fondateur d'un ordre, l'image traitant de lui sous ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SIMEON STYLITES",
+      "marque": "non_distinctif",
+      "mots": "Simeon Stylites"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "non_distinctif",
+      "mots": "aspects"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:specific",
+      "marque": "non_distinctif",
+      "mots": "specific"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "marque": "difference",
+      "mots": "male saint"
+     },
+     {
+      "id": "e7",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:founder",
+      "marque": "difference",
+      "mots": "founder"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:order",
+      "marque": "difference",
+      "mots": "Order"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e8",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le saint traité sous l'aspect de la rubrique « specific aspects »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le saint et un fondateur d'ordre, figure distincte de lui",
+   "point_structurel": "rattachement",
+   "choix": {
+    "c3": {
+     "fonction": "role_apparence",
+     "precision": "autre_entite"
+    }
+   },
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« as founder » : nom au singulier sans déterminant, rôle de la figure même (3.9)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« saint comme fondateur d'un Ordre »"
+    }
+   ]
+  },
+  {
+   "id": "x2",
+   "paraphrase": "le « ~ » lu à la lettre (4.3) : la rubrique pour sujet, le saint dans l'aspect seulement",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« … - male saint ~ confirmation of Order, approval of Rule(s) » : une scène du saint lui-même relève de la notation (R-33)",
+     "notation": "11H(SIMEON STYLITES)131"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« specific aspects ~ St. Simeon Stylites » reprend le parent : un theme de sujet le saint (R-33), non distinctif. Après le tiret, « male saint » est le générique qui reprend X (4.9), un type ; « as founder of Order » : D5 meme_figure, le type founder sur le même référent ; « of Order » : de + chose, relation. « male saint » en un type : l'autre langue dit « saint » (5.2). « Order », nom commun à majuscule : un type."
+}

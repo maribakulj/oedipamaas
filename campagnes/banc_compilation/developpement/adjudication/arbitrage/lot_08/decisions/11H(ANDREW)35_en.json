@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ANDREW)35",
+    "langue": "en"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/a5b3a994.json",
+    "empreinte": "7501d7ec9c3cd78faeffadcc3734a833a053d46e2ec80213e2ea9c22c4184616"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/a5b3a994/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/a5b3a994/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "générique « male saint » : type lex:saint et propriété lex:male",
+      "valeur_Y": "générique « male saint » : un type lex:male_saint",
+      "valeur_premiere": "un type lex:male_saint",
+      "decision": "un seul type composé lex:male_saint",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« tentations du saint » : l'autre langue dit le générique d'un seul mot"
+        }
+      ],
+      "motif": "5.2 : un groupe de mots s'écrit en un seul type composé si l'autre langue le dit d'un seul mot. X décompose « male saint ».",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/a5b3a994.json",
+  "regles_creees": []
+}

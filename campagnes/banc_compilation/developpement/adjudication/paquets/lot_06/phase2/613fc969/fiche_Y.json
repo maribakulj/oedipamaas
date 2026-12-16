@@ -1,0 +1,147 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "613fc969",
+  "notation": "73F2147",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Herod Agrippa condemns the gaolers",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe (condemns) dont les participants sont deux figures : Hérode Agrippa et les geôliers"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "après la découverte de l'évasion de Pierre, Hérode Agrippa condamne les geôliers",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PETER",
+      "mots": "Peter"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:escape",
+      "mots": "escape"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Peter's escape"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:discovery",
+      "mots": "discovery"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "discovery of Peter's escape"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "HEROD AGRIPPA",
+      "mots": "Herod Agrippa"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:condemn",
+      "mots": "condemns"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e6",
+      "mots": "Herod Agrippa condemns"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:gaoler",
+      "mots": "gaolers"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e9",
+      "mots": "the gaolers"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e6",
+       "e9"
+      ],
+      "mots": "condemns"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:after",
+      "vers": "e4",
+      "mots": "after"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['PETER']), evenement(v(e1), escape), role(v(e1), agent, v(x)), evenement(v(e2), discovery), role(v(e2), patient, v(e1)), nom(v(x2), ['HEROD AGRIPPA']), evenement(v(e3), condemn), role(v(e3), agent, v(x2)), type(v(x3), gaoler), role(v(e3), patient, v(x3)), distincts(v(x2), v(x3)), relation(v(e3), after, v(e2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Peter's escape » : « 's » devant un nom d'action : événement, pas de D4 (même choix que 71L122). « after » : préposition de temps, relation lex:after entre événements, sans construction. Pierre vient du parent."
+}

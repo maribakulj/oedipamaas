@@ -1,0 +1,146 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "31bac024",
+    "notation": "11P341",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "dignitaires, religieux et autres préposés du culte",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« functionaries and dignitaries » : deux termes pour trois (3.2, critère 1)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "dignitaires, religieux et autres préposés du culte ~ Églises protestantes",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« structure ~ Églises protestantes »",
+          "notation": "11P34"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11P34",
+      "mots": "structure",
+      "description": "les aspects d'organisation des Églises protestantes"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des dignitaires, religieux ou autres préposés du culte, sous l'aspect des Églises protestantes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "dignitaires, religieux et autres préposés du culte",
+            "sorte": "entite",
+            "type": {
+              "union": [
+                "lex:dignitaire",
+                "lex:religieux",
+                "lex:autre_préposé_du_culte"
+              ]
+            }
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Églises",
+            "sorte": "concept",
+            "type": "lex:église"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "marque": "non_distinctif",
+            "mots": "protestantes",
+            "porte_sur": "e2",
+            "propriete": "lex:protestant"
+          },
+          {
+            "id": "e4",
+            "nature": "theme",
+            "marque": "non_distinctif",
+            "mots": "~",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e4"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : le domaine des Églises protestantes"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une classe résiduelle : les préposés du culte que la sœur ne couvre pas",
+      "point_structurel": "fonction",
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« et autres préposés du culte » : les autres membres de la liste, non un reste de la classe"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« organisations, assemblées, etc. des Eglises protestantes » : la sœur ne couvre aucun préposé, rien n'en est retranché",
+          "notation": "11P342"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "« autres » termine la liste (« et autres préposés ») : le sens de « les autres », non une classe résiduelle ; pas de D11 (contre-indice du 4.5). Synonymes par l'autre langue (moins de termes, 3.2) ; Φ, l'union des termes composés (5.2). Le « ~ Églises protestantes » du parent est non distinctif, et la lecture non représentable (L1)."
+}

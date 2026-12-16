@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71H72",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/7540ad24.json",
+  "empreinte": "9c7e181c36c594e5ec76e5a03df86d81b1f4db50432df99ade71304f7a6ec9d5"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/7540ad24/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/7540ad24/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e8",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« David and Bathsheba (2 Samuel 11-12) » : deux figures coordonnées, distinctes",
+     "notation": "71H7"
+    }
+   ],
+   "motif": "Le parent coordonne David et Bethsabée en deux figures : il implique leur distinction, qui est donc non distinctive (§ 6, la règle vaut pour les contraintes prises avec leurs termes).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première donnait au message le rôle patient ; les deux fiches lui donnent le rôle theme, point qui n'est pas en désaccord entre elles. Elle n'avait pas non plus le contexte du parent, que les deux fiches ont."
+ },
+ "fiche_adjugee": "adjugees/7540ad24.json",
+ "regles_creees": []
+}

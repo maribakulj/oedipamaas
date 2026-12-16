@@ -1,0 +1,26 @@
+### a0e4fe16 — 47C5 (en)
+
+- **Libellé (en)** : smoothing, polishing, etc. (industrial processes)
+- **Libellé (fr)** : lisser, polir, etc. (processus industriel)
+- **Parent(s)** :
+  - 47C — en : industrial processes, handling of materials ; fr : procédés de fabrication, traitement des matières
+- **Sœurs** :
+  - 47C1 — en : preparing, cleaning, sorting, selecting (industrial processes, handling of materials) ; fr : préparer, nettoyer, trier, sélectionner (procédés de fabrication, traitement des matières)
+  - 47C2 — en : displacing, removing (industrial processes) ; fr : déplacer, déménager (processus industriel)
+  - 47C3 — en : dividing (industrial process) ; fr : diviser (processus industriel)
+  - 47C4 — en : connecting, gripping, lashing, joining (industrial processes) ; fr : connecter, faire adhérer, attacher, assembler (processus industriel)
+  - 47C6 — en : mixing, moulding, casting, etc. (industrial processes) ; fr : malaxer, façonner, mouler, couler, etc. (processus industriel)
+  - 47C7 — en : bending, folding, shaping, etc. (industrial processes) ; fr : courber, plier, donner forme, etc. (processus industriel)
+  - 47C8 — en : boring, drilling, piercing (industrial processes) ; fr : forer, percer, sonder (processus industriel)
+- **Enfants** :
+  - 47C51 — en : smoothing, flattening (industrial process) ; fr : lisser, aplanir (processus industriel)
+  - 47C52 — en : consolidating (industrial process) ; fr : consolider (processus industriel)
+  - 47C53 — en : rolling with one roll (industrial process) ; fr : laminer, étendre, avec un seul cylindre (processus industriel)
+  - 47C54 — en : rolling between two rolls (industrial process) ; fr : laminer, étendre, entre deux cylindres (processus industriel)
+  - 47C55 — en : sharpening, grinding (industrial processes) ; fr : aiguiser, affûter (processus industriel)
+  - 47C56 — en : blunting (industrial process) ; fr : émousser (processus industriel)
+  - 47C57 — en : stiffening (industrial process) ; fr : raidir (processus industriel)
+  - 47C59 — en : roughening (industrial process) ; fr : rendre rugueux (processus industriel)
+- **Mots-clés (en)** : aucun
+- **Mots-clés (fr)** : aucun
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0f687859",
+  "notation": "29",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "surréalités, représentations surréalistes, fantastiques",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« surrealia, surrealistic representations » : deux termes pour trois (3.2, source 1)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« surréalité » : un seul terme (« surréalités » au lemme près) ; « fantaisie » n'est qu'un dérivé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "représentations surréalistes",
+   "precisions": {
+    "genre": [
+     "genre_pur"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« représentations » : mot de genre (4.1), aucune source ne montre un autre sens"
+    },
+    {
+     "source": "enfants",
+     "citation": "29D « … interprétées comme représentations » : emploi différent, mais sur un autre libellé",
+     "notation": "29D"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "2",
+   "mots": "Nature",
+   "description": "le domaine de la nature, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une surréalité ou fantastique ; ou une représentation surréaliste (genre)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:surréalité",
+        "lex:fantastique"
+       ]
+      },
+      "mots": "surréalités, représentations surréalistes, fantastiques"
+     },
+     {
+      "id": "e2",
+      "nature": "genre",
+      "marque": "difference",
+      "genre": "lex:représentation_surréaliste",
+      "mots": "représentations surréalistes"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e1"
+       ],
+       [
+        "e2"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([ou([type(v(e1), 'surréalité'), type(v(e1), fantastique)]), genre('représentation_surréaliste')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute net. La liste mêle une chose (« surréalités »), un genre (« représentations surréalistes ») et un adjectif (« fantastiques »). Fonction synonymes par la règle mécanique du 3.2, mais Φ doit séparer la chose (union de types) et le genre : disjonction. « surréalistes » et « fantastiques » : où portent-ils ? Lacune du guide."
+}

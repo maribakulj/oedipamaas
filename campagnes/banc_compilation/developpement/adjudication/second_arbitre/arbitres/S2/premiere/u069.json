@@ -1,0 +1,112 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9c3a7fe7",
+  "notation": "73E78",
+  "langue": "fr"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "son Couronnement",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "possessif « son » devant un nom d'action (R-30)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73E7",
+   "mots": "la mort de Marie",
+   "description": "la mort de Marie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'Assomption de Marie et son Couronnement, réunis en une seule image",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:assomption",
+      "marque": "difference",
+      "mots": "Assomption"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARIE",
+      "marque": "non_distinctif",
+      "mots": "Marie"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "Assomption de Marie"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:couronnement",
+      "marque": "difference",
+      "mots": "Couronnement"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "son Couronnement"
+     },
+     {
+      "id": "e6",
+      "nature": "autre",
+      "description": "combinaison : les deux scènes réunies en une seule (lien entre deux événements figurés, R-31)",
+      "porte_sur": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "combinée avec"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "autre",
+      "description": "le lien de combinaison entre deux événements figurés (R-31)"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« de Marie » après un nom d'action : patient (5.6), pas de D4 ; « son Couronnement » : D4 relevé, Marie en rôle sans possession (R-30). « combinée avec » : participe ; le lien entre les deux événements est un élément autre (R-31). Le parent est une liste que les sœurs reprennent une à une : il n'implique ni l'assomption ni le couronnement (R-32) ; Marie est dans toutes les sœurs."
+}

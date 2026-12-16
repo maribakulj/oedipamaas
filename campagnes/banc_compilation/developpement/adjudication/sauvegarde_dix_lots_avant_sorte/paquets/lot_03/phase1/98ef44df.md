@@ -1,0 +1,23 @@
+### 98ef44df — 11H(ZENO)32 (en)
+
+- **Libellé (en)** : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - baptism, consecration, taking vows of male saint
+- **Libellé (fr)** : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - baptême, consécration, prononciation des voeux du saint
+- **Parent(s)** :
+  - 11H(ZENO)3 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - personal devotion of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - dévotion personnelle du saint
+- **Sœurs** :
+  - 11H(ZENO)31 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - vocation, conversion of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - vocation, conversion du saint
+  - 11H(ZENO)33 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - renouncing worldly goods, ascetic life of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - renonçant aux biens terrestres, vie ascétique du saint
+  - 11H(ZENO)34 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - vision(s), mystic marriage of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - vision(s), mariage mystique du saint
+  - 11H(ZENO)35 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - temptation of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - tentations du saint
+  - 11H(ZENO)36 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - penitence of male saint ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - pénitence du saint
+  - 11H(ZENO)37 — en : the bishop of Verona, Zeno; possible attributes: fish dangling from rod or crozier, or lying on book at his feet, fishing-rod - male saint meditating, in ecstasy ; fr : Zénon, évêque de Vérone; attributs possibles : poissons soit accrochés à la ligne d'une canne à pêche(ou à sa crosse), soit posés sur un livre (ou à ses pieds), canne à pêche - saint en méditation, en extase
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - baptizing
+  - consecration
+  - vowing
+- **Mots-clés (fr)** :
+  - baptiser
+  - consécration
+  - voeu
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "78ac5c73",
+  "notation": "11H(STEPHEN)9",
+  "langue": "en"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the deacon and (proto)martyr Stephen; possible attributes: censer, stones - portrait of male saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(STEPHEN)9 : un nom entre parenthèses suivi du suffixe 9"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - early life of male saint » : « male saint » tient la place du nom",
+     "notation": "11H(STEPHEN)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "deacon and (proto)martyr",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms de fonction et d'état coordonnés, en apposition à « Stephen » (3.12)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "portrait of male saint",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« portrait » : un mot de genre (4.1), avec son sujet"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« portrait »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un portrait de saint Étienne, diacre et (proto)martyr",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "STEPHEN",
+      "marque": "non_distinctif",
+      "mots": "Stephen"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:deacon",
+        {
+         "union": [
+          "lex:martyr",
+          "lex:protomartyr"
+         ]
+        }
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "deacon and (proto)martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:male_saint",
+      "marque": "non_distinctif",
+      "mots": "male saint"
+     },
+     {
+      "id": "e4",
+      "nature": "genre",
+      "genre": "lex:portrait",
+      "marque": "difference",
+      "mots": "portrait"
+     },
+     {
+      "id": "e5",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "of male saint"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "censer, stones",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L3",
+      "description": "le lien entre le portrait et le saint qu'il représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 (nom répété). « deacon and (proto)martyr » : épithètes coordonnées, une conjonction (3.12) ; « (proto) » est un préfixe facultatif, écrit par l'union de « martyr » et « protomartyr ». « portrait » : D7, genre et sujet, L3 ; « of male saint » est le générique qui reprend X : pas de D4, un type sur Étienne (3.7, 4.9), non distinctif (toutes les sœurs). Les attributs sont facultatifs."
+}

@@ -1,0 +1,98 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69b08b97",
+  "notation": "71O952",
+  "langue": "en"
+ },
+ "annotateur": "S2-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ezekiel 26-28)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et des numéros entre parenthèses, après l'énoncé"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Ezekiel prophesies against Egypt (Ezekiel 29-32) »",
+     "notation": "71O953"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Ézéchiel prophétise contre Tyr",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "EZEKIEL",
+      "marque": "non_distinctif",
+      "mots": "Ezekiel"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:prophesy",
+      "marque": "non_distinctif",
+      "mots": "prophesies"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Ezekiel prophesies"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "TYRUS",
+      "marque": "difference",
+      "mots": "Tyrus"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "against Tyrus"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(z), ['EZEKIEL']), evenement(v(e), prophesy), role(v(e), agent, v(z)), nom(v(t), ['TYRUS']), role(v(e), patient, v(t))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le renvoi est hors de Φ. « against Tyrus » : l'adversaire, patient (R-14). Tyr est une ville : pas de D2. Le parent « Ezekiel's prophecies » implique Ézéchiel, la prophétie et son agent. Les enfants (« Tyrus as a wealthy ship… ~ Ezekiel's prophecies ») ne montrent pas Ézéchiel : aucune lecture fidèle ne les couvre, ils n'excluent rien (pratique de R-19) ; une lecture de rubrique (theme) serait une reconstruction."
+}

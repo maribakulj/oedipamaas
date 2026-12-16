@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fcf1dbaf",
+  "notation": "71Z16",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "purified and re-dedicated",
+   "description": "deux prédicats coordonnés sur le même objet, tous deux exigés (conjonction)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux participes coordonnés qui portent sur le même objet « the temple »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« fait purifier le temple et célèbre sa dédicace » : les deux actions"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(1 Maccabees 4:36-58)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre et des numéros entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Maccabees-1 04 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71Z1",
+   "mots": "first book of the Maccabees (part I)",
+   "description": "le premier livre des Maccabées, première partie"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Judas Maccabée fait purifier le temple et fait le consacrer de nouveau",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "JUDAS MACCABEUS",
+      "mots": "Judas Maccabeus"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:temple",
+      "mots": "temple"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:have",
+      "mots": "has"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Judas Maccabeus has"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:purify",
+      "mots": "purified"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "temple purified"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:re_dedicate",
+      "mots": "re-dedicated"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "temple purified and re-dedicated"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e5",
+      "mots": "has the temple purified"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e3",
+      "role": "theme",
+      "participant": "e7",
+      "mots": "has the temple purified and re-dedicated"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['JUDAS MACCABEUS']), type(v(e2), temple), evenement(v(e3), have), role(v(e3), agent, v(e1)), evenement(v(e5), purify), role(v(e5), patient, v(e2)), evenement(v(e7), re_dedicate), role(v(e7), patient, v(e2)), role(v(e3), theme, v(e5)), role(v(e3), theme, v(e7))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : une seule figure (le temple n'en est pas une). « has … purified » est un causatif : j'écris un événement lex:have, de Judas agent, dont les deux événements sont le thème (choix que le guide ne règle pas). D1 de deux participes : fonction autre, lacune du guide."
+}

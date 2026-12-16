@@ -1,0 +1,152 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ffb91b25",
+  "notation": "71C11443",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Abraham is summoned before Pharaoh",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un passif « is summoned before » à deux figures : Abraham et Pharaoh"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "is summoned before Pharaoh, and is ordered to leave Egypt with Sarah",
+   "description": "coordination de deux prédicats d'un même sujet : les deux événements ont lieu (Φ : conjonction)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » coordonne deux prédicats verbaux d'un même sujet"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71C1144",
+   "mots": "Sarah with Pharaoh",
+   "description": "Sarah chez Pharaon"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abraham est convoqué devant Pharaon, et reçoit l'ordre de quitter l'Égypte avec Sarah",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "ABRAHAM",
+      "mots": "Abraham"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "PHARAOH",
+      "mots": "Pharaoh"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "mots": "before Pharaoh"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:summon",
+      "mots": "summoned"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "Abraham is summoned"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:before",
+      "vers": "e2",
+      "mots": "before"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:order",
+      "mots": "ordered"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "is ordered"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:leave_egypt_with_sarah",
+      "mots": "leave Egypt with Sarah"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e7",
+      "role": "theme",
+      "participant": "e9",
+      "mots": "ordered to leave Egypt with Sarah"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a),['ABRAHAM']), nom(v(p),['PHARAOH']), distincts(v(a),v(p)), evenement(v(s),summon), role(v(s),patient,v(a)), relation(v(a),before,v(p)), evenement(v(o),order), role(v(o),patient,v(a)), type(v(c),leave_egypt_with_sarah), role(v(o),theme,v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) « ordered to leave Egypt with Sarah » traité comme discours rapporté (5.6) : contenu en concept, donc Sarah n'est pas figurée ni D3 relevé, bien que Sarah soit dans le parent; (2) Pharaon relié à Abraham par `lex:before`, non par un rôle; (3) la coordination de verbes : `autre`. Le guide ne règle aucun de ces trois points."
+}

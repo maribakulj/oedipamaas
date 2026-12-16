@@ -1,0 +1,98 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d9644787",
+    "notation": "49L6453",
+    "langue": "fr"
+  },
+  "annotateur": "A7-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "ardoise ~ support d'écriture",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » partage le libellé"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« slate (writing material) » : la même précision, en glose"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "49L645",
+      "mots": "tablettes à écrire",
+      "description": "l'ardoise y est une tablette à écrire ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une ardoise, traitée sous l'aspect du support d'écriture",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:ardoise",
+            "marque": "difference",
+            "mots": "ardoise"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:support_d_écriture",
+            "marque": "difference",
+            "mots": "support d'écriture"
+          },
+          {
+            "id": "e3",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e3"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Règle de la version 2 : un « ~ » s'écrit toujours par un theme (4.3), même quand l'autre langue n'a qu'une glose. « support d'écriture » : un nom à complément qui nomme une seule sorte d'objet (2.1), un seul type. Ni le parent ni les sœurs ne disent « ardoise » ni « support d'écriture » : différences."
+}

@@ -1,0 +1,153 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0f078999",
+    "notation": "12A52111",
+    "langue": "fr"
+  },
+  "annotateur": "A6-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "couvre chef du grand prêtre",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure (le grand prêtre) après « couvre chef », qui n'est pas un nom d'action"
+        },
+        {
+          "source": "parent",
+          "notation": "12A5211",
+          "citation": "« habits du grand prêtre » : le même génitif"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "couvre chef du grand prêtre ~ religion juive",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "notation": "12A5211",
+          "citation": "« habits du grand prêtre ~ religion juive » : le même « ~ »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le couvre-chef du grand prêtre, traité sous l'aspect de la religion juive",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:couvre_chef",
+            "marque": "difference",
+            "mots": "couvre chef"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:prêtre",
+            "marque": "non_distinctif",
+            "mots": "prêtre"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:grand",
+            "marque": "non_distinctif",
+            "mots": "grand"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "du"
+          },
+          {
+            "id": "e5",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e2"
+            ],
+            "marque": "difference",
+            "mots": "du"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:religion",
+            "marque": "non_distinctif",
+            "mots": "religion"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e6",
+            "propriete": "lex:juif",
+            "marque": "non_distinctif",
+            "mots": "juive"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : le couvre-chef au sujet de la religion juive"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "D4 (« du » suivi d'une figure) et D9 aspect. « couvre chef » : un seul type, que l'anglais dit d'un mot (« head-gear », 5.2) ; « grand prêtre » se décompose, aucune source n'en faisant un mot. Le grand prêtre et le « ~ religion juive » viennent du parent : non distinctifs, la lecture reste non représentable (7.2). Le couvre-chef distingue."
+}

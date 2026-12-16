@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71Z18",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/be5937cd.json",
+    "empreinte": "ed6b4540fdf20087c4f8cbd22f90c2d8e3f0e18c148dc151762a9f5023a10c64"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/be5937cd/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/be5937cd/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Judas Maccabée tient le rôle theme de make_accusation",
+      "valeur_Y": "Judas Maccabée tient le rôle patient de make_accusation",
+      "valeur_premiere": "Judas Maccabée tient le rôle patient",
+      "decision": "Les deux Φ disent la même accusation ; le rôle retenu pour l'accusé est patient.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "Alkime accuse Judas Maccabée devant le roi Démétrius"
+        }
+      ],
+      "motif": "Le rôle n'est pas un point de lecture : les deux fiches lisent la même scène. « about Judas Maccabeus » est, dans l'autre langue, l'objet direct de « accuse » : rôle patient (R-7). Le 5.6 réserve theme au contenu d'une parole, que le libellé ne cite pas. (règle A2-2, proposée)",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/be5937cd.json"
+}

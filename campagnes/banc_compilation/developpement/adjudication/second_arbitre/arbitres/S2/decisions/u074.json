@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "42B122",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u074.json",
+  "empreinte": "ad002d8e2d04117de8a8f08b4b8aea757f60a7b2004335fa80f8fd1e46b7291b"
+ },
+ "fiches": {
+  "X": "paquets/u074/fiche_X.json",
+  "Y": "paquets/u074/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e3",
+   "valeur_X": "e3 la relation avec « avec » : non_distinctif",
+   "valeur_Y": "e3 la relation avec « avec » : difference",
+   "valeur_premiere": "difference (la relation lex:avec, e3 de la lecture première)",
+   "decision": "difference",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« mother with son(s) (mother-love) » : la mère avec un fils, non avec une fille",
+     "notation": "42B121"
+    },
+    {
+     "source": "parent",
+     "citation": "« mother-love » : ni compagnon ni fille",
+     "notation": "42B12"
+    }
+   ],
+   "motif": "Le § 6 prend une relation avec ses termes. La relation lex:avec de la mère vers la fille n'est pas impliquée par le parent, et la sœur 42B121 ne la contient pas : elle n'est pas dans toutes les sœurs, c'est une différence.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u074.json",
+ "regles_creees": []
+}

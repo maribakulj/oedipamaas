@@ -1,0 +1,65 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "48C5255",
+  "langue": "fr"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/8ba1b80f.json",
+  "empreinte": "b127abf3e1ce37d4ee1b11f12e7722858e3fcaa6fa6cadeef02594f2fcd88765"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/8ba1b80f/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/8ba1b80f/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "un D5 « un dessin en perspective » (role_apparence, meme_figure)",
+   "valeur_Y": "pas de construction",
+   "valeur_premiere": "pas de construction",
+   "decision": "pas de D5",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« perspective drawing »"
+    }
+   ],
+   "motif": "« en perspective » dit la manière du dessin, non une apparence ni un rôle d'une figure : règle A10-1. L'autre langue dit « perspective drawing », sans « as ». X note lui-même le doute.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« perspective » : un type de plus sur le dessin",
+   "valeur_Y": "un référent concept « perspective », relation lex:en du dessin vers lui",
+   "valeur_premiere": "une propriété lex:en_perspective du dessin",
+   "decision": "une propriété lex:en_perspective du dessin",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« perspective drawing » : un modificateur"
+    }
+   ],
+   "motif": "Hors du D5, ce « en » de manière s'écrit par une propriété (règle A10-1) : le dessin n'est pas une perspective (X), et la perspective n'est pas un lieu vers lequel irait une relation (Y). L'autre langue en fait un modificateur du nom.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/8ba1b80f.json",
+ "regles_creees": []
+}

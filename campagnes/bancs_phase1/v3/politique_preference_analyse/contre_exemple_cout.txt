@@ -1,0 +1,7 @@
+kA : etablie_sous_hypotheses, 3 hypothèses, verdict accepte
+  appuis [j([1],type(v(x),t1),appui(e1,e1,p_1,chemin(w,[s1,t1]))),j([2],type(v(x),t2),appui(e1,e1,p_1,chemin(w,[s1,t2])))]
+  hyps [hyp(connaissance_non_attestee,connaissance(sous(s1,t2),essai,conditions(toutes,p))),hyp(lecture_sens,sens_suppose(e1,w,t1)),hyp(lecture_sens,sens_suppose(e1,w,t2))]
+kB : etablie_sous_hypotheses, 2 hypothèses, verdict accepte
+  appuis [j([1],type(v(x),t1),appui(e1,e1,p_1,chemin(w,[s1,t1]))),j([2],type(v(x),t2),appui(e1,e1,p_1,chemin(w,[s1,t2])))]
+  hyps [hyp(lecture_sens,sens_suppose(e1,w,t1)),hyp(lecture_sens,sens_suppose(e1,w,t2))]
+kA, preuve alternative (s2) : 2 hypothèses, verdict accepte

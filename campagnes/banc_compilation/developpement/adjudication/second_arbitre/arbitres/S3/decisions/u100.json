@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71E222",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u100.json",
+    "empreinte": "ea0c6cc2fe6b187e231a81b4f93a6eb35eef42e72eee180206d29786b1e65208"
+  },
+  "fiches": {
+    "X": "paquets/u100/fiche_X.json",
+    "Y": "paquets/u100/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "le feu tient le rôle theme de envoyer",
+      "valeur_Y": "le feu tient le rôle patient de envoyer",
+      "valeur_premiere": "le feu : rôle patient de envoyer",
+      "decision": "le feu : rôle patient de « envoyer »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Dieu envoie un feu » : objet direct de « envoyer »"
+        }
+      ],
+      "motif": "R-7 : l'objet direct d'un verbe transitif est patient ; theme est réservé au contenu d'une parole (5.6). Point de rôle : compté à part (O-15).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u100.json",
+  "regles_creees": []
+}

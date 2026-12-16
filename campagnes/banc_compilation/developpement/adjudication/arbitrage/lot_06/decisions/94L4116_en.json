@@ -1,0 +1,106 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "94L4116",
+    "langue": "en"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/01697854.json",
+    "empreinte": "df0e26ea0dd582a6f64d91fb6d06070d03f79a129aee172e6136d1930ccf2cd4"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/01697854/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/01697854/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 possession_parente « Hercules' fight » (D4)",
+      "valeur_Y": "aucune construction sur « Hercules' fight »",
+      "valeur_premiere": "c1 possession_parente « Hercules' fight » (D4)",
+      "decision": "D4 relevé sur « Hercules' fight »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Hercules' fight » : un génitif saxon"
+        }
+      ],
+      "motif": "Le 2.1 compte « 's » parmi les déclencheurs D4 sans condition ; la réserve du nom d'action ne vise que « of », « de ». La liste est fermée : le déclencheur oublié est une erreur (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Hercule agent du combat, et relation lex:'s du combat vers Hercule",
+      "valeur_Y": "Hercule agent du combat, sans relation",
+      "valeur_premiere": "Hercule agent du combat, sans relation",
+      "decision": "Hercule agent du combat ; pas de relation de possession",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« combat d'Hercule et des centaures » : « de » après un nom d'action"
+        }
+      ],
+      "motif": "L'autre langue rend le génitif par « de » après un nom d'action, pour lequel le 3.7 exclut la possession ; le génitif ne donne que le rôle (règle A6-1). La relation de X ajoute une condition que le libellé ne dit pas.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e2",
+      "valeur_X": "combat (e2) : non_distinctif",
+      "valeur_Y": "combat (e2) : difference",
+      "valeur_premiere": "combat : non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Hercules in combat with heroes, etc.: first series » : Hercule et le combat",
+          "notation": "94L411"
+        }
+      ],
+      "motif": "Le § 6 marque non distinctif un élément qu'implique le libellé d'un parent : « Hercules in combat » implique le combat.",
+      "regles": []
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "rôle agent d'Hercule (e3) : non_distinctif",
+      "valeur_Y": "rôle agent d'Hercule (e3) : difference",
+      "valeur_premiere": "rôle agent d'Hercule : non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Hercules in combat with heroes, etc.: first series » : Hercule et le combat",
+          "notation": "94L411"
+        }
+      ],
+      "motif": "Le parent dit Hercule « in combat » : il implique Hercule participant du combat. La relation prise avec ses termes est non distinctive (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/01697854.json",
+  "regles_creees": []
+}

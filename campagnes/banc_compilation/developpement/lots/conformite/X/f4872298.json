@@ -1,0 +1,27 @@
+{
+  "id": "f4872298",
+  "notation": "11I62(GOG & MAGOG)5",
+  "langue": "en",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c4",
+      "lecture": "l1",
+      "etendue": "legendary/historical",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:legendary, lex:historical) portée par e16, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:legendary",
+          "lex:historical"
+        ],
+        "element": "e16"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c4 (enumeration, lecture l1) : union de 2 termes (lex:legendary, lex:historical) portée par e16, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

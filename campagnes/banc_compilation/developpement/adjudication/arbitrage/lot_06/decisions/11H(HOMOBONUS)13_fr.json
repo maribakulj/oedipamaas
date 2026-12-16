@@ -1,0 +1,75 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(HOMOBONUS)13",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/8166caf9.json",
+    "empreinte": "6f0ef5c882fe74be6dcf934ea776fa3d9541987fe6c5086eb925598b4fa9808c"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/8166caf9/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/8166caf9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets [Hommebon], aspect [aspects spécifiques]",
+      "valeur_Y": "theme : sujets [aspects spécifiques], aspect [« St », type sur Hommebon]",
+      "valeur_premiere": "theme : sujets [Hommebon], aspect [aspects spécifiques]",
+      "decision": "un theme de sujet Hommebon et d'aspect « aspects spécifiques »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« St. Homobonus as patron of tailors, with ell and scissors » : une image de la figure elle-même",
+          "notation": "11H(HOMOBONUS)11"
+        },
+        {
+          "source": "enfants",
+          "citation": "« specific aspects ~ St. Homobonus - male saint ~ confirmation of Order » : la figure reste le sujet",
+          "notation": "11H(HOMOBONUS)131"
+        }
+      ],
+      "motif": "Le mot de rubrique « aspects spécifiques » s'écrit par un theme de sujet la figure (4.9), même placé avant le « ~ » (règle A6-4). Y applique l'ordre littéral du 4.3 : le sujet est un concept, et le saint n'est plus qu'un aspect.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Ordre : sorte entite",
+      "valeur_Y": "Ordre : sorte individu",
+      "valeur_premiere": "Ordre : sorte individu",
+      "decision": "Ordre : sorte entite (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« fondateur d'un Ordre » : un ordre religieux, corps de religieux"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« order », « ordre »"
+        }
+      ],
+      "motif": "Point de sorte. Le 5.13 donne entite à un nom collectif (« army », « armée ») ; un Ordre religieux désigne un corps de membres, comme une armée.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait à « Ordre » la sorte individu ; un ordre religieux est un nom collectif, que le 5.13 range en entite. La lecture première écrivait aussi « saint » une seconde fois (type lex:saint sur « saint comme »), sans effet sur Φ."
+  },
+  "fiche_adjugee": "adjugees/8166caf9.json",
+  "regles_creees": []
+}

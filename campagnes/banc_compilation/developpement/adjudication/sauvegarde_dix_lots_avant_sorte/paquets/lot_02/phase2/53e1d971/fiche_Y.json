@@ -1,0 +1,182 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "53e1d971",
+  "notation": "11H(JOSEPH)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "the foster-father of Christ, Joseph of Nazareth, husband of Mary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des qualités de Joseph, juxtaposées par des virgules : père adoptif du Christ, époux de Marie"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Joseph de Nazareth, époux de Marie et père adoptif de Jésus » : les mêmes qualités"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the foster-father of Christ",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté avec son complément, « of Christ » (figure)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "husband of Mary",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de parenté avec son complément, « of Mary » (figure)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(...)",
+   "mots": "male saints (with NAME)",
+   "description": "la figure est un saint ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "saint Joseph de Nazareth, père adoptif du Christ et époux de Marie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOSEPH",
+      "marque": "difference",
+      "mots": "Joseph"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": {
+       "conjonction": [
+        "lex:foster_father",
+        "lex:husband"
+       ]
+      },
+      "marque": "difference",
+      "mots": "foster-father of Christ, Joseph of Nazareth, husband"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CHRIST",
+      "marque": "difference",
+      "mots": "Christ"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MARY",
+      "marque": "difference",
+      "mots": "Mary"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "NAZARETH",
+      "marque": "difference",
+      "mots": "Nazareth"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of Christ"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "of Mary"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "of Nazareth"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e3"
+      ],
+      "marque": "difference",
+      "mots": "of Christ"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "of Mary"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "flowering rod or wand, lily, carpenter's tools",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JOSEPH']), et([type(v(x), foster_father), type(v(x), husband)]), nom(v(y), ['CHRIST']), nom(v(z), ['MARY']), nom(v(u), ['NAZARETH']), relation(v(x), of, v(y)), relation(v(x), of, v(z)), relation(v(x), of, v(u)), distincts(v(x), v(y)), distincts(v(x), v(z))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Trois termes coordonnés par des virgules, dont le nom propre au milieu : D1 en épithètes (3.12), avec deux D4 (noms de parenté + figure). Le possédé est Joseph lui-même (même référent) : la relation lex:of va de lui vers Christ et Marie ; le guide ne traite pas ce cas. « of Nazareth » : origine, lieu. Liste facultative."
+}

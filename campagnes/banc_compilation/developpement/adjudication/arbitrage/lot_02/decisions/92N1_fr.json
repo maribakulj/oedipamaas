@@ -1,0 +1,56 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "92N1",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/f7c30164.json",
+    "empreinte": "7278c208b97b62f56339308e6de29908abfb37ab8da0c1d86aebe98096b6c890"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/f7c30164/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/f7c30164/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "D1 variante_alternative (synonymes) « Pluton (Hadès), Dis Pater, Orcus » ; Φ : un nom à quatre clés, sans union (R-F1 non conforme)",
+      "valeur_Y": "même D1 et même Φ que X (R-F1 non conforme)",
+      "valeur_premiere": "aucune construction : chaîne d'appositions d'une même figure, noms en clés",
+      "decision": "Accord rouvert (unité venue par O-4) : pas de D1 ; « Pluton (Hadès), Dis Pater, Orcus » est une chaîne de noms d'une même figure, écrite par un référent à quatre clés.",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "love-affairs of Pluto",
+          "notation": "92N12"
+        },
+        {
+          "source": "enfants",
+          "citation": "attributes of Pluto",
+          "notation": "92N18"
+        },
+        {
+          "source": "libelle",
+          "citation": "(histoire de Pluton (Hadès), Dis Pater, Orcus"
+        }
+      ],
+      "motif": "Les enfants traitent d'une seule figure, Pluton : les noms sont ceux d'un même dieu. Une suite de noms d'une même figure séparés par des virgules est une chaîne d'appositions, non un D1, et les noms sont des clés (R-15, 5.3). Le D1 des fiches demandait une union que des clés de nom ne peuvent porter : c'est la non-conformité R-F1 qui a envoyé l'unité (O-4).",
+      "regles": [
+        "R-15"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/f7c30164.json"
+}

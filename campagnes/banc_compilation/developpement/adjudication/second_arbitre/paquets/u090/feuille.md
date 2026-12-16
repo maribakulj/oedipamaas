@@ -1,0 +1,28 @@
+### 6d1b78a5 — 92N1 (en)
+
+- **Libellé (en)** : (story of) Pluto (Hades), Dis Pater, Orcus
+- **Libellé (fr)** : (histoire de Pluton (Hadès), Dis Pater, Orcus
+- **Parent(s)** :
+  - 92N — en : gods of the underworld ; fr : dieux des Enfers
+- **Sœurs** :
+  - 92N2 — en : (story of) Hecate, goddess of witches and magicians ; fr : (histoire d')Hécate
+  - 92N3 — en : Furies, Dirae (Erinyes), Eumenides; 'Furie' (Ripa) ; fr : Furies, Dirae (Érinyes), Euménides; 'Furie' (Ripa)
+  - 92N4 — en : Ker(es) ; fr : Ker(es)
+  - 92N5 — en : (story of) Hypnos (Sleep) and his brother Thanatos (Death) ; fr : (histoire d') Hypnos (le Sommeil) et son frère Thanatos (la Mort)
+  - 92N6 — en : gods of dream (Oneiroi) (Morpheus, Phobetor, Phantasus) ; fr : les dieux des rêves (Oneiroi) (Morphée, Phobétor, Phantasus)
+  - 92N7 — en : other gods of the underworld ; fr : autres dieux des Enfers
+- **Enfants** :
+  - 92N11 — en : (story of) Pluto (Hades), Dis Pater, Orcus - early life, prime youth ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - première période de la vie, petite enfance
+  - 92N12 — en : love-affairs of Pluto ; fr : les amours de Pluton
+  - 92N13 — en : (story of) Pluto (Hades), Dis Pater, Orcus - most important deeds ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - exploits majeurs
+  - 92N14 — en : (story of) Pluto (Hades), Dis Pater, Orcus - aggressive, unfriendly activities and relationships ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - activités et relations agressives, hostiles
+  - 92N15 — en : (story of) Pluto (Hades), Dis Pater, Orcus - non-aggressive, friendly or neutral activities and relationships ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - activités et relations non-agressives, amicales ou neutres
+  - 92N16 — en : (story of) Pluto (Hades), Dis Pater, Orcus - suffering, misfortune ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - souffrance, mésaventures
+  - 92N17 — en : specific aspects, allegorical aspects of Pluto; Pluto as patron ; fr : aspects spécifiques, aspects allégoriques de Pluton; Pluton en tant que protecteur
+  - 92N18 — en : attributes of Pluto ; fr : attributs de Pluton
+  - 92N19 — en : (story of) Pluto (Hades), Dis Pater, Orcus - offspring, companion(s), train etc. ; fr : (histoire de Pluton (Hadès), Dis Pater, Orcus - progéniture, compagnon(s), suite etc.
+- **Mots-clés (en)** :
+  - Pluto
+- **Mots-clés (fr)** :
+  - Pluton
+- **Notes** : non disponibles dans la base

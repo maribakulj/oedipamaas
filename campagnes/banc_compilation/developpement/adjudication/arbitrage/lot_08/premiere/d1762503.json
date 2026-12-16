@@ -1,0 +1,117 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d1762503",
+    "notation": "96B431",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "96B43",
+      "mots": "Iris, in the guise of Beroe, an old woman, incites the Trojan women to rebellion",
+      "description": "l'incitation d'Iris sous les traits de Béroé, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une pluie d'orage éteint le feu qu'ont allumé les femmes troyennes",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:rain_storm",
+            "marque": "difference",
+            "mots": "rain-storm"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:extinguish",
+            "marque": "difference",
+            "mots": "extinguishes"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:fire",
+            "marque": "non_distinctif",
+            "mots": "fire"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "difference"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:light",
+            "marque": "non_distinctif",
+            "mots": "lighted"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e4",
+            "marque": "non_distinctif"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:woman",
+            "marque": "non_distinctif",
+            "mots": "women"
+          },
+          {
+            "id": "e9",
+            "nature": "propriete",
+            "porte_sur": "e8",
+            "propriete": "lex:trojan",
+            "marque": "non_distinctif",
+            "mots": "Trojan"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "agent",
+            "participant": "e8",
+            "marque": "non_distinctif",
+            "mots": "by"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), rain_storm), evenement(v(e2), extinguish), role(v(e2), agent, v(e1)), type(v(e4), fire), role(v(e2), patient, v(e4)), evenement(v(e6), light), role(v(e6), patient, v(e4)), type(v(e8), woman), propriete(v(e8), trojan), role(v(e6), agent, v(e8))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Aucun déclencheur : « extinguishes » n'a pas deux figures (l'orage et le feu ne sont pas des figures), « lighted by » n'en a qu'une (les femmes). Passif : les femmes agents, le feu patient (5.6). Le parent (« they set the ships on fire ») implique le feu allumé par les Troyennes : non distinctif ; l'orage qui l'éteint distingue. Pas de distincts avec un objet. « Trojan » décomposé : l'autre langue a deux mots."
+}

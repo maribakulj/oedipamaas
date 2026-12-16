@@ -1,0 +1,164 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "23c93ab6",
+  "notation": "12S72",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Australian and Polynesian/Melanesian",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« australiennes et malayo-polynésiennes » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« body-painting » seul : aucun des termes coordonnés (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Polynesian/Melanesian",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« malayo-polynésiennes » : un seul mot pour les deux termes (3.2, source 1)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "body-painting ~ Australian and Polynesian/Melanesian ritual means",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    },
+    {
+     "source": "parent",
+     "citation": "« ritual objects and ritual means ~ Australian and Polynesian/Melanesian religions » : le même « ~ »",
+     "notation": "12S7"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12S7",
+   "mots": "religions",
+   "description": "les religions australiennes et polynésiennes/mélanésiennes, que le libellé ne reprend pas (il dit « ritual means »)"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la peinture corporelle, traitée sous l'aspect des moyens rituels australiens ou polynésiens/mélanésiens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:body_painting",
+      "marque": "difference",
+      "mots": "body-painting"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:means",
+      "marque": "non_distinctif",
+      "mots": "means"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:ritual",
+      "marque": "non_distinctif",
+      "mots": "ritual"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:australian",
+        {
+         "union": [
+          "lex:polynesian",
+          "lex:melanesian"
+         ]
+        }
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "Australian and Polynesian/Melanesian"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de » entre la peinture corporelle et les moyens rituels"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Deux D1 : « and » (énumération d'adjectifs, une union de propriétés sur la tête commune « ritual means ») et « / » (synonymes par l'autre langue, « malayo-polynésiennes »). Le « ~ » s'écrit par un theme (4.3), commun au parent et à la sœur : non distinctif, lecture non représentable. « body-painting » : un seul type composé (trait d'union). Je n'ai pas relevé de D13 sur « Australian » : des adjectifs coordonnés devant une tête commune, la tête est le complément commun hors de l'étendue (2.2)."
+}

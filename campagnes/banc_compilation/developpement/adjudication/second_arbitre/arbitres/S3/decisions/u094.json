@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A262321",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u094.json",
+    "empreinte": "e0b599c07b451ef4a53903754e76af44106d0bc48ad55966185095574569f143"
+  },
+  "fiches": {
+    "X": "paquets/u094/fiche_X.json",
+    "Y": "paquets/u094/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "epithetes_coordonnees",
+      "valeur_Y": "epithetes_coordonnees",
+      "valeur_premiere": "fonction autre (deux participes coordonnés sur une jambe)",
+      "decision": "c1 « bent and drawn up » : fonction autre, non epithetes_coordonnees ; Φ inchangé (deux propriétés de la jambe)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the other leg forward, bent and drawn up » : deux participes d'état d'une partie du corps"
+        }
+      ],
+      "motif": "Le 3.12 demande des noms de qualité, de fonction ou d'état en apposition à une figure ou prédiqués d'elle (« vierge et martyre ») : ici deux participes d'état d'une jambe (4.8, 5.6), qui n'est pas une figure. Aucune des autres fonctions ne convient ; le 2.1 renvoie alors à autre. L'accord contredit la lettre du 3.12 (O-9).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u094.json",
+  "regles_creees": []
+}

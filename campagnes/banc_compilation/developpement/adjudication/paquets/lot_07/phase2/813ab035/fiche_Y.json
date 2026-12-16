@@ -1,0 +1,139 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "813ab035",
+  "notation": "97I4",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other metamorphoses of persons into islands",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« other » : la classe résiduelle"
+    },
+    {
+     "source": "soeurs",
+     "citation": "Asteria, Naiads, Perimele changed into islands : les cas des sœurs",
+     "notation": "97I1"
+    },
+    {
+     "source": "enfants",
+     "citation": "« other metamorphoses of persons (with NAME) into islands »",
+     "notation": "97I4(...)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "97I",
+   "mots": "metamorphoses into islands",
+   "description": "les métamorphoses en îles"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des métamorphoses de personnes en îles, autres que celles des sœurs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:metamorphosis",
+      "mots": "metamorphoses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:person",
+      "mots": "persons"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "mots": "metamorphoses of persons"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": "lex:island",
+      "mots": "islands"
+     },
+     {
+      "id": "e5",
+      "nature": "autre",
+      "marque": "non_distinctif",
+      "description": "résultat de la transformation : la métamorphose aboutit aux îles",
+      "porte_sur": [
+       "e1",
+       "e4"
+      ],
+      "mots": "into"
+     },
+     {
+      "id": "e6",
+      "nature": "residu",
+      "marque": "difference",
+      "classe": [
+       "e1",
+       "e2",
+       "e4",
+       "e5"
+      ],
+      "sauf": "les cas des sœurs 97I1, 97I2, 97I3",
+      "mots": "other"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "le résultat d'une transformation : un rôle que le langage n'a pas"
+     },
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L4",
+      "description": "classe résiduelle : « other »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D5 : « into » est le résultat d'une transformation (2.1, 5.6). Contrairement à 97I (fiche exemplaire), « of persons » dit ici les êtres transformés : patient. Les métamorphoses et leur résultat sont dans le parent : non distinctifs; « other » et les personnes distinguent."
+}

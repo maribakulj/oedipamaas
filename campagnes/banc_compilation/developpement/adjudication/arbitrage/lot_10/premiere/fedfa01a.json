@@ -1,0 +1,109 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fedfa01a",
+  "notation": "43C715",
+  "langue": "fr"
+ },
+ "annotateur": "A10-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "jeux de doigts et de poings",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "« jeux de doigts » : un enfant pour le premier terme seul",
+     "notation": "43C7154"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« finger and fist games » : deux termes ; aucun mot-clé ne garde un terme entier seul (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "ellipse"
+   ],
+   "etendue": "de poings",
+   "precisions": {
+    "ellipse": [
+     "tete_elidee"
+    ]
+   },
+   "restitution": "jeux de doigts et jeux de poings",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de poings » n'a gardé que son complément : la tête « jeux » est élidée (3.11, comme « d'hast »)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C71",
+   "mots": "sans objets",
+   "description": "des jeux sans matériel de jeu"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des jeux de doigts ou des jeux de poings",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:jeu_de_doigts",
+        "lex:jeu_de_poings"
+       ]
+      },
+      "marque": "difference",
+      "mots": "jeux de doigts et de poings"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), jeu_de_doigts), type(v(x), jeu_de_poings)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un jeu qui se joue à la fois avec les doigts et avec les poings (les deux exigés)",
+   "point_structurel": "fonction",
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« jeux de doigts » : un jeu de doigts seul relève de la notation",
+     "notation": "43C7154"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 sur tout le groupe, énumération (les enfants reprennent un terme seul) ; D13 sur « de poings », tête « jeux » élidée, comme « armes à manche et d'hast » (3.11). Φ est la lecture restituée : l'union de deux types composés (5.2). Le parent « jeux sans objets » est un genre plus large : l'union est la différence."
+}

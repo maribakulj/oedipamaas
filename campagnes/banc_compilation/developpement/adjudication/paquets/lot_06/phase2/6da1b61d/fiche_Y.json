@@ -1,0 +1,97 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "6da1b61d",
+  "notation": "25F38(BUSTARD)",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "oiseaux coureurs et gallinacés",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« walker and runner birds » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« bustard », « otis » : aucun terme de la coordination en mot-clé"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "oiseaux coureurs et gallinacés : outarde",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« oiseaux coureurs et gallinacés (avec NOM) » : « outarde » remplit la place du nom",
+     "notation": "25F38(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … : autruche » : même gabarit",
+     "notation": "25F38(OSTRICH)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des oiseaux (coureurs ou gallinacés) qui sont des outardes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:oiseau_coureur",
+        "lex:gallinacé"
+       ]
+      },
+      "mots": "oiseaux coureurs et gallinacés"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:outarde",
+      "mots": "outarde"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([ou([type(v(x), oiseau_coureur), type(v(x), 'gallinacé')]), type(v(x), outarde)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (aucun suffixe). Pas d'ellipse relevée : « gallinacés » est un nom, non une tête élidée ; l'anglais « walker and runner birds » est une autre structure (adjectifs coordonnés), doute. Chaque terme de l'union est un seul type (5.2)."
+}

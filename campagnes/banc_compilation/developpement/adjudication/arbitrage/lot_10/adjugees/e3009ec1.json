@@ -1,0 +1,62 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e3009ec1",
+  "notation": "11G25",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11G2",
+   "mots": "activités des anges (au ciel)",
+   "description": "les anges sont au ciel ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ou des anges qui adorent",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:ange",
+      "marque": "non_distinctif",
+      "mots": "ange(s)"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:adoration",
+      "marque": "difference",
+      "mots": "adoration"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "en adoration"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(a), ange), evenement(v(e), adoration), role(v(e), agent, v(a))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication : pas de D5, le « en » d'état n'est pas le « en » d'apparence (règle A10-1). « adoration », nom d'action : un événement, les anges agents (5.6). La sorte entite de « ange(s) » est l'accord de X et Y, laissé tel quel (O-10, R-8)."
+}

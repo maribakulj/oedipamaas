@@ -1,0 +1,327 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d6fce74b",
+  "notation": "71C3184",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "Jacob on the way to Canaan with his family, his flocks, camels and all his possessions",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with » non régi par un verbe, entre Jacob et ses compagnons"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« moving », « travelling »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "his family, his flocks, camels and all his possessions",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "termes de natures différentes (famille, bêtes, biens), liés à Jacob par des possessifs : pas des espèces d'un genre"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "aucune alternative : le « and » final porte sur la liste"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his family",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent Jacob"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his flocks",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent Jacob"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his possessions",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » a pour antécédent Jacob"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Jacob en route vers Canaan avec sa famille, ses troupeaux, des chameaux et tous ses biens",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "JACOB"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Jacob"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "CANAAN"
+      ],
+      "marque": "difference",
+      "mots": "Canaan"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:on_the_way_to",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "on the way to"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:family",
+      "marque": "difference",
+      "mots": "family"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:flock",
+      "marque": "difference",
+      "mots": "flocks"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:camel",
+      "marque": "difference",
+      "mots": "camels"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:possession",
+      "marque": "difference",
+      "mots": "possessions"
+     },
+     {
+      "id": "e8",
+      "nature": "quantification",
+      "quant": "tous",
+      "porte_sur": "e7",
+      "marque": "difference",
+      "mots": "all"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e5",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e12",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e7",
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e13",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e14",
+      "nature": "relation",
+      "de": "e5",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e16",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e17",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e18",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e19",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e20",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "entre": [
+       "e4",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     },
+     {
+      "id": "e22",
+      "nature": "distincts",
+      "entre": [
+       "e5",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "and"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L8",
+      "description": "« all » : quantification universelle sur les biens"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D3 + D1 (coprésence des compagnons) + trois D4. « camels » n'a pas de possessif propre : pas de relation lex:of. Pas de distincts entre la famille et les biens (objet). Jacob est dans le parent et dans toutes les sœurs : non distinctif. « all » est une quantification (L8) : non représentable."
+}

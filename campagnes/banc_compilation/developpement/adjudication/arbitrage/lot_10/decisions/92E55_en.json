@@ -1,0 +1,67 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92E55",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/d8ae936d.json",
+  "empreinte": "eeba850f5eae32cbfe6663d15754e3d4ec016bb4c0c6939a69663aaa972dd24d"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/d8ae936d/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/d8ae936d/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D1 sur le « ; »",
+   "valeur_Y": "un D1 (enumeration) « Aeolus, guardian of the winds; 'Eolo' »",
+   "valeur_premiere": "pas de D1",
+   "decision": "pas de D1 : deux désignations d'Éole, 'Eolo' une clé",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Aeolus, guardian of the winds; 'Eolo' (Ripa) »"
+    }
+   ],
+   "motif": "Un point-virgule entre deux désignations d'une même figure, son nom avec ses appositions et le nom que lui donne un auteur cité, sépare des appositions : pas de D1, chaque nom est une clé (R-21, cas exact de « Borée (Aquilo) … ; 'Boreo overo Aquilone' (Ripa) »). Le D1 de Y n'a ni union ni disjonction (non conforme à R-F1).",
+   "regles": [
+    "R-21"
+   ]
+  },
+  {
+   "point": "marquage:e1",
+   "valeur_X": "Éole : difference",
+   "valeur_Y": "Éole : non_distinctif",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« gods of the winds »",
+     "notation": "92E5"
+    }
+   ],
+   "motif": "Le parent « gods of the winds » n'implique pas Éole, figure nommée, et les sœurs nomment d'autres dieux des vents : le nom distingue la notation (§ 6).",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/d8ae936d.json",
+ "regles_creees": []
+}

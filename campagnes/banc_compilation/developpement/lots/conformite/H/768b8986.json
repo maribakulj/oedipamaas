@@ -1,0 +1,11 @@
+{
+  "id": "768b8986",
+  "notation": "83(OVID, Metamorphoses II:178-200)",
+  "langue": "en",
+  "annotateur": "H",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/H/fiches.json"
+}

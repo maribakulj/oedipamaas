@@ -1,0 +1,110 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ab5bb713",
+  "notation": "25F29(KANGAROO)",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "other mammals: kangaroo",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "notation": "25F29(...)",
+     "citation": "« other mammals (with NAME) » : « kangaroo » remplit la place du nom"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "other mammals",
+   "precisions": {
+    "residuel": [
+     "autres"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« other » devant « mammals »"
+    },
+    {
+     "source": "soeurs",
+     "notation": "25F29(ARMADILLO)",
+     "citation": "« other mammals: armadillo » : même gabarit"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un kangourou, parmi les autres mammifères",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:mammal",
+      "marque": "non_distinctif",
+      "mots": "mammals"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:kangaroo",
+      "marque": "difference",
+      "mots": "kangaroo"
+     },
+     {
+      "id": "e3",
+      "nature": "residu",
+      "classe": [
+       "e1"
+      ],
+      "sauf": "les mammifères que les sœurs 25F29(ARMADILLO), 25F29(HEDGEHOG), 25F29(MOLE), 25F29(PORCUPINE), 25F29(SLOTH) et 25FF29(...) ne couvrent pas",
+      "marque": "non_distinctif",
+      "mots": "other"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e3"
+      ],
+      "limite": "L4"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D9 (catégorie) et D11 (« other », classe des autres). Le résiduel est commun au parent et aux sœurs : non distinctif ; la lecture reste non représentable (L4). Doute : « other » se rapporte aux sœurs du parent (non visibles) autant qu'à celles-ci ; je cite les sœurs de la feuille."
+}

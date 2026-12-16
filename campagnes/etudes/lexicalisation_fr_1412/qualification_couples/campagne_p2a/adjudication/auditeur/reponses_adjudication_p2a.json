@@ -1,0 +1,318 @@
+[
+ {
+  "id": "274d3fff",
+  "reponse": "oui",
+  "justification": "En anglais américain, « garden » désigne usuellement le potager (« plant a garden ») ; ce n'est pas seulement l'hyperonyme. Doute : vegetable garden plus précis.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "2f538b76",
+  "reponse": "non",
+  "motif": "forme_fautive",
+  "justification": "Hipparque (chef de cavalerie) = hipparch ; « hipparchus » en minuscules n’est pas un mot anglais : nom propre Hipparchus mal écrit, ou latin. Doute.",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "08c0e563",
+  "reponse": "oui",
+  "justification": "Doute : emprunt rare ; « curate » en français ne peut désigner que le vicaire anglican, sens de l'anglais « curate ».",
+  "type": "emprunt",
+  "regle": "consigne ne tranche pas ; règle du journal : emprunt non adapté : le mot d'origine en est l'équivalent ; la rareté seule ne rend pas indecidable."
+ },
+ {
+  "id": "cbf9c76e",
+  "reponse": "oui",
+  "justification": "« run » (nom) rend la fuite : « on the run », « make a run for it », « a run for the border ». Doute : flight.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "d07987c5",
+  "reponse": "oui",
+  "justification": "« account » = récit, relation (« his account of events » = son histoire, sa version). Doute : story plus usuel.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "ae8f60ec",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Couvre-lit = bedspread, coverlet ; « quilt » est une sorte particulière (piquée, matelassée) de couverture, trop précis. Doute.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "fb47b26f",
+  "reponse": "oui",
+  "justification": "« terme » = mot ou expression (« un terme impropre » = an inappropriate expression) ; l'indication mathématique peut être inexacte, un autre sens suffit. Doute.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "e5f3a84d",
+  "reponse": "oui",
+  "justification": "Atmosphère (ambiance) = air : « an air of tension » ; aussi l'air d'une pièce. Équivalent reconnu.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "4ec5ba0c",
+  "reponse": "oui",
+  "justification": "Jeu mécanique : « looseness in the steering » = jeu dans la direction ; désigne le même défaut que play, slack. Doute léger.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "917dd78b",
+  "reponse": "oui",
+  "justification": "Dans les universités à semestres, « term » est le nom usuel du semestre (« fall term ») ; même référent. Doute : semester plus exact.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "20bc8c82",
+  "reponse": "oui",
+  "justification": "Fervent (nom) = devotee, enthusiast ; « un fervent de Proust » = a Proust admirer : nuance d'intensité seulement. Doute.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "fe590150",
+  "reponse": "oui",
+  "justification": "Le grand récipient large et profond en métal de l'indication est un « tub » (washtub) ; même objet. Doute : basin plus courant.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "700d2684",
+  "reponse": "oui",
+  "justification": "« amenity » a le sens vieilli d'agrément, d'amabilité des manières ; et « aménités » (environnement) calque « amenities ». Un sens partagé suffit.",
+  "type": "faux_ami",
+  "regle": "consigne ne tranche pas ; règle du journal : faux ami accepté s'il partage au moins un sens attesté avec le mot français."
+ },
+ {
+  "id": "e7098eb6",
+  "reponse": "oui",
+  "justification": "Concordance = accord, conformité ; « concord » = agreement, harmony. Sens partagé. Doute : concord vieilli, agreement plus courant.",
+  "type": "faux_ami",
+  "regle": "consigne ne tranche pas ; règle du journal : faux ami accepté s'il partage au moins un sens attesté avec le mot français."
+ },
+ {
+  "id": "aee9d1bc",
+  "reponse": "oui",
+  "justification": "En mécanique, « effort » = force appliquée, sollicitation ; « load » (charge, l'effort sur l'essieu = axle load). Doute : stress, force aussi.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "e798402a",
+  "reponse": "oui",
+  "justification": "Doute : « he's a big deal in finance » = c'est un gros bonnet de la finance ; personne importante, même registre familier ; bigwig plus usuel.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "ee5290b4",
+  "reponse": "oui",
+  "justification": "Ennui (sens littéraire : lassitude, langueur morale) = weariness, lassitude ; l'indication le confirme. Doute : sens courant boredom.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "33c47bb5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« dishpan » est la bassine à vaisselle (américain), un emploi particulier ; trop précis pour bassine. Doute.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "dbd0bebc",
+  "reponse": "oui",
+  "justification": "« fellow » = compagnon, camarade (« school fellow », « fellow students » = camarades d'études). Équivalent reconnu.",
+  "type": "aucune",
+  "regle": "Consigne 2a : équivalent reconnu pour un sens ; l'avis non manque l'emploi « fellow » = camarade."
+ },
+ {
+  "id": "5efe2227",
+  "reponse": "oui",
+  "justification": "« hero » s'emploie couramment pour une femme (« she's my hero ») ; heroine plus exact. Doute.",
+  "type": "genre",
+  "regle": "consigne ne tranche pas ; règle du journal : mot anglais épicène ou générique employé pour ce sexe = équivalent."
+ },
+ {
+  "id": "f564c33c",
+  "reponse": "oui",
+  "justification": "« l'arrondi des joues, des épaules » = the roundness of the cheeks ; désigne la forme arrondie. Doute : curve pour la partie.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "06a1c3f3",
+  "reponse": "oui",
+  "justification": "Donnée (point admis d'où part un raisonnement) = premise, given (« partons de cette donnée »). Doute : datum, given plus usuels.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "21bdb275",
+  "reponse": "oui",
+  "justification": "« petticoat » désigne aussi un sous-vêtement tombant des épaules (combinaison) ; slip plus courant. Doute.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "15df039c",
+  "reponse": "oui",
+  "justification": "Attitude = posture (« in a praying position ») ou prise de position (« his position on... »). Équivalent reconnu.",
+  "type": "aucune",
+  "regle": "Consigne 2a : un sens suffit ; l'avis non n'a pas vu ces deux emplois."
+ },
+ {
+  "id": "8d733eb1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« Python » à majuscule désigne en anglais le langage, le serpent mythique ou le genre (taxon) ; le serpent se dit « python ». Apparenté seulement. Doute.",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "be7eceb6",
+  "reponse": "oui",
+  "justification": "Directeur d'hôpital, d'établissement = (hospital, school) administrator. Doute : director, manager plus usuels.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "fc1e8154",
+  "reponse": "oui",
+  "justification": "Les Géants de la mythologie grecque, à majuscule dans les deux langues = the Giants. Même casse, même nom propre.",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "54ff8a56",
+  "reponse": "oui",
+  "justification": "PAT (Port Address Translation), sigle réseau employé tel quel en français et en anglais ; même sigle, même référent.",
+  "type": "sigle_ou_mot_rare",
+  "regle": "consigne ne tranche pas ; règle du journal : sigle ou mot rare : indecidable seulement si un référent reste inconnu."
+ },
+ {
+  "id": "b1dab0b3",
+  "reponse": "oui",
+  "justification": "Apothicaire (ancien nom du pharmacien) ; « chemist » (britannique) = pharmacien : même référent, nuance d'époque. Doute : apothecary plus exact.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "e78fa088",
+  "reponse": "oui",
+  "justification": "Doute : pie = chatterbox ; « loudmouth » désigne aussi celui qui parle trop, indiscret : nuance de connotation, même personne.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "a7cbb4cc",
+  "reponse": "oui",
+  "justification": "« malfeasance » = wrongdoing, mauvaise action, registre juridique ; nuance de registre. Doute : misdeed plus courant.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "1b4e08c5",
+  "reponse": "indecidable",
+  "justification": "Référent de « Mat » inconnu ; l'hypothèse matelot / AB (able seaman) n'est pas vérifiable par ma connaissance.",
+  "type": "sigle_ou_mot_rare",
+  "regle": "consigne ne tranche pas ; règle du journal : sigle ou mot rare : indecidable seulement si un référent reste inconnu."
+ },
+ {
+  "id": "90c3c1b4",
+  "reponse": "oui",
+  "justification": "Malchance = misfortune, adversité (synonyme) ; « adversity » désigne le sort contraire. Doute : nuance d'intensité, bad luck plus usuel.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "16ef1d57",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Mèche (secret, complot : vendre la mèche) et « ploy » (stratagème) sont apparentés, pas sans rapport : sens_voisin.",
+  "type": "aucune",
+  "regle": "Accord sur non : motif choisi par les définitions 2a (« seulement apparenté » = sens_voisin)."
+ },
+ {
+  "id": "2acf170d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Platine (tourne-disque entier, platine de microscope, de montre) ; « platter » est le plateau tournant ou un plat : apparenté seulement.",
+  "type": "faux_ami",
+  "regle": "consigne ne tranche pas ; règle du journal : faux ami accepté s'il partage au moins un sens attesté avec le mot français."
+ },
+ {
+  "id": "32529461",
+  "reponse": "oui",
+  "justification": "Doute : « le doric » (dialecte écossais) s'écrit en minuscule en français ; l'anglais met la majuscule aux noms de dialecte : « Doric ».",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "55dd7706",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« episcopalian » (nom) traduit « épiscopalien », nom de même catégorie et de sens apparenté : sens_voisin, pas autre_categorie.",
+  "type": "aucune",
+  "regle": "Accord sur non : autre_categorie exige un mot français d'une autre catégorie ; épiscopalien est un nom."
+ },
+ {
+  "id": "10060ec9",
+  "reponse": "oui",
+  "justification": "« plume » anglais = plume d'oiseau (surtout ornementale, plumage) ; sens partagé. Feather plus courant. Doute léger.",
+  "type": "faux_ami",
+  "regle": "consigne ne tranche pas ; règle du journal : faux ami accepté s'il partage au moins un sens attesté avec le mot français."
+ },
+ {
+  "id": "95bffd20",
+  "reponse": "oui",
+  "justification": "« pride » (emprunt, marche des fiertés, minuscule en français) = « Pride », majuscule usuelle de l'événement en anglais. Doute.",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "6ae0dfb1",
+  "reponse": "oui",
+  "justification": "Le jeu de cartes « la pêche » = Go Fish, aussi appelé « Fish » ; majuscule conventionnelle des noms de jeu en anglais. Doute.",
+  "type": "casse_fr_en",
+  "regle": "consigne ne tranche pas ; règle du journal : chaque forme jugée telle qu'écrite selon l'orthographe de sa langue."
+ },
+ {
+  "id": "f9c7c0cb",
+  "reponse": "oui",
+  "justification": "« gadfly » = personne agaçante, importune (souvent par ses critiques) ; nuance de connotation. Doute : pest, pain in the neck plus usuels.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ },
+ {
+  "id": "dcce83e1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "« pants » (britannique) = slip, culotte : une sorte de sous-vêtement ; trop précis pour sous-vêtement (underwear). Doute.",
+  "type": "autre",
+  "regle": "consigne ne tranche pas ; règle du journal : hyponyme ou hyperonyme = sens_voisin, sauf nom usuel du référent dans une variété ou un domaine."
+ },
+ {
+  "id": "765ce535",
+  "reponse": "oui",
+  "justification": "Puissance (du vent, militaire) = force (« the force of the wind ») ; power plus courant.",
+  "type": "aucune",
+  "regle": "Consigne 2a : équivalent pour un sens ; l'avis non qualifie de voisin un emploi reconnu."
+ },
+ {
+  "id": "ee302b40",
+  "reponse": "oui",
+  "justification": "Doute : allumeuse = tease ; « flirt » (personne qui aguiche sans suite) désigne la même femme, nuance d'intensité.",
+  "type": "equivalent_moins_courant",
+  "regle": "consigne ne tranche pas ; règle du journal : équivalent moins courant, régional ou nuancé accepté s'il désigne le même référent."
+ }
+]

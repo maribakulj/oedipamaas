@@ -1,0 +1,143 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1518f37a",
+  "notation": "42A23",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la maison d'une femme en couches",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure (une femme), après un nom de chose qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "femme en couches",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom (couches), X = femme, un seul référent"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« a woman in child-bed » : une locution de l'état de la femme ; je garde le déclencheur D5 de la liste fermée"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "42A2",
+   "mots": "accouchement, naissance",
+   "description": "le parent : l'accouchement ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des marques qui annoncent la maison d'une femme en couches",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:marque",
+      "marque": "difference",
+      "mots": "marques"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:annoncer",
+      "marque": "difference",
+      "mots": "annonçant"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:maison",
+      "marque": "difference",
+      "mots": "maison"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "marque": "difference",
+      "mots": "femme"
+     },
+     {
+      "id": "e5",
+      "nature": "type",
+      "porte_sur": "e4",
+      "type": "lex:couches",
+      "marque": "difference",
+      "mots": "couches"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "marques annonçant"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e3",
+      "marque": "difference",
+      "mots": "annonçant la maison"
+     },
+     {
+      "id": "e8",
+      "nature": "relation",
+      "de": "e3",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "d'une"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x), marque), evenement(v(y), annoncer), type(v(z), maison), type(v(u), femme), type(v(u), couches), role(v(y), agent, v(x)), role(v(y), patient, v(z)), relation(v(z), de, v(u))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "D4 (maison d'une femme) et D5 (« en couches », liste fermée), mais « en couches » est une locution d'état, que l'autre langue dit « in child-bed » : je l'écris comme type de plus sur la femme, par le guide (3.9), avec doute. « marques annonçant » : une seule figure, pas de D2."
+}

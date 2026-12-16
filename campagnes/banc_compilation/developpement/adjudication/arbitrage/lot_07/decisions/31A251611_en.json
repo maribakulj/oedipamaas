@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A251611",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/520efcaf.json",
+    "empreinte": "708b570322ec1eb0fb4a2abe632a81d2ab8ec1c4219ffec986a4e58937d161d8"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/520efcaf/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/520efcaf/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "sans distincts entre la main et la poitrine",
+      "valeur_Y": "distincts(main, poitrine)",
+      "valeur_premiere": "sans distincts",
+      "decision": "distincts(main, poitrine)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« hand holding the breast » : la main est l'agent, la poitrine le patient de « holding », verbe non réfléchi"
+        }
+      ],
+      "motif": "5.8 : distincts s'écrit entre « l'agent et le patient d'un verbe non réfléchi ». Texte explicite du guide.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première omettait distincts entre l'agent et le patient de « holding » ; le 5.8 le demande."
+  },
+  "fiche_adjugee": "adjugees/520efcaf.json",
+  "regles_creees": []
+}

@@ -1,0 +1,452 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "95978174",
+    "notation": "98B(JUBELLIUS TAUREA, T.)68",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "notation 98B(JUBELLIUS TAUREA, T.)68 : nom entre parenthèses puis suffixe 68; le libellé nomme « T. Jubellius Taurea »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« mort de T. Jubellius Taurea » : un nom de scène, suivi de « : » et de sa description (4.3)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "coordination_entites"
+      ],
+      "etendue": "sa femme, ses enfants",
+      "precisions": {
+        "coordination_entites": [
+          "copresence"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux groupes nominaux d'individus distincts, objets du même verbe (le verbe fait le D2, la coordination reste une coprésence)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« père et enfant », « famille »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "tue sa femme, ses enfants et puis se tue lui-même",
+      "description": "coordination de deux prédicats successifs du même agent (« et puis ») : tuer sa famille, puis se tuer",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« et puis » coordonne deux groupes verbaux de même sujet « il » : aucune fonction de la liste ne décrit une succession d'actions"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "il tue sa femme, ses enfants",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« tue » : agent « il », patients « sa femme », « ses enfants » (figures)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c6",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "sa femme",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« sa » : antécédent « il » (= T. Jubellius Taurea)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c7",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "ses enfants",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ses » : antécédent « il »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c8",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "le tribunal de Fulvius Flaccus",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure (nom propre) après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "98B(JUBELLIUS TAUREA, T.)6",
+      "mots": "souffrance, mésaventures de Jubellius Taurea",
+      "description": "la rubrique des souffrances et mésaventures, dont la mort fait partie ; le libellé ne la redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants, puis lui-même, pour montrer qu'il préfère mourir plutôt que bénéficier de la clémence du Sénat",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "JUBELLIUS TAUREA T.",
+              "T. JUBELLIUS TAUREA"
+            ],
+            "marque": "non_distinctif",
+            "mots": "T. Jubellius Taurea"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:mort",
+            "marque": "difference",
+            "mots": "mort"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "mort de T. Jubellius Taurea"
+          },
+          {
+            "id": "e4",
+            "nature": "evenement",
+            "predicat": "lex:porter",
+            "marque": "difference",
+            "mots": "porté"
+          },
+          {
+            "id": "e5",
+            "nature": "role",
+            "evenement": "e4",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "porté"
+          },
+          {
+            "id": "e6",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:tribunal",
+            "marque": "difference",
+            "mots": "tribunal"
+          },
+          {
+            "id": "e7",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:devant",
+            "vers": "e6",
+            "marque": "difference",
+            "mots": "devant"
+          },
+          {
+            "id": "e8",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "FULVIUS FLACCUS",
+            "marque": "difference",
+            "mots": "Fulvius Flaccus"
+          },
+          {
+            "id": "e9",
+            "nature": "relation",
+            "de": "e6",
+            "relation": "lex:de",
+            "vers": "e8",
+            "marque": "difference",
+            "mots": "de"
+          },
+          {
+            "id": "e10",
+            "nature": "distincts",
+            "entre": [
+              "e6",
+              "e8"
+            ],
+            "marque": "difference",
+            "mots": "tribunal de Fulvius Flaccus"
+          },
+          {
+            "id": "e11",
+            "nature": "evenement",
+            "predicat": "lex:tuer",
+            "marque": "difference",
+            "mots": "tue"
+          },
+          {
+            "id": "e12",
+            "nature": "role",
+            "evenement": "e11",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "il tue"
+          },
+          {
+            "id": "e13",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:femme",
+            "marque": "difference",
+            "mots": "femme"
+          },
+          {
+            "id": "e14",
+            "nature": "role",
+            "evenement": "e11",
+            "role": "patient",
+            "participant": "e13",
+            "marque": "difference",
+            "mots": "sa femme"
+          },
+          {
+            "id": "e15",
+            "nature": "relation",
+            "de": "e13",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "sa"
+          },
+          {
+            "id": "e16",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:enfant",
+            "marque": "difference",
+            "mots": "enfants"
+          },
+          {
+            "id": "e17",
+            "nature": "role",
+            "evenement": "e11",
+            "role": "patient",
+            "participant": "e16",
+            "marque": "difference",
+            "mots": "ses enfants"
+          },
+          {
+            "id": "e18",
+            "nature": "relation",
+            "de": "e16",
+            "relation": "lex:de",
+            "vers": "e1",
+            "marque": "difference",
+            "mots": "ses"
+          },
+          {
+            "id": "e19",
+            "nature": "distincts",
+            "entre": [
+              "e13",
+              "e16"
+            ],
+            "marque": "difference",
+            "mots": "sa femme, ses enfants"
+          },
+          {
+            "id": "e20",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e13"
+            ],
+            "marque": "difference",
+            "mots": "sa"
+          },
+          {
+            "id": "e21",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e16"
+            ],
+            "marque": "difference",
+            "mots": "ses"
+          },
+          {
+            "id": "e22",
+            "nature": "evenement",
+            "predicat": "lex:tuer",
+            "marque": "difference",
+            "mots": "se tue"
+          },
+          {
+            "id": "e23",
+            "nature": "role",
+            "evenement": "e22",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "se tue lui-même"
+          },
+          {
+            "id": "e24",
+            "nature": "role",
+            "evenement": "e22",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "se tue lui-même"
+          },
+          {
+            "id": "e25",
+            "nature": "autre",
+            "description": "succession : le second meurtre (de lui-même) suit les premiers (« et puis »)",
+            "porte_sur": [
+              "e11",
+              "e22"
+            ],
+            "marque": "difference",
+            "mots": "et puis"
+          },
+          {
+            "id": "e26",
+            "nature": "evenement",
+            "predicat": "lex:montrer",
+            "marque": "difference",
+            "mots": "montrer"
+          },
+          {
+            "id": "e27",
+            "nature": "role",
+            "evenement": "e26",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "montrer"
+          },
+          {
+            "id": "e28",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:préférer_mourir_plutôt_que_de_bénéficier_de_la_clémence_du_sénat",
+            "marque": "difference",
+            "mots": "préfère mourir plutôt que de bénéficier de la clémence du Sénat"
+          },
+          {
+            "id": "e29",
+            "nature": "role",
+            "evenement": "e26",
+            "role": "theme",
+            "participant": "e28",
+            "marque": "difference",
+            "mots": "préfère mourir plutôt que de bénéficier de la clémence du Sénat"
+          },
+          {
+            "id": "e30",
+            "nature": "autre",
+            "description": "but : les actes décrits sont accomplis « pour » montrer",
+            "porte_sur": [
+              "e26",
+              "e11",
+              "e22"
+            ],
+            "marque": "difference",
+            "mots": "pour"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e25"
+            ],
+            "limite": "autre",
+            "description": "la succession (« et puis ») entre événements : le langage n'a pas de relation d'ordre"
+          },
+          {
+            "elements": [
+              "e30"
+            ],
+            "limite": "autre",
+            "description": "le but (« pour montrer ») : lien entre événements que le langage n'a pas"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjudication (A6). D8, D9 categorie (nom de scène, 4.3). « devant le tribunal » : relation lex:devant de la figure vers le lieu (R-3). Le D2 « il tue sa femme, ses enfants » s'arrête au dernier participant de « tue » ; « se tue lui-même » n'a qu'une figure. « Sénat » est une institution, non une figure : pas de D4. « et puis » (succession) et « pour » (but entre événements figurés) : éléments autre, non représentables (règle A6-2). L'écriture de « montrer » en événement, commune aux deux fiches, n'est pas rouverte (O-10, R-25)."
+}

@@ -1,0 +1,86 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3c6b1f7d",
+  "notation": "92K11",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité (« 'Acheloo' (Ripa) ») : un renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92K1",
+   "mots": "dieux des fleuves",
+   "description": "Achéloüs y est un dieu-fleuve ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Achéloüs (nommé 'Acheloo' chez Ripa)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "ACHELOUS",
+       "ACHELOO"
+      ],
+      "marque": "difference",
+      "mots": "Achéloüs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['ACHELOUS', 'ACHELOO'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "deux figures distinctes, Achéloüs et une autre nommée 'Acheloo'",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Acheloo » et « Achéloüs » : les deux noms d'une même figure indexée"
+    },
+    {
+     "source": "enfants",
+     "citation": "« les amours d'Achéloüs » : les enfants ne traitent que d'une figure, sous le libellé entier",
+     "notation": "92K112"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« (histoire d') » : préfixe de gabarit, sans construction. Le point-virgule sépare deux désignations d'une même figure (R-21) : pas de D1, deux clés (ACHELOUS, ACHELOO), sans accent (5.3). « (Ripa) » : D6, renvoi hors de Φ. Le parent « dieux des fleuves » n'implique pas Achéloüs : différence."
+}

@@ -1,0 +1,46 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A140",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/4812c851.json",
+    "empreinte": "ccda7af61834db5497cac0f4c8688bfc85fee884728029aaed0c680a914dc8a2"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/4812c851/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/4812c851/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "genre lex:représentation et propriété lex:allégorique (hors langage)",
+      "valeur_Y": "genre lex:représentation_allégorique (un seul type)",
+      "valeur_premiere": "genre lex:représentation et propriété lex:allégorique",
+      "decision": "le genre lex:représentation et la propriété lex:allégorique",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« allegorical representation of human figure of ideal proportions » : deux mots, comme en français"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« allégorie » seul, sans le groupe « représentation allégorique »"
+        }
+      ],
+      "motif": "Même lecture (une représentation allégorique de figure humaine). L'écriture retenue est celle du 5.2 : un groupe ne fait un type composé que si une source le donne d'un seul mot ; aucune ne le fait ici, il se décompose.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/4812c851.json",
+  "regles_creees": []
+}

@@ -1,0 +1,180 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4b2c07ad",
+  "notation": "71F311",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "l'annonce par un ange de la naissance de Samson à la femme de Manoah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« annonce » (nom d'action) : l'ange est l'agent (« par un ange »), la femme de Manoah la destinataire : deux figures"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« annunciation … to the wife of Manoah by an angel »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la femme de Manoah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de parenté (« femme ») suivi de « de » + une figure (Manoah)"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« femme de Manoah »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un ange annonce à la femme de Manoah la naissance de Samson",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "annonce",
+      "predicat": "lex:annonce"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "ange",
+      "sorte": "individu",
+      "type": "lex:ange"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "par un ange",
+      "evenement": "e1",
+      "role": "agent",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "naissance",
+      "predicat": "lex:naissance"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Samson",
+      "sorte": "individu",
+      "nom": "SAMSON"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "naissance de Samson",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e5"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "annonce",
+      "evenement": "e1",
+      "role": "theme",
+      "participant": "e4"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "femme",
+      "sorte": "individu",
+      "type": "lex:femme"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Manoah",
+      "sorte": "individu",
+      "nom": "MANOAH"
+     },
+     {
+      "id": "e10",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de",
+      "de": "e8",
+      "relation": "lex:de",
+      "vers": "e9"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "la femme de Manoah",
+      "entre": [
+       "e8",
+       "e9"
+      ]
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "à la femme de Manoah",
+      "evenement": "e1",
+      "role": "destinataire",
+      "participant": "e8"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "annonce",
+      "entre": [
+       "e2",
+       "e8"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), annonce), type(v(e2), ange), role(v(e1), agent, v(e2)), evenement(v(e4), naissance), nom(v(e5), ['SAMSON']), role(v(e4), patient, v(e5)), role(v(e1), theme, v(e4)), type(v(e8), femme), nom(v(e9), ['MANOAH']), relation(v(e8), de, v(e9)), distincts(v(e8), v(e9)), role(v(e1), destinataire, v(e8)), distincts(v(e2), v(e8))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (nom d'action « annonce », deux figures : l'ange agent, la femme destinataire) et D4 (« la femme de Manoah »). « naissance de Samson » : nom d'action à un participant ; le thème de l'annonce est cet événement (choix du guide non précisé : le contenu d'une annonce n'est peut-être pas figuré). Samson et la naissance sont dans le parent."
+}

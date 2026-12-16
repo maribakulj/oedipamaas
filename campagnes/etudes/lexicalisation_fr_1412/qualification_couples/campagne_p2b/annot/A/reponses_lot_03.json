@@ -1,0 +1,669 @@
+[
+ {
+  "id": "02ca7df0",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset du nom commun edge (arête) ; « EDGE » en majuscules est un sigle, forme distincte."
+ },
+ {
+  "id": "f00ed407",
+  "reponse": "oui",
+  "justification": "Coup de vent : vent fort, gale."
+ },
+ {
+  "id": "f75027cd",
+  "reponse": "oui",
+  "justification": "Antécédent : fait antérieur, précurseur."
+ },
+ {
+  "id": "8b623dfd",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pubes peut désigner le poil pubien ; le synset est la région du bas-ventre : relation zone / ce qui y pousse."
+ },
+ {
+  "id": "2322a2df",
+  "reponse": "oui",
+  "justification": "Koudou : antilope à cornes spiralées, kudu."
+ },
+ {
+  "id": "d6faeee0",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Socket = réceptacle ; le synset est la cavité osseuse, cas plus particulier absent du « socket » français."
+ },
+ {
+  "id": "9222776e",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Henry, nom propre (Patrick Henry) ; « henry » est l'unité d'inductance."
+ },
+ {
+  "id": "b2ef63af",
+  "reponse": "oui",
+  "justification": "Bâton : baguette de bois, branche mince, stick."
+ },
+ {
+  "id": "c32ed97a",
+  "reponse": "oui",
+  "justification": "Tour de contrôle : poste d'observation d'un aéroport."
+ },
+ {
+  "id": "cc20bbe8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Gadfly (casse-pied) est la personne importune ; le synset est le taon : relation sens propre / figuré."
+ },
+ {
+  "id": "32f0b33f",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le point marqué au baseball ; fuite (action de fuir) traduit « run », autre sens."
+ },
+ {
+  "id": "faf8fb7d",
+  "reponse": "oui",
+  "justification": "Greffier : officier qui tient les registres, registrar."
+ },
+ {
+  "id": "3622b32f",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset astrologique Twin, forme à majuscule (personne née sous Gémeaux) ; « twin » minuscule désigne le jumeau."
+ },
+ {
+  "id": "1558c199",
+  "reponse": "oui",
+  "justification": "Commerçant : propriétaire de boutique, shopkeeper."
+ },
+ {
+  "id": "bef660a9",
+  "reponse": "oui",
+  "justification": "Commissariat : poste de police, police station."
+ },
+ {
+  "id": "ddeec03f",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Order, ordres sacrés (forme à majuscule) ; « order » minuscule ne le désigne pas."
+ },
+ {
+  "id": "4f0f89ec",
+  "reponse": "oui",
+  "justification": "Mise en page : plan de disposition (layout)."
+ },
+ {
+  "id": "648810b1",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Fissure = fente en général ; le synset est la scissure anatomique séparant les lobes, cas plus particulier."
+ },
+ {
+  "id": "c32643b9",
+  "reponse": "oui",
+  "justification": "Doute : indication = créateur, mais artiste désigne aussi l'artiste de spectacle (entertainer)."
+ },
+ {
+  "id": "f247c6af",
+  "reponse": "oui",
+  "justification": "Doute : sol, dispersion colloïdale, terme français de chimie physique."
+ },
+ {
+  "id": "9515fca9",
+  "reponse": "oui",
+  "justification": "Doute : impression = empreinte, action d'imprimer (sceau sur cire)."
+ },
+ {
+  "id": "c5531484",
+  "reponse": "oui",
+  "justification": "Trépied : support à trois pieds."
+ },
+ {
+  "id": "7bb7333e",
+  "reponse": "oui",
+  "justification": "Jaguar : grand félin d'Amérique."
+ },
+ {
+  "id": "75203f93",
+  "reponse": "oui",
+  "justification": "Grincheux : personne de mauvaise humeur, grouch."
+ },
+ {
+  "id": "dded7069",
+  "reponse": "oui",
+  "justification": "Doute : glose générale d'installation ; l'exemple « the train pulled into the station » correspond à gare."
+ },
+ {
+  "id": "0f869ce9",
+  "reponse": "oui",
+  "justification": "Décharge : action de décharger, unloading."
+ },
+ {
+  "id": "376111b4",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est une courte promenade aller-retour ; spire (tour d'un enroulement) est un autre sens de « turn »."
+ },
+ {
+  "id": "7ea64ee5",
+  "reponse": "oui",
+  "justification": "Doute : face d'une paroi (falaise, bâtiment) est un sens français courant, « la face nord »."
+ },
+ {
+  "id": "a8851d24",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Trap (piège) ; le synset est le bunker de golf, par extension figurée d'obstacle."
+ },
+ {
+  "id": "a5779848",
+  "reponse": "oui",
+  "justification": "Mante religieuse : insecte, praying mantis."
+ },
+ {
+  "id": "7fb5f4c1",
+  "reponse": "oui",
+  "justification": "Quotient : résultat d'une division, rapport."
+ },
+ {
+  "id": "d61a656f",
+  "reponse": "oui",
+  "justification": "Tchécoslovaque : habitant de la Tchécoslovaquie."
+ },
+ {
+  "id": "7470305b",
+  "reponse": "oui",
+  "justification": "Doute : casse du mot anglais ; romain (typographie, caractère romain) est un sens français."
+ },
+ {
+  "id": "0ab9c30b",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Rock, nom propre (John Rock) ; « rock » est la roche."
+ },
+ {
+  "id": "2f76c89c",
+  "reponse": "oui",
+  "justification": "Crasse : saleté, grime."
+ },
+ {
+  "id": "5586a9a0",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le chimiste, savant ; apothicaire (pharmacien) traduit « chemist » britannique, autre sens."
+ },
+ {
+  "id": "67e32724",
+  "reponse": "oui",
+  "justification": "Doute : intromission = action d'introduire une chose dans une autre, mot rare."
+ },
+ {
+  "id": "71d527bc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Nourriture = aliments en général ; le synset (nosh) est le cas plus particulier d'une collation."
+ },
+ {
+  "id": "7c576722",
+  "reponse": "oui",
+  "justification": "Maisonnette : petite maison."
+ },
+ {
+  "id": "995ca1e8",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la mésange ; « robert » (argot, sein) traduit « tit » dans son autre sens."
+ },
+ {
+  "id": "a6b0e413",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pyramid (forme géométrique) ; le synset est la spéculation boursière « pyramidée » : sens étendu."
+ },
+ {
+  "id": "c21e13d4",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la nuance de sens ; abat-jour traduit « shade » (ombrage), autre sens."
+ },
+ {
+  "id": "ed0a0e41",
+  "reponse": "oui",
+  "justification": "Combustible fossile : fossil fuel."
+ },
+ {
+  "id": "ddb6e587",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Doute : synset à majuscule Dominion (nation du Commonwealth), même sens que dominion ; casse différente du mot anglais."
+ },
+ {
+  "id": "a5b73c7e",
+  "reponse": "oui",
+  "justification": "Dessus-de-lit : bedspread."
+ },
+ {
+  "id": "18e594ea",
+  "reponse": "oui",
+  "justification": "Doute : menora à sept branches, mais « menora » (de Hanouka, neuf branches) s'emploie aussi."
+ },
+ {
+  "id": "5bb16bb8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : « romani » minuscule est surtout la langue ; le synset est le peuple : relation peuple / langue."
+ },
+ {
+  "id": "ee69642b",
+  "reponse": "oui",
+  "justification": "Balançoire à bascule : seesaw, teeterboard."
+ },
+ {
+  "id": "f6da4aad",
+  "reponse": "oui",
+  "justification": "Le tout : ensemble de parties, whole."
+ },
+ {
+  "id": "a09693c9",
+  "reponse": "oui",
+  "justification": "Territoire : zone sous la juridiction d'un État."
+ },
+ {
+  "id": "ebc78013",
+  "reponse": "oui",
+  "justification": "Doute : glose « grades 9 à 12 » ; « secondary school » traduit collège (établissement secondaire)."
+ },
+ {
+  "id": "0d5ad922",
+  "reponse": "oui",
+  "justification": "Automate : personne qui agit mécaniquement, sens figuré courant."
+ },
+ {
+  "id": "0a1fc656",
+  "reponse": "oui",
+  "justification": "Magnificence : grandeur, splendeur."
+ },
+ {
+  "id": "8893daf7",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Bel, dieu babylonien (forme à majuscule) ; « bel » est l'unité d'intensité sonore."
+ },
+ {
+  "id": "84c3a94d",
+  "reponse": "oui",
+  "justification": "Sacristie : pièce d'église où l'on garde les objets sacrés."
+ },
+ {
+  "id": "b0450248",
+  "reponse": "oui",
+  "justification": "Doute : attitude comme prise de position mentale, position/stance."
+ },
+ {
+  "id": "cdae3acb",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Exil = état de bannissement ; le synset est la personne qui vit hors de son pays : relation état / personne."
+ },
+ {
+  "id": "e0f9bc8a",
+  "reponse": "oui",
+  "justification": "Doute : indication figurée (gouffre financier) ; le sens littéral, trou profond, est français et pit le traduit."
+ },
+ {
+  "id": "5036259f",
+  "reponse": "oui",
+  "justification": "Abrogation : acte d'annuler, cancellation."
+ },
+ {
+  "id": "819339bb",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'arrêt, interruption ; arrestation (saisie d'un suspect) traduit « arrest », autre sens."
+ },
+ {
+  "id": "d00ba344",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset du parti travailliste (Labour, forme à majuscule) ; « labour » minuscule traduit l'accouchement."
+ },
+ {
+  "id": "a3993d2f",
+  "reponse": "oui",
+  "justification": "Contusion : lésion sans plaie, bruise."
+ },
+ {
+  "id": "5633bae1",
+  "reponse": "oui",
+  "justification": "Surréaliste : artiste du surréalisme."
+ },
+ {
+  "id": "9c12ddb9",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Député = membre de la chambre basse en général ; le synset est le cas plus particulier du Congrès américain."
+ },
+ {
+  "id": "20feaaa6",
+  "reponse": "oui",
+  "justification": "Déficience : incapacité fonctionnelle, disability."
+ },
+ {
+  "id": "c39b9596",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Passion = ardeur, sentiment ; le synset est l'objet de cette affection : relation sentiment / objet."
+ },
+ {
+  "id": "01e4bf50",
+  "reponse": "oui",
+  "justification": "Illustrateur : artiste qui réalise des illustrations."
+ },
+ {
+  "id": "1371aac1",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Red River, nom propre ; « red » est la couleur."
+ },
+ {
+  "id": "4ef10a3d",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Concord, ville du Massachusetts (nom propre) ; « concord » est la concorde."
+ },
+ {
+  "id": "581617dc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Pétrin = situation difficile ; le synset est l'événement pénible qui la cause : cause et effet."
+ },
+ {
+  "id": "852796f7",
+  "reponse": "oui",
+  "justification": "Bureaucrate : fonctionnaire de la bureaucratie."
+ },
+ {
+  "id": "0b5ca3d3",
+  "reponse": "oui",
+  "justification": "Vitellus : jaune d'œuf, yolk."
+ },
+ {
+  "id": "d575abb5",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Paire = deux choses assorties ; le synset est le couple de personnes, cas plus particulier."
+ },
+ {
+  "id": "498088eb",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Doute : synset à majuscule Renaissance, période historique, sens français de « la Renaissance » ; casse différente du mot en minuscules."
+ },
+ {
+  "id": "98dc909b",
+  "reponse": "oui",
+  "justification": "Batterie de cuisine : ustensiles de cuisson, cookware."
+ },
+ {
+  "id": "f6ec5d13",
+  "reponse": "oui",
+  "justification": "Doute : carré = objet de forme carrée (carré de soie, case) ; glose artefact."
+ },
+ {
+  "id": "79ab21fd",
+  "reponse": "oui",
+  "justification": "Doute : glose décrit la feuille ; foliage est le collectif, feuillage."
+ },
+ {
+  "id": "251cfe02",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'armature intérieure d'un édifice ; chambranle (encadrement de porte) en est un autre sens de « frame »."
+ },
+ {
+  "id": "afa2c263",
+  "reponse": "oui",
+  "justification": "Ré : deuxième note de la gamme, solfège."
+ },
+ {
+  "id": "8fbe890d",
+  "reponse": "oui",
+  "justification": "Doute : terme au sens d'expression formée de symboles (logique, mathématiques)."
+ },
+ {
+  "id": "6d2ebf88",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'aptitude à subir un traitement ; fonction (rôle) traduit « capacity », autre sens."
+ },
+ {
+  "id": "7e3bd169",
+  "reponse": "oui",
+  "justification": "Doute : attitude comme position mentale, stance."
+ },
+ {
+  "id": "598eb7ad",
+  "reponse": "oui",
+  "justification": "Doute : colle à base d'amidon pour le papier, colle au sens général."
+ },
+ {
+  "id": "777d4dcc",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Irritation = état de colère ; le synset est le comportement hostile qui la provoque : cause et effet."
+ },
+ {
+  "id": "f3f53eb3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Ratiocination = raisonnement ; le synset est la conclusion : relation processus / résultat."
+ },
+ {
+  "id": "41217601",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Dog (chien, animal) ; le synset est le terme familier pour un homme : sens propre / figuré, absent du français."
+ },
+ {
+  "id": "496b77e3",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : enculé = insulte ; le synset est le sodomite au sens littéral, sens propre de l'insulte."
+ },
+ {
+  "id": "fe9b3aa8",
+  "reponse": "oui",
+  "justification": "Plinthe : base d'une colonne ou d'une statue, pedestal."
+ },
+ {
+  "id": "812ce9fb",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la personne maladroite ou agaçante ; navet (mauvais film) traduit « turkey », autre sens."
+ },
+ {
+  "id": "a3f35673",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la petite brosse à habits ; fouet (ustensile de cuisine) traduit « whisk », autre sens."
+ },
+ {
+  "id": "0fdccc9e",
+  "reponse": "oui",
+  "justification": "Module : valeur absolue d'un nombre complexe."
+ },
+ {
+  "id": "fd64ecad",
+  "reponse": "oui",
+  "justification": "Reproduction : processus qui produit des descendants."
+ },
+ {
+  "id": "8ab7c9fe",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Account = récit ; le synset est le compte rendu de presse, cas plus particulier."
+ },
+ {
+  "id": "d81c08bf",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est la toile de coton ; cane (femelle du canard) traduit « duck », autre sens."
+ },
+ {
+  "id": "6777e6be",
+  "reponse": "oui",
+  "justification": "Patriarcat : organisation sociale dominée par les pères."
+ },
+ {
+  "id": "20bf16e5",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le tueur à gages ; pétard (détonateur ferroviaire) traduit « torpedo », autre sens."
+ },
+ {
+  "id": "580e6c92",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Maintenance = entretien technique ; le synset est la subsistance des personnes : relation entretien des choses / des personnes."
+ },
+ {
+  "id": "eac9792d",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset de Creation (théologie, forme à majuscule) ; « creation » minuscule est l'œuvre."
+ },
+ {
+  "id": "e36d08d8",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Opprobre = honte publique, déshonneur ; le synset est l'émotion de honte : cause et effet."
+ },
+ {
+  "id": "ec447100",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Doute : militaire = soldat ; le synset est l'ensemble des forces armées : relation partie / tout."
+ },
+ {
+  "id": "4158a3bc",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est le silence tranquille ; alambic (appareil à distiller) traduit « still », autre sens."
+ },
+ {
+  "id": "d0811e6a",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Scourge = fouet de châtiment ; le fléau français est la calamité : relation instrument / effet figuré."
+ },
+ {
+  "id": "3baff1b3",
+  "reponse": "oui",
+  "justification": "Aérostat : aéronef plus léger que l'air."
+ },
+ {
+  "id": "bb6bb9ad",
+  "reponse": "oui",
+  "justification": "Fils de pute : insulte, son of a bitch."
+ },
+ {
+  "id": "d04b78c0",
+  "reponse": "oui",
+  "justification": "Importance : qualité de ce qui est important."
+ },
+ {
+  "id": "4c039d05",
+  "reponse": "oui",
+  "justification": "Racine (carrée) : nombre qui, multiplié, donne un nombre."
+ },
+ {
+  "id": "f5579b37",
+  "reponse": "oui",
+  "justification": "Déification : élévation au rang de dieu."
+ },
+ {
+  "id": "6b545011",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Museau d'animal ; le synset est le nez de l'homme en langue familière : extension animal / homme."
+ },
+ {
+  "id": "d7607c5b",
+  "reponse": "oui",
+  "justification": "Football américain : jeu d'équipes à ballon ovale."
+ },
+ {
+  "id": "ec68d29a",
+  "reponse": "oui",
+  "justification": "Accord au sens de consentement, acte d'accepter : agreement."
+ },
+ {
+  "id": "a178f11e",
+  "reponse": "oui",
+  "justification": "Constipation : difficulté d'évacuer l'intestin."
+ },
+ {
+  "id": "49aec1bd",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est celui qui guette en cachette ; lurcher (chien croisé lévrier) est un autre sens du mot anglais."
+ },
+ {
+  "id": "5112fbb4",
+  "reponse": "oui",
+  "justification": "Pique : arme à hampe, pike."
+ },
+ {
+  "id": "da6545f2",
+  "reponse": "oui",
+  "justification": "Indulgence : clémence, mercy."
+ },
+ {
+  "id": "1d4e065e",
+  "reponse": "oui",
+  "justification": "Éventail : instrument pour créer un courant d'air."
+ },
+ {
+  "id": "d920c919",
+  "reponse": "non",
+  "motif": "autre_sens_du_mot_anglais",
+  "justification": "Le synset est l'iris (plante) ; drapeau traduit « flag », autre sens."
+ },
+ {
+  "id": "fb75db62",
+  "reponse": "oui",
+  "justification": "Doute : local ~ locaux, terrain et bâtiments (premises, pluriel) ; sens commercial."
+ },
+ {
+  "id": "59285ebd",
+  "reponse": "oui",
+  "justification": "Doute : glose générale (voyage sur radeau) ; le flotteur de bois conduit un radeau."
+ },
+ {
+  "id": "fa29298d",
+  "reponse": "non",
+  "motif": "sens_voisin",
+  "justification": "Blueberry : fruit ; le synset est l'arbuste Vaccinium : relation fruit / plante."
+ },
+ {
+  "id": "f3406fed",
+  "reponse": "oui",
+  "justification": "Hyperpigmentation : assombrissement de la peau."
+ },
+ {
+  "id": "b4bab4ae",
+  "reponse": "oui",
+  "justification": "Mr. : titre de politesse pour un homme anglophone."
+ },
+ {
+  "id": "0a72039f",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "Synset d'Assault, nom propre (cheval de course) ; « assault » est l'attaque."
+ },
+ {
+  "id": "a0da61d5",
+  "reponse": "oui",
+  "justification": "Doute : homicide (vieilli) désigne aussi le meurtrier ; synset = auteur de l'homicide."
+ }
+]

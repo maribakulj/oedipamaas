@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73E78",
+  "langue": "fr"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u069.json",
+  "empreinte": "888fa1e9ee3ae0046d2f54e0bc92bc48e7da4e874375993cd79a9eb655fd7747"
+ },
+ "fiches": {
+  "X": "paquets/u069/fiche_X.json",
+  "Y": "paquets/u069/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e4",
+   "valeur_X": "difference",
+   "valeur_Y": "non_distinctif",
+   "valeur_premiere": "difference (le couronnement ; R-32)",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Mary's death, assumption and coronation » : une liste que les sœurs reprennent une à une",
+     "notation": "73E7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« coronation of Mary in heaven » : seule sœur qui porte le couronnement",
+     "notation": "73E79"
+    }
+   ],
+   "motif": "R-32 : un parent fait d'une coordination que ses enfants reprennent séparément n'implique aucun de ses termes en particulier. Le couronnement n'est donc pas impliqué par le parent, et toutes les sœurs ne le portent pas : c'est une différence.",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u069.json",
+ "regles_creees": []
+}

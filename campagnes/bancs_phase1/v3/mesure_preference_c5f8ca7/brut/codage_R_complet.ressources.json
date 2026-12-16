@@ -1,0 +1,22 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/scripts/mesure_pref.pl",
+  "codage",
+  "/home/user/donnees/base_pref",
+  "/home/user/donnees/vertical/textes.json",
+  "/home/user/donnees/bancs_phase1/v3/mesure_preference_c5f8ca7/brut/codage_R_complet",
+  "--k",
+  "/home/user/donnees/k/iconclass_04",
+  "--preference",
+  "rang_traduction_cumule",
+  "--reglage",
+  "complet"
+ ],
+ "code": 0,
+ "duree_s": 4266.6,
+ "cpu_utilisateur_s": 3783.2,
+ "cpu_systeme_s": 318.3,
+ "pic_memoire_residente_Go": 4.15
+}

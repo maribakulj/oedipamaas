@@ -1,0 +1,98 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ebd167c2",
+  "notation": "44BB16511",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "44BB1651",
+   "mots": "ceremonial procession, parade, pageant ~ installation of a ruler",
+   "description": "le cortège cérémoniel rapporté à l'installation d'un souverain, que le libellé ne redit pas en entier"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un cortège de couronnement, où la souveraine est celle que l'on couronne",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:procession",
+      "marque": "non_distinctif",
+      "mots": "procession"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:coronation",
+      "marque": "non_distinctif",
+      "mots": "coronation"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e2",
+      "marque": "non_distinctif"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:ruler",
+      "marque": "non_distinctif",
+      "mots": "ruler"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:female",
+      "marque": "non_distinctif",
+      "mots": "female"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "non_distinctif"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(p), procession), evenement(v(c), coronation), relation(v(p), of, v(c)), type(v(r), ruler), propriete(v(r), female), role(v(c), patient, v(r))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "un cortège de couronnement, et une souveraine qui n'est pas celle que l'on couronne",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« ceremonial procession, parade, pageant ~ installation of a ruler - BB - female ruler » : la souveraine est le souverain que l'on installe",
+     "notation": "44BB1651"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Lettres doublées, deux parents (4.10) : pas de construction pour « - BB - ». « coronation procession » se décompose (aucune source d'un seul mot, 5.2) : la procession, le couronnement (nom d'action), et le complément nominal en relation lex:of sans mots (comme R-24 ; l'autre langue dit « de couronnement »). La souveraine est le patient du couronnement : le parent qualifié la fait souverain installé. Tout vient d'un parent : aucune différence (§ 6). Doute : l'écriture du complément nominal."
+}

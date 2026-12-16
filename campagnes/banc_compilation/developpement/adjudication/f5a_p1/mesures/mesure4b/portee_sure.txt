@@ -1,0 +1,2 @@
+lignes modifiées sans note dont le libellé a une alternative en forme de liste (violations) : 0
+lignes modifiées sans note dont a suit « of/de » (« a jug of wine or water » ; la note rattachement_incertain est exigée, violations) : 0

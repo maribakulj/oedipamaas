@@ -1,0 +1,240 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "31b99c28",
+  "notation": "12F2123(SUOVETAURILIA)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "a boar, a ram and a bull",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "trois animaux désignés par « a » : des individus, tous trois offerts"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "termes à article indéfini, non des groupes nominaux nus : pas une énumération d'espèces (3.1)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "offering of a boar, a ram and a bull",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « offering » avec trois animaux (des figures) comme participants"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "'Suovetaurilia', offering of a boar, a ram and a bull ~ Roman religion",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« sacrificial feast (with NAME) ~ Roman religion »",
+     "notation": "12F2123(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Taurobolia', offering a bull ~ Roman religion »",
+     "notation": "12F2123(TAUROBOLIA)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12F2123(...)",
+   "mots": "sacrificial feast (with NAME)",
+   "description": "le parent est le gabarit de la fête sacrificielle ; le libellé ne la redit pas sous cette forme"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'offrande nommée Suovetaurilia : un sanglier, un bélier et un taureau, distincts, traitée sous l'aspect de la religion romaine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "processus",
+      "nom": [
+       "SUOVETAURILIA"
+      ],
+      "mots": "Suovetaurilia"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:offering",
+      "mots": "offering"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:boar",
+      "mots": "a boar"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:ram",
+      "mots": "a ram"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "type": "lex:bull",
+      "mots": "a bull"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e3",
+      "mots": "of a boar"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "a ram"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e5",
+      "mots": "a bull"
+     },
+     {
+      "id": "e9",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e3",
+       "e4"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e3",
+       "e5"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e4",
+       "e5"
+      ],
+      "mots": "and"
+     },
+     {
+      "id": "e12",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "concept",
+      "type": "lex:religion",
+      "mots": "religion"
+     },
+     {
+      "id": "e13",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e12",
+      "propriete": "lex:roman",
+      "mots": "Roman"
+     },
+     {
+      "id": "e14",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "sujets": [
+       "e1",
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "aspect": [
+       "e12",
+       "e13"
+      ],
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e14"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D1 coprésence (articles indéfinis, R-9), D2 (une offrande, trois animaux), D9 aspect (theme, L1, non distinctif). 'Suovetaurilia' : un nom (5.3), apposé à l'offrande : un référent processus qui sert d'événement (R-10). Une sœur : l'offrande et le taureau non distinctifs. La fête sacrificielle du parent : contexte."
+}

@@ -1,0 +1,144 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "04e6eb02",
+  "notation": "92LL714112",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Theseus kills Eurytion",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« kills » : Theseus et Eurytion, deux figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "residuel"
+   ],
+   "etendue": "(in general)",
+   "precisions": {
+    "residuel": [
+     "en_general"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (in general) » : la classe générale (règle de la version 1)"
+    },
+    {
+     "source": "parent",
+     "citation": "« … - LL - female centaurs (in general) » : la même marque",
+     "notation": "92LL71411"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "aucune sœur ne contraste avec des centaures nommés : la lecture résiduelle n'est suggérée par aucune source",
+     "notation": "92LL714111"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Thésée tue Eurytion, centaure (femelle selon la qualification)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "THESEUS",
+      "mots": "Theseus",
+      "id": "e1"
+     },
+     {
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "predicat": "lex:kill",
+      "mots": "kills",
+      "id": "e2"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Theseus kills",
+      "id": "e3"
+     },
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "EURYTION",
+      "mots": "Eurytion",
+      "id": "e4"
+     },
+     {
+      "nature": "role",
+      "marque": "non_distinctif",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "kills Eurytion",
+      "id": "e5"
+     },
+     {
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "type": "lex:centaur",
+      "mots": "centaurs",
+      "id": "e6"
+     },
+     {
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e4",
+      "propriete": "lex:female",
+      "mots": "female",
+      "id": "e7"
+     },
+     {
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "kills",
+      "id": "e8"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['THESEUS']), evenement(v(e2), kill), role(v(e2), agent, v(e1)), nom(v(e4), ['EURYTION']), role(v(e2), patient, v(e4)), type(v(e4), centaur), propriete(v(e4), female), distincts(v(e1), v(e4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : la fiche Y, étendue de c2 ramenée à la marque seule (2.2). La qualification « female centaurs » porte sur le centaure de la scène, Eurytion, comme le fixe le parent qualifié (4.10)."
+}

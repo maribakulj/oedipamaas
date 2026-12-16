@@ -1,0 +1,34 @@
+# Relevé des désaccords : unité c464c93d (11HH(JUSTA & RUFINA)84, fr)
+
+Calculé par un script avant votre décision (GUIDE_ADJUDICATION.md, § 2), sur les fiches X et Y. Il ne dit rien de la justesse des fiches : il relève des différences. La confiance et le commentaire ne font pas de désaccord.
+
+## 1. Constructions (appariement par déclencheur et étendue)
+
+X : 3 construction(s) ; Y : 3 ; appariées : 3.
+
+Aucun désaccord.
+
+## 2. Ambiguïté
+
+Aucun désaccord (X : intrinseque ; Y : intrinseque).
+
+## 3. Lectures (le comparateur d'inclusion n'est pas branché : l'identité de Φ normalisé, sans marque, tient lieu d'équivalence)
+
+X : 2 lecture(s) ; Y : 2.
+
+- **À juger** : X l1 (« Juste et Rufine, sœurs martyres, saintes ; Rufine est de Séville ; béatification ou canonisation des saintes » ; représentabilité : representable_equivalente) / Y l1 (« la béatification ou la canonisation de Juste et de Rufine, sœurs martyres, toutes deux de Séville » ; représentabilité : representable_equivalente).
+- **À juger** : X l1 (« Juste et Rufine, sœurs martyres, saintes ; Rufine est de Séville ; béatification ou canonisation des saintes » ; représentabilité : representable_equivalente) / Y l2 (« la béatification ou la canonisation de Juste et de Rufine, sœurs martyres ; seule Rufine est de Séville » ; représentabilité : representable_equivalente).
+- **À juger** : X l2 (« comme l1, mais « de Séville » vaut pour les deux sœurs » ; représentabilité : representable_equivalente) / Y l1 (« la béatification ou la canonisation de Juste et de Rufine, sœurs martyres, toutes deux de Séville » ; représentabilité : representable_equivalente).
+- **À juger** : X l2 (« comme l1, mais « de Séville » vaut pour les deux sœurs » ; représentabilité : representable_equivalente) / Y l2 (« la béatification ou la canonisation de Juste et de Rufine, sœurs martyres ; seule Rufine est de Séville » ; représentabilité : representable_equivalente).
+
+## 4. Représentabilité (lectures correspondantes)
+
+Aucun désaccord.
+
+## 5. Marquage (désaccord mineur, compté à part)
+
+Aucun désaccord.
+
+## 6. Conformité structurelle (contrôle externe R-F1, ERRATA_GUIDE_V2_1.md E-5)
+
+Verdicts : X : conforme ; Y : conforme.

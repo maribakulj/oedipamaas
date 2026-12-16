@@ -1,0 +1,159 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2f8c4d84",
+  "notation": "95B(COMAETHO)7",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) Comaetho - aspects spécifiques, aspects allégoriques, en tant que protecteur de",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 95B(COMAETHO)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "(histoire de) Comaetho - les amours : le même gabarit",
+     "notation": "95B(COMAETHO)2"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "aspects spécifiques, aspects allégoriques",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« specific aspects, allegorical aspects » : deux termes, comme en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie » est dérivé de « allégoriques » : il ne compte pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "en tant que protecteur de",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en tant que » suivi d'un nom au singulier sans déterminant : une figure, dans un rôle"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« as patron of »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "le complément de « protecteur de » est tronqué : rien n'est restitué (3.9)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "95B(COMAETHO)",
+   "mots": "(histoire des) Danaïdes",
+   "description": "en français le parent est rattaché aux Danaïdes ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Comaetho, rubrique des aspects spécifiques et allégoriques, en tant que protecteur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Comaetho",
+      "sorte": "individu",
+      "nom": "COMAETHO"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "protecteur",
+      "porte_sur": "e1",
+      "type": "lex:protecteur"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "aspects spécifiques, aspects allégoriques",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:aspect_spécifique",
+        "lex:aspect_allégorique"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "aspects spécifiques",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e3",
+       "e2"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4"
+      ],
+      "limite": "L1",
+      "description": "la rubrique : un lien « au sujet de » entre l'image et l'aspect traité"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le mot de rubrique (4.9) donne un theme. « protecteur » est écrit comme type de la figure (3.9) mais cité dans l'aspect du theme, non conjoint : l'image traite d'un aspect, elle ne montre pas forcément Comaetho protectrice. Doute : le guide ne dit pas si ce type est conjoint."
+}

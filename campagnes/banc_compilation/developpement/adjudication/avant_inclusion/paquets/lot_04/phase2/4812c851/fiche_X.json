@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "4812c851",
+  "notation": "31A140",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "représentation allégorique de figure humaine de proportions idéales",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« représentation » : mot de genre, avec son sujet « figure humaine de proportions idéales »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« allégorie » : le genre est celui de l'œuvre"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une représentation allégorique dont le sujet est une figure humaine de proportions idéales",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "genre",
+      "genre": "lex:représentation",
+      "marque": "difference",
+      "mots": "représentation"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:figure",
+      "marque": "non_distinctif",
+      "mots": "figure"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:humain",
+      "marque": "non_distinctif",
+      "mots": "humaine"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:proportion",
+      "marque": "non_distinctif",
+      "mots": "proportions"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:idéal",
+      "marque": "non_distinctif",
+      "mots": "idéales"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e2",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "non_distinctif",
+      "mots": "de proportions"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e1",
+      "propriete": "lex:allégorique",
+      "marque": "difference",
+      "mots": "allégorique"
+     },
+     {
+      "id": "e8",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "de figure humaine"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "autre",
+      "description": "un adjectif qui porte sur le genre de l'œuvre : le langage n'a que genre(T)"
+     },
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L3",
+      "description": "lien entre l'œuvre et ce qu'elle représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D7 (genre et sujet) ; « de figure humaine » est le sujet, non un D4. « allégorique » : propriété du genre, sans expression dans le langage (genre(T) seul) : doute d'écriture, que le guide ne règle pas. Non représentable de toute façon (sujet d'un genre, L3)."
+}

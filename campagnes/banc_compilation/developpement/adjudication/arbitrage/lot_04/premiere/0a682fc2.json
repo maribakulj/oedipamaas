@@ -1,0 +1,118 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "0a682fc2",
+    "notation": "41AA196",
+    "langue": "fr"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "caverne, habitation rupestre",
+      "precisions": {
+        "variante_alternative": [
+          "synonymes"
+        ]
+      },
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« cave-dwelling » : un seul terme pour deux (3.2, critère 1)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« caverne » seul des deux termes (« grotte » n'est pas un terme du libellé) (3.2, critère 2)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "caverne, habitation rupestre - AA - architecture civique : intérieur",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« autres types d'habitations - AA - architecture civique : intérieur » : la même qualification",
+          "notation": "41AA19"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« tente - AA - architecture civique : intérieur » : la même qualification chez toutes les sœurs",
+          "notation": "41AA191"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une caverne ou habitation rupestre, architecture civique, vue en intérieur",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": {
+              "union": [
+                "lex:caverne",
+                "lex:habitation_rupestre"
+              ]
+            },
+            "marque": "non_distinctif",
+            "mots": "caverne, habitation rupestre"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:architecture",
+            "marque": "non_distinctif",
+            "mots": "architecture"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:civique",
+            "marque": "non_distinctif",
+            "mots": "civique"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:intérieur",
+            "marque": "non_distinctif",
+            "mots": "intérieur"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([ou([type(v(x), caverne), type(v(x), habitation_rupestre)]), type(v(x), architecture), propriete(v(x), civique), type(v(x), 'intérieur')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Lettres doublées, deux parents (4.10) : la base 41A196 donne la caverne, le parent qualifié 41AA19 l'architecture civique et l'intérieur ; tout est non distinctif (permis, § 6). Synonymes par l'anglais et les mots-clés : union de types composés (5.2). « : » : catégorie, l'intérieur comme type de plus sur le même référent (4.3) ; contexte_restrictif donnerait le même Φ. « architecture civique » se décompose (aucune source d'un seul mot)."
+}

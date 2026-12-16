@@ -1,0 +1,27 @@
+{
+  "id": "26768efe",
+  "notation": "84(PUSS IN BOOTS)",
+  "langue": "fr",
+  "annotateur": "C",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "contes et contes de fées",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:conte, lex:conte_de_fées) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:conte",
+          "lex:conte_de_fées"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:conte, lex:conte_de_fées) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/pilote/annotations_v2/C/fiches.json"
+}

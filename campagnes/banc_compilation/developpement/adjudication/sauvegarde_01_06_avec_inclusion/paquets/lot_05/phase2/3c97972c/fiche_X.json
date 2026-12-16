@@ -1,0 +1,546 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3c97972c",
+  "notation": "11H(LIVINUS)119",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "the martyr bishop Livinus (Lebuin) of Ghent; possible attributes: tongue in pincers - male saint protecting devotees with cloak, 'Schutzmantel'",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(LIVINUS)119 : un nom entre parenthèses suivi du suffixe 119"
+    },
+    {
+     "source": "parent",
+     "citation": "« the martyr bishop Livinus (Lebuin) of Ghent; … - male saint as patron, protector, intercessor »",
+     "notation": "11H(LIVINUS)11"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "male saint protecting devotees",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe, « protecting », et deux figures : « male saint » et « devotees »"
+    },
+    {
+     "source": "parent",
+     "citation": "« male saint as patron, protector, intercessor » : le saint protecteur",
+     "notation": "11H(LIVINUS)11"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnage_objet"
+   ],
+   "etendue": "devotees with cloak",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« with cloak » : un « with » entre une figure et un objet"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« protecting devotees with cloak » : « with » peut être régi par le verbe (instrument, lecture l1) : alors pas de D3"
+    }
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:schutzmantel",
+   "glose": "le motif iconographique du manteau protecteur (Schutzmantel), manteau étendu sur des fidèles qu'il abrite",
+   "mots": "'Schutzmantel'",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« 'Schutzmantel' » entre guillemets : un terme technique non anglais"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'Schützmantel' » entre guillemets aussi en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Schutzmantel » mot-clé à part, à côté de « cloak » et « protection »"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(LIVINUS)11",
+   "mots": "male saint as patron, protector, intercessor",
+   "description": "la rubrique du saint patron, protecteur, intercesseur"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le saint protège des fidèles, le manteau est l'instrument",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LIVINUS",
+       "LEBUIN"
+      ],
+      "mots": "Livinus (Lebuin)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GHENT",
+      "mots": "Ghent"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:protect",
+      "mots": "protecting"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:devotee",
+      "mots": "devotees"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "male saint protecting"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e9",
+      "mots": "devotees"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e9"
+      ]
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:cloak",
+      "mots": "cloak"
+     },
+     {
+      "id": "e14",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e13",
+      "type": "oc:schutzmantel",
+      "mots": "'Schutzmantel'"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "instrument",
+      "participant": "e13",
+      "mots": "with cloak"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "tongue in pincers",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['LIVINUS', 'LEBUIN']), type(v(e1), martyr), type(v(e1), bishop), nom(v(e4), ['GHENT']), relation(v(e1), of, v(e4)), type(v(e1), saint), propriete(v(e1), male), evenement(v(e8), protect), type(v(e9), devotee), role(v(e8), agent, v(e1)), role(v(e8), patient, v(e9)), distincts(v(e1), v(e9)), type(v(e13), cloak), type(v(e13), 'oc:schutzmantel'), role(v(e8), instrument, v(e13))])"
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "le saint protège des fidèles et porte un manteau (relation with du saint vers le manteau)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LIVINUS",
+       "LEBUIN"
+      ],
+      "mots": "Livinus (Lebuin)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GHENT",
+      "mots": "Ghent"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:protect",
+      "mots": "protecting"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:devotee",
+      "mots": "devotees"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "male saint protecting"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e9",
+      "mots": "devotees"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e9"
+      ]
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:cloak",
+      "mots": "cloak"
+     },
+     {
+      "id": "e14",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e13",
+      "type": "oc:schutzmantel",
+      "mots": "'Schutzmantel'"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:with",
+      "vers": "e13",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "tongue in pincers",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['LIVINUS', 'LEBUIN']), type(v(e1), martyr), type(v(e1), bishop), nom(v(e4), ['GHENT']), relation(v(e1), of, v(e4)), type(v(e1), saint), propriete(v(e1), male), evenement(v(e8), protect), type(v(e9), devotee), role(v(e8), agent, v(e1)), role(v(e8), patient, v(e9)), distincts(v(e1), v(e9)), type(v(e13), cloak), type(v(e13), 'oc:schutzmantel'), relation(v(e1), with, v(e13))])"
+   }
+  },
+  {
+   "id": "l3",
+   "paraphrase": "le saint protège des fidèles qui ont un manteau (relation with des fidèles vers le manteau)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "LIVINUS",
+       "LEBUIN"
+      ],
+      "mots": "Livinus (Lebuin)"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:martyr",
+      "mots": "martyr"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:bishop",
+      "mots": "bishop"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "GHENT",
+      "mots": "Ghent"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e4",
+      "mots": "of"
+     },
+     {
+      "id": "e6",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "mots": "male saint"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "propriete": "lex:male",
+      "mots": "male"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:protect",
+      "mots": "protecting"
+     },
+     {
+      "id": "e9",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:devotee",
+      "mots": "devotees"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "male saint protecting"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e9",
+      "mots": "devotees"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e9"
+      ]
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:cloak",
+      "mots": "cloak"
+     },
+     {
+      "id": "e14",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e13",
+      "type": "oc:schutzmantel",
+      "mots": "'Schutzmantel'"
+     },
+     {
+      "id": "e15",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:with",
+      "vers": "e13",
+      "mots": "with"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "tongue in pincers",
+     "marqueur": "possible attributes"
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['LIVINUS', 'LEBUIN']), type(v(e1), martyr), type(v(e1), bishop), nom(v(e4), ['GHENT']), relation(v(e1), of, v(e4)), type(v(e1), saint), propriete(v(e1), male), evenement(v(e8), protect), type(v(e9), devotee), role(v(e8), agent, v(e1)), role(v(e8), patient, v(e9)), distincts(v(e1), v(e9)), type(v(e13), cloak), type(v(e13), 'oc:schutzmantel'), relation(v(e9), with, v(e13))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Le rattachement de « with cloak » (instrument du verbe, objet du saint, ou des fidèles) n'est exclu par aucune source : trois lectures. 'Schutzmantel' (virgule + guillemets) : lu comme sens marqué du manteau (concept), non comme D1 ; lacune du guide. « male saint » est le générique du gabarit : un seul référent."
+}

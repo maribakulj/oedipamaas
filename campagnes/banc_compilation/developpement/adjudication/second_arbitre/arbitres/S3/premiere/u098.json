@@ -1,0 +1,87 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "aa52f74b",
+  "notation": "73C463",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Luke 14:2-4)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une référence entre parenthèses après l'intitulé : un renvoi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73C46",
+   "mots": "by Christ",
+   "description": "le Christ, auteur des guérisons, que le libellé ne nomme pas"
+  },
+  {
+   "notation": "73C46",
+   "mots": "other",
+   "description": "la rubrique résiduelle des autres guérisons du Christ"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la guérison d'un hydropique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:healing",
+      "marque": "non_distinctif",
+      "mots": "healing"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:man_with_dropsy",
+      "marque": "difference",
+      "mots": "man with dropsy"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "of"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e), healing), type(v(m), man_with_dropsy), role(v(e), patient, v(m))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« healing of » + un seul participant : un événement, sans D2 ni D4 ; le complément est patient (5.6). « man with dropsy » : un seul type composé, l'autre langue le disant d'un mot (« hydropique », 5.2) ; ce nom à complément n'est donc pas un D3. D6 : renvoi hors de Φ. La guérison est dans le parent et dans toutes les sœurs : non distinctive."
+}

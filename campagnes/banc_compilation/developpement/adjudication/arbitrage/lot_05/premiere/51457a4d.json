@@ -1,0 +1,402 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "51457a4d",
+    "notation": "71R14231",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "concubine du roi Darius",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure après un nom qui n'est pas un nom d'action"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "la tête du roi",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« de » suivi d'une figure (le roi)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "la sienne",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "pronom possessif, d'antécédent Apamene"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« puts it on her own »"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "autre"
+      ],
+      "etendue": "enlève la couronne de la tête du roi, la met sur la sienne, et frappe Darius au visage de la main gauche",
+      "description": "coordination de trois groupes verbaux d'un même sujet : trois événements conjoints",
+      "indices": [
+        {
+          "source": "autre_langue",
+          "citation": "« takes …, puts it on her own, and slaps … » : la même suite d'actions"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c5",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Apamene, la concubine du roi Darius, enlève la couronne de la tête du roi",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "Apamene ôte la couronne de la tête du roi : deux figures"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c6",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Apamene, la concubine du roi Darius, enlève la couronne de la tête du roi, la met sur la sienne, et frappe Darius",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« frappe Darius » : l'agent et le patient sont des figures"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71R1423",
+      "mots": "Zorobabel, le troisième garde, affirme (écrit) que la femme est la plus puissante ~ compétition des trois gardes",
+      "description": "le discours de Zorobabel, dans le concours des trois gardes, où l'épisode est cité"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Apamene, concubine du roi Darius, ôte la couronne de la tête du roi, la pose sur sa propre tête et frappe Darius au visage de la main gauche",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Apamene",
+            "sorte": "individu",
+            "nom": "APAMENE"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "concubine",
+            "porte_sur": "e1",
+            "type": "lex:concubine"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "Darius",
+            "sorte": "individu",
+            "nom": "DARIUS"
+          },
+          {
+            "id": "e4",
+            "nature": "type",
+            "marque": "difference",
+            "mots": "roi",
+            "porte_sur": "e3",
+            "type": "lex:roi"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "du",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "du",
+            "entre": [
+              "e1",
+              "e3"
+            ]
+          },
+          {
+            "id": "e7",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "enlève",
+            "predicat": "lex:enlever"
+          },
+          {
+            "id": "e8",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "enlève",
+            "evenement": "e7",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e9",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "couronne",
+            "sorte": "individu",
+            "type": "lex:couronne"
+          },
+          {
+            "id": "e10",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "enlève la couronne",
+            "evenement": "e7",
+            "role": "patient",
+            "participant": "e9"
+          },
+          {
+            "id": "e11",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "tête",
+            "sorte": "individu",
+            "type": "lex:tête"
+          },
+          {
+            "id": "e12",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "de",
+            "de": "e9",
+            "relation": "lex:de",
+            "vers": "e11"
+          },
+          {
+            "id": "e13",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "du",
+            "de": "e11",
+            "relation": "lex:de",
+            "vers": "e3"
+          },
+          {
+            "id": "e14",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "du",
+            "entre": [
+              "e11",
+              "e3"
+            ]
+          },
+          {
+            "id": "e15",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "met",
+            "predicat": "lex:mettre"
+          },
+          {
+            "id": "e16",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "met",
+            "evenement": "e15",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e17",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "la met",
+            "evenement": "e15",
+            "role": "patient",
+            "participant": "e9"
+          },
+          {
+            "id": "e18",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "la sienne",
+            "sorte": "individu",
+            "type": "lex:tête"
+          },
+          {
+            "id": "e19",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "sienne",
+            "de": "e18",
+            "relation": "lex:de",
+            "vers": "e1"
+          },
+          {
+            "id": "e20",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "sienne",
+            "entre": [
+              "e18",
+              "e1"
+            ]
+          },
+          {
+            "id": "e21",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "sur",
+            "de": "e9",
+            "relation": "lex:sur",
+            "vers": "e18"
+          },
+          {
+            "id": "e22",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "sienne",
+            "entre": [
+              "e11",
+              "e18"
+            ]
+          },
+          {
+            "id": "e23",
+            "nature": "evenement",
+            "marque": "difference",
+            "mots": "frappe",
+            "predicat": "lex:frapper"
+          },
+          {
+            "id": "e24",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "frappe",
+            "evenement": "e23",
+            "role": "agent",
+            "participant": "e1"
+          },
+          {
+            "id": "e25",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "frappe Darius",
+            "evenement": "e23",
+            "role": "patient",
+            "participant": "e3"
+          },
+          {
+            "id": "e26",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "visage",
+            "sorte": "individu",
+            "type": "lex:visage"
+          },
+          {
+            "id": "e27",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "au",
+            "de": "e23",
+            "relation": "lex:à",
+            "vers": "e26"
+          },
+          {
+            "id": "e28",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "main",
+            "sorte": "individu",
+            "type": "lex:main"
+          },
+          {
+            "id": "e29",
+            "nature": "propriete",
+            "marque": "difference",
+            "mots": "gauche",
+            "porte_sur": "e28",
+            "propriete": "lex:gauche"
+          },
+          {
+            "id": "e30",
+            "nature": "role",
+            "marque": "difference",
+            "mots": "de la main gauche",
+            "evenement": "e23",
+            "role": "instrument",
+            "participant": "e28"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['APAMENE']), type(v(e1), concubine), nom(v(e3), ['DARIUS']), type(v(e3), roi), relation(v(e1), de, v(e3)), distincts(v(e1), v(e3)), evenement(v(e7), enlever), role(v(e7), agent, v(e1)), type(v(e9), couronne), role(v(e7), patient, v(e9)), type(v(e11), 'tête'), relation(v(e9), de, v(e11)), relation(v(e11), de, v(e3)), distincts(v(e11), v(e3)), evenement(v(e15), mettre), role(v(e15), agent, v(e1)), role(v(e15), patient, v(e9)), type(v(e18), 'tête'), relation(v(e18), de, v(e1)), distincts(v(e18), v(e1)), relation(v(e9), sur, v(e18)), distincts(v(e11), v(e18)), evenement(v(e23), frapper), role(v(e23), agent, v(e1)), role(v(e23), patient, v(e3)), type(v(e26), visage), relation(v(e23), 'à', v(e26)), type(v(e28), main), propriete(v(e28), gauche), role(v(e23), instrument, v(e28))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Apamene pose la couronne sur la tête du roi (« la sienne » rapportée au roi)",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« puts it on her own » : sa propre tête"
+        },
+        {
+          "source": "libelle",
+          "citation": "« la sienne » s'oppose à « la tête du roi » : celle du sujet, Apamene"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Trois D4 (dont le pronom possessif « la sienne », assimilé aux possessifs du D4), deux D2 (Apamene et le roi : la couronne ôtée de sa tête ; le coup), un D1 de verbes (autre). La main et le visage : aucune appartenance n'est dite (5.8). « au visage » : relation de l'événement (R-3, cas sans figure située). Pas de sœur ; le parent ne dit rien de la scène : tout est différence."
+}

@@ -1,0 +1,63 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I72(JUDAS ISCARIOT)5",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/9fe96d97.json",
+    "empreinte": "a1f72933fddd5c038e66f853ac8506c6a72b581789ace09f23e1fe42895a6715"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/9fe96d97/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/9fe96d97/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "union de propriétés legendary/historical ; le lien au générique par le seul theme",
+      "valeur_Y": "deux propriétés en disjonction ; relation de plus life-story -of-> Judas dans l'aspect",
+      "valeur_premiere": "comme X (union de propriétés, pas de relation of)",
+      "decision": "Φ de X",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« of male persons from the New Testament » : le générique qui reprend Judas"
+        }
+      ],
+      "motif": "Même lecture. 3.7 : le générique n'est relié au reste que par le theme du mot de rubrique ; la relation « of » de Y redit ce lien. L'union de propriétés et la disjonction de Y disent la même chose ; l'union est plus simple (§ 4.2).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "difference",
+      "decision": "difference",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Judas Iscariot (not in biblical context) - founder, initiator ~ the New Testament (not in biblical context) » : pas de « from »",
+          "notation": "11I72(JUDAS ISCARIOT)1"
+        }
+      ],
+      "motif": "La relation « from » de Judas vers le Nouveau Testament n'est ni dans le parent ni dans les sœurs 1 et 2 : différence (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/9fe96d97.json",
+  "regles_creees": []
+}

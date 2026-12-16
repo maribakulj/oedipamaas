@@ -1,0 +1,73 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6d1b78a5",
+    "notation": "92N1",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "92N",
+      "mots": "gods of the underworld",
+      "description": "Pluton y est l'un des dieux des Enfers ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Pluton, nommé aussi Hadès, Dis Pater ou Orcus",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "PLUTO",
+              "HADES",
+              "DIS PATER",
+              "ORCUS"
+            ],
+            "marque": "difference",
+            "mots": "Pluto"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(e1), ['PLUTO', 'HADES', 'DIS PATER', 'ORCUS'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "trois dieux distincts, Pluton, Dis Pater et Orcus, présents ensemble",
+      "point_structurel": "rattachement",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« love-affairs of Pluto » : une image des amours de Pluton relève de la notation sans montrer Dis Pater ni Orcus comme d'autres figures",
+          "notation": "92N12"
+        },
+        {
+          "source": "enfants",
+          "citation": "« (story of) Pluto (Hades), Dis Pater, Orcus - early life, prime youth » : une seule vie, une seule figure",
+          "notation": "92N11"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Pluto » seul"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjugée d'après la lecture première. « (story of) » est un gabarit (4.9). La suite de noms séparés par des virgules est une chaîne d'appositions d'une même figure, non un D1 (R-15) : les noms sont des clés, dans l'ordre du libellé, la variante entre parenthèses après le nom qu'elle suit (5.3). Le parent ne nomme pas Pluton : différence."
+}

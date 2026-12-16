@@ -1,0 +1,32 @@
+### 21e6b2da — 73D351 (fr)
+
+- **Libellé (fr)** : la flagellation par des soldats, Jésus-Christ est généralement attaché à une colonne (Matthieu 27:26; Marc 15:15; Jean 19:1)
+- **Libellé (en)** : flagellation by soldiers, Christ usually tied to a column (Matthew 27:26; Mark 15:15; John 19:1)
+- **Parent(s)** :
+  - 73D35 — en : tortures of Christ ; fr : le supplice de Jésus-Christ
+- **Sœurs** :
+  - 73D352 — en : the crowning with thorns: soldiers with sticks place a thorny crown on Christ's head and give him a reed (Matthew 27:27-31; Mark 15:16-20; John 19:2-3) ; fr : le couronnement d'épines : des soldats, armés de bâtons, placent une couronne d'épines sur la tête de Jésus-Christ et lui donnent un roseau (Matthieu 27:27-31; Marc 15:16-20; Jean 19:2-3)
+  - 73D353 — en : mockings of Christ, who may be blindfolded ; fr : le Christ aux outrages, il se peut qu'il ait les yeux bandés
+  - 73D354 — en : 'Herrgottsruhbild' (Christ resting after his tortures) ; fr : 'Herrgottsruhbild' (Jésus-Christ se reposant après son supplice)
+  - 73D355 — en : Christ in prison (alone) ; fr : Jésus-Christ en prison (seul)
+- **Enfants** :
+  - 73D3511 — en : preparations for the flagellation of Christ ; fr : préparations de la flagellation de Jésus-Christ
+  - 73D3512 — en : Christ with wounds caused by scourging ; fr : Jésus-Christ couvert de plaies causées par la flagellation
+  - 73D3513 — en : Christ collecting his clothes after the flagellation ; fr : Jésus-Christ rassemblant ses vêtements après la flagellation
+- **Mots-clés (en)** :
+  - John 19
+  - Mark 15
+  - Matthew 27
+  - binding
+  - flagellation
+  - pillar
+  - soldier
+- **Mots-clés (fr)** :
+  - Jean 19
+  - Marc 15
+  - Matthieu 27
+  - colonne
+  - flagellation
+  - lier
+  - soldat
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,4 @@
+historique kA : etablie_sous_hypotheses, temoins [s1,s1], 3 hypotheses, accepte
+historique kB : etablie_sous_hypotheses, temoins [s1,s1], 2 hypotheses, accepte
+inverse kA : etablie_sous_hypotheses, temoins [s2,s2], 2 hypotheses, accepte
+inverse kB : etablie_sous_hypotheses, temoins [s2,s2], 3 hypotheses, accepte

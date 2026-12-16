@@ -1,0 +1,67 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11HH(GERTRUDE OF NIVELLES)51",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/fe62868f.json",
+    "empreinte": "984db82ceaa5e2e866fc91e06e7ae8231957bf770b8f3d95d040968a60983396"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/fe62868f/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/fe62868f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "titre lex:sainte",
+      "valeur_Y": "titre lex:saint",
+      "valeur_premiere": "titre lex:sainte",
+      "decision": "lex:sainte",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Ste Gertrude » : le titre au féminin"
+        }
+      ],
+      "motif": "Écriture d'un même titre ; R-1 fixe le lemme d'un nom en gardant son genre (« la sainte » : lex:sainte).",
+      "regles": [
+        "R-1"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "lex:monstre_marin (un seul type)",
+      "valeur_Y": "lex:monstre et propriété lex:marin",
+      "valeur_premiere": "lex:monstre_marin",
+      "decision": "lex:monstre_marin",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "« monstre marin » : le mot-clé français donne le groupe entier"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« seamonster » : un seul mot"
+        }
+      ],
+      "motif": "Même lecture. Le 5.2 compose le type quand une source le donne entier : les mots-clés et l'autre langue le font.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « de Nivelles » en relation d'origine, hors des clés ; les deux fiches s'accordent sur la clé GERTRUDE DE NIVELLES, que la clé de la notation (GERTRUDE OF NIVELLES) appuie : accord gardé (O-9)."
+  },
+  "fiche_adjugee": "adjugees/fe62868f.json",
+  "regles_creees": []
+}

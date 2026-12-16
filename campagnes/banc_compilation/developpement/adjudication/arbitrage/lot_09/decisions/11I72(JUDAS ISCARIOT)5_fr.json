@@ -1,0 +1,100 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I72(JUDAS ISCARIOT)5",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/274c2f80.json",
+  "empreinte": "6d8ff63690cb9c7a552bcbaf95852357c2d914b51f7f151100ab679617d603d8"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/274c2f80/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/274c2f80/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c3.fonctions",
+   "valeur_X": "variante_alternative, alternative_explicite (disjonction de deux propriétés)",
+   "valeur_Y": "enumeration (union sur une propriété)",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration ; même Φ (union des deux adjectifs sur l'adjonction)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "R-11 : un désaccord de fonction d'un D1 qui ne change pas Φ est de forme ; la fonction est celle du départage du 3.2, où « / » n'est pas « or ». Aucune source de synonymie (les mots-clés « histoire », « légende » donnent les deux termes) : énumération.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "portée : Judas (la figure niée)",
+   "valeur_Y": "portée : le référent « contexte biblique » et sa propriété",
+   "valeur_premiere": "portée vide, description seule",
+   "decision": "l'exclusion nie le contexte biblique (référent concept et sa propriété), non la figure",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (hors du contexte biblique) » : ce qui est nié est le contexte, la figure restant le sujet du theme"
+    }
+   ],
+   "motif": "4.4 et 5.12 : les éléments cités dans la portée d'une exclusion sont niés et ne sont pas conjoints au reste. Nier la figure contredit le libellé, qui en fait le sujet de la notation ; la portée est le contexte biblique.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un type composé lex:nouveau_testament",
+   "valeur_Y": "type lex:testament et propriété (lex:nouveau)",
+   "valeur_premiere": "un nom NOUVEAU TESTAMENT",
+   "decision": "décomposé : type lex:testament et propriété",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« New Testament » : deux mots aussi dans l'autre langue"
+    }
+   ],
+   "motif": "4.9 : les compléments du générique suivent les règles ordinaires (3.7, 5.2). 5.2 : hors d'une union, un groupe de mots ne fait un seul type que si une source le montre (autre langue d'un seul mot, mots-clés, mot de genre) ; aucune ne le fait ici.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e7",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … ~ le Nouveau Testament … », « … de personnages masculins du Nouveau Testament … » : toutes les sœurs le disent"
+    }
+   ],
+   "motif": "§ 6 : un élément que toutes les sœurs contiennent est non distinctif. Chaque sœur nomme le Nouveau Testament (dans un « ~ » ou après le générique). Vaut pour sa propriété.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait le Nouveau Testament comme un nom (clé NOUVEAU TESTAMENT) et l'exclusion avec une portée vide ; la décision retient le type décomposé (5.2) et la portée « contexte biblique » de Y."
+ },
+ "fiche_adjugee": "adjugees/274c2f80.json",
+ "regles_creees": []
+}

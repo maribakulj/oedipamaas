@@ -1,0 +1,67 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "69b175c8",
+  "notation": "11P372",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "11P37",
+   "mots": "institution for ecclesiastical education and training, e.g. seminary",
+   "description": "le cadre est une institution d'éducation ecclésiastique ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'instruction religieuse des laïcs",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "predicat": "lex:religious_instruction",
+      "marque": "non_distinctif",
+      "mots": "religious instruction"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:laity",
+      "marque": "difference",
+      "mots": "laity"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e1",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "of laity"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "e.g. Sunday School",
+     "marqueur": "e.g."
+    }
+   ],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(e1), religious_instruction), type(v(x2), laity), role(v(e1), patient, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "« e.g. Sunday School » : exemple facultatif, aucune construction. « religious instruction » : mot-clé entier, un seul type ; nom d'action, laïcs en patient. L'événement est dans l'unique sœur (« … of clergy ») : non distinctif ; les laïcs distinguent."
+}

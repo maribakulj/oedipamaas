@@ -1,0 +1,27 @@
+{
+  "id": "9f0a500b",
+  "notation": "95B(HERO & LEANDER)79",
+  "langue": "en",
+  "annotateur": "E",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c3",
+      "lecture": "l1",
+      "etendue": "veneration, honoured by",
+      "fonction": "variante_alternative",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:veneration, lex:honoured_by) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:veneration",
+          "lex:honoured_by"
+        ],
+        "element": "e4"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c3 (variante_alternative, lecture l1) : union de 2 termes (lex:veneration, lex:honoured_by) portée par e4, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/E/fiches.json"
+}

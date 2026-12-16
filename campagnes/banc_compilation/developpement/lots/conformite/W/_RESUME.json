@@ -1,0 +1,32 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/W/fiches.json"
+  ],
+  "unites": 100,
+  "comptes_unites": {
+    "conforme": 19,
+    "non_conforme": 0,
+    "indetermine": 2,
+    "sans_objet": 79
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 22,
+    "indetermine": 2
+  },
+  "non_conformes": [],
+  "indetermines": [
+    {
+      "id": "30a13c77",
+      "notation": "97O",
+      "langue": "fr",
+      "raison": "c1 (enumeration, lecture l1) : union de 3 termes sur e2 dont les mots « objets, de plantes et de fleurs » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes."
+    },
+    {
+      "id": "23c93ab6",
+      "notation": "12S72",
+      "langue": "en",
+      "raison": "c1 (variante_alternative, lecture l1) : union de 3 termes sur e4 dont les mots « Australian and Polynesian/Melanesian » englobent l'étendue : le schéma ne dit pas si elle porte sur les termes de la construction."
+    }
+  ]
+}

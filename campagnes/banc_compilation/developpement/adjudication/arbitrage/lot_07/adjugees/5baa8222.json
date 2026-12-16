@@ -1,0 +1,73 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5baa8222",
+    "notation": "31A4629(ERGOTISM)",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "empoisonnement : ergotisme",
+      "precisions": {
+        "deux_points_aspects": [
+          "categorie"
+        ]
+      },
+      "indices": [
+        {
+          "source": "parent",
+          "citation": "« empoisonnement (avec NOM) » : « ergotisme » remplit la place du nom, une espèce d'empoisonnement",
+          "notation": "31A4629(...)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« ergotisme »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "un empoisonnement, qui est l'ergotisme",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:empoisonnement",
+            "marque": "non_distinctif",
+            "mots": "empoisonnement"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:ergotisme",
+            "marque": "difference",
+            "mots": "ergotisme"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), empoisonnement), type(v(x), ergotisme)])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Notation à nom sans suffixe : pas de D8. La catégorie est un type de plus sur le même référent (4.3). « empoisonnement » est un nom d'action : il porte ici un type (catégorie), donc un référent de sorte etat, faute d'élément type possible sur un événement : choix non réglé par le guide."
+}

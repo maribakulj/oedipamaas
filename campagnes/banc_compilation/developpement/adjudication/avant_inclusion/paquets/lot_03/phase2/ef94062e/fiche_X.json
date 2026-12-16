@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ef94062e",
+  "notation": "94B161",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "the enemies' corpses",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "génitif « 's » : les cadavres des ennemis"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "94B16",
+   "mots": "sequel to the first Theban war",
+   "description": "le parent situe la scène après la première guerre thébaine ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Créon, roi de Thèbes, interdit l'enterrement des cadavres des ennemis",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CREON",
+      "mots": "Creon",
+      "id": "e1"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:king",
+      "mots": "king",
+      "id": "e2"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "THEBES",
+      "mots": "Thebes",
+      "id": "e3"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "mots": "of",
+      "id": "e4"
+     },
+     {
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:forbid",
+      "mots": "forbids",
+      "id": "e5"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Creon",
+      "id": "e6"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:burial",
+      "mots": "burial",
+      "id": "e7"
+     },
+     {
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e5",
+      "role": "theme",
+      "participant": "e7",
+      "mots": "forbids the burial",
+      "id": "e8"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:corpse",
+      "mots": "corpses",
+      "id": "e9"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e9",
+      "mots": "of",
+      "id": "e10"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:enemy",
+      "mots": "enemies",
+      "id": "e11"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e9",
+      "relation": "lex:'s",
+      "vers": "e11",
+      "mots": "enemies'",
+      "id": "e12"
+     },
+     {
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e9",
+       "e11"
+      ],
+      "mots": "enemies'",
+      "id": "e13"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['CREON']), type(v(e1), king), nom(v(e3), ['THEBES']), relation(v(e1), of, v(e3)), evenement(v(e5), forbid), role(v(e5), agent, v(e1)), type(v(e7), burial), role(v(e5), theme, v(e7)), type(v(e9), corpse), relation(v(e7), of, v(e9)), type(v(e11), enemy), relation(v(e9), '\\'s', v(e11)), distincts(v(e9), v(e11))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D2 : « forbids » n'a qu'une figure (Creon) ; « burial of … » est un nom d'action à un participant. Le contenu interdit n'est pas figuré : écrit en concepts, par analogie avec le discours rapporté (5.6) : choix que le guide ne règle pas. Creon est dans l'unique sœur : non distinctif."
+}

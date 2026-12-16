@@ -1,0 +1,201 @@
+# Palier P1 seul (le palier P2 n'est pas implémenté).
+
+## Langue en : 750 lignes à nécessaire modifiée (sur 23949 lignes visées par le type)
+  statut compilee : 12
+  statut partielle : 717
+  statut non_prise_en_charge : 21
+  statut invalide : 0
+  type scene : 596
+  type classe : 150
+  type gabarit : 0
+  type genre : 4
+  famille fréquence (F) : 153 lignes (dont 129 de cette seule famille, 4 compilee)
+  famille option (O) : 1 lignes (dont 1 de cette seule famille, 0 compilee)
+  famille alternative (A) : 459 lignes (dont 433 de cette seule famille, 9 compilee)
+  famille etc. atome (E) : 164 lignes (dont 160 de cette seule famille, 0 compilee)
+  familles mêlées : 27
+  « ou » libre entre déterminants ou numéraux, lu comme un groupe (spécification muette) : 0 lignes
+  hors lignes dont la seule cause est « etc. » : 590
+  causes détaillées (lignes ayant la cause) :
+    conjoints_d_un_mot : 87
+    etc : 164
+    detail('ADJ-ADP') : 1
+    detail('ADJ-NOUN') : 8
+    detail('ADJ-VERB') : 1
+    detail('ADP-NOUN') : 1
+    detail('ADP-VERB') : 12
+    detail('ADV-ADP') : 2
+    detail('ADV-VERB') : 1
+    detail('NOUN-ADJ') : 5
+    detail('NOUN-ADP') : 21
+    detail('NOUN-ADV') : 1
+    detail('NOUN-AUX') : 1
+    detail('NOUN-NOUN') : 69
+    detail('NOUN-PART') : 2
+    detail('NOUN-PRON') : 1
+    detail('NOUN-PROPN') : 3
+    detail('NOUN-PUNCT') : 1
+    detail('NOUN-VERB') : 25
+    detail('PRON-PRON') : 2
+    detail('PRON-VERB') : 1
+    detail('PROPN-ADJ') : 3
+    detail('PROPN-ADP') : 4
+    detail('PROPN-NOUN') : 4
+    detail('PROPN-PROPN') : 11
+    detail('PROPN-VERB') : 2
+    detail('PUNCT-ADJ') : 3
+    detail('PUNCT-ADP') : 11
+    detail('PUNCT-ADV') : 3
+    detail('PUNCT-AUX') : 1
+    detail('PUNCT-NOUN') : 4
+    detail('PUNCT-NUM') : 1
+    detail('PUNCT-PRON') : 2
+    detail('PUNCT-PROPN') : 1
+    detail('PUNCT-SCONJ') : 4
+    detail('PUNCT-VERB') : 19
+    detail('VERB-ADJ') : 1
+    detail('VERB-NOUN') : 3
+    detail('aucun-ADP') : 1
+    detail('aucun-PROPN') : 1
+    detail(conjoints(groupe_prepositionnel)) : 17
+    detail(conjoints(nominal)) : 69
+    detail(conjoints(non_nominal)) : 1
+    option(avec_ou_sans) : 1
+    alternative(libre,autre) : 4
+    alternative(libre,groupe) : 232
+    alternative(libre,groupe_prepositionnel) : 4
+    alternative(libre,liste) : 22
+    alternative(parenthesee,antecedent) : 68
+    alternative(parenthesee,groupe) : 58
+    frequence(frequently,r_a) : 1
+    frequence(generally,r_a) : 1
+    frequence(occasionally,r_b) : 1
+    frequence(often,negation) : 1
+    frequence(often,r_a) : 1
+    frequence(often,r_b) : 2
+    frequence(often,r_d) : 3
+    frequence(sometimes,r_a) : 18
+    frequence(sometimes,r_b) : 25
+    frequence(sometimes,r_d) : 8
+    frequence(usually,negation) : 1
+    frequence(usually,r_a) : 13
+    frequence(usually,r_b) : 59
+    frequence(usually,r_d) : 24
+  limites (lignes) :
+    alternative_de_liste : 22
+    alternative_de_portee_incertaine : 289
+    liste_ouverte : 164
+    modalite_et_negation : 2
+    necessaire_vide : 244
+    portee_modale_incertaine : 37
+    provenance_incertaine : 3
+    rattachement_incertain : 12
+  lignes portant au moins une limite : 528
+  atomes passés à ⊤ : 1912 ; « ou » introduits : 88 ; nécessaires vidées (Nec = aucune) : 244
+    vidées dont la seule famille est F : 29
+    vidées dont la seule famille est O : 0
+    vidées dont la seule famille est A : 201
+    vidées dont la seule famille est E : 2
+    vidées de familles mêlées : 12
+
+## Langue fr : 613 lignes à nécessaire modifiée (sur 24221 lignes visées par le type)
+  statut compilee : 7
+  statut partielle : 583
+  statut non_prise_en_charge : 23
+  statut invalide : 0
+  type scene : 554
+  type classe : 52
+  type gabarit : 0
+  type genre : 7
+  famille fréquence (F) : 167 lignes (dont 147 de cette seule famille, 2 compilee)
+  famille option (O) : 1 lignes (dont 1 de cette seule famille, 0 compilee)
+  famille alternative (A) : 465 lignes (dont 445 de cette seule famille, 5 compilee)
+  famille etc. atome (E) : 0 lignes (dont 0 de cette seule famille, 0 compilee)
+  familles mêlées : 20
+  « ou » libre entre déterminants ou numéraux, lu comme un groupe (spécification muette) : 1 lignes
+  hors lignes dont la seule cause est « etc. » : 613
+  causes détaillées (lignes ayant la cause) :
+    conjoints_d_un_mot : 66
+    detail('ADJ-ADP') : 6
+    detail('ADJ-ADV') : 3
+    detail('ADJ-NOUN') : 5
+    detail('ADJ-VERB') : 8
+    detail('ADP-NOUN') : 1
+    detail('ADV-ADP') : 1
+    detail('ADV-PRON') : 1
+    detail('AUX-ADV') : 1
+    detail('DET-ADP') : 2
+    detail('DET-NUM') : 1
+    detail('NOUN-ADJ') : 5
+    detail('NOUN-ADP') : 63
+    detail('NOUN-ADV') : 3
+    detail('NOUN-AUX') : 1
+    detail('NOUN-NOUN') : 31
+    detail('NOUN-PRON') : 7
+    detail('NOUN-PROPN') : 2
+    detail('NOUN-VERB') : 10
+    detail('PRON-ADP') : 1
+    detail('PRON-NOUN') : 1
+    detail('PROPN-ADJ') : 2
+    detail('PROPN-ADP') : 5
+    detail('PROPN-ADV') : 1
+    detail('PROPN-NOUN') : 2
+    detail('PROPN-PROPN') : 9
+    detail('PROPN-VERB') : 2
+    detail('PUNCT-ADP') : 13
+    detail('PUNCT-ADV') : 18
+    detail('PUNCT-AUX') : 2
+    detail('PUNCT-NOUN') : 6
+    detail('PUNCT-PRON') : 4
+    detail('PUNCT-PROPN') : 5
+    detail('PUNCT-PUNCT') : 2
+    detail('PUNCT-VERB') : 11
+    detail('VERB-ADJ') : 1
+    detail('VERB-ADP') : 1
+    detail('VERB-ADV') : 3
+    detail('VERB-PRON') : 3
+    detail('aucun-ADP') : 1
+    detail('aucun-ADV') : 1
+    detail(conjoints(groupe_prepositionnel)) : 25
+    detail(conjoints(nominal)) : 40
+    detail(conjoints(non_nominal)) : 1
+    option(avec_ou_sans) : 1
+    alternative(libre,autre) : 2
+    alternative(libre,groupe) : 236
+    alternative(libre,groupe_prepositionnel) : 2
+    alternative(libre,liste) : 33
+    alternative(parenthesee,antecedent) : 99
+    alternative(parenthesee,groupe) : 38
+    frequence(généralement,r_a) : 6
+    frequence(généralement,r_b) : 57
+    frequence(généralement,r_d) : 32
+    frequence(parfois,negation) : 1
+    frequence(parfois,r_a) : 9
+    frequence(parfois,r_b) : 15
+    frequence(parfois,r_d) : 10
+    frequence(souvent,negation) : 1
+    frequence(souvent,r_a) : 1
+    frequence(souvent,r_b) : 2
+    frequence(souvent,r_d) : 5
+    frequence(éventuellement,r_a) : 2
+    frequence(éventuellement,r_b) : 8
+    frequence(éventuellement,r_d) : 25
+  limites (lignes) :
+    alternative_de_liste : 33
+    alternative_de_portee_incertaine : 276
+    modalite_et_negation : 2
+    necessaire_vide : 268
+    portee_modale_incertaine : 74
+    provenance_incertaine : 10
+    rattachement_incertain : 15
+  lignes portant au moins une limite : 409
+  atomes passés à ⊤ : 1958 ; « ou » introduits : 65 ; nécessaires vidées (Nec = aucune) : 268
+    vidées dont la seule famille est F : 50
+    vidées dont la seule famille est O : 0
+    vidées dont la seule famille est A : 210
+    vidées dont la seule famille est E : 0
+    vidées de familles mêlées : 8
+
+# Bornes de l'étude (ETUDE_MODALITES § 5.3 ; P1 + P2, estimateur) : nécessaire modifiée 574 – 836 en, 587 – 818 fr
+  en : 590 lignes P1 hors « etc. »
+  fr : 613 lignes P1 hors « etc. »

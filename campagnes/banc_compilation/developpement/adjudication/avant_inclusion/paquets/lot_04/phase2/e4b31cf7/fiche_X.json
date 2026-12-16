@@ -1,0 +1,85 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e4b31cf7",
+  "notation": "47F",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "avant et après",
+   "indices": [
+    {
+     "source": "enfants",
+     "citation": "47F1 « planning, designing ~ production » (avant) et 47F2 « sorting, packing of products » (après) : chaque terme suffit seul",
+     "notation": "47F1"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« avant » et « après » sont des prépositions de temps : pas de construction propre (2.1) ; seul leur « et » est un D1"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "47",
+   "mots": "métiers et industrie",
+   "description": "le domaine des métiers et de l'industrie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "ce qui se situe avant ou après la production",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:avant_la_production",
+        "lex:après_la_production"
+       ]
+      },
+      "marque": "difference",
+      "mots": "avant et après la production"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(e1), avant_la_production), type(v(e1), 'après_la_production')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "une scène montrant à la fois l'avant et l'après de la production",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« planning, designing ~ production » et « sorting, packing of products » : chacun relève de la notation sans montrer les deux phases",
+     "notation": "47F1"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun référent n'est nommé pour « avant et après la production » : j'écris un référent de sorte concept dont le type est l'union des deux termes, chacun composé avec le complément commun « la production » (5.2). Le guide ne traite pas les prépositions de temps coordonnées : doute. D1 d'étendue « avant et après »."
+}

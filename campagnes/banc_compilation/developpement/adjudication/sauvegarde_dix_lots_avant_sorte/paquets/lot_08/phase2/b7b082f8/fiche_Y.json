@@ -1,0 +1,163 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b7b082f8",
+  "notation": "11H(ANTONY OF PADUA)81",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "St Antoine de Padoue, moine franciscain; attributs possibles : âne, livre, crucifix, croix dont les branches se terminent par des fleurs, coeur enflammé, enfant Jésus (sur un livre), lis - découverte, translation des reliques du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(ANTONY OF PADUA)81 : un nom entre parenthèses suivi d'un suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« St Antoine de Padoue, moine franciscain; attributs possibles : âne, livre, crucifix, croix dont les branches se terminent par des fleurs, coeur enflammé, enfant Jésus (sur un livre), lis - événements ayant lieu après la mort ~ saint » : même gabarit",
+     "notation": "11H(ANTONY OF PADUA)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "découverte, translation",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms d'action coordonnés par une virgule, de même rubrique"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« finding, transportation » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« relique », « transporter », « trouver » : aucun mot-clé ne reprend un seul des deux termes tel quel"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(ANTONY OF PADUA)8",
+   "mots": "événements ayant lieu après la mort ~ saint",
+   "description": "la rubrique des événements posthumes ; le libellé précise la découverte et la translation des reliques"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la découverte ou la translation des reliques de saint Antoine de Padoue, moine franciscain",
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x),['ANTONY OF PADUA','ANTOINE DE PADOUE']), type(v(x),saint), type(v(x),moine), propriete(v(x),franciscain), ou([evenement(v(e),'découverte'), evenement(v(e),translation)]), type(v(r),relique), relation(v(r),de,v(x)), role(v(e),patient,v(r))])"
+   },
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Antoine de Padoue",
+      "sorte": "individu",
+      "nom": [
+       "ANTONY OF PADUA",
+       "ANTOINE DE PADOUE"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "moine",
+      "porte_sur": "e1",
+      "type": "lex:moine"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "franciscain",
+      "porte_sur": "e1",
+      "propriete": "lex:franciscain"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "découverte, translation",
+      "predicat": {
+       "union": [
+        "lex:découverte",
+        "lex:translation"
+       ]
+      }
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "reliques",
+      "sorte": "entite",
+      "type": "lex:relique"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "du saint",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e1"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "des reliques",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e6"
+     }
+    ]
+   },
+   "elements_facultatifs": [
+    {
+     "mots": "attributs possibles : âne, livre, crucifix, croix dont les branches se terminent par des fleurs, coeur enflammé, enfant Jésus (sur un livre), lis",
+     "marqueur": "attributs possibles"
+    }
+   ]
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute de portée : « des reliques du saint » est supposé commun aux deux noms d'action (l'anglais a la même structure) ; aucune source ne l'exclut pour « découverte ». Énumération par défaut (aucune source de synonymie). Pas de D4 : « du saint » reprend X."
+}

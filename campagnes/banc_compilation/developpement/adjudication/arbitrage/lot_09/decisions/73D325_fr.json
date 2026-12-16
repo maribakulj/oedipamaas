@@ -1,0 +1,67 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D325",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/43cb7174.json",
+  "empreinte": "67003f3c7eda0593aceb73be7901317ee6d5b18c80fcd458c55076e0c41ce608"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/43cb7174/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/43cb7174/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e4",
+   "valeur_X": "les deux juges (e4, e5) : non_distinctif",
+   "valeur_Y": "les deux juges : difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« le procès de Jésus-Christ; Jésus-Christ devant ses juges »",
+     "notation": "73D32"
+    }
+   ],
+   "motif": "§ 6 : un élément est non distinctif si le libellé d'un parent l'implique ; le parent dit les juges du Christ. Chaque référent de type juge, pris seul, en est impliqué (le pluriel nu demande au moins un juge, 5.5) ; leur distinction mutuelle reste la différence.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e9",
+   "valeur_X": "distincts entre le Christ et chaque juge (e9, e10) : non_distinctif",
+   "valeur_Y": "les mêmes : difference",
+   "valeur_premiere": "difference",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Jésus-Christ devant ses juges » : « ses » fait des juges d'autres figures que le Christ",
+     "notation": "73D32"
+    }
+   ],
+   "motif": "§ 6 : la règle vaut pour les contraintes prises avec leurs termes. Le parent dit les juges du Christ, possédé et possesseur distincts (3.7) : la distinction du Christ et d'un juge est impliquée par le parent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première marquait difference la distinction du Christ et des juges ; elle est impliquée par le parent (« ses juges », 3.7)."
+ },
+ "fiche_adjugee": "adjugees/43cb7174.json",
+ "regles_creees": []
+}

@@ -1,0 +1,78 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(VESPASIAN)7",
+    "langue": "fr"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u103.json",
+    "empreinte": "5f655bb39c36eea9b45853b95ec588c69248a76d5f645d56a1fdf03098979bbd"
+  },
+  "fiches": {
+    "X": "paquets/u103/fiche_X.json",
+    "Y": "paquets/u103/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "theme : sujets Vespasien et les événements posthumes ; aspect le générique et l'antiquité",
+      "valeur_Y": "theme : sujets les événements posthumes ; aspect Vespasien, le générique et l'antiquité",
+      "valeur_premiere": "theme : sujets [Vespasien (le générique en type)] ; aspect [événements posthumes]",
+      "decision": "un seul theme : sujet Vespasien (avec « empereur » et le générique « personnage de l'antiquité classique » comme types sur lui) ; aspect les événements posthumes",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique » : gabarit « R ~ G » d'une notation à nom"
+        },
+        {
+          "source": "parent",
+          "citation": "« (histoire de) l'empereur Vespasien » : la figure X",
+          "notation": "98B(VESPASIAN)"
+        }
+      ],
+      "motif": "R-28 : un libellé de notation à nom de forme « R ~ G », G étant le générique qui reprend X, suit le gabarit du 4.9 : un seul theme, de sujets X (le générique en type sur X) et d'aspect les éléments de R. X met aussi les événements en sujets ; Y met Vespasien et le générique dans l'aspect. Le 4.3 littéral n'est pas appliqué (R-28).",
+      "regles": [
+        "R-28"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« événements posthumes » : élément evenement",
+      "valeur_Y": "« événements posthumes » : référent de sorte concept",
+      "valeur_premiere": "« événements posthumes » : référent de sorte concept (lex:événement, propriété lex:posthume)",
+      "decision": "« événements posthumes » : un référent de sorte concept, élément de l'aspect",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« - événements posthumes ~ » : la rubrique du gabarit, qui ne nomme aucune action de Vespasien"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« post-mortem occurrences »"
+        }
+      ],
+      "motif": "Par R-28, « événements posthumes » est l'aspect du theme ; le 5.13 donne la sorte concept à l'aspect d'un thème. Ce n'est pas un nom d'action dont X serait participant (4.9) : un élément evenement sans rôle n'a pas de sens ici. Critère manquant noté au bilan : la liste des mots de rubrique du 4.9 ne dit pas si elle est fermée.",
+      "regles": [
+        "R-28"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u103.json",
+  "regles_creees": []
+}

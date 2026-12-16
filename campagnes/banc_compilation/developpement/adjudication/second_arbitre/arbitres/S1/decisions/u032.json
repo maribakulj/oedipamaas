@@ -1,0 +1,66 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(AQUILIUS, M'.)8",
+    "langue": "fr"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u032.json",
+    "empreinte": "c5b876e9459c0593545e9a3eaa8811eae92cc72d733e34160f809d7c6aa19b59"
+  },
+  "fiches": {
+    "X": "paquets/u032/fiche_X.json",
+    "Y": "paquets/u032/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "deux themes : « adjonctions » (mot de rubrique) de sujet Aquilius, puis « ~ » de sujet les adjonctions et d'aspect le générique",
+      "valeur_Y": "un seul theme : sujet Aquilius (générique en type), aspect la rubrique",
+      "valeur_premiere": "un seul theme : sujet Moenius Aquilius (générique en type), aspect la rubrique",
+      "decision": "un seul theme : sujet Moenius Aquilius (le générique en type sur lui), aspect « adjonctions fabuleuses, manifestement légendaires »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique » : « ~ G », G le générique qui reprend X"
+        }
+      ],
+      "motif": "R-28 : un libellé « R ~ G » d'une notation à nom, G le générique qui reprend X, suit le gabarit du 4.9 : un seul theme, de sujet X (le générique en type sur X) et d'aspect les éléments de R ; « ~ G » ne fait pas de second theme.",
+      "regles": [
+        "R-28"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « adjonctions » de sorte entite",
+      "valeur_Y": "point de sorte : « adjonctions » de sorte concept",
+      "valeur_premiere": "point de sorte : « adjonctions » de sorte concept",
+      "decision": "point de sorte : « adjonctions » de sorte concept",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« adjonctions fabuleuses, manifestement légendaires » : le mot de rubrique, aspect du theme"
+        }
+      ],
+      "motif": "Point de sorte (O-8). « adjonctions » est le mot de rubrique, dans l'aspect d'un theme pour les deux fiches. 5.13, texte explicite : concept pour ce qui n'est pas figuré, l'aspect d'un thème.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u032.json",
+  "regles_creees": []
+}

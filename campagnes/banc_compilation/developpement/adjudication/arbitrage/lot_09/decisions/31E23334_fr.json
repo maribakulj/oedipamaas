@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "31E23334",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/1e32f244.json",
+  "empreinte": "898e01751d8ff90e28e39fccb7351fea1abc212ba776579083b74020a4968c8d"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/1e32f244/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/1e32f244/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e4",
+   "valeur_X": "« empoisonnés » : difference",
+   "valeur_Y": "« empoisonnés » : non_distinctif (le parent dit « par poison »)",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« mort violente causée par poison » : ne dit aucun objet",
+     "notation": "31E2333"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« mort violente causée par une morsure ou piqûre d'un animal vénéneux » : pas d'objet empoisonné",
+     "notation": "31E23333"
+    }
+   ],
+   "motif": "§ 6 : une propriété se juge avec son terme. Le parent ne dit pas d'objets, il n'implique donc pas qu'ils soient empoisonnés ; toutes les sœurs ne le disent pas. Même critère qu'en 31E23331.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/1e32f244.json",
+ "regles_creees": []
+}

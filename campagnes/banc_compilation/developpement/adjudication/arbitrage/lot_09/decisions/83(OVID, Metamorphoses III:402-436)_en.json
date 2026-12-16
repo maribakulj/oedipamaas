@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "83(OVID, Metamorphoses III:402-436)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/0eba78b9.json",
+  "empreinte": "e65a54b7ba20ab81a33789dac558140854af80b8bead719c32df4c5edb108eea"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/0eba78b9/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/0eba78b9/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "Narcisse : difference",
+   "valeur_Y": "Narcisse : non_distinctif (nommé dans le parent)",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Cadmus, Actaeon, Semele, Tiresias, Narcissus, Pentheus » : liste des personnages du livre",
+     "notation": "83(OVID, Metamorphoses III)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Cadmus kills the Dragon » : une sœur sans Narcisse",
+     "notation": "83(OVID, Metamorphoses III:50-94)"
+    }
+   ],
+   "motif": "R-32 : un parent fait de la liste des personnages d'un livre, que les sœurs reprennent séparément, n'implique aucun de ces noms (§ 6) ; Narcisse n'est pas dans toutes les sœurs : il est la différence. Même cas que 83(OVID, Metamorphoses III:50-94).",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/0eba78b9.json",
+ "regles_creees": []
+}

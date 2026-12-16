@@ -1,0 +1,55 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "5c80da08",
+    "notation": "42D119",
+    "langue": "fr"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "essuyer un refus ; une proposition rejetée",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:essuyer_un_refus",
+            "marque": "difference",
+            "mots": "essuyer un refus"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:proposition",
+            "marque": "non_distinctif",
+            "mots": "proposition"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e2",
+            "propriete": "lex:rejeté",
+            "marque": "difference",
+            "mots": "rejetée"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([evenement(v(e1), essuyer_un_refus), type(v(e2), proposition), propriete(v(e2), 'rejeté')])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D1 : la virgule sépare un groupe verbal (« essuyer un refus ») et un groupe nominal (« la proposition rejetée »), qui ne sont pas de même nature (2.1). « essuyer un refus » est une locution verbale (5.2). « rejetée », participe sans complément : une propriété (5.6). La proposition est dans le parent (« demande en mariage », en « proposal ») : non distinctive. Le lien entre le refus et la proposition n'est pas dit."
+}

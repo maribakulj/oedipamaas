@@ -1,0 +1,71 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11P32",
+  "langue": "fr"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/dde95b5a.json",
+  "empreinte": "c5e9bd6d65c11989fe4ef03e3510ba52a1236cab467cf5b7ac7f3a9e5363b1d2"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/dde95b5a/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/dde95b5a/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "constructions",
+   "valeur_X": "D1 « d'Orient, de Grèce et de Russie », sans ellipse",
+   "valeur_Y": "D1 « d'Orient, de Grèce et de Russie », sans ellipse",
+   "valeur_premiere": "D1 « Églises orthodoxes d'Orient, de Grèce et de Russie », D13 tete_elidee « de Grèce » et « de Russie »",
+   "decision": "D1 sur tout le groupe et deux D13",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Églises orthodoxes d'Orient, de Grèce et de Russie » : « de Grèce », « de Russie » n'ont gardé que le modificateur"
+    }
+   ],
+   "motif": "Accord rouvert (O-9, texte explicite) : le 3.11 décrit ce cas (« armes à manche et d'hast » : D1 sur tout le groupe, D13 tete_elidee sur « d'hast », restitution) ; 4.2 bis : un déclencheur oublié est une erreur.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "église + propriété orthodoxe + disjonction de trois relations lex:de vers des lieux nommés",
+   "valeur_Y": "église_orthodoxe + la même disjonction",
+   "valeur_premiere": "union de trois types composés restitués",
+   "decision": "union des termes restitués",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Églises orthodoxes d'Orient, de Grèce et de Russie »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Église orthodoxe grecque », « Église orthodoxe russe » : des termes entiers"
+    }
+   ],
+   "motif": "3.11 : Φ est la lecture restituée, chaque terme restitué un type composé de l'union (5.2), comme lex:arme_d_hast. La différence de X et de Y (orthodoxe en propriété ou dans le type) tombe avec elle.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "Sorte de « structure » : individu dans la lecture première ; X et Y s'accordent sur concept, accord non rouvert."
+ },
+ "fiche_adjugee": "adjugees/dde95b5a.json",
+ "regles_creees": []
+}

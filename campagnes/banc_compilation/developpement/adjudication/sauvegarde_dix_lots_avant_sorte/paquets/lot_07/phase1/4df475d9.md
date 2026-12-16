@@ -1,0 +1,35 @@
+### 4df475d9 — 26C6 (en)
+
+- **Libellé (en)** : wind as a human face, blowing with rounded cheeks
+- **Libellé (fr)** : vent comme un visage humain, soufflant avec des joues arrondies
+- **Parent(s)** :
+  - 26C — en : winds ; fr : vents
+- **Sœurs** :
+  - 26C0 — en : 'Venti' (Ripa) ; fr : 'Venti' (Ripa)
+  - 26C1 — en : winds according to several divisions ; fr : divisions des vents en différentes aires
+  - 26C2 — en : division of winds according to strength ; fr : division des vents selon la force des mouvements de l'air
+  - 26C3 — en : storm ; fr : tempête
+  - 26C4 — en : weather-vane ; fr : girouette
+  - 26C5 — en : barometer ; fr : baromètre
+  - 26C9 — en : absence of wind, calm ; fr : absence de vent, calme
+- **Enfants** :
+  - 26C61 — en : with wings attached to the head ; fr : avec des ailes attachées à la tête
+- **Mots-clés (en)** :
+  - blowing
+  - cheek
+  - face
+  - meteorological phenomena
+  - nature
+  - phenomena
+  - weather
+  - wind
+- **Mots-clés (fr)** :
+  - joues
+  - nature
+  - phénomène
+  - phénomène météorologies
+  - souffler
+  - temps
+  - vent
+  - visage
+- **Notes** : non disponibles dans la base

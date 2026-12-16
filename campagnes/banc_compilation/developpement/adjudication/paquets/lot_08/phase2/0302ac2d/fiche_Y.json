@@ -1,0 +1,157 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0302ac2d",
+  "notation": "43C751",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "calling names, hooting",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« calling names », « hooting », « insulting » : les deux termes présents, séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« traiter de tous les noms, pousser des huées » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "calling names, hooting ~ children's mischief",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » partage le libellé"
+    },
+    {
+     "source": "parent",
+     "citation": "« mischief-making play » : le domaine des polissonneries",
+     "notation": "43C75"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "children's mischief",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« 's » après un nom de figure (children)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des insultes ou des huées, traitées sous l'aspect des polissonneries d'enfants",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "evenement",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "calling names, hooting",
+      "predicat": {
+       "union": [
+        "lex:calling_names",
+        "lex:hooting"
+       ]
+      }
+     },
+     {
+      "nature": "referent",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "children",
+      "sorte": "entite",
+      "type": "lex:child"
+     },
+     {
+      "nature": "referent",
+      "id": "e3",
+      "marque": "non_distinctif",
+      "mots": "mischief",
+      "sorte": "concept",
+      "type": "lex:mischief"
+     },
+     {
+      "nature": "relation",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "'s",
+      "de": "e3",
+      "relation": "lex:'s",
+      "vers": "e2"
+     },
+     {
+      "nature": "distincts",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "children's mischief",
+      "entre": [
+       "e3",
+       "e2"
+      ]
+     },
+     {
+      "nature": "theme",
+      "id": "e6",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 énumération, D9 aspect (« ~ »), D4 (« children's »). Le « ~ » est un theme (L1) : non représentable. Les sujets du theme sont des événements (pas de référent). « mischief » implicite par le parent « mischief-making play » ; « children » ne l'est pas : difference."
+}

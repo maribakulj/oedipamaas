@@ -1,0 +1,26 @@
+### d6fce74b — 71C3184 (en)
+
+- **Libellé (en)** : Jacob on the way to Canaan with his family, his flocks, camels and all his possessions
+- **Libellé (fr)** : Jacob en route vers Canaan avec sa famille, son cheptel, ses chameaux et tous ses biens
+- **Parent(s)** :
+  - 71C318 — en : Jacob's flight from Laban (Genesis 31:1-21) ; fr : Jacob quitte Laban (Genèse 31:1-21)
+- **Sœurs** :
+  - 71C3181 — en : Jacob is accused by Laban's sons ; fr : Jacob est accusé par les fils de Laban
+  - 71C3182 — en : Jacob informing his wives Leah and Rachel of the departure ; fr : Jacob annonce le départ à ses femmes
+  - 71C3183 — en : while Laban shears his sheep, Jacob and his wives prepare the leave-taking; Rachel steals her father's teraphim ; fr : pendant que Laban tond ses brebis, Jacob et ses femmes préparent le départ; Rachel vole les idoles de son père
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Canaan
+  - camel
+  - moving
+  - possessions
+  - sheep
+  - travelling
+- **Mots-clés (fr)** :
+  - Canaan
+  - biens
+  - chameau
+  - déplacer
+  - mouton
+  - voyager
+- **Notes** : non disponibles dans la base

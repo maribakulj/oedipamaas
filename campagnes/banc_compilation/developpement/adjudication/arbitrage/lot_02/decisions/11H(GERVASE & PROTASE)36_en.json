@@ -1,0 +1,96 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(GERVASE & PROTASE)36",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/2ce8dd4d.json",
+    "empreinte": "7b19a350278dca8cee49c365304f74c7699b1bcec478ea0860d02aa9e7c40b7b"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/2ce8dd4d/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/2ce8dd4d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "ni D2 pour « devotion of St. Gervase & Protase » ni pour « penitence of male saint »",
+      "valeur_Y": "deux D2 relation_personnages : « devotion of St. Gervase & Protase » et « penitence of male saint »",
+      "valeur_premiere": "un D2 pour « devotion of St. Gervase & Protase », aucun pour « penitence of male saint »",
+      "decision": "Deux D2 : chacun des deux noms d'action a deux figures pour participants.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "personal devotion of St. Gervase & Protase - penitence of male saint"
+        }
+      ],
+      "motif": "Le 2.1 relève un D2 pour un nom d'action dont au moins deux participants sont des figures nommées ou héritées par le 4.9. « devotion of St. Gervase & Protase » en a deux ; « penitence of male saint » aussi, le générique reprenant les deux saints de la notation, et X lui-même les écrit tous deux agents. X oublie les déclencheurs (§ 4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e6",
+      "valeur_X": "e13 propriété male de Gervase : difference",
+      "valeur_Y": "e6 propriété male de Gervase : non_distinctif",
+      "valeur_premiere": "male : difference",
+      "decision": "La propriété male (Gervase) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "baptism of St. Gervase and St. Protase",
+          "notation": "11H(GERVASE & PROTASE)32"
+        },
+        {
+          "source": "parent",
+          "citation": "personal devotion of St. Gervase & Protase",
+          "notation": "11H(GERVASE & PROTASE)3"
+        }
+      ],
+      "motif": "Le parent ne dit pas « male », et la sœur 11H(GERVASE & PROTASE)32 ne le contient pas : ni le parent ni toutes les sœurs ne l'impliquent (§ 6).",
+      "regles": []
+    },
+    {
+      "point": "marquage:e7",
+      "valeur_X": "e14 propriété male de Protase : difference",
+      "valeur_Y": "e7 propriété male de Protase : non_distinctif",
+      "valeur_premiere": "male : difference",
+      "decision": "La propriété male (Protase) est une difference.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "baptism of St. Gervase and St. Protase",
+          "notation": "11H(GERVASE & PROTASE)32"
+        },
+        {
+          "source": "parent",
+          "citation": "personal devotion of St. Gervase & Protase",
+          "notation": "11H(GERVASE & PROTASE)3"
+        }
+      ],
+      "motif": "Le parent ne dit pas « male », et la sœur 11H(GERVASE & PROTASE)32 ne le contient pas : ni le parent ni toutes les sœurs ne l'impliquent (§ 6).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait un événement par figure (critère C8, extension de R-5), un D1 d'étendue « St. Gervase & Protase » avec un D13, et pas de D2 pour la pénitence. X et Y s'accordent sur un événement commun à deux agents et sur le D1 « Gervase & Protase » sans D13 : accords non rouverts (O-9). Le D2 de la pénitence suit le texte du 2.1, la lecture première est corrigée."
+  },
+  "fiche_adjugee": "adjugees/2ce8dd4d.json"
+}

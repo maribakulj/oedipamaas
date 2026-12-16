@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(ALOYSIUS GONZAGA)33",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/c25f6902.json",
+    "empreinte": "d5d4326460eaf7131ea6fd89bb7fb51a9421444756b96f12cf2cfbe0f8907a65"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/c25f6902/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/c25f6902/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« monde » tient le rôle theme de renoncer",
+      "valeur_Y": "« monde » tient le rôle patient de renoncer",
+      "valeur_premiere": "« monde » tient le rôle patient de renoncer (référent concept)",
+      "decision": "Les deux Φ disent la même renonciation au monde ; le rôle retenu est patient.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "St. Aloysius Gonzaga renounces the world"
+        }
+      ],
+      "motif": "Le rôle du complément n'est pas un point de lecture : les deux fiches lisent la même scène. Le guide ne règle pas le complément de « renoncer à » ; l'autre langue en fait un objet direct (« renounces the world »), qui tient le rôle patient (R-7). Le rôle theme est réservé par le 5.6 au contenu d'une parole. (règle A2-2, proposée)",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première donnait au monde la sorte concept (non figuré) ; X et Y s'accordent sur la sorte individu : accord non rouvert (O-9 ; aucun texte explicite ne fait du monde un concept)."
+  },
+  "fiche_adjugee": "adjugees/c25f6902.json"
+}

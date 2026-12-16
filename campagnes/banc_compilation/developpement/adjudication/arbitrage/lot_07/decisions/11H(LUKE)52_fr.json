@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(LUKE)52",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/5a6fb55f.json",
+    "empreinte": "f1e71468a4343158bc082447ad741ba933f0a32c05f9d504747cadaf2355da20"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/5a6fb55f/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/5a6fb55f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "rôle patient du portrait",
+      "valeur_Y": "rôle theme du portrait",
+      "valeur_premiere": "patient",
+      "decision": "patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« St Luc montrant le portrait à la Madone » : « le portrait » est l'objet direct de « montrant »"
+        }
+      ],
+      "motif": "Point de rôle (O-15). R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; « montrer » n'est pas un verbe de parole (R-27 ne s'applique pas).",
+      "regles": [
+        "R-7"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première tenait l'unité pour intrinsèquement ambiguë (« à la Madone » destinataire, ou complément du nom « portrait », que l'anglais « portrait of the Madonna » appuie). X et Y s'accordent sur une seule lecture (destinataire) ; l'accord n'est pas rouvert (O-9 : il ne contredit aucun texte explicite). Je le juge d'ailleurs fondé : en français, « à » après « montrant le portrait » marque le destinataire du verbe, et un complément du nom s'écrirait « de la Madone » (source libelle, 8.2). La divergence de l'anglais tient à la ressource, non à l'annotation."
+  },
+  "fiche_adjugee": "adjugees/5a6fb55f.json",
+  "regles_creees": []
+}

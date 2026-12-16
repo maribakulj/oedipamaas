@@ -1,0 +1,27 @@
+{
+  "id": "fe657b4e",
+  "notation": "25F37(TROCHILUS)",
+  "langue": "fr",
+  "annotateur": "Q",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "échassiers et oiseaux riverains",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:échassier, lex:oiseau_riverain) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:échassier",
+          "lex:oiseau_riverain"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:échassier, lex:oiseau_riverain) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Q/fiches.json"
+}

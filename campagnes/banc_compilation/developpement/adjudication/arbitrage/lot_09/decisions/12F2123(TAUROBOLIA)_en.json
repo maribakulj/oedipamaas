@@ -1,0 +1,116 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12F2123(TAUROBOLIA)",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/3f2e9ca1.json",
+  "empreinte": "c847d109dd0d0111eafdd01cf5aed13d73391a2455b9b475eb73669c10f8ce15"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/3f2e9ca1/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/3f2e9ca1/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "'Taurobolia' : référent de sorte processus",
+   "valeur_Y": "'Taurobolia' : référent de sorte individu",
+   "valeur_premiere": "processus",
+   "decision": "point de sorte : processus",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'Taurobolia', offering a bull » : le nom d'un rite apposé à un nom d'action"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« 'Suovetaurilia', offering of a boar, a ram and a bull ~ Roman religion » : même gabarit de rite",
+     "notation": "12F2123(SUOVETAURILIA)"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-10 : un nom propre de rite apposé à un nom d'action s'écrit par un référent de sorte processus. Le nom désigne le rite, non une chose figurée au singulier.",
+   "regles": [
+    "R-10"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "prédicat lex:offering",
+   "valeur_Y": "prédicat lex:offer",
+   "valeur_premiere": "type lex:offer",
+   "decision": "lex:offer",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« offering a bull » : forme en -ing suivie d'un objet direct, sans « of »"
+    }
+   ],
+   "motif": "R-16 : un gérondif anglais en -ing est une forme du verbe, de lemme l'infinitif. « offering » régit ici un objet direct (« a bull »), ce qu'un nom d'action ne fait pas (la sœur dit « offering of »).",
+   "regles": [
+    "R-16"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "le taureau : rôle theme de l'offrande",
+   "valeur_Y": "le taureau : rôle patient",
+   "valeur_premiere": "patient",
+   "decision": "rôle patient",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« offering a bull » : objet direct du verbe offrir"
+    }
+   ],
+   "motif": "R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; le theme reste au contenu d'une parole (5.6, R-27). Point de rôle (O-15).",
+   "regles": [
+    "R-7"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "theme : sujets le rite, l'offrande et le taureau",
+   "valeur_Y": "theme : sujets le rite et l'offrande",
+   "valeur_premiere": "theme : sujet le rite seul",
+   "decision": "les sujets du theme sont tous les référents de la partie avant le « ~ », taureau compris",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« 'Taurobolia', offering a bull ~ Roman religion » : le taureau est dans la partie qui précède le « ~ »"
+    }
+   ],
+   "motif": "4.3 : un « ~ » s'écrit par un theme dont les sujets sont les référents de ce qui précède le « ~ ». Le taureau en fait partie ; Y le laisse hors des sujets.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première suivait R-10 (un seul référent processus portant le type de l'offrande, sans meme) et ne mettait que le rite en sujet du theme ; X et Y s'accordent sur meme entre le référent et l'événement : accord antérieur à R-10, non rouvert (O-10). Le taureau est retenu parmi les sujets (4.3)."
+ },
+ "fiche_adjugee": "adjugees/3f2e9ca1.json",
+ "regles_creees": []
+}

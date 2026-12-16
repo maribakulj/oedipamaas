@@ -1,0 +1,182 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "b029506f",
+  "notation": "73F25211",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Andrew heals the blind Matthew (or Matthias)",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« heals » : André et l'aveugle, deux figures"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Matthew (or Matthias)",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Matthew (St.) » et « Matthias (St.) » : deux saints distincts, non deux noms d'une même figure"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Matthieu (ou Matthias) » : la même alternative, avec « ou »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "André guérit l'aveugle, Matthieu ou Matthias",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ANDREW",
+      "marque": "non_distinctif",
+      "mots": "Andrew"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:heal",
+      "marque": "non_distinctif",
+      "mots": "heals"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif",
+      "mots": "Andrew heals"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MATTHEW",
+      "marque": "difference",
+      "mots": "Matthew"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:blind",
+      "marque": "difference",
+      "mots": "blind"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "heals the blind Matthew"
+     },
+     {
+      "id": "e7",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "Andrew heals the blind Matthew"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MATTHIAS",
+      "marque": "difference",
+      "mots": "Matthias"
+     },
+     {
+      "id": "e9",
+      "nature": "propriete",
+      "porte_sur": "e8",
+      "propriete": "lex:blind",
+      "marque": "difference",
+      "mots": "blind"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e8",
+      "marque": "difference",
+      "mots": "or Matthias"
+     },
+     {
+      "id": "e11",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "or Matthias"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e4",
+        "e5",
+        "e6",
+        "e7"
+       ],
+       [
+        "e8",
+        "e9",
+        "e10",
+        "e11"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(a), ['ANDREW']), evenement(v(e), heal), role(v(e), agent, v(a)), ou([et([nom(v(m), ['MATTHEW']), propriete(v(m), blind), role(v(e), patient, v(m)), nom(v(a), ['ANDREW']), distincts(v(a), v(m))]), et([nom(v(m), ['MATTHIAS']), propriete(v(m), blind), role(v(e), patient, v(m)), nom(v(a), ['ANDREW']), distincts(v(a), v(m))])])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 (guérir : André, l'aveugle). « (or Matthias) » : les mots-clés indexent deux saints distincts, et l'autre langue garde « ou » : une vraie alternative entre deux figures, un D1 (R-22, dernière phrase), écrit par une disjonction de groupes (3.2). Une liste de clés « à alias près » donnerait les mêmes images. André et la guérison viennent du parent (« healings of Andrew ») : non distinctifs."
+}

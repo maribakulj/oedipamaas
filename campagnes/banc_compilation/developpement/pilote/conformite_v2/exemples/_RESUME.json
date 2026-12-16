@@ -1,0 +1,27 @@
+{
+  "regle": "R-F1",
+  "fichiers": [
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/11D3281_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/11P3152_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/11Q73213_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/24C216_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/45C14(LANCE)_fr.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/47D8(PLANE)_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/71F2_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/73C9_en.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/97I_fr.json",
+    "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/98B(HYPERIDES)68_fr.json"
+  ],
+  "unites": 10,
+  "comptes_unites": {
+    "conforme": 4,
+    "non_conforme": 0,
+    "indetermine": 0,
+    "sans_objet": 6
+  },
+  "comptes_constructions_evaluees": {
+    "conforme": 5
+  },
+  "non_conformes": [],
+  "indetermines": []
+}

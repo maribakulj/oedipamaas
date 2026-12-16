@@ -1,0 +1,40 @@
+{
+ "lignes_A_B": 576,
+ "A_B_tout": {
+  "rarete_technicite": 27,
+  "iconograph*": 18,
+  "representable_scene": 26,
+  "frequence_usage": 21,
+  "figure_abstrait": 26
+ },
+ "A_B_e3_non": [
+  {
+   "iconograph*": 5,
+   "rarete_technicite": 12,
+   "representable_scene": 7,
+   "frequence_usage": 13,
+   "figure_abstrait": 23
+  },
+  328
+ ],
+ "A_B_e3_oui": [
+  {
+   "representable_scene": 12,
+   "iconograph*": 5,
+   "frequence_usage": 7,
+   "rarete_technicite": 2,
+   "figure_abstrait": 1
+  },
+  205
+ ],
+ "adjudication_points_e3": [
+  {
+   "rarete_technicite": 6,
+   "frequence_usage": 12,
+   "representable_scene": 12,
+   "iconograph*": 13,
+   "figure_abstrait": 2
+  },
+  41
+ ]
+}

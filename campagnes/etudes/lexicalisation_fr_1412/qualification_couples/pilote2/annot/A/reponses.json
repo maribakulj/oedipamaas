@@ -1,0 +1,84 @@
+[
+ {
+  "id": "47ad9b51",
+  "reponse": "oui",
+  "justification": "Le tirage d'un journal est le nombre d'exemplaires diffusés ; nuance imprimés/vendus sans conséquence. Doute léger."
+ },
+ {
+  "id": "5cf06489",
+  "reponse": "oui",
+  "justification": "« pic-vert » (pivert) désigne couramment le pic, oiseau grimpeur qui perce le bois ; doute : strictement, le pic vert est une espèce."
+ },
+ {
+  "id": "954ca221",
+  "reponse": "oui",
+  "justification": "« agence » s'emploie pour un organisme administratif public : agence spatiale, agences fédérales, Agence nationale de..."
+ },
+ {
+  "id": "e4986f3f",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« bascule » est un balancier, une planche ou une balance ; l'agrès féminin se dit « poutre » en français."
+ },
+ {
+  "id": "e546c2b0",
+  "reponse": "oui",
+  "justification": "« suspicion » = défiance, état de celui qui soupçonne (« regarder avec suspicion »). Doute : le sens est plutôt l'état que le trait de caractère."
+ },
+ {
+  "id": "5632ea03",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« pioche » est l'outil, ou la pile de cartes à piocher ; la souche vivace épaissie se dit « souche » ou « rhizome »."
+ },
+ {
+  "id": "31e79d27",
+  "reponse": "oui",
+  "justification": "« société secrète » est une locution nominale courante : association dont les activités sont cachées (franc-maçonnerie, carbonari)."
+ },
+ {
+  "id": "776e8529",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« lacet » est le cordon de chaussure ou un virage serré ; le tissu ajouré se dit « dentelle »."
+ },
+ {
+  "id": "569b9a39",
+  "reponse": "oui",
+  "justification": "« régicide » désigne aussi bien le crime que l'assassin d'un roi (« les régicides de 1793 »)."
+ },
+ {
+  "id": "111baab0",
+  "reponse": "non",
+  "motif": "autre_casse",
+  "justification": "« XI » (chiffre romain) vaut onze ; « xi » minuscule est la lettre grecque. Doute : « xi » romain minuscule existe en pagination."
+ },
+ {
+  "id": "e28608b7",
+  "reponse": "non",
+  "motif": "autre_categorie",
+  "justification": "« sable » est un nom (ou forme conjuguée de sabler) ; poncer avec du papier de verre se dit « poncer », pas « sabler »."
+ },
+ {
+  "id": "685b80e4",
+  "reponse": "oui",
+  "justification": "« Lancelot » est le chevalier de la Table ronde, ami d'Arthur et amant de Guenièvre."
+ },
+ {
+  "id": "ee75354e",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« allier » signifie unir, associer, combiner ; interposer ses bons offices se dit « s'interposer » ou « arbitrer »."
+ },
+ {
+  "id": "b9974fca",
+  "reponse": "oui",
+  "justification": "« sous-entendu » est adjectif : « une condition sous-entendue », « un accord sous-entendu » (non dit mais admis)."
+ },
+ {
+  "id": "1d834b01",
+  "reponse": "non",
+  "motif": "autre_sens",
+  "justification": "« RAM » est le sigle de la mémoire informatique ; la personne née sous le Bélier se dit « bélier » (sens anglais)."
+ }
+]

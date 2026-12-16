@@ -1,0 +1,70 @@
+{
+  "version_schema": "fiche-banc-definitions/1",
+  "version_guide": "1",
+  "unite": {"notation": "73C9", "langue": "en"},
+  "annotateur": "exemple",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["rubrique_thematique"],
+      "etendue": "Christ and prayer",
+      "indices": [
+        {"source": "libelle", "citation": "« prayer » : un nom d'action sans déterminant, coordonné à un nom propre"},
+        {"source": "enfants", "notation": "73C91", "citation": "« Christ praying (in general) »"},
+        {"source": "enfants", "notation": "73C92", "citation": "« Christ's conditions for prayer » : un enseignement sur la prière, non une prière"},
+        {"source": "enfants", "notation": "73C93", "citation": "« the Lord's prayer »"},
+        {"source": "mots_cles", "citation": "« praying »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "73C", "mots": "public life of Christ: from his baptism until the Passion", "description": "la période de la vie publique du Christ"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite du Christ sous l'aspect de la prière (qu'il prie, qu'il enseigne la prière, ou ce qui s'y rattache)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "CHRIST", "marque": "non_distinctif", "mots": "Christ"},
+          {"id": "e2", "nature": "referent", "sorte": "concept", "type": "lex:prayer", "marque": "difference", "mots": "prayer"},
+          {"id": "e3", "nature": "theme", "sujets": ["e1"], "aspect": ["e2"], "marque": "difference", "mots": "and"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e3"], "limite": "L1", "description": "« au sujet de » : un lien entre l'image et ce dont elle traite, que le langage des requêtes n'a pas"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "le Christ, ou bien une prière (chaque terme suffit seul)",
+      "point_structurel": "fonction",
+      "choix": {"c1": "enumeration"},
+      "sources": [
+        {"source": "libelle", "citation": "un nom propre d'individu et un nom d'action : pas deux espèces d'un même genre"},
+        {"source": "enfants", "notation": "73C91", "citation": "les enfants portent tous sur le Christ et la prière ensemble, aucun sur l'un des deux seul"}
+      ]
+    },
+    {
+      "id": "x2",
+      "paraphrase": "le Christ priant (un événement de prière dont il est l'agent)",
+      "point_structurel": "fonction",
+      "choix": {"c1": "relation_personnages"},
+      "sources": [
+        {"source": "enfants", "notation": "73C92", "citation": "« Christ's conditions for prayer » relève de la notation sans être le Christ priant : cette lecture serait plus étroite que la notation"},
+        {"source": "enfants", "notation": "73C93", "citation": "« the Lord's prayer » : de même"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le français « Jésus-Christ et la prière » ne tranche pas. La lecture thématique vient des enfants : leur ensemble est plus large qu'une scène de prière."
+}

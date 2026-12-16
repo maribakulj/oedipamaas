@@ -1,0 +1,48 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11P372",
+  "langue": "en"
+ },
+ "arbitre": "A10",
+ "premiere": {
+  "chemin": "premiere/69b175c8.json",
+  "empreinte": "6f2a1bd99f724fcd133b76795109348960901c3b0813edf6a8a18d95ab7807d6"
+ },
+ "fiches": {
+  "X": "paquets/lot_10/phase2/69b175c8/fiche_X.json",
+  "Y": "paquets/lot_10/phase2/69b175c8/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« religious instruction » : événement lex:instruction et propriété lex:religious",
+   "valeur_Y": "un seul événement lex:religious_instruction",
+   "valeur_premiere": "un seul événement lex:religious_instruction",
+   "decision": "un seul événement lex:religious_instruction, non distinctif",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« religious instruction » entier"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« religious instruction of clergy »"
+    }
+   ],
+   "motif": "Hors d'une union, un groupe de mots est un seul type composé quand les mots-clés le donnent entier (5.2) : c'est le cas. Le groupe est dans la sœur unique (« … of clergy ») : non distinctif (§ 6) ; les laïcs distinguent.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/69b175c8.json",
+ "regles_creees": []
+}

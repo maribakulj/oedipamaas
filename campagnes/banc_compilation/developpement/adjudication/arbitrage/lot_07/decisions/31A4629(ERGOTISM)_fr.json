@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A4629(ERGOTISM)",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/5baa8222.json",
+    "empreinte": "a17b9ff1d9d77cf222dcdc0ecf122d5748187bc0e1d731e44498bb643500a1c0"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/5baa8222/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/5baa8222/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 « empoisonnement » sorte etat",
+      "valeur_Y": "e1 sorte processus",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte)",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« empoisonnement : ergotisme » : un nom au singulier, sans « ~ », ni parole, ni « pour »"
+        }
+      ],
+      "motif": "Point de sorte (O-8). X, Y et ma lecture première s'accordent à écrire « empoisonnement » comme le type d'un référent (la catégorie du 4.3 ; aucun événement). La sorte d'un référent suit le 5.13 et R-25, telle qu'écrite (O-17) : sans marque de non figuré, un référent nommé au singulier est individu. Les sortes etat et processus sont celles d'un événement (5.6), que Φ n'a pas ici. Doute signalé au bilan (sorte d'un nom d'action écrit comme référent ; voisin de O-7, point v2.2).",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/5baa8222.json",
+  "regles_creees": []
+}

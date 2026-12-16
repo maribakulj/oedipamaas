@@ -1,0 +1,71 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8633f989",
+  "notation": "26F22",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "'Pruina', winter weather",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Pruina » est mot-clé, et seul des deux termes (« winter » n'est qu'un mot de « winter weather »)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "26F2",
+   "mots": "bad weather",
+   "description": "le mauvais temps, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Pruina, ou le temps d'hiver (un seul référent)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:pruina",
+        "lex:winter_weather"
+       ]
+      },
+      "mots": "'Pruina', winter weather"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(x), pruina), type(v(x), winter_weather)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Départage 3.2, source 2 : un seul terme est mot-clé, donc synonymes. 'Pruina' entre guillemets est peut-être un nom de personnification (5.3), mais rien dans la feuille ne le dit : type lex:pruina dans l'union."
+}

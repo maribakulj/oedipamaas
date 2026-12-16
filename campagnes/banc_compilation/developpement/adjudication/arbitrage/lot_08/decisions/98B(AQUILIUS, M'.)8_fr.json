@@ -1,0 +1,95 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "98B(AQUILIUS, M'.)8",
+    "langue": "fr"
+  },
+  "arbitre": "A8",
+  "premiere": {
+    "chemin": "premiere/8d339fd6.json",
+    "empreinte": "b2f94d47bf480e4f4171f44a9b8334ad3bc88bd86f318a4ada7d9087320281e2"
+  },
+  "fiches": {
+    "X": "paquets/lot_08/phase2/8d339fd6/fiche_X.json",
+    "Y": "paquets/lot_08/phase2/8d339fd6/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "deux themes : « adjonctions » (mot de rubrique) de sujet Aquilius, puis « ~ » de sujet les adjonctions et d'aspect le générique",
+      "valeur_Y": "un seul theme : sujet Aquilius (générique en type), aspect la rubrique",
+      "valeur_premiere": "un seul theme : sujet Aquilius, aspect la rubrique",
+      "decision": "un seul theme, de sujet Aquilius, le générique en type sur lui",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (histoire de) Moenius Aquilius - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique »"
+        }
+      ],
+      "motif": "R-28 : « R ~ G » d'une notation à nom fait un seul theme, de sujets X, le générique en type ; ni second theme, ni générique dans l'aspect.",
+      "regles": [
+        "R-28"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : « adjonctions » de sorte entite",
+      "valeur_Y": "point de sorte : « adjonctions » de sorte concept",
+      "valeur_premiere": "« adjonctions » de sorte concept",
+      "decision": "point de sorte : l'aspect, de sorte concept",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« adjonctions fabuleuses … ~ » : la rubrique est l'aspect"
+        }
+      ],
+      "motif": "Point de sorte (O-8). R-25 : l'aspect d'un theme est marqué non figuré, sorte concept.",
+      "regles": [
+        "R-25"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés AQUILIUS, MOENIUS AQUILIUS",
+      "valeur_Y": "clés AQUILIUS M'., MOENIUS AQUILIUS",
+      "valeur_premiere": "clés AQUILIUS M'., MOENIUS AQUILIUS",
+      "decision": "clé de notation sans sa virgule, AQUILIUS M'., puis MOENIUS AQUILIUS",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "E-3 : le motif refuse la virgule ; la comparaison se fait modulo la clé, sans erreur. Pour la fiche adjugée, règle A8-4 : la clé de notation sans sa virgule, le reste gardé, en tête.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "une propriété en conjonction lex:fabuleux & lex:légendaire",
+      "valeur_Y": "deux propriétés lex:fabuleux et lex:légendaire",
+      "valeur_premiere": "une union de propriétés (énumération)",
+      "decision": "épithètes coordonnées : une propriété en conjonction",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [],
+      "motif": "Même lecture (les deux épithètes exigées). 5.2 : la conjonction s'écrit pour des épithètes coordonnées (3.12).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première lisait les adjectifs en énumération (union) ; X et Y s'accordent sur des épithètes coordonnées : accord non rouvert (O-9)."
+  },
+  "fiche_adjugee": "adjugees/8d339fd6.json",
+  "regles_creees": []
+}

@@ -1,0 +1,85 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d93fef28",
+  "notation": "11Q21",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "en prière",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« en » suivi d'un nom (« prière ») : déclencheur D5, même figure (une seule personne)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« one person praying » : un état/une action de la figure"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« praying » : participe, non un rôle ou une apparence au sens de 3.9"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une personne qui prie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:personne",
+      "marque": "difference",
+      "mots": "une personne"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:prière",
+      "marque": "non_distinctif",
+      "mots": "prière"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "en prière"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(e1), personne), evenement(v(e2), 'prière'), role(v(e2), agent, v(e1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "« en prière » relevé en D5 (liste fermée), meme_figure ; mais Φ écrit un événement « prière » dont la personne est agent (comme « praying » en anglais), non un type « prière » sur la personne (3.9) : le guide ne règle pas ce cas. « une » n'est pas relevé comme numéral (4.6 : deux…douze) ; pas de quantification « seule »."
+}

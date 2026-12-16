@@ -1,0 +1,423 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "95978174",
+  "notation": "98B(JUBELLIUS TAUREA, T.)68",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98B(JUBELLIUS TAUREA, T.)68 : nom entre parenthèses puis suffixe 68"
+    },
+    {
+     "source": "parent",
+     "citation": "« suffering, misfortune of T. Jubellius Taurea » : le nom est répété",
+     "notation": "98B(JUBELLIUS TAUREA, T.)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mort de T. Jubellius Taurea : porté devant le tribunal de Fulvius Flaccus, il tue sa femme, ses enfants et puis se tue lui-même pour montrer qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un nom de scène (« mort de … ») suivi de « : » et d'une description (4.3)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "il tue sa femme, ses enfants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un verbe (tue) dont les participants sont plusieurs figures : il, sa femme, ses enfants"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "sa femme, ses enfants",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux groupes nominaux de figures, coordonnés par la virgule"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c5",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "sa femme",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« sa » a pour antécédent « il » (Taurea)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c6",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "ses enfants",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ses » a pour antécédent « il » (Taurea)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c7",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "tue sa femme, ses enfants et puis se tue lui-même",
+   "description": "succession de deux actions du même agent (tuer les siens, puis se tuer), les deux exigées",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« et puis » entre deux verbes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c8",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "le tribunal de Fulvius Flaccus",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure après un nom qui n'est pas un nom d'action"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c9",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "la clémence du Sénat",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« de » suivi d'une figure collective (le Sénat) ; dans le contenu d'un « montrer » : voir le commentaire"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la mort de T. Jubellius Taurea : amené devant le tribunal de Fulvius Flaccus, il tue sa femme et ses enfants, puis se tue, pour montrer qu'il préfère mourir à la clémence du Sénat",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "JUBELLIUS TAUREA T.",
+       "T. JUBELLIUS TAUREA"
+      ],
+      "mots": "T. Jubellius Taurea"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:mort",
+      "mots": "mort"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "mort de T. Jubellius Taurea"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:porter",
+      "mots": "porté"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "porté"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:tribunal",
+      "mots": "tribunal"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e4",
+      "relation": "lex:devant",
+      "vers": "e6",
+      "mots": "devant"
+     },
+     {
+      "id": "e8",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": "FULVIUS FLACCUS",
+      "mots": "Fulvius Flaccus"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e6",
+      "relation": "lex:de",
+      "vers": "e8",
+      "mots": "de"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e6",
+       "e8"
+      ],
+      "mots": "de"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:tuer",
+      "mots": "tue"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e11",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "il tue"
+     },
+     {
+      "id": "e13",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "mots": "femme"
+     },
+     {
+      "id": "e14",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "type": "lex:enfant",
+      "mots": "enfants"
+     },
+     {
+      "id": "e15",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e13",
+      "mots": "sa femme"
+     },
+     {
+      "id": "e16",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e14",
+      "mots": "ses enfants"
+     },
+     {
+      "id": "e17",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e13",
+      "relation": "lex:de",
+      "vers": "e1",
+      "mots": "sa"
+     },
+     {
+      "id": "e18",
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e14",
+      "relation": "lex:de",
+      "vers": "e1",
+      "mots": "ses"
+     },
+     {
+      "id": "e19",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e13"
+      ],
+      "mots": "sa"
+     },
+     {
+      "id": "e20",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e14"
+      ],
+      "mots": "ses"
+     },
+     {
+      "id": "e21",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e13",
+       "e14"
+      ],
+      "mots": "sa femme, ses enfants"
+     },
+     {
+      "id": "e22",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:tuer",
+      "mots": "se tue"
+     },
+     {
+      "id": "e23",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e22",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "se tue lui-même"
+     },
+     {
+      "id": "e24",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e22",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "se tue lui-même"
+     },
+     {
+      "id": "e25",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:montrer",
+      "mots": "montrer"
+     },
+     {
+      "id": "e26",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e25",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "il préfère"
+     },
+     {
+      "id": "e27",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:préférer_mourir_plutôt_que_bénéficier_de_la_clémence_du_sénat",
+      "mots": "qu'il préfère mourir plutôt que de bénéficier de la clémence du Sénat"
+     },
+     {
+      "id": "e28",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e25",
+      "role": "theme",
+      "participant": "e27",
+      "mots": "montrer"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x), ['JUBELLIUS TAUREA T.', 'T. JUBELLIUS TAUREA']), evenement(v(e1), mort), role(v(e1), patient, v(x)), evenement(v(e2), porter), role(v(e2), patient, v(x)), type(v(x2), tribunal), relation(v(e2), devant, v(x2)), nom(v(x3), ['FULVIUS FLACCUS']), relation(v(x2), de, v(x3)), distincts(v(x2), v(x3)), evenement(v(e3), tuer), role(v(e3), agent, v(x)), type(v(x4), femme), type(v(x5), enfant), role(v(e3), patient, v(x4)), role(v(e3), patient, v(x5)), relation(v(x4), de, v(x)), relation(v(x5), de, v(x)), distincts(v(x), v(x4)), distincts(v(x), v(x5)), distincts(v(x4), v(x5)), evenement(v(e4), tuer), role(v(e4), agent, v(x)), role(v(e4), patient, v(x)), evenement(v(e5), montrer), role(v(e5), agent, v(x)), type(v(x6), 'préférer_mourir_plutôt_que_bénéficier_de_la_clémence_du_sénat'), role(v(e5), theme, v(x6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Clé de la notation écrite « JUBELLIUS TAUREA T. » (virgule refusée par cle_nom). Unité très chargée : « pour montrer qu'il préfère… » est écrit comme un contenu non figuré (5.6), en un seul type : le D4 du Sénat y reste sans élément propre. L'antériorité (« et puis ») n'a pas d'élément. « se tue lui-même » : même référent agent et patient. « mort … : description » : le nom de scène est l'événement mort."
+}

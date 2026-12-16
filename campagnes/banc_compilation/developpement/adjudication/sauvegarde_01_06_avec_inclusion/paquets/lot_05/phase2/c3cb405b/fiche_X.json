@@ -1,0 +1,186 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "c3cb405b",
+  "notation": "48A9823",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "hybrid beings; human and animal forms mixed",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« êtres hybrides; formes composées d'éléments humains et d'animaux réunis » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« monster » : aucun des deux termes (3.2 : pas de source pour « synonymes »)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "human and animal",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« mixed » : les deux qualités sont réunies sur les mêmes formes"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« éléments humains et d'animaux réunis »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "les termes sont des adjectifs, non des noms de qualité d'une figure : fonction la plus proche faute d'une autre"
+    }
+   ]
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "ornament ~ hybrid beings; human and animal forms mixed",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » : « X ~ Y »"
+    },
+    {
+     "source": "soeurs",
+     "citation": "ornament ~ human parts : le même « ~ »",
+     "notation": "48A9821"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "48A982",
+   "mots": "anthropomorphic ornament",
+   "description": "l'ornement anthropomorphe ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'ornement, sous l'aspect des êtres hybrides, ou des formes mêlant l'humain et l'animal",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "ornament",
+      "sorte": "concept",
+      "type": "lex:ornament"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "hybrid beings",
+      "sorte": "concept",
+      "type": "lex:hybrid_being"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "forms",
+      "sorte": "concept",
+      "type": "lex:form"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "human and animal",
+      "porte_sur": "e3",
+      "propriete": {
+       "conjonction": [
+        "lex:human",
+        "lex:animal"
+       ]
+      }
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "mixed",
+      "porte_sur": "e3",
+      "propriete": "lex:mixed"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "mots": "~",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2",
+       "e3",
+       "e4",
+       "e5"
+      ]
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e2"
+       ],
+       [
+        "e3",
+        "e4",
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le « ~ » : un lien « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : le « ; » est un D1 d'énumération (deux termes), mais le second terme est une glose du premier (D1 interne « human and animal ») ; écrit comme une disjonction dans l'aspect du theme, la conjonction d'adjectifs comme épithètes coordonnées par défaut (aucune fonction ne convient exactement)."
+}

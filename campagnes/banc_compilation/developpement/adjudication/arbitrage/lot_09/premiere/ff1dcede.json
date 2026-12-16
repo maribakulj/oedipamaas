@@ -1,0 +1,166 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ff1dcede",
+  "notation": "11H(JOHN)1",
+  "langue": "en"
+ },
+ "annotateur": "A9-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(JOHN)1 : un nom entre parenthèses suivi du suffixe 1"
+    },
+    {
+     "source": "parent",
+     "citation": "« the apostle John the Evangelist; possible attributes: … »",
+     "notation": "11H(JOHN)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "specific aspects ~ St. John the Evangelist",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » après le mot de rubrique « specific aspects » (R-33)"
+    },
+    {
+     "source": "enfants",
+     "citation": "« specific aspects ~ St. John the Evangelist - male saint as patron, protector, intercessor » : les enfants sont des images du saint lui-même",
+     "notation": "11H(JOHN)11"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "11H(JOHN)",
+   "mots": "the apostle",
+   "description": "Jean comme apôtre, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une image qui traite de St Jean l'Évangéliste sous ses aspects spécifiques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOHN",
+      "marque": "non_distinctif",
+      "mots": "John"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:saint",
+      "marque": "non_distinctif",
+      "mots": "St."
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:evangelist",
+      "marque": "non_distinctif",
+      "mots": "Evangelist"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:aspect",
+      "marque": "difference",
+      "mots": "aspects"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:specific",
+      "marque": "difference",
+      "mots": "specific"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e4",
+       "e5"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "le saint traité sous l'aspect de la rubrique « specific aspects »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "le « ~ » lu à la lettre (4.3) : les aspects spécifiques pour sujet, le saint seulement dans l'aspect, non figuré",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« St. John the Evangelist writing the Gospel » : une image du saint lui-même relève de la notation (R-33)",
+     "notation": "11H(JOHN)12"
+    },
+    {
+     "source": "enfants",
+     "citation": "« specific aspects ~ St. John the Evangelist - male saint as founder of Order »",
+     "notation": "11H(JOHN)13"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "R-33 : mot de rubrique avant le « ~ », puis la figure : un seul theme, de sujet le saint (conjoint) et d'aspect la rubrique (concept). « the Evangelist » a pour tête un nom commun : un type (R-15), non une clé. « St. » est dans toutes les sœurs (St. ou male saint) : non distinctif. « aspects spécifiques » : deux mots en français, aucun mot-clé, donc décomposé (5.2). Seule la rubrique distingue."
+}

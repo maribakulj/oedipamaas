@@ -1,0 +1,110 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "bd13671c",
+  "notation": "12F92(SAECULARES LUDI)",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Pluto and Proserpina",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres de figures divines, aucun prédicat"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "12F92(...)",
+   "mots": "plays and games in honour of the Roman gods (with NAME)",
+   "description": "le parent : des jeux en l'honneur de dieux romains ; le libellé nomme les dieux"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Saeculares Ludi, en l'honneur de Pluton et de Proserpine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "'Saeculares Ludi'",
+      "sorte": "processus",
+      "nom": "SAECULARES LUDI"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Pluto",
+      "sorte": "individu",
+      "nom": "PLUTO"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Proserpina",
+      "sorte": "individu",
+      "nom": "PROSERPINA"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in honour of",
+      "de": "e1",
+      "relation": "lex:in_honour_of",
+      "vers": "e2"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "in honour of",
+      "de": "e1",
+      "relation": "lex:in_honour_of",
+      "vers": "e3"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "Pluto and Proserpina",
+      "entre": [
+       "e2",
+       "e3"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['SAECULARES LUDI']), nom(v(x2), ['PLUTO']), nom(v(x3), ['PROSERPINA']), relation(v(x1), in_honour_of, v(x2)), relation(v(x1), in_honour_of, v(x3)), distincts(v(x2), v(x3))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X. Le nom des jeux entre guillemets est un nom (5.3), porté par un référent de sorte processus (règle A9-1, extension de R-10 : un événement nommé). D1 coprésence des deux dieux ; « in honour of » : une relation des jeux vers chaque dieu (R-35). Pas de D8, pas de D2."
+}

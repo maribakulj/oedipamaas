@@ -1,0 +1,178 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0c4e699b",
+  "notation": "71E133",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "alliance de Dieu avec Moïse",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« alliance avec » : un nom d'action et deux figures, Dieu et Moïse"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« God's covenant with Moses »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« de Dieu » pourrait être un D4 si « alliance » n'était pas un nom d'action ; l'« avec » régi fait de Moïse un participant"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exode 24:1-8)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Exode 24 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E13",
+   "mots": "Exode (3ième part.) : conclusion de la loi et son renouvellement",
+   "description": "le cadre de la conclusion et du renouvellement de la loi"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'alliance de Dieu avec Moïse, confirmée par un sacrifice",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "DIEU",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "Dieu"
+     },
+     {
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOISE",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "Moïse"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:alliance",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "alliance"
+     },
+     {
+      "nature": "role",
+      "evenement": "e3",
+      "role": "agent",
+      "participant": "e1",
+      "id": "e4",
+      "marque": "difference",
+      "mots": "alliance de Dieu"
+     },
+     {
+      "nature": "role",
+      "evenement": "e3",
+      "role": "co_agent",
+      "participant": "e2",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "avec Moïse"
+     },
+     {
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "id": "e6",
+      "marque": "difference",
+      "mots": "avec"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:confirmer",
+      "id": "e7",
+      "marque": "difference",
+      "mots": "confirmé"
+     },
+     {
+      "nature": "role",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e3",
+      "id": "e8",
+      "marque": "difference",
+      "mots": "est confirmé"
+     },
+     {
+      "nature": "evenement",
+      "predicat": "lex:sacrifice",
+      "id": "e9",
+      "marque": "difference",
+      "mots": "sacrifice"
+     },
+     {
+      "nature": "role",
+      "evenement": "e7",
+      "role": "instrument",
+      "participant": "e9",
+      "id": "e10",
+      "marque": "difference",
+      "mots": "par un sacrifice"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(d),['DIEU']), nom(v(m),['MOISE']), evenement(v(a),alliance), role(v(a),agent,v(d)), role(v(a),agent,v(m)), distincts(v(d),v(m)), evenement(v(c),confirmer), role(v(c),patient,v(a)), evenement(v(s),sacrifice), role(v(c),instrument,v(s))])",
+    "ajout": "Moïse est agent de l'alliance, et non seulement co-agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L5",
+      "description": "co_agent : « avec » régi par le nom d'action"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 sur « alliance de Dieu avec Moïse » (nom d'action : pas de D4, 3.7) ; Moïse est co-agent (3.5), d'où plus forte. « confirmé par un sacrifice » : passif, le sacrifice est instrument (événement). L'accord « est confirmé » (singulier) est une faute du libellé, sans effet. Le renvoi est hors Φ."
+}

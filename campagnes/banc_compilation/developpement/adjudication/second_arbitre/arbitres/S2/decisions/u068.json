@@ -1,0 +1,64 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "94B155",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u068.json",
+  "empreinte": "fd7706b2d9a4ae784a76b422a4bc92fe59329498f9db8c1f809dc50fe26df8ae"
+ },
+ "fiches": {
+  "X": "paquets/u068/fiche_X.json",
+  "Y": "paquets/u068/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« on Arion » : relation lex:on d'Adraste vers Arion",
+   "valeur_Y": "« on Arion » : rôle instrument",
+   "valeur_premiere": "relation lex:on d'Adraste vers Arion (R-3)",
+   "decision": "« on Arion » : relation lex:on d'Adraste vers Arion",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Adrastus escapes on Arion » : la position d'Adraste sur le cheval"
+    }
+   ],
+   "motif": "R-3 : un complément de lieu ou de position introduit par une préposition (« on one leg ») s'écrit par une relation lex:<préposition> de la figure vers le lieu. Le libellé ne fait pas de la monture l'instrument de la fuite.",
+   "regles": [
+    "R-3"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "« the winged horse » : type lex:horse et propriété lex:winged",
+   "valeur_Y": "type lex:horse et propriété lex:winged",
+   "valeur_premiere": "type lex:horse et propriété lex:winged sur Arion",
+   "decision": "accord maintenu : type lex:horse et propriété lex:winged sur Arion",
+   "retenue": "X",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "mots_cles",
+     "citation": "« Arion (winged horse) » : une glose du nom, qui répète l'apposition du libellé"
+    }
+   ],
+   "motif": "Accord de X et Y, conforme à la lecture première. Le 5.2 décompose un groupe sauf si une source le montre entier ; le mot-clé donne le nom d'Arion avec une glose, non un mot composé. Aucun texte explicite n'est contredit : accord maintenu (O-9) ; classé desaccord_de_forme faute d'une valeur pour un accord maintenu, sans erreur.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u068.json",
+ "regles_creees": []
+}

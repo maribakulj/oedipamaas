@@ -1,0 +1,162 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "fd3cc35a",
+    "notation": "71W64(Job 41)",
+    "langue": "en"
+  },
+  "annotateur": "A4-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "'Can you draw out Leviathan' ~ God speaks to Job",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "soeurs",
+          "citation": "« 'Behold Behemoth' ~ God speaks to Job » : le même gabarit",
+          "notation": "71W64(Job 40:15-24)"
+        },
+        {
+          "source": "parent",
+          "citation": "« God speaks to Job from out of the whirlwind (with BOOK CHAPTER:VERSE) »",
+          "notation": "71W64(...)"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "God speaks to Job",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« speaks to » : un verbe dont Dieu et Job sont les participants"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "71W64(...)",
+      "mots": "from out of the whirlwind",
+      "description": "Dieu parle du milieu de la tornade, ce que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "les paroles « Peux-tu tirer Léviathan », traitées sous l'aspect de Dieu qui parle à Job",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:can_you_draw_out_leviathan",
+            "marque": "difference",
+            "mots": "Can you draw out Leviathan"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "GOD",
+            "marque": "non_distinctif",
+            "mots": "God"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": "lex:speak",
+            "marque": "non_distinctif",
+            "mots": "speaks"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e2",
+            "marque": "non_distinctif",
+            "mots": "God speaks"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "JOB",
+            "marque": "non_distinctif",
+            "mots": "Job"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "destinataire",
+            "participant": "e5",
+            "marque": "non_distinctif",
+            "mots": "to Job"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e2",
+              "e5"
+            ],
+            "marque": "non_distinctif",
+            "mots": "speaks to"
+          },
+          {
+            "id": "e8",
+            "nature": "theme",
+            "sujets": [
+              "e1"
+            ],
+            "aspect": [
+              "e2",
+              "e3",
+              "e4",
+              "e5",
+              "e6",
+              "e7"
+            ],
+            "marque": "non_distinctif",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e8"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : la parole citée au sujet de la scène où Dieu parle à Job"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Pas de D8 (aucun suffixe). D9 aspect et D2 « God speaks to Job ». La citation entre guillemets est une parole rapportée : un contenu non figuré, de sorte concept, de type le contenu (5.6) ; ses participants (Léviathan) ne font pas de D2 (R-13). Les guillemets citent, ils ne marquent pas un sens : pas de concept oc:. L'aspect et le « ~ » sont dans toutes les sœurs : non distinctifs ; la citation distingue."
+}

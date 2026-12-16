@@ -1,0 +1,193 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3ca8da33",
+  "notation": "71W64(Job 38:7)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "when the morning stars sang together ~ God speaks to Job",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "soeurs",
+     "citation": "« 'Behold Behemoth' ~ God speaks to Job » : toutes les sœurs ont « ~ God speaks to Job »",
+     "notation": "71W64(Job 40:15-24)"
+    },
+    {
+     "source": "parent",
+     "citation": "« God speaks to Job from out of the whirlwind »",
+     "notation": "71W64(...)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "God speaks to Job",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « speaks » : God (agent) et Job (destinataire), deux figures"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« singing », « morning star » pour la partie citée"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71W64(...)",
+   "mots": "from out of the whirlwind",
+   "description": "Dieu parle depuis la tempête ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'image traite du chant des étoiles du matin (Job 38:7) sous l'aspect de Dieu qui parle à Job",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:morning_star",
+      "marque": "difference",
+      "mots": "the morning stars"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:sing",
+      "marque": "difference",
+      "mots": "sang"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "the morning stars sang"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": "lex:together",
+      "marque": "difference",
+      "mots": "together"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "GOD",
+      "marque": "non_distinctif",
+      "mots": "God"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "JOB",
+      "marque": "non_distinctif",
+      "mots": "Job"
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "predicat": "lex:speak",
+      "marque": "non_distinctif",
+      "mots": "speaks"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "agent",
+      "participant": "e5",
+      "marque": "non_distinctif",
+      "mots": "God speaks"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e7",
+      "role": "destinataire",
+      "participant": "e6",
+      "marque": "non_distinctif",
+      "mots": "to Job"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e5",
+       "e6"
+      ],
+      "marque": "non_distinctif",
+      "mots": "God speaks to Job"
+     },
+     {
+      "id": "e11",
+      "nature": "theme",
+      "sujets": [
+       "e1",
+       "e2",
+       "e3",
+       "e4"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8",
+       "e9",
+       "e10"
+      ],
+      "marque": "non_distinctif",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e11"
+      ],
+      "limite": "L1",
+      "description": "« ~ » : lien « au sujet de » entre le verset cité et la scène où Dieu parle à Job"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« when the morning stars sang together » : une proposition citée du verset, sans verbe de parole ; un seul participant (les étoiles) : pas de D2 ; « when » n'est écrit nulle part (pas de relation entre événements). La référence Job 38:7 est dans la notation, non dans le libellé. « together » en propriété de l'événement : choix non réglé."
+}

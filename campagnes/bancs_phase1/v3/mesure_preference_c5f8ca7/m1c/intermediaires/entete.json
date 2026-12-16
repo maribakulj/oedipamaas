@@ -1,0 +1,28 @@
+{
+ "questions": {
+  "E1": "« Le sens proposé est-il un sens du mot dans la langue du texte ? » (oui / non / incertain). Un nom propre ou une entité sans rapport (une chute d'eau pour « ange ») vaut non.",
+  "E2": "« Est-ce le sens dans lequel le mot est employé dans ce texte ? » (oui / non / incertain). La question ne se pose que si E1 vaut oui ou incertain."
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, e1, e2 (absent si e1=non), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "e1": "oui | non | incertain",
+   "e2": "oui | non | incertain ; absent si e1 vaut non",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "e1": "oui",
+    "e2": "oui",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "e1": "non",
+    "justification": "..."
+   }
+  ]
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "20045593",
+  "notation": "33C3211",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« andouille » : un seul des trois termes, tel quel (3.2, source 2) ; « pantalon » n'est pas un terme du libellé"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« rivalry of women…; fight for the hose; 'andouille' » : les trois termes sont gardés (ne contredit pas)"
+    }
+   ]
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "rivalité entre femmes pour l'amour d'un homme",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom d'action « rivalité » avec deux figures : les femmes et l'homme (D2, limite)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "concepts": [
+  {
+   "id": "oc:andouille",
+   "glose": "sens figuré, non littéral, de « andouille » (terme familier), marqué par les guillemets",
+   "mots": "'andouille'",
+   "appuis": [
+    {
+     "source": "libelle",
+     "citation": "« 'andouille' » entre guillemets"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« andouille »"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« 'andouille' » entre guillemets aussi"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "33C321",
+   "mots": "'Rivalità' (Ripa)",
+   "description": "la rubrique parente (rivalité entre hommes) ; le libellé en est la version féminine"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une rivalité de femmes pour un homme, ou une lutte pour la culotte, ou 'andouille' (trois désignations d'un même sujet)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "rivalité entre femmes pour l'amour d'un homme; lutte pour la culotte; 'andouille'",
+      "predicat": {
+       "union": [
+        "lex:rivalité_entre_femmes_pour_l_amour_d_un_homme",
+        "lex:lutte_pour_la_culotte",
+        "oc:andouille"
+       ]
+      }
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([evenement(v(e1), 'rivalité_entre_femmes_pour_l_amour_d_un_homme'), evenement(v(e1), lutte_pour_la_culotte), evenement(v(e1), 'oc:andouille')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "les trois termes seraient trois scènes distinctes à la fois présentes dans l'image (coprésence)",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "des termes juxtaposés par « ; » qui sont des noms de situation, non des figures distinctes"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) synonymes par le mot-clé « andouille » seul ; « pantalon » (qui n'est pas un terme) fait hésiter sur « aucun autre ». (2) D2 douteux : l'homme n'est qu'objet de l'amour. (3) Chaque terme est un seul type d'une union (5.2), donc la structure interne du premier terme n'est pas décomposée. Marque : toute la rubrique diffère du parent (hommes/femmes)."
+}

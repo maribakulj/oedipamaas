@@ -1,0 +1,227 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "05eb695f",
+  "notation": "98B(BRUTUS, L.J.)68",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "mort de Brutus : Brutus et Arruns se tuent mutuellement dans un combat singulier",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(BRUTUS, L.J.)68 : nom entre parenthèses puis suffixe 68"
+    },
+    {
+     "source": "parent",
+     "citation": "« souffrance, mésaventures de L. Junius Brutus » : la figure est nommée",
+     "notation": "98B(BRUTUS, L.J.)6"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "mort de Brutus : Brutus et Arruns se tuent mutuellement dans un combat singulier",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "nom de scène (« mort de Brutus ») suivi de « : » et d'une description"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "coordination_entites"
+   ],
+   "etendue": "Brutus et Arruns",
+   "precisions": {
+    "coordination_entites": [
+     "copresence"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms propres d'individus distincts"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Arruns (fils de Tarquin) »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c4",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Brutus et Arruns se tuent mutuellement",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« se tuent mutuellement » : deux figures, relation réciproque"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(BRUTUS, L.J.)6",
+   "mots": "souffrance, mésaventures",
+   "description": "la rubrique des souffrances et mésaventures de L. Junius Brutus"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la mort de Brutus : Brutus et Arruns se tuent l'un l'autre dans un combat singulier",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Brutus",
+      "sorte": "individu",
+      "nom": [
+       "BRUTUS L.J.",
+       "BRUTUS"
+      ]
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "mort",
+      "predicat": "lex:mort"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "de Brutus",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Arruns",
+      "sorte": "individu",
+      "nom": "ARRUNS"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "tuent",
+      "predicat": "lex:tuer"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Brutus et Arruns",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Arruns",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "et",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e9",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "mutuellement",
+      "description": "réciprocité : Brutus et Arruns se tuent l'un l'autre",
+      "porte_sur": [
+       "e5",
+       "e1",
+       "e4"
+      ]
+     },
+     {
+      "id": "e10",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "combat singulier",
+      "predicat": "lex:combat_singulier"
+     },
+     {
+      "id": "e11",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "dans",
+      "de": "e5",
+      "relation": "lex:dans",
+      "vers": "e10"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x), ['BRUTUS L.J.', 'BRUTUS']), evenement(v(e1), mort), role(v(e1), patient, v(x)), nom(v(y), ['ARRUNS']), evenement(v(e2), tuer), role(v(e2), agent, v(x)), role(v(e2), agent, v(y)), role(v(e2), patient, v(x)), role(v(e2), patient, v(y)), distincts(v(x), v(y)), evenement(v(e3), combat_singulier), relation(v(e2), dans, v(e3))])",
+    "ajout": "chacun de Brutus et d'Arruns est aussi patient du meurtre (réciprocité exprimée par agent et patient pour chacun)",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L5",
+      "description": "la réciprocité du meurtre"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8, D9 (catégorie : nom de scène + description), D1 (coprésence), D2 réciproque (deux agents + élément autre L5, plus forte). Le motif cle_nom refuse « BRUTUS, L.J. » (virgule) : écrit « BRUTUS L.J. ». Un seul référent Brutus pour les deux mentions."
+}

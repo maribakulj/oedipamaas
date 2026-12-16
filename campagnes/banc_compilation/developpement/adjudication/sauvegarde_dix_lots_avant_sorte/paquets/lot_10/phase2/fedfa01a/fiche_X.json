@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "fedfa01a",
+  "notation": "43C715",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "doigts et de poings",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« finger and fist games » : deux termes comme en français"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« doigt » et « poing » : les deux termes séparés"
+    },
+    {
+     "source": "enfants",
+     "citation": "« jeux de doigts » : un enfant qui ne parle que des doigts relève de la notation",
+     "notation": "43C7154"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "43C71",
+   "mots": "jeux sans objets",
+   "description": "des jeux sans matériel"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des jeux de doigts ou des jeux de poings",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "sorte": "entite",
+      "type": {
+       "union": [
+        "lex:jeu_de_doigts",
+        "lex:jeu_de_poings"
+       ]
+      },
+      "id": "e1",
+      "marque": "difference",
+      "mots": "jeux de doigts et de poings"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "ou([type(v(j),jeu_de_doigts), type(v(j),jeu_de_poings)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "des jeux qui mettent en œuvre à la fois des doigts et des poings",
+   "point_structurel": "portee",
+   "choix": {
+    "c1": {
+     "fonction": "enumeration"
+    }
+   },
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« jeux de doigts » (43C7154) relève de la notation sans poings : la lecture conjonctive serait trop étroite",
+     "notation": "43C7154"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D1 énumération : « jeux de doigts » et « jeux de poings » ; « jeux » est commun : pas d'ellipse (D13) car aucune tête n'est élidée. L'enfant 43C7154 écarte la lecture « doigts et poings à la fois ». Étendue : « doigts et de poings » (le « de » du second terme)."
+}

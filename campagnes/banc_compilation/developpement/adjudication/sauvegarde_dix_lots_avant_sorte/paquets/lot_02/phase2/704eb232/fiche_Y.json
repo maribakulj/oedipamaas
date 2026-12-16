@@ -1,0 +1,155 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "704eb232",
+  "notation": "98B(TARQUIN THE ELDER)9",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) Tarquin l'Ancien (Tarquinius Priscus) - portrait d'un personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(TARQUIN THE ELDER)9 : un nom entre parenthèses suivi du suffixe 9"
+    },
+    {
+     "source": "parent",
+     "citation": "98B(TARQUIN THE ELDER)",
+     "notation": "« (histoire de) Tarquin l'Ancien (Tarquinius Priscus) » : le libellé nomme la personne"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "portrait d'un personnage de l'antiquité classique",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« portrait d'un personnage … » : mot de genre (4.1) avec son sujet, le générique qui reprend X"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« portrait »"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "soeurs",
+     "citation": "98B(TARQUIN THE ELDER)3",
+     "notation": "« représentations auxquelles on peut apposer le NOM … » : le gabarit des genres, sans source qui ferait de « portrait » autre chose qu'un genre"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un portrait de Tarquin l'Ancien, personnage de l'antiquité classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "TARQUIN THE ELDER",
+       "TARQUIN",
+       "TARQUINIUS PRISCUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Tarquin l'Ancien"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "non_distinctif",
+      "mots": "personnage"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "non_distinctif",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classique",
+      "marque": "non_distinctif",
+      "mots": "classique"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "non_distinctif",
+      "mots": "de"
+     },
+     {
+      "id": "e6",
+      "nature": "genre",
+      "genre": "lex:portrait",
+      "marque": "difference",
+      "mots": "portrait"
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "portrait d'un personnage"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3",
+      "description": "le portrait a pour sujet X : un lien entre l'œuvre et ce qu'elle représente"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D7 (genre_et_sujet, sujet = X). Clés : notation, « Tarquin » (« l'Ancien » est un surnom), variante entre parenthèses (5.3). Générique non_distinctif bien que la sœur ...5 ne le redise pas. Le genre seul serait dans le langage ; le sujet_oeuvre rend la lecture non représentable (7.2)."
+}

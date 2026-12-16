@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C11443",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u040.json",
+    "empreinte": "c03b19a9a3ef76d2ec993cadc05db5724a7f8ab7c131eac528ed7c9fa05861bd"
+  },
+  "fiches": {
+    "X": "paquets/u040/fiche_X.json",
+    "Y": "paquets/u040/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "Abraham patient de « ordered »",
+      "valeur_Y": "Abraham destinataire de « ordered »",
+      "valeur_premiere": "Abraham patient de « ordered »",
+      "decision": "Abraham patient de « ordered »",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« and is ordered to leave Egypt » : Abraham est le sujet du passif"
+        }
+      ],
+      "motif": "5.6, texte explicite : au passif, le sujet est le patient ; l'agent de « ordered » n'est pas dit. Le guide ne donne pas le rôle destinataire au sujet d'un passif. Point de rôle, compté à part (O-15).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u040.json",
+  "regles_creees": []
+}

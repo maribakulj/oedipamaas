@@ -1,0 +1,80 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73F25214",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/6575b95b.json",
+    "empreinte": "d37ef4b43411c0e8354a001abb75b3990be4d5db9bf9cbbe54cb4f36a1f88536"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/6575b95b/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/6575b95b/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D2 d'étendue « Andrew chases seven dog-shaped demons »",
+      "valeur_Y": "D2 d'étendue « Andrew chases seven dog-shaped demons away »",
+      "valeur_premiere": "D2 d'étendue « Andrew chases seven dog-shaped demons »",
+      "decision": "Étendue du D2 : « Andrew chases seven dog-shaped demons », du premier participant nommé au dernier.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "Andrew chases seven dog-shaped demons away from Nicea"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue d'un D2 du premier participant nommé au dernier, verbe compris : elle s'arrête à « demons » ; la particule « away » suit le dernier participant. Désaccord non signalé par le relevé (constructions appariées).",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "l1 : prédicat lex:chase, relation lex:away_from des démons vers Nicée",
+      "valeur_Y": "l1 : prédicat lex:chase_away, relation lex:from des démons vers Nicée",
+      "valeur_premiere": "prédicat lex:chase_away, relation lex:from (dans l'aspect d'un theme, critère C1)",
+      "decision": "Les deux écritures de l1 disent la même chose : celle de Y (locution verbale chase_away, relation lex:from) est retenue.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "chasing away"
+        }
+      ],
+      "motif": "« chases … away from » : la particule va avec le verbe ou avec la préposition, sans changer le sens. Le 5.2 garde ses mots à une locution verbale, et les mots-clés donnent « chasing away » : prédicat lex:chase_away, la relation prenant le mot restant, lex:from.",
+      "regles": []
+    },
+    {
+      "point": "l2.phi",
+      "valeur_X": "l2 : prédicat lex:chase, relation lex:away_from des démons vers Nicée",
+      "valeur_Y": "l2 : prédicat lex:chase_away, relation lex:from des démons vers Nicée",
+      "valeur_premiere": "prédicat lex:chase_away, relation lex:from (dans l'aspect d'un theme, critère C1)",
+      "decision": "Les deux écritures de l2 disent la même chose : celle de Y (locution verbale chase_away, relation lex:from) est retenue.",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "chasing away"
+        }
+      ],
+      "motif": "« chases … away from » : la particule va avec le verbe ou avec la préposition, sans changer le sens. Le 5.2 garde ses mots à une locution verbale, et les mots-clés donnent « chasing away » : prédicat lex:chase_away, la relation prenant le mot restant, lex:from.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait un theme de sujet André, la scène étant écartée par l'enfant 73F252141 (critère C1), et ne gardait que la cardinalité figurée. X et Y s'accordent sur la scène et sur l'ambiguïté intrinsèque du numéral (4.6) : l'unité n'est pas venue par O-4 et l'accord ne contredit aucun texte explicite (le 4.6 prévoit cette ambiguïté) : non rouvert (O-9). C1 n'est pas appliqué."
+  },
+  "fiche_adjugee": "adjugees/6575b95b.json"
+}

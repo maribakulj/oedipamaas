@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G31(JUNIPER)",
+    "langue": "fr"
+  },
+  "arbitre": "A6",
+  "premiere": {
+    "chemin": "premiere/dd279819.json",
+    "empreinte": "9178478f9a0336e7847c627531ccbab8fc1ff0d47fa83b8a7ff3eb59601d9b7c"
+  },
+  "fiches": {
+    "X": "paquets/lot_06/phase2/dd279819/fiche_X.json",
+    "Y": "paquets/lot_06/phase2/dd279819/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "référent e1 : sorte individu",
+      "valeur_Y": "référent e1 : sorte entite",
+      "valeur_premiere": "référent e1 : sorte individu",
+      "decision": "sorte individu (point de sorte)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« arbustes : genévrier » : la catégorie au pluriel, l'espèce au singulier"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« arbustes : buis » : le pluriel est celui du gabarit commun",
+          "notation": "25G31(BOX)"
+        }
+      ],
+      "motif": "Point de sorte. Un référent qui porte une catégorie au pluriel de gabarit et une espèce au singulier prend la sorte de l'espèce : individu (R-4, né sur le cas voisin « arbres : avocatier »).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/dd279819.json",
+  "regles_creees": []
+}

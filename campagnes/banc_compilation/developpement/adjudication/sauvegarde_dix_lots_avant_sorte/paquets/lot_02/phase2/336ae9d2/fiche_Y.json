@@ -1,0 +1,145 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "336ae9d2",
+  "notation": "98C(LIVIA)3",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Livia - representations to which the NAME of a person from classical history may be attached",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98C(LIVIA)3 : nom entre parenthèses puis suffixe 3 ; le libellé nomme Livia"
+    },
+    {
+     "source": "parent",
+     "notation": "98C(LIVIA)",
+     "citation": "« (story of) Livia » : même nom"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "representations to which the NAME of a person from classical history may be attached",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "gabarit « representations to which the NAME of … may be attached » (4.1)"
+    },
+    {
+     "source": "soeurs",
+     "notation": "98C(LIVIA)9",
+     "citation": "« portrait of Livia » : un autre mot de genre de la même fratrie"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des représentations auxquelles on peut apposer le nom de Livia, personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LIVIA",
+      "marque": "non_distinctif",
+      "mots": "Livia"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "marque": "difference",
+      "mots": "person"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:history",
+      "marque": "difference",
+      "mots": "history"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classical",
+      "marque": "difference",
+      "mots": "classical"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "from"
+     },
+     {
+      "id": "e6",
+      "nature": "genre",
+      "genre": "lex:representation",
+      "marque": "difference",
+      "mots": "representations"
+     },
+     {
+      "id": "e7",
+      "nature": "sujet_oeuvre",
+      "sujets": [
+       "e1"
+      ],
+      "marque": "difference",
+      "mots": "representations to which the NAME of a person"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e7"
+      ],
+      "limite": "L3"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 et D7 (gabarit du nom, 4.1) ; genre_et_sujet, sujet = X. « may be attached » fait partie du gabarit (pas un facultatif). Le générique est X (4.9). Non représentable (L3). « person from classical history » est une différence : les sœurs 5 et 9 ne le redisent pas."
+}

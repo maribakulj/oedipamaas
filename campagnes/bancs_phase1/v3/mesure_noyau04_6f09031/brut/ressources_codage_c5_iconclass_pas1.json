@@ -1,0 +1,18 @@
+{
+ "commande": [
+  "swipl",
+  "--stack-limit=3g",
+  "outils/vertical/coder.pl",
+  "/home/user/donnees/base",
+  "/home/user/donnees/vertical/textes.json",
+  "/home/user/donnees/bancs_phase1/v3/mesure_noyau04_6f09031/selectivite/codage_c5_iconclass_pas1.json",
+  "1",
+  "--k",
+  "/home/user/donnees/k/iconclass_04"
+ ],
+ "code": 0,
+ "duree_s": 5475.0,
+ "cpu_utilisateur_s": 4717.9,
+ "cpu_systeme_s": 823.5,
+ "pic_memoire_residente_Go": 4.18
+}

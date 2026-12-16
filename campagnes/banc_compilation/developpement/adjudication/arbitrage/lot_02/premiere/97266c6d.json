@@ -1,0 +1,51 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "97266c6d", "notation": "73C7423", "langue": "fr"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["reference_texte"],
+      "etendue": "(Luc 12:15)",
+      "precisions": {"reference_texte": ["renvoi_entre_parentheses"]},
+      "indices": [
+        {"source": "libelle", "citation": "un livre suivi de numéros, entre parenthèses, après la citation : un renvoi (3.10)"},
+        {"source": "mots_cles", "citation": "« Luc 12 »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "73C742", "mots": "doctrine de Jésus-Christ ~ les possessions", "description": "la doctrine du Christ au sujet des possessions, que le libellé ne reprend que par le Christ"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "le Christ qui, à propos d'un partage d'héritage, dit de se garder de toute espèce de convoitise",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "JESUS-CHRIST", "marque": "non_distinctif", "mots": "Jésus-Christ"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:dire", "marque": "difference", "mots": "dit"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Jésus-Christ"},
+          {"id": "e4", "nature": "referent", "sorte": "concept", "type": "lex:se_garder_de_toute_espèce_de_convoitise", "marque": "difference", "mots": "gardez-vous de toute espèce de convoitise"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "theme", "participant": "e4", "marque": "difference", "mots": "dit"},
+          {"id": "e6", "nature": "evenement", "predicat": "lex:partage", "marque": "difference", "mots": "partage"},
+          {"id": "e7", "nature": "referent", "sorte": "individu", "type": "lex:héritage", "marque": "difference", "mots": "héritage"},
+          {"id": "e8", "nature": "role", "evenement": "e6", "role": "patient", "participant": "e7", "marque": "difference", "mots": "partage d'héritage"},
+          {"id": "e9", "nature": "relation", "de": "e2", "relation": "lex:à_propos_de", "vers": "e6", "marque": "difference", "mots": "à propos d'"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(c), ['JESUS-CHRIST']), evenement(v(e), dire), role(v(e), agent, v(c)), type(v(t), 'se_garder_de_toute_espèce_de_convoitise'), role(v(e), theme, v(t)), evenement(v(p), partage), type(v(h), 'héritage'), role(v(p), patient, v(h)), relation(v(e), 'à_propos_de', v(p))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Discours rapporté (5.6) : la parole, son agent, son contenu en référent concept, rôle theme ; le « : » de « dit : » appartient au discours rapporté, qui n'est pas un déclencheur (2.1) : pas de D9. Le « : » de « 12:15 » est celui d'une référence. Le renvoi (Luc 12:15) fait un D6 hors de Φ. « partage d'héritage » : nom d'action et un seul participant, sans construction ; « à propos d' » relie la parole au partage (relation, le guide ne dit pas mieux). Le Christ est dans le parent : non distinctif."
+}

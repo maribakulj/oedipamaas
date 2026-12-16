@@ -1,0 +1,53 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "71S412",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/9b318650.json",
+  "empreinte": "7ec4aff64ef087c01f84103dbd480cbca486f4d371b78091e0770e9cddda8b8c"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/9b318650/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/9b318650/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "la corruption : rôle theme de condamner",
+   "valeur_Y": "la corruption : rôle patient de condamner",
+   "valeur_premiere": "theme (contenu non figuré, R-27)",
+   "decision": "rôle theme",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Malachie prêchant » : la condamnation est un acte de parole",
+     "notation": "71S41"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« condamnation »"
+    }
+   ],
+   "motif": "R-27 : l'objet d'un verbe de parole est le contenu de la parole, rôle theme, et R-7 ne s'y applique pas. Le parent fait de « condamnant » une prédication. Point de rôle (O-15). La sorte concept que R-27 demande n'est pas appliquée : l'accord des fiches sur un événement figuré lui est antérieur (O-10).",
+   "regles": [
+    "R-27",
+    "R-7"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait l'objet condamné comme un contenu non figuré (référent concept lex:corruption_des_prêtres, R-27) ; X et Y s'accordent sur un événement figuré dont les prêtres sont patients : accord non rouvert (O-10). Le rôle theme de la lecture première est retenu."
+ },
+ "fiche_adjugee": "adjugees/9b318650.json",
+ "regles_creees": []
+}

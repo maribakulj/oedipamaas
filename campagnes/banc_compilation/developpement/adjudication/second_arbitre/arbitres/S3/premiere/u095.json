@@ -1,0 +1,203 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ce2bdc0b",
+  "notation": "98B(CROESUS)51",
+  "langue": "en"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "Croesus, king of Lydia, displays his treasures to Solon",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(CROESUS)51 : un nom entre parenthèses suivi du suffixe 51"
+    },
+    {
+     "source": "parent",
+     "citation": "« non-aggressive activities of Croesus »",
+     "notation": "98B(CROESUS)5"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Croesus, king of Lydia, displays his treasures to Solon",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« displays … to Solon » : Crésus et Solon, deux figures participantes"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "possession_parente"
+   ],
+   "etendue": "his treasures",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« his » : antécédent Crésus"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "98B(CROESUS)5",
+   "mots": "non-aggressive activities",
+   "description": "la rubrique des activités non agressives, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Crésus, roi de Lydie, montre ses trésors à Solon",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CROESUS",
+      "marque": "non_distinctif",
+      "mots": "Croesus"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:king",
+      "marque": "difference",
+      "mots": "king"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "LYDIA",
+      "marque": "difference",
+      "mots": "Lydia"
+     },
+     {
+      "id": "e4",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:of",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "of"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:display",
+      "marque": "difference",
+      "mots": "displays"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "displays"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "entite",
+      "type": "lex:treasure",
+      "marque": "difference",
+      "mots": "treasures"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e7",
+      "marque": "difference",
+      "mots": "displays his treasures"
+     },
+     {
+      "id": "e9",
+      "nature": "relation",
+      "de": "e7",
+      "relation": "lex:of",
+      "vers": "e1",
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e10",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "his"
+     },
+     {
+      "id": "e11",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "SOLON",
+      "marque": "difference",
+      "mots": "Solon"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "destinataire",
+      "participant": "e11",
+      "marque": "difference",
+      "mots": "to Solon"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e11"
+      ],
+      "marque": "difference",
+      "mots": "to Solon"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CROESUS']), type(v(c), king), nom(v(l), ['LYDIA']), relation(v(c), of, v(l)), evenement(v(e), display), role(v(e), agent, v(c)), type(v(t), treasure), role(v(e), patient, v(t)), relation(v(t), of, v(c)), distincts(v(c), v(t)), nom(v(s), ['SOLON']), role(v(e), destinataire, v(s)), distincts(v(c), v(s))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "D8 (nom_repete), D2 (Crésus et Solon), D4 (« his treasures »). « king of Lydia » : apposition, un type sur Crésus ; « of Lydia » : un lieu (3.7). L'objet montré est patient (R-7), Solon destinataire. Seul Crésus est dans le parent ; aucune sœur."
+}

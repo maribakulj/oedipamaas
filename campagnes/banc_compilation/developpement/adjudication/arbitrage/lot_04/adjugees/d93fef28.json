@@ -1,0 +1,93 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d93fef28",
+    "notation": "11Q21",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "role_apparence"
+      ],
+      "etendue": "une personne en prière",
+      "precisions": {
+        "role_apparence": [
+          "autre_entite"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« en » suivi d'un nom (D5 lexical, 2.1)"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« one person praying » : un participe"
+        }
+      ],
+      "contre_indices": [
+        {
+          "source": "parent",
+          "citation": "« prière (intime) » : « prière » est le nom d'une activité, non un rôle ou une apparence",
+          "notation": "11Q2"
+        }
+      ]
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11Q2",
+      "mots": "prière (intime)",
+      "description": "le parent est la prière (intime) ; le libellé précise : une seule personne en prière"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une personne qui est en prière",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "personne",
+            "sorte": "individu",
+            "type": "lex:personne"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "prière",
+            "sorte": "concept",
+            "type": "lex:prière"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "en",
+            "de": "e1",
+            "relation": "lex:en",
+            "vers": "e2"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), personne), type(v(e2), 'prière'), relation(v(e1), en, v(e2))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjugée d'après X. « en prière » : un « en » suivi d'un nom, D5 de la liste fermée (accord des fiches). La prière n'est pas une apparence de la personne : précision autre_entite, deux référents et une relation lex:en (3.9). Étendue « une personne en prière » (2.2). La personne distingue ; la prière vient du parent 11Q2."
+}

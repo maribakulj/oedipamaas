@@ -1,0 +1,49 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(IGNATIUS)",
+    "langue": "en"
+  },
+  "arbitre": "S1",
+  "premiere": {
+    "chemin": "premiere/u028.json",
+    "empreinte": "5732e801a74b4d5512537abaf27c8d0184c950228564d1d61d6a3275a247f705"
+  },
+  "fiches": {
+    "X": "paquets/u028/fiche_X.json",
+    "Y": "paquets/u028/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "clés IGNATIUS, IGNATIUS OF LOYOLA",
+      "valeur_Y": "clés IGNATIUS, IGNATIUS OF LOYOLA",
+      "valeur_premiere": "nom IGNATIUS seul ; « of Loyola » : relation lex:of vers un référent de lieu LOYOLA",
+      "decision": "nom IGNATIUS seul ; « of Loyola » : relation lex:of vers un référent de lieu LOYOLA",
+      "retenue": "premiere",
+      "classement": "erreur_des_deux",
+      "erreur_de": [
+        "X",
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Ignatius of Loyola » : « of Loyola » est une origine"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« Ignace de Loyola »"
+        }
+      ],
+      "motif": "5.3, texte explicite : une origine (« of Rheims ») n'est pas une clé, c'est une relation vers un lieu (3.7). La clé de la notation IGNATIUS est aussi la forme du libellé, et une clé n'apparaît qu'une fois. L'accord, qui fait de « IGNATIUS OF LOYOLA » une clé, contredit ce texte : rouvert (O-9).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u028.json",
+  "regles_creees": []
+}

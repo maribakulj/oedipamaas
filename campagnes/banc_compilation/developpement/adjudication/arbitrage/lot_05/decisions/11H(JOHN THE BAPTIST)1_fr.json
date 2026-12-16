@@ -1,0 +1,63 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(JOHN THE BAPTIST)1",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/0b108c2d.json",
+    "empreinte": "d0d1b004c2250cb31ba142d4d0753946a300e932eaa2a14cfe4eae0d500b9cf8"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/0b108c2d/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/0b108c2d/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "un theme : sujet Jean Baptiste (type saint), aspect les aspects spécifiques",
+      "valeur_Y": "deux themes : la rubrique (sujet Jean Baptiste), puis « ~ saint » (le type saint dans l'aspect)",
+      "valeur_premiere": "un theme : sujet Jean Baptiste, aspect la rubrique",
+      "decision": "un seul theme (écriture de X)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« John the Baptist; … - early life of male saint » : le générique tient la place du nom",
+          "notation": "11H(JOHN THE BAPTIST)2"
+        }
+      ],
+      "motif": "Le 4.9 écrit le générique qui reprend X comme un type de plus sur le référent de X ; chez Y, « saint » n'est que dans l'aspect d'un second theme, donc non dit de Jean Baptiste. J'applique la règle A5-1 : dans le libellé d'une notation à nom, « R ~ X » ou « R ~ G » (G, le générique qui reprend X) est le gabarit du 4.9 : un seul theme, sujets X, aspect R.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« aspects spécifiques » : un seul type lex:aspect_spécifique",
+      "valeur_Y": "type lex:aspect et propriété lex:spécifique",
+      "valeur_premiere": "type lex:aspect et propriété lex:spécifique",
+      "decision": "décomposition (écriture de Y)",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« specific aspects » : deux mots"
+        }
+      ],
+      "motif": "Même lecture. Le 4.2 retient l'écriture du 5.2 : sans source qui le donne d'un seul mot, le groupe se décompose ; l'aspect comprend les deux éléments (4.3).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/0b108c2d.json",
+  "regles_creees": []
+}

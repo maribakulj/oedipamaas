@@ -1,0 +1,28 @@
+{
+  "id": "ca289638",
+  "notation": "57BB1",
+  "langue": "fr",
+  "annotateur": "annotateur_I",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "Désapprobation, Réprobation, Reproche",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 3 termes (lex:désapprobation, lex:réprobation, lex:reproche) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:désapprobation",
+          "lex:réprobation",
+          "lex:reproche"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 3 termes (lex:désapprobation, lex:réprobation, lex:reproche) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/I/fiches.json"
+}

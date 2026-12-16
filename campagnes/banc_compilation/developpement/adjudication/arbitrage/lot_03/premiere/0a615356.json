@@ -1,0 +1,129 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "0a615356",
+  "notation": "83(OVID, Metamorphoses II:596-611)",
+  "langue": "en"
+ },
+ "annotateur": "A3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "Coronis is betrayed and Phoebus kills her",
+   "description": "coordination de deux propositions : deux événements de l'épisode, tous deux exigés",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« and » entre deux propositions à verbe conjugué"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Phoebus kills her",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« kills » : Phébus et Coronis (« her »), deux figures participantes"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Coronis est trahie, et Phébus la tue",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CORONIS",
+      "marque": "non_distinctif",
+      "mots": "Coronis"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:betray",
+      "marque": "difference",
+      "mots": "betrayed"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Coronis is betrayed"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "PHOEBUS",
+      "marque": "difference",
+      "mots": "Phoebus"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "predicat": "lex:kill",
+      "marque": "difference",
+      "mots": "kills"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "Phoebus kills"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e5",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "her"
+     },
+     {
+      "id": "e8",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "marque": "difference",
+      "mots": "kills her"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CORONIS']), evenement(v(b), betray), role(v(b), patient, v(c)), nom(v(p), ['PHOEBUS']), evenement(v(k), kill), role(v(k), agent, v(p)), role(v(k), patient, v(c)), distincts(v(c), v(p))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Le « and » coordonne deux propositions : un D1 qu'aucune fonction de la liste ne décrit (R-9 exclut l'énumération) : `autre`, Φ conjonctif. « Coronis is betrayed » : passif sans agent, une figure, pas de D2. « her » est un pronom objet, non un possessif : pas de D4. Pas de D8 ni de D6 (pas de suffixe, pas de renvoi au libellé). Coronis est dans le parent."
+}

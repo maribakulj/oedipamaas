@@ -1,0 +1,52 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92E41",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/cc7083bf.json",
+  "empreinte": "ea774eeb86e7efa2ba942aa532fc57c8ef53175fe88203b859df6ea8aa2f9f6a"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/cc7083bf/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/cc7083bf/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "marquage:e1",
+   "valeur_X": "Hespérus : difference",
+   "valeur_Y": "Hespérus : non_distinctif (nommé dans le parent)",
+   "valeur_premiere": "difference",
+   "decision": "difference",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« Hespérus et Phosphorus, l'étoile du soir et du matin » : une coordination reprise terme à terme",
+     "notation": "92E4"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« Phosphorus, Héosphorus (Lucifer) » : la sœur ne nomme pas Hespérus",
+     "notation": "92E42"
+    }
+   ],
+   "motif": "R-32 : un parent fait d'une coordination que ses enfants reprennent un à un n'implique aucun de ses termes (§ 6) ; c'est le cas même de 92E41 (en) cité par la règle. La sœur unique ne contient pas Hespérus : il est la différence.",
+   "regles": [
+    "R-32"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/cc7083bf.json",
+ "regles_creees": []
+}

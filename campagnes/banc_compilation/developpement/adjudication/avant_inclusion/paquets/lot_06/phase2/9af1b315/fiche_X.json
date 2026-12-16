@@ -1,0 +1,140 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9af1b315",
+  "notation": "92I7117",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "specific aspects, allegorical aspects",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« allegory » (dérivé), « patron », « patroness » : aucun terme tel quel (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« aspects spécifiques, aspects allégoriques » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "role_apparence"
+   ],
+   "etendue": "as patron of",
+   "precisions": {
+    "role_apparence": [
+     "meme_figure"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« as » suivi d'un nom au singulier sans déterminant"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« patron », « patroness »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Méduse, une des Gorgones, patronne, sous l'angle des aspects spécifiques ou allégoriques",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "MEDUSA",
+      "mots": "Medusa"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "nom": "GORGONS",
+      "mots": "Gorgons"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "non_distinctif",
+      "de": "e1",
+      "relation": "lex:one_of",
+      "vers": "e2",
+      "mots": "one of"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:patron",
+      "mots": "patron"
+     },
+     {
+      "id": "e5",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": {
+       "union": [
+        "lex:specific_aspect",
+        "lex:allegorical_aspect"
+       ]
+      },
+      "mots": "specific aspects, allegorical aspects"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5"
+      ],
+      "mots": "specific aspects, allegorical aspects"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "« aspects » : mot de rubrique, lien « au sujet de » entre l'image et les aspects de Méduse"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (aucun nom entre parenthèses dans la notation). « as patron of » : complément tronqué, seul le type patron s'écrit (3.9). « (one of the Gorgons) » : appartenance à un groupe, non D4 (« one » n'est pas une tête de possession) : doute ; Gorgons en nom de groupe (majuscule dans les deux langues)."
+}

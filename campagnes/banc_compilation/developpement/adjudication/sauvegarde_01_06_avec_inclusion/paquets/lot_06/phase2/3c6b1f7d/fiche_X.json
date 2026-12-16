@@ -1,0 +1,104 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "3c6b1f7d",
+  "notation": "92K11",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "(histoire d')Achéloüs; 'Acheloo' (Ripa)",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Acheloo » et « Achéloüs » sont deux mots-clés : aucun départage vers les synonymes (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« (story of) Achelous; 'Acheloo' (Ripa) » : même structure"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Ripa)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un auteur entre parenthèses après un nom cité (3.10)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Achéloüs, ou Acheloo : une figure désignée par l'un ou l'autre nom",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "ACHELOUS",
+       "ACHELOO"
+      ],
+      "mots": "Achéloüs"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "nom(v(x), ['ACHELOUS', 'ACHELOO'])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "deux figures distinctes, Achéloüs et Acheloo, présentes ensemble",
+   "point_structurel": "fonction",
+   "sources": [
+    {
+     "source": "enfants",
+     "citation": "« love-affairs of Achelous » : une image d'Achelous seul relève de la notation, qui n'exige donc pas une seconde figure",
+     "notation": "92K112"
+    },
+    {
+     "source": "enfants",
+     "citation": "« non-aggressive … activities … of Achelous » : de même",
+     "notation": "92K115"
+    }
+   ],
+   "choix": {
+    "c1": {
+     "fonction": "coordination_entites"
+    }
+   }
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D1 sur « ; » entre deux noms ; par le départage 3.2 c'est enumeration (deux mots-clés), mais le contre-indice 3.1 (noms d'individus) existe. Φ : un nom à deux clés (alias) : l'identité Acheloo = Achéloüs n'est pas dite ; l'union est ce que les enfants imposent. Le « (histoire d') » n'est pas une construction."
+}

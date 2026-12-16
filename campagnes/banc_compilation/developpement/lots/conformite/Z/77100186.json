@@ -1,0 +1,11 @@
+{
+  "id": "77100186",
+  "notation": "71T531",
+  "langue": "fr",
+  "annotateur": "Z",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/Z/fiches.json"
+}

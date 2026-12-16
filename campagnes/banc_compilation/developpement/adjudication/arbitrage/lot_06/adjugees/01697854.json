@@ -1,0 +1,131 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "01697854",
+    "notation": "94L4116",
+    "langue": "en"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "relation_personnages"
+      ],
+      "etendue": "Hercules' fight with the centaurs",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« fight with » : nom d'action avec « with » régi, deux figures : Hercules, les centaures"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« centaur »"
+        },
+        {
+          "source": "parent",
+          "citation": "« Hercules in combat with heroes, etc. »",
+          "notation": "94L411"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "possession_parente"
+      ],
+      "etendue": "Hercules' fight",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "« ' » du génitif saxon (« Hercules' ») : déclencheur D4 de la table (2.1)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Hercule combat les centaures",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "HERCULES",
+            "marque": "non_distinctif",
+            "mots": "Hercules"
+          },
+          {
+            "id": "e2",
+            "nature": "evenement",
+            "predicat": "lex:fight",
+            "marque": "non_distinctif",
+            "mots": "fight"
+          },
+          {
+            "id": "e3",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "non_distinctif",
+            "mots": "Hercules' fight"
+          },
+          {
+            "id": "e5",
+            "nature": "referent",
+            "sorte": "entite",
+            "type": "lex:centaur",
+            "marque": "difference",
+            "mots": "centaurs"
+          },
+          {
+            "id": "e6",
+            "nature": "role",
+            "evenement": "e2",
+            "role": "co_agent",
+            "participant": "e5",
+            "marque": "difference",
+            "mots": "with the centaurs"
+          },
+          {
+            "id": "e7",
+            "nature": "distincts",
+            "entre": [
+              "e1",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "Hercules' fight with the centaurs"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_seulement_plus_forte",
+        "q_ref": "et([nom(v(x1), ['HERCULES']), evenement(v(ev2), fight), role(v(ev2), agent, v(x1)), type(v(x5), centaur), role(v(ev2), agent, v(x5)), distincts(v(x1), v(x5))])",
+        "ajout": "les centaures agents du même combat, et non seulement co-agents",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L5",
+            "description": "co_agent : le langage n'a pas ce rôle ; Q l'écrit en agent (3.5)"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6). Le génitif « Hercules' » est un D4 de la liste fermée (2.1), relevé à la lettre ; devant un nom d'action il ne donne pas de possession : Hercule est l'agent du combat (règle A6-1). « fight with » : le « with » est régi par le nom d'action, les centaures sont co_agent (3.5) : plus forte, L5. Le parent « Hercules in combat » implique Hercule, le combat et son rôle : non distinctifs. L'enfant 94L41161 (Pholus reçoit Hercule) n'est couvert par aucune lecture admise : il n'exclut rien."
+}

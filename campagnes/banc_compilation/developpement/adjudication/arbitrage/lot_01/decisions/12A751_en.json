@@ -1,0 +1,48 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "12A751",
+  "langue": "en"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/0251b6af.json",
+  "empreinte": "48cf6d63ffb1e2ed8e4541d34827a5fd2a52da24a2c36466db42cc4933d6911a"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/0251b6af/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/0251b6af/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "e3 : rôle lieu de « going » tenu par la synagogue (mots « to the synagogue ») ; contexte 12A75",
+   "valeur_Y": "e3 : relation lex:to de l'événement « going » vers la synagogue (mots « to »)",
+   "valeur_premiere": "comme Y",
+   "decision": "« to the synagogue » est le but du déplacement : une relation lex:to de l'événement vers la synagogue, aucune figure n'étant dite",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« going to the synagogue » : « to » marque le but d'un déplacement, non le lieu où il se fait"
+    }
+   ],
+   "motif": "Le guide (3.6) écrit le but d'un déplacement par une relation vers le lieu, jamais par un rôle ; le rôle lieu de X fait se dérouler l'action dans la synagogue, ce que « to » exclut. Sans figure dite, la relation part de l'événement (R-3). Le contexte 12A75 de X est répété par le libellé : il est dans Φ (5.10), non en contexte.",
+   "regles": [
+    "R-3"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/0251b6af.json",
+ "regles_creees": [
+  "R-3"
+ ]
+}

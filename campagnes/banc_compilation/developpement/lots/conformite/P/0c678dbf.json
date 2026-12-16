@@ -1,0 +1,21 @@
+{
+  "id": "0c678dbf",
+  "notation": "12L13(ODIN)",
+  "langue": "fr",
+  "annotateur": "P",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "la sagesse et de la magie",
+      "fonction": "variante_alternative",
+      "verdict": "indetermine",
+      "raison": "union de 2 termes sur e3 dont les mots « sagesse et de la magie » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+      "appui": {}
+    }
+  ],
+  "verdict": "indetermine",
+  "raison": "c1 (variante_alternative, lecture l1) : union de 2 termes sur e3 dont les mots « sagesse et de la magie » n'occupent qu'une partie de l'étendue : elle ne porte pas sûrement tous les termes.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/P/fiches.json"
+}

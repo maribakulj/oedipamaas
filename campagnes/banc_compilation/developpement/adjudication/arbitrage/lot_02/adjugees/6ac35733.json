@@ -1,0 +1,206 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "6ac35733",
+    "notation": "11H(SIMEON)4",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(SIMEON)4 : un nom entre parenthèses suivi du suffixe 4"
+        },
+        {
+          "source": "parent",
+          "notation": "11H(SIMEON)",
+          "citation": "« Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras »"
+        },
+        {
+          "source": "soeurs",
+          "notation": "11H(SIMEON)5",
+          "citation": "« … - activités et événement miraculeux ~ saint » : le même gabarit"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "activités et événements non-miraculeux",
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "deux noms nus coordonnés par « et », deux espèces de ce qui arrive au saint"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« non-miraculous activities and events » : deux termes aussi"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c3",
+      "fonctions": [
+        "ellipse"
+      ],
+      "etendue": "activités",
+      "precisions": {
+        "ellipse": [
+          "tete_seule"
+        ]
+      },
+      "restitution": "activités non-miraculeuses et événements non-miraculeux",
+      "indices": [
+        {
+          "source": "soeurs",
+          "notation": "11H(SIMEON)5",
+          "citation": "« activités et événement miraculeux » : la sœur couvre les activités miraculeuses ; « non-miraculeux » porte donc aussi sur les activités"
+        }
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c4",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "Siméon Christophore (le Juste, le Vieillard); attribut possible : l'enfant Jésus dans ses bras - activités et événements non-miraculeux ~ saint",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un seul « ~ » ; le « : » de « attribut possible : » est exclu (2.1)"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des activités ou des événements non miraculeux de Siméon Christophore, traités sous l'aspect du saint (qui est Siméon)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "SIMEON",
+              "SIMEON CHRISTOPHORE"
+            ],
+            "marque": "non_distinctif",
+            "mots": "Siméon Christophore"
+          },
+          {
+            "id": "e3",
+            "nature": "evenement",
+            "predicat": {
+              "union": [
+                "lex:activité",
+                "lex:événement"
+              ]
+            },
+            "marque": "difference",
+            "mots": "activités et événements non-miraculeux"
+          },
+          {
+            "id": "e7",
+            "nature": "propriete",
+            "porte_sur": "e3",
+            "propriete": "lex:non_miraculeux",
+            "marque": "difference",
+            "mots": "non-miraculeux"
+          },
+          {
+            "id": "e4",
+            "nature": "role",
+            "evenement": "e3",
+            "role": "agent",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "activités et événements"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:saint",
+            "marque": "non_distinctif",
+            "mots": "saint"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e3"
+            ],
+            "aspect": [
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "l'enfant Jésus dans ses bras",
+          "marqueur": "attribut possible"
+        }
+      ],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le « ~ saint » : un lien « au sujet de »"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "des événements non miraculeux, ou des activités quelconques (miraculeuses comprises) : « non-miraculeux » ne porte que sur « événements »",
+      "point_structurel": "portee",
+      "sources": [
+        {
+          "source": "soeurs",
+          "notation": "11H(SIMEON)5",
+          "citation": "« activités et événement miraculeux ~ saint » : les activités miraculeuses relèvent de la sœur"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "basse",
+  "commentaire": "Adjudication : D8 (nom répété), D1 énumération « activités et événements non-miraculeux », D13 tete_seule sur « activités » (la sœur 5 et l'anglais : non-miraculeux porte sur les deux), D9 aspect. Les noms d'action sont un événement dont Siméon est l'agent (4.9, 5.6) ; theme de sujet l'événement, d'aspect le générique « saint » (4.3), L1. « le Juste, le Vieillard » : surnoms (accord des fiches, contraire à R-15 pour « le Vieillard »)."
+}

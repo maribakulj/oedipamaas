@@ -1,0 +1,165 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9610e15d",
+  "notation": "98B(VESPASIAN)7",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(VESPASIAN)7 : un nom entre parenthèses suivi du suffixe 7"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« … - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique » : le gabarit « R ~ G », où G reprend Vespasien",
+     "notation": "98B(VESPASIAN)8"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(histoire de) l'empereur Vespasien - événements posthumes ~ personnage de l'antiquité classique",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « ~ » entre la rubrique et le générique"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'empereur Vespasien, personnage de l'antiquité classique, sous l'aspect des événements posthumes",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "VESPASIAN",
+       "VESPASIEN"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Vespasien"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:empereur",
+      "marque": "non_distinctif",
+      "mots": "empereur"
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "non_distinctif",
+      "mots": "personnage"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "difference",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "porte_sur": "e4",
+      "propriete": "lex:classique",
+      "marque": "difference",
+      "mots": "classique"
+     },
+     {
+      "id": "e6",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e4",
+      "marque": "difference",
+      "mots": "de l'antiquité"
+     },
+     {
+      "id": "e7",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:événement",
+      "marque": "difference",
+      "mots": "événements"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "porte_sur": "e7",
+      "propriete": "lex:posthume",
+      "marque": "difference",
+      "mots": "posthumes"
+     },
+     {
+      "id": "e9",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e7",
+       "e8"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "les événements posthumes comme aspect de la figure"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom_repete) et D9 (aspect). Gabarit « R ~ G » d'une notation à nom (R-28) : un seul theme, sujet Vespasien (le générique en type), aspect la rubrique, sorte concept. « antiquité » en concept, comme la fiche exemplaire 98B(HYPERIDES)68 (O-16). Le nom et « empereur » viennent du parent ; « personnage » est impliqué par toutes les sœurs ; « antiquité classique » manque à deux sœurs (5, 9) : différence."
+}

@@ -1,0 +1,125 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "59108093",
+    "notation": "45B13",
+    "langue": "en"
+  },
+  "annotateur": "A1-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "deux_points_aspects"
+      ],
+      "etendue": "arrival at company station ~ military service",
+      "precisions": {
+        "deux_points_aspects": [
+          "aspect"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un « ~ » : la scène, puis le domaine"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« departure to join unit, company ~ military service » : le même aspect",
+          "notation": "45B12"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "45B1",
+      "mots": "soldier(s) before enlisting",
+      "description": "le soldat avant son enrôlement, que le libellé ne nomme pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une arrivée au poste de la compagnie, traitée sous l'aspect du service militaire",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "evenement",
+            "predicat": "lex:arrival",
+            "marque": "difference",
+            "mots": "arrival"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:company_station",
+            "marque": "difference",
+            "mots": "company station"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:at",
+            "vers": "e2",
+            "marque": "difference",
+            "mots": "at"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "sorte": "concept",
+            "type": "lex:service",
+            "marque": "difference",
+            "mots": "service"
+          },
+          {
+            "id": "e5",
+            "nature": "propriete",
+            "porte_sur": "e4",
+            "propriete": "lex:military",
+            "marque": "difference",
+            "mots": "military"
+          },
+          {
+            "id": "e6",
+            "nature": "theme",
+            "sujets": [
+              "e1",
+              "e2"
+            ],
+            "aspect": [
+              "e4",
+              "e5"
+            ],
+            "marque": "difference",
+            "mots": "~"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {
+            "elements": [
+              "e6"
+            ],
+            "limite": "L1",
+            "description": "le « ~ » : un lien « au sujet de » entre la scène et le service militaire"
+          }
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Le « ~ » s'écrit par un theme (4.3). « company station » en un seul type : les mots-clés le donnent entier (5.2). Celui qui arrive n'est pas nommé : pas de référent ; le soldat du parent reste dans contexte_ancetres. « ~ military service » n'est pas dans toutes les sœurs (45B11 « recruitment ») ni dans le parent : différence."
+}

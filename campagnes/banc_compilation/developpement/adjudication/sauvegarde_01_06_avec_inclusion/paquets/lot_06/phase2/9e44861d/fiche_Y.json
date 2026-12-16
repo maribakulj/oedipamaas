@@ -1,0 +1,149 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "9e44861d",
+  "notation": "71F21882",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "71F2188",
+   "mots": "la tour de Tébèç; la mort d'Abimélek",
+   "description": "le contexte de la mort d'Abimélek à la tour de Tébèç"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Abimélek a la tête fracassée par une meule, que lance une femme",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ABIMELEK",
+      "marque": "non_distinctif",
+      "mots": "Abimélek"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:tête",
+      "marque": "difference",
+      "mots": "tête"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:avoir",
+      "vers": "e2",
+      "marque": "difference",
+      "mots": "a"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:fracasser",
+      "marque": "difference",
+      "mots": "fracassée"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "patient",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "la tête fracassée"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:meule",
+      "marque": "difference",
+      "mots": "meule"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "par une meule"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "predicat": "lex:lancer",
+      "marque": "difference",
+      "mots": "lancée"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e6",
+      "marque": "difference",
+      "mots": "meule lancée"
+     },
+     {
+      "id": "e10",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:femme",
+      "marque": "difference",
+      "mots": "femme"
+     },
+     {
+      "id": "e11",
+      "nature": "role",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e10",
+      "marque": "difference",
+      "mots": "par une femme"
+     },
+     {
+      "id": "e12",
+      "nature": "distincts",
+      "entre": [
+       "e2",
+       "e6"
+      ],
+      "marque": "difference",
+      "mots": "fracassée par une meule"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "entre": [
+       "e6",
+       "e10"
+      ],
+      "marque": "difference",
+      "mots": "lancée par une femme"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['ABIMELEK']), type(v(x2), 'tête'), relation(v(x1), avoir, v(x2)), evenement(v(ev4), fracasser), role(v(ev4), patient, v(x2)), type(v(x6), meule), role(v(ev4), agent, v(x6)), evenement(v(ev8), lancer), role(v(ev8), patient, v(x6)), type(v(x10), femme), role(v(ev8), agent, v(x10)), distincts(v(x2), v(x6)), distincts(v(x6), v(x10))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Doute sur le D2 : les deux figures (Abimélek, la femme) ne sont pas participants d'un même verbe : « fracassée » (tête, meule), « lancée » (meule, femme). Pas de D2, aucun D4 (« a la tête » : pas de possessif). Passifs : le complément d'agent est l'agent (5.6) ; « a » : relation lex:avoir. Abimélek est dans le parent : non distinctif."
+}

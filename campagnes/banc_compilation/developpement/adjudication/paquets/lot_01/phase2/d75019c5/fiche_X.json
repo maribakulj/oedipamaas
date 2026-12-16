@@ -1,0 +1,180 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d75019c5",
+  "notation": "73F2148",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "King Herod Agrippa speaks to the people; he is smitten by an angel and dies",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« speaks to the people » : Herod et le peuple ; « smitten by an angel » : Herod et l'ange"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "speaks to the people; he is smitten by an angel and dies",
+   "description": "coordination de trois groupes verbaux de même sujet (Herod, repris par « he ») : trois événements",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ; » et « and » relient des verbes de même sujet"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le roi Hérode Agrippa s'adresse au peuple, est frappé par un ange et meurt",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "Herod Agrippa",
+      "sorte": "individu",
+      "nom": "HEROD AGRIPPA"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "King",
+      "porte_sur": "e1",
+      "type": "lex:king"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "people",
+      "sorte": "entite",
+      "type": "lex:people"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "angel",
+      "sorte": "individu",
+      "type": "lex:angel"
+     },
+     {
+      "id": "e5",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "speaks",
+      "predicat": "lex:speak"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "King Herod Agrippa speaks",
+      "evenement": "e5",
+      "role": "agent",
+      "participant": "e1"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "to the people",
+      "evenement": "e5",
+      "role": "destinataire",
+      "participant": "e3"
+     },
+     {
+      "id": "e8",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "smitten",
+      "predicat": "lex:smite"
+     },
+     {
+      "id": "e9",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "he is smitten",
+      "evenement": "e8",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e10",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "by an angel",
+      "evenement": "e8",
+      "role": "agent",
+      "participant": "e4"
+     },
+     {
+      "id": "e11",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "dies",
+      "predicat": "lex:die"
+     },
+     {
+      "id": "e12",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "he is smitten by an angel and dies",
+      "evenement": "e11",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "id": "e13",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "speaks to the people",
+      "entre": [
+       "e1",
+       "e3"
+      ]
+     },
+     {
+      "id": "e14",
+      "nature": "distincts",
+      "marque": "difference",
+      "mots": "smitten by an angel",
+      "entre": [
+       "e1",
+       "e4"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['HEROD AGRIPPA']), type(v(x1), king), type(v(x3), people), type(v(x4), angel), evenement(v(ev5), speak), role(v(ev5), agent, v(x1)), role(v(ev5), destinataire, v(x3)), evenement(v(ev8), smite), role(v(ev8), patient, v(x1)), role(v(ev8), agent, v(x4)), evenement(v(ev11), die), role(v(ev11), patient, v(x1)), distincts(v(x1), v(x3)), distincts(v(x1), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« he » reprend Herod (rattachement par l'accord et la proximité). D1 `autre` unique pour la suite des trois verbes. Le parent (Pierre persécuté) ne donne rien : tout est différence ; les sœurs ne nomment pas toutes Hérode. « dies » : patient, par analogie avec « death of X » (5.6)."
+}

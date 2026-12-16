@@ -1,0 +1,89 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11I62(JABAL)5",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/91ec8a64.json",
+    "empreinte": "796c565d2d70ae3f501cafe6817c83e3403e388a236d25710a65156f5da0af0a"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/91ec8a64/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/91ec8a64/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.etendue",
+      "valeur_X": "Jabal (hors du contexte biblique)",
+      "valeur_Y": "(hors du contexte biblique)",
+      "valeur_premiere": "(hors du contexte biblique)",
+      "decision": "(hors du contexte biblique)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« (hors du contexte biblique) » : une marque entre parenthèses"
+        }
+      ],
+      "motif": "Le 2.2 fixe l'étendue d'un D10 entre parenthèses : la marque seule. Erreur sur l'étendue seule (4.2 bis).",
+      "regles": []
+    },
+    {
+      "point": "c4.fonctions",
+      "valeur_X": "variante_alternative (alternative_explicite)",
+      "valeur_Y": "enumeration",
+      "valeur_premiere": "enumeration",
+      "decision": "enumeration",
+      "retenue": "Y",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« légendaires/historiques » : un « / », non un « ou »"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« histoire », « légende » : des mots dérivés, qui ne comptent pas (3.2)"
+        }
+      ],
+      "motif": "Même Φ (une union). Le départage du 3.2 donne la fonction : « / » n'y est pas « ou », et aucune autre source ne montre des synonymes ; c'est une énumération (R-11).",
+      "regles": [
+        "R-11"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« Ancien Testament » : référent concept nommé ANCIEN TESTAMENT ; contexte en un type",
+      "valeur_Y": "« Ancien Testament » : type lex:testament, propriété lex:ancien ; contexte décomposé",
+      "valeur_premiere": "type lex:ancien_testament",
+      "decision": "écriture de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "autre_langue",
+          "citation": "« Old Testament » : deux mots"
+        }
+      ],
+      "motif": "Le 5.3 le dit : un nom commun à majuscule est un type, non un nom ; X écrit « Ancien Testament » comme un nom. Sans source qui le donne d'un seul mot (5.2), il se décompose, comme dans Y.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première relevait une seule construction D10 pour les deux marques (R-12) et un D13 (R-26) : ces accords de X et de Y ne sont pas rouverts (O-10)."
+  },
+  "fiche_adjugee": "adjugees/91ec8a64.json",
+  "regles_creees": []
+}

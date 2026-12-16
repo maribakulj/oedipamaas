@@ -1,0 +1,11 @@
+{
+  "id": "43cb7174",
+  "notation": "73D325",
+  "langue": "fr",
+  "annotateur": "X",
+  "regle": "R-F1",
+  "construction": [],
+  "verdict": "sans_objet",
+  "raison": "aucune construction `enumeration` ou `variante_alternative` dans le choix des lectures.",
+  "fichier_source": "/home/user/donnees/banc_compilation/developpement/lots/annotations_initiales/X/fiches.json"
+}

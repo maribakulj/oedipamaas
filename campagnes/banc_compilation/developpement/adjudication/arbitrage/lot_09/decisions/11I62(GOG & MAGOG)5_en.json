@@ -1,0 +1,100 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "11I62(GOG & MAGOG)5",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/f4872298.json",
+  "empreinte": "ccdbbe8232a1d9404f3b44d94db4690e93d74259c0df73563232edd4fe79e695"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/f4872298/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/f4872298/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c4.fonctions",
+   "valeur_X": "variante_alternative, alternative_explicite (disjonction de deux propriétés)",
+   "valeur_Y": "enumeration (union sur une propriété)",
+   "valeur_premiere": "enumeration",
+   "decision": "enumeration ; même Φ (union des deux adjectifs sur l'adjonction)",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "R-11 : un désaccord de fonction d'un D1 qui ne change pas Φ est de forme ; la fonction est celle du départage du 3.2, où « / » n'est pas « or ». Aucune source de synonymie (les mots-clés « history », « legend » donnent les deux termes) : énumération.",
+   "regles": [
+    "R-11"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "portée : Gog et Magog (la figure niée)",
+   "valeur_Y": "portée : le référent « biblical context » et sa propriété",
+   "valeur_premiere": "portée vide, description seule",
+   "decision": "l'exclusion nie le contexte biblique (référent concept et sa propriété), non la figure",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (not in biblical context) » : ce qui est nié est le contexte, la figure restant le sujet du theme"
+    }
+   ],
+   "motif": "4.4 et 5.12 : les éléments cités dans la portée d'une exclusion sont niés et ne sont pas conjoints au reste. Nier la figure contredit le libellé, qui en fait le sujet de la notation ; la portée est le contexte biblique.",
+   "regles": []
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "un type composé lex:old_testament",
+   "valeur_Y": "type lex:testament et propriété (lex:old)",
+   "valeur_premiere": "un nom OLD TESTAMENT",
+   "decision": "décomposé : type lex:testament et propriété",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "autre_langue",
+     "citation": "« Ancien Testament » : deux mots aussi dans l'autre langue"
+    }
+   ],
+   "motif": "4.9 : les compléments du générique suivent les règles ordinaires (3.7, 5.2). 5.2 : hors d'une union, un groupe de mots ne fait un seul type que si une source le montre (autre langue d'un seul mot, mots-clés, mot de genre) ; aucune ne le fait ici.",
+   "regles": []
+  },
+  {
+   "point": "marquage:e7",
+   "valeur_X": "non_distinctif",
+   "valeur_Y": "difference",
+   "valeur_premiere": "non_distinctif",
+   "decision": "non_distinctif",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … ~ the Old Testament … », « … of male persons from the Old Testament … » : toutes les sœurs le disent"
+    }
+   ],
+   "motif": "§ 6 : un élément que toutes les sœurs contiennent est non distinctif. Chaque sœur nomme le Old Testament (dans un « ~ » ou après le générique). Vaut pour sa propriété.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": true,
+  "pourquoi": "La lecture première écrivait l'Ancien Testament comme un nom (clé OLD TESTAMENT) et l'exclusion avec une portée vide ; la décision retient le type décomposé (5.2) et la portée « biblical context » de Y."
+ },
+ "fiche_adjugee": "adjugees/f4872298.json",
+ "regles_creees": []
+}

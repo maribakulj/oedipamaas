@@ -1,0 +1,22 @@
+### 068a3c26 — 11Q7112 (fr)
+
+- **Libellé (fr)** : protecteur remettant un modèle d'église (ou de chapelle)
+- **Libellé (en)** : patron handing over model of church (or chapel)
+- **Parent(s)** :
+  - 11Q711 — en : building of church ; fr : construction d'une église
+- **Sœurs** :
+  - 11Q7111 — en : building-site of church indicated by a miracle ; fr : un miracle indique l'emplacement pour la construction d'une église
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - chapel
+  - design
+  - giving
+  - model
+  - patron
+- **Mots-clés (fr)** :
+  - chapelle
+  - donner
+  - modèle
+  - patron
+  - plan
+- **Notes** : non disponibles dans la base

@@ -1,0 +1,27 @@
+{
+  "id": "ex-11P3152",
+  "notation": "11P3152",
+  "langue": "en",
+  "annotateur": "exemple",
+  "regle": "R-F1",
+  "construction": [
+    {
+      "id": "c1",
+      "lecture": "l1",
+      "etendue": "monks and nuns",
+      "fonction": "enumeration",
+      "verdict": "conforme",
+      "raison": "union de 2 termes (lex:monk, lex:nun) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+      "appui": {
+        "union": [
+          "lex:monk",
+          "lex:nun"
+        ],
+        "element": "e1"
+      }
+    }
+  ],
+  "verdict": "conforme",
+  "raison": "c1 (enumeration, lecture l1) : union de 2 termes (lex:monk, lex:nun) portée par e1, dont les mots sont l'étendue (§ 3.1, § 3.2).",
+  "fichier_source": "/home/user/donnees/etudes/compilation_A_1412/banc/guide_v2_1/exemples/11P3152_en.json"
+}

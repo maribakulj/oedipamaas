@@ -1,0 +1,77 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e16abbfb",
+  "notation": "25G41(ORCHID)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "fleurs : orchidée",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » entre la catégorie et l'espèce"
+    },
+    {
+     "source": "parent",
+     "notation": "25G41(...)",
+     "citation": "« fleurs (avec NOM) »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« orchidée »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une orchidée, fleur",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "fleurs",
+      "sorte": "individu",
+      "type": "lex:fleur"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "orchidée",
+      "porte_sur": "e1",
+      "type": "lex:orchidée"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), fleur), type(v(x1), 'orchidée')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Notation à nom sans suffixe : pas de D8. Catégorie : type de plus sur le même référent. Le nom est dans le libellé : différence."
+}

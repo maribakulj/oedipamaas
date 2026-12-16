@@ -1,0 +1,124 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "d4870bda",
+    "notation": "11H(CHARLEMAGNE)59",
+    "langue": "en"
+  },
+  "annotateur": "A8-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "subdivision"
+      ],
+      "etendue": "the Holy Roman emperor Charlemagne; possible attributes: crown, model of church, orb, sceptre, sword - stigmatization of male saint",
+      "precisions": {
+        "subdivision": [
+          "nom_repete"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "la notation 11H(CHARLEMAGNE)59 : un nom entre parenthèses suivi du suffixe 59"
+        },
+        {
+          "source": "parent",
+          "citation": "« the Holy Roman emperor Charlemagne; … - miraculous activities and events ~ male saint »",
+          "notation": "11H(CHARLEMAGNE)5"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "11H(CHARLEMAGNE)5",
+      "mots": "miraculous activities and events",
+      "description": "la rubrique des activités et événements miraculeux"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Charlemagne, empereur romain saint, saint stigmatisé",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": "CHARLEMAGNE",
+            "marque": "non_distinctif",
+            "mots": "Charlemagne"
+          },
+          {
+            "id": "e2",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:emperor",
+            "marque": "non_distinctif",
+            "mots": "emperor"
+          },
+          {
+            "id": "e3",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:holy",
+            "marque": "non_distinctif",
+            "mots": "Holy"
+          },
+          {
+            "id": "e4",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:roman",
+            "marque": "non_distinctif",
+            "mots": "Roman"
+          },
+          {
+            "id": "e5",
+            "nature": "type",
+            "porte_sur": "e1",
+            "type": "lex:male_saint",
+            "marque": "non_distinctif",
+            "mots": "male saint"
+          },
+          {
+            "id": "e6",
+            "nature": "evenement",
+            "predicat": "lex:stigmatization",
+            "marque": "difference",
+            "mots": "stigmatization"
+          },
+          {
+            "id": "e7",
+            "nature": "role",
+            "evenement": "e6",
+            "role": "patient",
+            "participant": "e1",
+            "marque": "difference",
+            "mots": "stigmatization of male saint"
+          }
+        ]
+      },
+      "elements_facultatifs": [
+        {
+          "mots": "crown, model of church, orb, sceptre, sword",
+          "marqueur": "possible attributes"
+        }
+      ],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([nom(v(e1), ['CHARLEMAGNE']), type(v(e1), emperor), propriete(v(e1), holy), propriete(v(e1), roman), type(v(e1), male_saint), evenement(v(e6), stigmatization), role(v(e6), patient, v(e1))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Apposition : « emperor » est un type, « Holy » et « Roman » des propriétés (5.2 : l'autre langue dit « Empereur d'Occident », aucune source d'un seul mot). « male saint » : générique, type de plus. Stigmatisation : nom d'action, Charlemagne patient. Le parent porte tout le gabarit et « male saint » : seule la stigmatisation distingue (aucune sœur)."
+}

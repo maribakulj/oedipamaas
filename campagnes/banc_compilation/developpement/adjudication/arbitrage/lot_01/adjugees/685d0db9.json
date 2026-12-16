@@ -1,0 +1,136 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "685d0db9",
+  "notation": "71E127",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "the Amalekites come to war against the Israelites",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "verbe « come to war against » avec deux groupes de figures"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Amalekites », « war »"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exodus 17:8-16)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un livre biblique suivi de numéros, entre parenthèses"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (Exodus 16) », « (Exodus 15:1-21) » : le même gabarit",
+     "notation": "71E125"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E12",
+   "mots": "Exodus (part II): journey of Israel to Mount Sinai",
+   "description": "le livre et la marche vers le Sinaï, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les Amalécites viennent faire la guerre aux Israélites",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "entite",
+      "nom": [
+       "AMALEKITES"
+      ],
+      "mots": "Amalekites"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:come_to_war",
+      "mots": "come to war"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "mots": "Amalekites come"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "entite",
+      "nom": [
+       "ISRAELITES"
+      ],
+      "mots": "Israelites"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "mots": "against the Israelites"
+     },
+     {
+      "id": "e6",
+      "nature": "distincts",
+      "marque": "difference",
+      "entre": [
+       "e1",
+       "e4"
+      ],
+      "mots": "against"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['AMALEKITES']), evenement(v(ev2), come_to_war), role(v(ev2), agent, v(x1)), nom(v(x4), ['ISRAELITES']), role(v(ev2), patient, v(x4)), distincts(v(x1), v(x4))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. D2 (deux groupes de figures) et D6 (renvoi, hors de Φ). Groupes nommés à majuscule dans les deux langues : des noms (5.3). « come to war » : une locution, un prédicat. L'adversaire est patient (R-14). Les Israélites, non distinctifs par le parent (doute)."
+}

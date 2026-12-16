@@ -1,0 +1,92 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71C11443",
+    "langue": "en"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/ffb91b25.json",
+    "empreinte": "b1079171b9d81ac0647c007a9492c0ed051f932abeda80b72a297923a2ad4327"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/ffb91b25/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/ffb91b25/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "pas de D3",
+      "valeur_Y": "c3 relation_personnage_objet (D3) « Abraham is summoned before Pharaoh, and is ordered to leave Egypt with Sarah »",
+      "valeur_premiere": "pas de D3",
+      "decision": "pas de D3",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« to leave Egypt with Sarah » : « with » dépend du verbe « leave », dans le contenu de l'ordre"
+        }
+      ],
+      "motif": "2.1 et 3.6 : « with » n'est un D3 que « non régi par un verbe » ; il est ici régi par « leave ». De plus, R-13 : les participants du contenu d'un ordre ne sont pas écrits. Adjudication § 4.2 bis : construction sans déclencheur, erreur de la fiche qui la relève.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "Abraham patient de « ordered »",
+      "valeur_Y": "Abraham destinataire de « ordered »",
+      "valeur_premiere": "patient",
+      "decision": "patient",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Abraham … is ordered to leave » : au passif, Abraham est l'objet direct de « order »"
+        }
+      ],
+      "motif": "Point de rôle (O-15). R-7 : l'objet direct d'un verbe transitif tient le rôle patient ; R-27 ne retire à R-7 que le contenu d'une parole (ici le contenu, « leave Egypt with Sarah », est bien en theme dans les deux fiches).",
+      "regles": [
+        "R-7"
+      ]
+    },
+    {
+      "point": "marquage:e3",
+      "valeur_X": "non_distinctif",
+      "valeur_Y": "difference",
+      "valeur_premiere": "non_distinctif",
+      "decision": "non_distinctif",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« Abraham honoured with gifts by Pharaoh » : Abraham et Pharaon, deux figures",
+          "notation": "71C11441"
+        },
+        {
+          "source": "soeurs",
+          "citation": "« God sends plagues upon Pharaoh ~ story of Abraham » : Pharaon et Abraham",
+          "notation": "71C11442"
+        }
+      ],
+      "motif": "Élément distincts(Abraham, Pharaon) (e3 de X, e6 de Y). § 6 : toutes les sœurs contiennent Abraham et Pharaon comme deux figures : non distinctif.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ffb91b25.json",
+  "regles_creees": []
+}

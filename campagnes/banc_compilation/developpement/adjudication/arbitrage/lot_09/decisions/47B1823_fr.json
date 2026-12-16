@@ -1,0 +1,37 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "47B1823",
+  "langue": "fr"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/34f8c442.json",
+  "empreinte": "947a5ef31bb41e845facf093d0d9fcb8b22880507fa7992e4d23b8e80ec07b9a"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/34f8c442/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/34f8c442/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "residu de mots « autres métiers »",
+   "valeur_Y": "residu de mots « autres »",
+   "valeur_premiere": "residu de mots « autres »",
+   "decision": "même Φ ; l'élément residu a pour mots « autres »",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [],
+   "motif": "Les deux Φ disent la même chose (métiers sauf ceux des sœurs, sous l'aspect des boissons). Seuls diffèrent les mots du residu ; le 5.13 donne les mots qui disent l'élément le plus directement : la marque « autres », le référent « métiers » ayant les siens.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/34f8c442.json",
+ "regles_creees": []
+}

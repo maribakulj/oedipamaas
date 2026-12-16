@@ -1,0 +1,91 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "e8eafe27",
+  "notation": "73F2721",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "preaching (and baptizing)",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« preaching » et « baptizing » : deux mots-clés séparés"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« prêchant (et baptisant) » : même structure"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "la parenthèse « (and baptizing) » peut marquer un ajout facultatif ; le guide ne la range pas parmi les facultatifs (5.9)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "73F272",
+   "mots": "acts of Bartholomew",
+   "description": "le cadre des actes de Barthélemy, que le libellé ne reprend pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Barthélemy prêche ou baptise",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Bartholomew",
+      "sorte": "individu",
+      "nom": "BARTHOLOMEW"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "preaching (and baptizing)",
+      "predicat": {
+       "union": [
+        "lex:preach",
+        "lex:baptize"
+       ]
+      }
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "Bartholomew preaching",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['BARTHOLOMEW']), ou([evenement(v(e1), preach), evenement(v(e1), baptize)]), role(v(e1), agent, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Doute : « preaching (and baptizing) » peut être lu (a) comme une énumération (l'un ou l'autre suffit), (b) comme les deux ensemble, (c) comme baptiser facultatif. Aucune source de la feuille n'exclut (b) ni (c) ; je retiens (a) par les mots-clés séparés, sans le garantir. La parenthèse n'a pas de marqueur de 5.9."
+}

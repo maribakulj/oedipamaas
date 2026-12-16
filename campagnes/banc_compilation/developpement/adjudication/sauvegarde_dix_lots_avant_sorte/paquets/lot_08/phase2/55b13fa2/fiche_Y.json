@@ -1,0 +1,73 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "55b13fa2",
+  "notation": "41B123",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "du gaz dégagé par la combustion",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "id": "e1",
+      "marque": "difference",
+      "mots": "gaz",
+      "sorte": "individu",
+      "type": "lex:gaz"
+     },
+     {
+      "nature": "evenement",
+      "id": "e2",
+      "marque": "difference",
+      "mots": "dégagé",
+      "predicat": "lex:dégager"
+     },
+     {
+      "nature": "role",
+      "id": "e3",
+      "marque": "difference",
+      "mots": "gaz dégagé",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1"
+     },
+     {
+      "nature": "referent",
+      "id": "e4",
+      "marque": "non_distinctif",
+      "mots": "combustion",
+      "sorte": "concept",
+      "type": "lex:combustion"
+     },
+     {
+      "nature": "role",
+      "id": "e5",
+      "marque": "difference",
+      "mots": "par la combustion",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e4"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), gaz), evenement(v(e1), 'dégager'), role(v(e1), patient, v(x1)), type(v(x2), combustion), role(v(e1), agent, v(x2))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Aucun déclencheur : un seul « participant » est figuré, la combustion n'est pas une figure. Participe passif avec complément d'agent « par la combustion » : agent (5.6, choix pour une cause non animée). La combustion vient du parent « mode de combustion »."
+}

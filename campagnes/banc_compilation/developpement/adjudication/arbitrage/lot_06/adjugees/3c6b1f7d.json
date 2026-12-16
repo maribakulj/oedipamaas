@@ -1,0 +1,73 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "3c6b1f7d",
+    "notation": "92K11",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [
+    {
+      "id": "c2",
+      "fonctions": [
+        "reference_texte"
+      ],
+      "etendue": "(Ripa)",
+      "precisions": {
+        "reference_texte": [
+          "renvoi_entre_parentheses"
+        ]
+      },
+      "indices": [
+        {
+          "source": "libelle",
+          "citation": "un auteur entre parenthèses après un nom cité (4.? / 3.10)"
+        },
+        {
+          "source": "mots_cles",
+          "citation": "« Ripa »"
+        }
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {
+      "notation": "92K1",
+      "mots": "dieux des fleuves",
+      "description": "le personnage est un dieu-fleuve ; le libellé ne le redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "Achéloüs, ou la figure que Ripa nomme « Acheloo »",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "nom": [
+              "ACHELOUS",
+              "ACHELOO"
+            ],
+            "marque": "difference",
+            "mots": "Achéloüs; 'Acheloo'"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "nom(v(x1), ['ACHELOUS', 'ACHELOO'])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Adjudication (A6), unité venue par O-4. « (histoire d') » est un préfixe de gabarit (4.9). Le point-virgule sépare deux noms de la même figure, Achéloüs et le nom que Ripa lui donne : des appositions, pas de D1 (R-21) ; « 'Acheloo' » est une clé. Les enfants ne traitent que d'Achéloüs (« love-affairs of Achelous ») et les mots-clés donnent les deux noms. « (Ripa) » : D6 renvoi, hors de Φ."
+}

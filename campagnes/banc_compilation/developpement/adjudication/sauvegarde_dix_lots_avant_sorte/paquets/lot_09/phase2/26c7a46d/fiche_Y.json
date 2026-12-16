@@ -1,0 +1,79 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "26c7a46d",
+  "notation": "31AA3332",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [],
+ "contexte_ancetres": [
+  {
+   "notation": "31AA333",
+   "mots": "notions olfactives - AA - figure féminine",
+   "description": "le parent qualifié : une figure féminine incarnant des notions olfactives"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des porteurs d'odeurs, figure féminine",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "porteurs",
+      "sorte": "entite",
+      "type": "lex:porteur"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "odeurs",
+      "sorte": "entite",
+      "type": "lex:odeur"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "d'odeurs",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "figure",
+      "porte_sur": "e1",
+      "type": "lex:figure"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "féminine",
+      "porte_sur": "e1",
+      "propriete": "lex:féminin"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), porteur), type(v(x2), odeur), relation(v(x1), de, v(x2)), type(v(x1), figure), propriete(v(x1), 'féminin')])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "La feuille ne donne qu'un parent (31AA333) : la qualification vient de lui. Je l'attache aux porteurs (4.10), ce que le parent ne fixe pas explicitement. « de » suivi d'une chose : relation lex:de (3.7). Pas de construction pour « - AA - ». Accord singulier/pluriel non réglé."
+}

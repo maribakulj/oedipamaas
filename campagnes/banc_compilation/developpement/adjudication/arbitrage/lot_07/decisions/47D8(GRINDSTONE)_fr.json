@@ -1,0 +1,69 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "47D8(GRINDSTONE)",
+    "langue": "fr"
+  },
+  "arbitre": "A7",
+  "premiere": {
+    "chemin": "premiere/08ab176f.json",
+    "empreinte": "42854df9a0aec7f4520dffd71e1ee85953c552b2b1024311bbfca7257f43477c"
+  },
+  "fiches": {
+    "X": "paquets/lot_07/phase2/08ab176f/fiche_X.json",
+    "Y": "paquets/lot_07/phase2/08ab176f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "e1 (instruments et accessoires : meule à aiguiser) sorte individu",
+      "valeur_Y": "e1 sorte entite",
+      "valeur_premiere": "individu",
+      "decision": "individu (point de sorte, e1)",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« instruments et accessoires … : meule à aiguiser » : la catégorie au pluriel de gabarit, l'espèce au singulier"
+        }
+      ],
+      "motif": "Point de sorte (O-8), référent e1. R-4 : un référent qui porte une catégorie au pluriel de gabarit et une espèce prend la sorte du mot de l'espèce, ici singulier : individu.",
+      "regles": [
+        "R-4"
+      ]
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "« métiers et industries » (X e2) sorte concept",
+      "valeur_Y": "« métiers et industries » (Y e3) sorte entite",
+      "valeur_premiere": "concept (mais dans un theme)",
+      "decision": "entite (point de sorte, « métiers et industries »)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« des métiers et industries » : un pluriel, relié par « des », sans « ~ » ni mot de rubrique"
+        }
+      ],
+      "motif": "Point de sorte (O-8). X et Y écrivent tous deux une relation lex:de (non un theme) : le référent n'est marqué non figuré par rien du libellé. R-25 : sans une telle marque, un pluriel est entite.",
+      "regles": [
+        "R-25"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Ma lecture première écrivait « des » comme le theme du « ~ » du parent et de l'anglais (concept) ; X et Y s'accordent sur une relation lex:de, accord non rouvert (O-9) ; dans cette écriture, la sorte suit R-25."
+  },
+  "fiche_adjugee": "adjugees/08ab176f.json",
+  "regles_creees": []
+}

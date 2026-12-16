@@ -1,0 +1,62 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "7fe66b24", "notation": "94I32", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["relation_personnages"],
+      "etendue": "Telemachus in strife with the suitors",
+      "indices": [
+        {"source": "libelle", "citation": "« strife with » : un nom d'action dont le « with » régi introduit un second participant ; deux figures, Télémaque et les prétendants (D2, 3.5)"},
+        {"source": "autre_langue", "citation": "« Télémaque en conflit avec les prétendants »"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [
+    {"notation": "94I3", "mots": "(Homer, Odyssey I-IV)", "description": "le récit d'Homère, Odyssée I-IV, auquel appartient l'épisode"}
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "une image qui traite de Télémaque sous l'aspect de son conflit avec les prétendants (l'épisode, et non seulement la scène de la querelle)",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "TELEMACHUS", "marque": "non_distinctif", "mots": "Telemachus"},
+          {"id": "e2", "nature": "evenement", "predicat": "lex:strife", "marque": "difference", "mots": "strife"},
+          {"id": "e3", "nature": "role", "evenement": "e2", "role": "agent", "participant": "e1", "marque": "difference", "mots": "Telemachus in strife"},
+          {"id": "e4", "nature": "referent", "sorte": "entite", "type": "lex:suitor", "marque": "non_distinctif", "mots": "suitors"},
+          {"id": "e5", "nature": "role", "evenement": "e2", "role": "co_agent", "participant": "e4", "marque": "difference", "mots": "with"},
+          {"id": "e6", "nature": "distincts", "entre": ["e1", "e4"], "marque": "non_distinctif", "mots": "with"},
+          {"id": "e7", "nature": "theme", "sujets": ["e1"], "aspect": ["e2", "e3", "e4", "e5", "e6"], "marque": "difference", "mots": "Telemachus in strife with the suitors"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e7"], "limite": "L1", "description": "le libellé est une rubrique d'épisode : un lien « au sujet de » entre l'image, Télémaque, et le conflit avec les prétendants"},
+          {"elements": ["e5"], "limite": "L5", "description": "le participant introduit par un « with » régi est co-agent"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "la scène du conflit : Télémaque et les prétendants figurés, en conflit (avec Télémaque agent, les prétendants co-agents)",
+      "point_structurel": "forme_du_libelle",
+      "sources": [
+        {"source": "enfants", "notation": "94I324", "citation": "« Telemachus in Pylus » relève de la notation sans montrer ni prétendants ni conflit : la scène serait plus étroite que la notation"},
+        {"source": "enfants", "notation": "94I323", "citation": "« Telemachus starts out with Mentor, in search of his father » : de même"},
+        {"source": "enfants", "notation": "94I321", "citation": "« Minerva, disguised as Mentes, comes to encourage Telemachus » : de même"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Le D2 (« strife with » : with régi, co-agent, 3.5) reste. Mais trois enfants (Pylos, le départ avec Mentor, Minerve qui encourage) relèvent de la notation sans conflit ni prétendants : la lecture de scène est trop étroite (8.2, comme 73C9). Le libellé est une rubrique d'épisode : un theme (sujet Télémaque, aspect le conflit), L1. Télémaque et les prétendants sont dans le parent : non distinctifs."
+}

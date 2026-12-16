@@ -1,0 +1,6 @@
+fr codes {'exploratoire': 68512, 'appui_lexical_direct': 2126, 'hors_usage': 1013} | codes dont une preuve acceptee est sans appui lexical: 163 dont classes appui_lexical_direct: 0
+  mot_egal_type hors appui_lexical_direct (statut, complet, usage): {('etablissable', True, 'exploratoire'): 121, ('candidat', True, 'exploratoire'): 42}
+  verdicts des preuves: {'accepte': 111594, 'non_verifie': 582}
+en codes {'exploratoire': 17081, 'appui_lexical_direct': 1900, 'hors_usage': 50} | codes dont une preuve acceptee est sans appui lexical: 267 dont classes appui_lexical_direct: 0
+  mot_egal_type hors appui_lexical_direct (statut, complet, usage): {('etablissable', True, 'exploratoire'): 146, ('candidat', True, 'exploratoire'): 121}
+  verdicts des preuves: {'accepte': 26118}

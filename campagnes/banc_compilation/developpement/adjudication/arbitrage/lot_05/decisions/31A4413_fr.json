@@ -1,0 +1,64 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "31A4413",
+    "langue": "fr"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/ed83d575.json",
+    "empreinte": "58c2390e4cf10593ab8eddf986846793685256554ec35e58861489f7224efb6e"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/ed83d575/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/ed83d575/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "nombre 1 sur l'œil, sans quantification",
+      "valeur_Y": "nombre 1 et quantification « seul » sur l'œil",
+      "valeur_premiere": "nombre 1 et quantification « seul »",
+      "decision": "quantification exclusive « seul » (écriture de Y)",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« n'ayant qu'un seul oeil » : « ne … que » et « seul » excluent tout autre œil"
+        }
+      ],
+      "motif": "Le 4.6 (Dans Φ) le dit : « seul », « tous », « only » sont des quantifications, limite L8. X lit « seul » comme un intensif du numéral, ce que le texte exclut.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "representable_equivalente",
+      "valeur_Y": "non_representable (L8)",
+      "valeur_premiere": "non_representable (L8)",
+      "decision": "non_representable",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« qu'un seul » : quantification exclusive"
+        }
+      ],
+      "motif": "Conséquence du point l1.phi : la quantification exclusive n'a pas d'expression (7.3, L8) ni de requête plus forte qui l'exprime ; la lecture est non représentable.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/ed83d575.json",
+  "regles_creees": []
+}

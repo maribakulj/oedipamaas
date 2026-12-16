@@ -1,0 +1,50 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "98C(SULPICIA)8",
+  "langue": "en"
+ },
+ "arbitre": "S2",
+ "premiere": {
+  "chemin": "premiere/u063.json",
+  "empreinte": "3578d1a62a9e80cf4e2d865569c3cc89b02d96db137bd0f0df823ce12a30d8b0"
+ },
+ "fiches": {
+  "X": "paquets/u063/fiche_X.json",
+  "Y": "paquets/u063/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "un theme, sujet Sulpicia, aspect les extensions ; union de deux propriétés (« clearly legendary » un terme)",
+   "valeur_Y": "un theme, sujets Sulpicia et les extensions, aspect le générique ; trois propriétés séparées",
+   "valeur_premiere": "un theme, sujet Sulpicia (type lex:person), aspect les extensions ; union lex:fabulous / lex:clearly_legendary",
+   "decision": "un theme de sujet Sulpicia (le générique en type sur elle), d'aspect les extensions et leur propriété ; « clearly legendary » en un terme",
+   "retenue": "X",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« fabulous, clearly legendary extensions » : « clearly » porte sur « legendary », non sur « extensions »"
+    },
+    {
+     "source": "libelle",
+     "citation": "« ~ person from classical history » : le générique qui reprend Sulpicia"
+    }
+   ],
+   "motif": "R-28 : « R ~ G » d'une notation à nom donne un seul theme, de sujet la figure (le générique en type sur elle), d'aspect les éléments de la rubrique. Y prend la rubrique pour sujet et le générique pour aspect. Y fait en outre de l'adverbe « clearly » une propriété des adjonctions, ce que le libellé ne dit pas.",
+   "regles": [
+    "R-28"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/u063.json",
+ "regles_creees": []
+}

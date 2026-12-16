@@ -1,0 +1,70 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {"id": "336ae9d2", "notation": "98C(LIVIA)3", "langue": "en"},
+  "annotateur": "A2-premiere",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": ["subdivision"],
+      "etendue": "(story of) Livia - representations to which the NAME of a person from classical history may be attached",
+      "precisions": {"subdivision": ["nom_repete"]},
+      "indices": [
+        {"source": "libelle", "citation": "la notation 98C(LIVIA)3 : un nom entre parenthèses suivi du suffixe 3 ; le libellé nomme Livia"},
+        {"source": "soeurs", "notation": "98C(LIVIA)1", "citation": "« (story of) Livia - early life, infancy, upbringing of person from classical history » : le gabarit où le générique tient la place du nom"},
+        {"source": "parent", "notation": "98C(LIVIA)", "citation": "« (story of) Livia »"}
+      ],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": ["genre"],
+      "etendue": "representations to which the NAME of a person from classical history may be attached",
+      "precisions": {"genre": ["genre_et_sujet"]},
+      "indices": [
+        {"source": "libelle", "citation": "le gabarit « representations to which the NAME of … may be attached » (4.1) : la figure de la notation est le sujet"}
+      ],
+      "contre_indices": []
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "des représentations auxquelles on peut apposer le nom de Livia, personne de l'histoire classique",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {"id": "e1", "nature": "referent", "sorte": "individu", "nom": "LIVIA", "marque": "non_distinctif", "mots": "Livia"},
+          {"id": "e2", "nature": "type", "porte_sur": "e1", "type": "lex:person", "marque": "difference", "mots": "person"},
+          {"id": "e3", "nature": "referent", "sorte": "concept", "type": "lex:history", "marque": "difference", "mots": "history"},
+          {"id": "e4", "nature": "propriete", "porte_sur": "e3", "propriete": "lex:classical", "marque": "difference", "mots": "classical"},
+          {"id": "e5", "nature": "relation", "de": "e1", "relation": "lex:from", "vers": "e3", "marque": "difference", "mots": "from"},
+          {"id": "e6", "nature": "genre", "genre": "lex:representation", "marque": "difference", "mots": "representations"},
+          {"id": "e7", "nature": "sujet_oeuvre", "sujets": ["e1"], "marque": "difference", "mots": "NAME"}
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "non_representable",
+        "elements_hors_langage": [
+          {"elements": ["e7"], "limite": "L3", "description": "le lien entre l'œuvre (la représentation) et la figure qu'elle représente"}
+        ]
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "Livia et une autre personne de l'histoire classique, distincte d'elle, dont le nom s'appose aux représentations",
+      "point_structurel": "rattachement",
+      "sources": [
+        {"source": "soeurs", "notation": "98C(LIVIA)6", "citation": "« (story of) Livia - suffering, misfortune of person from classical history » : le gabarit de la notation à nom, où le générique désigne Livia"},
+        {"source": "parent", "notation": "98C(LIVIA)", "citation": "« (story of) Livia » : la figure de la notation"}
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "D8 (nom répété) et D7 du gabarit (4.1, genre_et_sujet) : le genre representation, la figure, sujet_oeuvre (L3). « (story of) », le tiret, « NAME » et la modalité « may » sont du gabarit. Le générique « a person » est Livia (4.9) : un type de plus, sans second référent, et « of » devant lui n'est pas un D4 (3.7). « from classical history » se décompose (5.2). Livia est dans le parent ; le générique manque à deux sœurs (5 et 9) : différence."
+}

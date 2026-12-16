@@ -1,0 +1,51 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "71F311",
+    "langue": "fr"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/4b2c07ad.json",
+    "empreinte": "df9ce654a4292097d78cf11ce356dfa64b89d1b3e0ec97e79fddeedf3c31eb31"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/4b2c07ad/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/4b2c07ad/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "naissance en événement, Samson patient, rôle theme de l'annonce vers l'événement",
+      "valeur_Y": "contenu de l'annonce : référent concept lex:naissance_de_samson, rôle theme",
+      "valeur_premiere": "contenu de l'annonce : référent concept lex:naissance_de_samson, rôle theme",
+      "decision": "le contenu de l'annonce, non figuré : référent concept, rôle theme",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "soeurs",
+          "citation": "« la naissance de Samson » : la naissance figurée est une autre notation",
+          "notation": "71F315"
+        },
+        {
+          "source": "enfants",
+          "citation": "« Manoah apprend de sa femme l'apparition de l'ange » : l'annonce, sans naissance",
+          "notation": "71F3111"
+        }
+      ],
+      "motif": "Une annonce est une parole ; le 5.6 écrit le contenu d'une parole en référent concept, rôle theme, sans ses participants. X exige une naissance figurée, ce que la sœur 71F315 couvre et que l'enfant 71F3111 ne montre pas. Critère général écrit en règle proposée A4-2.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "Sur le point jugé, la décision est celle de la lecture première. L'étendue du D4 diffère : la lecture première prenait « femme de Manoah », les deux fiches « la femme de Manoah » (2.2 : le possédé avec ses déterminants) ; accord gardé."
+  },
+  "fiche_adjugee": "adjugees/4b2c07ad.json",
+  "regles_creees": []
+}

@@ -1,0 +1,21 @@
+### 10bffd5a — 92B1121 (en)
+
+- **Libellé (en)** : Amalthea, the nymph, usually in the shape of a goat, suckles the new-born Jupiter
+- **Libellé (fr)** : la nymphe Amalthée, généralement sous la forme d'une chèvre, allaite Jupiter, nouveau-né
+- **Parent(s)** :
+  - 92B112 — en : infancy, upbringing of Jupiter ; fr : enfance, éducation de Jupiter
+- **Sœurs** :
+  - 92B1122 — en : the nymphs fill the horn of the goat Amalthea with flowers and fruits; it thus becomes the Cornucopia ; fr : les nymphes remplissent la corne de la chèvre Amalthée de fleurs et de fruits, celle-ci devient ainsi la Corne d'Abondance
+- **Enfants** :
+  - 92B11211 — en : the infant Jupiter is guarded by the Curetes ; fr : le petit Jupiter est gardé par les Curètes
+- **Mots-clés (en)** :
+  - Amalthea
+  - goat
+  - suckling
+  - transformation
+- **Mots-clés (fr)** :
+  - Amalthée
+  - allaiter
+  - chèvre
+  - transformation
+- **Notes** : non disponibles dans la base

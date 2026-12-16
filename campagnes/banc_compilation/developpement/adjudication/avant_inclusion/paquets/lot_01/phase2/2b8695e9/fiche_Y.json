@@ -1,0 +1,119 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "2b8695e9",
+  "notation": "31A262321",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "epithetes_coordonnees"
+   ],
+   "etendue": "bent and drawn up",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux participes coordonnés qui qualifient la même jambe (« the other leg … bent and drawn up »)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "parent",
+     "notation": "31A26232",
+     "citation": "« bent » seul : la qualité « drawn up » s'ajoute, elle ne l'alterne pas"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une position debout sur une jambe, l'autre jambe à l'avant, fléchie et relevée",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "standing",
+      "predicat": "lex:stand"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "one leg",
+      "sorte": "individu",
+      "type": "lex:leg"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "non_distinctif",
+      "mots": "on one leg",
+      "evenement": "e1",
+      "role": "lieu",
+      "participant": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "other leg",
+      "sorte": "individu",
+      "type": "lex:leg"
+     },
+     {
+      "id": "e5",
+      "nature": "distincts",
+      "marque": "non_distinctif",
+      "mots": "the other leg",
+      "entre": [
+       "e2",
+       "e4"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "forward",
+      "porte_sur": "e4",
+      "propriete": "lex:forward"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "bent",
+      "porte_sur": "e4",
+      "propriete": "lex:bent"
+     },
+     {
+      "id": "e8",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "drawn up",
+      "porte_sur": "e4",
+      "propriete": "lex:drawn_up"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([evenement(v(ev1), stand), type(v(x2), leg), role(v(ev1), lieu, v(x2)), type(v(x4), leg), distincts(v(x2), v(x4)), propriete(v(x4), forward), propriete(v(x4), bent), propriete(v(x4), drawn_up)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Sujet de « standing » non dit, ni dans le parent : pas de référent inventé (5.8). D1 de participes sur une jambe : « épithètes coordonnées » est la fonction la plus proche (3.12 parle de figure), à défaut d'`autre`. Deux éléments propriete pour marquer séparément « bent » (parent) et « drawn up »."
+}

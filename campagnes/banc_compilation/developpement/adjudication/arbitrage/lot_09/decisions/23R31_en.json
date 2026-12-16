@@ -1,0 +1,46 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "23R31",
+  "langue": "en"
+ },
+ "arbitre": "A9",
+ "premiere": {
+  "chemin": "premiere/67a93ab6.json",
+  "empreinte": "c09f3ad702fe4a6fc36ae05f260c33f26145085fccc49cb86a48439efadff348"
+ },
+ "fiches": {
+  "X": "paquets/lot_09/phase2/67a93ab6/fiche_X.json",
+  "Y": "paquets/lot_09/phase2/67a93ab6/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "« day » : référent de sorte concept",
+   "valeur_Y": "« day » : référent de sorte individu",
+   "valeur_premiere": "individu",
+   "decision": "point de sorte : individu (vaut pour l1 et l2)",
+   "retenue": "Y",
+   "classement": "erreur_annotation",
+   "erreur_de": [
+    "X"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« of the day » : un nom au singulier, sans « ~ », ni parole, ni but"
+    }
+   ],
+   "motif": "Point de sorte (O-8). R-25 : la sorte concept ne se donne qu'à un référent que le libellé marque comme non figuré ; sans marque, un référent au singulier est individu (5.13). Vaut pour les deux lectures.",
+   "regles": [
+    "R-25"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/67a93ab6.json",
+ "regles_creees": []
+}

@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(WILLIBRORD)",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/17eb51b1.json",
+    "empreinte": "9579ac3f4f85db035442b2297ad0d62d473b1d5a1f814ecb250895240ac0347a"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/17eb51b1/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/17eb51b1/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "« 'l'apôtre de la Frise' » en concept déclaré oc:apotre_de_la_frise (q_ref : apotre_de_la_frise sans oc:)",
+      "valeur_Y": "« apôtre de la Frise » en lex:apôtre_de_la_frise, sans concept",
+      "valeur_premiere": "concept déclaré oc:apotre_de_la_frise",
+      "decision": "Φ de X : « 'l'apôtre de la Frise' » est un sens marqué par les guillemets, concept oc:apotre_de_la_frise ; son q_ref écrit 'oc:apotre_de_la_frise'.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "'l'apôtre de la Frise'"
+        }
+      ],
+      "motif": "Le 5.4 compte les guillemets parmi les marques d'un sens marqué, et le § 4.3 de l'adjudication l'applique : concept oc:, non lex:. Le q_ref de X écrivait le concept comme un lemme (écart q_ref/Φ non relevé) : la fiche adjugée l'écrit 'oc:apotre_de_la_frise' (7.1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première ne relevait aucune construction : la virgule entre « archevêque d'Utrecht » et « 'l'apôtre de la Frise' » sépare des appositions (R-15). X et Y s'accordent sur un D1 d'épithètes coordonnées, avant R-15 : accord non rouvert (O-10), listé."
+  },
+  "fiche_adjugee": "adjugees/17eb51b1.json"
+}

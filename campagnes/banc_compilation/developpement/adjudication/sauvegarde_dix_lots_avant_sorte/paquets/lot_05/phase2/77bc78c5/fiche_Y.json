@@ -1,0 +1,126 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "77bc78c5",
+  "notation": "25FF62",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "cheval marin, hippocampe",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« hippocampe » seul parmi les termes coordonnés (« cheval » n'est qu'un mot de « cheval marin », il ne compte pas, 3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "autre"
+   ],
+   "etendue": "cheval/poisson",
+   "description": "deux composantes d'un hybride (« / » entre deux noms) : la créature réunit un cheval et un poisson",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« (cheval/poisson) » puis « monstre hybride » : l'hybride réunit les deux"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« (horse/fish) (mythological hybrid monster) »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "un cheval marin ou hippocampe, monstre hybride mythologique, réunissant cheval et poisson",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "cheval marin, hippocampe",
+      "sorte": "individu",
+      "type": {
+       "union": [
+        "lex:cheval_marin",
+        "lex:hippocampe"
+       ]
+      }
+     },
+     {
+      "id": "e2",
+      "nature": "autre",
+      "marque": "difference",
+      "mots": "cheval/poisson",
+      "description": "composantes de l'hybride : cheval et poisson",
+      "porte_sur": [
+       "e1"
+      ]
+     },
+     {
+      "id": "e3",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "monstre",
+      "porte_sur": "e1",
+      "type": "lex:monstre"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "hybride",
+      "porte_sur": "e1",
+      "propriete": "lex:hybride"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "difference",
+      "mots": "mythologique",
+      "porte_sur": "e1",
+      "propriete": "lex:mythologique"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e2"
+      ],
+      "limite": "autre",
+      "description": "la composition d'un hybride (cheval et poisson), que le langage ne dit pas"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "basse",
+ "commentaire": "Deux parents (25F62 poissons osseux ; 25FF6 animaux fabuleux ~ poissons). Doutes : la fonction du « / » (autre, faute d'une fonction listée : une conjonction de types serait une autre écriture) ; « (monstre hybride mythologique) » écrit comme types de plus, non comme synonyme."
+}

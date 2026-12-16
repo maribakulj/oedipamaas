@@ -1,0 +1,95 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "92L211",
+  "langue": "fr"
+ },
+ "arbitre": "A1",
+ "premiere": {
+  "chemin": "premiere/a7057432.json",
+  "empreinte": "d0fefa93229f876a654ee8d227a7ced5370494f94fefd194973cf7587467380f"
+ },
+ "fiches": {
+  "X": "paquets/lot_01/phase2/a7057432/fiche_X.json",
+  "Y": "paquets/lot_01/phase2/a7057432/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "c1.etendue",
+   "valeur_X": "D1 « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux » (synonymes)",
+   "valeur_Y": "D1 « Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) » (synonymes)",
+   "valeur_premiere": "aucun D1 (une chaîne d'appositions)",
+   "decision": "aucun D1 : la chaîne des noms et des titres est une suite d'appositions",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (histoire de) Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) - naissance » : des noms et des titres d'une seule déesse, sujet d'une seule naissance"
+    }
+   ],
+   "motif": "Le 2.1 exclut l'apposition des déclencheurs (« Hypéride, l'orateur »). Les termes désignent tous la même figure, qui n'a qu'une naissance : R-15 en fait une chaîne d'appositions (clés et types), non un D1 de synonymes. La question de l'étendue tombe avec la construction.",
+   "regles": [
+    "R-15"
+   ]
+  },
+  {
+   "point": "constructions",
+   "valeur_X": "pas de D4",
+   "valeur_Y": "pas de D4 (« Mère des Dieux » lu comme surnom)",
+   "valeur_premiere": "D4 « Mère des Dieux »",
+   "decision": "un D4 possession_parente « Mère des Dieux »",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« Mère des Dieux » : un nom de parenté suivi de son complément"
+    }
+   ],
+   "motif": "Le D4 (2.1) comprend « un nom de parenté avec son complément ». « Mère des Dieux » est une désignation à nom commun, donc un type, non un surnom (R-15) : le déclencheur est présent, les deux fiches l'oublient.",
+   "regles": [
+    "R-15"
+   ]
+  },
+  {
+   "point": "l1.phi",
+   "valeur_X": "clés CYBELE, RHEA CYBELE, GRANDE DEESSE, MERE DES DIEUX, BERECYNTIA ; aucun type",
+   "valeur_Y": "clés CYBELE, RHEA CYBELE, BERECYNTIA ; « Grande Déesse », « Mère des Dieux » ni clés ni éléments (surnoms)",
+   "valeur_premiere": "clés CYBELE, RHEA CYBELE, BERECYNTIA ; types lex:déesse (propriété lex:grand) et lex:mère, les dieux reliés par lex:de",
+   "decision": "lecture première",
+   "retenue": "premiere",
+   "classement": "erreur_des_deux",
+   "erreur_de": [
+    "X",
+    "Y"
+   ],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« (histoire de) Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia) - naissance » : des noms et des titres d'une seule déesse, sujet d'une seule naissance"
+    }
+   ],
+   "motif": "Un titre n'est pas une clé (5.3) : X est exclu. Le 5.3 ne fait surnoms que des épithètes adjectivales (« le Grand », « the Elder ») et types les noms communs à majuscule : « Grande Déesse », « Mère des Dieux » sont des types (R-15), que Y omet. Les dieux, complément de « Mère », sont un référent (3.7).",
+   "regles": [
+    "R-15"
+   ]
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/a7057432.json",
+ "regles_creees": [
+  "R-15"
+ ]
+}

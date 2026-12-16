@@ -1,0 +1,122 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "cd163eb0",
+  "notation": "71E1134",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "relation_personnages"
+   ],
+   "etendue": "Moses' marriage with Zipporah",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« marriage with » : un nom d'action, « with » régi par lui, deux figures : Moses et Zipporah"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« mariage de Moïse et de Séphorah » : deux participants"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« Moses' » est ici le participant du nom d'action, non un possesseur : pas de D4 (3.7, par analogie avec « of »)"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E113",
+   "mots": "Moses and his people; the flight to Midian (Exodus 2:11-25)",
+   "description": "le parent : Moïse et son peuple, la fuite à Madiân ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "le mariage de Moïse avec Séphora",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOSES",
+      "marque": "non_distinctif",
+      "mots": "Moses"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "ZIPPORAH",
+      "marque": "difference",
+      "mots": "Zipporah"
+     },
+     {
+      "id": "e3",
+      "nature": "distincts",
+      "entre": [
+       "e1",
+       "e2"
+      ],
+      "marque": "difference",
+      "mots": "with"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "predicat": "lex:marriage",
+      "marque": "difference",
+      "mots": "marriage"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Moses' marriage"
+     },
+     {
+      "id": "e6",
+      "nature": "role",
+      "evenement": "e4",
+      "role": "co_agent",
+      "participant": "e2",
+      "marque": "difference",
+      "mots": "with Zipporah"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_seulement_plus_forte",
+    "q_ref": "et([nom(v(x), ['MOSES']), nom(v(y), ['ZIPPORAH']), distincts(v(x), v(y)), evenement(v(e), marriage), role(v(e), agent, v(x)), role(v(e), agent, v(y))])",
+    "ajout": "Zipporah agent de l'événement, et non seulement co_agent",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L5"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D2 par « with » régi par le nom d'action (3.5) : Zipporah en co_agent, lecture plus forte. Le génitif « Moses' » devant un nom d'action : le guide cite « 's » comme déclencheur D4 sans l'exception du nom d'action ; je ne relève pas de D4 (même raison que pour « of »). Moïse est dans le parent : non_distinctif."
+}

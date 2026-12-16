@@ -1,0 +1,44 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "12A6363",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/7d2828ca.json",
+    "empreinte": "768d6d86641495a5b1843fb80db8e19a9675a580337fcb2977f3adc2335b662b"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/7d2828ca/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/7d2828ca/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.etendue",
+      "valeur_X": "D1 enumeration d'étendue « card and dice games »",
+      "valeur_Y": "D1 enumeration d'étendue « card and dice »",
+      "valeur_premiere": "D1 enumeration d'étendue « card and dice games »",
+      "decision": "Étendue du D1 : « card and dice games », du premier mot du premier terme au dernier mot du dernier terme.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "card and dice games played at 'Hanukkah'"
+        }
+      ],
+      "motif": "Le 2.2 fait aller l'étendue d'un D1 jusqu'au dernier mot du dernier terme, ici « dice games » ; « games » est la tête du second terme, élidée dans le premier (D13 sur « card »), non un complément commun, comme « armes à manche et d'hast » (3.11 : D1 sur tout le groupe). L'étendue de Y rend R-F1 indéterminé (O-4) ; corrigée, l'union de e1 la satisfait.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écrivait « played at » par un événement lex:play (les jeux en patient) et une relation lex:at partant de l'événement (R-3, R-7). X et Y, d'accord, écrivent la relation lex:played_at des jeux vers Hanukkah, que le 5.2 donne explicitement (un participe et sa préposition, ensemble). L'unité est venue par O-4, ce qui permettait de rouvrir l'accord, mais il est conforme au texte du guide : il n'est pas rouvert."
+  },
+  "fiche_adjugee": "adjugees/7d2828ca.json"
+}

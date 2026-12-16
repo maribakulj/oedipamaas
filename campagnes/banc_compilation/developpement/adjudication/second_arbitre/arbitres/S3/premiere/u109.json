@@ -1,0 +1,109 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d31ad6b9",
+  "notation": "92L7213",
+  "langue": "fr"
+ },
+ "annotateur": "S3-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et relations",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "deux noms nus coordonnés ; aucune source de synonymie (pas de mot-clé en français ; l'autre langue est fautive, E-7)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "non-agressives, amicales ou neutres",
+   "precisions": {
+    "variante_alternative": [
+     "alternative_explicite"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« ou » entre trois épithètes de même niveau"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des activités ou relations de Chiron, non agressives, amicales ou neutres",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "CHIRON",
+      "marque": "non_distinctif",
+      "mots": "Chiron"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:relation"
+       ]
+      },
+      "marque": "difference",
+      "mots": "activités et relations"
+     },
+     {
+      "id": "e3",
+      "nature": "propriete",
+      "porte_sur": "e2",
+      "propriete": {
+       "union": [
+        "lex:non_agressif",
+        "lex:amical",
+        "lex:neutre"
+       ]
+      },
+      "marque": "difference",
+      "mots": "non-agressives, amicales ou neutres"
+     },
+     {
+      "id": "e4",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "de Chiron"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(c), ['CHIRON']), ou([evenement(v(e), 'activité'), evenement(v(e), relation)]), ou([propriete(v(e), non_agressif), propriete(v(e), amical), propriete(v(e), neutre)]), role(v(e), agent, v(c))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Libellé français fautif dans la ressource (E-7 : il ne dit pas ce que dit l'anglais) ; jugé sur lui-même, sans l'autre langue ni les libellés français des sœurs, mêlés. « activités et relations » : nom d'action, « de Chiron » agent, sans D4 (2.1, 5.6). Deux D1 : énumération des têtes, alternative des épithètes (union de propriétés). Chiron vient du parent : non distinctif."
+}

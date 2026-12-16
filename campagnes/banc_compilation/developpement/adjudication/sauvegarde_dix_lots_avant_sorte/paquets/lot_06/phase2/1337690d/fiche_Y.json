@@ -1,0 +1,120 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "1337690d",
+  "notation": "71E126",
+  "langue": "fr"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "reference_texte"
+   ],
+   "etendue": "(Exode 17:1-7; Nombres 20:2-13)",
+   "precisions": {
+    "reference_texte": [
+     "renvoi_entre_parentheses"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "des livres suivis de numéros entre parenthèses, après un intitulé"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« Exode 17 », « Nombres 20 »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "71E12",
+   "mots": "Exode (2ième part.) : la marche d'Israël vers le mont Sinaï",
+   "description": "la période de l'Exode ; le libellé ne la redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Moïse frappe l'eau du rocher",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": "MOISE",
+      "marque": "difference",
+      "mots": "Moïse"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": "lex:frapper",
+      "marque": "difference",
+      "mots": "frappe"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "Moïse frappe"
+     },
+     {
+      "id": "e4",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:eau",
+      "marque": "difference",
+      "mots": "eau"
+     },
+     {
+      "id": "e5",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e4",
+      "marque": "difference",
+      "mots": "frappe l'eau"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:rocher",
+      "marque": "difference",
+      "mots": "rocher"
+     },
+     {
+      "id": "e7",
+      "nature": "relation",
+      "de": "e4",
+      "relation": "lex:de",
+      "vers": "e6",
+      "marque": "difference",
+      "mots": "du"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['MOISE']), evenement(v(ev2), frapper), role(v(ev2), agent, v(x1)), type(v(x4), eau), role(v(ev2), patient, v(x4)), type(v(x6), rocher), relation(v(x4), de, v(x6))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Une seule figure (Moïse) : pas de D2 ; « du rocher » : de + chose, relation sans construction (3.7). Le « ; » et le « : » du renvoi sont dans la partie exclue. L'anglais : « striking water from the rock » : l'origine ; sens de « de » laissé ouvert."
+}

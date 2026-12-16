@@ -1,0 +1,71 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "e0a519f4",
+    "notation": "11Q73112",
+    "langue": "fr"
+  },
+  "annotateur": "adjudication",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "11Q7311",
+      "mots": "la Sainte Messe (service divin, principalement celui de l'Église catholique)",
+      "description": "le parent : la Messe ; le libellé la reprend"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "la deuxième partie de la Messe",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:partie",
+            "marque": "non_distinctif",
+            "mots": "partie"
+          },
+          {
+            "id": "e2",
+            "nature": "propriete",
+            "porte_sur": "e1",
+            "propriete": "lex:deuxième",
+            "marque": "difference",
+            "mots": "deuxième"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "type": "lex:messe",
+            "marque": "non_distinctif",
+            "mots": "Messe"
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e3",
+            "marque": "non_distinctif",
+            "mots": "de"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(x), partie), propriete(v(x), 'deuxième'), type(v(y), messe), relation(v(x), de, v(y))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "Adjudication : aucun déclencheur. « deuxième » est un ordinal de rang (4.6), propriété ; « partie de la Messe » : partie et tout, relation lex:de (3.7) ; « Messe » est un type (5.3). La partie, la messe et leur relation sont dans toutes les sœurs : non distinctives ; seul l'ordinal distingue."
+}

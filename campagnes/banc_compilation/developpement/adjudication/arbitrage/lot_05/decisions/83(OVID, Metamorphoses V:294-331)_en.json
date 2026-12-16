@@ -1,0 +1,63 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "83(OVID, Metamorphoses V:294-331)",
+    "langue": "en"
+  },
+  "arbitre": "A5",
+  "premiere": {
+    "chemin": "premiere/b85b82b6.json",
+    "empreinte": "14a05b4c3cc21db654d4d6a519b20b8c292d7c5742ebce934271bdde95563ec8"
+  },
+  "fiches": {
+    "X": "paquets/lot_05/phase2/b85b82b6/fiche_X.json",
+    "Y": "paquets/lot_05/phase2/b85b82b6/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c2.fonctions",
+      "valeur_X": "coordination_entites, designation_d_episode",
+      "valeur_Y": "coordination_entites, copresence",
+      "valeur_premiere": "coordination_entites, designation_d_episode",
+      "decision": "designation_d_episode",
+      "retenue": "X",
+      "classement": "desaccord_de_forme",
+      "erreur_de": [],
+      "sources": [
+        {
+          "source": "parent",
+          "citation": "« Perseus, Calliope, Proserpine, Arethusa, The Pierides » : un livre des Métamorphoses, recueil de récits",
+          "notation": "83(OVID, Metamorphoses V)"
+        }
+      ],
+      "motif": "Précision sans effet sur Φ (4.2 bis) : forme. Le 3.3 donne designation_d_episode quand le parent est un recueil de récits ; c'est le cas.",
+      "regles": []
+    },
+    {
+      "point": "l1.representabilite",
+      "valeur_X": "plus forte ; Q : les deux groupes agents (Φ sans l'élément autre)",
+      "valeur_Y": "plus forte ; Q : les deux groupes agents et patients du même concours",
+      "valeur_premiere": "plus forte ; Q : agents et patients croisés",
+      "decision": "Q de Y",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« contest between the Pierides and the Muses » : réciprocité"
+        }
+      ],
+      "motif": "Le 7.2 veut une Q qui exprime chaque élément de Φ, exactement ou par une condition plus précise. La Q de X n'est que Φ sans l'élément de réciprocité : elle ne l'exprime pas. Celle de Y l'exprime par les rôles croisés, comme l'exemple du 7.2 (« X and Y embracing »). Q réécrite sur les identifiants de Φ.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/b85b82b6.json",
+  "regles_creees": []
+}

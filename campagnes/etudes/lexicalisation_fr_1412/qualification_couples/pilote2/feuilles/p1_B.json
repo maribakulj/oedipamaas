@@ -1,0 +1,374 @@
+{
+ "titre": "Feuille d'annotation lexicale, jugement 1 : le mot français et ce sens",
+ "question": "« Le mot français donné a-t-il ce sens, dans cette catégorie grammaticale ? »",
+ "regles": [
+  "Juge d'après ta connaissance du français. Les mots anglais et la glose ne servent qu'à décrire le sens ; ils ne prouvent rien.",
+  "oui : le mot est employé en français avec ce sens (même spécialisé, rare ou vieilli, mais attesté).",
+  "non : le mot n'a pas ce sens. Donne un motif.",
+  "indecidable : tu ne peux pas trancher après réflexion (mot trop rare, sens trop vague). Ne l'emploie pas par prudence.",
+  "Les majuscules et les minuscules comptent : la ou les formes données sont celles à juger."
+ ],
+ "motifs_si_non": {
+  "autre_sens": "le mot existe dans cette catégorie, mais avec d'autres sens (pas celui-ci)",
+  "sens_voisin": "le mot a un sens proche (plus général, plus précis ou apparenté), mais pas exactement celui-ci",
+  "autre_categorie": "le mot existe en français, mais pas dans cette catégorie grammaticale",
+  "autre_casse": "ce sens est celui d'une forme écrite avec une autre casse (nom propre, sigle, majuscule), pas du mot tel qu'il est écrit en minuscules",
+  "mot_absent": "le mot n'existe pas en français sous cette forme",
+  "autre": "autre (préciser)"
+ },
+ "format_de_reponse": {
+  "description": "Réponse attendue : un fichier JSON, une liste d'objets, un par élément de la feuille : {id, reponse, motif (seulement si reponse vaut non), justification}.",
+  "cles": {
+   "id": "l'identifiant opaque de l'élément, recopié",
+   "reponse": "oui | non | indecidable",
+   "motif": "un des codes de motifs_si_non ; absent si la réponse n'est pas non",
+   "justification": "une ligne"
+  },
+  "exemple": [
+   {
+    "id": "00000000",
+    "reponse": "oui",
+    "justification": "..."
+   },
+   {
+    "id": "00000001",
+    "reponse": "non",
+    "motif": "autre_sens",
+    "justification": "..."
+   }
+  ]
+ },
+ "elements": [
+  {
+   "id": "b9974fca",
+   "mot": "sous-entendu",
+   "categorie": "adjectif",
+   "sens": {
+    "lemmes_en": [
+     "silent",
+     "tacit",
+     "understood"
+    ],
+    "glose_en": "implied by or inferred from actions or statements; \"gave silent consent\"; \"a tacit agreement\"; \"the understood provisos of a custody agreement\"",
+    "hyperonymes": [
+     {
+      "relation": "sens voisin (adjectif proche)",
+      "lemmes_en": [
+       "implicit",
+       "inexplicit"
+      ],
+      "glose_en": "implied though not directly expressed; inherent in the nature of something; \"an implicit agreement not to raise the subject\"; \"there was implicit criticism in his voice\"; \"anger was implicit in the argument\"; \"the oak is implicit in the acorn\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "776e8529",
+   "mot": "lacet",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "lace"
+    ],
+    "glose_en": "a delicate decorative fabric woven in an open web of symmetrical patterns",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "fabric",
+       "cloth",
+       "material",
+       "textile"
+      ],
+      "glose_en": "artifact made by weaving or felting or knitting or crocheting natural or synthetic fibers; \"the fabric in the curtains was light and semitransparent\"; \"woven cloth originated in Mesopotamia around 5000 BC\"; \"she measured off enough material for a dress\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "e546c2b0",
+   "mot": "suspicion",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "suspicion",
+     "suspiciousness"
+    ],
+    "glose_en": "being of a suspicious nature; \"his suspiciousness destroyed his marriage\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "distrust",
+       "distrustfulness",
+       "mistrust"
+      ],
+      "glose_en": "the trait of not trusting others"
+     }
+    ]
+   }
+  },
+  {
+   "id": "954ca221",
+   "mot": "agence",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "agency",
+     "federal agency",
+     "government agency",
+     "bureau",
+     "office",
+     "authority"
+    ],
+    "glose_en": "an administrative unit of government; \"the Central Intelligence Agency\"; \"the Census Bureau\"; \"Office of Management and Budget\"; \"Tennessee Valley Authority\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "administrative unit",
+       "administrative body"
+      ],
+      "glose_en": "a unit with administrative responsibilities"
+     }
+    ]
+   }
+  },
+  {
+   "id": "47ad9b51",
+   "mot": "tirage",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "circulation"
+    ],
+    "glose_en": "number of copies of a newspaper or magazine that are sold; \"by increasing its circulation the newspaper hoped to increase its advertising\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "count"
+      ],
+      "glose_en": "the total number counted; \"a blood count\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "e4986f3f",
+   "mot": "bascule",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "balance beam",
+     "beam"
+    ],
+    "glose_en": "a gymnastic apparatus used by women gymnasts",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "gymnastic apparatus",
+       "exerciser"
+      ],
+      "glose_en": "sports equipment used in gymnastic exercises"
+     }
+    ]
+   }
+  },
+  {
+   "id": "111baab0",
+   "mot": "xi",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "eleven",
+     "11",
+     "XI"
+    ],
+    "glose_en": "the cardinal number that is the sum of ten and one",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "large integer"
+      ],
+      "glose_en": "an integer equal to or greater than ten"
+     }
+    ]
+   }
+  },
+  {
+   "id": "31e79d27",
+   "mot": "société secrète",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "secret society"
+    ],
+    "glose_en": "a society that conceals its activities from nonmembers",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "association"
+      ],
+      "glose_en": "a formal organization of people or groups of people; \"he joined the Modern Language Association\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "569b9a39",
+   "mot": "régicide",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "regicide"
+    ],
+    "glose_en": "someone who commits regicide; the killer of a king",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "killer",
+       "slayer"
+      ],
+      "glose_en": "someone who causes the death of a person or animal"
+     }
+    ]
+   }
+  },
+  {
+   "id": "5632ea03",
+   "mot": "pioche",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "stock",
+     "caudex"
+    ],
+    "glose_en": "persistent thickened stem of a herbaceous perennial plant",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "stalk",
+       "stem"
+      ],
+      "glose_en": "a slender or elongated structure that supports a plant or fungus or a plant part or plant organ"
+     }
+    ]
+   }
+  },
+  {
+   "id": "685b80e4",
+   "mot": "Lancelot",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "Lancelot",
+     "Sir Lancelot"
+    ],
+    "glose_en": "(Arthurian legend) one of the knights of the Round Table; friend of King Arthur until (according to some versions of the legend) he became the lover of Arthur's wife Guinevere",
+    "hyperonymes": []
+   }
+  },
+  {
+   "id": "ee75354e",
+   "mot": "allier",
+   "categorie": "verbe",
+   "sens": {
+    "lemmes_en": [
+     "intercede",
+     "mediate",
+     "intermediate",
+     "liaise",
+     "arbitrate"
+    ],
+    "glose_en": "act between parties with a view to reconciling differences; \"He interceded in the family dispute\"; \"He mediated a settlement\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "negociate",
+       "negotiate",
+       "talk terms"
+      ],
+      "glose_en": "discuss the terms of an arrangement; \"They negotiated the sale of the house\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "5cf06489",
+   "mot": "pic-vert",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "woodpecker",
+     "peckerwood",
+     "pecker"
+    ],
+    "glose_en": "bird with strong claws and a stiff tail adapted for climbing and a hard chisel-like bill for boring into wood for insects",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "piciform bird"
+      ],
+      "glose_en": "any of numerous nonpasserine insectivorous climbing birds usually having strong bills for boring wood"
+     }
+    ]
+   }
+  },
+  {
+   "id": "e28608b7",
+   "mot": "sable",
+   "categorie": "verbe",
+   "sens": {
+    "lemmes_en": [
+     "sandpaper",
+     "sand"
+    ],
+    "glose_en": "rub with sandpaper; \"sandpaper the wooden surface\"",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "smooth",
+       "smoothen"
+      ],
+      "glose_en": "make smooth or smoother, as if by rubbing; \"smooth the surface of the wood\""
+     }
+    ]
+   }
+  },
+  {
+   "id": "1d834b01",
+   "mot": "RAM",
+   "categorie": "nom",
+   "sens": {
+    "lemmes_en": [
+     "Aries",
+     "Ram"
+    ],
+    "glose_en": "(astrology) a person who is born while the sun is in Aries",
+    "hyperonymes": [
+     {
+      "relation": "hyperonyme",
+      "lemmes_en": [
+       "person",
+       "individual",
+       "someone",
+       "somebody",
+       "mortal",
+       "soul"
+      ],
+      "glose_en": "a human being; \"there was too much for one person to do\""
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "16cf738b",
+  "notation": "42AA511",
+  "langue": "en"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "learning to walk, the first steps",
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "une virgule entre deux termes nominaux (un gérondif, un groupe nominal)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« apprendre à marcher, les premiers pas » : deux termes aussi"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« step », « walking » : un mot d'un terme, un mot dérivé ; ils ne comptent pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "42AA51",
+   "mots": "toddler",
+   "description": "la fille est un petit enfant ; le libellé ne le redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une fille qui apprend à marcher, qui fait ses premiers pas",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "type": "lex:girl",
+      "marque": "non_distinctif",
+      "mots": "girl"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:learn_to_walk",
+        "lex:first_step"
+       ]
+      },
+      "marque": "non_distinctif",
+      "mots": "learning to walk, the first steps"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "agent",
+      "participant": "e1",
+      "marque": "non_distinctif"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(g), girl), ou([evenement(v(e), learn_to_walk), evenement(v(e), first_step)]), role(v(e), agent, v(g))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "l'apprentissage de la marche, et une fille qui n'en est pas l'agent",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "parent",
+     "citation": "« toddler - AA - girl » : la fille est le petit enfant, celui qui apprend à marcher",
+     "notation": "42AA51"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Lettres doublées, deux parents (4.10) : pas de construction pour « - AA - ». R-16 : le gérondif a pour lemme l'infinitif (lex:learn_to_walk). La virgule entre les deux termes est un D1, une énumération (aucune source de synonymes) : union d'événements. La fille est l'agent : le parent qualifié 42AA51 en fait le petit enfant. Tout est impliqué par l'un des parents, rattachement compris (§ 6) : aucune différence."
+}

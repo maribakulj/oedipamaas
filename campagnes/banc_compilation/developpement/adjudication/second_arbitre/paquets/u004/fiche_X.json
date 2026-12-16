@@ -1,0 +1,93 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "a7057432",
+  "notation": "92L211",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "variante_alternative"
+   ],
+   "etendue": "Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux",
+   "precisions": {
+    "variante_alternative": [
+     "synonymes"
+    ]
+   },
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« Cybele, Rhea Cybele, Great Mother of the Gods » : trois termes pour quatre (3.2)"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "libelle",
+     "citation": "« Mère des Dieux » est un nom de parenté avec complément, mais capitalisé et suivi de « (Berecyntia) » : lu comme un nom (clé), non comme un D4"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "92L21",
+   "mots": "première période de la vie, petite enfance",
+   "description": "la rubrique de la première période de la vie, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "la naissance de Cybèle, déesse aussi nommée Rhéa Cybèle, Grande Déesse, Mère des Dieux, Berecyntia",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": [
+       "CYBELE",
+       "RHEA CYBELE",
+       "GRANDE DEESSE",
+       "MERE DES DIEUX",
+       "BERECYNTIA"
+      ],
+      "mots": "Cybèle, Rhéa Cybèle, Grande Déesse, Mère des Dieux (Berecyntia)"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "marque": "difference",
+      "predicat": "lex:naissance",
+      "mots": "naissance"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "marque": "difference",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "mots": "naissance"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(x1), ['CYBELE', 'RHEA CYBELE', 'GRANDE DEESSE', 'MERE DES DIEUX', 'BERECYNTIA']), evenement(v(ev2), naissance), role(v(ev2), patient, v(x1))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Pas de D8 (la notation n'a pas de nom entre parenthèses). Synonymes par l'autre langue (moins de termes). Les quatre désignations et la variante sont des clés d'un seul nom (5.3). « Mère des Dieux » traité comme nom : sinon un D4 (doute). La naissance : événement, X patient (4.9, 5.6)."
+}

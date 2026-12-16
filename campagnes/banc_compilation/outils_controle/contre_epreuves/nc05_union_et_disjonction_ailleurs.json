@@ -1,0 +1,94 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "nc05",
+    "notation": "99Z2",
+    "langue": "en"
+  },
+  "annotateur": "contre_epreuve",
+  "constructions": [
+    {
+      "id": "c1",
+      "fonctions": [
+        "enumeration"
+      ],
+      "etendue": "fruit and vegetables",
+      "indices": [],
+      "contre_indices": []
+    },
+    {
+      "id": "c2",
+      "fonctions": [
+        "variante_alternative"
+      ],
+      "etendue": "a table or a shelf",
+      "indices": [],
+      "contre_indices": [],
+      "precisions": {
+        "variante_alternative": [
+          "alternative_explicite"
+        ]
+      }
+    }
+  ],
+  "contexte_ancetres": [],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "contre-épreuve : lecture l1",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "sorte": "entite",
+            "marque": "difference",
+            "mots": "fruit",
+            "type": "lex:fruit"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "sorte": "entite",
+            "marque": "difference",
+            "mots": "vegetables",
+            "type": "lex:vegetable"
+          },
+          {
+            "id": "e3",
+            "nature": "referent",
+            "sorte": "individu",
+            "marque": "difference",
+            "mots": "a table or a shelf",
+            "type": {
+              "union": [
+                "lex:table",
+                "lex:shelf"
+              ]
+            }
+          },
+          {
+            "id": "e4",
+            "nature": "relation",
+            "de": "e1",
+            "relation": "lex:on",
+            "vers": "e3",
+            "marque": "difference",
+            "mots": "on"
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "bouchon_non_evalue"
+      }
+    }
+  ],
+  "lectures_ecartees": [],
+  "ambiguite": "aucune",
+  "confiance": "haute",
+  "commentaire": "L'union porte sur c2 seulement ; c1 n'a ni union ni disjonction qui lui corresponde."
+}

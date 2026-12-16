@@ -1,0 +1,174 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "473e9868",
+  "notation": "98C(CAMMA)7",
+  "langue": "en"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(story of) Camma - post-mortem occurrences ~ person from classical history",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "notation 98C(CAMMA)7 : nom entre parenthèses puis suffixe"
+    },
+    {
+     "source": "parent",
+     "citation": "« (story of) Camma » : le libellé nomme la personne",
+     "notation": "98C(CAMMA)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(story of) Camma - post-mortem occurrences ~ person from classical history",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ » ; le tiret n'est pas une marque"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« non-aggressive activities of Camma » : seule sœur sans le générique",
+     "notation": "98C(CAMMA)5"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Camma : les événements posthumes, sous l'aspect du personnage de l'histoire classique",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "sorte": "individu",
+      "nom": "CAMMA",
+      "mots": "Camma",
+      "id": "e1"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:occurrence",
+      "mots": "occurrences",
+      "id": "e2"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e2",
+      "propriete": "lex:post_mortem",
+      "mots": "post-mortem",
+      "id": "e3"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e2"
+      ],
+      "mots": "occurrences",
+      "id": "e4"
+     },
+     {
+      "nature": "type",
+      "marque": "difference",
+      "porte_sur": "e1",
+      "type": "lex:person",
+      "mots": "person",
+      "id": "e5"
+     },
+     {
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "concept",
+      "type": "lex:history",
+      "mots": "history",
+      "id": "e6"
+     },
+     {
+      "nature": "propriete",
+      "marque": "difference",
+      "porte_sur": "e6",
+      "propriete": "lex:classical",
+      "mots": "classical",
+      "id": "e7"
+     },
+     {
+      "nature": "relation",
+      "marque": "difference",
+      "de": "e1",
+      "relation": "lex:from",
+      "vers": "e6",
+      "mots": "from",
+      "id": "e8"
+     },
+     {
+      "nature": "theme",
+      "marque": "difference",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e5",
+       "e6",
+       "e7",
+       "e8"
+      ],
+      "mots": "~",
+      "id": "e9"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e4",
+       "e9"
+      ],
+      "limite": "L1",
+      "description": "mot de rubrique « occurrences » et « ~ person from classical history » : liens « au sujet de »"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« occurrences » lu comme mot de rubrique (comme « episodes », 4.9) : doute, la liste du guide ne le cite pas. Le générique « person from classical history » reprend X (un seul référent). Contrairement à 98B(PYTHAGORAS)8, la sœur 98C(CAMMA)5 n'a pas le générique : il est donc une différence."
+}

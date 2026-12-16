@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "52d70331",
+  "notation": "24D1(POLARIS)",
+  "langue": "en"
+ },
+ "annotateur": "Y",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "stars and constellations",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« étoiles et constellations » : la même coordination"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "aucun mot-clé « star » ni « constellation » seul : rien ne montre des synonymes (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "Polaris, Pole star",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« Polaris » et « Pole star » sont tous deux mots-clés : pas de terme unique (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« Polaris, étoile polaire » : deux termes pour deux"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "stars and constellations: Polaris, Pole star",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« stars and constellations (with NAME) » : ce qui suit « : » est une espèce de ce qui précède",
+     "notation": "24D1(...)"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« stars and constellations: Orion », « …: Sirius » : même gabarit",
+     "notation": "24D1(ORION)"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "l'étoile Polaris (Pole star), qui est une étoile ou une constellation au sens de la catégorie",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "sorte": "individu",
+      "nom": [
+       "POLARIS",
+       "POLE STAR"
+      ],
+      "mots": "Polaris, Pole star"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "porte_sur": "e1",
+      "type": {
+       "union": [
+        "lex:star",
+        "lex:constellation"
+       ]
+      },
+      "mots": "stars and constellations"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(e1), ['POLARIS', 'POLE STAR']), ou([type(v(e1), star), type(v(e1), constellation)])])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "« Polaris, Pole star » : énumération par la règle de départage (les deux termes sont mots-clés), même Φ que des synonymes. Un terme est un nom, l'autre un nom commun ; je les écris comme deux clés d'un même nom (5.3 : variantes), lacune du guide pour un nom et un nom commun coordonnés. La catégorie est un type de plus sur le même référent."
+}

@@ -1,0 +1,107 @@
+{
+  "version_schema": "fiche-banc-definitions/2.1",
+  "version_guide": "2.1",
+  "unite": {
+    "id": "8ee3c676",
+    "notation": "73D733",
+    "langue": "fr"
+  },
+  "annotateur": "A5-premiere",
+  "constructions": [],
+  "contexte_ancetres": [
+    {
+      "notation": "73D73",
+      "mots": "Jésus-Christ, montrant ses plaies, portant généralement la couronne d'épines, et entouré des instruments de la Passion",
+      "description": "la description du type de l'Homme de Douleurs, que le libellé ne redit pas"
+    }
+  ],
+  "lectures": [
+    {
+      "id": "l1",
+      "paraphrase": "l'Homme de Douleurs en compagnie d'autres figures",
+      "phi": {
+        "forme": "schema_controle",
+        "elements": [
+          {
+            "id": "e1",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Homme",
+            "sorte": "individu",
+            "type": "lex:homme"
+          },
+          {
+            "id": "e2",
+            "nature": "referent",
+            "marque": "non_distinctif",
+            "mots": "Douleurs",
+            "sorte": "entite",
+            "type": "lex:douleur"
+          },
+          {
+            "id": "e3",
+            "nature": "relation",
+            "marque": "non_distinctif",
+            "mots": "de",
+            "de": "e1",
+            "relation": "lex:de",
+            "vers": "e2"
+          },
+          {
+            "id": "e4",
+            "nature": "referent",
+            "marque": "difference",
+            "mots": "autres",
+            "sorte": "entite",
+            "type": "lex:autre"
+          },
+          {
+            "id": "e5",
+            "nature": "relation",
+            "marque": "difference",
+            "mots": "en compagnie d'",
+            "de": "e1",
+            "relation": "lex:en_compagnie_de",
+            "vers": "e4"
+          },
+          {
+            "id": "e6",
+            "nature": "distincts",
+            "marque": "difference",
+            "mots": "autres",
+            "entre": [
+              "e1",
+              "e4"
+            ]
+          }
+        ]
+      },
+      "elements_facultatifs": [],
+      "representabilite": {
+        "classe": "representable_equivalente",
+        "q_ref": "et([type(v(e1), homme), type(v(e2), douleur), relation(v(e1), de, v(e2)), type(v(e4), autre), relation(v(e1), en_compagnie_de, v(e4)), distincts(v(e1), v(e4))])"
+      }
+    }
+  ],
+  "lectures_ecartees": [
+    {
+      "id": "x1",
+      "paraphrase": "une classe résiduelle : l'Homme de Douleurs dans les cas que les sœurs ne couvrent pas",
+      "point_structurel": "fonction",
+      "sources": [
+        {
+          "source": "enfants",
+          "citation": "« l'Homme de Douleurs avec Marie » : « autres » désigne des figures qui accompagnent, non un reste de la classe",
+          "notation": "73D7331"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« together with others »"
+        }
+      ]
+    }
+  ],
+  "ambiguite": "aucune",
+  "confiance": "moyenne",
+  "commentaire": "Aucun déclencheur : « en compagnie de » n'est pas dans la liste du D3, et ce « en » de locution n'est pas un D5 ; « autres » désigne d'autres figures, non une classe résiduelle (pas de D11). Le compagnon s'écrit comme au 3.6 : une relation et distincts. « Homme de Douleurs » se décompose faute de source du 5.2 (la forme d'un seul mot n'est que dans le parent)."
+}

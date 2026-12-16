@@ -1,0 +1,193 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "8d339fd6",
+  "notation": "98B(AQUILIUS, M'.)8",
+  "langue": "fr"
+ },
+ "annotateur": "S1-premiere",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "(histoire de) Moenius Aquilius - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 98B(AQUILIUS, M'.)8 : un nom entre parenthèses suivi du suffixe 8"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« (histoire de) Moenius Aquilius - événements posthumes ~ personnage de l'antiquité classique » : le même gabarit, où le générique reprend X",
+     "notation": "98B(AQUILIUS, M'.)7"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "fabuleuses, manifestement légendaires",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« fabulous, clearly legendary » : deux termes"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« fable », « légende » : des mots dérivés, qui ne comptent pas (3.2)"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "(histoire de) Moenius Aquilius - adjonctions fabuleuses, manifestement légendaires ~ personnage de l'antiquité classique",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un seul « ~ »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "Moenius Aquilius, personnage de l'antiquité classique, traité sous l'aspect des adjonctions fabuleuses, manifestement légendaires",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "AQUILIUS M'.",
+       "MOENIUS AQUILIUS"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Moenius Aquilius"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "porte_sur": "e1",
+      "type": "lex:personnage",
+      "marque": "difference",
+      "mots": "personnage"
+     },
+     {
+      "id": "e3",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:antiquité",
+      "marque": "difference",
+      "mots": "antiquité"
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "porte_sur": "e3",
+      "propriete": "lex:classique",
+      "marque": "difference",
+      "mots": "classique"
+     },
+     {
+      "id": "e5",
+      "nature": "relation",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e3",
+      "marque": "difference",
+      "mots": "de l'"
+     },
+     {
+      "id": "e6",
+      "nature": "referent",
+      "sorte": "concept",
+      "type": "lex:adjonction",
+      "marque": "difference",
+      "mots": "adjonctions"
+     },
+     {
+      "id": "e7",
+      "nature": "propriete",
+      "porte_sur": "e6",
+      "propriete": {
+       "union": [
+        "lex:fabuleux",
+        "lex:manifestement_légendaire"
+       ]
+      },
+      "marque": "difference",
+      "mots": "fabuleuses, manifestement légendaires"
+     },
+     {
+      "id": "e8",
+      "nature": "theme",
+      "sujets": [
+       "e1"
+      ],
+      "aspect": [
+       "e6",
+       "e7"
+      ],
+      "marque": "difference",
+      "mots": "~"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e8"
+      ],
+      "limite": "L1",
+      "description": "« adjonctions … ~ » : un lien « au sujet de » entre l'image et Moenius Aquilius"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [
+  {
+   "id": "x1",
+   "paraphrase": "la lettre du 4.3 : les adjonctions pour sujet, et un personnage de l'antiquité (autre que Moenius Aquilius) pour aspect",
+   "point_structurel": "rattachement",
+   "sources": [
+    {
+     "source": "soeurs",
+     "citation": "« … - portrait d'un personnage de l'antiquité classique » : le générique reprend X dans le gabarit",
+     "notation": "98B(AQUILIUS, M'.)9"
+    }
+   ]
+  }
+ ],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "D8 (nom répété). R-40 : la clé de notation sans la virgule, puis la forme du libellé. R-28 : un seul theme, de sujet X (le générique comme type sur X) et d'aspect la rubrique (concept). La virgule entre les deux adjectifs est un D1, une énumération (aucune source de synonymes) : union de propriétés, le second terme composé (5.2). « antiquité » : concept, comme l'exemplaire 98B(HYPERIDES)68 (O-16). Le générique manque à la sœur 6 : différence."
+}

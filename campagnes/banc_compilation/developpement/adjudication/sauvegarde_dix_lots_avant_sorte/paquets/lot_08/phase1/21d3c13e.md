@@ -1,0 +1,33 @@
+### 21d3c13e — 98B(SABINUS, J.)61 (fr)
+
+- **Libellé (fr)** : Julius Sabinus, le chef batave, est traîné devant Vespasien; sa femme Éponine essaie en vain d'exciter la pitié de l'empereur en lui montrant leurs jumeaux
+- **Libellé (en)** : Julius Sabinus, a Batavian chieftain, is dragged before Vespasian; his wife Eponina tries in vain to raise the emperor's pity by showing him their twins
+- **Parent(s)** :
+  - 98B(SABINUS, J.)6 — en : suffering, misfortune of Julius Sabinus ; fr : souffrance, mésaventures de Julius Sabinus
+- **Sœurs** :
+  - 98B(SABINUS, J.)68 — en : suffering, misfortune of Julius Sabinus - death of person from classical history ; fr : souffrance, mésaventures de Julius Sabinus - mort d'un personnage de l'antiquité classique
+  - 98B(SABINUS, J.)69 — en : suffering, misfortune of Julius Sabinus - apotheosis, deification of person from classical history ; fr : souffrance, mésaventures de Julius Sabinus - apothéose, déification d'un personnage de l'antiquité classique
+- **Enfants** : aucun
+- **Mots-clés (en)** :
+  - Batavians
+  - Eponina
+  - Vespasian (Emperor)
+  - before
+  - child
+  - emperor
+  - family
+  - mother
+  - mother and child
+  - twin
+- **Mots-clés (fr)** :
+  - Bataves
+  - Vespasien (empereur)
+  - devant
+  - empereur
+  - enfant
+  - famille
+  - jumeau
+  - mère
+  - mère et enfant
+  - Éponine
+- **Notes** : non disponibles dans la base

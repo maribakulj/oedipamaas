@@ -1,0 +1,90 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "73DD652",
+    "langue": "en"
+  },
+  "arbitre": "A4",
+  "premiere": {
+    "chemin": "premiere/55315fd9.json",
+    "empreinte": "0a20b0ddc49d38db43167d67720c88dac029ebe5dac85e764614ceff3678beef"
+  },
+  "fiches": {
+    "X": "paquets/lot_04/phase2/55315fd9/fiche_X.json",
+    "Y": "paquets/lot_04/phase2/55315fd9/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "c1.fonctions",
+      "valeur_X": "coordination_entites (copresence)",
+      "valeur_Y": "autre",
+      "valeur_premiere": "autre",
+      "decision": "autre : le « ; » joint la figure et la restriction des scènes ajoutées",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Christ on the cross; only scenes following the crucifixion added » : le second terme est une restriction sur les scènes ajoutées, non une figure"
+        },
+        {
+          "source": "parent",
+          "citation": "« Christ on the cross combined with other scenes from the Passion » : des scènes combinées avec la figure",
+          "notation": "73DD65"
+        }
+      ],
+      "motif": "La coordination d'entités (3.3) joint des figures présentes ensemble ; des scènes ajoutées à l'image ne sont pas des figures, et le second terme dit une restriction (« only »). Aucune fonction du § 3 ne décrit ce « ; » : autre.",
+      "regles": []
+    },
+    {
+      "point": "l1.phi",
+      "valeur_X": "distincts Christ–scènes ; « added » en événement lex:add dont les scènes sont patient",
+      "valeur_Y": "pas de distincts ; « added » en propriété des scènes",
+      "valeur_premiere": "« added » en propriété ; « following the crucifixion » en source_texte",
+      "decision": "Φ de Y : « added » en propriété, sans distincts entre le Christ et les scènes",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« Christ on the cross; only scenes following the crucifixion added » : le second terme est une restriction sur les scènes ajoutées, non une figure"
+        }
+      ],
+      "motif": "Le 5.8 n'écrit distincts qu'entre deux figures ; les scènes n'en sont pas une. Un participe d'état sans autre participant est une propriété (5.6) : « added » ne dit pas qui ajoute.",
+      "regles": []
+    },
+    {
+      "point": "l2.phi",
+      "valeur_X": "mêmes écarts qu'en l1, et le type lex:three_cross pour l'ensemble",
+      "valeur_Y": "mêmes choix qu'en l1, ensemble de type lex:cross",
+      "valeur_premiere": "lecture écartée (epithete_d_un_ensemble)",
+      "decision": "Φ de Y ; l'ensemble connu de type lex:cross",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« the three crosses » : le numéral et le nom ; aucune source ne donne « three crosses » d'un seul mot"
+        }
+      ],
+      "motif": "Outre les écarts de l1, X compose le numéral dans le type (lex:three_cross) ; dans la lecture d'ensemble, le numéral nomme le groupe sans élément nombre (4.6) et le nom garde son lemme (5.2).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": true,
+    "pourquoi": "La lecture première écartait la lecture d'ensemble connu et écrivait « following the crucifixion » en source_texte. Les deux fiches s'accordent sur l'ambiguïté intrinsèque de « three crosses » et sur la relation following : accords gardés (O-9)."
+  },
+  "fiche_adjugee": "adjugees/55315fd9.json",
+  "regles_creees": []
+}

@@ -1,0 +1,118 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "dd2652bc",
+  "notation": "23F",
+  "langue": "fr"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "genre"
+   ],
+   "etendue": "saisons de l'année exprimées par des paysages",
+   "precisions": {
+    "genre": [
+     "genre_et_sujet"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "« paysages » : un mot de genre (4.1) ; « saisons de l'année exprimées par » en donne le sujet"
+    },
+    {
+     "source": "soeurs",
+     "citation": "« saisons de l'année exprimées par des activités humaines, généralement situées dans un paysage » : même gabarit, autre moyen d'expression",
+     "notation": "23E"
+    }
+   ],
+   "contre_indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« paysage », « saison » : ne montrent pas que « paysages » soit autre chose qu'un genre",
+     "notation": "23F"
+    }
+   ]
+  }
+ ],
+ "contexte_ancetres": [
+  {
+   "notation": "23",
+   "mots": "le temps",
+   "description": "le domaine du temps, que le libellé ne redit pas"
+  }
+ ],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "des paysages qui expriment les saisons de l'année",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "saisons",
+      "sorte": "entite",
+      "type": "lex:saison"
+     },
+     {
+      "id": "e2",
+      "nature": "referent",
+      "marque": "difference",
+      "mots": "année",
+      "sorte": "individu",
+      "type": "lex:année"
+     },
+     {
+      "id": "e3",
+      "nature": "relation",
+      "marque": "difference",
+      "mots": "de l'année",
+      "de": "e1",
+      "relation": "lex:de",
+      "vers": "e2"
+     },
+     {
+      "id": "e4",
+      "nature": "genre",
+      "marque": "difference",
+      "mots": "paysages",
+      "genre": "lex:paysage"
+     },
+     {
+      "id": "e5",
+      "nature": "sujet_oeuvre",
+      "marque": "difference",
+      "mots": "saisons de l'année exprimées par des paysages",
+      "sujets": [
+       "e1"
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L3",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjugée : fiche X, avec les sortes de R-25 (saisons : entite ; année : individu ; aucune marque de non-figuré). D7 genre_et_sujet sur le libellé entier (le mot de genre et ce dont il est le genre). Le sujet_oeuvre porte sur les saisons, que le participe « exprimées » reprend. Non représentable (L3)."
+}

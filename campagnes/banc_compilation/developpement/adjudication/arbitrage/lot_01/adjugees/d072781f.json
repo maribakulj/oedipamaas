@@ -1,0 +1,84 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "d072781f",
+  "notation": "92L16",
+  "langue": "en"
+ },
+ "annotateur": "adjudication",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "suffering, misfortune",
+   "indices": [
+    {
+     "source": "mots_cles",
+     "citation": "« misfortune » et « suffering » : les deux termes, non un seul (3.2)"
+    },
+    {
+     "source": "autre_langue",
+     "citation": "« souffrance, mésaventures » : deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les souffrances ou les malheurs de Bacchus (Dionysos, Liber)",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "sorte": "individu",
+      "nom": [
+       "BACCHUS",
+       "DIONYSUS",
+       "LIBER"
+      ],
+      "marque": "non_distinctif",
+      "mots": "Bacchus"
+     },
+     {
+      "id": "e2",
+      "nature": "evenement",
+      "predicat": {
+       "union": [
+        "lex:suffering",
+        "lex:misfortune"
+       ]
+      },
+      "marque": "difference",
+      "mots": "suffering, misfortune"
+     },
+     {
+      "id": "e3",
+      "nature": "role",
+      "evenement": "e2",
+      "role": "patient",
+      "participant": "e1",
+      "marque": "difference",
+      "mots": "suffering, misfortune"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([nom(v(b), ['BACCHUS', 'DIONYSUS', 'LIBER']), ou([evenement(v(e), suffering), evenement(v(e), misfortune)]), role(v(e), patient, v(b))])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "moyenne",
+ "commentaire": "Adjudication. « Bacchus (Dionysus), Liber » : trois noms d'une même figure, des clés (5.3), sans D1 (R-15). Pas de D8 : la notation n'a pas de nom. D1 « suffering, misfortune » (énumération) : un événement, Bacchus patient (4.9, 5.6). Tout vient du parent sauf la souffrance."
+}

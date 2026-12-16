@@ -1,0 +1,268 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "df168233",
+  "notation": "11H(MARTIAL)59",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "subdivision"
+   ],
+   "etendue": "activités et événements miraculeux ~ St Martial - stigmatisation du saint",
+   "precisions": {
+    "subdivision": [
+     "nom_repete"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "la notation 11H(MARTIAL)59 : un nom entre parenthèses suivi du suffixe 59"
+    },
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Martial »",
+     "notation": "11H(MARTIAL)5"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c2",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "activités et événements miraculeux ~ St Martial - stigmatisation du saint",
+   "precisions": {
+    "deux_points_aspects": [
+     "aspect"
+    ]
+   },
+   "indices": [
+    {
+     "source": "parent",
+     "citation": "« activités et événements miraculeux ~ St Martial » : le « ~ » est du parent",
+     "notation": "11H(MARTIAL)5"
+    }
+   ],
+   "contre_indices": []
+  },
+  {
+   "id": "c3",
+   "fonctions": [
+    "enumeration"
+   ],
+   "etendue": "activités et événements",
+   "indices": [
+    {
+     "source": "autre_langue",
+     "citation": "« miraculous activities and events » : les deux termes aussi"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "les activités et événements, tous miraculeux, de St Martial : la stigmatisation du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Martial",
+      "sorte": "individu",
+      "nom": "MARTIAL"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "activités et événements",
+      "predicat": {
+       "union": [
+        "lex:activité",
+        "lex:événement"
+       ]
+      }
+     },
+     {
+      "id": "e4",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "miraculeux",
+      "porte_sur": "e3",
+      "propriete": "lex:miraculeux"
+     },
+     {
+      "id": "e5",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e3"
+      ],
+      "aspect": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e6",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "stigmatisation",
+      "predicat": "lex:stigmatisation"
+     },
+     {
+      "id": "e7",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "stigmatisation du saint",
+      "evenement": "e6",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e5"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  },
+  {
+   "id": "l2",
+   "paraphrase": "les activités (quelconques) ou les événements miraculeux de St Martial : la stigmatisation du saint",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "Martial",
+      "sorte": "individu",
+      "nom": "MARTIAL"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "non_distinctif",
+      "mots": "St",
+      "porte_sur": "e1",
+      "type": "lex:saint"
+     },
+     {
+      "id": "e3",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "activités",
+      "predicat": "lex:activité"
+     },
+     {
+      "id": "e4",
+      "nature": "evenement",
+      "marque": "non_distinctif",
+      "mots": "événements",
+      "predicat": "lex:événement"
+     },
+     {
+      "id": "e5",
+      "nature": "propriete",
+      "marque": "non_distinctif",
+      "mots": "miraculeux",
+      "porte_sur": "e4",
+      "propriete": "lex:miraculeux"
+     },
+     {
+      "id": "e6",
+      "nature": "theme",
+      "marque": "non_distinctif",
+      "mots": "~",
+      "sujets": [
+       "e3",
+       "e4",
+       "e5"
+      ],
+      "aspect": [
+       "e1",
+       "e2"
+      ]
+     },
+     {
+      "id": "e7",
+      "nature": "evenement",
+      "marque": "difference",
+      "mots": "stigmatisation",
+      "predicat": "lex:stigmatisation"
+     },
+     {
+      "id": "e8",
+      "nature": "role",
+      "marque": "difference",
+      "mots": "stigmatisation du saint",
+      "evenement": "e7",
+      "role": "patient",
+      "participant": "e1"
+     }
+    ],
+    "disjonctions": [
+     {
+      "branches": [
+       [
+        "e3"
+       ],
+       [
+        "e4",
+        "e5"
+       ]
+      ]
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "non_representable",
+    "elements_hors_langage": [
+     {
+      "elements": [
+       "e6"
+      ],
+      "limite": "L1",
+      "description": "élément sans expression dans le langage des requêtes"
+     }
+    ]
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "intrinseque",
+ "confiance": "basse",
+ "commentaire": "Doutes : (1) portée de « miraculeux » : les deux termes, ou « événements » seul ; aucune source ne tranche (le parent et l'autre langue répètent le libellé ; la seule sœur dit « guérisons miraculeuses »). (2) « X ~ Y » : sujets les activités, aspect Martial, alors que Martial est aussi patient de la stigmatisation : recouvrement que le guide ne règle pas. (3) « St » et « du saint » : un seul type."
+}

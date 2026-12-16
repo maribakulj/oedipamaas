@@ -1,0 +1,47 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(FIDELIS)",
+    "langue": "fr"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/1fae3e9f.json",
+    "empreinte": "47dd52ddc495d9ee18d667b422a26451d1a14aa21bec2667262c8e0c8467a0d1"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/1fae3e9f/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/1fae3e9f/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "conjonction de types [lex:frère_capucin, lex:martyr]",
+      "valeur_Y": "conjonction [lex:frère, lex:martyr] et propriété lex:capucin sur Fidèle",
+      "valeur_premiere": "conjonction [lex:frère, lex:martyr] et propriété lex:capucin",
+      "decision": "« frère capucin » se décompose : la tête frère dans la conjonction, l'adjectif capucin en propriété.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "mots_cles",
+          "citation": "Capucins"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "the Franciscan and Capuchin friar and martyr"
+        }
+      ],
+      "motif": "Hors d'une union, le 5.2 n'écrit un groupe en un seul type composé que si une source le montre (autre langue d'un mot, mot-clé entier, mot de genre) ; sinon la tête est le type et l'adjectif une propriété. L'autre langue a deux mots (« Capuchin friar ») et le mot-clé ne donne que « Capucins » : aucune source ne fait de « frère capucin » un seul type.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/1fae3e9f.json"
+}

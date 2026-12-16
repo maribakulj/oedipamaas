@@ -1,0 +1,77 @@
+{
+ "version_schema": "fiche-banc-definitions/2.1",
+ "version_guide": "2.1",
+ "unite": {
+  "id": "ec6fee78",
+  "notation": "25G21(FIG)",
+  "langue": "fr"
+ },
+ "annotateur": "X",
+ "constructions": [
+  {
+   "id": "c1",
+   "fonctions": [
+    "deux_points_aspects"
+   ],
+   "etendue": "fruits : figue",
+   "precisions": {
+    "deux_points_aspects": [
+     "categorie"
+    ]
+   },
+   "indices": [
+    {
+     "source": "libelle",
+     "citation": "un « : » entre la catégorie et l'espèce"
+    },
+    {
+     "source": "parent",
+     "notation": "25G21(...)",
+     "citation": "« fruits (avec NOM) »"
+    },
+    {
+     "source": "mots_cles",
+     "citation": "« figue »"
+    }
+   ],
+   "contre_indices": []
+  }
+ ],
+ "contexte_ancetres": [],
+ "lectures": [
+  {
+   "id": "l1",
+   "paraphrase": "une figue, fruit",
+   "phi": {
+    "forme": "schema_controle",
+    "elements": [
+     {
+      "id": "e1",
+      "nature": "referent",
+      "marque": "non_distinctif",
+      "mots": "fruits",
+      "sorte": "individu",
+      "type": "lex:fruit"
+     },
+     {
+      "id": "e2",
+      "nature": "type",
+      "marque": "difference",
+      "mots": "figue",
+      "porte_sur": "e1",
+      "type": "lex:figue"
+     }
+    ]
+   },
+   "elements_facultatifs": [],
+   "representabilite": {
+    "classe": "representable_equivalente",
+    "q_ref": "et([type(v(x1), fruit), type(v(x1), figue)])"
+   }
+  }
+ ],
+ "lectures_ecartees": [],
+ "ambiguite": "aucune",
+ "confiance": "haute",
+ "commentaire": "Notation à nom sans suffixe : pas de D8. Le libellé donne déjà le nom (« figue ») : une différence, non un élément hérité de la notation seule. Catégorie : type de plus sur le même référent."
+}

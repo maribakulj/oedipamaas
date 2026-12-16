@@ -1,0 +1,42 @@
+{
+ "version_schema": "decision-arbitre/2",
+ "version_guide": "2.1",
+ "unite": {
+  "notation": "73D682",
+  "langue": "en"
+ },
+ "arbitre": "A3",
+ "premiere": {
+  "chemin": "premiere/6a4bf4fd.json",
+  "empreinte": "126fb75e24e0d433613b064c04025f06cf1bfe8b6b93e19c94fd196da6088e6a"
+ },
+ "fiches": {
+  "X": "paquets/lot_03/phase2/6a4bf4fd/fiche_X.json",
+  "Y": "paquets/lot_03/phase2/6a4bf4fd/fiche_Y.json"
+ },
+ "points": [
+  {
+   "point": "l1.phi",
+   "valeur_X": "disjonction de trois groupes décomposés (événement ; chose et propriété ; événement et patient)",
+   "valeur_Y": "un référent, union de trois types composés",
+   "valeur_premiere": "un référent, union de trois types composés",
+   "decision": "union de types composés",
+   "retenue": "Y",
+   "classement": "desaccord_de_forme",
+   "erreur_de": [],
+   "sources": [
+    {
+     "source": "libelle",
+     "citation": "« earthquake, opened tombs and resurrection of the dead »"
+    }
+   ],
+   "motif": "Même lecture disjonctive. 3.1 : un seul référent dont le type est l'union des termes ; 5.2 : chaque terme d'union est un seul type composé, sans décomposition en type et propriétés.",
+   "regles": []
+  }
+ ],
+ "premiere_differe": {
+  "valeur": false
+ },
+ "fiche_adjugee": "adjugees/6a4bf4fd.json",
+ "regles_creees": []
+}

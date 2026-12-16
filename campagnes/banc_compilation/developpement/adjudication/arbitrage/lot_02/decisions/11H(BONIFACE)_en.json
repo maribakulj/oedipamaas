@@ -1,0 +1,43 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "11H(BONIFACE)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/409fb7e2.json",
+    "empreinte": "b7ff0368e7e802db5e98f22ceacd444887bd66365394541a026801cd501aab81"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/409fb7e2/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/409fb7e2/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "épithète « 'apostle of Germany' » en lex:apostle_of_germany, sans concept",
+      "valeur_Y": "concept déclaré oc:apostle_of_germany dans la conjonction (q_ref : apostle_of_germany sans oc:, écart q_ref/Φ)",
+      "valeur_premiere": "concept déclaré oc:apostle_of_germany",
+      "decision": "Φ de Y : « 'apostle of Germany' » est un sens marqué par les guillemets, concept oc:apostle_of_germany ; son q_ref écrit 'oc:apostle_of_germany'.",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "'apostle of Germany'"
+        }
+      ],
+      "motif": "Le 5.4 compte les guillemets parmi les marques d'un sens marqué, et le § 4.3 de l'adjudication l'applique : concept oc:, non lex:. Le q_ref de Y écrivait le concept comme un lemme (écart q_ref/Φ relevé, O-6) : la fiche adjugée l'écrit 'oc:apostle_of_germany' (7.1).",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/409fb7e2.json"
+}

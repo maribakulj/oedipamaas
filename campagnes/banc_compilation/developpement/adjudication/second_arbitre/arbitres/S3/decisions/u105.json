@@ -1,0 +1,48 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "26C6",
+    "langue": "en"
+  },
+  "arbitre": "S3",
+  "premiere": {
+    "chemin": "premiere/u105.json",
+    "empreinte": "b59bf3ed0f662ae10fddb1f1f3fbe413ca48e98f03d3022cf33e8ffb9502a596"
+  },
+  "fiches": {
+    "X": "paquets/u105/fiche_X.json",
+    "Y": "paquets/u105/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "constructions",
+      "valeur_X": "c2 relation_personnage_objet (D3) « wind as a human face, blowing with rounded cheeks »",
+      "valeur_Y": "pas de D3",
+      "valeur_premiere": "pas de D3 ; « with rounded cheeks » régi par « blowing »",
+      "decision": "pas de D3 : le « with » est régi par le verbe « blowing »",
+      "retenue": "Y",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "X"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "« blowing with rounded cheeks » : le « with » suit le verbe et dit la manière de souffler"
+        },
+        {
+          "source": "autre_langue",
+          "citation": "« soufflant avec des joues arrondies »"
+        }
+      ],
+      "motif": "Le 2.1 (D3) et le 3.6 ne relèvent un D3 que pour un « with » non régi par un verbe, entre une figure et ce qu'elle a ou ce qui l'accompagne. Ici le « with » dépend de « blowing » ; X le relève lui-même « au sens littéral du déclencheur », en doute.",
+      "regles": []
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/u105.json",
+  "regles_creees": []
+}

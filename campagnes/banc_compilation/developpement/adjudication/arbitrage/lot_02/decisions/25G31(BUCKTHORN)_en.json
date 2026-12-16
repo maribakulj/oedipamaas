@@ -1,0 +1,45 @@
+{
+  "version_schema": "decision-arbitre/2",
+  "version_guide": "2.1",
+  "unite": {
+    "notation": "25G31(BUCKTHORN)",
+    "langue": "en"
+  },
+  "arbitre": "A2",
+  "premiere": {
+    "chemin": "premiere/313f7f4e.json",
+    "empreinte": "2e9a5a3b7f3e980c962aff837e59a56f96a0178b0aec0dc2a3a285f14aaca9f1"
+  },
+  "fiches": {
+    "X": "paquets/lot_02/phase2/313f7f4e/fiche_X.json",
+    "Y": "paquets/lot_02/phase2/313f7f4e/fiche_Y.json"
+  },
+  "points": [
+    {
+      "point": "l1.phi",
+      "valeur_X": "point de sorte : référent e1 « shrubs » de sorte individu",
+      "valeur_Y": "point de sorte : référent e1 « shrubs » de sorte entite",
+      "valeur_premiere": "référent « shrubs » de sorte individu",
+      "decision": "Point de sorte (O-5, O-8) : le référent « shrubs » est de sorte individu.",
+      "retenue": "X",
+      "classement": "erreur_annotation",
+      "erreur_de": [
+        "Y"
+      ],
+      "sources": [
+        {
+          "source": "libelle",
+          "citation": "shrubs: buckthorn"
+        }
+      ],
+      "motif": "Point de sorte. Le référent porte la catégorie de gabarit au pluriel (« shrubs ») et l'espèce au singulier (« buckthorn ») : la sorte est celle du mot de l'espèce, individu (R-4).",
+      "regles": [
+        "R-4"
+      ]
+    }
+  ],
+  "premiere_differe": {
+    "valeur": false
+  },
+  "fiche_adjugee": "adjugees/313f7f4e.json"
+}
