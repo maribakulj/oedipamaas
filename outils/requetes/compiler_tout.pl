@@ -4,7 +4,7 @@
     (LIMITE : les LIMITE premières notations seulement, pour mesurer le temps). Comptes par statut sur la sortie
     d'erreur, puis (F-28, R7 ; docs/RENFORCEMENT_SUFFISANTE.md) les comptes de « compilee » en deux parts, par langue : les
     équivalentes (sans note renforcee) et les renforcées (avec une note renforcee(_)), et les renforcées par règle ; la part renforcée
-    s'affiche toujours, nulle comprise (le registre, renforcement.pl, est vide à ce jour). Le calcul est renforcement:comptes_de_compilee/2.
+    s'affiche toujours, nulle comprise (le registre, renforcement.pl, est vide à ce jour). Le calcul est renforcement:comptes_de_compilee/2 (la part de chaque ligne : renforcement:part_compilee/2 ; l'affichage dit aussi le total).
 
     Les corrections conservatrices C1 à C7, C10 et C11 (et R1 à R5, C12, C13) sont dans requetes_iconclass:compiler/3 ; C8 et C9, qui
     comparent plusieurs compilations, sont appliquées ici, sur l'ensemble (fidelite:corriger_voisinage/2). Voir

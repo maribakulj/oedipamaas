@@ -327,10 +327,13 @@ statut_plafonne(K, G, L, Q, St, Fa, Ss, Els, Raisons, Statut, Detail) :-
 % plafond_de_renforcement(+Raisons, +Statut0, -Statut) : une compilation « compilee » dont les raisons portent une note renforcee(_) donne au
 % plus etablissable, même si sa famille est justifiée. Seul etabli est plafonné (statut/10 ne le rend que pour St == compilee) ;
 % tous les autres statuts suivent leurs règles, inchangées. Le passage à etabli demandera une qualification indépendante.
+% La note est lue par renforcement:part_compilee/2, comme les comptes et la raison d'exploitabilité : une note mal formée (§ 5 ter), en terme
+% comme en chaîne, lève domain_error(note_renforcee, _), quel que soit le statut : jamais un plafond qui s'abstient en silence.
 % Prédicat pur : les tests l'appellent sans base (codage:plafond_de_renforcement/3).
 plafond_de_renforcement(Raisons, Statut0, Statut) :-
     must_be(list, Raisons),
-    (   Statut0 == etabli, member(R, Raisons), renforcement:raison_renforcee(R)
+    renforcement:part_compilee(Raisons, Part),
+    (   Statut0 == etabli, Part = renforcee(_)
     ->  Statut = etablissable
     ;   Statut = Statut0
     ).

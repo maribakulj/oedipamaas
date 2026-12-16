@@ -31,20 +31,26 @@
     controler_registre                R3 : lève une exception nommée si le registre est mal formé :
     controler_registre(+Racine)         error(renforcement(preuve_absente(Regle, Preuve)), _)   le fichier Racine/Preuve n'existe pas
                                         error(renforcement(revue_vide(Regle)), _)               la revue est vide
-                                        error(renforcement(regle_mal_formee(Regle, Preuve, Revue)), _)  un type faux
+                                        error(renforcement(regle_mal_formee(Regle, Preuve, Revue)), _)  un type faux, ou un nom de règle hors [a-z][a-z0-9_]*
                                         error(renforcement(preuve_hors_depot(Regle, Preuve)), _)  la preuve est un chemin absolu ou a un
                                                                                               segment « .. » (R3 bis)
                                         error(renforcement(regle_en_double(Regle)), _)
                                       Racine : la racine du dépôt ; sans elle, celle de ce fichier (deux niveaux au-dessus de socle/)
+    part_compilee(+Raisons, -Part)    R7 étendu (L2, § 5 ter) : LE prédicat qui classe une compilation « compilee » d'après ses raisons : Part vaut
+                                      equivalente (aucune note renforcee) ou renforcee(Regles) (Regles : les règles des notes renforcee(_),
+                                      triées, sans doublon). Raisons : des termes (index) ou des chaînes « ~q » (sorties JSON) ; ce n'est
+                                      pas une liste : erreur de type. comptes_de_compilee/2 et la raison d'exploitabilité
+                                      (sortie_noyau.pl, L1) l'emploient ; les outils en Python appliquent la même règle (note présente ⇒ renforcée)
     comptes_de_compilee(+Compilations, -Comptes)    R7 : Comptes = comptes(Equivalentes, Renforcees, ParRegle). Equivalentes et
                                       Renforcees : des paires Langue-Nombre (en et fr toujours présentes, 0 compris) ; ParRegle : des
                                       triplets Regle-Langue-Nombre. Une compilation « compilee » est renforcée si une de ses raisons est
                                       renforcee(_) ; les autres statuts ne sont pas comptés
-    afficher_comptes_de_compilee(+Flux, +Comptes)   les écrit, la part renforcée toujours affichée, même nulle
+    afficher_comptes_de_compilee(+Flux, +Comptes)   les écrit avec le total (équivalentes + renforcées), la part renforcée toujours affichée,
+                                      même nulle
 */
 :- module(renforcement, [ regle_de_renforcement/3, note_de_renforcement/1, raison_renforcee/1, note_de_compilation/1,
                           controler_raisons/1, relancer_si_hors_registre/1, controler_registre/0, controler_registre/1,
-                          comptes_de_compilee/2, afficher_comptes_de_compilee/2 ]).
+                          part_compilee/2, comptes_de_compilee/2, afficher_comptes_de_compilee/2 ]).
 :- encoding(utf8).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
@@ -95,7 +101,7 @@ controler_registre(Racine) :-
     (   append(_, [X, X|_], Tries) -> erreur_de_registre(regle_en_double(X)) ; true ).
 
 controler_regle(Racine, Regle, Preuve, Revue) :-
-    (   atom(Regle), Regle \== [], atom(Preuve), ( atom(Revue) ; string(Revue) ) -> true
+    (   nom_de_regle(Regle), atom(Preuve), ( atom(Revue) ; string(Revue) ) -> true     % le nom : [a-z][a-z0-9_]* (§ 5 ter)
     ;   erreur_de_registre(regle_mal_formee(Regle, Preuve, Revue))
     ),
     (   vide(Revue) -> erreur_de_registre(revue_vide(Regle)) ; true ),
@@ -117,31 +123,68 @@ erreur_de_registre(Terme) :- throw(error(renforcement(Terme), context(renforceme
 
 % --- R7 : les mesures -------------------------------------------------------------------------------------------------
 
+% part_compilee(+Raisons, -Part) : L2 (docs/RENFORCEMENT_SUFFISANTE.md, § 5 ter), la part d'une compilation « compilee » d'après ses raisons.
+% equivalente : aucune note renforcee(_) ; renforcee(Regles) : au moins une, Regles = les règles de ces notes, triées (sort/2 : sans doublon).
+% Une note bien formée est renforcee(R), d'arité 1, R un atome dont le nom s'écrit [a-z][a-z0-9_]* (nom_de_regle/1) ; sa forme chaîne (sorties JSON) est exactement « ~q » de ce terme. Toute
+% autre raison dont le foncteur (terme) ou le préfixe (chaîne : « renforcee » seul, ou « renforcee( ») est renforcee est MAL FORMÉE : elle lève
+% domain_error(note_renforcee, Raison), sous ses deux formes, jamais « equivalente » ni ignorée (§ 5 ter, « Note mal formée »). Des raisons qui
+% ne sont pas une liste sont une erreur de type (must_be/2).
+part_compilee(Raisons, Part) :-
+    must_be(list, Raisons),
+    findall(Regle, ( member(R, Raisons), regle_de_la_note(R, Regle) ), Regles0),
+    (   Regles0 == [] -> Part = equivalente
+    ;   sort(Regles0, Regles), Part = renforcee(Regles)
+    ).
+
+% regle_de_la_note(+Raison, -Regle) : Raison est une note renforcee(Regle) bien formée (terme ou chaîne) ; échoue pour toute raison qui n'est pas
+% de la famille renforcee ; lève domain_error(note_renforcee, Raison) pour une raison de cette famille qui est mal formée
+regle_de_la_note(R, Regle) :-
+    nonvar(R),
+    famille_renforcee(R), !,
+    (   string(R) -> note_en_chaine(R, T) ; T = R ),
+    (   T = renforcee(Regle), nom_de_regle(Regle) -> true
+    ;   note_mal_formee(R)
+    ).
+
+% nom_de_regle(+X) : X est un atome dont le nom s'écrit [a-z][a-z0-9_]* (le motif du nom d'une règle, § 5 ter ; Python applique le même)
+nom_de_regle(X) :-
+    atom(X), atom_codes(X, [C|Cs]), code_type(C, lower), C < 128,
+    forall(member(D, Cs), ( ( between(0'a, 0'z, D) ; between(0'0, 0'9, D) ; D =:= 0'_ ) )).
+
+% famille_renforcee(+Raison) : le foncteur est renforcee (tout arité, atome seul compris), ou la chaîne est « renforcee » ou commence par « renforcee( »
+famille_renforcee(R) :- atom(R), !, R == renforcee.
+famille_renforcee(R) :- compound(R), !, compound_name_arity(R, renforcee, _).
+famille_renforcee(R) :- string(R), ( R == "renforcee" -> true ; sub_string(R, 0, _, _, "renforcee(") ).
+
+% note_en_chaine(+Chaine, -Terme) : la chaîne se relit en un terme, et s'écrit « ~q » exactement comme elle est ; sinon, mal formée
+note_en_chaine(S, T) :-
+    (   catch(term_string(T0, S), _, fail), format(string(S2), "~q", [T0]), S2 == S -> T = T0
+    ;   note_mal_formee(S)
+    ).
+
+note_mal_formee(R) :- throw(error(domain_error(note_renforcee, R), context(renforcement:part_compilee/2, _))).
+
 % comptes_de_compilee(+Compilations, -comptes(Equivalentes, Renforcees, ParRegle)) : les compilations « compilee » seules ;
 % Equivalentes et Renforcees : des paires Langue-Nombre (en et fr toujours présentes, 0 compris) ; ParRegle : des triplets
-% Regle-Langue-Nombre, une règle comptant une fois par ligne qui la porte
+% Regle-Langue-Nombre, une règle comptant une fois par ligne qui la porte. La part de chaque ligne est part_compilee/2 (L2).
 comptes_de_compilee(Cs, comptes(Equivalentes, Renforcees, ParRegle)) :-
     must_be(list, Cs),
-    findall(L-Rs, member(compilation(_, L, _, _, _, compilee, Rs, _), Cs), Compilees),
+    findall(L-P, ( member(compilation(_, L, _, _, _, compilee, Rs, _), Cs), part_compilee(Rs, P) ), Compilees),
     findall(L, member(L-_, Compilees), Ls0), append([en, fr], Ls0, Ls1), sort(Ls1, Langues),
-    findall(L-N, ( member(L, Langues),
-                   aggregate_all(count, ( member(L-Rs, Compilees), \+ ( member(R, Rs), note_de_renforcement(R) ) ), N) ),
-            Equivalentes),
-    findall(L-N, ( member(L, Langues),
-                   aggregate_all(count, ( member(L-Rs, Compilees), once(( member(R, Rs), note_de_renforcement(R) )) ), N) ),
-            Renforcees),
-    findall(Regle, ( member(_-Rs, Compilees), member(renforcee(Regle), Rs) ), Regles0), sort(Regles0, Regles),
+    findall(L-N, ( member(L, Langues), aggregate_all(count, member(L-equivalente, Compilees), N) ), Equivalentes),
+    findall(L-N, ( member(L, Langues), aggregate_all(count, member(L-renforcee(_), Compilees), N) ), Renforcees),
+    findall(Regle, ( member(_-renforcee(Rg), Compilees), member(Regle, Rg) ), Regles0), sort(Regles0, Regles),
     findall(Regle-L-N, ( member(Regle, Regles), member(L, Langues),
-                         aggregate_all(count, ( member(L-Rs, Compilees), memberchk(renforcee(Regle), Rs) ), N) ),
+                         aggregate_all(count, ( member(L-renforcee(Rg), Compilees), memberchk(Regle, Rg) ), N) ),
             ParRegle).
 
-% afficher_comptes_de_compilee(+Flux, +Comptes) : une ligne par langue, la part renforcée toujours affichée (0 compris), puis les
+% afficher_comptes_de_compilee(+Flux, +Comptes) : une ligne par langue, avec le total, les deux parts et la part renforcée toujours affichée (0 compris), puis les
 % renforcées par règle (« aucune » si le registre est vide ou si aucune ligne ne porte de règle)
 afficher_comptes_de_compilee(S, comptes(Equivalentes, Renforcees, ParRegle)) :-
     forall(member(L-Ne, Equivalentes),
            (   memberchk(L-Nr, Renforcees), T is Ne + Nr,
                (   T =:= 0 -> Part = 0.0 ; Part is 100.0 * Nr / T ),
-               format(S, "compilee (~w) : ~d equivalentes, ~d renforcees (part renforcee : ~1f %)~n", [L, Ne, Nr, Part]) )),
+               format(S, "compilee (~w) : ~d au total, ~d equivalentes, ~d renforcees (part renforcee : ~1f %)~n", [L, T, Ne, Nr, Part]) )),
     (   ParRegle == []
     ->  format(S, "compilee renforcees, par regle : aucune~n", [])
     ;   forall(member(Regle-L-N, ParRegle), format(S, "compilee renforcees, par regle : ~w (~w) : ~d~n", [Regle, L, N]))

@@ -133,7 +133,7 @@ test(etabli_avec_note_terme_donne_etablissable, [forall(member(Rs, [[renforcee(r
                                                                       [lemme_corrige(a, b, c), renforcee(r_essai)],
                                                                       [renforcee(r_essai), personne_heritee_non_liee]]))]) :-
     codage:plafond_de_renforcement(Rs, etabli, S), assertion(S == etablissable).
-test(etabli_avec_note_chaine_donne_etablissable, [forall(member(Rs, [["renforcee(r_essai)"], ["renforcee('r essai')"],
+test(etabli_avec_note_chaine_donne_etablissable, [forall(member(Rs, [["renforcee(r_essai)"], ["renforcee(r_essai_2)"],
                                                                        ["lemme_corrige(a,b,c)", "renforcee(r_essai)"],
                                                                        ["renforcee(r_essai)", "personne_heritee_non_liee"]]))]) :-
     % sorties JSON : « ~q » du terme ; la reconnaissance est celle de R5 (protocole.pl) : la chaîne commence par « renforcee( »
@@ -145,9 +145,17 @@ test(les_autres_statuts_ne_changent_pas, [forall(( statut_hors_etabli(St), membe
     % R4 : « les autres statuts suivent les règles actuelles, inchangées »
     codage:plafond_de_renforcement(Rs, St, S), assertion(S == St).
 test(des_formes_voisines_ne_sont_pas_la_note, [forall(member(Rs, [["non_renforcee(x)"], ["renforcee_seule"], ["renforceee(x)"],
-                                                                    [non_renforcee(x)], [renforcee], [renforcee(a, b)]]))]) :-
-    % limite : la note est renforcee/1 ; la chaîne commence par « renforcee( » (R5) ; rien de plus large
+                                                                    [non_renforcee(x)]]))]) :-
+    % limite : un AUTRE foncteur (ou un autre nom de chaîne) n'est pas la note ; rien de plus large (R5) : le plafond laisse etabli
     codage:plafond_de_renforcement(Rs, etabli, S), assertion(S == etabli).
+test(des_formes_mal_formees_de_la_famille_renforcee_levent_une_erreur,
+     [forall(member(Rs, [[renforcee], [renforcee(a, b)], [renforcee(_)], [renforcee(f(x))], ["renforcee()"], ["renforcee(r1)x)"], ["renforcee(a,b)"],
+                        [renforcee(+)], [renforcee('R1')], [renforcee('a b')], ["renforcee('r1')"],
+                        ["renforcee('r essai')"], ["renforcee('r b')"], [renforcee('r essai')], [renforcee('r b')]])),
+      error(domain_error(note_renforcee, _))]) :-
+    % § 5 ter, « Note mal formée » : toute raison de foncteur (ou de préfixe de chaîne) renforcee qui n'est pas renforcee(R), R atome non
+    % vide, lève une erreur, jamais etabli ni un silence ; ce qui était ici « reste etabli » pour renforcee et renforcee(a, b) est précisé
+    codage:plafond_de_renforcement(Rs, etabli, _).
 test(raisons_non_liste_est_une_erreur_de_type, [forall(member(Rs, [foo, renforcee(r_essai), "renforcee(r_essai)", 1, f(x)])),
                                                  error(type_error(list, _))]) :-
     % R4 bis : « Des raisons qui ne sont pas une liste sont une erreur » ; ici, un statut etabli (le cas qui laisserait passer un code)
@@ -248,7 +256,7 @@ test(raisons_non_liste_est_une_erreur_avant_tout_calcul_de_statut, [forall(membe
 
 un_terme_de_raison(T) :-
     random_member(T, [renforcee(r_a), renforcee(r_b), lemme_corrige(a, b, c), gerondif_non_reecrit(patient_possible), personne_heritee_non_liee,
-                      non_couvert(mot), "renforcee(r_a)", "renforcee('r b')", "lemme_corrige(a,b,c)", "personne_heritee_non_liee",
+                      non_couvert(mot), "renforcee(r_a)", "renforcee(r_b)", "lemme_corrige(a,b,c)", "personne_heritee_non_liee",
                       "non_renforcee(x)", autre(renforcee(x))]).
 
 est_note_renforcee_ecrite(R) :- compound(R), R = renforcee(_), !.

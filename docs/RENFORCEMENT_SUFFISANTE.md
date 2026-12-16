@@ -106,6 +106,85 @@ Rien n'est implémenté ici. Le contrat, pour la règle à venir :
 - R7 n'est appliquée qu'à `compiler_tout.pl`. Les autres outils de mesure qui comptent les `compilee` séparent les deux
   parts au plus tard avec la première règle inscrite.
 
+## 5 ter. Correction des deux limites (décision de la propriétaire du 16/12)
+
+La propriétaire a validé l'architecture le 16/12 et demandé de corriger les deux limites du § 5 bis **avant**
+l'inscription de la première règle. Ce qui suit les remplace.
+
+**L1. La raison d'exploitabilité d'un code `etablissable`.** Elle dit pourquoi le code est plafonné, d'après les deux
+causes possibles, lues dans les mêmes données que le statut (la famille, par `codage:famille_justifiee/1` ; la note,
+dans les raisons de compilation de la requête). Les quatre cas, et les seuls textes admis :
+
+| famille justifiée | note `renforcee(R)` | raison |
+|---|---|---|
+| non | non | « etablissable : la famille de constructions n'est pas justifiée » (inchangé) |
+| non | oui | « etablissable : la famille de constructions n'est pas justifiée ; suffisante renforcée (R) » |
+| oui | oui | « etablissable : suffisante renforcée (R), plafond F-28 » |
+| oui | non | ne se produit pas (le statut serait `etabli`) : si le cas survient, c'est une erreur levée, pas un texte |
+
+Avec plusieurs notes `renforcee`, R est la liste de leurs règles, triées, sans doublon, séparées par « , ». Le champ `exploitable`
+ne change dans aucun cas (il reste faux). Aucun autre champ de la sortie ne change. La référence figée 1.1
+(`tests/plunit/references/sortie_noyau_1_1.pl.ref`) n'est pas régénérée : la 1.1 ne connaît pas de note `renforcee` ;
+les tests qui la comparent à la sortie courante admettent l'écart, et lui seul, pour un code qui porte la note. Cette
+exception est écrite d'après ce paragraphe, jamais d'après la sortie, et reçoit une revue à part. Elle exige le texte
+**exact** : R est recalculé à partir des raisons de compilation de la requête, par la règle ci-dessus, et non lu dans
+la sortie. Un test l'exerce sur un code qui porte la note.
+
+**Note mal formée (précision du 16/12, après revue).** Une note est bien formée si et seulement si elle est
+`renforcee(R)`, d'arité 1, où R est un atome dont le nom s'écrit `[a-z][a-z0-9_]*` (un nom de règle du registre ;
+le registre refuse tout autre nom). Sa forme chaîne (raisons publiées en JSON) est exactement `renforcee(R)`, avec ce
+nom écrit sans guillemets. Tout autre atome (`+`, `'r1'` écrit entre guillemets, `'a b'`…) donne une note mal formée,
+en Prolog comme en Python. Toute autre raison dont le foncteur est `renforcee`, ou dont la forme
+chaîne est exactement « renforcee » ou commence par « renforcee( », est **mal formée**, et lève une erreur sous ses deux formes, terme et chaîne. Un autre nom, comme
+`non_renforcee`, `renforcee_seule` ou `renforceee`, n'est pas de la famille : ce n'est pas une note. Une note est mal formée
+notamment dans les cas suivants :
+- une arité différente de 1, comme `renforcee(a,b)` ou `renforcee` ;
+- une règle qui n'est pas un atome, comme `renforcee(_)` ou `renforcee(f(x))` ;
+- une chaîne qui ne se relit pas exactement, comme « renforcee() » ou « renforcee(r1)x) ».
+
+Cela vaut partout où la note est lue : `renforcement:part_compilee/2`, la raison d'exploitabilité, le plafond du
+statut (`codage`) et les outils en Python. Une note mal formée n'est jamais comptée comme `equivalente`, ni ignorée :
+ce serait un repli silencieux. `exploitabilite/7`, l'ancienne interface sans les causes, lève une erreur pour un code
+`etablissable` : elle ne peut pas dire la cause du plafond.
+
+**L2. Les comptes (R7 étendu).** Tout outil du dépôt qui publie un compte de lignes ou de codes `compilee` le donne en
+deux parts, équivalentes et renforcées (par règle pour les renforcées), avec le total, par le même prédicat
+(`renforcement:part_compilee/2`, qui rend `equivalente` ou `renforcee(Regles)` pour des raisons de compilation données ;
+des raisons qui ne sont pas une liste sont une erreur). Les outils en Python lisent la note dans les raisons publiées et
+appliquent la même règle (une note `renforcee(...)` présente ⇒ part renforcée). Un outil d'archive qui ne sert plus
+qu'à rejouer une mesure passée est listé avec la mention « archive, sans compte renforcé » plutôt que modifié, si le
+modifier changerait la sortie rejouée ; la liste figure ci-dessous après l'inventaire.
+
+Inventaire des outils (établi par `git grep -n compilee -- outils oedipamaas`, complété par une recherche des comptes par statut de
+compilation ; à vérifier par la revue) :
+- modifiés :
+  - `oedipamaas/socle/renforcement.pl` : `part_compilee/2` ; `comptes_de_compilee/2` s'appuie sur lui ; l'affichage donne le total ;
+  - `outils/requetes/compiler_tout.pl` : comptes par statut de l'index, sur la sortie d'erreur (R7, déjà branché) : il affiche désormais
+    le total avec les deux parts, par langue, et les renforcées par règle ;
+  - `outils/bancs/mesurer_moteur.py` : publie des comptes de `compilee` (`compilation`, `compilation_par_chemin_reel`,
+    `dont_declarees_compilees`, `compilation_par_legitimite`) ; la clé nouvelle `compilee_en_deux_parts` les redonne en deux parts, avec le total
+    et les renforcées par règle (la part nulle est écrite), par la même règle lue dans les raisons publiées ; les clés existantes ne changent pas ;
+  - `oedipamaas/socle/sortie_noyau.pl` : la raison d'exploitabilité (L1), qui lit `part_compilee/2` ;
+- archives laissées en l'état (« archive, sans compte renforcé ») : ce sont des outils de rejeu ou de résumé de mesures passées (C3, D30) ;
+  les modifier changerait la sortie rejouée, et les comparaisons qu'ils lisent (`comparaison_*.json`) ne portent pas les raisons :
+  - `outils/mesure/resumer_c3.py` : résumé avant/après de la mesure C3 (statuts de `compilees_*.json`) ;
+  - `outils/mesure/transitions_c3.py` : transitions et compte des « compilées et trop faibles » de la mesure C3 ;
+  - `outils/mesure/resume_reference.py` : tableau du comparateur de la mesure de référence D30 (lignes `compilee` de `comparaison_*.json`) ;
+  - `outils/mesure/c3_corrections.sh`, `outils/mesure/reference_d30.sh` : l'enchaînement de ces rejeux, sans compte propre ;
+- sans compte de `compilee` publié (rien à scinder ; non modifiés) :
+  - `outils/croise/croiser.pl` : une ligne par texte, avec son statut de compilation, jamais un compte ; le plafond de R4 bis y est déjà appliqué ;
+  - `outils/croise/tableaux.py` : compte les issues et les statuts de code (la qualification), non les `compilee` ;
+  - `outils/requetes/comparer.pl` : une ligne par comparaison (le statut de la ligne), le seul compte est celui des comparaisons ;
+  - `outils/bancs/adaptateur_scene.pl` : compile une scène ; la note y est déjà une note de compilation, il ne publie aucun compte ;
+- compte de `compilee` publié, mais d'une autre compilation, où la note ne peut pas apparaître (non modifié) :
+  - `outils/definitions/compiler_definitions.pl` : compte les définitions par statut (`compilation.pl`) ; cette compilation n'émet jamais la note
+    `renforcee(_)` (R1 : elle ne vaut que pour les requêtes).
+
+Les deux parts sont données par langue quand la langue est connue de l'outil. `outils/bancs/mesurer_moteur.py` publie la
+clé `compilee_en_deux_parts` par langue. Le banc ne compile aujourd'hui qu'en `en` ; la clé le dit, sans inventer de
+part pour une langue absente. Une sortie brute sans langue de requête (rejeu `--brut` d'anciennes mesures) écrit
+`par_langue: null` avec la raison, au lieu d'échouer ; le total et les deux parts restent donnés.
+
 ## 6. Tests attendus (écrits d'après ce document)
 
 - R1, R6 : `renforcee(x)` est une note ; une raison bloquante n'en est pas une.
