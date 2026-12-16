@@ -1,15 +1,15 @@
 /*  Les tests d'IMPLÉMENTATION du lot 1 de récupération constructive (chantier A ; SPEC_LOT1.md, SHA-256 08dfacd8…8ad7) : F1 (renvoi biblique sans
-    verset) et L11s (verbe seul). Les tests de SPÉCIFICATION sont dans test_lot1_recuperation_spec.pl, écrits par un autre agent ; ceux-ci
-    vérifient les prédicats que le code ajoute (fidelite:renvoi_biblique_sans_verset/1, verbe_seul/3, lever_verbes_seuls/3 ; requetes_iconclass:
+    verset) n'est PAS retenue (F1 retrouve le comportement d'avant le lot : les cas ci-dessous le vérifient) ; L11s (verbe seul) est retenue. Les tests de SPÉCIFICATION sont dans test_lot1_recuperation_spec.pl, écrits par un autre agent ; ceux-ci
+    vérifient les prédicats que le code ajoute (fidelite:verbe_seul/3, lever_verbes_seuls/3 ; requetes_iconclass:
     parentheses_non_lues/3, compiler_sans_garde_l11s/3 (interne), compiler_avec_voisins/3) d'après les critères écrits de la spécification (§ 1), les cas du § 4
     et les invariants du § 3. Aucun attendu n'est tiré d'une sortie du code.
 
     GROUPES
-      critere_f1       F1-a, sans base : l'expression de § 1.1 sur des contenus écrits à la main (livres de la liste fermée, forme composée,
-                       verset, nombre seul, livre hors liste, « 11 novembre »).
+      f1_inactif       F1-a n'est plus active : plus de prédicat renvoi_biblique_sans_verset/1 (sans base) ; sur la base réelle, un renvoi
+                       (Livre N) reste parenthese_non_lue et la ligne reste partielle (groupe cas_f1_inactif).
       note             C-2 : recuperee(_) est une note (analyse_corrigee:note/1).
       verbe_seul_synth B1, B2 sur des lectures écrites à la main (libelles_lus:partie/7 dynamique : seulement SANS OEDIPAMAAS_BASE).
-      cas_f1, cas_l11  les cas du § 4 sur la base réelle (OEDIPAMAAS_BASE) : compiler/3, compiler_avec_voisins/3.
+      cas_l11          les cas du § 4 sur la base réelle (OEDIPAMAAS_BASE) : compiler/3, compiler_avec_voisins/3.
       collision_b4     B4 sur l'ensemble : une compilation voisine de même suffisante garde la garde (liste d'ensemble construite ici).
       index_avant      OEDIPAMAAS_INDEX_AVANT_LOT1 = un requetes_index.pl produit AVANT le lot (même base, même palier F-5 (a), registre compris) :
                        I1 (Q_s, Q_n, type, famille), I2 et I3 (sur les 81 394 lignes) contre l'index de OEDIPAMAAS_BASE (« après »), I7.
@@ -72,30 +72,16 @@ sans_notes(Rs, Ps) :- exclude(analyse_corrigee:note, Rs, Ps).
 % F1-a : l'expression de § 1.1, sans base
 % ================================================================================================================================
 
-:- begin_tests(critere_f1).
+:- begin_tests(f1_inactif).
 
-test(livres_anglais_et_francais_sans_verset, [forall(member(C, ["Genesis 15", "Numbers 13-14", "1 Samuel 24", "Daniel 10-12", "Lévitique 13-14",
-                                                                "Genèse 15", "Ézéchiel 1-3", "Nombres 13-14", "Exode 3", "2 Kings 2", "1Kings 2",
-                                                                "Psalm 23", "Matthieu 5-7", "Isaïe 6"]))]) :-
-    fidelite:renvoi_biblique_sans_verset(C).
-test(atome_comme_chaine) :- fidelite:renvoi_biblique_sans_verset('Genesis 15').
-test(espaces_normalises) :- fidelite:renvoi_biblique_sans_verset("  Genesis    15 "), fidelite:renvoi_biblique_sans_verset("Nombres\t13-14").
-test(point_apres_le_livre) :- fidelite:renvoi_biblique_sans_verset("Judges. 6-8").
-test(plusieurs_traits_d_union) :- fidelite:renvoi_biblique_sans_verset("Genesis 1-2-3").
+test(plus_de_reconnaissance_du_renvoi) :-
+    assertion(\+ current_predicate(fidelite:renvoi_biblique_sans_verset/1)),
+    assertion(\+ catch(fidelite:renvoi_biblique_sans_verset("Genesis 15"), _, fail)).
 
-% § 1.1 : « Un contenu qui a « : », « , » ou « . » entre deux chiffres est déjà renvoi ; il n'est pas touché » ; la forme composée avec
-% espace n'est pas visée ; F1-c : un nombre seul, un livre hors liste, une date, un nom propre ne sont pas visés
-test(non_vise, [forall(member(C, ["Genesis 22:1-3", "Genesis 22,1", "Genesis 22.1", "Judges 6-8, 12", "Genesis 15 and 16", "Genesis", "11",
-                                  "11 novembre", "Hesiod 3", "Ripa", "Ovid Metamorphoses 3", "Genesis15", "Genesis 15-", "Genesis -15",
-                                  "genesis 15", "4 Samuel 24", "Genesis 15a", "the Twelve Labours: (11)", ""]))]) :-
-    \+ fidelite:renvoi_biblique_sans_verset(C).
-test(pas_une_chaine, [fail]) :- fidelite:renvoi_biblique_sans_verset(15).
-test(deterministe) :- call_cleanup(fidelite:renvoi_biblique_sans_verset("Genesis 15"), Det = true), assertion(Det == true).
-
-:- end_tests(critere_f1).
+:- end_tests(f1_inactif).
 
 :- begin_tests(note).
-test(recuperee_est_une_note, [forall(member(R, [f1_renvoi, l11_verbe_seul]))]) :- analyse_corrigee:note(recuperee(R)).
+test(recuperee_est_une_note) :- analyse_corrigee:note(recuperee(l11_verbe_seul)).
 test(les_autres_notes_restent) :-
     analyse_corrigee:note(lemme_corrige(a, b, c)), analyse_corrigee:note(gerondif_non_reecrit(x)), analyse_corrigee:note(limite_necessaire(x)).
 test(une_raison_n_est_pas_une_note) :-
@@ -169,32 +155,24 @@ test(en_avec_traits_francais_infinitif, [fail]) :-    % la forme de la langue : 
 % Les cas du § 4, sur la base réelle
 % ================================================================================================================================
 
-:- begin_tests(cas_f1, [condition(base_disponible), setup(charger_la_base)]).
+:- begin_tests(cas_f1_inactif, [condition(base_disponible), setup(charger_la_base)]).
 
-% la raison est levée : plus aucune parenthese_non_lue du renvoi, et la note n'est portée que par une ligne compilee (C-2)
-test(raison_levee, [forall(member(N-L, ['71C118'-en, '71C118'-fr, '12A221'-fr, '71H23'-en, '71O91'-fr, '71P54'-fr]))]) :-
+% F1-a n'est pas retenue : un renvoi « Livre N » reste une parenthese_non_lue, la ligne reste partielle, sans note (comportement d'avant le lot)
+test(renvoi_reste_parenthese_non_lue, [forall(member(N-L-C0, ['71C118'-en-"Genesis 15", '71C118'-fr-"Genèse 15", '12A221'-fr-"Lévitique 13-14",
+                                                              '71H23'-en-"1 Samuel 24", '71H23'-fr-"1 Samuel 24", '71O91'-en-"Ezekiel 1-3",
+                                                              '71O91'-fr-"Ézéchiel 1-3", '71P54'-en-"Daniel 10-12", '71P54'-fr-"Daniel 10-12",
+                                                              '71E315'-en-"Numbers 13-14", '71E315'-fr-"Nombres 13-14"]))]) :-
     seule(N, L, C), raisons(C, Rs),
-    assertion(\+ memberchk(parenthese_non_lue(_), Rs)),
-    (   statut(C, compilee) -> assertion(memberchk(recuperee(f1_renvoi), Rs))
-    ;   assertion(\+ memberchk(recuperee(_), Rs)) ).
-
-test(compilee_sans_autre_raison_que_des_notes, [forall(member(N-L, ['71C118'-en, '71C118'-fr, '12A221'-fr, '71H23'-en, '71O91'-fr, '71P54'-fr]))]) :-
-    seule(N, L, C), raisons(C, Rs),
-    (   statut(C, compilee) -> assertion(sans_notes(Rs, [])) ; true ).
-
-% la ligne reste partielle : la garde qui la rendait partielle reste
-test(non_lie_reste) :-
-    seule('71C115', en, C), assertion(statut(C, partielle)), raisons(C, Rs), assertion(\+ memberchk(parenthese_non_lue(_), Rs)),
-    assertion(memberchk(non_lie(_), Rs)), assertion(\+ memberchk(recuperee(_), Rs)).
-test(jour_de_fete_pas_un_livre) :-                      % « fête de la Saint-Martin (11 novembre) »
+    assertion(statut(C, partielle)),
+    assertion(memberchk(parenthese_non_lue(C0), Rs)),
+    assertion(\+ memberchk(recuperee(_), Rs)).
+test(renvoi_reste_avec_voisins, [forall(member(L, [en, fr]))]) :-
+    avec_voisins('71C118', L, C), raisons(C, Rs),
+    assertion(statut(C, partielle)), assertion(memberchk(parenthese_non_lue(_), Rs)), assertion(\+ memberchk(recuperee(f1_renvoi), Rs)).
+test(autre_parenthese_inchangee) :-                      % « fête de la Saint-Martin (11 novembre) »
     seule('43A1453', fr, C), assertion(statut(C, partielle)), raisons(C, Rs), assertion(memberchk(parenthese_non_lue("11 novembre"), Rs)).
-test(divergence_maintenue_71E315, [forall(member(L, [en, fr]))]) :-
-    avec_voisins('71E315', L, C), assertion(statut(C, partielle)), raisons(C, Rs),
-    assertion(memberchk(divergence_des_langues, Rs)), assertion(\+ memberchk(parenthese_non_lue(_), Rs)).
-test(divergence_12A222_fr) :-
-    avec_voisins('12A222', fr, C), assertion(statut(C, partielle)), raisons(C, Rs), assertion(memberchk(divergence_des_langues, Rs)).
 
-:- end_tests(cas_f1).
+:- end_tests(cas_f1_inactif).
 
 :- begin_tests(cas_l11, [condition(base_disponible), setup(charger_la_base)]).
 
@@ -396,19 +374,18 @@ ligne_a_ligne(lig(N, L, Ty, Su, Ne, St0, Rs0, Fa), lig(N2, L2, Ty2, Su2, Ne2, St
     ;   memberchk(St0, [compilee, non_prise_en_charge, invalide]) -> V = interdit(i3(N-L, St0))   % I3
     ;   St0 \== partielle -> V = interdit(statut(N-L))
     ;   memberchk(St1, [compilee, partielle]),
-        findall(C, ( member(parenthese_non_lue(C), Rs0), fidelite:renvoi_biblique_sans_verset(C) ), Cs),
-        findall(x, member(evenement_sans_participant(_), Rs0), Gs),
-        (   Cs \== [] ; Gs \== [] ),                                                                % I2 : seules ces deux raisons
+        memberchk(evenement_sans_participant(_), Rs0),                                              % I2 : seule cette raison (L11s)
         \+ ( member(R, Rs1), memberchk(R, [detecteur_en_erreur(_, _), detecteur_en_echec(_)]) ),     % I7
-        \+ ( member(parenthese_non_lue(C2), Rs1), fidelite:renvoi_biblique_sans_verset(C2) )
+        \+ memberchk(recuperee(f1_renvoi), Rs1),                                                    % F1-a n'est pas retenue
+        forall(member(parenthese_non_lue(C), Rs0), memberchk(parenthese_non_lue(C), Rs1))           % F1 : aucune parenthèse levée
     ->  V = transition(St0-St1)
     ;   V = interdit(i2(N-L))
     ).
 
-% les bornes de § 5 : toute ligne devenue compilee figure dans la liste de son composant (OEDIPAMAAS_LOT1_BORNES : le dossier des deux listes
-% LOT1_candidats_F1.tsv et LOT1_candidats_L11.tsv) ; une ligne hors liste est une anomalie à expliquer, jamais un ajustement de la liste
+% les bornes de § 5 : toute ligne devenue compilee figure dans la liste de L11s (OEDIPAMAAS_LOT1_BORNES : le dossier des deux listes
+% LOT1_candidats_F1.tsv et LOT1_candidats_L11.tsv ; F1 n'est pas retenue : aucune ligne F1 ne change) ; une ligne hors liste est une anomalie à expliquer, jamais un ajustement de la liste
 bornes_disponibles :- comparaison_disponible, getenv('OEDIPAMAAS_LOT1_BORNES', D), D \== '',
-    directory_file_path(D, 'LOT1_candidats_F1.tsv', F1), exists_file(F1), directory_file_path(D, 'LOT1_candidats_L11.tsv', F2), exists_file(F2).
+    directory_file_path(D, 'LOT1_candidats_L11.tsv', F2), exists_file(F2).
 
 % les deux index ligne à ligne (même ordre : la clé est vérifiée par l'unification de N et de L)
 en_parallele([A|_], [B|_], A, B).
@@ -424,19 +401,18 @@ lire_liste_bornes(Fichier, Ps) :-
 
 test(bornes_du_par_5, [condition(bornes_disponibles)]) :-
     getenv('OEDIPAMAAS_LOT1_BORNES', D),
-    directory_file_path(D, 'LOT1_candidats_F1.tsv', F1), directory_file_path(D, 'LOT1_candidats_L11.tsv', F2),
-    lire_liste_bornes(F1, BF1), lire_liste_bornes(F2, BL11),
+    directory_file_path(D, 'LOT1_candidats_L11.tsv', F2),
+    lire_liste_bornes(F2, BL11),
     index_avant_lot1(A), index_apres_lot1(P), lire_index(A, Av), lire_index(P, Ap),
     findall(N-L-Comp, ( en_parallele(Av, Ap, lig(N, L, _, _, _, St0, _, _), lig(N, L, _, _, _, compilee, Rs, _)), St0 \== compilee,
                         member(recuperee(Comp), Rs) ), Rec),
     assertion(Rec \== []),
     forall(member(N-L-Comp, Rec),
-           (   Comp == f1_renvoi -> assertion(memberchk(N-L, BF1))
-           ;   Comp == l11_verbe_seul -> assertion(memberchk(N-L, BL11))
+           (   Comp == l11_verbe_seul -> assertion(memberchk(N-L, BL11))
            ;   assertion(fail) )),
     findall(N-L, ( member(N-L-f1_renvoi, Rec) ), RF1), findall(N-L, member(N-L-l11_verbe_seul, Rec), RL11),
     length(RF1, KF1), length(RL11, KL11), length(Rec, K),
-    assertion(KF1 =< 129), assertion(KL11 =< 63), assertion(K =< 192),
+    assertion(KF1 =:= 0), assertion(KL11 =< 63), assertion(K =:= KL11),
     % toute ligne devenue compilee est dans Rec : aucune compilee nouvelle sans note
     findall(N-L, ( en_parallele(Av, Ap, lig(N, L, _, _, _, St0, _, _), lig(N, L, _, _, _, compilee, _, _)), St0 \== compilee ), Nouvelles),
     length(Nouvelles, KN), assertion(KN =:= K).

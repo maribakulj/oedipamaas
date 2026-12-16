@@ -49,7 +49,7 @@ main :-
     concurrent_maplist(compiler_un, Ps, Cs0),
     % C8 (collision de sœurs) et C9 (divergence des deux langues) : sur l'ensemble des compilations (fidelite.pl)
     % L11s (lot 1) : B4 se décide sur l'univers global : l'index COMPLET (Cs0, avant la levée : deux candidates se voient). Avec LIMITE l'index est
-    % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence). F1, local, est déjà levé par compiler/3.
+    % partiel : aucune levée L11s, et le cas est dit sur la sortie d'erreur (jamais en silence).
     (   Opt = [_|_]
     ->  Univers = indisponible,
         format(user_error, "LIMITE donnée : index partiel, la levée L11s du lot 1 n'est pas faite (B4 exige l'index complet)~n", [])

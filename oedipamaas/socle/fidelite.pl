@@ -119,14 +119,11 @@
     Les unités déjà partielles, non prises en charge ou invalides ne changent pas (ni statut ni raisons) : l'index avant et après
     ne diffère que par des passages compilee -> partielle ou non_prise_en_charge, avec les raisons ajoutées.
 
-    LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : deux gardes dont le critère écrit montre qu'elles ne signalent
-    aucune perte sont LEVÉES sur un sous-ensemble fermé. Q_s et Q_n ne changent sur aucune ligne ; seuls le statut et les raisons des lignes
+    LOT 1 DE RÉCUPÉRATION CONSTRUCTIVE (chantier A ; SPEC_LOT1.md, D-R0-éq) : une garde dont le critère écrit montre qu'elle ne signale
+    aucune perte est LEVÉE sur un sous-ensemble fermé. Q_s et Q_n ne changent sur aucune ligne ; seuls le statut et les raisons des lignes
     visées changent. Une ligne dont la garde est levée repasse par TOUS les détecteurs (C1 à C13, R1 à R5, puis C8, C9 et C14 sur l'ensemble) :
     elle ne devient compilee que si aucune raison ne reste. Elle porte alors la note recuperee(Regle) (analyse_corrigee:note/1 : une note ne
-    change pas le statut).
-      F1   renvoi_biblique_sans_verset/1   (par ligne ; requetes_iconclass:parentheses_non_lues/3) une parenthèse « Livre numéro(s) »,
-           sans verset, où Livre est de la liste fermée livres/1 (celle de C7, sans ajout), n'est pas une parenthese_non_lue : c'est un
-           renvoi, hors définition (FONDEMENTS § 3.3). Note recuperee(f1_renvoi).
+    change pas le statut). Seule L11s est retenue ; F1-a (renvoi biblique sans verset) n'est pas retenue (docs/COMPILATION_CORRECTIONS_CONSERVATRICES.md, § 9).
       L11s verbe_seul/3, lever_verbes_seuls/3   (sur l'ensemble, dans corriger_voisinage/2,3) la garde evenement_sans_participant(V)
            n'est pas émise quand le libellé tout entier est un seul verbe au gérondif (en) ou à l'infinitif (fr), que la suffisante est
            exactement evenement(v(V), Lemme) (B1 à B3, par ligne) et qu'aucune autre notation de même langue qui a une suffisante
@@ -136,7 +133,7 @@
 :- module(fidelite, [ union_non_resolue/4, contexte_coupe/3, marques_non_representees/3, reference_textuelle/2,
                       possessifs_non_lies/4, groupe_lu_comme_union/4, mot_restrictif/2,
                       corriger_voisinage/2, corriger_voisinage/3, corriger_defauts/2, registre_des_defauts_charge/0,
-                      renvoi_biblique_sans_verset/1, verbe_seul/3, candidats_l11s/2, lever_verbes_seuls/3, sans_recuperation/2, params_de_l_empreinte/2,
+                      verbe_seul/3, candidats_l11s/2, lever_verbes_seuls/3, sans_recuperation/2, params_de_l_empreinte/2,
                       charger_registre_de_la_base/1, charger_registre_fichier/1, registre_absent_declare/0,
                       canon_requete/2, signature_requete/2, divergence/2 ]).
 :- encoding(utf8).
@@ -369,20 +366,6 @@ reference_textuelle(N, L) :-
         (   member(numero(_), Ms)
         ;   member(facultatif(C), Ms), re_match("^[0-9]+(?:[-:,.][0-9]+)*$", C) )
     ), !.
-
-% --- F1 (lot 1) : un renvoi biblique sans verset ------------------------------------------------------------------------------
-
-% renvoi_biblique_sans_verset(+C) : C, espaces normalisés, est « Livre numéro(s) » en entier : un livre de la liste fermée livres/1 (celle
-% de C7, sans ajout), éventuellement précédé de 1 à 3, un point facultatif, puis des numéros de chapitre séparés par des traits
-% d'union (« Genesis 15 », « Nombres 13-14 », « 1 Samuel 24 »). Un contenu qui a « : », « , » ou « . » entre deux chiffres est déjà
-% un renvoi pour libelles_iconclass:classer/3 (il n'est pas touché) ; une forme composée avec espace (« Judges 6-8, 12 »), un nombre seul
-% et un livre hors liste ne sont pas visés.
-renvoi_biblique_sans_verset(C) :-
-    ( string(C) ; atom(C) ), !,
-    normalize_space(string(S), C),
-    livres(Ls), atomic_list_concat(Ls, '|', Alt),
-    atomic_list_concat(['^(?:[1-3] ?)?(?:', Alt, ')\\.? +[0-9]+(?:-[0-9]+)*$'], Re),
-    re_match(Re, S).
 
 % --- C10 ------------------------------------------------------------------------------------------------------------------
 

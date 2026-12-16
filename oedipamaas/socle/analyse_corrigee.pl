@@ -78,7 +78,7 @@ note(lemme_corrige(_, _, _)).
 note(gerondif_non_reecrit(_)).
 % une limite de la compilation séparée de la condition nécessaire (necessaire_separee.pl) : elle qualifie Nec, jamais le statut
 note(limite_necessaire(_)).
-% une récupération constructive du lot 1 (fidelite.pl : F1 renvoi biblique sans verset, L11s verbe seul) : la garde levée est tracée, la
+% une récupération constructive du lot 1 (fidelite.pl : L11s verbe seul) : la garde levée est tracée, la
 % note ne change jamais le statut et aucune sortie ne la lit (INV-NEC)
 note(recuperee(_)).
 

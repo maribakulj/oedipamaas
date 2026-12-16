@@ -504,21 +504,26 @@ les ambiguïtés ne sont pas des défauts établis ; les défauts hors des langu
 le libellé fautif d'un parent (aucune propagation ; S1 ne couvre que la jumelle d'une ligne désignée) ; les défauts non inventoriés par le registre (il n'est pas exhaustif). Les mots clés
 (`kw/fr`) fautifs ne sont pas lus par la compilation des libellés.
 
-## 9. Lot 1 de récupération constructive (16/12) : F1 et L11s
+## 9. Lot 1 de récupération constructive (16/12) : L11s
 
 Rôle : ingénieur Prolog. Spécification : `SPEC_LOT1.md` et ses précisions (`SPEC_LOT1_PRECISIONS_1612.md`), hors dépôt. Le lot **lève
-deux gardes** sur un sous-ensemble fermé, sans toucher à la requête suffisante Q_s ni à la nécessaire Q_n (F-5 (a) et C14 intacts, la
+une garde** (L11s ; F1-a n'est pas retenue : voir § 9.1) sur un sous-ensemble fermé, sans toucher à la requête suffisante Q_s ni à la nécessaire Q_n (F-5 (a) et C14 intacts, la
 condition nécessaire séparée reste identique ligne à ligne). Aucune levée n'ajoute de requête : la ligne levée a la même suffisante, la
 même nécessaire, le même type et la même famille que la ligne gardée ; `fidelite:remplacer_levee/3` lève l'exception
 `lot1_incoherence` si l'un d'eux diffère.
 
-### 9.1 F1 : le renvoi biblique sans verset (local)
+### 9.1 F1-a retenu (en réserve)
 
-`parentheses_non_lues/3` ne produit pas `parenthese_non_lue(C)` quand la marque C satisfait **F1-a** : après normalisation des espaces,
-`^(?:[1-3] ?)?(?:Livres)\.? +[0-9]+(?:-[0-9]+)*$`, où `Livres` est l'alternance des noms de `fidelite:livres/1` (prédicat
-`fidelite:renvoi_biblique_sans_verset/1`). Une marque `facultatif("Genesis 22:1-3")` écrite à la main n'est pas visée (précision A2 :
-elle comporte un verset, F1-a ne l'accepte pas) ; la ligne reste `partielle` avec `parenthese_non_lue`. F1 est locale : `compiler/3`
-la lève seul.
+F1-a (lever `parenthese_non_lue(C)` pour un renvoi biblique « Livre numéro(s) » sans verset) a été écrite et mesurée dans ce lot, puis
+**gardée en réserve, hors de la PR** : le juge de comparaison trouve que F1-a n'est pas sûre. Sur 24 lignes F1 de développement jugées, 5 sont déformées
+ou affaiblies (L021, L046, L047, L048, L036) et 4 lignes sont renforcées sans note. Lever la parenthèse fait passer la ligne par tous les
+détecteurs, et elle démasque des défauts de compilation que les autres détecteurs ne voient pas : « de » lu comme une apposition `meme`,
+« avant » / « before » perdu, rattachement de « against ». Les 28 lignes L11s jugées sont toutes équivalentes. Le comportement F1 est donc
+exactement celui d'avant le lot : une ligne qui porte un renvoi `(Livre N)` reste `partielle`, avec `parenthese_non_lue(C)`.
+
+L'état complet (F1-a et L11s) est sur la branche `claude/a-lot1-recuperation`, commit `4c9bce2`, pour un lot ultérieur (il faudra d'abord
+corriger les défauts démasqués). Le jugement est dans
+`/home/user/donnees/etudes/compilation_A_1412/lot1_adjudication/fidelite/JUGEMENT.md`.
 
 ### 9.2 L11s : le verbe seul (global, B4 sur l'ensemble)
 
@@ -553,36 +558,31 @@ détecteurs ; C8 et C9, décidés ensuite sur l'ensemble, peuvent la rendre `par
 
 ### 9.3 C-1 et C-2
 
-- **C-1.** Une ligne levée passe par tous les détecteurs (C1 à C13, R1 à R5, C8, C9, C14) : la levée ne les contourne pas. Une ligne F1
-  qui reste `partielle` gagne donc les raisons que le détecteur lui trouve (contexte coupé, coordination non résolue, non couvert,
-  possessif non lié) : ce sont des raisons ajoutées à une ligne déjà `partielle`.
-- **C-2.** Une ligne levée qui devient `compilee` porte la note `recuperee(f1_renvoi)` ou `recuperee(l11_verbe_seul)` (déclarée dans
+- **C-1.** Une ligne levée passe par tous les détecteurs (C1 à C13, R1 à R5, C8, C9, C14) : la levée ne les contourne pas. Une ligne
+  qui reste `partielle` gagne donc les raisons que le détecteur lui trouve ; ce sont des raisons ajoutées à une ligne déjà `partielle`.
+- **C-2.** Une ligne levée qui devient `compilee` porte la note `recuperee(l11_verbe_seul)` (déclarée dans
   `analyse_corrigee:note/1`). Une note ne change pas le statut ; aucun autre code ne la lit. **Précision A4** : aucune note `recuperee` sur
   une ligne qui reste `partielle` (y compris quand C8, C9 ou C14 la rendent `partielle` : `fidelite:sans_recuperation/2` retire la note).
 
 ### 9.4 Mesure sur l'index complet (81 394 compilations, copie de la base, registre 1.0.1, palier p1)
 
-Avant : `origin/claude/a-f5a-necessaire` ; après : ce code.
+Avant : `origin/claude/a-f5a-necessaire` ; après : ce code (L11s seul).
 
 | | avant | après |
 |---|---|---|
-| `compilee` | 11 168 | 11 341 (+173) |
-| `partielle` | 53 766 | 53 593 (-173) |
+| `compilee` | 11 168 | 11 231 (+63) |
+| `partielle` | 53 766 | 53 703 (-63) |
 
-173 = **110 (F1) + 63 (L11s)**. F1 : 54 en et 56 fr (borne 129 des candidats) ; L11s : 22 en et 41 fr (les 63 candidats de la liste). Aucune
-ligne hors des listes. Les 173 lignes ont la même suffisante, la même nécessaire, le même type et la même famille qu'avant la levée.
-Les 384 lignes qui changent n'ont qu'un changement : la raison F1-a `parenthese_non_lue` ou `evenement_sans_participant` en moins, avec les
-raisons de C-1 en plus. Zéro erreur ni échec de détecteur. Les lignes non listées sont identiques (statut, requêtes, raisons).
-Détail : `/home/user/scratch/prolog-engineer_lot1/RAPPORT.md` et `recuperees.tsv`.
+63 = **L11s** : 22 en et 41 fr, exactement les 63 candidats de la liste ; aucune ligne hors de la liste. Seules 73 lignes changent (les 73
+lignes B1 à B4 : 63 deviennent `compilee`, 10 restent `partielle` par voisinage, sans raison ajoutée) ; aucune ligne F1 ne change (les 311
+lignes qui portent une `parenthese_non_lue` de forme « Livre N » la gardent). Les 73 lignes ont la même suffisante, la même nécessaire, le
+même type et la même famille qu'avant la levée. Zéro erreur ni échec de détecteur. Les autres lignes sont identiques (statut, requêtes,
+raisons). Détail : `/home/user/scratch/prolog-engineer_lot1_l11s/RAPPORT.md`.
 
 ### 9.5 Limites déclarées
 
-- **Écart 311 / 299.** 311 lignes portent une marque F1-a (en 158, fr 153) ; la liste des candidats en compte 299 : l'écart est à
-  éclaircir par l'agent des contrôles (A8). Toutes les 311 sont traitées par le critère ; 110 deviennent `compilee`, les autres restent
-  `partielle` pour une autre raison (C-1) ou une autre parenthèse non lue (ex. 71E525 en et fr).
 - **L11s : 87 lignes B1 à B3, 14 en collision B4, 73 hors collision**, dont 63 deviennent `compilee` et 10 `partielle` par C8, C9 ou C14 (voisinage).
 - **`adaptateur_scene.pl` garde sa propre copie** du critère `parenthese_non_lue` et des raisons `scene_` : les adaptateurs de banc ne
   reflètent pas le lot 1. Il n'est pas modifié.
-- **Contexte de la rubrique.** F1-a lit la marque seule, sans regarder la rubrique qui la porte.
 - **B3 sur lemme littéral** : un lemme corrigé n'est jamais levé, même sans collision.
 - **Univers de `compiler_avec_voisins/3`** : voir § 9.2 (index assertés non contrôlables ; index chargé périmé signalé, non refusé).

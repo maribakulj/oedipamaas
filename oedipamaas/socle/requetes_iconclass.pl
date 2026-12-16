@@ -57,12 +57,11 @@
     gérondif, ou la réécriture perdrait une condition : analyse_corrigee/4), l'analyse d'origine est lue et la trace
     gerondif_non_reecrit(patient_possible | perte(Liste)) est aussi une note.
 
-    Lot 1 de récupération constructive (SPEC_LOT1.md ; fidelite.pl, en-tête) : deux gardes sont LEVÉES sur un sous-ensemble fermé, Q_s et Q_n
-    inchangées. F1 : parentheses_non_lues/3 ne produit pas parenthese_non_lue(C) pour un renvoi biblique sans verset (« Genesis 15 »). L11s :
-    la garde evenement_sans_participant(V) n'est pas émise pour un libellé qui est un seul verbe (gérondif en, infinitif fr), si aucune autre
+    Lot 1 de récupération constructive (SPEC_LOT1.md ; fidelite.pl, en-tête) : une garde est LEVÉE sur un sous-ensemble fermé, Q_s et Q_n
+    inchangées (L11s ; F1-a n'est pas retenue). La garde evenement_sans_participant(V) n'est pas émise pour un libellé qui est un seul verbe (gérondif en, infinitif fr), si aucune autre
     notation de la langue n'a la même suffisante (B4, décidée sur l'ensemble par fidelite:corriger_voisinage/2,3 : compiler/3 seul ne la lève JAMAIS ;
     compiler_sans_garde_l11s/3 (interne) recompile la ligne sans elle). La ligne repasse par tous les détecteurs ; si elle devient compilee, elle porte la
-    note recuperee(f1_renvoi) ou recuperee(l11_verbe_seul) (analyse_corrigee:note/1) ; sinon la note est retirée (retirer_recuperations/3).
+    note recuperee(l11_verbe_seul) (analyse_corrigee:note/1) ; sinon la note est retirée (retirer_recuperations/3).
 
     La condition nécessaire (Nec) est compilée à part, après tout le reste (F-5 (a), necessaire_separee.pl ; docs/INTEGRATION_NOYAU.md, § 8) :
     compiler/3 appelle compiler_sans_separation/4 (la compilation décrite ci-dessus, avec Nec = les seuls types, noms et genres de la
@@ -569,17 +568,9 @@ debuts_du_segment(S, Ds) :- findall(X, member(mot(_, _, _, _, _, _, _, X, _), S)
 
 % une parenthèse en minuscules exigée par la grammaire des libellés (definitions.pl : « facultatif » au sens du
 % prétraitement, qui la garde pour l'exiger) : ses mots ne sont pas lus en graphe à ce jalon ; la requête est partielle
-%
-% F1 (lot 1, fidelite:renvoi_biblique_sans_verset/1) : une parenthèse « Livre numéro(s) » (« Genesis 15 », « Nombres 13-14 ») est un renvoi, hors
-% définition (FONDEMENTS § 3.3), comme « chapitre:verset » que libelles_iconclass:classer/3 range déjà en renvoi : elle ne produit pas
-% parenthese_non_lue(C). La lecture n'est pas reconstruite (la parenthèse en était déjà ôtée du libellé net). La note recuperee(f1_renvoi) trace
-% la levée ; compiler_sans_separation/4 ne la garde que si la ligne devient compilee.
 parentheses_non_lues(N, L, Rs) :-
     ( libelles_lus:partie(N, L, 1, _, _, Ms, _) -> true ; Ms = [] ),
-    findall(C, ( member(facultatif(C), Ms), definitions:mots_de_parenthese(L, C, [_|_]) ), Cs),
-    partition(fidelite:renvoi_biblique_sans_verset, Cs, Renvois, Lues),
-    findall(parenthese_non_lue(C), member(C, Lues), Rs0),
-    (   Renvois == [] -> Rs = Rs0 ; append(Rs0, [recuperee(f1_renvoi)], Rs) ).
+    findall(parenthese_non_lue(C), ( member(facultatif(C), Ms), definitions:mots_de_parenthese(L, C, [_|_]) ), Rs).
 
 % L11s (lot 1, fidelite:lever_verbes_seuls/3) : sous gardes_levees = [l11s] (compiler_sans_garde_l11s/3), la garde evenement_sans_participant(V)
 % n'est pas émise quand la suffisante est exactement evenement(v(V), Lemme) pour le verbe seul de la lecture (B1 à B3) ; la note
