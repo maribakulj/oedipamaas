@@ -10,7 +10,7 @@
                    enregistré dans preference:politique/3 (sinon l'erreur options_invalides). Facultative, une seule ; sans elle :
                    historique (le rangement d'avant, inchangé ; posé par resoudre/6 et solutions_classees_/6 : un module sans
                    fait preference/1 est une erreur nommée, politique_non_posee). Elle ne départage que les candidats de MÊME coût
-                   L, au seul point candidats_d_atome/5 ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
+                   L, au seul point candidats_d_atome/5, et jamais pour un atome nom (G1) ; elle ne crée ni ne retire aucun candidat et ne change ni le statut ni la classe d'une
                    solution (propositions 1 à 3) ni le budget (proposition 5) EN CALCUL COMPLET et SOUS BUDGET SEUL (ce que le vérificateur accepte et
                    l'exploitabilité ne changent pas non plus, sous réserve que le vérificateur accepte toute combinaison compatible : OBSERVÉ, T6, non démontré) ; SOUS DÉLAI (échéance,
                    temps(S) : la commande en a toujours un) rien n'est garanti : le coût de la clé et l'ordre des essais changent le moment
@@ -1185,6 +1185,10 @@ retenus_conjoints(K, M, S, As, Hc, Es, Ds, Choix) :-
 % d'hypothèses) reste la clé primaire, posée ICI par le noyau ; la politique ne rend qu'une clé par candidat (cle_candidat/4 : exactement une solution,
 % close ; sinon une erreur, jamais un repli), calculée sur l'atome de la clé Ai2 (celui que l'appui soutient et que le choix conjoint retient) ; à clés égales,
 % l'ordre historique départage (H, puis Appui-Atome). Le rangement est une permutation de Cs0 : aucun candidat n'est ajouté ni retiré.
+% G1 (garantie structurelle, docs/POLITIQUE_PREFERENCE.md, § 4.1 point 6, § 6.1 ; décision F-26 (b), 15/12) : si l'atome lié Ai est nom(_, _) (tous ses
+% Ai2 issus de atome_par_cle/2 sont alors des nom), le rangement est msort(Cs0, Cs), quelle que soit la politique : preference:cle_candidat/4 n'est
+% JAMAIS appelée pour un candidat d'atome nom. La classe d'une solution ne dépend que de l'ordre des candidats des atomes nom : la politique ne peut donc
+% pas la changer. Un atome non nom (type, propriete, evenement, role, relation, genre) garde le comportement ci-dessus.
 candidats_d_atome(K, M, S, A, Ai-Cs) :-
     lie(A, S, Ai),
     findall((L-Hs)-(Ap-Ai2),
@@ -1197,6 +1201,8 @@ candidats_d_atome(K, M, S, A, Ai-Cs) :-
     ),
     (   Pol == historique
     ->  msort(Cs0, Cs)                                       % le code d'avant, inchangé
+    ;   Ai = nom(_, _)
+    ->  msort(Cs0, Cs)                                       % G1 (§ 4.1, point 6) : jamais de clé pour un atome nom ; l'ordre historique, quelle que soit la politique
     ;   M:langues(LT, LQ),
         findall(c(L, Cle, Hs, Ap-Ai2),
                 ( member((L-Hs)-(Ap-Ai2), Cs0),
