@@ -315,7 +315,12 @@ décision existante est indiqué quand il y en a un ; il ne vaut pas décision.
 | SEL.Q6 | licences des tables dérivées (partage à l'identique) | idem | rejoint l'étude de licences du 15/12 (LIC.Q*) ; ouverte |
 | SEL.Q7 | usage des corpus RKD, Wikidata, Joconde | idem | ouverte |
 | SEL.Q8 | vocabulaire RG1 à RG4 | idem | ouverte |
-| SEL.Q9 | sens du « classement historique » | idem | réglée de fait par la politique `historique` (F-0, F-20) ; à confirmer |
+| SEL.Q9 | sens du « classement historique » | idem | réglée : B3 = politique `historique`, `msort` de `(L-Hs)-Ap`, non « rang minimal » (bilan du 16/12, C8) |
 | SEL.Q10 | ordre et budget de X7.0 et X7.1 | idem | ouverte ; priorité VIII (3) |
 | O3.Q1 à O3.Q10 | « faux démontré » pour une règle automatique, statut K des classes, etc. | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` § 6 | à regrouper avec les prochains arbitrages structurants |
 | LIC.Q1 à LIC.Q9 | contacts auteurs DBnary et WoNeF, couche SA dans K, preuves dans le jeu d'entraînement, etc. | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` | à regrouper avec les prochains arbitrages structurants |
+| CAH.Q1 à CAH.Q14 | qui annote, combien d'humains, fraction et plancher, rémunération, outil, banc, ordre, etc. | `docs/CONTRE_ANNOTATION_HUMAINE.md` § 8 | encadrée par F-21 (b) et F-22 (b) |
+
+**Bilan du 16/12.** Les 43 questions O3, SEL, LIC et CAH sont classées dans `docs/BILAN_QUESTIONS_OUVERTES_1612.md` :
+cinq arbitrages à rendre (A1 à A5), dix arbitrages différés avec leur déclencheur (B1 à B10), quatorze choix pris par
+l'orchestrateur (C1 à C14). Ce classement ne vaut pas décision de la propriétaire pour A et B.
