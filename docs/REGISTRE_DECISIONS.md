@@ -238,7 +238,8 @@ marquées « *(glose de l'orchestrateur)* ».
   (10 à 12 %), aucun gain démontré sur la précision des codes.
 
 ### F-26. Garantie G1 et critère A
-- **Date :** 15/12. **Auteur :** propriétaire. **État :** en cours d'exécution (G1).
+- **Date :** 15/12. **Auteur :** propriétaire. **État :** G1 implémentée, revue (accepter avec corrections, faites) ;
+  PR de la branche `claude/project-thread-fg1g4c`. Mesure de l'incomplétude sur bancs réels : à faire.
 - **Décision :** **(b), garantie structurelle G1** : la politique de préférence ne peut pas modifier l'ordre des
   candidats des atomes `nom` ; la restriction est **inscrite dans le contrat de l'interface**, pas seulement garantie
   par G3 et des tests. **Revue ciblée** de la modification. **Critère A et parcours en deux phases : ne pas les

@@ -343,6 +343,11 @@ Chaque tâche importante y est inscrite, avec :
 | 14/12 | Compléter le journal des délégations | data-operator | Haiku (17) | low | — | — |
 | 15/12 | Étude O3 : alignement au niveau du sens (F-16) | researcher | Sonnet (93) | high | — | `/home/user/donnees/etudes/o3_alignement_sens/ETUDE_O3.md` |
 | 15/12 | Étude des licences O5, O6, D7 (F-16, F-18) | researcher | Sonnet (80) | high | — | `/home/user/donnees/etudes/licences_o5_o6_d7/ETUDE_LICENCES.md` |
+| 15/12 | G1 (F-26 b) : implémentation | prolog-engineer | Sonnet (32) | high | 4 tests de l'ancien contrat en échec, non modifiés | branche `claude/project-thread-fg1g4c` |
+| 15/12 | G1 : tests tirés de la spécification | test-engineer | Sonnet (34) | high | — | `tests/plunit/test_preference_g1_spec.pl` |
+| 15/12 | G1 : 4 tests de l'ancien contrat, contre un noyau sans G1 reconstitué, et jumeaux | test-engineer | Sonnet (16) | high | — | `tests/plunit/test_preference_classe.pl` |
+| 15/12 | Revue Opus ciblée : G1 | semantic-auditor | Opus (43) | high | — | accepter avec corrections ; archive `etudes_1512/revue_g1/` |
+| 15/12 | G1 : corrections documentaires C1 à C5 | prolog-engineer | Sonnet (10) | high | — | `docs/POLITIQUE_PREFERENCE.md` |
 
 Les délégations du 15/12 antérieures à ces deux lignes (revue de F-5 (a), adjudications aveugles, second arbitre, M1 (c)) ne sont
 pas reportées : leurs transcriptions ne sont pas disponibles dans l'environnement actuel. Elles sont citées au bilan, § D-9.

@@ -24,6 +24,10 @@
         Le contrat (§ 4.1) : totale et déterministe (exactement une solution), close, pure (aucun effet de bord ; elle
         n'appelle ni K, ni satisfaction, ni le graphe, ni le compteur du budget), sans retrait (une clé, jamais une liste),
         sans exception rattrapée. Le noyau en teste la totalité, le déterminisme et la clôture (satisfaction.pl).
+        Domaine (G1, § 4.1 point 6, décision F-26 (b), 15/12) : le noyau n'appelle JAMAIS cle_candidat/4 pour un candidat
+        d'atome nom(_, _) ; l'ordre de ces candidats est toujours l'ordre historique, quelle que soit la politique. Une
+        politique ne range ni les noms ni les individus ; ses clés ne portent que sur les atomes type, propriete,
+        evenement, role, relation et genre.
 
     Les politiques sont déclarées ici : historique v1 (§ 7.1) et rang_traduction_cumule v1 (§ 7.2 à 7.6). Les prédicats
     politique/3 et cle_candidat/4 sont multifile et dynamiques : les tests enregistrent des politiques adverses (inverse,
